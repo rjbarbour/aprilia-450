@@ -17,7 +17,7 @@ The reason for the split is in the guide's fourth test: two pressure curves with
 | 0 | Joints and motion only: the present Try it scene | Phasing, firing order, clearances through the cycle, what turns what | Anything about power, load or heat |
 | 1 | Torque map against speed and throttle, shaft inertia, a brake load | How a pull looks and sounds; how inertia and gearing change response | Whether the engine makes that torque; any internal load |
 | 2 | Crank-angle cylinder model: volume from the mechanism, valve flow from lift and a discharge coefficient, a prescribed burn rate, wall heat loss | Pressure against crank angle; gas force on piston, rod and bearings; indicated torque and its ripple; sensitivity to compression ratio and valve timing | Wave tuning in the pipes; knock; whether the assumed burn rate is right |
-| 3 | Level 2 cylinders joined to one-dimensional intake and exhaust pipes | Torque curve shape from pipe lengths; interaction of the two cylinders at the 283° and 437° firing intervals | Flow detail inside ports; anything the pipe dimensions do not capture |
+| 3 | Level 2 cylinders joined to one-dimensional intake and exhaust pipes | Torque curve shape from pipe lengths; interaction of the two cylinders at their uneven firing intervals (documented, [`engine-reference-data.md`](reference/engine-reference-data.md) §4) | Flow detail inside ports; anything the pipe dimensions do not capture |
 | 4 | Three-dimensional flow, finite-element structure, lubricated bearing and ring models | Port flow coefficients, stress at fillets and joints, film thickness | Nothing without measured inputs to calibrate against |
 
 ## What each level needs
@@ -26,10 +26,10 @@ Status of each input in this project: held, assumed or missing.
 
 | Input | Level | Status |
 |---|---|---|
-| Bore 76 mm, stroke 49.5 mm, V angle 77° | 0 up | Held (documented, service manual) |
+| Bore, stroke, V angle | 0 up | Held (documented): [`engine-reference-data.md`](reference/engine-reference-data.md) §2 |
 | Rod length, piston and rod masses, crank inertia | 1 up | Held as drawn in the model (measured in the model); no part has been weighed |
-| Compression ratio | 2 up | Held: 11.98:1 front, 11.78:1 rear (calculated from chamber volumes measured in the model at version `1797969883-526f`) |
-| Valve timing | 2 up | Held for the original (documented): inlet opens 18° before top dead centre, closes 30° after bottom; exhaust opens 31° before bottom, closes 19° after top. The model's cams have no ramps yet (issue #11) |
+| Compression ratio | 2 up | Held (calculated from chamber volumes measured in the model): [`model/README.md`](../model/README.md) |
+| Valve timing | 2 up | Held for the original (documented): [`engine-reference-data.md`](reference/engine-reference-data.md) §2. The model's cams have no ramps yet (issue #11) |
 | Valve lift against cam angle | 2 up | Held as drawn; changes with #11 |
 | Valve head and seat diameters | 2 up | Held as drawn; the original's are not yet read from a source |
 | Discharge coefficient against lift | 2 up | Assumed from textbook ranges until a flow bench or level 4 supplies it |
@@ -37,16 +37,16 @@ Status of each input in this project: held, assumed or missing.
 | Wall heat-loss correlation | 2 up | Assumed (a published correlation at its default constants) |
 | Brake torque or power of the original | 1 up | Missing: no figure has been read from a source in this project |
 | Friction against speed | 1 up | Assumed |
-| Throttle body bore | 1 up | Held: 36 mm inlet face (measured, engine scan) |
+| Throttle body bore | 1 up | Held as the inlet face diameter (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6 |
 | Intake tract and airbox dimensions | 3 | Missing |
-| Exhaust pipe lengths and diameters | 3 | Missing; exhaust face diameter 30.2 mm held (measured, engine scan) |
+| Exhaust pipe lengths and diameters | 3 | Missing; only the exhaust face diameter is held (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6 |
 | Measured cylinder pressure | calibration of 2 up | Missing; needs a running original engine with a pressure transducer |
 
 ## How the levels connect
 
 1. A level 2 script computes pressure against crank angle at each speed and throttle point, for several assumed burn rates.
 2. From those it writes two things: a torque map, and for each load check the worst gas force among the assumed burn rates.
-3. The torque map goes into the Try it scene (level 1). Until the script exists, the scene uses a torque map built from the assumed 1.2 MPa brake mean effective pressure with an assumed fall-off either side of peak torque.
+3. The torque map goes into the Try it scene (level 1). Until the script exists, the scene uses a torque map built from the assumed brake mean effective pressure recorded in [`model/README.md`](../model/README.md), with an assumed fall-off either side of peak torque.
 4. The gas forces go to the rod, pin and bearing checks (issue #12) and the 3D Builds stress tests.
 5. The valve-train check in issue #11 is separate and needs no gas model to start: cam acceleration, the equivalent mass of valve and follower, and spring force give the speed at which the follower would leave the cam.
 
