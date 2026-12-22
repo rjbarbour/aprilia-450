@@ -1,0 +1,24 @@
+# Decisions
+
+Newest last. Each entry: the decision, what it replaced, the reason, and what would reverse it.
+
+## D-01 Service target is rebuild life and dependable running (2026-12-22)
+Replaced "1,000 miles between services". Aprilia's road-use service interval is already 3,000 km, so the interval was never the problem. Reversal: none expected.
+
+## D-02 Baseline engine is the RXV 450 (45.2), 76 x 49.5 mm (2026-12-22)
+Replaced the SXV 550 baseline used for the first model. The owner's motorcycle is an RXV 450. Bore and stroke stay parameters. An 80 x 55 mm build also needs taller barrels and longer cam chains; that rebuild is untested.
+
+## D-03 Interface comes from the Hexagon Metrology / Cardiff Racing engine scan (2026-12-22)
+Replaced placeholder mount positions. The scan is of an SXV 550. One frame per version takes both engine sizes, so the mounts are taken as common across sizes. Common across RXV and SXV is not established. Reversal: a tape measurement on the RXV 450 that disagrees, starting with swingarm pivot to upper mount, 280 mm.
+
+## D-04 The engine is carried on three points: swingarm shaft, lower rear pin, upper mount in the V (2026-12-22)
+Replaced a four-mount reading of the scan. The service manual's removal procedure withdraws only these three. The front lower boss (point C) is not used as a mount until its purpose is known.
+
+## D-05 Second-pass model keeps the 45.2 layout and changes the life-limiting details (2026-12-22)
+Vertically split cases, separate barrels, one-piece crank on plain bearings, split rods, SOHC with inlet buckets and an exhaust rocker. Changes: three-ring pistons, about 12:1 compression, lower rev ceiling. This is a draft choice for the second pass, not the outcome of the option comparison (reworked original, new internals in original cases, clean-sheet replacement), which has not been done.
+
+## D-06 Gearbox is carried over from the RXV (2026-12-22)
+The model holds shafts and gear pairs at the service manual's tooth counts and no internal detail. Only the interface is designed.
+
+## D-07 Stay on the 3D Builds design language for now (2026-12-22)
+Considered build123d. The page's kernel code references Open CASCADE, so a switch changes language and tooling, not the geometry engine, and would cost the page's joints, Try it, Build it and stress tests unless STEP import preserves them. Reversal: cast exteriors that the design language cannot express, or a wish to own the source in a separate toolchain. Before any switch, test one case half through build123d and STEP import.

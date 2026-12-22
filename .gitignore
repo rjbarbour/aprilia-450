@@ -1,0 +1,7 @@
+# Third-party source material is referenced, not committed
+sources/
+*.pdf
+*.igs
+*.stl
+*.npy
+__pycache__/

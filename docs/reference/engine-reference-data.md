@@ -1,0 +1,92 @@
+# Aprilia 45.2 / 55.2 engine: reference data
+
+Reference page. Data extracted on 2026-12-22. Each section names its source. "Read" means the text or page was read; figures are as printed, not independently measured. This page supersedes the two notes in `handoff/` where they differ (notably on the number of frame mounts).
+
+## 1. Source status
+
+| Source | State |
+|---|---|
+| Engine service manual, 148 pp, July 2006 | Text read: pp. 21–31, 41–53, 65–66, 69–72, 85–88, 99–105, 111–113, 120–134. Pages viewed as images: 50, 51, 99. Not read: 54–64, 73–84, 89–98, 106–110, 114–119, 135–148. |
+| Parts catalogue 2006–07 | Read through a web reader, characters 0–200,000 of 208,424. |
+| Aprilia technical notes 003, 007, 008, 012, 027 of 2006 and US bulletin 2006-Q04 | Read. |
+| XV Asylum wiki (known issues, torque table, tuning, links) | Read. Community source, last edited 2013. |
+| Engine scan, SXV 550 (Hexagon Metrology / Cardiff Racing, 2008) | Points extracted; point cloud loaded. |
+| Frame scan, SXV 450 (GrabCAD STL) | Loaded. Not yet matched to the engine scan. |
+| Technical course 2003, 82 pp | Not obtained. |
+
+## 2. Main data (service manual §2.1.1)
+
+| Item | 45.2 | 55.2 |
+|---|---|---|
+| Model codes | 45SX, 45RX | 55SX, 55RX |
+| Bore × stroke | 76 × 49.5 mm | 80 × 55.0 mm |
+| Displacement | 449 cm³ | 553 cm³ |
+| Compression ratio | 13 : 1 ± 0.5 | 12.5 : 1 ± 0.5 |
+| Throttle body | 38 mm | 40 mm |
+| Piston pin bore (limit) | 16.02 mm | 17.02 mm |
+
+Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm; spark plug NGK CR8EB; generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
+
+Valve timing: SXV intake opens 18° BTDC, closes 48° ABDC; exhaust opens 49° BBDC, closes 15° ATDC. RXV intake opens 18° BTDC, closes 30° ABDC; exhaust opens 31° BBDC, closes 19° ATDC. Valve clearance: intake 0.07–0.12 mm, exhaust 0.17–0.22 mm.
+
+## 3. Transmission (service manual §2.1.1)
+
+Primary drive 22/56 (2.545). Final drive 15/48.
+
+| Gear | RXV 450 and RXV 550 | SXV 450 and SXV 550 |
+|---|---|---|
+| 1st | 12/31 | 12/30 |
+| 2nd | 13/25 | 15/27 |
+| 3rd | 15/23 | 16/23 |
+| 4th | 19/24 | 20/23 |
+| 5th | 21/22 | 21/21 |
+
+Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 5 × 2 mm), 6 springs, free length 46 mm.
+
+## 4. Construction (service manual §3, parts catalogue, technical notes)
+
+1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right).
+2. Cylinders: separate barrels seated in the crankcase and sealed by O-rings. The barrels must be lifted 20–30 mm before the cases can be split. The gudgeon pin is fitted and removed through a plugged hole in the crankcase (plug M30 × 2).
+3. Crankshaft: one piece, plain main bearings in half-shells. Main journal 37.984–38.000 mm in a 41.000–41.016 mm housing. Crankpin 34.984–35.000 mm; connecting-rod big end bore 38.000–38.025 mm. Bearings are selected by class marks.
+4. Connecting rods: split big end, cap screws M8 × 1, tightened to torque plus angle (48–50°).
+5. Piston: one compression ring and one oil control ring.
+6. Valve train: inlet valves on buckets (26 mm), exhaust valves through a rocker on a shaft (12 mm). Camshaft on a ball bearing at the timing side. A decompression mechanism is carried on the camshaft.
+7. Cam drive: gear from the crankshaft to a timing lay shaft, then one chain to each head. Timing gears Z 22, 20, 40.
+8. Firing: rear cylinder top dead centre is 283° of crank rotation after the front, so the intervals are 283° and 437°.
+9. Lubrication: dry sump. A feed pump and a scavenge pump on one shaft, driven by gears behind the clutch; the oil tank is in the frame ahead of the engine; pressure-reducing valve M14 × 1.5; a jet feeds each head. The seal between the pump and the gearbox cavity is the one named in bulletin 2006-Q04.
+10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, thread-locked.
+
+## 5. Differences between the 45.2 and the 55.2 (parts catalogue)
+
+Separate part numbers by size: crankcase pairs (four numbers: Enduro 450, Motard 450, Motard 550, Enduro 550), crankshaft, connecting rods, pistons, barrels, cam chains, chain guide plates (177 mm against 186 mm), throttle bodies, head gaskets. Common to both sizes: cylinder head assembly, valves. Camshafts and gearbox shafts differ between RXV and SXV, not by size. The frame is listed by version, not by size.
+
+## 6. Interface, measured from the engine scan (SXV 550)
+
+Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative is forward; "up" is the scan's vertical, not yet the installed attitude. Feature names are an interpretation of hole size, direction and position, partly confirmed by the service manual's removal procedure.
+
+| Feature | Across | Aft | Up | Hole | Span |
+|---|---|---|---|---|---|
+| A: swingarm shaft bores | ±54.6 | 0 | 0 | 17.2 | 109.2 |
+| B: lower rear pin | ±31.5 | −26.1 | −114.2 | 10.6 | 63.0 |
+| D: upper mount in the V (manual's "front pin", by the photographs) | ±78.6 | −243.8 | +138.3 | 10.6 | 157.2 |
+| C: front lower boss (not in the removal procedure; purpose unconfirmed) | +30.5 / −29.4 | −340.9 | −19.3 | 10.6 / 4.6 | 59.9 |
+| Output shaft end | +115.4 | −61.3 | −4.7 | 10.0 | |
+| Shifter shaft | +75.7 | −21.2 | −68.9 | 12.5 | |
+| Inlet, front cylinder | −9.7 | −322.9 | +177.9 | 36.0 | |
+| Inlet, rear cylinder | +10.6 | −192.2 | +204.3 | 36.0 | |
+| Exhaust, front cylinder | −25.4 | −387.0 | +31.8 | 30.2 | |
+| Exhaust, rear cylinder | +26.0 | −76.5 | +94.7 | 30.3 | |
+
+Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 Nm; swingarm shaft nut M14, 100 Nm. Mount bolts in the parts catalogue: M10 × 1.25, lengths 202 mm and 102 mm.
+
+## 7. Known faults
+
+Documented by Aprilia:
+1. Magneto flywheel nut under-tightened on early engines (note 007-2006). Verified from engine numbers RXV 450 2042, SXV 450 1824, RXV 550 1388, SXV 550 1934 (note 012-2006).
+2. Oil pump housing seal defective or badly fitted; engine oil enters the gearbox and the airbox (bulletin 2006-Q04).
+3. Starter: new gear ratios and a 6-second cranking limit with a 10-second lock-out (note 027-2006).
+4. Oil filter cover distorts and leaks if over-tightened; 25 Nm (note 012-2006).
+
+Reported by the XV Asylum wiki: stator bolts loosening; decompression valves sticking and overloading the starter; misfire and hard starting cured by ECU software.
+
+Unsubstantiated, per the same wiki: harsh vibration; gearbox oil running dry; valve clearances closing with worn buckets; weakened pistons; oil pressure too high or too low.
