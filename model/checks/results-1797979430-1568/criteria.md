@@ -4,8 +4,8 @@ Design version 1797979430-1568, 2026-12-22. Nothing has been built. Each result 
 
 ## Pass criteria, set before solving
 
-1. Pull at top dead centre (inertia): the load repeats every revolution. Allowable peak stress 0.33 of yield (the test guide's figure for repeated loading); required factor 1.5 on that.
-2. Firing load: repeats every second revolution with a compressive mean. Allowable peak 0.5 of yield (the stress amplitude is about 0.65 of the compressive peak, and 0.33 / 0.65 = 0.51); required factor 1.5.
+1. Pull at top dead centre (inertia): the load repeats every revolution. Allowable peak stress 0.33 of yield; required factor 1.5 on that. The 0.33 is assumed: it is the general allowance for vibration in the 3D Builds stress-test guide (the build tool's `--help tests` text, "use strength 0.33 for vibration"), not a fatigue analysis of this steel, surface and section.
+2. Firing load: repeats every second revolution with a compressive mean. Allowable peak 0.5 of yield; required factor 1.5. The 0.5 is assumed, from this working: over a cycle at 9,000 rpm the rod goes from 36.3 kN in compression to 12.4 kN in tension (both calculated, table below), so the load amplitude is 24.4 kN, 0.67 of the compressive peak (calculated); applying the 0.33 allowance to the amplitude gives 0.33 / 0.67 = 0.49 of yield at the peak, taken as 0.5. No credit is taken for the compressive mean.
 3. Running clearance from rod, cap and bolt heads to the case: 1.5 mm or more (assumed; a common engine-building figure, recalled).
 4. The cap test holds the cap by its joint faces, as if the bolts keep the joint closed. That reads lower than a trial of rod and cap as one ring, so the cap tests carry a further allowance of 0.59 (cap-test peak 105 MPa over the trial's 178 MPa at the joint, 9,000 rpm).
 

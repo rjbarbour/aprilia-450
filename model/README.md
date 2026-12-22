@@ -24,7 +24,7 @@ Four generators are current. Run them in this order, then build, then run `build
 2. `asm.py` reads `screws.json` and `oil.json` and writes `main.asm.txt`, the nine sub-assembly files, `drive_link.part.txt` and `rename.json`.
 3. `build.py` reads the data files and writes `build_it.tab.txt`.
 4. `retab.py` renames bodies inside a tab file after `asm.py` changes the hierarchy.
-5. `rodloads.py` writes the five `*.test.txt` files and `loads.json`. Run it after a build, when a mass in the crank train changes.
+5. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal the generator's output (checked by regenerating at this version). The cap's 0.59 allowance is the generator's default.
 
 Three generators are historical. Do not run them: each would overwrite a file that has since been edited by hand.
 

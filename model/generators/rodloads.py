@@ -1,8 +1,8 @@
 # Loads on the rod and cap for the stress tests, from the masses in the model. Writes the five test files and res12/loads.json.
-# Run:  python3 gen/rodloads.py [rod-ring allowance] [cap-ring allowance]
+# Run:  python3 gen/rodloads.py [rod-ring allowance] [cap-ring allowance]   (defaults: none for the rod, 0.59 for the cap, as in the recorded tests)
 import numpy as np, subprocess, math, json, re, sys
 ring_rod = float(sys.argv[1]) if len(sys.argv) > 1 else None
-ring_cap = float(sys.argv[2]) if len(sys.argv) > 2 else None
+ring_cap = float(sys.argv[2]) if len(sys.argv) > 2 else 0.59   # recorded allowance: see criteria.md, criterion 4. Without it the cap tests read too strong
 P = '/home/claude/cad-54f0/project/'
 crank = open(P + 'crank.part.txt').read(); rod = open(P + 'rod.part.txt').read(); barrel = open(P + 'barrel.part.txt').read()
 stroke = float(re.search(r'param stroke: length = ([\d.]+)', crank).group(1)); length = float(re.search(r'param length: length = ([\d.]+)', rod).group(1))
