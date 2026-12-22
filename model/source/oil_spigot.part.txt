@@ -1,0 +1,11 @@
+partdown 2
+part "Oil feed union" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#c9a23a"
+  bought
+  designation "Straight hose union M14 x 1.5, long neck, 12 mm hose tail, with bonded seal"
+  // why: long neck, so that the hexagon stands outside the recessed seat where a spanner reaches it
+  sketch half on xz { profile = polygon([[4, -10], [6.1, -10], [6.1, 0], [8.5, 0], [8.5, 2], [7.5, 2], [7.5, 22], [10.5, 22], [10.5, 28], [6, 28], [6, 50], [4, 50]]) }
+  neck = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

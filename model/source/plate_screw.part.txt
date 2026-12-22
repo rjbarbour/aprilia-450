@@ -1,0 +1,10 @@
+partdown 2
+part "Plate screw M5 x 12" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Button head screw M5 x 12, class 10.9, with thread-locker"
+  sketch half on xz { profile = polygon([[0, -12], [2.5, -12], [2.5, 0], [4.7, 0], [4.2, 2.6], [0, 2.8]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

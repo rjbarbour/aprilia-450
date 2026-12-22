@@ -1,0 +1,35 @@
+partdown 2
+part "Output sprocket guard" {
+  material "PA66 GF30" (density: 0.00137 g/mm3)
+  color "#3b3f45"
+  made by "injection moulding" as "Injection moulding"
+  let out_y = 150.2
+  let out_z = 30.8
+  param inner_r: length = 48 in 47..52 "Inside radius round the chain"
+  param wall: length = 2 in 2..4 "Wall thickness"
+  let outer_r = inner_r + wall
+  // why: covers the front, top, bottom and outer side of the output sprocket and the chain where it wraps, and is meant to keep fingers and clothing out
+  sketch cup_plan on yz(60) { outline = circle(r: outer_r, center: [out_y, out_z]) + rect(22, 2 * outer_r, center: [out_y + 11, out_z]) }
+  cup = extrude(cup_plan, 60)
+  sketch bore_plan on yz(117) { hollow = circle(r: inner_r, center: [out_y, out_z]) + rect(24, 2 * inner_r, center: [out_y + 12, out_z]) }
+  inside = cut(bore_plan, depth: 57)
+  // The chain runs leave to the rear, so everything behind the two straight walls is cut away before the rear wall is added
+  sketch open_plan on yz(120) { behind = rect(60, 140, center: [out_y + 52, out_z]) }
+  chain_exit = cut(open_plan, depth: 60)
+  // why: a wall behind the sprocket teeth, between the two chain runs, is meant to close the rear; the chain leaves through the slot above it and the slot below it
+  // rough: the swingarm is not drawn, so the gap from this wall to its pivot boss is unchecked
+  sketch rear_plan on yz(60) {
+    arc = circle(r: 48.5, center: [out_y, out_z]) - circle(r: 46.5, center: [out_y, out_z]) - rect(120, 40, center: [out_y, out_z + 40.5]) - rect(120, 40, center: [out_y, out_z - 40.5]) - rect(90, 60, center: [out_y - 3.5, out_z])
+  }
+  rear_wall = extrude(rear_plan, 57)
+  sketch tongue_plan on yz(117) {
+    tongue = circle(r: 48.5, center: [out_y, out_z]) - rect(120, 40, center: [out_y, out_z + 40.5]) - rect(120, 40, center: [out_y, out_z - 40.5]) - rect(90, 60, center: [out_y - 45, out_z])
+  }
+  rear_plate = extrude(tongue_plan, 3)
+  // Two ears ahead of the sprocket, outside the chain, sit on bosses on the left case and take M6 screws
+  sketch ear_plan on yz(66) { ears = circle(r: 10, center: [116.23, 78.42]) + circle(r: 10, center: [108.83, -10.57]) }
+  ear_pads = extrude(ear_plan, 6)
+  frame ear_face = place(origin: [72, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(ear_face, at: [[116.23, 78.42], [108.83, -10.57]], d: 6.6, depth: 6)
+  frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

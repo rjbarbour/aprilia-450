@@ -1,0 +1,10 @@
+partdown 2
+part "Lay gear, 38 teeth" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  made by machine then heat_treat then grind
+  // why: 25 to 38 here and 19 to 25 on the chains gives the camshafts half crank speed
+  sketch plan on yz { g = gear(38, module: 2.5, arcs: true, turn: 2.321 deg) - circle(d: 20) - spin(circle(d: 22, center: [30, 0]), count: 6) }
+  gear_body = extrude(plan, 10)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

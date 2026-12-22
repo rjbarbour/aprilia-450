@@ -1,0 +1,12 @@
+partdown 2
+part "Cam sprocket, 25 teeth" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  made by machine then heat_treat
+  // rough: sprocket tooth form is drawn as gear teeth
+  sketch hub_plan on yz { h = circle(d: 40) - circle(d: 18) }
+  hub = extrude(hub_plan, 8)
+  sketch plan on yz(2.6) { s = gear(25, module: 2.0268) - circle(d: 18) }
+  sprocket = extrude(plan, 2.8)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
