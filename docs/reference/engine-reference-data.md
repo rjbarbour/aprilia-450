@@ -6,7 +6,7 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 
 | Source | State |
 |---|---|
-| Engine service manual, 148 pp, July 2006 | Text read: pp. 21–31, 41–53, 65–66, 69–72, 85–88, 99–105, 111–113, 120–134. Pages viewed as images: 50, 51, 99. Not read: 54–64, 73–84, 89–98, 106–110, 114–119, 135–148. |
+| Engine service manual, 148 pp, July 2006 | Text read: pp. 21–31, 41–53, 65–66, 69–90, 92–98, 99–134, 138–148. Pages viewed as images: 50, 51, 99, 137. Not read: 54–64 (refitting the engine, the reverse of removal). Not viewed: the photographs on the procedure pages other than 50, 51, 99 and 137; image-only pages 91, 135, 143, 144. Pages 1–20 are contents, general rules and running-in and were not extracted. |
 | Parts catalogue 2006–07 | Read through a web reader, characters 0–200,000 of 208,424. |
 | Aprilia technical notes 003, 007, 008, 012, 027 of 2006 and US bulletin 2006-Q04 | Read. |
 | XV Asylum wiki (known issues, torque table, tuning, links) | Read. Community source, last edited 2013. |
@@ -55,6 +55,14 @@ Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 
 8. Firing: rear cylinder top dead centre is 283° of crank rotation after the front, so the intervals are 283° and 437°.
 9. Lubrication: dry sump. A feed pump and a scavenge pump on one shaft, driven by gears behind the clutch; the oil tank is in the frame ahead of the engine; pressure-reducing valve M14 × 1.5; a jet feeds each head. The seal between the pump and the gearbox cavity is the one named in bulletin 2006-Q04.
 10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, thread-locked.
+11. Head fixing: four main bolts (M10 × 1.25, 30 Nm then 50 Nm) and one M6 screw on the timing side, which is removed first. Centring pins locate the head.
+12. Valve adjustment: shims under the inlet buckets and shims on the exhaust valve stems under the rocker. One spring per valve, with a lower cap, stem oil seal, upper cap and collets; the spring's closer-wound end faces down.
+13. Cam chain tensioner: in the head on the timing side, a spring-loaded rod held by a one-way cam, closed by a threaded plug. The front camshaft gear nut is left-handed and the rear right-handed.
+14. Clutch: needle roller bearing and spacer under the clutch housing; hub nut with lock washer; a pushrod with thrust bearing lifts the pusher plate; six springs; the cover has five screws.
+15. Primary gear: on the crankshaft's clutch side, nut with left-hand thread (M18 × 1.25, 160 Nm), over a shim with one friction-treated face and an O-ring on the shaft.
+16. Gear selector: on the clutch side. A selector shaft with pawls turns a ratchet on a desmodromic drum; three forks on two fork shafts (one for 4th–5th; two identical for 1st–3rd and 2nd); neutral switch. The drum, forks and both gearbox shafts are fitted in the clutch-side case before the generator-side case goes on.
+17. Gearbox shafts (diagram, p. 137): primary shaft carries 2nd, 4th, 3rd and 5th gears from the generator side, on bushes and circlips; secondary shaft carries 1st on a needle roller cage at the clutch side, then 5th. The secondary shaft's bearing at the output is retained by a plate and screws inside the case, with the oil seal fitted from outside.
+18. Bearings in the cases are fitted with the case heated. Main bearing half-shells are pressed in with their joints and oil holes aligned by a tool.
 
 ## 5. Differences between the 45.2 and the 55.2 (parts catalogue)
 
