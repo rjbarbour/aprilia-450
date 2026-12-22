@@ -1,0 +1,13 @@
+partdown 2
+part "Head gasket" {
+  material "Stainless steel, multi-layer" (density: 0.0079 g/mm3)
+  color "#5a5f66"
+  bought
+  designation "Multi-layer steel head gasket, {bore} bore, 0.75 thick"
+  param bore: length = 76 in 74..82 "Bore"
+  sketch plan on xy {
+    outline = circle(r: 52) + repeat(circle(r: 9.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) - circle(d: bore + 1) - repeat(circle(d: 10.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]])
+  }
+  gasket = extrude(plan, 0.75)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

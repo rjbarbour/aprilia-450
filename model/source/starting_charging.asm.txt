@@ -1,0 +1,21 @@
+partdown 2
+assembly "Starting and charging" {
+  // The starter train stands still while the engine runs; the one-way clutch lets the crank turn inside the big gear. rotor_turn is tied to the crank in main.asm
+  frame rotor_seat = place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame sprag_seat = place(origin: [67, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame idler_a = place(origin: [67, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
+  frame idler_b = place(origin: [67, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
+  frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
+  use rotor = part("rotor.part")
+  joint rotor_turn = revolute(rotor_seat, rotor.axis, same_way: true, free: true, at: 0 deg)
+  use stator = part("stator.part")
+  joint stator_on = fixed(rotor_seat, stator.axis, same_way: true)
+  use sprag_gear = part("sprag_gear.part")
+  joint sprag_gear_on = fixed(sprag_seat, sprag_gear.axis, same_way: true)
+  use starter_idler_a = part("starter_idler_a.part")
+  joint idler_a_on = fixed(idler_a, starter_idler_a.axis, same_way: true)
+  use starter_idler_b = part("starter_idler_b.part")
+  joint idler_b_on = fixed(idler_b, starter_idler_b.axis, same_way: true)
+  use starter = part("starter.part")
+  joint starter_on = fixed(starter_seat, starter.axis, same_way: true)
+}

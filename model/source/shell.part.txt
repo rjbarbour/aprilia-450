@@ -1,0 +1,13 @@
+partdown 2
+part "Bearing shells, pair" {
+  material "Steel-backed bearing" (density: 0.0079 g/mm3)
+  color "#c9b98a"
+  bought
+  designation "Plain half-shells, pair, {inner} x {outer} x {width}"
+  param inner: length = 35 in 30..40 "Journal"
+  param outer: length = 38 in 34..44 "Housing"
+  param width: length = 17 in 12..24 "Width"
+  sketch ring on xy { r = circle(d: outer) - circle(d: inner + 0.05) }
+  shells = extrude(ring, width, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Alternator rotor" {
+  material "Steel with magnets" (density: 0.0073 g/mm3)
+  color "#44484e"
+  bought
+  designation "Permanent-magnet flywheel rotor, 350 W class, taper bore"
+  // why: the flywheel mass sets how fast the engine gains and loses speed; kept small here
+  sketch half on xy { profile = polygon([[0, 12], [6, 12], [6, 50], [38, 50], [38, 56], [0, 56], [0, 22]]) }
+  rotor = revolve(half, axis: x)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

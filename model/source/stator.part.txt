@@ -1,0 +1,10 @@
+partdown 2
+part "Alternator stator" {
+  material "Copper and iron" (density: 0.0065 g/mm3)
+  color "#b06a2c"
+  bought
+  designation "Stator, 12 V 350 W"
+  sketch plan on yz(10) { s = circle(d: 94) - circle(d: 40) }
+  stator = extrude(plan, 24)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

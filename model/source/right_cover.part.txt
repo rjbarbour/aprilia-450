@@ -1,0 +1,30 @@
+partdown 2
+part "Clutch cover" {
+  material "AZ91 magnesium" (density: 0.00181 g/mm3)
+  color "#6d7279"
+  made by cast then machine then coat as "Die casting"
+  let lay_y = -15.5655
+  let lay_z = 77.1964
+  let main_y = 96.45
+  let main_z = 14.24
+  let pump_y = 41.95
+  let pump_z = -63.6
+  let face = -95
+  let chest_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [40, -100], [-30, -86], [-72, -50]], corner: [5, 6, 8, 12, 14, 12]) + circle(r: 80, center: [main_y, main_z]) + circle(r: 37, center: [pump_y, pump_z]))
+  // why: one cover closes the timing gears, the primary drive, the clutch and the oil pump, and carries the outboard lay shaft bearing
+  sketch plate_plan on yz(face) { outline = chest_shape(1) }
+  plate = extrude(plate_plan, 16, down: true)
+  sketch dome_plan on yz(face - 16) { dome_ring = circle(r: 80, center: [main_y, main_z]) }
+  dome = extrude(dome_plan, 39, down: true)
+  sketch pocket_plan on yz(face) { pocket_shape = offset(chest_shape(1), -4) }
+  pocket = cut(pocket_plan, depth: 12)
+  sketch well_plan on yz(face) { well_shape = circle(r: 76, center: [main_y, main_z]) }
+  clutch_well = cut(well_plan, depth: 51)
+  // Outboard bearing for the lay shaft, so the front chain sprocket is carried on both sides
+  sketch boss_plan on yz(face - 12) { boss_shape = circle(d: 42, center: [lay_y, lay_z]) }
+  lay_boss = extrude(boss_plan, 11)
+  lay_seat = cut(along: [[face - 11, lay_y, lay_z], [face, lay_y, lay_z]], d: 32)
+  lay_clear = cut(along: [[face - 13, lay_y, lay_z], [face, lay_y, lay_z]], d: 18)
+  frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lay_bearing = place(origin: [face - 6.5, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
+}

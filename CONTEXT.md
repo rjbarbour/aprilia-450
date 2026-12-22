@@ -10,8 +10,8 @@ Design a replacement or reworked engine for the Aprilia RXV 450 that keeps the o
 
 The project has four parts.
 
-1. **This repository** holds the evidence (`docs/reference/`), the decisions (`docs/decisions.md`) and tools (`tools/`). Its GitHub Issues are the work tracker. `model/` is reserved for the CAD model source and is empty.
-2. **The CAD model** is edited in a claude.ai 3D Builds design named "77° V-twin engine". It is written in that product's design language, part of it emitted by Python generators that are not yet in this repository. The design's page supplies joints, a motion scene, assembly steps and stress tests.
+1. **This repository** holds the evidence (`docs/reference/`), the decisions (`docs/decisions.md`) and tools (`tools/`). Its GitHub Issues are the work tracker. `model/` holds a snapshot of the CAD model source, its generators and its check scripts; [`model/README.md`](model/README.md) states what runs and what does not.
+2. **The CAD model** is edited in a claude.ai 3D Builds design named "77° V-twin engine". It is written in that product's design language, part of it emitted by Python generators. The design is the working copy; `model/` is a snapshot of it until issue #34 decides which one owns the model. The design's page supplies joints, a motion scene, assembly steps and stress tests.
 3. **Source material** (manuals, parts catalogue, scans) is held outside the repository and listed in [`MANIFEST.md`](MANIFEST.md).
 4. **Procedures and writing standards** live in the owner's Notion workspace and his `skills` repository; routes are below.
 

@@ -1,0 +1,24 @@
+partdown 2
+part "Cam chain" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#3a3d42"
+  bought
+  designation "Cam chain, 6.35 mm pitch, about 84 links"
+  param span: length = 194.89 in 150..240 "Sprocket centre distance"
+  // rough: drawn as a band; guides and tensioner are not drawn
+  // Two rows of side plates; the sprocket teeth run between them
+  sketch near_plan on xy(1.6) {
+    near_band = slot(from: [0, 0], to: [span, 0], width: 44.2, end_width: 56.3) - slot(from: [0, 0], to: [span, 0], width: 33, end_width: 45.1)
+  }
+  near_plates = extrude(near_plan, 1.9)
+  sketch far_plan on xy(-3.5) {
+    far_band = slot(from: [0, 0], to: [span, 0], width: 44.2, end_width: 56.3) - slot(from: [0, 0], to: [span, 0], width: 33, end_width: 45.1)
+  }
+  far_plates = extrude(far_plan, 1.9)
+  // A thin outer band joins the two rows; it runs clear of the tooth tips
+  sketch skin_plan on xy(-3.5) {
+    skin_band = slot(from: [0, 0], to: [span, 0], width: 44.2, end_width: 56.3) - slot(from: [0, 0], to: [span, 0], width: 43, end_width: 55.1)
+  }
+  skin = extrude(skin_plan, 7)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

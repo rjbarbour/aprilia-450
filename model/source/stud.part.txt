@@ -1,0 +1,11 @@
+partdown 2
+part "Head stud" {
+  material "4340 steel" (density: 0.00785 g/mm3)
+  color "#3d4147"
+  bought
+  designation "Stud M10 x 1.25 x {length}, waisted, with flanged nut"
+  param length: length = 128 in 100..150 "Length"
+  sketch half on xz { profile = polygon([[0, -22], [5, -22], [5, 0], [4.2, 2], [4.2, length - 46], [5, length - 44], [5, length - 34], [10, length - 34], [10, length - 32], [7.5, length - 24], [5, length - 24], [5, length - 22], [0, length - 22]]) }
+  stud = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

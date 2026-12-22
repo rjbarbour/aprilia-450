@@ -1,0 +1,11 @@
+partdown 2
+assembly "Cooling" {
+  // Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm
+  let lay_y = -15.5655
+  let lay_z = 77.1964
+  frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
+  use water_pump = part("water_pump.part")
+  joint water_pump_on = fixed(pump_axis, water_pump.axis, same_way: true)
+  use water_pump_shaft = part("water_pump_shaft.part")
+  joint pump_turn = revolute(pump_axis, water_pump_shaft.axis, same_way: true, free: true, at: 0 deg)
+}

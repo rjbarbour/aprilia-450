@@ -1,0 +1,15 @@
+partdown 2
+part "Starter motor" {
+  material "Starter motor" (density: 0.0042 g/mm3)
+  color "#2d3035"
+  bought
+  designation "Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion"
+  // why: a little more power than the original 480 W unit, and 24 to 1 reduction, to turn 12 to 1 compression without a decompressor
+  sketch body on yz(-30) { b = circle(d: 54) }
+  motor = extrude(body, 88)
+  sketch nose_plan on yz(58) { n = circle(d: 26) }
+  nose = extrude(nose_plan, 21)
+  sketch pinion_plan on yz(79) { g = gear(12, module: 1, turn: 28.118 deg) }
+  pinion = extrude(pinion_plan, 6)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

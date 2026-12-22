@@ -1,0 +1,22 @@
+partdown 2
+part "Alternator cover" {
+  material "AZ91 magnesium" (density: 0.00181 g/mm3)
+  color "#6d7279"
+  made by cast then machine then coat as "Die casting"
+  let lay_y = -15.5655
+  let lay_z = 77.1964
+  let pump_y = lay_y - 33 * sin(11.4 deg)
+  let pump_z = lay_z + 33 * cos(11.4 deg)
+  let face = 95
+  let chest_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [96, 24], [72, -44], [20, -86], [-40, -86], [-112, -66], [-150, -46], [-150, -6]], corner: [5, 6, 8, 12, 14, 16, 16, 14, 12, 12]))
+  // why: closes the starter gears, the rear cam chain drive and the alternator; the stator bolts inside the dome and the water pump on the outside
+  sketch plate_plan on yz(face) { outline = chest_shape(1) }
+  plate = extrude(plate_plan, 8)
+  sketch dome_plan on yz(face + 8) { dome_ring = circle(r: 64) }
+  dome = extrude(dome_plan, 36)
+  sketch well_plan on yz(face + 40) { well_shape = circle(r: 60) }
+  rotor_well = cut(well_plan, depth: 40)
+  pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 12)
+  frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stator_seat = place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,33 @@
+partdown 2
+part "Throttle body" {
+  material "A380 aluminium" (density: 0.0027 g/mm3)
+  color "#9a9ea4"
+  bought
+  designation "Throttle body, {bore} mm, with butterfly, cable lever and position sensor"
+  param bore: length = 38 in 36..42 "Throttle bore"
+  param injector_turn: angle = 0 in -180..180 "Injector boss, turned about the bore from the side that faces the other cylinder"
+  param plug_side: count = 1 in -1..1 "Which way the injector's connector points"
+  param opening: angle = 12 in 0..85 "Butterfly angle from shut"
+  let su = sin(injector_turn)
+  let cu = cos(injector_turn)
+  let so = sin(opening)
+  let co = cos(opening)
+  // why: the injector sits below the butterfly and sprays down the port at 45 degrees to the bore; injector_turn swings its boss round the bore so the two injectors in the V clear each other
+  // rough: a stand-in for a bought unit; the butterfly, spindle, lever and sensor show where they are, not their real shapes
+  sketch plan on xy(4) { body = circle(d: bore + 10) - circle(d: bore) }
+  body = extrude(plan, 66)
+  spindle_boss = tube(along: [[-bore / 2 - 9, 0, 38], [bore / 2 + 9, 0, 38]], d: 13)
+  injector_boss = tube(along: [[14 * su, -14 * cu, 22], [36 * su, -36 * cu, 44]], d: 20)
+  bore_again = cut(along: [[0, 0, 3], [0, 0, 71]], d: bore)
+  injector_pocket = cut(along: [[19 * su, -19 * cu, 27], [37 * su, -37 * cu, 45]], d: 14)
+  spray_way = cut(along: [[10 * su, -10 * cu, 18], [20 * su, -20 * cu, 28]], d: 7)
+  spindle = tube(along: [[-bore / 2 - 9, 0, 38], [bore / 2 + 13, 0, 38]], d: 8)
+  butterfly = tube(along: [[0, -0.8 * so, 38 - 0.8 * co], [0, 0.8 * so, 38 + 0.8 * co]], d: bore - 0.4)
+  // Cable lever on the +X end of the spindle, position sensor on the -X end
+  sketch lever_plan on yz(bore / 2 + 10) { arm = circle(d: 14, center: [0, 38]) + polygon([[-5, 38], [5, 38], [20, 60], [12, 64]]) + circle(d: 9, center: [16, 62]) }
+  lever = extrude(lever_plan, 3)
+  sketch sensor_plan on yz(-bore / 2 - 9) { box = rect(28, 24, center: [0, 38], corner: 4) }
+  sensor = extrude(sensor_plan, 12, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame injector_seat = place(origin: [36 * su, -36 * cu, 44], z: [0.70710678 * su, -0.70710678 * cu, 0.70710678], x: [plug_side * cu, plug_side * su, 0])
+}

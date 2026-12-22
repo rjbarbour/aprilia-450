@@ -1,0 +1,20 @@
+partdown 2
+assembly "Covers and guards" {
+  let top_y = -32.3
+  let top_z = 173.8
+  frame guard_screw_a_seat = place(origin: [72, 116.23, 78.42], z: [1, 0, 0], x: [0, 1, 0])
+  frame guard_screw_b_seat = place(origin: [72, 108.83, -10.57], z: [1, 0, 0], x: [0, 1, 0])
+  frame top_mount = place(origin: [0, top_y, top_z], z: [1, 0, 0], x: [0, 1, 0])
+  use right_cover = part("right_cover.part")
+  joint right_cover_on = fixed(world, right_cover.joint_face, same_way: true)
+  use left_cover = part("left_cover.part")
+  joint left_cover_on = fixed(world, left_cover.joint_face, same_way: true)
+  use sprocket_guard = part("sprocket_guard.part")
+  joint guard_on = fixed(world, sprocket_guard.joint_face, same_way: true)
+  use guard_screw_a = part("guard_screw.part")
+  joint guard_screw_a_in = fixed(guard_screw_a_seat, guard_screw_a.seat, same_way: true)
+  use guard_screw_b = part("guard_screw.part")
+  joint guard_screw_b_in = fixed(guard_screw_b_seat, guard_screw_b.seat, same_way: true)
+  use mount_spacer = part("mount_spacer.part")
+  joint spacer_in = fixed(top_mount, mount_spacer.axis, same_way: true)
+}

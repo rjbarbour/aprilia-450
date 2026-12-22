@@ -1,0 +1,11 @@
+partdown 2
+part "Oil pump, feed and scavenge" {
+  material "Aluminium and steel" (density: 0.004 g/mm3)
+  color "#8f6f3a"
+  bought
+  designation "Twin gerotor pump: feed and scavenge rotors on one shaft, 20-tooth drive gear"
+  // why: dry sump kept; the pump sits in the right case wall and is driven from the clutch gear
+  sketch body on yz(-60) { b = circle(d: 46) }
+  housing = extrude(body, 20)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

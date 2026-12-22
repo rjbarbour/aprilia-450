@@ -1,0 +1,14 @@
+partdown 2
+part "Water pump" {
+  material "A380 aluminium" (density: 0.0027 g/mm3)
+  color "#8d9197"
+  made by cast then machine as "Die casting"
+  // why: centrifugal pump driven off the lay shaft at about 1.3 times crank speed; outlets face the two barrel spigots across the valley
+  // rough: impeller and seal are not drawn
+  sketch body_plan on yz(103) { b = circle(d: 58) }
+  volute = extrude(body_plan, 20)
+  inlet = tube(along: [[122, 0, 0], [141, 0, 0]], d: 20)
+  outlet_front = tube(along: [[113, 0, 24], [113, -22, 44]], d: 16)
+  outlet_rear = tube(along: [[113, 0, 24], [113, 26, 40]], d: 16)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

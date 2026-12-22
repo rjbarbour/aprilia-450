@@ -1,0 +1,11 @@
+partdown 2
+part "Clutch hub" {
+  material "7075-T6"
+  color "#9da2a8"
+  made by machine then coat
+  sketch plan on yz(-131) { hub = circle(d: 96) - circle(d: 25) }
+  hub = extrude(plan, 36)
+  sketch relief on yz(-95) { r = circle(d: 82) - circle(d: 44) }
+  lighten = cut(relief, depth: 28)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

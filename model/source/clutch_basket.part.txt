@@ -1,0 +1,14 @@
+partdown 2
+part "Clutch basket with primary gear, 56 teeth" {
+  material "A380 aluminium" (density: 0.0027 g/mm3)
+  color "#a9adb3"
+  made by cast then turn then mill as "Die casting"
+  // why: a cup turned from a casting, with the finger slots milled; the steel gear ring is riveted on in the real part
+  sketch gear_plan on yz(-90) { g = gear(56, module: 2.5, arcs: true, turn: 2.055 deg) - circle(d: 32) }
+  primary_gear = extrude(gear_plan, 12)
+  sketch back_plan on yz(-93) { b = circle(d: 134) - circle(d: 32) }
+  back = extrude(back_plan, 3)
+  sketch wall_plan on yz(-133) { wall = circle(d: 134) - circle(d: 126) - spin(rect(12, 10, center: [65, 0]), count: 12) }
+  fingers = extrude(wall_plan, 40)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
