@@ -67,6 +67,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Decisions and what would reverse them | [`docs/decisions.md`](docs/decisions.md) | Decision log | Canonical |
 | CAD model source, generators and checks | [`model/`](model/) | Snapshot of the 3D Builds design | Supporting; the design is the working copy until issue #34 decides |
 | Engine simulation tools and test runs | [`resources/simulation/`](resources/simulation/) | Research reference | Supporting |
+| Which simulation level answers which question here | [`docs/simulation-fidelity.md`](docs/simulation-fidelity.md) | Explanation | Canonical for the choice; decision D-09 |
 | Pictures used in this file | [`docs/images/`](docs/images/) | Renders of the draft model | Supporting; out of date at the model's next change |
 | Working notes from 2026-12-22 | [`handoff/`](handoff/) | Dated notes | Historical; superseded by the reference data where they differ |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
