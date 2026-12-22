@@ -22,3 +22,6 @@ The model holds shafts and gear pairs at the service manual's tooth counts and n
 
 ## D-07 Stay on the 3D Builds design language for now (2026-12-22)
 Considered build123d. The page's kernel code references Open CASCADE, so a switch changes language and tooling, not the geometry engine, and would cost the page's joints, Try it, Build it and stress tests unless STEP import preserves them. Reversal: cast exteriors that the design language cannot express, or a wish to own the source in a separate toolchain. Before any switch, test one case half through build123d and STEP import.
+
+## D-08 GitHub Issues is the sole work tracker (2026-12-22)
+Replaced the Backlog.md CLI, which was initialised in commit 1f9390d under the default in the AXON Project Control-Plane Artefact Model and retired the same day on the owner's instruction. Its one task became issue #1. Status is held in `status:` labels because a Claude cloud session can write issues, labels and milestones but cannot write a GitHub Project. Reversal: the owner adopts another tracker, or project fields become writable and the owner prefers them to labels.
