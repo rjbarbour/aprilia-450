@@ -1,0 +1,10 @@
+partdown 2
+part "Upper mount spacer" {
+  material "4130 steel" (density: 0.00785 g/mm3)
+  color "#565b62"
+  made by saw then turn
+  // why: carries the clamp load of the 202 mm frame bolt between the two lugs
+  sketch plan on yz { t = circle(d: 18) - circle(d: 10.6) }
+  tube_body = extrude(plan, 136, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

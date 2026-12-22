@@ -1,0 +1,12 @@
+partdown 2
+part "Starter idler, 60 and 11 teeth" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  bought
+  designation "Starter double idler, 60 teeth module 1 with 11 teeth module 1.5"
+  sketch small on yz { g = gear(11, module: 1.5, turn: 24.556 deg) }
+  small_gear = extrude(small, 12)
+  sketch big on yz(12) { g = gear(60, module: 1) }
+  big_gear = extrude(big, 6)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

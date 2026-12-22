@@ -1,0 +1,12 @@
+partdown 2
+part "Output sprocket, 15 teeth" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#3f4349"
+  bought
+  designation "Front sprocket, 520 chain, 15 teeth, 25 mm spline"
+  param chain_line: length = 97 in 60..110 "PLACEHOLDER: sprocket centre from the centre plane, to measure on the bike"
+  // rough: tooth form is drawn as gear teeth
+  sketch plan on yz(chain_line - 3.5) { s = gear(15, module: 5.09) - circle(d: 25) }
+  sprocket = extrude(plan, 7)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

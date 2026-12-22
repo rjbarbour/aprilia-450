@@ -1,0 +1,10 @@
+partdown 2
+part "Guard screw M6 x 20" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8f949b"
+  bought
+  designation "Flanged hex screw M6 x 20, class 8.8, zinc plated"
+  sketch half on xz { profile = polygon([[0, -20], [3, -20], [3, 0], [6.5, 0], [6.5, 1.5], [5, 1.5], [5, 6], [0, 6]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

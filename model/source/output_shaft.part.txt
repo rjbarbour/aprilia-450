@@ -1,0 +1,16 @@
+partdown 2
+part "Gearbox output shaft" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#858b93"
+  made by machine then heat_treat then grind
+  // Tooth counts are the manual's RXV figures (31, 25, 23, 24, 22). The end stands 115.4 from the centre plane, as measured on the scan
+  // rough: gears are drawn fixed to the shaft
+  sketch core on yz(-38) { c = circle(d: 24) }
+  shaft = extrude(core, 76)
+  sketch right on yz(-52) { c = circle(d: 17) }
+  right_end = extrude(right, 14)
+  sketch left on yz(38) { c = circle(d: 25) }
+  left_end = extrude(left, 77.4)
+  // The five output gears are separate parts: first gear is shown engaged, the others turn freely on the shaft
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

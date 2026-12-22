@@ -1,0 +1,14 @@
+partdown 2
+part "Gearbox output gear" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  bought
+  designation "Original RXV output gear, {teeth} teeth, carried over"
+  param teeth: count = 31 in 20..34 "Teeth"
+  param pitch_size: length = 2.616 in 2..3.5 "Tooth module"
+  param phase: angle = 0.526 in 0..20 "Tooth phase so it meshes with its mate"
+  // rough: tooth form only; dogs, splines and bushes are not drawn
+  sketch plan on yz(-5.5) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) - circle(d: 24.05) }
+  gear_body = extrude(plan, 11)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

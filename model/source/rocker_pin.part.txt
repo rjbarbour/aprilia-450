@@ -1,0 +1,10 @@
+partdown 2
+part "Rocker pin" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#2f3237"
+  made by turn then heat_treat then grind
+  param side: count = 1 in -1..1 "1 or -1: which side of the plug well"
+  sketch plan on yz(side * 21.75) { pin = circle(d: 12, center: [2, 111]) }
+  pin = extrude(plan, 23, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

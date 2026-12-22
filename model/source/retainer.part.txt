@@ -1,0 +1,12 @@
+partdown 2
+part "Spring retainer and collets" {
+  material "Titanium 6Al-4V" (density: 0.00443 g/mm3)
+  color "#9aa0a8"
+  bought
+  designation "Valve spring retainer with collets for a 5 mm stem"
+  param seat: length = 47 in 40..55 "Spring seat above the valve face"
+  param installed: length = 28 in 24..34 "Installed height"
+  sketch half on xz { profile = polygon([[2.52, seat + installed - 3], [6, seat + installed - 3], [10.8, seat + installed + 1], [10.8, seat + installed + 2.5], [2.52, seat + installed + 2.5]]) }
+  retainer = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

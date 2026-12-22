@@ -1,0 +1,5 @@
+partdown 2
+part "Drive link (no shape)" {
+  // why: a sub-assembly's joint cannot follow the crank from inside its own file, so main.asm hangs one of these on each driven axis and ties the sub-assembly's shaft to it
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

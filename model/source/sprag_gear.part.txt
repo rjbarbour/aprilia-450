@@ -1,0 +1,10 @@
+partdown 2
+part "Starter gear with one-way clutch, 53 teeth" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  bought
+  designation "Starter driven gear and sprag clutch, 53 teeth, module 1.5"
+  sketch plan on yz { g = gear(53, module: 1.5) - circle(d: 30.1) }
+  gear_body = extrude(plan, 12)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

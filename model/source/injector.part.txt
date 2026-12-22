@@ -1,0 +1,16 @@
+partdown 2
+part "Fuel injector" {
+  material "Steel and plastic" (density: 0.0045 g/mm3)
+  color "#2c2f33"
+  bought
+  designation "Fuel injector, compact top-feed pattern, 14 mm O-rings, with connector"
+  // rough: sizes are typical of a compact top-feed injector, not taken from a maker's data sheet; the fuel rail or hose cap above it is not drawn
+  param body_d: length = 16 in 14..18 "Body diameter"
+  param above: length = 40 in 34..62 "Length above the seat"
+  sketch half on xz { profile = polygon([[0, -17], [3.4, -17], [3.4, -13], [6.6, -13], [6.6, -10], [7, -10], [7, -6], [6.6, -6], [6.6, 0], [body_d / 2, 0], [body_d / 2, 24], [5.3, 26], [5.3, above - 9], [7, above - 9], [7, above - 4], [5.3, above - 4], [5.3, above], [0, above]]) }
+  body = revolve(half, axis: y)
+  // Connector points along +X from the upper body
+  sketch plug_plan on xy(12) { plug = rect(20, 11, center: [14, 0], corner: 2) }
+  connector = extrude(plug_plan, 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "Gearbox mainshaft" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#858b93"
+  made by machine then heat_treat then grind
+  // why: the original five-speed set is carried over; tooth counts are the manual's RXV figures (12, 13, 15, 19, 21)
+  // rough: gears are drawn fixed to the shaft, with no dogs, bushes or selector grooves
+  sketch core on yz(-38) { c = circle(d: 20) }
+  shaft = extrude(core, 76)
+  sketch right on yz(-140) { c = circle(d: 25) }
+  right_end = extrude(right, 102)
+  sketch left on yz(38) { c = circle(d: 17) }
+  left_end = extrude(left, 14)
+  sketch g1_plan on yz(24.5) { g = gear(12, module: 2.6160, arcs: true) }
+  gear_1 = extrude(g1_plan, 11)
+  sketch g2_plan on yz(10.5) { g = gear(13, module: 2.9602, arcs: true) }
+  gear_2 = extrude(g2_plan, 11)
+  sketch g3_plan on yz(-3.5) { g = gear(15, module: 2.9602, arcs: true) }
+  gear_3 = extrude(g3_plan, 11)
+  sketch g4_plan on yz(-17.5) { g = gear(19, module: 2.6160, arcs: true) }
+  gear_4 = extrude(g4_plan, 11)
+  sketch g5_plan on yz(-31.5) { g = gear(21, module: 2.6160, arcs: true) }
+  gear_5 = extrude(g5_plan, 11)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

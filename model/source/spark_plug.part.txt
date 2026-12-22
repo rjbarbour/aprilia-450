@@ -1,0 +1,10 @@
+partdown 2
+part "Spark plug" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#d8d8d4"
+  bought
+  designation "NGK CR8EB"
+  sketch half on xz { profile = polygon([[0, -17], [4.9, -17], [4.9, 0], [8, 0], [8, 12], [5, 14], [5, 40], [3, 44], [0, 44]]) }
+  plug = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

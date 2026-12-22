@@ -1,0 +1,17 @@
+partdown 2
+part "Valve cover" {
+  material "AZ91 magnesium" (density: 0.00181 g/mm3)
+  color "#6d7279"
+  made by cast then machine then coat as "Die casting"
+  param top: length = 98.65 in 90..110 "Head top face"
+  param height: length = 38 in 30..45 "Height"
+  sketch plan on xy(top) {
+    outline = rect(116, 126, center: [0, -7], corner: 10) + rect(27, 69, center: [67.8, -44.5], corner: 4)
+  }
+  lid = extrude(plan, height)
+  crown = chamfer(edges(lid.end, lid.sides), 2)
+  hollow = shell(open: lid.start, wall: 3)
+  frame plug_top = place(origin: [0, 0, top + height], z: [0, 0, 1], x: [1, 0, 0])
+  plug_hole = hole(plug_top, at: [0, 0], d: 24)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
