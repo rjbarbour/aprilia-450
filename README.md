@@ -89,8 +89,8 @@ Hexagon Metrology and Cardiff Racing published the SXV 550 engine scan that the 
 
 ## Contributing
 
-Work is tracked in the [issues](https://github.com/rjbarbour/aprilia-450/issues): one issue, one branch, one pull request. To report an error in the reference data or the model, open an issue and cite the source that disagrees. The owner has not yet said whether he accepts outside pull requests.
+Fork it, change it, and open a pull request. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what a pull request must show and what will be declined. Work is tracked in the [issues](https://github.com/rjbarbour/aprilia-450/issues): one issue, one branch, one pull request. To report an error in the reference data or the model, open an issue and cite the source that disagrees.
 
 ## Licence
 
-No licence has been chosen. The repository is public, but until the owner adds a licence file nothing here grants permission to reuse it.
+No licence has been chosen; issue #46 holds the options. The repository is public, but until the owner adds a licence file nothing here grants permission to reuse it.
