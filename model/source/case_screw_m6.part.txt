@@ -1,0 +1,12 @@
+partdown 2
+part "Case joint screw M6" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Socket head cap screw M6 x {length} with captive washer, class 10.9"
+  param length: length = 75 in 60..90 "Length under the washer"
+  // rough: the tightening torque is not set; the original's figure has not been read from the manual
+  sketch half on xz { profile = polygon([[0, 1.6 - length], [3, 1.6 - length], [3, 0], [6, 0], [6, 1.6], [5, 1.6], [5, 7.6], [0, 7.6]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

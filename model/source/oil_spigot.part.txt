@@ -1,11 +1,12 @@
 partdown 2
-part "Oil feed union" {
+part "Oil hose union, straight" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#c9a23a"
   bought
-  designation "Straight hose union M14 x 1.5, long neck, 12 mm hose tail, with bonded seal"
-  // why: long neck, so that the hexagon stands outside the recessed seat where a spanner reaches it
-  sketch half on xz { profile = polygon([[4, -10], [6.1, -10], [6.1, 0], [8.5, 0], [8.5, 2], [7.5, 2], [7.5, 22], [10.5, 22], [10.5, 28], [6, 28], [6, 50], [4, 50]]) }
+  designation "Straight hose union M14 x 1.5, neck {reach}, 12 mm hose tail, with bonded seal"
+  param reach: length = 22 in 16..40 "Seat to hexagon"
+  // why: long neck, so that the hexagon stands outside the recessed seat where a spanner is meant to reach it. The feed and return unions sit 21 mm apart, so the return has a longer neck and the two hexagons do not stand side by side
+  sketch half on xz { profile = polygon([[4, -10], [6.1, -10], [6.1, 0], [8.5, 0], [8.5, 2], [7.5, 2], [7.5, reach], [10.5, reach], [10.5, reach + 6], [6, reach + 6], [6, reach + 28], [4, reach + 28]]) }
   neck = revolve(half, axis: y)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

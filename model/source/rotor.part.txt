@@ -5,7 +5,8 @@ part "Alternator rotor" {
   bought
   designation "Permanent-magnet flywheel rotor, 350 W class, taper bore"
   // why: the flywheel mass sets how fast the engine gains and loses speed; kept small here
-  sketch half on xy { profile = polygon([[0, 12], [6, 12], [6, 50], [38, 50], [38, 56], [0, 56], [0, 22]]) }
+  // why: the bore follows the crank's taper (13 to 10 mm radius over 38 mm), drawn 0.01 mm clear. It was a plain 24 mm bore, which cut 0.05 mm into the taper
+  sketch half on xy { profile = polygon([[0, 12.063], [6, 11.589], [6, 50], [38, 50], [38, 56], [0, 56], [0, 22]]) }
   rotor = revolve(half, axis: x)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

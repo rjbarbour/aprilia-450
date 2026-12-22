@@ -5,6 +5,7 @@ assembly "Timing drive" {
   let lay_z = 77.1964
   frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_bearing = place(origin: [71, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame lay_circlip_seat = place(origin: [73.55, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
   frame right_lay_bearing = place(origin: [-101.5, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
   frame chain_front = place(origin: [-82, lay_y, lay_z], z: [1, 0, 0], x: [0, -0.7869, 0.6171])
   frame chain_rear = place(origin: [82, lay_y, lay_z], z: [1, 0, 0], x: [0, 0.4862, 0.8738])
@@ -16,6 +17,8 @@ assembly "Timing drive" {
   joint lay_sprocket_left_on = fixed(lay_shaft.axis, lay_sprocket_left.axis, same_way: true)
   use lay_bearing_left = part("bearing.part", bore: 12, outer: 21, width: 5)
   joint lay_bearing_left_in = fixed(lay_bearing, lay_bearing_left.base, same_way: true)
+  use lay_circlip = part("circlip.part", bore: 21)
+  joint lay_circlip_in = fixed(lay_circlip_seat, lay_circlip.base, same_way: true)
   use lay_bearing_right = part("bearing.part", bore: 15, outer: 32, width: 9)
   joint lay_bearing_right_in = fixed(right_lay_bearing, lay_bearing_right.base, same_way: true)
   use front_chain = part("cam_chain.part")

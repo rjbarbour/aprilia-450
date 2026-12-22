@@ -1,0 +1,11 @@
+partdown 2
+part "Oilway plug M10 x 1" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Screw plug M10 x 1 with collar and hexagon socket, DIN 908, with a 10 x 14 x 1 sealing washer and thread-locker"
+  // why: closes the outer end of a drilling that has to be made from outside. It is meant to hold oil pressure only with its washer seated and its thread locked (not tested)
+  sketch half on xz { profile = polygon([[0, -8], [4.95, -8], [4.95, 0], [7, 0], [7, 3.5], [0, 3.5]]) }
+  plug = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

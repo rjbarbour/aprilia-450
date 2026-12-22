@@ -1,0 +1,13 @@
+partdown 2
+part "Internal circlip" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#3a3d42"
+  bought
+  designation "Internal circlip DIN 472, {bore} x 1"
+  param bore: length = 21 in 10..60 "Bore that it fits"
+  // why: springs out into a groove 1 mm deeper than the bore, and so stops the bearing's outer ring leaving the way it went in
+  // rough: the lugs and their plier holes are not drawn
+  sketch plan on xy { ring = circle(d: bore + 0.96) - circle(d: bore - 3) - rect(3, 6, center: [0, bore / 2 - 1]) }
+  ring = extrude(plan, 1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
