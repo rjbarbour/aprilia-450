@@ -63,7 +63,7 @@ def sub(inst, fname, title, note=None, frames=()):
 c = sub('crank_train', 'crank_train', 'Crank train',
         'spin is crank angle and drives everything else; the crankpin is straight up at 0. Front piston is at top dead centre at 49.9 deg, rear at 332.9 deg',
         ('crank_axis', 'front_deck', 'rear_deck', 'left_main_shell', 'right_main_shell'))
-c.use('crank', 'crank')
+c.use('crank', 'crank', feed_x=OIL['feed_x'])   # the journal oil hole follows the case feeds: one definition, in cases.py
 c.a('  joint spin = revolute(crank_axis, crank.axis, same_way: true, at: 0 deg)')
 c.use('main_shell_left', 'main_shell', groove_at=OIL['feed_x'] - 47, feed_turn='%s deg' % OIL['feed_turn']); c.fix('main_shell_left_in', 'left_main_shell', 'main_shell_left.base')
 c.use('main_shell_right', 'main_shell', groove_at=47 - OIL['feed_x'], feed_turn='%s deg' % OIL['feed_turn']); c.fix('main_shell_right_in', 'right_main_shell', 'main_shell_right.base')

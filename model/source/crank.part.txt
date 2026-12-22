@@ -11,7 +11,7 @@ part "Crankshaft" {
   param cw_r: length = 57 in 50..60 "Counterweight radius"
   param web_t: length = 13.9 in 10..16 "Web thickness"
   param rev_limit: ratio = 9000 in 6000..13000 "Rev ceiling (rpm)"
-  param feed_x: length = 43 in 38..52 "Oil hole in each main journal, from the centre plane"
+  param feed_x: length = 43 in 38..52 "Oil hole in each main journal, from the centre plane (set by the assembly from the case feeds)"
   param feed_rise: length = 8.5 in 0..10 "Cross hole in the pin, above the pin's centre"
   let throw = stroke / 2
   let web_in = 20.6
