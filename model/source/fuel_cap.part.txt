@@ -1,0 +1,20 @@
+partdown 2
+part "Injector fuel cap" {
+  material "6061-T6"
+  color "#b08d3c"
+  made by turn then mill then coat
+  or bought
+  designation "Fuel rail cap for one top-feed injector, 14 mm bore, 8 mm hose tail, one M5 fixing"
+  // why: fits over the injector's upper O-ring, feeds it fuel and, screwed to the post on the throttle body, is meant to hold the injector in its pocket against the fuel pressure (not tested). Own axes as the injector: origin on the injector's seat, Z up the injector, connector toward +X
+  // rough: the fuel hose and its clips are not drawn; each cylinder has its own cap, joined by hose to one supply
+  sketch cup_plan on xy(29) { cup = circle(d: 20) }
+  cup = extrude(cup_plan, 17)
+  sketch ear_plan on xy(31) { ear = slot(from: [0, 0], to: [-17, 0], width: 12) }
+  ear = extrude(ear_plan, 5)
+  hose_tail = tube(along: [[0, 0, 45], [0, 0, 62]], d: 8)
+  injector_bore = cut(along: [[0, 0, 28], [0, 0, 41]], d: 14.2)
+  fuel_way = cut(along: [[0, 0, 40], [0, 0, 63]], d: 4)
+  screw_hole = cut(along: [[-17, 0, 30], [-17, 0, 37]], d: 5.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [-17, 0, 36], z: [0, 0, 1], x: [1, 0, 0])
+}

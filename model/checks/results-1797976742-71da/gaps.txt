@@ -1,0 +1,29 @@
+Gaps from front.fuel_cap
+GAP to rear.throttle (body 2): 13.771 mm at [-9.08, -41.04, 271.25] mm
+GAP to rear.injector (body 1): 25.89 mm at [-8.4, -41.98, 272.61] mm
+GAP to rear.fuel_cap (body 0): 27.455 mm at [-9.39, -45.5, 276.32] mm
+GAP to rear.head (body 3): 57.732 mm at [-14.23, -36.31, 271.68] mm
+GAP to front.head (body 4): 70.325 mm at [-32.49, -45.63, 264.48] mm
+Gaps from rear.fuel_cap
+GAP to front.throttle (body 1): 13.771 mm at [9.08, -67.28, 265.96] mm
+GAP to front.injector (body 0): 25.89 mm at [8.4, -66.94, 267.58] mm
+GAP to front.head (body 2): 57.732 mm at [14.23, -71.81, 264.53] mm
+GAP to rear.head (body 3): 70.325 mm at [32.49, -60.43, 261.49] mm
+Gaps from front.throttle
+GAP to rear.throttle (body 0): 9.139 mm at [-4.39, -54.15, 262.23] mm
+GAP to rear.injector (body 1): 23.996 mm at [-5.05, -52.15, 263.95] mm
+Gaps from lube.oil_filter
+GAP to starting.starter (body 0): 10.244 mm at [38.56, -102.87, -65.89] mm
+GAP to covers.left_cover (body 2): 36.744 mm at [58.92, -90.44, -79.22] mm
+GAP to lube.return_union (body 1): 37.133 mm at [19.62, -85.92, -84.06] mm
+Gaps from lube.pressure_plug
+GAP to lube.main_feed_plug (body 0): 2.316 mm at [-49.13, -71.54, -65.42] mm
+GAP to lube.feed_union (body 1): 7.768 mm at [-52.56, -63.71, -69.6] mm
+Gaps from lube.relief_valve
+GAP to crank_train.timing_gear (body 0): 15.932 mm at [-71, -14.12, -47.32] mm
+GAP to crank_train.primary_pinion (body 1): 21.033 mm at [-71, -14.12, -47.32] mm
+GAP to covers.right_cover (body 3): 22.008 mm at [-84, -23.83, -60.91] mm
+GAP to lube.oil_pump_gear (body 2): 25.326 mm at [-71, -9.22, -55.82] mm
+Gaps from lube.breather_union
+GAP to rear.head (body 0): 84.541 mm at [-45.34, 203.8, 90.49] mm
+GAP to rear.barrel (body 1): 91.348 mm at [-44.52, 196.95, 75.87] mm

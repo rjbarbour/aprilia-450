@@ -1,22 +1,42 @@
 import math, sys
 # Generator for the two crankcase halves. Run first:  python3 gen/cases.py [project folder]
 P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project/'
-# Pressure gallery across the joint, in y and z. It lies 7.1 mm inside the front lower face.
-# why: moved 6 mm up that face from (-52, -66), so that the plugged entry of the pump's pressure drilling stands clear of the feed union's recess
-GY, GZ = -56.09, -61.61
+# Two galleries run across the joint, 7.1 mm inside the front lower face. That face runs from (-30, -100) up to (-72, -55).
+# The clean gallery (G) carries filtered oil to both main bearings; the dirty gallery (D) carries the pump's delivery to the filter.
+# why: the filter stands on the left half, where the lower face is free, and the pump is in the right half, so the pump's oil has to cross the joint to reach it and the filtered oil has to cross back to the right main bearing
+FU = (-42 / 61.5549, 45 / 61.5549); NI = (45 / 61.5549, 42 / 61.5549)   # up the face; into the case
+def on_face(t, depth): return (-30 + t * FU[0] + depth * NI[0], -100 + t * FU[1] + depth * NI[1])
+GY, GZ = [round(v, 2) for v in on_face(54.5, 7.1)]
+DY, DZ = [round(v, 2) for v in on_face(44, 7.1)]
+FEED_X = 43          # both main bearing feeds where they enter the bearings, and the hole in each crank journal
+TX = 39              # the filter tower's axis: its 40 mm cap has to clear the alternator chest, which starts at x = 60
+PX = -54             # the pump's pressure drilling
 GA = math.degrees(math.atan2(GZ, GY)); GR = math.hypot(GY, GZ)
 def on_feed(r): return '%.2f, %.2f' % (r * GY / GR, r * GZ / GR)
 ISLAND = 'circle(r: 9, center: [%s, %s])' % (GY, GZ)
 STRIP = 'rect(44, 12, center: [%s], turn: %.1f deg)' % (on_feed(72.56), GA)
 RIB = 'rect(31, 12, center: [%s], turn: %.3f deg)' % (on_feed(42.5), GA)
-# The pump's pressure drilling runs at x = -52 from the pump pocket to the gallery, and on out through a boss on the front face, where it is drilled from and plugged
-PX, PY0, PZ0 = -52, 30, -46
-_d = math.hypot(GY - PY0, GZ - PZ0); PU = ((GY - PY0) / _d, (GZ - PZ0) / _d)
-def on_pressure(t): return '%s, %.2f, %.2f' % (PX, GY + t * PU[0], GZ + t * PU[1])
-PSTRIP_C = '%.2f, %.2f' % ((GY + PY0) / 2 - 2 * PU[0], (GZ + PZ0) / 2 - 2 * PU[1]); PSTRIP_A = math.degrees(math.atan2(-PU[1], -PU[0]))
+DISLAND = 'circle(r: 8, center: [%s, %s])' % (DY, DZ)
+FACE_R = GR + 7.1 / (-(GY * NI[0] + GZ * NI[1]) / GR)       # where the feed line through G meets the lower face
+FY, FZ = FACE_R * GY / GR, FACE_R * GZ / GR                    # foot of the filter tower, and of the right main feed's boss
+NO = '%.5f, %.5f' % (-NI[0], -NI[1])
+def out_from_foot(h): return '%.2f, %.2f' % (FY - h * NI[0], FZ - h * NI[1])
+DFY, DFZ = on_face(44, 0)                                       # where the filter's inlet port leaves the floor of the tower
+FILTER_ISLAND = 'circle(r: 21, center: [%.2f, %.2f])' % (FY, FZ)
+# The pump's pressure drilling runs at x = PX from the pump pocket to the dirty gallery, and on out through a boss on the front face, where it is drilled from and plugged
+PY0, PZ0 = 30, -46
+_d = math.hypot(DY - PY0, DZ - PZ0); PU = ((DY - PY0) / _d, (DZ - PZ0) / _d)
+def on_pressure(t): return '%s, %.2f, %.2f' % (PX, DY + t * PU[0], DZ + t * PU[1])
+PSTRIP_C = '%.2f, %.2f' % ((DY + PY0) / 2 - 2 * PU[0], (DZ + PZ0) / 2 - 2 * PU[1]); PSTRIP_A = math.degrees(math.atan2(-PU[1], -PU[0]))
+# Relief valve: screwed into the pressure drilling from the clutch chest floor, 50 mm from the pump along the drilling
+RVY, RVZ = PY0 + 50 * PU[0], PZ0 + 50 * PU[1]
+# Breather: on the sloping face behind the gearbox, right half. That face runs from (178, 88) to (228, 56)
+BN = (32 / 59.3633, 50 / 59.3633); BY, BZ = 204, 88 - 26 * 32 / 50; BX = -46
+def on_breather(h): return '%s, %.2f, %.2f' % (BX, BY + h * BN[0], BZ + h * BN[1])
 # Joint screws: y, z, thread size, and the x of the face that the head seats on (65 alternator chest floor, 60 outer face, 54.6 swingarm pivot face).
+# why: the third screw stands at (-66, -40), moved from (-62, -44), to leave metal beside the main bearing feed, which now passes there
 # Placed where a 7 mm column of metal runs through both halves clear of every chamber, bore and drilling (gen/landmap.py, gen/landpick.py). The original engine has fifteen: seven M7 and eight M6
-SCREWS = [(-108, 20, 6, 65), (-84, -12, 7, 65), (-62, -44, 7, 65), (-33, -66, 7, 65), (8, -93, 6, 60), (58, -88, 7, 60), (106, -88, 6, 60), (148, -85, 6, 60),
+SCREWS = [(-108, 20, 6, 65), (-84, -12, 7, 65), (-66, -40, 7, 65), (-33, -66, 7, 65), (8, -93, 6, 60), (58, -88, 7, 60), (106, -88, 6, 60), (148, -85, 6, 60),
           (201, -50, 6, 60), (212, 12, 6, 54.6), (204, 60, 6, 54.6), (180, 76, 6, 60), (131, 81.3, 6, 60), (87, 55, 7, 65), (60, -35, 7, 65), (-23, 112, 7, 65)]
 SCREW_ISLANDS = ''.join(' - circle(r: 7.5, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
 def left_screws():
@@ -99,7 +119,7 @@ part "Crankcase, left half" {
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil gallery and the main bearing feed, the lay shaft, the starter, the idler, the oil filter seat, the guard screws and the rear mount
-  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 26, center: [-62, -75]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
+  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+DISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - '''+FILTER_ISLAND+''' - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
   face_core = cut(face_core_plan, depth: 55)
   // why: the front bore stops 33 mm into this half, so the metal behind it is cored from the alternator chest, leaving 5 mm round the bore, the deck flange and the stud bosses
   sketch blind_plan on yz(65) { pocket = rect(42, 64, center: [-63.49, 53.46], turn: 139.9 deg, corner: 6) }
@@ -156,15 +176,20 @@ part "Crankcase, left half" {
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
 '''+left_screws()+'''
-  // Oil: pressure gallery across the joint, a feed up to the main bearing
-  // rough: the main bearing feeds are drawn without the entry they would be drilled from, and the filter's ports are not drawn
-  gallery = cut(along: [[-1, '''+str(GY)+''', '''+str(GZ)+'''], [58, '''+str(GY)+''', '''+str(GZ)+''']], d: 8)
-  main_feed = cut(along: [[43, '''+str(GY)+''', '''+str(GZ)+'''], [43, 0, 0]], d: 5)
-
-  // Breather outlet on the flat top behind the rear cylinder
-  // rough: the breather path from the crank chamber, and its oil separator, are not drawn
-  breather = cut(along: [[20, 150, 89], [20, 150, 70]], d: 10)
-  frame breather_seat = place(origin: [20, 150, 88], z: [0, 0, 1], x: [1, 0, 0])
+  // why: the oil filter stands in a tower cast on the front lower face, closed by a screwed cap, with its top below the starter and its lowest point above the sump floor. Oil from the pump arrives in the dirty gallery and rises through the inlet port into the tower, round the outside of the element; filtered oil leaves down the middle, through the raised seat, into the clean gallery and on up the same drilling to the left main bearing. The clean gallery carries the rest across the joint to the right main bearing
+  // rough: where the two galleries cross the joint they are sealed only by the joint sealant; hollow dowels or O-rings there are not drawn. The element's end seals, its spring and the cap's O-ring are not drawn. No bypass valve is drawn
+  filter_tower = tube(along: [['''+str(TX)+''', '''+out_from_foot(-4)+'''], ['''+str(TX)+''', '''+out_from_foot(30)+''']], d: 40)
+  filter_bore = cut(along: [['''+str(TX)+''', '''+out_from_foot(0)+'''], ['''+str(TX)+''', '''+out_from_foot(31)+''']], d: 32)
+  filter_mouth = cut(along: [['''+str(TX)+''', '''+out_from_foot(20)+'''], ['''+str(TX)+''', '''+out_from_foot(31)+''']], d: 34.6)
+  filter_seat_boss = tube(along: [['''+str(TX)+''', '''+out_from_foot(-1)+'''], ['''+str(TX)+''', '''+out_from_foot(4)+''']], d: 14)
+  gallery = cut(along: [[-1, '''+str(GY)+''', '''+str(GZ)+'''], ['''+str(TX + 5)+''', '''+str(GY)+''', '''+str(GZ)+''']], d: 8)
+  dirty_gallery = cut(along: [[-1, '''+str(DY)+''', '''+str(DZ)+'''], ['''+str(TX + 3)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)
+  // why: one drilling, made down the middle of the open tower, is the filter's outlet and the left main bearing's feed, so it needs no plug. It slants 4 mm outward on its way, to reach the bearing at its oil groove
+  main_feed = cut(along: [['''+str(TX)+''', '''+on_feed(FACE_R + 5)+'''], ['''+'%.2f' % (TX + (FEED_X - TX) * (FACE_R + 5) / (FACE_R + 5 - 20.5))+''', 0, 0]], d: 5)
+  filter_inlet = cut(along: [['''+str(TX)+''', '''+'%.2f, %.2f' % (DFY - NI[0], DFZ - NI[1])+'''], ['''+str(TX)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)
+  // why: a passage across the joint face, above the gearbox oil level (assumed), lets the crank chamber breathe into the gearbox, whose top carries the breather outlet. Without it the crank chamber had no vent
+  sketch vent_plan on yz(8) { v = rect(14, 8, center: [61, 20], corner: 2) }
+  crank_vent = cut(vent_plan, depth: 8)
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -184,7 +209,7 @@ part "Crankcase, left half" {
   frame idler_b = place(origin: [67, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
   frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
-  frame filter_seat = place(origin: [28, -57.2, -70.9], z: [0, -0.731, -0.682], x: [1, 0, 0])
+  frame filter_seat = place(origin: ['''+str(TX)+''', '''+out_from_foot(0)+'''], z: [0, '''+NO+'''], x: [1, 0, 0])
   frame top_mount = place(origin: [0, top_y, top_z], z: [1, 0, 0], x: [0, 1, 0])
   frame pivot = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
   frame rear_mount = place(origin: [0, rear_y, rear_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -212,8 +237,9 @@ part "Crankcase, right half" {
     lug = polygon([[-32.39, 137.9], [-4.94, 143.4], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
   }
   top_lug = extrude(lug_plan, 10.6, down: true)
-  // Boss on the front lower face for the plugged entry of the pump's pressure drilling
+  // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
   pressure_boss = tube(along: [['''+on_pressure(0)+'''], ['''+on_pressure(17)+''']], d: 18)
+  main_feed_boss = tube(along: [[-'''+str(FEED_X)+''', '''+str(GY)+''', '''+str(GZ)+'''], [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+''']], d: 13)
 
 '''+frames()+'''
   sketch chamber_plan on yz { chamber = circle(r: 61) + rect(44, 26, center: [8, -61]) }
@@ -222,13 +248,13 @@ part "Crankcase, right half" {
   gearbox = cut(box_plan, depth: 38)
 
   // why: the side walls are cored to about 5 mm, as in the left half. Bosses stay round the main bearing, the oil pump, both gearbox bearings and the oil drillings
-  sketch chamber_core_plan on yz(-35) { ring = circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) }
+  sketch chamber_core_plan on yz(-35) { ring = circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 9.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
   chamber_core = cut(chamber_core_plan, depth: 25)
   sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 25, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
-  sketch face_core_plan on yz { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 16, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66])'''+SCREW_ISLANDS+''', -3), 3) }
+  sketch face_core_plan on yz { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+DISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 16, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66])'''+SCREW_ISLANDS+''', -3), 3) }
   face_core = cut(face_core_plan, depth: 55)
   // why: the rear bore stops 33 mm into this half, so the metal behind it is cored from the clutch chest, leaving 5 mm round the bore, the deck flange and the stud bosses
   sketch blind_plan on yz(-38) { pocket = rect(42, 64, center: [37.81, 73.89], turn: 62.9 deg, corner: 6) }
@@ -265,15 +291,31 @@ part "Crankcase, right half" {
   top_bore = cut(along: [[-67, top_y, top_z], [-80, top_y, top_z]], d: 10.6)
 
   // Oil: the pump sits in this wall. Scavenge from the well under the crank; feed from the tank; pressure to the gallery
-  // rough: the porting at the pump and at the filter is drawn in outline only, and the main bearing feed is drawn without the entry it would be drilled from
+  // rough: the porting at the pump is drawn in outline only
   pump_pocket = cut(along: [[-66, pump_y, pump_z], [-40, pump_y, pump_z]], d: 46.1)
   scavenge = cut(along: [[-20, 22, -68], [-46, pump_y, pump_z]], d: 9)
-  gallery = cut(along: [[1, '''+str(GY)+''', '''+str(GZ)+'''], [-55, '''+str(GY)+''', '''+str(GZ)+''']], d: 8)
-  main_feed = cut(along: [[-43, '''+str(GY)+''', '''+str(GZ)+'''], [-43, 0, 0]], d: 5)
-  // why: this drilling can only be made from the front face, so it is drawn right through a boss there and closed by a screwed plug with a seal. The plug is meant to keep the gallery shut; it should be thread-locked, because a plug that backs out would empty the gallery onto the road (assumed, not tested)
-  pressure = cut(along: [[-52, 30, -46], ['''+on_pressure(18)+''']], d: 6)
+  // why: the clean gallery brings filtered oil across the joint from the left half; the dirty gallery takes the pump's delivery the other way, to the filter
+  gallery = cut(along: [[1, '''+str(GY)+''', '''+str(GZ)+'''], [-'''+str(FEED_X + 4)+''', '''+str(GY)+''', '''+str(GZ)+''']], d: 8)
+  dirty_gallery = cut(along: [[1, '''+str(DY)+''', '''+str(DZ)+'''], ['''+str(PX - 2.5)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)
+  // why: the right main bearing's feed is drilled from a boss on the front lower face, through the clean gallery to the bearing, and its outer end is closed by a screwed plug, as the pressure drilling's is. The plug is meant to keep the gallery shut; it should be thread-locked (assumed, not tested)
+  main_feed = cut(along: [[-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 7.5)+'''], [-'''+str(FEED_X)+''', 0, 0]], d: 5)
+  frame main_plug_seat = place(origin: [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+'''], z: [0, '''+'%.5f, %.5f' % (GY / GR, GZ / GR)+'''], x: [1, 0, 0])
+  main_plug_tap = hole(main_plug_seat, at: [0, 0], thread: "M8x1", depth: 7.5, thread_depth: 7)
+  // why: this drilling can only be made from the front face, so it is drawn right through a boss there and closed by a screwed plug with a seal. The plug is a flush taper plug, so that it stands clear of the right main feed's plug beside it. It is meant to keep the drilling shut with sealant on its thread; a plug that backs out would empty the pump's delivery onto the road (assumed, not tested)
+  pressure = cut(along: [['''+str(PX)+''', 30, -46], ['''+on_pressure(18)+''']], d: 6)
   frame pressure_plug_seat = place(origin: ['''+on_pressure(17)+'''], z: [0, '''+'%.5f, %.5f' % PU+'''], x: [1, 0, 0])
   pressure_tap = hole(pressure_plug_seat, at: [0, 0], thread: "M10x1", depth: 9, thread_depth: 8)
+  // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and spills into the chest when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
+  // rough: the opening pressure, 500 kPa, is assumed; the valve is a bought cartridge and its seat in the case is drawn as a plain tapped hole
+  frame relief_seat = place(origin: [-65, '''+'%.2f, %.2f' % (RVY, RVZ)+'''], z: [-1, 0, 0], x: [0, 1, 0])
+  relief_tap = hole(relief_seat, at: [0, 0], thread: "M12x1", depth: 10, thread_depth: 8)
+  // why: the breather outlet stands on the sloping face behind the gearbox, in this half, more than 80 mm from the rear exhaust port, with its hose tail pointing up and back, away from the pipe. The first outlet stood on the flat top under that port
+  // rough: an oil separator is not drawn, and the room for the hose under the frame is unchecked
+  breather_thread = cut(along: [['''+on_breather(1)+'''], ['''+on_breather(-13)+''']], d: 12.5)
+  breather = cut(along: [['''+on_breather(-12)+'''], ['''+on_breather(-33)+''']], d: 9)
+  frame breather_seat = place(origin: ['''+on_breather(0)+'''], z: [0, '''+'%.5f, %.5f' % BN+'''], x: [1, 0, 0])
+  sketch vent_plan on yz { v = rect(14, 8, center: [61, 20], corner: 2) }
+  crank_vent = cut(vent_plan, depth: 8)
   // why: the feed from the tank enters at a recessed seat on the front face beside the return union, above the sump floor, which is meant to keep it clear of a strike from below (not tested); a 7 mm drilling runs back under the pump, 3 mm below its pocket and 3 mm above the floor, and a short riser feeds the pump. A straight union is used so that the hose leaves forward, clear of the clutch chest
   feed_seat = cut(along: [[-47, -80, -86], [-47, -32, -86]], d: 22)
   feed_thread = cut(along: [[-47, -33, -86], [-47, -20, -86]], d: 12.5)
@@ -299,4 +341,5 @@ part "Crankcase, right half" {
 open(P+'case_right.part.txt','w').write(right)
 import json
 json.dump(SCREWS, open('/home/claude/gen/screws.json', 'w'))
+json.dump({'feed_turn': round(GA, 3), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open('/home/claude/gen/oil.json', 'w'))
 print('ok')

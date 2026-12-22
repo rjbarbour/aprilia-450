@@ -1,0 +1,1 @@
+6.5 s: marks say "Power, calculated from an assumed 1.2 MP: 31.4 kW", "Front piston inertia: 5.96 kN", "Rear piston inertia: 5.96 kN"

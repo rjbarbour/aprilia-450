@@ -1,0 +1,5 @@
+CHECK min_wall >= 3 mm: FAILS. It is 2 mm. It is thinnest near [-58, -43, -86] mm.
+CHECK min_wall >= 3 mm: FAILS. It is 2.4 mm. It is thinnest near [74.6, -5.1, 75.9] mm.
+CHECK min_wall >= 2 mm, for the assembly's crank_train.front_cap and 1 like it: FAILS. It is 1.162 mm. It is thinnest near [0, -17, -9.7] mm.
+CHECK min_wall >= 2 mm, for the assembly's crank_train.front_rod and 1 like it: FAILS. It is 1.503 mm. It is thinnest near [-0.1, -20.5, 0] mm.
+CHECK min_wall >= 2 mm: passes. It is 2.515 mm. It is thinnest near [-21.7, -0.1, 7.9] mm.

@@ -15,12 +15,12 @@ part "Connecting rod" {
 
   // why: split big end, because the crankshaft is one piece
   sketch side on yz {
-    blank = circle(r: big_d / 2 + 6.5) + circle(r: small_d / 2 + 5.5, center: [0, length]) + slot(from: [0, 20], to: [0, length - 6], width: 24, end_width: 17) + rect(2 * bolt_y + 13, 22, center: [0, 1], corner: 3)
+    blank = circle(r: big_d / 2 + 6.5) + circle(r: small_d / 2 + 5.5, center: [0, length]) + slot(from: [0, 20], to: [0, length - 6], width: 24, end_width: 17) + rect(2 * bolt_y + 13, 28, center: [0, 4], corner: 5)
   }
   body = extrude(side, width, both: true)
   big_bore = cut(along: [[-20, 0, 0], [20, 0, 0]], d: big_d)
   // why: the pin turns in the small end, so the bore is larger than the pin by a running clearance. 0.02 mm is assumed for a 17 mm coated pin in a steel rod; confirm it with the pin and rod makers. The pin is drawn 0.01 under its nominal size
-  // rough: oil reaches the small end by splash only; no oil hole is drawn, and whether one is needed is not decided
+  // why: the small end is oiled by splash and by the oil thrown off the crankpin, through a hole in its top
   small_bore = cut(along: [[-20, 0, length], [20, 0, length]], d: small_d - 0.01 + small_clear)
   // I-section shank
   sketch pocket_plan on yz(width / 2) {
@@ -30,8 +30,13 @@ part "Connecting rod" {
   pocket_back = mirror(pocket, across: yz)
   frame bolt_a = place(origin: [0, bolt_y, -10], z: [0, 0, -1], x: [1, 0, 0])
   frame bolt_b = place(origin: [0, -bolt_y, -10], z: [0, 0, -1], x: [1, 0, 0])
-  bolt_holes = hole(bolt_a, at: [0, 0], d: 8.1, depth: 30)
-  bolt_holes_b = hole(bolt_b, at: [0, 0], d: 8.1, depth: 30)
+  // why: each bolt screws into the rod half, which is tapped M8 x 1 from 4 mm above the joint to the top of the shoulder, 14 mm of thread. Below the thread the hole is reamed 8.0 through the cap and 4 mm into the rod, and the bolt's ground shank fits it, which is meant to locate the cap sideways (not tested). The first draft had plain clearance holes in both halves and nothing for the bolt to screw into
+  // rough: the bolt stretch or torque-and-angle figure comes from the bolt maker; the fit of shank and hole is not toleranced here
+  bolt_ream_a = hole(bolt_a, at: [0, 0], d: 8, depth: 14)
+  bolt_ream_b = hole(bolt_b, at: [0, 0], d: 8, depth: 14)
+  bolt_tap_a = hole(bolt_a, at: [0, 0], thread: "M8x1", depth: 28, thread_depth: 28)
+  bolt_tap_b = hole(bolt_b, at: [0, 0], thread: "M8x1", depth: 28, thread_depth: 28)
+  small_oil_hole = cut(along: [[0, 0, length + small_d / 2 + 7], [0, 0, length + small_d / 2 - 1]], d: 3)
   // Flat seats for the bolt heads
   seat_a = cut(along: [[0, bolt_y, -10], [0, bolt_y, -30]], d: 14)
   seat_b = cut(along: [[0, -bolt_y, -10], [0, -bolt_y, -30]], d: 14)

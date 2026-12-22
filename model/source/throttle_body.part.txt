@@ -19,8 +19,15 @@ part "Throttle body" {
   spindle_boss = tube(along: [[-bore / 2 - 9, 0, 38], [bore / 2 + 9, 0, 38]], d: 13)
   injector_boss = tube(along: [[14 * su, -14 * cu, 22], [36 * su, -36 * cu, 44]], d: 20)
   bore_again = cut(along: [[0, 0, 3], [0, 0, 71]], d: bore)
-  injector_pocket = cut(along: [[19 * su, -19 * cu, 27], [37 * su, -37 * cu, 45]], d: 14)
   spray_way = cut(along: [[10 * su, -10 * cu, 18], [20 * su, -20 * cu, 28]], d: 7)
+  // why: a post beside the injector carries the fuel cap's screw, so the cap holds the injector down in its pocket against the fuel pressure. Nothing held the injectors in the first draft
+  // rough: a stand-in for the lug on a bought throttle body; its section is not sized for vibration
+  let pa = 0.70710678
+  let post_x = 36 * su - 17 * plug_side * cu
+  let post_y = -36 * cu - 17 * plug_side * su
+  rail_post = tube(along: [[post_x - 10 * pa * su, post_y + 10 * pa * cu, 44 - 10 * pa], [post_x + 31 * pa * su, post_y - 31 * pa * cu, 44 + 31 * pa]], d: 12)
+  rail_web = tube(along: [[36 * su - 5 * pa * su, -36 * cu + 5 * pa * cu, 44 - 5 * pa], [post_x - 5 * pa * su, post_y + 5 * pa * cu, 44 - 5 * pa]], d: 9)
+  injector_pocket = cut(along: [[19 * su, -19 * cu, 27], [37 * su, -37 * cu, 45]], d: 14)
   spindle = tube(along: [[-bore / 2 - 9, 0, 38], [bore / 2 + 13, 0, 38]], d: 8)
   butterfly = tube(along: [[0, -0.8 * so, 38 - 0.8 * co], [0, 0.8 * so, 38 + 0.8 * co]], d: bore - 0.4)
   // Cable lever on the +X end of the spindle, position sensor on the -X end
@@ -28,6 +35,8 @@ part "Throttle body" {
   lever = extrude(lever_plan, 3)
   sketch sensor_plan on yz(-bore / 2 - 9) { box = rect(28, 24, center: [0, 38], corner: 4) }
   sensor = extrude(sensor_plan, 12, down: true)
+  frame rail_post_top = place(origin: [post_x + 31 * pa * su, post_y - 31 * pa * cu, 44 + 31 * pa], z: [pa * su, -pa * cu, pa], x: [plug_side * cu, plug_side * su, 0])
+  rail_tap = hole(rail_post_top, at: [0, 0], thread: "M5", depth: 11, thread_depth: 10)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame injector_seat = place(origin: [36 * su, -36 * cu, 44], z: [0.70710678 * su, -0.70710678 * cu, 0.70710678], x: [plug_side * cu, plug_side * su, 0])
 }

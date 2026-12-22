@@ -68,5 +68,10 @@ assembly "Rear cylinder" {
   joint throttle_on = fixed(head.inlet_face, throttle.base, same_way: true)
   use injector = part("injector.part")
   joint injector_in = fixed(throttle.injector_seat, injector.seat, same_way: true)
+  use fuel_cap = part("fuel_cap.part")
+  joint fuel_cap_on = fixed(throttle.injector_seat, fuel_cap.seat, same_way: true)
+  use fuel_cap_screw = part("fuel_cap_screw.part")
+  joint fuel_cap_screw_in = fixed(fuel_cap.screw_seat, fuel_cap_screw.seat, same_way: true)
+  fit fuel_cap_screw_thread = threaded(fuel_cap_screw, throttle, pitch: 0.8)
   fit plug_thread = threaded(plug, head, pitch: 1)
 }

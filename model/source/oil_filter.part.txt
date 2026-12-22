@@ -1,12 +1,18 @@
 partdown 2
-part "Oil filter and cover" {
+part "Oil filter cap" {
   material "6061-T6"
   color "#6d7279"
   made by turn then mill
-  // why: a full-flow paper cartridge on the pressure gallery, reached from the front without draining the tank
-  // rough: the ports through its mounting face are not drawn
-  sketch plan on xy { cup = circle(d: 54) }
-  cup = extrude(plan, 52)
-  rim = chamfer(edges(cup.end, cup.sides), 4)
+  // why: a screwed cap closes the filter tower on the left case, so the element is changed from the front without draining the tank. Its own axes start on the tower's floor, Z out along the tower
+  // rough: the O-ring under the flange and the spring that holds the element down are not drawn; the tightening torque is taken from the original's filter cap, 25 N·m (documented for that cap, assumed here)
+  // rough: the M36 x 1.5 thread is drawn as a plain ring at its minor diameter, 34.5, in a 34.6 bore
+  param thread_d: length = 34.5 in 32..40 "Thread ring, drawn at the minor diameter of M36 x 1.5"
+  sketch ring_plan on xy(21) { ring = circle(d: thread_d) - circle(d: 31) }
+  thread_ring = extrude(ring_plan, 9.5)
+  sketch flange_plan on xy(30) { flange = circle(d: 40) }
+  flange = extrude(flange_plan, 5)
+  sketch hex_plan on xy(35) { hex = ngon(6, across: 24) }
+  hexagon = extrude(hex_plan, 6)
+  rim = chamfer(edges(flange.end, flange.sides), 1)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,10 @@
+partdown 2
+part "Fuel cap screw M5 x 14" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Socket head cap screw M5 x 14, class 8.8, with a spring washer"
+  sketch half on xz { profile = polygon([[0, -14], [2.5, -14], [2.5, 0], [4.25, 0], [4.25, 5], [0, 5]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

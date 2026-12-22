@@ -1,0 +1,2 @@
+169 bodies, 37.089 kg
+CHECK no_collisions(sweep: []): passes.

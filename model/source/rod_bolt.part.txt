@@ -3,8 +3,8 @@ part "Rod bolt M8 x 1" {
   material "4340 steel" (density: 0.00785 g/mm3)
   color "#3d4147"
   bought
-  designation "Connecting-rod bolt M8 x 1 x 35, 12-point"
-  sketch half on xz { profile = polygon([[0, 0], [6.3, 0], [6.3, -5], [4, -5], [0, -5]]) + rect(4, 30, center: [2, 15]) }
+  designation "Connecting-rod bolt M8 x 1 x 28, fitted shank 8 h6 for 14 mm under the head, 12-point"
+  sketch half on xz { profile = polygon([[0, 0], [6.3, 0], [6.3, -5], [4, -5], [0, -5]]) + rect(4, 28, center: [2, 14]) }
   bolt = revolve(half, axis: y)
   frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
