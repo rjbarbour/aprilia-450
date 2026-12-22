@@ -1,0 +1,13 @@
+partdown 2
+part "Piston ring" {
+  material "Nitrided steel" (density: 0.0078 g/mm3)
+  color "#4a4e55"
+  bought
+  designation "Piston ring {bore} x {height}"
+  param bore: length = 76 in 74..82 "Bore"
+  param height: length = 0.97 in 0.8..2.5 "Height"
+  param radial: length = 2.9 in 2..3.5 "Radial width"
+  sketch plan on xy { ring = circle(d: bore) - circle(d: bore - 2 * radial) - rect(0.4, 8, center: [0, bore / 2 - 2]) }
+  ring = extrude(plan, height, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

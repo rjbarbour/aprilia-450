@@ -1,0 +1,23 @@
+partdown 2
+assembly "Lubrication" {
+  // Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm
+  let pump_y = 41.95
+  let pump_z = -63.6
+  frame oil_pump_axis = place(origin: [0, pump_y, pump_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame filter_seat = place(origin: [28, -57.2, -70.9], z: [0, -0.731, -0.682], x: [1, 0, 0])
+  frame feed_union_seat = place(origin: [-47, -32, -86], z: [0, -1, 0], x: [1, 0, 0])
+  frame return_union_seat = place(origin: [-26, -32, -86], z: [0, -1, 0], x: [1, 0, 0])
+  frame breather_seat = place(origin: [20, 150, 88], z: [0, 0, 1], x: [1, 0, 0])
+  use oil_pump = part("oil_pump.part")
+  joint oil_pump_in = fixed(oil_pump_axis, oil_pump.axis, same_way: true)
+  use oil_pump_gear = part("oil_pump_gear.part")
+  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)
+  use oil_filter = part("oil_filter.part")
+  joint oil_filter_on = fixed(filter_seat, oil_filter.base, same_way: true)
+  use feed_union = part("oil_spigot.part")
+  joint feed_union_in = fixed(feed_union_seat, feed_union.base, same_way: true)
+  use return_union = part("oil_union.part")
+  joint return_union_in = fixed(return_union_seat, return_union.base, same_way: true)
+  use breather_union = part("oil_union.part")
+  joint breather_union_in = fixed(breather_seat, breather_union.base, same_way: true)
+}

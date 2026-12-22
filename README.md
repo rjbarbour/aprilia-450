@@ -25,5 +25,5 @@ Design work on a replacement or reworked engine for the Aprilia RXV 450. The ori
 ## Boundaries
 
 - Third-party material is referenced, not committed: Aprilia's manuals and parts catalogue, the Hexagon Metrology / Cardiff Racing engine scan and the SXV 450 frame scan.
-- The CAD model is edited in a claude.ai 3D Builds design. Its source is not yet in `model/`.
+- The CAD model is edited in a claude.ai 3D Builds design. `model/` holds a snapshot of its source; see [`model/README.md`](model/README.md).
 - The gearbox is carried over from the original engine. Only its interface is designed here.

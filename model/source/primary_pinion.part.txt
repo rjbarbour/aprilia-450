@@ -1,0 +1,10 @@
+partdown 2
+part "Primary pinion, 22 teeth" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  made by machine then heat_treat then grind
+  // why: 22 to 56 primary reduction, carried over from the original
+  sketch plan on yz { g = gear(22, module: 2.5, arcs: true) - circle(d: 30) }
+  gear_body = extrude(plan, 12)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

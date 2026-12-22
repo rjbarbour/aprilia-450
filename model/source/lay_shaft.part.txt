@@ -1,0 +1,20 @@
+partdown 2
+part "Timing lay shaft" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#7c838b"
+  made by machine then heat_treat then grind
+  // why: the shaft is 12 mm between the cylinders and goes in from the right through both case walls; the left sprocket is a separate part fitted afterwards
+  // The front chain sprocket is cut on the shaft, 19 teeth for 6.35 mm pitch chain
+  // rough: sprocket tooth form is drawn as gear teeth
+  sketch core on yz(-106) { c = circle(d: 12) }
+  shaft = extrude(core, 199)
+  sketch j_right on yz(-106) { c = circle(d: 15) }
+  journal_right = extrude(j_right, 10)
+  sketch seat on yz(-78) { c = circle(d: 20) }
+  gear_seat = extrude(seat, 11)
+  sketch hub_r on yz(-86) { h = circle(d: 30) }
+  hub_front = extrude(hub_r, 8)
+  sketch sp_r on yz(-83.4) { s = gear(19, module: 2.0305) }
+  sprocket_front = extrude(sp_r, 2.8)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

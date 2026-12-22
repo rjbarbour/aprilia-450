@@ -1,0 +1,13 @@
+partdown 2
+part "Water pump gear and shaft" {
+  material "Stainless steel" (density: 0.0079 g/mm3)
+  color "#a9aeb4"
+  made by machine
+  // 44 teeth on the lay shaft drive these 22, as on the original
+  // rough: impeller and seal are not drawn
+  sketch gear_plan on yz(88) { g = gear(22, module: 1, turn: 1.473 deg) }
+  pump_gear = extrude(gear_plan, 5)
+  sketch shaft_plan on yz(88) { s = circle(d: 10) }
+  shaft = extrude(shaft_plan, 14)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

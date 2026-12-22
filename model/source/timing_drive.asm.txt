@@ -1,0 +1,25 @@
+partdown 2
+assembly "Timing drive" {
+  // 25 to 38 tooth gears to the lay shaft, then 19 to 25 tooth chain sprockets to each cam, so the cams turn at half crank speed. lay_turn is tied to the crank in main.asm
+  let lay_y = -15.5655
+  let lay_z = 77.1964
+  frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame lay_bearing = place(origin: [71, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_lay_bearing = place(origin: [-101.5, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame chain_front = place(origin: [-82, lay_y, lay_z], z: [1, 0, 0], x: [0, -0.7869, 0.6171])
+  frame chain_rear = place(origin: [82, lay_y, lay_z], z: [1, 0, 0], x: [0, 0.4862, 0.8738])
+  use lay_shaft = part("lay_shaft.part")
+  joint lay_turn = revolute(lay_axis, lay_shaft.axis, same_way: true, free: true, at: 0 deg)
+  use lay_gear = part("lay_gear.part")
+  joint lay_gear_on = fixed(lay_shaft.axis, lay_gear.axis, same_way: true, offset_a: place(origin: [0, 0, -77], z: [0, 0, 1]))
+  use lay_sprocket_left = part("lay_sprocket_left.part")
+  joint lay_sprocket_left_on = fixed(lay_shaft.axis, lay_sprocket_left.axis, same_way: true)
+  use lay_bearing_left = part("bearing.part", bore: 12, outer: 21, width: 5)
+  joint lay_bearing_left_in = fixed(lay_bearing, lay_bearing_left.base, same_way: true)
+  use lay_bearing_right = part("bearing.part", bore: 15, outer: 32, width: 9)
+  joint lay_bearing_right_in = fixed(right_lay_bearing, lay_bearing_right.base, same_way: true)
+  use front_chain = part("cam_chain.part")
+  joint front_chain_on = fixed(chain_front, front_chain.base, same_way: true)
+  use rear_chain = part("cam_chain.part")
+  joint rear_chain_on = fixed(chain_rear, rear_chain.base, same_way: true)
+}

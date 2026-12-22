@@ -1,0 +1,12 @@
+partdown 2
+part "Oil filter and cover" {
+  material "6061-T6"
+  color "#6d7279"
+  made by turn then mill
+  // why: a full-flow paper cartridge on the pressure gallery, reached from the front without draining the tank
+  // rough: the ports through its mounting face are not drawn
+  sketch plan on xy { cup = circle(d: 54) }
+  cup = extrude(plan, 52)
+  rim = chamfer(edges(cup.end, cup.sides), 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

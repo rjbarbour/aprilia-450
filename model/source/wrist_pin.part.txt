@@ -1,0 +1,12 @@
+partdown 2
+part "Gudgeon pin" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#2f3237"
+  bought
+  designation "Gudgeon pin {d} x {length}, DLC coated"
+  param d: length = 17 in 15..20 "Diameter"
+  param length: length = 44 in 40..66 "Length"
+  sketch plan on yz { tube = circle(d: d - 0.01) - circle(d: d - 7) }
+  pin = extrude(plan, length, both: true)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

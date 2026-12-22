@@ -1,0 +1,15 @@
+partdown 2
+part "Cam cap and rocker post" {
+  material "6061-T6"
+  color "#aeb2b7"
+  made by machine
+  param side: count = 1 in -1..1 "1 or -1"
+  param top: length = 98.65 in 90..110 "Head top face"
+  // why: line-bored with the head; also carries the rocker pin
+  // rough: the two M6 screws are not drawn
+  sketch plan on yz(side * 28) { block = rect(70, 23, center: [-23, top + 11.5], corner: 3) }
+  cap = extrude(plan, 10, both: true)
+  cam_bore = cut(along: [[-40, -42.2351, top], [40, -42.2351, top]], d: 24.02)
+  pin_bore = cut(along: [[-40, 2, 111], [40, 2, 111]], d: 12)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

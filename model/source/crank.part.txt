@@ -1,0 +1,55 @@
+partdown 2
+part "Crankshaft" {
+  material "4340 steel" (density: 0.00785 g/mm3)
+  color "#8f959c"
+  made by forge then machine then heat_treat then grind
+  or made by machine, material "4340 steel" (density: 0.00785 g/mm3)
+
+  param stroke: length = 49.5 in 45..60 "Stroke"
+  param main_d: length = 38 in 34..42 "Main journal diameter"
+  param pin_d: length = 35 in 32..38 "Crankpin diameter"
+  param cw_r: length = 57 in 50..60 "Counterweight radius"
+  param web_t: length = 13.9 in 10..16 "Web thickness"
+  param rev_limit: ratio = 10000 in 6000..13000 "Rev ceiling (rpm)"
+  let throw = stroke / 2
+  let web_in = 20.6
+  let web_out = web_in + web_t
+
+  // why: one piece on plain bearings, as the original, so the rods are split
+  sketch shaft_half on xy {
+    profile = polygon([[-100, 0], [-100, 8], [-90, 8], [-90, 15], [-66, 15], [-66, 17.5], [-60, 17.5], [-60, main_d / 2], [-web_out + 1, main_d / 2], [-web_out + 1, 0]])
+  }
+  right_shaft = revolve(shaft_half, axis: x)
+  sketch left_half on xy {
+    profile = polygon([[web_out - 1, 0], [web_out - 1, main_d / 2], [60, main_d / 2], [60, 15], [80, 15], [82, 13], [120, 10], [120, 6.5], [132, 6.5], [132, 0]])
+  }
+  left_shaft = revolve(left_half, axis: x)
+
+  // The pin stands on +Z at crank angle 0
+  sketch pin_plan on yz(-web_in - 1) {
+    pin = circle(d: pin_d, center: [0, throw])
+  }
+  crankpin = extrude(pin_plan, 2 * web_in + 2)
+
+  // why: counterweights opposite the pin; radius is limited by the gearbox wall and the piston skirt at bottom dead centre
+  // rough: balance mass is about three quarters of the first-order target for this V angle; heavy-metal slugs or lighter rods would close it
+  let web_shape = formula(k, is: slot(from: [0, 0], to: [0, throw], width: 50) + (circle(r: cw_r) & polygon([[0, 12], [-110, -18], [-110, -90], [110, -90], [110, -18]])))
+  sketch web_r_plan on yz(-web_out) { web = web_shape(1) }
+  web_right = extrude(web_r_plan, web_t)
+  sketch web_l_plan on yz(web_in) { web = web_shape(1) }
+  web_left = extrude(web_l_plan, web_t)
+
+  // Oil way from each main journal to the pin
+  feed_r = cut(along: [[-47, 0, main_d / 2 + 2], [-10, 0, throw]], d: 5)
+  feed_l = cut(along: [[47, 0, main_d / 2 + 2], [10, 0, throw]], d: 5)
+
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_front = place(origin: [-10.2, 0, throw], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_rear = place(origin: [10.2, 0, throw], z: [1, 0, 0], x: [0, 1, 0])
+  frame timing_seat = place(origin: [-77, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pinion_seat = place(origin: [-90, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_gear = place(origin: [67, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rotor_seat = place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame main_right = place(origin: [-47.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame main_left = place(origin: [47.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

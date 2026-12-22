@@ -1,0 +1,13 @@
+partdown 2
+part "Bucket tappet" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#30343a"
+  bought
+  designation "Bucket tappet 26 x 24, DLC coated, with shim"
+  param top: length = 83 in 75..95 "Top above the valve face"
+  sketch half on xz { profile = polygon([[0, top], [12.98, top], [12.98, top - 24], [11.4, top - 24], [11.4, top - 2.6], [0, top - 2.6]]) }
+  bucket = revolve(half, axis: y)
+  // A flat top is followed as a very large roller (3 m radius) centred far below it
+  frame axle = place(origin: [0, 0, top - 3000], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

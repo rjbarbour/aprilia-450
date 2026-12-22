@@ -1,0 +1,40 @@
+partdown 2
+part "Cylinder barrel" {
+  material "A356-T6" (density: 0.00268 g/mm3)
+  color "#b4b8bd"
+  made by cast then heat_treat then machine then coat as "Low-pressure die casting"
+  or made by machine, material "6061-T6"
+
+  param bore: length = 76 in 74..82 "Bore"
+  param height: length = 41 in 35..50 "Height above the case deck"
+  param spigot: length = 46 in 30..50 "Spigot depth into the case"
+  param stud_x: length = 44 in 40..48 "Stud spacing across, half"
+  param stud_y: length = 40.5 in 38..44 "Stud spacing along, half"
+  let wall_r = bore / 2 + 4.5
+  let jacket_r = wall_r + 5.5
+  let outer_r = jacket_r + 4
+
+  // why: a separate barrel on a low case deck, so the piston and pin go on in the open and the barrel then slides over the rings
+  sketch plan on xy {
+    outline = circle(r: outer_r) + repeat(circle(r: 9.5), at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]]) + rect(37.3, 64, center: [62.65, -47], corner: 4)
+  }
+  body = extrude(plan, height)
+  sketch spigot_plan on xy { ring = circle(d: bore + 10) }
+  spigot_body = extrude(spigot_plan, spigot, down: true)
+  // Plated bore, no separate liner
+  bore_cut = cut(along: [[0, 0, -spigot - 1], [0, 0, height + 1]], d: bore)
+  // Open-deck water jacket
+  sketch jacket_plan on xy(height) { jacket = circle(r: jacket_r) - circle(r: wall_r) }
+  jacket = cut(jacket_plan, depth: height - 8)
+  // Cam chain tunnel on the +X side, toward the valley
+  sketch tunnel_plan on xy(height) { tunnel = rect(13, 57, center: [71.8, -46.5], corner: 2) }
+  tunnel = cut(tunnel_plan)
+  frame deck = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  studs = hole(deck, at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]], d: 10.5)
+  // Coolant inlet from the pump, in the valley
+  inlet_spigot = tube(along: [[-22, -44, 17], [-22, -70, 17]], d: 16)
+  inlet_bore = cut(along: [[-22, -40, 17], [-22, -71, 17]], d: 11)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+}

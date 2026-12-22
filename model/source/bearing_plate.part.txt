@@ -1,0 +1,11 @@
+partdown 2
+part "Output bearing retaining plate" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  made by laser
+  // why: holds the output bearing's outer race against its shoulder from inside the gearbox, as the original does
+  param thickness: length = 3 in 2..4 "Thickness"
+  sketch plan on xy { ring = circle(d: 60) + spin(circle(d: 15, center: [0, 33]), count: 3) - circle(d: 44) - spin(circle(d: 5.5, center: [0, 33]), count: 3) }
+  plate = extrude(plan, thickness)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

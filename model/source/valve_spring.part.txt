@@ -1,0 +1,12 @@
+partdown 2
+part "Valve spring" {
+  material "Chrome-silicon spring steel" (density: 0.00785 g/mm3)
+  color "#5d6ea8"
+  bought
+  designation "Valve spring, 3 mm wire, 18.5 mean diameter, {installed} installed height"
+  param seat: length = 47 in 40..55 "Spring seat above the valve face"
+  param installed: length = 28 in 24..34 "Installed height"
+  // rough: drawn at its full-lift length, because a drawn spring cannot compress; with the valve shut there is a gap under the retainer
+  spring = tube(along: helix(d: 18.5, pitch: (installed - 12.5) / 4.5, turns: 4.5, about: place(origin: [0, 0, seat + 1.5], z: [0, 0, 1], x: [1, 0, 0])), d: 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
