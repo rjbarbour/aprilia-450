@@ -105,7 +105,7 @@ tab={"title":"Build it","about":"Have the parts made, then assemble the engine",
   {"parts":["case_left.part","case_right.part"],"mark":False,"steps":[
     {"title":"Sand cast the two case halves","note":"A356 aluminium, with cores for the crank chamber, gearbox, side chests and the lightening pockets on the joint face. Walls are 5 mm nominal.","by":"mold","with":"pour","color":"#ff7a1a"},
     {"title":"Heat treat to T6","note":"Solution treat and age before finish machining."},
-    {"title":"Machine the joint faces and bores","note":"Bolt the halves together to bore the main bearing, gearbox and lay shaft seats in line, then machine the decks, cover faces and mount bosses.","by":"mill","with":"machine"},
+    {"title":"Machine the joint faces and bores","note":"Bolt the halves together to bore the main bearing, gearbox and lay shaft seats in line, then machine the decks, cover faces and mount bosses. Turn the groove for the rod bolt heads in each half's crank chamber: 62.5 mm radius, 14 mm wide, starting 3 mm from the joint face.","by":"mill","with":"machine"},
     {"title":"Drill the oilways and tap the threads","note":"Stud, guard, union, plug and joint screw threads as the model shows them. Spot-face the sixteen joint screw seats on the left half. Drill the clean and the dirty gallery from the joint face of each half. The pump's pressure drilling and the right main bearing's feed are each drilled from a boss on the front face of the right half and plugged. The left main bearing's feed is drilled down the middle of the open filter tower, and the filter's inlet port beside it. Tap the relief valve's seat from the floor of the clutch chest, and the breather union's seat on the sloping face behind the gearbox. Wash every drilling out and prove each one open.","by":"thread"}]},
   {"parts":["barrel.part"],"mark":False,"steps":[
     {"title":"Cast the barrels","note":"A356 aluminium, with a core for the water jacket.","by":"mold","with":"pour","color":"#ff7a1a"},
@@ -128,7 +128,7 @@ tab={"title":"Build it","about":"Have the parts made, then assemble the engine",
     {"title":"Harden, grind and balance","note":"Nitride, then grind the {crank.main_d as length} mains and the {crank.pin_d as length} pin to the bearing maker's fit. Balance it against the weighed rods and pistons."}]},
   {"parts":["rod.part"],"mark":False,"steps":[
     {"title":"Forge the rods and caps","note":"4340 steel, {front_rod.length as length} between centres."},
-    {"title":"Machine, ream and tap the bolt holes","note":"With cap and rod clamped together, ream each bolt hole 8.0 through the cap and 4 mm into the rod, then tap the rod M8 x 1 to the top of its shoulder. Drill the 3 mm oil hole in the top of the small end.","by":"mill","with":"machine"},
+    {"title":"Machine, ream and tap the bolt holes","note":"With cap and rod clamped together, ream each bolt hole 8.0 through the cap and 4 mm into the rod, then tap the rod M8 x 1 to the top of its shoulder. Drill the two 2.5 mm oil holes in the small end, 40 degrees either side of its top. Mill the 15 mm pocket and seat for each bolt head in the cap, with a 1.5 mm radius where pocket meets seat.","by":"mill","with":"machine"},
     {"title":"Bore the big end with the cap bolted on","by":"mill","with":"machine"},
     {"title":"Heat treat and shot peen"}]},
   {"parts":["piston.part"],"mark":False,"steps":[
