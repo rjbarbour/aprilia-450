@@ -37,7 +37,8 @@ Status of each input in this project: held, assumed or missing.
 | Wall heat-loss correlation | 2 up | Assumed (a published correlation at its default constants) |
 | Brake torque or power of the original | 1 up | Missing: no figure has been read from a source in this project |
 | Friction against speed | 1 up | Assumed |
-| Throttle body bore | 1 up | Held as the inlet face diameter (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6 |
+| Throttle body bore | 1 up | Held for the original (documented): [`engine-reference-data.md`](reference/engine-reference-data.md) §2. The model's value is a parameter of `model/source/throttle_body.part.txt` |
+| Inlet face diameter at the head | 2 up | Held (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6. Port geometry, separate from the throttle bore |
 | Intake tract and airbox dimensions | 3 | Missing |
 | Exhaust pipe lengths and diameters | 3 | Missing; only the exhaust face diameter is held (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6 |
 | Measured cylinder pressure | calibration of 2 up | Missing; needs a running original engine with a pressure transducer |
@@ -45,9 +46,9 @@ Status of each input in this project: held, assumed or missing.
 ## How the levels connect
 
 1. A level 2 script computes pressure against crank angle at each speed and throttle point, for several assumed burn rates.
-2. From those it writes two things: a torque map, and for each load check the worst gas force among the assumed burn rates.
+2. From those it writes two things: a torque map, and the full pressure history against crank angle for every case. It does not reduce a history to a peak.
 3. The torque map goes into the Try it scene (level 1). Until the script exists, the scene uses a torque map built from the assumed brake mean effective pressure recorded in [`model/README.md`](../model/README.md), with an assumed fall-off either side of peak torque.
-4. The gas forces go to the rod, pin and bearing checks (issue #12) and the 3D Builds stress tests.
+4. The pressure histories go to a force balance for the rod, pin and bearing checks (issue #12). At each crank angle it combines gas force with the inertia of the reciprocating and rotating masses and keeps the signed, time-ordered result. The largest load in each direction over all cases then goes to the 3D Builds stress tests. The worst tension on a rod comes at high speed with little gas load, away from peak pressure, so a peak gas force alone would miss it. [`load_path.py`](../resources/simulation/examples/load_path.py) in the guide is the pattern.
 5. The valve-train check in issue #11 is separate and needs no gas model to start: cam acceleration, the equivalent mass of valve and follower, and spring force give the speed at which the follower would leave the cam.
 
 The script uses NumPy and SciPy and lives under `tools/`. Each input carries its evidence status in the input file, and the script refuses to run with a critical input missing instead of falling back to a default. Both rules come from the guide.
