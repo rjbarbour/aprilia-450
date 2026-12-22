@@ -1,12 +1,58 @@
 # aprilia-450
 
-Design work on a replacement or reworked engine for the Aprilia RXV 450. The original engine is the 77° V-twin that Aprilia calls the 45.2 (55.2 in 550 form). The project serves its owner, Rob Barbour, who wants the original's low mass, compactness and quick response with a longer rebuild life and dependable running. The current boundary is evidence, decisions and a draft CAD model: nothing has been built or run, and a qualified engine designer must check the design before anything is made.
+![Draft model of the 77° V-twin with the cases, barrels, heads and covers hidden: crank, rods, pistons, valve gear, cam chains, clutch and gearbox](docs/images/moving-parts-three-quarter.png)
 
-## Start here
+> Design work on a replacement or reworked engine for the Aprilia RXV 450's 77° V-twin.
+
+The original engine is the 77° V-twin that Aprilia calls the 45.2 (55.2 in 550 form). The project serves its owner, Rob Barbour, who wants the original's low mass, compactness and quick response with a longer rebuild life and dependable running.
+
+**Status, 22 December 2026:** evidence, decisions and a second-pass draft CAD model. Nothing has been built or run. The model has known faults, listed in [`model/README.md`](model/README.md). A qualified engine designer must check the design before anything is made.
+
+## Table of contents
+
+- [Background](#background)
+- [Pictures](#pictures)
+- [Usage](#usage)
+- [Project resources](#project-resources)
+- [Boundaries](#boundaries)
+- [Maintainer](#maintainer)
+- [Thanks](#thanks)
+- [Contributing](#contributing)
+- [Licence](#licence)
+
+## Background
+
+The owner's RXV 450 has repeatedly been out of use, including after a full engine rebuild. The project asks one question: were the engine's shortcomings intrinsic to combining low mass, compactness, high specific output and V-twin character, or did they follow from particular implementation choices? The answer decides between reworking the original engine and replacing it.
+
+Whichever it is, the result has to bolt into the standard frame on the original three mounts and meet the original intake, exhaust, cooling, oil and final-drive positions. The gearbox is carried over. [`INTENT.md`](INTENT.md) holds the full statement.
+
+The work runs in passes, and each pass is a draft. The first pass was a rough concept. The second pass, shown here, follows the 45.2's layout: vertically split cases, separate barrels, a one-piece crank on plain bearings, split rods, and a single overhead cam per head working the inlet valves through buckets and the exhaust valves through a rocker.
+
+## Pictures
+
+The four pictures in the table, and the one at the top, are renders of the second-pass draft model at design version `1797969883-526f`. None of them shows a real part or the Aprilia engine.
+
+| | |
+|---|---|
+| ![Section through both cylinders on the engine's centre plane](docs/images/section-through-both-cylinders.png) | ![The moving parts seen from the right](docs/images/moving-parts-right.png) |
+| **Section on the centre plane.** Front cylinder on the left. Ports, valves, cam boxes, the cored right case and the gearbox chamber. | **Moving parts from the right.** A 25-tooth gear on the crank turns a 38-tooth gear on the lay shaft; a chain runs from the lay shaft to each cam, which turns at half crank speed. |
+| ![The whole engine from outside](docs/images/engine-outside.png) | ![The right crankcase half, inside and outside](docs/images/right-case-half.png) |
+| **The whole engine.** 140 bodies, 36.6 kg as drawn (measured in the model). Outer shapes are blocks, not cast forms. | **Right case half.** Walls cored to 5 mm in issue #10; mass 4.75 kg (measured in the model). |
+
+The last picture is the only one of the original engine. It is a side view of the point cloud from the SXV 550 engine scan published by Hexagon Metrology and Cardiff Racing, with the points measured from it marked: the three frame mounts (A, B, D), the front lower boss (C), the output shaft, the shifter shaft and the port faces. The model's interface is set from these points. Axes are in millimetres from the swingarm shaft bore.
+
+![Side view of the engine scan's point cloud with the measured interface points marked](docs/reference/engine-scan-measured-points.png)
+
+## Usage
+
+This is a design repository. There is nothing to install.
 
 - Read [`INTENT.md`](INTENT.md) for what the project is trying to achieve and what it must not do.
 - Read [`docs/reference/engine-reference-data.md`](docs/reference/engine-reference-data.md) for what is known about the original engine and how well each source has been read.
+- Read [`model/README.md`](model/README.md) before opening the model source: it says which files are generated and what does not yet run from a fresh clone.
 - See the [issues](https://github.com/rjbarbour/aprilia-450/issues) and [milestones](https://github.com/rjbarbour/aprilia-450/milestones) for current work. They are the only place that holds tasks, status and horizons.
+
+The live model is a claude.ai 3D Builds design, private to the owner. It supplies the moving joints, the running scene with sound, the assembly steps and the stress tests.
 
 ## Project resources
 
@@ -19,11 +65,31 @@ Design work on a replacement or reworked engine for the Aprilia RXV 450. The ori
 | Source material and where it lives | [`MANIFEST.md`](MANIFEST.md) | Tier 3 manifest | Canonical |
 | Facts about the original engine | [`docs/reference/engine-reference-data.md`](docs/reference/engine-reference-data.md) | Reference | Canonical, derived from the sources in the manifest |
 | Decisions and what would reverse them | [`docs/decisions.md`](docs/decisions.md) | Decision log | Canonical |
+| CAD model source, generators and checks | [`model/`](model/) | Snapshot of the 3D Builds design | Supporting; the design is the working copy until issue #34 decides |
+| Engine simulation tools and test runs | [`resources/simulation/`](resources/simulation/) | Research reference | Supporting |
+| Pictures used in this file | [`docs/images/`](docs/images/) | Renders of the draft model | Supporting; out of date at the model's next change |
 | Working notes from 2026-12-22 | [`handoff/`](handoff/) | Dated notes | Historical; superseded by the reference data where they differ |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 
 ## Boundaries
 
 - Third-party material is referenced, not committed: Aprilia's manuals and parts catalogue, the Hexagon Metrology / Cardiff Racing engine scan and the SXV 450 frame scan.
-- The CAD model is edited in a claude.ai 3D Builds design. Its source is not yet in `model/`.
+- The CAD model is edited in a claude.ai 3D Builds design. `model/` holds a snapshot of its source; see [`model/README.md`](model/README.md).
 - The gearbox is carried over from the original engine. Only its interface is designed here.
+- No document here states that the design is safe, checked or ready to build.
+
+## Maintainer
+
+Rob Barbour ([rjbarbour](https://github.com/rjbarbour)). The drafting is done by AI assistants under his direction; [`AGENTS.md`](AGENTS.md) holds their rules.
+
+## Thanks
+
+Hexagon Metrology and Cardiff Racing published the SXV 550 engine scan that the interface is measured from. [`MANIFEST.md`](MANIFEST.md) lists every source.
+
+## Contributing
+
+Work is tracked in the [issues](https://github.com/rjbarbour/aprilia-450/issues): one issue, one branch, one pull request. To report an error in the reference data or the model, open an issue and cite the source that disagrees. The owner has not yet said whether he accepts outside pull requests.
+
+## Licence
+
+No licence has been chosen. The repository is public, but until the owner adds a licence file nothing here grants permission to reuse it.
