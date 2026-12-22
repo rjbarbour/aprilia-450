@@ -1,6 +1,6 @@
 # aprilia-450 intent
 
-Statements marked (owner) were made by the owner. Statements marked (inferred) are the drafting agent's reading and stand only until the owner confirms or corrects them.
+Statements marked (owner) were made by the owner. Those dated 2026-12-22 are his answers recorded on [issue #28](https://github.com/rjbarbour/aprilia-450/issues/28#issuecomment-7967507369). A target marked (owner) is a requirement he set, not a measurement; a figure he reported from experience is marked recalled. Statements marked (inferred) are the drafting agent's reading and stand only until the owner confirms or corrects them.
 
 ## 1. Objective
 
@@ -13,7 +13,7 @@ The central question: were the engine's shortcomings intrinsic to combining low 
 - The engine bolts into the standard frame in place of the original and connects to the original intake, exhaust, cooling, oil and final-drive positions. (owner)
 - Use: green lanes, reached by road. It holds 70 mph on a dual carriageway for tens of minutes with acceleration in reserve, and is well behaved at low speed and at idle once on the lanes. (owner, 2026-12-22)
 - It starts and runs dependably. (owner)
-- Service intervals about halfway between the RXV's and a Honda CRF300L's. (owner, 2026-12-22) The owner reports oil changes on the RXV every 7 to 15 hours, at most every two to four rides. (owner) Honda's schedule for the CRF300L is oil every 12,800 km and valve clearance every 25,600 km (documented, secondary source: maintenanceschedule.com; Honda's own manual not yet read). Aprilia's schedule for the RXV has not been read from a source, and no figure is set for rebuild life.
+- Service intervals about halfway between the RXV's and a Honda CRF300L's. (owner, 2026-12-22) The owner reports oil changes on the RXV every 7 to 15 hours, at most every two to four rides. (recalled by the owner; Aprilia's schedule not yet read from a source) Honda's schedule for the CRF300L is oil every 12,800 km and valve clearance every 25,600 km (documented, secondary source: maintenanceschedule.com; Honda's own manual not yet read). Aprilia's schedule for the RXV has not been read from a source, and no figure is set for rebuild life.
 - It may be heavier than the original, but not by much. No figure is set. (owner, 2026-12-22)
 - Peak power may fall by 5 to 10 hp, about 15%, in exchange for longer life; other tuning that recovers it is welcome. (owner, 2026-12-22)
 - Good power-to-weight ratio and quick response to the throttle, within the two limits above. (owner)
