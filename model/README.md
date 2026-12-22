@@ -1,6 +1,6 @@
 # Model source
 
-Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-22 from the claude.ai 3D Builds design at version `1797969883-526f`. This is the state that issue #10 closed on.
+Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-22 from the claude.ai 3D Builds design at version `1797969883-526f`. This is the state that issue #10 closed on. Two wordings differ from that version, changed in review of pull request #39: the Try it power read-out is labelled as calculated from an assumed mean effective pressure, and a comment in the right case says what the recessed feed union is meant to do instead of what it does.
 
 Nothing here has been built. The model is a draft with known faults (issue #38 and the list below). Someone qualified must check the design before anything is made or run.
 
@@ -52,6 +52,7 @@ All measured in the model unless marked.
 | Case halves | left 4.50 kg, right 4.75 kg |
 | Chamber volume at firing top dead centre | front 20.46 cc, rear 20.84 cc (about ±0.3 cc) |
 | Compression ratio (calculated from the above) | front 11.98:1, rear 11.78:1 |
+| Power shown in Try it | calculated from an assumed brake mean effective pressure of 1.2 MPa; no engine simulation or test stands behind it |
 | Piston to head | 1.0 mm |
 | Valve to piston, least through overlap | inlet 2.77 mm; exhaust 3.07 mm front, 3.39 mm rear |
 | Thinnest case wall | left 2.96 mm, right 2.0 mm |

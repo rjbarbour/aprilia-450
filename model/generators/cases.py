@@ -225,7 +225,7 @@ part "Crankcase, right half" {
   gallery = cut(along: [[1, -52, -66], [-55, -52, -66]], d: 8)
   main_feed = cut(along: [[-43, -52, -66], [-43, 0, 0]], d: 5)
   pressure = cut(along: [[-52, 30, -46], [-52, -52, -66]], d: 6)
-  // why: the feed from the tank enters at a recessed seat on the front face beside the return union, above the sump floor, so that a strike from below does not reach it; a 7 mm drilling runs back under the pump, 3 mm below its pocket and 3 mm above the floor, and a short riser feeds the pump. A straight union is used so that the hose leaves forward, clear of the clutch chest
+  // why: the feed from the tank enters at a recessed seat on the front face beside the return union, above the sump floor, which is meant to keep it clear of a strike from below (not tested); a 7 mm drilling runs back under the pump, 3 mm below its pocket and 3 mm above the floor, and a short riser feeds the pump. A straight union is used so that the hose leaves forward, clear of the clutch chest
   feed_seat = cut(along: [[-47, -80, -86], [-47, -32, -86]], d: 22)
   feed_thread = cut(along: [[-47, -33, -86], [-47, -20, -86]], d: 12.5)
   feed_gallery = cut(along: [[-47, -21, -86], [-51, pump_y, -93.2]], d: 7)
