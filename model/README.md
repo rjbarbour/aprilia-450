@@ -1,6 +1,6 @@
 # Model source
 
-Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-22 from the claude.ai 3D Builds design at version `1797976742-71da`. This is the state after the changes that followed the safety review (issue #23).
+Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-22 from the claude.ai 3D Builds design at version `1797979430-1568`. This is the state after the rod was reshaped and stress-tested (issue #50).
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
@@ -8,8 +8,8 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 
 | Folder | Contents | Count |
 |---|---|---|
-| `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 73 part files, the two tabs (`try_it`, `build_it`), `design.json`, `change.json`, `saved-views.json` | 88 files |
-| `generators/` | Python scripts that wrote some of the source files, with three data files they pass between them: `rename.json` (written by `asm.py`), and `screws.json` and `oil.json` (written by `cases.py`) | 10 files |
+| `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 73 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json` | 93 files |
+| `generators/` | Python scripts that wrote some of the source files, with three data files they pass between them: `rename.json` (written by `asm.py`), and `screws.json` and `oil.json` (written by `cases.py`); and `rodloads.py`, which works out the rod loads from the model's masses and writes the stress-test files | 11 files |
 | `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn | 16 scripts, with their recorded outputs for each version |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
@@ -24,6 +24,7 @@ Four generators are current. Run them in this order, then build, then run `build
 2. `asm.py` reads `screws.json` and `oil.json` and writes `main.asm.txt`, the nine sub-assembly files, `drive_link.part.txt` and `rename.json`.
 3. `build.py` reads the data files and writes `build_it.tab.txt`.
 4. `retab.py` renames bodies inside a tab file after `asm.py` changes the hierarchy.
+5. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal the generator's output (checked by regenerating at this version). The cap's 0.59 allowance is the generator's default.
 
 Three generators are historical. Do not run them: each would overwrite a file that has since been edited by hand.
 
@@ -43,19 +44,20 @@ Issues #33 (code quality review), #34 (architecture review) and #35 (refactor) c
 
 ## Figures for this snapshot
 
-Measured in the model unless marked. The printed output behind each figure taken at this version is in [`checks/results-1797976742-71da/`](checks/results-1797976742-71da/); the file is named in the last column. "Not re-measured" means the figure was taken at version `1797969883-526f` and the parts it depends on were not meant to change since.
+Measured in the model unless marked. The printed output behind each figure taken at this version is in [`checks/results-1797979430-1568/`](checks/results-1797979430-1568/) or, for rows this version did not touch, in [`checks/results-1797976742-71da/`](checks/results-1797976742-71da/); the file is named in the last column. "Not re-measured" means the figure was taken at version `1797969883-526f` and the parts it depends on were not meant to change since.
 
 | Quantity | Value | Output file |
 |---|---|---|
-| Bodies and mass as drawn | 169 bodies, 37.09 kg | `build.txt` |
-| Case halves | left 4.60 kg, right 4.88 kg | `extents.txt` |
+| Bodies and mass as drawn | 169 bodies, 37.25 kg | `build.txt` |
+| Case halves | left 4.60 kg, right 4.88 kg (at version `1797976742-71da`, before the groove) | not re-measured |
 | Rev ceiling parameter | 9,000 rpm (`source/crank.part.txt`, `rev_limit`); a draft value, see decision D-10 | none: a parameter |
 | Oil path, pump to both rod bearings | no blocked point in 676 sampled; least distance from metal along a passage 0.31 mm, on each journal-to-rod drilling | `oilpath.txt` |
 | Metal round each crank drilling | 2.5 mm at the corner between web and pin (thinnest wall of the crank) | `crankoil.txt`, `min_wall.txt` |
 | Breather union to the rear exhaust port face centre | 86.9 mm; to the rear head's nearest metal 84.5 mm | `breather_to_exhaust.txt` |
-| Rod to case, least over a crank turn at 30° steps | rod 2.17 mm, bolt head 1.85 mm | `rodsweep.txt` |
-| Rod walls | 1.50 mm between each bolt hole and the big-end bore; 1.16 mm in the cap at the bolt seat. Both fail the 2 mm check | `min_wall.txt` |
-| Thinnest case wall | left 2.4 mm, right 2.0 mm. Both fail the 3 mm check | `min_wall.txt` |
+| Rod, cap or bolt head to case, least over a crank turn at 30° steps | 1.66 mm (front bolt head, at 150°), against a 1.5 mm criterion (assumed) | `rodsweep.txt` |
+| Piston skirt to case, least over a crank turn at 30° steps | 1.12 mm, near the bottom of the stroke; unchanged from the previous version and below the 1.5 mm used for the rod | `rodsweep.txt` |
+| Rod walls | 2.5 mm between each bolt hole and the big-end bore (was 1.50); 3.8 mm from each bolt-head pocket to the bore in the cap (was 1.16), both reported by the model work. Thinnest anywhere: rod 2.00 mm, cap 1.95 mm, each outside a bolt hole; the cap fails the 2 mm check | `min_wall.txt` |
+| Thinnest case wall | left 2.0 mm (between the new bolt-head groove and the gearbox), right 2.0 mm. Both fail the 3 mm check | `min_wall.txt` |
 | Oil filter cap, lowest point | z = -97.9 mm against a sump floor at z = -100 mm | `extents.txt` |
 | Fuel cap to the other throttle body | 13.8 mm | `fuel_cap_gaps.txt` |
 | Overlaps | none at the drawn pose (exact check); none in the quick motion check | `collisions_static.txt`, `move.txt` |
@@ -65,20 +67,33 @@ Measured in the model unless marked. The printed output behind each figure taken
 
 The limits in the wall checks (2 mm for the rod, 3 mm for the cases) were chosen for the check and are not taken from a standard.
 
-## Changed in this version (issue #23)
+## Rod stress tests (issue #50)
 
-1. Crank: an oil drilling from each main journal through the web into the crankpin, met by a cross hole under each rod. Main shells are a grooved pair with a feed hole.
-2. Rods: the rod half is tapped M8 x 1 with 14 mm of thread; the bolt's ground shank is meant to locate the cap.
-3. Breather: moved from the left half's top to the right half's rear face, tail pointing up and back (decision D-11). A passage across the joint face vents the crank chamber into the gearbox.
-4. Fuel: a cap over each injector, screwed to a post on its throttle body. Build it has a leak-test step.
-5. Oil circuit: the filter sits in a cast tower on the left half between the pump and both main bearings; the main feeds are drilled from the tower and from a plugged boss; a relief valve screws into the pressure drilling; the rod small end has an oil hole.
-6. Rev ceiling parameter set to 9,000 rpm; Try it and Build it read it from the crank.
-7. Pistons: circlip grooves and four wire circlips.
-8. Build it names the clutch release mechanism and hub nut as carried-over parts.
+Criteria, assumed figures, loads and results are in [`checks/results-1797979430-1568/criteria.md`](checks/results-1797979430-1568/criteria.md), written before and after solving; the solver's output is in `tests_final.txt` and `trial_whole_rod.txt` beside it. Every result is an estimate for one part under a steady load.
+
+| Test | Load (calculated) | Factor | Needed | Result |
+|---|---|---|---|---|
+| Rod pull, 9,000 rpm | 12.4 kN | 1.77 | 1.5 | estimated pass |
+| Rod pull, 10,500 rpm | 16.9 kN | 1.30 | 1.5 | fail |
+| Rod firing load | 36.3 kN | 1.63 | 1.5 | estimated pass |
+| Cap pull, 9,000 rpm | 16.3 kN | 1.84 | 1.5 | estimated pass |
+| Cap pull, 10,500 rpm | 22.2 kN | 1.35 | 1.5 | fail |
+
+The factor falls to 1.5 at about 9,800 rpm (calculated: loads go with speed squared). Assumed: 4340 steel at 1,000 MPa yield; 8 MPa peak cylinder pressure; allowable peak stress 0.33 of yield for the repeated pull and 0.5 for the firing load. Masses are as drawn (measured in the model): piston group 283.8 g, rod half 338.7 g. The bolts, threads and preload are not tested.
+
+## Changed in this version (issue #50)
+
+1. Rod: bolts moved out 1 mm to 25.5 mm from the centre; small end has 7 mm of metal round its bore (was 5.5); two 2.5 mm oil holes 40° either side of the top replace one at the top, where the pull test peaked; the shank flares to 32 mm at the big end.
+2. Cap: crown 12 mm thick (was 6.5); bolt seats 14 mm below the joint.
+3. Cases: a groove 1.5 mm deep and 14 mm wide in each crank chamber, at 62.5 mm radius, in line with the bolt heads. Without it the cap's seats could not be lowered and the cap failed beside the pockets.
+4. Bolt: M8 x 1 x 32, 14 mm of thread engaged.
+5. Mass: rod half 338.7 g (was 299.9 g), cap 127.5 g (was 75.2 g).
+
+The changes for the safety review (issue #23) are listed in the commit that brought in version `1797976742-71da`.
 
 ## Known faults in this snapshot
 
-1. Rod: the two thin walls above. The rod has not been stress-tested in its new shape. Issue #12.
+1. Rod: fails the pull criterion at 10,500 rpm, so the rev ceiling stays at 9,000 rpm. The bolt head is drawn 5 mm high; a standard twelve-point head is about 8 mm (recalled) and would need the case groove about 3 mm deeper. Bolts, threads and preload are not tested; socket access to the bolt heads is not checked. Balance is not re-estimated for the heavier rod (issue #12).
 2. Oil filter: the element is small (30 x 12 x 24 mm), its area against the pump's flow is not calculated, and no bypass valve is drawn.
 3. Both oil galleries cross the case joint, sealed only by the joint sealant.
 4. Crank: each journal's oil hole is on the side that takes the firing load. Its effect on the bearing film and on fatigue is not checked.

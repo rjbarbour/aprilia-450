@@ -1,0 +1,10 @@
+Scene "Test bed run"
+0.5 s: marks say "Power, calculated from an assumed 1.2 MP: 0 kW"
+3.5 s: marks say "Power, calculated from an assumed 1.2 MP: 30.6 kW", "Front piston inertia: 5.77 kN", "Rear piston inertia: 5.77 kN"
+6.5 s: marks say "Power, calculated from an assumed 1.2 MP: 31.4 kW", "Front piston inertia: 6.18 kN", "Rear piston inertia: 6.18 kN"
+10.0 s: marks say "Power, calculated from an assumed 1.2 MP: 5.32 kW", "Front piston inertia: 380 N", "Rear piston inertia: 380 N"
+End: lay_drive -5,341; mainshaft_drive -3,192; water_pump_drive 10,681; oil_pump_drive 8,929
+  End: lay_drive -1,373; mainshaft_drive -821; water_pump_drive 2,747; oil_pump_drive 2,296
+  End: lay_drive -6,867; mainshaft_drive -4,105; water_pump_drive 13,733; oil_pump_drive 11,481
+The picture has a row for each scene, then any actors and grips up close. Textures and text show only in the page, and a flow shows here as a plain tube.
+WARNING ["try_it.tab"] Scene "Test bed run" has no "expect". If you're changing the tab, add what it's meant to show (see --help try). As it plays now, that includes []

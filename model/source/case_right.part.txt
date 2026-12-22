@@ -49,6 +49,9 @@ part "Crankcase, right half" {
 
   sketch chamber_plan on yz { chamber = circle(r: 61) + rect(44, 26, center: [8, -61]) }
   chamber = cut(chamber_plan, depth: 35)
+  // why: a groove 1.5 mm deep round the crank chamber, in line with the rod's bolt heads, gives the heads 1.5 mm of running clearance with their seats 14 mm below the big-end joint. Without it the seats had to sit at 11 mm, which left 2.1 mm of metal between each head pocket and the big-end bore, and the cap failed its stress test there. The wall to the gearbox is 2.0 mm at its thinnest behind the groove (measured by rays; it was 3.5 mm)
+  sketch bolt_groove_plan on yz(-3) { bolt_groove_ring = circle(r: 62.5) }
+  bolt_groove = cut(bolt_groove_plan, depth: 14)
   sketch box_plan on yz { box = box_shape(1) }
   gearbox = cut(box_plan, depth: 38)
 

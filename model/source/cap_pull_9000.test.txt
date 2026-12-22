@@ -1,0 +1,61 @@
+{
+ "title": "Cap pull 9,000 rpm",
+ "format": "2.123",
+ "target": 1.5,
+ "body": "crank_train.front_cap",
+ "dependsOn": [
+  "crank_train.front_piston",
+  "crank_train.front_pin",
+  "crank_train.crank",
+  "crank_train.front_rod"
+ ],
+ "partMaterial": "4340 steel",
+ "partMade": {
+  "formedBy": "forge and heat_treat",
+  "mark": 3637985209,
+  "figuresMark": 2221075662,
+  "yieldWhenRun": 1000,
+  "others": "d18e55t42166136261:00vga,067zc,155qd 9zvb0 uevw2 0.677 318000 44 13.6 14.7 19,1lb5g,1mwjt,2cv8j,2fcbn,3qhs7,3qv21,4e1o2,4lhxz 0s208 ga9fg 2.8 5240000 0 26.2 -24.7 -14,4me5m,5z1ey,6kbz1,721u4,7j892,7n5jg,7s5yr,7wbwb,98gx9,9v9n5,a1ti3 2gnc3 7sonu 0.423 663000 80.3 10.2 55.4 51.7,a50vo,ab73t,ayhv9,b5uka,cb2r6,e0prg,e2r64,ed38e,exbdo,f2qg3,fbxce,fl953,fmy1b cmspr 7sonu 0.102 31000 76.6 10.2 51.9 48.6,fy5xm,gj0t0,gjhf4,gs84q,gu0qg,h32s7,h3uct,hme3n,i9vqa,kd3wc,kf0qv,kpf5h,l33wi,laaac,m6422,mfo5i,mledy,mml42,o3wmi,ol552,ore71,q4e70,qb1be,r1dzp,r5zlw,rmrnb,rw6jc,s1zuz,se42t,skmz7,t07ij,uhuiq,vfim1,w1hva,xh0av,you96,z6ec3",
+  "touchedWhenRun": [1,1,1],
+  "ranOn": "d18e55t42166136261z 3250155439 3376651604 [0,0.869,0.494] 2282912533 2"
+ },
+ "partBox": [
+  [-9.8,-31.5,-31],
+  [9.8,31.5,0]
+ ],
+ "partUp": [0,0.869,0.494],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "repeated every revolution",
+   "strength": 0.33
+  },
+  {
+   "name": "rod and cap flex as one ring",
+   "strength": 0.59
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Joint face A",
+   "faces": [
+    "seam flat [0,0,1] from [-9.8,19,0] to [9.8,31.5,0] 0t7z-o4ff-80-h3ic-@4lzh"
+   ]
+  },
+  {
+   "name": "Joint face B",
+   "faces": [
+    "seam flat [0,0,1] from [-9.8,-31.5,0] to [9.8,-19,0] 0t7z-m3x4-80-us3x-@4lzh"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Crankpin",
+   "faces": [
+    "big_bore concave [1,0,0] from [-9.8,-19,-19] to [9.8,19,0] 0t7z-lpm3-157-@g9q6"
+   ],
+   "newtons": [0,0,-16327]
+  }
+ ]
+}

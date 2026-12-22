@@ -1,0 +1,31 @@
+{
+ "9000": {
+  "piston_accel_m_s2": 27216,
+  "crankpin_accel_m_s2": 21985,
+  "small_end_N": 12441,
+  "big_end_mass_N": 3886,
+  "cap_N": 16327
+ },
+ "10500": {
+  "piston_accel_m_s2": 37045,
+  "crankpin_accel_m_s2": 29923,
+  "small_end_N": 16933,
+  "big_end_mass_N": 5290,
+  "cap_N": 22223
+ },
+ "masses_g": {
+  "piston_pin_rings_clips": 283.84,
+  "rod_half": 338.7,
+  "rod_half_centre_from_big_end_mm": 53.2,
+  "rod_half_reciprocating_share": 173.3,
+  "rod_half_rotating_share": 165.4,
+  "upper_shell_half": 11.35
+ },
+ "geometry_mm": {
+  "stroke": 49.5,
+  "rod_length": 104.0,
+  "bore": 76.0
+ },
+ "gas_load_N": 36292,
+ "assumed_peak_pressure_MPa": 8.0
+}
