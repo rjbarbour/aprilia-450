@@ -10,7 +10,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 |---|---|---|
 | `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 68 part files, the two tabs (`try_it`, `build_it`), `design.json`, `change.json`, `saved-views.json` | 83 files |
 | `generators/` | Python scripts that wrote some of the source files, with two data files they pass between them: `rename.json` (written by `asm.py`) and `screws.json` (written by `cases.py`) | 9 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, and rays cast along the oilways to find a break-out | 13 files |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, and rays cast along the oilways to find a break-out | 13 scripts and one results file |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
 
@@ -43,7 +43,7 @@ Issues #33 (code quality review), #34 (architecture review) and #35 (refactor) c
 
 ## Figures for this snapshot
 
-Measured in the model unless marked. "Not re-measured" means the figure was taken at version `1797969883-526f` and the parts it depends on were not meant to change since.
+Measured in the model unless marked. The command and output behind each figure taken at this version are in [`checks/results-1797972000-96db.md`](checks/results-1797972000-96db.md). "Not re-measured" means the figure was taken at version `1797969883-526f` and the parts it depends on were not meant to change since.
 
 | Quantity | Value |
 |---|---|
@@ -51,7 +51,7 @@ Measured in the model unless marked. "Not re-measured" means the figure was take
 | Mass as drawn | 37.2 kg |
 | Case halves | left 4.58 kg, right 4.88 kg |
 | Case joint screws | sixteen: seven M7 and nine M6, from the left into tapped holes in the right half; positions assumed, not the original's (the original has fifteen, documented) |
-| Metal round each screw hole | 3 mm or more, both halves |
+| Metal round each screw hole | no gap found 2.0 mm or 3.0 mm outside any hole wall, both halves |
 | Tank unions, lowest point | 3.5 mm above the sump floor |
 | Rod small-end bore over the pin | 0.02 mm on diameter (assumed; to confirm with the pin and rod makers) |
 | Thinnest case wall | left 2.4 mm (lip outside the circlip groove), right 2.0 mm |
