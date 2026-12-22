@@ -17,7 +17,7 @@ GitHub Issues on `rjbarbour/aprilia-450` is the sole live delivery work tracker,
 - Worktrees are mandatory when: two writers are active, or a task changes the model source while another task is open.
 - Installation, deployment and release gates: not applicable. No artefact is released.
 
-Set an issue to `status: in progress` and record its branch before branch work starts. Move it to `status: review` when the pull request is ready. Close it only after merge and any post-merge check. For anything beyond one bounded mechanical edit to an issue, fetch the current Tracked Work and Git Change Integration SOP and follow its route. Report each mutation batch precisely as local-only, pushed, pull-request ready, merged or fully synchronised.
+Set an issue to `status: in progress` and record its branch before branch work starts. Move it to `status: review` when the pull request is ready. Close it only after merge and any post-merge check. Merge a pull request only after the Codex review summary shows completed on the pull request's final head commit, and each finding is resolved or recorded on the issue. A commit pushed after the review needs a new review (`@codex review`). For anything beyond one bounded mechanical edit to an issue, fetch the current Tracked Work and Git Change Integration SOP and follow its route. Report each mutation batch precisely as local-only, pushed, pull-request ready, merged or fully synchronised.
 
 Do not create or maintain `PROJECT.md`, `PLAN.md`, `ROADMAP.md`, `ITEM-BACKLOG.md`, a handwritten backlog file or a Backlog.md CLI project beside the issues.
 
@@ -35,5 +35,18 @@ Use the installed `axon` skill when the user explicitly selects AXON. Session st
 - A change to a frame mount, the output shaft position or a port face is a change to the interface. Record it in [`docs/decisions.md`](docs/decisions.md) before changing the model.
 - When writing a durable document, apply the Writing Style Guide SOP; for a research note, also the Research Note Writing SOP. Routes are in [`CONTEXT.md`](CONTEXT.md).
 - Use British English.
+
+## Code Review Rules
+
+Apply these when reviewing a pull request, in addition to correctness.
+
+1. Third-party material: flag any Aprilia manual, catalogue, scan or drawing content, and any file matching `sources/`, `*.pdf`, `*.igs` or `*.stl`.
+2. Evidence status: flag a figure in a document that is not marked measured, documented, calculated, recalled or assumed, or that cites no source.
+3. Safety wording: flag any statement that the design is safe, ready or proven, or that a feature prevents harm. Accept "is meant to" and "should".
+4. Interface: flag a change to a frame mount, the output shaft position or a port face that has no entry in `docs/decisions.md`.
+5. Single definition: flag an interface dimension or engine parameter (bore, stroke, V angle, deck height) that a change defines in a second place.
+6. Generated files: flag a hand edit to a file that `model/README.md` lists as generated, and a generator change with no matching change to its output.
+7. Rebuild: flag a new absolute path, and a script that cannot run from a fresh clone, unless `model/README.md` records it.
+8. Tracker: flag a new backlog, plan or roadmap file beside the issues.
 
 Keep detailed procedures, specifications, historical narrative and live task status in their canonical sources rather than copying them here.
