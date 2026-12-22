@@ -9,7 +9,7 @@
 
 GitHub Issues on `rjbarbour/aprilia-450` is the sole live delivery work tracker, by the owner's decision of 2026-12-22 (decision D-08). This is an explicit exception to the Backlog.md CLI default. Work items are issues, identified as `#N`.
 
-- Status: the labels `status: shaping`, `status: ready`, `status: in progress` and `status: review` hold the status of an open issue; exactly one applies. A closed issue is Done. Milestones A to D hold the horizons. A GitHub Project, when the owner creates one, is a view of these issues and does not own status.
+- Status: the labels `status: shaping`, `status: ready`, `status: in progress` and `status: review` hold the status of an open issue; exactly one applies. A closed issue is Done. Milestones A to D hold the horizons. The GitHub Project at https://github.com/users/rjbarbour/projects/2 is a view of these issues; it does not own status unless decision D-08 is revised.
 - Each issue records outcome, scope and exclusions, acceptance criteria, and a coordination line: branch, blocker, next action.
 - Repository pattern: Pattern RP-L1 — design repository (documents, model source and tools; no deployable artefact).
 - Primary `main` checkout: read-only during ordinary work.
