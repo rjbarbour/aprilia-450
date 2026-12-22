@@ -1,0 +1,3 @@
+169 bodies, 37.089 kg
+No overlaps were found in a quick look at the meshes.
+Its steps were tried as straight moves of rigid parts. Snaps, flexible parts, and room for hands and tools are UNKNOWN.

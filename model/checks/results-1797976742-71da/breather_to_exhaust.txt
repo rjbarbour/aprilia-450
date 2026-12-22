@@ -1,0 +1,6 @@
+breather union: least gap to the bodies measured (rear head, barrel, cover, left case) 37.5 mm, at [-37.5 204.3  71.8]
+breather union to the centre of the rear exhaust port face (17.5, 141.9, 106): least 86.9 mm
+GAP to case_left (body 3): 37.5 mm at [-37.5, 204, 71.36] mm
+GAP to rear.head (body 0): 84.541 mm at [-45.34, 203.8, 90.49] mm
+GAP to rear.barrel (body 1): 91.348 mm at [-44.52, 196.95, 75.87] mm
+GAP to rear.cover (body 2): 107.225 mm at [-45.5, 222.68, 111.64] mm

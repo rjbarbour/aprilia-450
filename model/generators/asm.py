@@ -2,6 +2,7 @@
 # Source of truth for the assembly structure. Run after cases.py:  python3 gen/asm.py
 # Frames are read from the generated case files, so the sub-assemblies place their parts on the same axes as the cases.
 import re, json, sys
+OIL = json.load(open('/home/claude/gen/oil.json'))   # written by cases.py
 P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project/'
 
 def read_frames(fname):
@@ -64,8 +65,8 @@ c = sub('crank_train', 'crank_train', 'Crank train',
         ('crank_axis', 'front_deck', 'rear_deck', 'left_main_shell', 'right_main_shell'))
 c.use('crank', 'crank')
 c.a('  joint spin = revolute(crank_axis, crank.axis, same_way: true, at: 0 deg)')
-c.use('main_shell_left', 'shell', inner=38, outer=41, width=24); c.fix('main_shell_left_in', 'left_main_shell', 'main_shell_left.base')
-c.use('main_shell_right', 'shell', inner=38, outer=41, width=24); c.fix('main_shell_right_in', 'right_main_shell', 'main_shell_right.base')
+c.use('main_shell_left', 'main_shell', groove_at=OIL['feed_x'] - 47, feed_turn='%s deg' % OIL['feed_turn']); c.fix('main_shell_left_in', 'left_main_shell', 'main_shell_left.base')
+c.use('main_shell_right', 'main_shell', groove_at=47 - OIL['feed_x'], feed_turn='%s deg' % OIL['feed_turn']); c.fix('main_shell_right_in', 'right_main_shell', 'main_shell_right.base')
 c.use('timing_gear', 'timing_gear'); c.fix('timing_gear_on', 'crank.timing_seat', 'timing_gear.axis')
 c.use('primary_pinion', 'primary_pinion'); c.fix('pinion_on', 'crank.pinion_seat', 'primary_pinion.axis')
 for cy, deck, rod_at, pis_at, same in (('front', 'front_deck', 60.39, 2.2, False), ('rear', 'rear_deck', -33.27, 9.42, True)):
@@ -83,6 +84,9 @@ for cy, deck, rod_at, pis_at, same in (('front', 'front_deck', 60.39, 2.2, False
     c.use(cy + '_ring_top', 'piston_ring', height=0.97); c.fix(cy + '_ring_top_in', cy + '_piston.ring_top', cy + '_ring_top.base')
     c.use(cy + '_ring_second', 'piston_ring', height=0.97); c.fix(cy + '_ring_second_in', cy + '_piston.ring_second', cy + '_ring_second.base')
     c.use(cy + '_ring_oil', 'piston_ring', height=1.97); c.fix(cy + '_ring_oil_in', cy + '_piston.ring_oil', cy + '_ring_oil.base')
+    for nm in ('a', 'b'):
+        c.use('%s_clip_%s' % (cy, nm), 'pin_circlip'); c.fix('%s_clip_%s_in' % (cy, nm), '%s_piston.clip_%s' % (cy, nm), '%s_clip_%s.base' % (cy, nm))
+    for nm in ('a', 'b'): c.a('  fit %s_bolt_%s_thread = threaded(%s_bolt_%s, %s_rod, pitch: 1)' % (cy, nm, cy, nm, cy))
 c.a('  pose front_top = [spin: 49.9 deg]')
 c.a('  pose rear_top = [spin: 332.9 deg]')
 
@@ -142,6 +146,9 @@ def cylinder(cy):
     turn, side = INJ[cy]
     s.use('throttle', 'throttle_body', injector_turn='%s deg' % turn, plug_side=side); s.fix('throttle_on', 'head.inlet_face', 'throttle.base')
     s.use('injector', 'injector'); s.fix('injector_in', 'throttle.injector_seat', 'injector.seat')
+    s.use('fuel_cap', 'fuel_cap'); s.fix('fuel_cap_on', 'throttle.injector_seat', 'fuel_cap.seat')
+    s.use('fuel_cap_screw', 'fuel_cap_screw'); s.fix('fuel_cap_screw_in', 'fuel_cap.screw_seat', 'fuel_cap_screw.seat')
+    s.a('  fit fuel_cap_screw_thread = threaded(fuel_cap_screw, throttle, pitch: 0.8)')
     s.a('  fit plug_thread = threaded(plug, head, pitch: 1)')
     return s
 cylinder('front'); cylinder('rear')
@@ -173,15 +180,18 @@ g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.b
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
-        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'pressure_plug_seat'))
+        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'pressure_plug_seat', 'main_plug_seat', 'relief_seat'))
 o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.axis')
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
+o.use('filter_element', 'filter_element'); o.fix('filter_element_in', 'filter_seat', 'filter_element.base')
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
 o.use('feed_union', 'oil_spigot'); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
 o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
-o.use('pressure_plug', 'oil_plug'); o.fix('pressure_plug_in', 'pressure_plug_seat', 'pressure_plug.seat')
-o.use('breather_union', 'oil_union'); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
+o.use('pressure_plug', 'oil_plug_flush', d=10); o.fix('pressure_plug_in', 'pressure_plug_seat', 'pressure_plug.seat')
+o.use('main_feed_plug', 'oil_plug_flush'); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')
+o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', 'relief_valve.seat')
+o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
 
 # ---------------------------------------------------------------- cooling
 w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis',))
@@ -249,6 +259,10 @@ for cy, r, l in (('front', (1, 2), (3, 4)), ('rear', (3, 4), (1, 2))):
 M.a('  fit feed_union_thread = threaded(lube.feed_union, case_right, pitch: 1.5)')
 M.a('  fit return_union_thread = threaded(lube.return_union, case_right, pitch: 1.5)')
 M.a('  fit pressure_plug_thread = threaded(lube.pressure_plug, case_right, pitch: 1)')
+M.a('  fit main_feed_plug_thread = threaded(lube.main_feed_plug, case_right, pitch: 1)')
+M.a('  fit relief_valve_thread = threaded(lube.relief_valve, case_right, pitch: 1)')
+M.a('  fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)')
+M.a('  fit filter_cap_thread = threaded(lube.oil_filter, case_left, pitch: 1.5)')
 for i in range(1, len(SCREWS) + 1): M.a('  fit case_screw_%d_thread = threaded(case_screw_%d, case_right, pitch: 1)' % (i, i))
 for i in (1, 2, 3): M.a('  fit plate_screw_%d_thread = threaded(gearbox.plate_screw_%d, case_left, pitch: 0.8)' % (i, i))
 M.a('  fit guard_screw_a_thread = threaded(covers.guard_screw_a, case_left, pitch: 1)')

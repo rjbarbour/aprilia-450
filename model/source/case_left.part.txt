@@ -51,13 +51,13 @@ part "Crankcase, left half" {
   gearbox = cut(box_plan, depth: 38)
 
   // why: the side walls are cored to about 5 mm. The crank chamber is deepened to the alternator chest floor round the main bearing boss, with three ribs, one of them carrying the bearing's oil drilling; the gearbox is deepened to 5 mm from the outer face, leaving a boss round the mainshaft bearing, the selector shaft and the guard screw; the output bearing sits in the outer boss
-  sketch chamber_core_plan on yz(60) { ring = circle(r: 56) - circle(r: 29) - rect(31, 12, center: [-28.61, -31.43], turn: -132.315 deg) - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) }
+  sketch chamber_core_plan on yz(60) { ring = circle(r: 56) - circle(r: 29) - rect(31, 12, center: [-31.71, -28.29], turn: -138.264 deg) - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) }
   chamber_core = cut(chamber_core_plan, depth: 25)
   sketch box_core_plan on yz(55) { deep = box_shape(1) - circle(r: 25, center: [main_y, main_z]) - circle(r: 12, center: [190.3, -33.4]) - circle(r: 9, center: [108.83, -10.57]) - rect(6, 40, center: [main_y, main_z - 40]) - rect(6, 34, center: [out_y, out_z - 60]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil gallery and the main bearing feed, the lay shaft, the starter, the idler, the oil filter seat, the guard screws and the rear mount
-  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-56.09, -61.61]) - rect(44, 12, center: [-48.85, -53.65], turn: -132.3 deg) - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 26, center: [-62, -75]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-62, -44]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [201, -50]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 7.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 7.5, center: [-23, 112]), -3), 3) }
+  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 21, center: [-67.30, -60.04]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [201, -50]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 7.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 7.5, center: [-23, 112]), -3), 3) }
   face_core = cut(face_core_plan, depth: 55)
   // why: the front bore stops 33 mm into this half, so the metal behind it is cored from the alternator chest, leaving 5 mm round the bore, the deck flange and the stud bosses
   sketch blind_plan on yz(65) { pocket = rect(42, 64, center: [-63.49, 53.46], turn: 139.9 deg, corner: 6) }
@@ -116,7 +116,7 @@ part "Crankcase, left half" {
   // why: sixteen screws hold the halves together, seven M7 and nine M6 (the original has fifteen). Each passes through a full-depth boss in this half, with its head on the outer face or the alternator chest floor, and screws into the right half. The seats are to be spot-faced when the case is machined; the spot faces are not drawn. Positions are assumed, not taken from the original
   // rough: the clamp load and the sealing of the joint between screws are not calculated. The two screws on the swingarm pivot face stand 23 and 26 mm from the pivot centre; the swingarm is not drawn, so their room beside its boss is unchecked
   frame joint_seat_chest = place(origin: [65, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  joint_holes_chest_m7 = hole(joint_seat_chest, at: [[-84, -12], [-62, -44], [-33, -66], [87, 55], [60, -35], [-23, 112]], d: 7.6)
+  joint_holes_chest_m7 = hole(joint_seat_chest, at: [[-84, -12], [-66, -40], [-33, -66], [87, 55], [60, -35], [-23, 112]], d: 7.6)
   joint_holes_chest_m6 = hole(joint_seat_chest, at: [[-108, 20]], d: 6.6)
   frame joint_seat_side = place(origin: [60, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   joint_holes_side_m7 = hole(joint_seat_side, at: [[58, -88]], d: 7.6)
@@ -125,7 +125,7 @@ part "Crankcase, left half" {
   joint_holes_pivot_m6 = hole(joint_seat_pivot, at: [[212, 12], [204, 60]], d: 6.6)
   frame joint_screw_1 = place(origin: [65, -108, 20], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_2 = place(origin: [65, -84, -12], z: [1, 0, 0], x: [0, 1, 0])
-  frame joint_screw_3 = place(origin: [65, -62, -44], z: [1, 0, 0], x: [0, 1, 0])
+  frame joint_screw_3 = place(origin: [65, -66, -40], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_4 = place(origin: [65, -33, -66], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_5 = place(origin: [60, 8, -93], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_6 = place(origin: [60, 58, -88], z: [1, 0, 0], x: [0, 1, 0])
@@ -140,15 +140,20 @@ part "Crankcase, left half" {
   frame joint_screw_15 = place(origin: [65, 60, -35], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_16 = place(origin: [65, -23, 112], z: [1, 0, 0], x: [0, 1, 0])
 
-  // Oil: pressure gallery across the joint, a feed up to the main bearing
-  // rough: the main bearing feeds are drawn without the entry they would be drilled from, and the filter's ports are not drawn
-  gallery = cut(along: [[-1, -56.09, -61.61], [58, -56.09, -61.61]], d: 8)
-  main_feed = cut(along: [[43, -56.09, -61.61], [43, 0, 0]], d: 5)
-
-  // Breather outlet on the flat top behind the rear cylinder
-  // rough: the breather path from the crank chamber, and its oil separator, are not drawn
-  breather = cut(along: [[20, 150, 89], [20, 150, 70]], d: 10)
-  frame breather_seat = place(origin: [20, 150, 88], z: [0, 0, 1], x: [1, 0, 0])
+  // why: the oil filter stands in a tower cast on the front lower face, closed by a screwed cap, with its top below the starter and its lowest point above the sump floor. Oil from the pump arrives in the dirty gallery and rises through the inlet port into the tower, round the outside of the element; filtered oil leaves down the middle, through the raised seat, into the clean gallery and on up the same drilling to the left main bearing. The clean gallery carries the rest across the joint to the right main bearing
+  // rough: where the two galleries cross the joint they are sealed only by the joint sealant; hollow dowels or O-rings there are not drawn. The element's end seals, its spring and the cap's O-ring are not drawn. No bypass valve is drawn
+  filter_tower = tube(along: [[39, -64.38, -57.31], [39, -89.23, -80.51]], d: 40)
+  filter_bore = cut(along: [[39, -67.30, -60.04], [39, -89.96, -81.19]], d: 32)
+  filter_mouth = cut(along: [[39, -81.92, -73.68], [39, -89.96, -81.19]], d: 34.6)
+  filter_seat_boss = tube(along: [[39, -66.57, -59.36], [39, -70.22, -62.77]], d: 14)
+  gallery = cut(along: [[-1, -62.0, -55.31], [44, -62.0, -55.31]], d: 8)
+  dirty_gallery = cut(along: [[-1, -54.83, -62.99], [42, -54.83, -62.99]], d: 6)
+  // why: one drilling, made down the middle of the open tower, is the filter's outlet and the left main bearing's feed, so it needs no plug. It slants 4 mm outward on its way, to reach the bearing at its oil groove
+  main_feed = cut(along: [[39, -71.03, -63.37], [44.10, 0, 0]], d: 5)
+  filter_inlet = cut(along: [[39, -60.75, -68.52], [39, -54.83, -62.99]], d: 6)
+  // why: a passage across the joint face, above the gearbox oil level (assumed), lets the crank chamber breathe into the gearbox, whose top carries the breather outlet. Without it the crank chamber had no vent
+  sketch vent_plan on yz(8) { v = rect(14, 8, center: [61, 20], corner: 2) }
+  crank_vent = cut(vent_plan, depth: 8)
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -168,7 +173,7 @@ part "Crankcase, left half" {
   frame idler_b = place(origin: [67, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
   frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
-  frame filter_seat = place(origin: [28, -57.2, -70.9], z: [0, -0.731, -0.682], x: [1, 0, 0])
+  frame filter_seat = place(origin: [39, -67.30, -60.04], z: [0, -0.73105, -0.68232], x: [1, 0, 0])
   frame top_mount = place(origin: [0, top_y, top_z], z: [1, 0, 0], x: [0, 1, 0])
   frame pivot = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
   frame rear_mount = place(origin: [0, rear_y, rear_z], z: [1, 0, 0], x: [0, 1, 0])

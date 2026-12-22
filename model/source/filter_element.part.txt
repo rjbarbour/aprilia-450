@@ -1,0 +1,12 @@
+partdown 2
+part "Oil filter element" {
+  material "Filter paper and steel" (density: 0.0012 g/mm3)
+  color "#d9c9a0"
+  bought
+  designation "Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside"
+  // why: full flow, between the pump and both main bearings. It stands on the raised seat in the tower, so that oil from the inlet port can pass under it to its outside
+  // rough: a small element, chosen to keep the tower above the sump floor; its area against the pump's flow, and so its service life, is not calculated
+  sketch plan on xy(4) { paper = circle(d: 30) - circle(d: 12) }
+  element = extrude(plan, 24)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

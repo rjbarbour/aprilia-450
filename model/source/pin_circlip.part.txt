@@ -1,0 +1,13 @@
+partdown 2
+part "Gudgeon pin circlip" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#3a3d42"
+  bought
+  designation "Wire circlip for a {pin_d} mm gudgeon pin, 1.2 mm round wire"
+  param pin_d: length = 17 in 15..20 "Pin bore that it fits"
+  // why: springs out into the groove at the end of the pin bore and stands in the pin's way
+  // rough: drawn as a full ring; the real one has a gap
+  sketch wire on xy { w = circle(d: 1.2, center: [0, pin_d / 2]) }
+  ring = revolve(wire, axis: x)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,1 +1,1 @@
-{"views": [{"name": "Joint screws", "look": "left", "section": {"axis": "x", "at": 0.523}}, {"name": "Case coring", "look": "left", "section": {"axis": "x", "at": 0.584}}, {"name": "Throttle bodies", "look": "top"}]}
+{"views": [{"name": "Crank oilways", "look": "front", "section": {"axis": "y", "at": 0.396}}, {"name": "Oil filter", "look": "left", "section": {"axis": "x", "at": 0.599}}, {"name": "Fuel caps", "look": "top"}]}

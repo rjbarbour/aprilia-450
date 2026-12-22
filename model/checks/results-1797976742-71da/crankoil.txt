@@ -1,0 +1,10 @@
+margin 1.5 mm outside each hole wall; journal 38, pin 35, hole in each journal 43 mm from the centre plane
+front rod feed               axis points blocked: 0 of 62; ring points with no metal: 27 of 992, at 0.5 to 2.5, 60.5 to 61.5 mm along
+front rod feed, cross hole   axis points blocked: 0 of 31; ring points with no metal: 44 of 496, at 0.5 to 2.5, 13.5 to 17.5, 28.5 to 30.5 mm along
+rear rod feed                axis points blocked: 0 of 62; ring points with no metal: 27 of 992, at 0.5 to 2.5, 60.5 to 61.5 mm along
+rear rod feed, cross hole    axis points blocked: 0 of 31; ring points with no metal: 44 of 496, at 0.5 to 2.5, 13.5 to 17.5, 28.5 to 30.5 mm along
+margin 2.0 mm outside each hole wall; journal 38, pin 35, hole in each journal 43 mm from the centre plane
+front rod feed               axis points blocked: 0 of 62; ring points with no metal: 27 of 992, at 0.5 to 2.5, 60.5 to 61.5 mm along
+front rod feed, cross hole   axis points blocked: 0 of 31; ring points with no metal: 44 of 496, at 0.5 to 2.5, 13.5 to 17.5, 28.5 to 30.5 mm along
+rear rod feed                axis points blocked: 0 of 62; ring points with no metal: 27 of 992, at 0.5 to 2.5, 60.5 to 61.5 mm along
+rear rod feed, cross hole    axis points blocked: 0 of 31; ring points with no metal: 44 of 496, at 0.5 to 2.5, 13.5 to 17.5, 28.5 to 30.5 mm along

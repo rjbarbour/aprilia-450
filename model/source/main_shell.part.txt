@@ -1,0 +1,19 @@
+partdown 2
+part "Main bearing shells, pair, grooved" {
+  material "Steel-backed bearing" (density: 0.0079 g/mm3)
+  color "#c9b98a"
+  bought
+  designation "Plain main half-shells, pair, {inner} x {outer} x {width}, with an oil groove all round and a feed hole"
+  param inner: length = 38 in 30..40 "Journal"
+  param outer: length = 41 in 34..44 "Housing"
+  param width: length = 24 in 12..30 "Width"
+  param groove_at: length = 0 in -8..8 "Groove and hole, from the middle of the width"
+  param feed_turn: angle = 0 in -180..180 "Feed hole, turned from this part's X"
+  sketch ring on xy { r = circle(d: outer) - circle(d: inner + 0.05) }
+  shells = extrude(ring, width, both: true)
+  // why: the groove carries oil from the case's feed hole all round the journal, so the hole in the journal that feeds the rod bearing is supplied at every crank angle
+  sketch groove_plan on xz { g = rect(0.9, 4, center: [inner / 2 + 0.375, groove_at]) }
+  groove = cut(groove_plan, axis: y)
+  feed_hole = cut(along: [[(inner / 2 - 1) * cos(feed_turn), (inner / 2 - 1) * sin(feed_turn), groove_at], [(outer / 2 + 1) * cos(feed_turn), (outer / 2 + 1) * sin(feed_turn), groove_at]], d: 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

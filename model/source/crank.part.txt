@@ -10,7 +10,9 @@ part "Crankshaft" {
   param pin_d: length = 35 in 32..38 "Crankpin diameter"
   param cw_r: length = 57 in 50..60 "Counterweight radius"
   param web_t: length = 13.9 in 10..16 "Web thickness"
-  param rev_limit: ratio = 10000 in 6000..13000 "Rev ceiling (rpm)"
+  param rev_limit: ratio = 9000 in 6000..13000 "Rev ceiling (rpm)"
+  param feed_x: length = 43 in 38..52 "Oil hole in each main journal, from the centre plane"
+  param feed_rise: length = 8.5 in 0..10 "Cross hole in the pin, above the pin's centre"
   let throw = stroke / 2
   let web_in = 20.6
   let web_out = web_in + web_t
@@ -39,9 +41,15 @@ part "Crankshaft" {
   sketch web_l_plan on yz(web_in) { web = web_shape(1) }
   web_left = extrude(web_l_plan, web_t)
 
-  // Oil way from each main journal to the pin
-  feed_r = cut(along: [[-47, 0, main_d / 2 + 2], [-10, 0, throw]], d: 5)
-  feed_l = cut(along: [[47, 0, main_d / 2 + 2], [10, 0, throw]], d: 5)
+  // why: each rod bearing gets pressure oil from its own main journal. The drilling starts on the journal surface, on the side away from the pin, under the groove of the main bearing shell, and runs steeply through the web into the crankpin under the middle of that rod; a cross hole through the pin, square to the throw, lets the oil out on both sides. Drilled from the journal, so nothing needs plugging. It is aimed feed_rise above the pin's centre, so that it crosses from web to pin well inside the pin: aimed at the centre it broke out at the corner between web and pin. The first drilling of all ran along the outside of the journal and ended blind
+  // rough: the holes' edges are to be radiused and polished; their effect on the fatigue strength of the pin and web, and their places against the bearing loads, are not checked
+  let feed_run = sqrt((feed_x - 10.2) * (feed_x - 10.2) + (throw + feed_rise + main_d / 2) * (throw + feed_rise + main_d / 2))
+  let feed_u = (feed_x - 10.2) / feed_run
+  let feed_w = (throw + feed_rise + main_d / 2) / feed_run
+  feed_r = cut(along: [[-feed_x - 3 * feed_u, 0, -main_d / 2 - 3 * feed_w], [-10.2, 0, throw + feed_rise]], d: 5)
+  feed_l = cut(along: [[feed_x + 3 * feed_u, 0, -main_d / 2 - 3 * feed_w], [10.2, 0, throw + feed_rise]], d: 5)
+  pin_oil_r = cut(along: [[-10.2, -pin_d / 2 - 1, throw + feed_rise], [-10.2, pin_d / 2 + 1, throw + feed_rise]], d: 4)
+  pin_oil_l = cut(along: [[10.2, -pin_d / 2 - 1, throw + feed_rise], [10.2, pin_d / 2 + 1, throw + feed_rise]], d: 4)
 
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame pin_front = place(origin: [-10.2, 0, throw], z: [1, 0, 0], x: [0, 1, 0])

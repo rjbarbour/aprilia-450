@@ -1,0 +1,12 @@
+partdown 2
+part "Oilway plug, flush" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Tapered screw plug M{d} x 1 with hexagon socket, DIN 906, fitted flush with thread sealant"
+  param d: length = 8 in 6..12 "Thread"
+  // why: closes the outer end of a drilling that has to be made from outside: the pump's pressure drilling (M10) and the right main bearing's feed (M8). It has no collar, so the two stand clear of each other. It is meant to hold oil pressure only with sealant on its taper thread (not tested)
+  sketch half on xz { profile = polygon([[0, -7], [d / 2 - 0.05, -7], [d / 2 - 0.05, 0], [0, 0]]) }
+  plug = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

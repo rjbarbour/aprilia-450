@@ -1,0 +1,68 @@
+lay_gear_room    d 102   L  13.1  ring points in air  162 of  208
+      air from 0.5 to 12.5 along it, 162 points, about [-72, -15, 67]
+main_bore        d 41    L  36.0  ring points in air  100 of  576
+      air from 0.5 to 4.5 along it, 80 points, about [-32, -0, 0]
+      air from 11.5 to 14.5 along it, 4 points, about [-43, -16, -16]
+      air from 35.5 to 35.5 along it, 16 points, about [-66, -0, 0]
+lay_bore         d 13    L  67.0  ring points in air   32 of 1072
+      air from 0.5 to 0.5 along it, 16 points, about [0, -16, 77]
+      air from 66.5 to 66.5 along it, 16 points, about [-66, -16, 77]
+mainshaft_bore   d 52    L  18.0  ring points in air   16 of  288
+      air from 0.5 to 0.5 along it, 16 points, about [-38, 96, 14]
+mainshaft_pass   d 30    L  12.0  ring points in air   32 of  192
+      air from 0.5 to 0.5 along it, 16 points, about [-54, 96, 14]
+      air from 11.5 to 11.5 along it, 16 points, about [-66, 96, 14]
+output_bore      d 40    L  15.0  ring points in air   16 of  240
+      air from 0.5 to 0.5 along it, 16 points, about [-38, 150, 31]
+pivot_bore       d 17.2  L  62.0  ring points in air  112 of  992
+      air from 0.5 to 0.5 along it, 16 points, about [0, 212, 36]
+      air from 56.5 to 61.5 along it, 96 points, about [-58, 212, 36]
+rear_bore        d 10.6  L  62.0  ring points in air  480 of  992
+      air from 0.5 to 0.5 along it, 16 points, about [0, 185, -79]
+      air from 33.5 to 61.5 along it, 464 points, about [-46, 185, -79]
+top_bore         d 10.6  L  13.0  ring points in air   32 of  208
+      air from 0.5 to 0.5 along it, 16 points, about [-68, -32, 174]
+      air from 12.5 to 12.5 along it, 16 points, about [-80, -32, 174]
+pump_pocket      d 46.1  L  26.0  ring points in air   30 of  416
+      air from 0.5 to 0.5 along it, 16 points, about [-66, 42, -64]
+      air from 9.5 to 18.5 along it, 14 points, about [-52, 34, -70]
+scavenge         d 9     L  33.1  ring points in air  304 of  528
+      air from 0.5 to 16.5 along it, 181 points, about [-26, 25, -67]
+      air from 20.5 to 32.5 along it, 123 points, about [-44, 37, -65]
+gallery          d 8     L  48.0  ring points in air   29 of  768
+      air from 0.5 to 0.5 along it, 16 points, about [0, -62, -55]
+      air from 42.5 to 45.5 along it, 13 points, about [-43, -62, -55]
+dirty_gallery    d 6     L  57.5  ring points in air   44 of  912
+      air from 0.5 to 0.5 along it, 16 points, about [0, -55, -63]
+      air from 52.5 to 56.5 along it, 28 points, about [-54, -55, -63]
+main_feed        d 5     L  97.7  ring points in air  385 of 1568
+      air from 0.5 to 0.5 along it, 14 points, about [-42, -73, -64]
+      air from 11.5 to 18.5 along it, 42 points, about [-41, -62, -55]
+      air from 77.5 to 97.5 along it, 329 points, about [-43, -7, -7]
+pressure         d 6     L 104.5  ring points in air  152 of 1680
+      air from 0.5 to 8.5 along it, 63 points, about [-54, 27, -50]
+      air from 45.5 to 54.5 along it, 58 points, about [-58, -19, -56]
+      air from 84.5 to 88.5 along it, 15 points, about [-49, -55, -63]
+      air from 104.5 to 104.5 along it, 16 points, about [-54, -72, -67]
+breather_thread  d 12.5  L  14.0  ring points in air   16 of  224
+      air from 0.5 to 0.5 along it, 16 points, about [-46, 204, 72]
+breather         d 9     L  21.0  ring points in air   96 of  336
+      air from 7.5 to 20.5 along it, 96 points, about [-46, 186, 51]
+feed_seat        d 22    L  48.0  ring points in air  620 of  768
+      air from 0.5 to 47.5 along it, 620 points, about [-46, -59, -88]
+feed_thread      d 12.5  L  13.0  ring points in air   16 of  208
+      air from 0.5 to 0.5 along it, 16 points, about [-47, -32, -86]
+feed_gallery     d 7     L  63.5  ring points in air   33 of 1008
+      air from 0.5 to 1.5 along it, 16 points, about [-48, -21, -88]
+      air from 58.5 to 62.5 along it, 17 points, about [-51, 40, -88]
+feed_port        d 9     L  13.2  ring points in air  105 of  208
+      air from 0.5 to 3.5 along it, 10 points, about [-51, 36, -92]
+      air from 7.5 to 12.5 along it, 95 points, about [-51, 42, -83]
+return_seat      d 24    L  48.0  ring points in air  621 of  768
+      air from 0.5 to 47.5 along it, 621 points, about [-27, -59, -88]
+return_thread    d 12.5  L  13.0  ring points in air   16 of  208
+      air from 0.5 to 0.5 along it, 16 points, about [-26, -32, -86]
+tank_return      d 9     L  68.0  ring points in air   48 of 1088
+      air from 59.5 to 66.5 along it, 48 points, about [-28, 42, -82]
+return_cross     d 9     L  19.5  ring points in air   48 of  304
+      air from 1.5 to 8.5 along it, 48 points, about [-26, 40, -87]
