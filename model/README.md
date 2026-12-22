@@ -75,8 +75,8 @@ Measured in the model unless marked. The command and output behind each figure t
 2. The oil filter is not in the oil circuit: its ports are not drawn and the left gallery is blind.
 3. No oil hole is drawn in the rod small end.
 4. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
-5. Two joint screws stand 23 mm and 26 mm from the swingarm pivot centre. The swingarm is not drawn, so that room is unchecked.
-6. The oilway plug boss stands about 7 mm proud of the front face. Its room to the frame and exhaust is unchecked.
+5. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table; see the results file). The swingarm is not drawn, so that room is unchecked.
+6. The oilway plug boss stands about 7 mm proud of the front face (assumed from the drawing; not probed). Its room to the frame and exhaust is unchecked.
 7. Cover, cam-cap and clutch-spring screws are not drawn.
 8. Seals, chain guides, tensioners and selector internals are not drawn.
 9. Cam profiles have no ramps; the exhaust lobe is 6 mm wide.
