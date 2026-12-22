@@ -35,7 +35,7 @@ The four pictures in the table, and the one at the top, are renders of the secon
 | | |
 |---|---|
 | ![Section through both cylinders on the engine's centre plane](docs/images/section-through-both-cylinders.png) | ![The moving parts seen from the right](docs/images/moving-parts-right.png) |
-| **Section on the centre plane.** Front cylinder on the left. Ports, valves, cam boxes, the cored right case and the gearbox chamber. | **Moving parts from the right.** A 25-tooth gear on the crank turns a 38-tooth gear on the lay shaft; a chain runs from the lay shaft to each cam, which turns at half crank speed. |
+| **Section on the centre plane.** Front cylinder on the left. Ports, valves, cam boxes, the cored right case and the gearbox chamber. | **Moving parts from the right.** A gear on the crank turns the lay shaft, and a chain runs from the lay shaft to each cam. As drawn: 25 and 38 gear teeth, cams at half crank speed (documented in `model/source/` and `model/generators/asm.py`; the original's tooth counts differ). |
 | ![The whole engine from outside](docs/images/engine-outside.png) | ![The right crankcase half, inside and outside](docs/images/right-case-half.png) |
 | **The whole engine.** 140 bodies, 36.6 kg as drawn (measured in the model). Outer shapes are blocks, not cast forms. | **Right case half.** Walls cored to 5 mm in issue #10; mass 4.75 kg (measured in the model). |
 
