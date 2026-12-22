@@ -20,18 +20,19 @@ for c in ('front','rear'):
     a=AX[c]
     m+=[add(c+'_rod_shell','crank',a['up']),add(c+'_rod','crank',a['up']),add(c+'_cap',c+'_rod',a['dn']),add([c+'_bolt_a',c+'_bolt_b'],c+'_cap',BOLT[c],'screw')]
 S("Bolt the rods to the crank","On the bench. Each shell pair is two halves: one in the rod, one in the cap. Oil them, match each cap to its rod, and tighten the M8 x 1 bolts by torque and angle to the bolt maker's figure. The front cylinder's rod sits on the right, the rear one on the left.",m)
-S("Fit the right case bearings","Warm the case first. Press in the main shells, the mainshaft bearing and the output bearing from the inside, with the shell joints clear of the oil hole.",
-  [add(['main_shell_right','main_bearing_right','out_bearing_right'],'case_right','+x','press')])
+S("Fit the right case bearings and the oilway plug","Blow the oil drillings through first. Fit the M10 x 1 plug in the boss on the front face with its sealing washer and thread-locker; it closes the outer end of the pump's pressure drilling, and the torque for it is not set. Then warm the case and press in the main shells, the mainshaft bearing and the output bearing from the inside, with the shell joints clear of the oil hole.",
+  [add('pressure_plug','case_right',[0,-0.984,-0.178],'screw'),add(['main_shell_right','main_bearing_right','out_bearing_right'],'case_right','+x','press')])
 S("Lower the crank into the right case","Lay the right case outer side down. Guide each rod into its half of the cylinder mouth as the crank goes down into the main bearing.",
   [add('case_right','crank','-x'),{"on":"case_right","up":"+x"}])
 S("Build up the output shaft","Slide the five driven gears onto the output shaft. The selector forks, dogs and circlips are not drawn; carry them over from the original gearbox.",
   [add(['output_gear_5','output_gear_4','output_gear_3','output_gear_2','output_gear_1'],'output_shaft','+x')])
 S("Drop in the gearbox shafts and drum","Lower the mainshaft and the output shaft into their bearings together, then the selector drum.",
   [add('mainshaft','case_right','+x'),add('output_shaft','case_right','+x'),add('shift_drum','case_right','+x')])
-S("Fit the left case bearings","Main shells, mainshaft bearing and output bearing from the inside. Fit the retaining plate over the output bearing and tighten its three M5 screws to 6 N·m with thread-locker. The lay shaft's small ball bearing goes in from the outside, where nothing drawn retains it.",
-  [add(['main_shell_left','main_bearing_left','out_bearing_left'],'case_left','-x','press'),add('bearing_plate','case_left','-x'),add(['plate_screw_1','plate_screw_2','plate_screw_3'],'bearing_plate','-x','screw'),add('lay_bearing_left','case_left','+x','press')])
-S("Close the cases","Run a bead of sealant round the joint face and lower the left case on. FAULT IN THE DRAFT: the joint screws and their bosses are not drawn. The original uses fifteen (seven M7, eight M6); nothing here can be tightened until they are designed.",
-  [add('case_left','case_right','+x')])
+S("Fit the left case bearings","Main shells, mainshaft bearing and output bearing from the inside. Fit the retaining plate over the output bearing and tighten its three M5 screws to 6 N·m with thread-locker. The lay shaft's small ball bearing goes in from the outside against its shoulder; fit the circlip in the groove behind it and check that it has sprung fully home.",
+  [add(['main_shell_left','main_bearing_left','out_bearing_left'],'case_left','-x','press'),add('bearing_plate','case_left','-x'),add(['plate_screw_1','plate_screw_2','plate_screw_3'],'bearing_plate','-x','screw'),add('lay_bearing_left','case_left','+x','press'),add('lay_circlip','case_left','+x')])
+SCREWS=json.load(open('/home/claude/gen/screws.json'))
+S("Close the cases","Run a bead of sealant round the joint face and lower the left case on. Fit the sixteen joint screws from the left: seven M7 and nine M6, in the three lengths on the buying list, the longest in the alternator chest and the shortest beside the swingarm pivot. Tighten them in stages, working outward from the crank. Their torque is not set yet: the original's figures have not been read from the manual, and the positions here are not the original's.",
+  [add('case_left','case_right','+x'),add(['case_screw_%d'%i for i in range(1,len(SCREWS)+1)],'case_left','+x','screw')])
 S("Fit the lay shaft and its gear","Press the 38-tooth gear onto the lay shaft from its plain end, up against the hub. Then push the shaft through both case walls from the right, into its ball bearing on the left.",
   [add('lay_gear','lay_shaft','+x','press'),add('lay_shaft','case_right','-x')])
 m=[{"on":"case_right","up":"+z"}]
@@ -71,7 +72,7 @@ for c,tdc in (('front','front top dead centre on its firing stroke'),('rear','re
     a=AX[c]; h=c+'_head'; sa,sb=SIDE[c]
     S("Time and fit the %s camshaft"%c,"Stand the engine upright and lock the crank at %s. Screw the sprocket to the camshaft, lay the camshaft into the chain loop with its marks level with the head face, and fit the two caps. Then fit the exhaust rocker on its two pins. The cap screws are not drawn."%tdc,
       [{"on":"case_right","up":"+z"},add(c+'_cam_sprocket',c+'_cam',sa,'screw'),add(c+'_cam',h,a['up']),add([c+'_cam_cap_a',c+'_cam_cap_b'],h,a['up']),add(c+'_rocker',h,a['up']),add(c+'_rocker_pin_a',c+'_rocker',sa),add(c+'_rocker_pin_b',c+'_rocker',sb)])
-S("Fit the oil filter, unions and mount spacer","Screw in the oil filter cover, the feed union (the straight one, with the hexagon outside the recess), the return union beside it and the breather union. Rest the spacer between the upper mount lugs; the frame bolt holds it.",
+S("Fit the oil filter, unions and mount spacer","Screw in the oil filter cover, the feed union (the short one, with its hexagon just outside the recess), the return union beside it (the long one, so that the two hexagons do not stand side by side) and the breather union. Rest the spacer between the upper mount lugs; the frame bolt holds it.",
   [add('oil_filter','case_left',[0,-0.731,-0.682],'screw'),add('feed_union','case_right','-y','screw'),add('return_union','case_right','-y','screw'),add('breather_union','case_left','+y','screw'),add('mount_spacer','case_left','+z')])
 S("Fit the valve covers and throttle bodies","Check the valve clearances first: inlet 0.07 to 0.12 mm, exhaust 0.17 to 0.22 mm, as the original. Push an injector into each throttle body's boss; the fuel rail or hose caps that hold them in are not drawn.",
   [add('front_cover','front_head',F),add('rear_cover','rear_head',R),add('front_throttle','front_head',AX['front']['thr']),add('rear_throttle','rear_head',AX['rear']['thr']),
@@ -80,8 +81,7 @@ S("Have it checked before any start","This is a draft. Before the engine is turn
 tab={"title":"Build it","about":"Have the parts made, then assemble the engine","show":"build","format":"2.118",
  "before":[{"title":"Confirm the mounts on the bike","note":"The three frame mounts, the output shaft and the inlet and exhaust faces were measured from a scan of an SXV 550. Check each on the RXV 450 and correct the sizes marked PLACEHOLDER before any metal is cut. The installed attitude and the chain line are not yet settled."},
    {"title":"Have an engine designer check it","note":"This is a second-pass draft, not a proven engine. Oilways, cooling passages, seals, fasteners, chain guides, the selector mechanism and the balance of the crank still need designing and checking by someone qualified before anything is made or run."}],
- "buy":[{"name":"Crankcase joint screws","note":"Not drawn. The original uses seven M7 x 1 and eight M6 x 1"},
-   {"name":"Cover, cam cap and clutch spring screws","note":"Not drawn"},
+ "buy":[{"name":"Cover, cam cap and clutch spring screws","note":"Not drawn"},
    {"name":"Gudgeon pin circlips, {front_pin.d as length}","count":4},
    {"name":"Gasket, O-ring and oil seal set","note":"Not drawn. Includes the barrel spigot O-rings and the oil pump housing seal"},
    {"name":"Cam chain guides and tensioners","note":"Not drawn","count":2},
@@ -98,7 +98,7 @@ tab={"title":"Build it","about":"Have the parts made, then assemble the engine",
     {"title":"Sand cast the two case halves","note":"A356 aluminium, with cores for the crank chamber, gearbox, side chests and the lightening pockets on the joint face. Walls are 5 mm nominal.","by":"mold","with":"pour","color":"#ff7a1a"},
     {"title":"Heat treat to T6","note":"Solution treat and age before finish machining."},
     {"title":"Machine the joint faces and bores","note":"Bolt the halves together to bore the main bearing, gearbox and lay shaft seats in line, then machine the decks, cover faces and mount bosses.","by":"mill","with":"machine"},
-    {"title":"Drill the oilways and tap the threads","note":"Stud, guard, union and drain threads as the model shows them.","by":"thread"}]},
+    {"title":"Drill the oilways and tap the threads","note":"Stud, guard, union, plug and joint screw threads as the model shows them. Spot-face the sixteen joint screw seats on the left half. The pump's pressure drilling is made from the boss on the front face of the right half. The two main bearing feeds are drawn without an entry to drill them from; that is still to be designed.","by":"thread"}]},
   {"parts":["barrel.part"],"mark":False,"steps":[
     {"title":"Cast the barrels","note":"A356 aluminium, with a core for the water jacket.","by":"mold","with":"pour","color":"#ff7a1a"},
     {"title":"Heat treat to T6"},
@@ -129,7 +129,7 @@ tab={"title":"Build it","about":"Have the parts made, then assemble the engine",
   {"parts":["camshaft.part"],"mark":False,"steps":[
     {"title":"Turn the camshaft blank","by":"turn"},
     {"title":"Harden and grind the lobes","note":"Grind the inlet and exhaust lobes to the profiles in the model, then add opening and closing ramps, which the model does not have."}]}],
- "flexible":["front_chain","rear_chain","front_rod_shell","rear_rod_shell","front_pin","rear_pin","front_ex_a_spring","front_ex_b_spring","rear_ex_a_spring","rear_ex_b_spring","front_ring_top","front_ring_second","front_ring_oil","rear_ring_top","rear_ring_second","rear_ring_oil","front_gasket","rear_gasket"],
+ "flexible":["front_chain","rear_chain","front_rod_shell","rear_rod_shell","front_pin","rear_pin","front_ex_a_spring","front_ex_b_spring","rear_ex_a_spring","rear_ex_b_spring","front_ring_top","front_ring_second","front_ring_oil","rear_ring_top","rear_ring_second","rear_ring_oil","front_gasket","rear_gasket","lay_circlip"],
  "steps":steps}
 import re
 ren=json.load(open('/home/claude/gen/rename.json')); ren['front_injector']='front.injector'; ren['rear_injector']='rear.injector'

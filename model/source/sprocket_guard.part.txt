@@ -31,5 +31,8 @@ part "Output sprocket guard" {
   ear_pads = extrude(ear_plan, 6)
   frame ear_face = place(origin: [72, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   screw_holes = hole(ear_face, at: [[116.23, 78.42], [108.83, -10.57]], d: 6.6, depth: 6)
+  // why: the head of the crankcase joint screw at y 131, z 81.3 stands in the rim here, so the rim is relieved round it; the head fills the notch to within 1.5 mm. Keep this in step with the screw table in the case generator
+  sketch head_relief_plan on yz(70) { r = circle(r: 7.5, center: [131, 81.3]) }
+  head_relief = cut(head_relief_plan, depth: 10)
   frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

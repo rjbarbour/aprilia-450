@@ -9,6 +9,7 @@ part "Connecting rod" {
   param big_d: length = 38 in 36..42 "Big-end bore"
   param small_d: length = 17 in 15..20 "Small-end bore"
   param width: length = 19.6 in 16..22 "Width"
+  param small_clear: length = 0.02 in 0.01..0.04 "Small-end running clearance on diameter"
   param piece: count = 0 in 0..1 "0 rod, 1 cap"
   let bolt_y = 24.5
 
@@ -18,7 +19,9 @@ part "Connecting rod" {
   }
   body = extrude(side, width, both: true)
   big_bore = cut(along: [[-20, 0, 0], [20, 0, 0]], d: big_d)
-  small_bore = cut(along: [[-20, 0, length], [20, 0, length]], d: small_d)
+  // why: the pin turns in the small end, so the bore is larger than the pin by a running clearance. 0.02 mm is assumed for a 17 mm coated pin in a steel rod; confirm it with the pin and rod makers. The pin is drawn 0.01 under its nominal size
+  // rough: oil reaches the small end by splash only; no oil hole is drawn, and whether one is needed is not decided
+  small_bore = cut(along: [[-20, 0, length], [20, 0, length]], d: small_d - 0.01 + small_clear)
   // I-section shank
   sketch pocket_plan on yz(width / 2) {
     pocket = slot(from: [0, 30], to: [0, length - 20], width: 13, end_width: 8)

@@ -89,12 +89,13 @@ c.a('  pose rear_top = [spin: 332.9 deg]')
 # ---------------------------------------------------------------- timing drive
 t = sub('timing', 'timing_drive', 'Timing drive',
         '25 to 38 tooth gears to the lay shaft, then 19 to 25 tooth chain sprockets to each cam, so the cams turn at half crank speed. lay_turn is tied to the crank in main.asm',
-        ('lay_axis', 'lay_bearing', 'right_lay_bearing', 'chain_front', 'chain_rear'))
+        ('lay_axis', 'lay_bearing', 'lay_circlip_seat', 'right_lay_bearing', 'chain_front', 'chain_rear'))
 t.use('lay_shaft', 'lay_shaft')
 t.a('  joint lay_turn = revolute(lay_axis, lay_shaft.axis, same_way: true, free: true, at: 0 deg)')
 t.use('lay_gear', 'lay_gear'); t.fix('lay_gear_on', 'lay_shaft.axis', 'lay_gear.axis', off='0, 0, -77')
 t.use('lay_sprocket_left', 'lay_sprocket_left'); t.fix('lay_sprocket_left_on', 'lay_shaft.axis', 'lay_sprocket_left.axis')
 t.use('lay_bearing_left', 'bearing', bore=12, outer=21, width=5); t.fix('lay_bearing_left_in', 'lay_bearing', 'lay_bearing_left.base')
+t.use('lay_circlip', 'circlip', bore=21); t.fix('lay_circlip_in', 'lay_circlip_seat', 'lay_circlip.base')
 t.use('lay_bearing_right', 'bearing', bore=15, outer=32, width=9); t.fix('lay_bearing_right_in', 'right_lay_bearing', 'lay_bearing_right.base')
 t.use('front_chain', 'cam_chain'); t.fix('front_chain_on', 'chain_front', 'front_chain.base')
 t.use('rear_chain', 'cam_chain'); t.fix('rear_chain_on', 'chain_rear', 'rear_chain.base')
@@ -172,13 +173,14 @@ g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.b
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
-        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat'))
+        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'pressure_plug_seat'))
 o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.axis')
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
 o.use('feed_union', 'oil_spigot'); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
-o.use('return_union', 'oil_union'); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
+o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
+o.use('pressure_plug', 'oil_plug'); o.fix('pressure_plug_in', 'pressure_plug_seat', 'pressure_plug.seat')
 o.use('breather_union', 'oil_union'); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
 
 # ---------------------------------------------------------------- cooling
@@ -213,6 +215,12 @@ M = Asm('main', '77 degree V-twin engine, second pass',
         'Axes: origin at the crank centre, +X to the sprocket (left) side, front of the bike toward -Y, Z up as scanned')
 M.use('case_left', 'case_left'); M.use('case_right', 'case_right')
 M.fix('case_joint', 'case_left.world_fix', 'case_right.joint_face')
+# Joint screws: positions and sizes come from cases.py. Length is chosen so that about two diameters of thread are in the right half
+SCREWS = json.load(open('/home/claude/gen/screws.json'))
+M.a('  // Joint screws, from the left: seven M7 and nine M6')
+for i, (y, z, d, seat) in enumerate(SCREWS, 1):
+    length = {65: 80, 60: 75, 54.6: 70}[seat]
+    M.use('case_screw_%d' % i, 'case_screw_m%d' % d, length=length); M.fix('case_screw_%d_in' % i, 'case_left.joint_screw_%d' % i, 'case_screw_%d.seat' % i)
 def use_sub(inst, on='case_left.world_fix', to=None):
     M.a('  use %s = assembly("%s.asm")' % (inst, SUBS[inst].fname))
     M.fix(inst + '_in', on, to or inst + '.world')
@@ -239,6 +247,9 @@ for cy, r, l in (('front', (1, 2), (3, 4)), ('rear', (3, 4), (1, 2))):
     for i in r: M.a('  fit %s_stud_%d_thread = threaded(%s.stud_%d, case_right, pitch: 1.25)' % (cy, i, cy, i))
     for i in l: M.a('  fit %s_stud_%d_thread = threaded(%s.stud_%d, case_left, pitch: 1.25)' % (cy, i, cy, i))
 M.a('  fit feed_union_thread = threaded(lube.feed_union, case_right, pitch: 1.5)')
+M.a('  fit return_union_thread = threaded(lube.return_union, case_right, pitch: 1.5)')
+M.a('  fit pressure_plug_thread = threaded(lube.pressure_plug, case_right, pitch: 1)')
+for i in range(1, len(SCREWS) + 1): M.a('  fit case_screw_%d_thread = threaded(case_screw_%d, case_right, pitch: 1)' % (i, i))
 for i in (1, 2, 3): M.a('  fit plate_screw_%d_thread = threaded(gearbox.plate_screw_%d, case_left, pitch: 0.8)' % (i, i))
 M.a('  fit guard_screw_a_thread = threaded(covers.guard_screw_a, case_left, pitch: 1)')
 M.a('  fit guard_screw_b_thread = threaded(covers.guard_screw_b, case_left, pitch: 1)')
