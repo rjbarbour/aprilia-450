@@ -12,7 +12,9 @@ path = G.P + 'camshaft.part.txt'; src = open(path).read()
 H = G.head_geom(); R = G.rocker_geom(); bucket_r = float(re.search(r'polygon\(\[\[0, top\], \[([\d.]+), top\]', G.read('bucket')).group(1))
 
 # ---- inlet: the candidate curve, as given
-d = np.loadtxt(CSV, delimiter=',', skiprows=1); th_i = d[:, 0] * deg; s_i = d[:, 1]; RB = 14.0     # base circle radius, as the lobe had before
+v = json.load(open('/home/claude/aprilia-450/tools/cam/inputs.json'))      # the cam tool's inputs: the base circle, and the shares and ramp velocity of the inlet candidate
+val = lambda k: v[k]['value']
+d = np.loadtxt(CSV, delimiter=',', skiprows=1); th_i = d[:, 0] * deg; s_i = d[:, 1]; RB = val('base_radius_mm')     # base circle radius, defined once in tools/cam/inputs.json
 ds_i = np.gradient(s_i, th_i); dds_i = np.gradient(ds_i, th_i)
 on = np.where(s_i > 1e-4)[0]; a0, a1 = on[0] - 1, on[-1] + 1                                        # first and last rows on the base circle
 keep = np.unique(np.r_[np.arange(a0, a1 + 1, 2), a1])                                                # every degree
@@ -22,8 +24,6 @@ fig_in = dict(lift=float(s_i.max()), ramp_off_base_deg=float((th_i[a1] - th_i[a0
               contact_travel=float(np.abs(ds_i).max()), bucket_radius=bucket_r, least_radius=float((RB + s_i + dds_i)[a0 + 4:a1 - 3].min()), base_radius=RB)
 
 # ---- exhaust: valve lift curve (all assumed unless marked), then the rocker
-v = json.load(open('/home/claude/aprilia-450/tools/cam/inputs.json'))      # the shares and ramp velocity of the inlet candidate, reused
-val = lambda k: v[k]['value']
 EX_LIFT = 6.7          # mm at the valve. Assumed: the three-arc lobe gave 6.67 mm through the rocker (calculated, gen/camcheck.py), kept so that the piston pockets still suit it
 EX_PERIOD = 115.0      # cam degrees at 1 mm valve lift. Calculated from a documented figure: RXV exhaust opens 31 before BDC, closes 19 after TDC, 230 crank degrees (docs/reference/engine-reference-data.md section 2); applying it at 1 mm lift is assumed
 EX_RAMP_HOLD = 20.0    # cam degrees at ramp velocity. Assumed: with the 10 degree blend this gives a ramp 0.30 mm high at the valve, above the documented exhaust clearance of 0.17 to 0.22 mm

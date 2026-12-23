@@ -10,6 +10,7 @@ def let(name): return float(re.search(r'let %s = (-?[\d.]+)' % name, src).group(
 ang = math.radians(par('valve_angle')); su, cu = math.sin(ang), math.cos(ang)
 in_x, in_y, ex_x, ex_y, seat_z = (let(k) for k in ('in_x', 'in_y', 'ex_x', 'ex_y', 'seat_z'))
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
+def face_origin(name): return eval(re.search(r'frame %s = place\(origin: (\[.*?\])' % name, src).group(1))     # the port faces are defined once, in the head's frames
 def bore(name):
     m = re.search(r'%s = cut\(along: \[\[(.*?)\], \[(.*?)\]\], d: (\w+)\)' % name, src); return [np.array(eval('[' + g + ']'), float) for g in m.groups()[:2]]
 
@@ -85,9 +86,9 @@ head = '''  // Ports: each branch leaves its valve along the valve's axis, makes
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
   // rough: the wall between the two branches starts as a sharp edge, not a rounded nose; the valve guides and seat inserts are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
   // These lines are written by gen/ports.py. Change the choices there, not the numbers here'''
-port('inlet', 'in', in_x, in_y, np.array([0, -su, cu]), IN_D, IN_C, IN_L, IN_DIR, 'in_bore', [0, -92, 64.75])
+port('inlet', 'in', in_x, in_y, np.array([0, -su, cu]), IN_D, IN_C, IN_L, IN_DIR, 'in_bore', face_origin('inlet_face'))
 k = len(lines)
-port('exhaust', 'ex', ex_x, ex_y, np.array([0, su, cu]), EX_D, EX_C, EX_L, EX_DIR, 'ex_bore', [15.5, 61.3, 19.75])
+port('exhaust', 'ex', ex_x, ex_y, np.array([0, su, cu]), EX_D, EX_C, EX_L, EX_DIR, 'ex_bore', face_origin('exhaust_face'))
 m_in = re.search(r'\n(  in_bore = cut\(.*?\))\n', src).group(1); m_ex = re.search(r'\n(  ex_bore = cut\(.*?\))\n', src).group(1)
 block = '\n'.join([head] + lines[:k] + [m_in] + lines[k:] + [m_ex]) + '\n\n'
 i0 = src.index('  // Ports:'); i1 = src.index('  // Valve stems')
