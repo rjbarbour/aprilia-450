@@ -71,6 +71,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Which simulation level answers which question here | [`docs/simulation-fidelity.md`](docs/simulation-fidelity.md) | Explanation | Canonical for the choice; decision D-09 |
 | Pictures used in this file | [`docs/images/`](docs/images/) | Renders of the draft model | Supporting; out of date at the model's next change |
 | Working notes from 2026-12-22 | [`handoff/`](handoff/) | Dated notes | Historical; superseded by the reference data where they differ |
+| Check of the model against the agreed frame mounts, shafts and ports | [`tools/interface/`](tools/interface/) | Script | Supporting; the reference data holds the agreed figures |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 
 ## Boundaries
