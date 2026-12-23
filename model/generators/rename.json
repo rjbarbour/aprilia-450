@@ -157,6 +157,8 @@
 "plate_screw_2": "gearbox.plate_screw_2",
 "plate_screw_3": "gearbox.plate_screw_3",
 "out_seal": "gearbox.out_seal",
+"input_seal": "gearbox.input_seal",
+"shifter_seal": "gearbox.shifter_seal",
 "shift_drum": "gearbox.shift_drum",
 "oil_pump": "lube.oil_pump",
 "oil_pump_gear": "lube.oil_pump_gear",

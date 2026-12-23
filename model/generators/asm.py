@@ -196,7 +196,7 @@ cylinder('front'); cylinder('rear')
 # ---------------------------------------------------------------- gearbox and clutch
 g = sub('gearbox', 'gearbox', 'Gearbox and clutch',
         'Carried over from the RXV: shafts with the five gear pairs at the original tooth counts, primary 22 to 56. main_turn is tied to the crank in main.asm; the other ratios here are to the mainshaft',
-        ('main_axis', 'out_axis', 'left_main_bearing', 'right_main_bearing', 'left_out_bearing', 'right_out_bearing', 'plate_seat', 'plate_tap_1', 'plate_tap_2', 'plate_tap_3', 'out_seal_seat'))
+        ('main_axis', 'out_axis', 'left_main_bearing', 'right_main_bearing', 'left_out_bearing', 'right_out_bearing', 'plate_seat', 'plate_tap_1', 'plate_tap_2', 'plate_tap_3', 'out_seal_seat', 'input_seal_seat', 'shifter_seal_seat'))
 R_MAIN = -0.3928571
 g.use('mainshaft', 'mainshaft')
 g.a('  joint main_turn = revolute(main_axis, mainshaft.axis, same_way: true, free: true, at: 0 deg)')
@@ -216,6 +216,8 @@ g.use('bearing_plate', 'bearing_plate'); g.fix('bearing_plate_on', 'plate_seat',
 for i in (1, 2, 3):
     g.use('plate_screw_%d' % i, 'plate_screw'); g.fix('plate_screw_%d_in' % i, 'plate_tap_%d' % i, 'plate_screw_%d.seat' % i)
 g.use('out_seal', 'oil_seal'); g.fix('out_seal_in', 'out_seal_seat', 'out_seal.base')
+g.use('input_seal', 'oil_seal'); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
+g.use('shifter_seal', 'oil_seal', inner=15, outer=21, width=3); g.fix('shifter_seal_in', 'shifter_seal_seat', 'shifter_seal.base')
 g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.base')
 
 # ---------------------------------------------------------------- lubrication
