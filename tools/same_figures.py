@@ -11,25 +11,36 @@ from decimal import Decimal, InvalidOperation
 SHARE = Decimal("0.001")
 
 
-def same(a, b):
+def number(text):
+    try:
+        x = Decimal(text)
+    except InvalidOperation:
+        return None
+    return x if x.is_finite() else None
+
+
+def places(rows, column):
+    """Decimal places the column is written to. Python drops trailing zeros, so a single value can look coarser than it is."""
+    found = [number(r[column]) for r in rows if column < len(r)]
+    return max((-x.as_tuple().exponent for x in found if x is not None), default=0)
+
+
+def same(a, b, decimals):
     if a == b:
         return True
-    try:
-        x, y = Decimal(a), Decimal(b)
-    except InvalidOperation:
+    x, y = number(a), number(b)
+    if x is None or y is None:
         return False
-    if not (x.is_finite() and y.is_finite()):
-        return False
-    last = Decimal(1).scaleb(min(x.as_tuple().exponent, y.as_tuple().exponent))        # Python drops trailing zeros, so take the finer of the two
-    return abs(x - y) <= max(last, SHARE * abs(x))
+    return abs(x - y) <= max(Decimal(1).scaleb(-decimals), SHARE * abs(x))
 
 
 def differences(expected, found):
     if len(expected) != len(found):
         return [f"{len(expected)} rows expected, {len(found)} found"]
+    decimals = [places(expected + found, c) for c in range(max(map(len, expected), default=0))]
     out = []
     for n, (a, b) in enumerate(zip(expected, found), 1):
-        if len(a) != len(b) or not all(map(same, a, b)):
+        if len(a) != len(b) or not all(map(same, a, b, decimals)):
             out.append(f"line {n}:\n  expected {','.join(a)}\n  found    {','.join(b)}")
     return out
 
