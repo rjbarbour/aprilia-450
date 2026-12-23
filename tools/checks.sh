@@ -41,6 +41,7 @@ run python3 tools/cylinder/lobe_centres.py
 run python3 tools/valvetrain/valve_springs.py
 run python3 tools/cranktrain/bearing_loads.py
 run python3 tools/modified/modified.py --pressures
+run python3 tools/duty/duty.py
 run python3 tools/budgets/budgets.py
 
 echo
