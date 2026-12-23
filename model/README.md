@@ -77,7 +77,7 @@ Measured in the model unless marked. The printed output behind each figure taken
 | Inlet port, smallest flow area | 938 mm² (was 647), against 1,015 mm² in the face bore | `port_area_after.txt`, `port_area_before.txt` |
 | Exhaust port, smallest flow area | 667 mm² (was 632), against 716 mm² in the face bore | same |
 | Metal under each inlet bucket bore | 1.31 mm above the fork | `bucket_floor_after.txt` |
-| Septum nose between the branches of each port fork | 1.5 mm radius (assumed); the noses stand 5.1 mm (inlet) and 4.6 mm (exhaust) further from the valves than the sharp edges did | `septum_after.txt`, `septum_before.txt` |
+| Septum nose between the branches of each port fork | 1.5 mm radius (assumed); the noses stand 5.1 mm (inlet) and 4.6 mm (exhaust) nearer the valves than the sharp edges did | `septum_after.txt`, `septum_before.txt` |
 | Chamber volume, compression ratio | 21.19 cc on both cylinders (was 20.84), on a 0.5 mm grid, good to about 0.3 cc; 11.60:1 (calculated), so between 11.45:1 and 11.75:1. The 20.46 cc and 11.98:1 recorded for the front cylinder at version `1797969883-526f` did not repeat: the front measured 20.84 cc before this change. The cause was not found | `chamber_after.txt`, `chamber_before.txt`, `pocket_volume_check.txt` |
 | Lobe centres moved apart instead of deeper pockets (not done) | inlet about 5 crank degrees later for 2.0 mm, exhaust about 6.5 earlier for 2.5 mm, with the pockets as they were (calculated) | `lobe_centre_effect.txt` |
 
