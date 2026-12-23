@@ -12,6 +12,7 @@ Written by `tools/cam/cam_lift.py` from `tools/cam/inputs.json`. Angles are cam 
 | Cam off its base circle | 139.7° | 175.7°, ramps included |
 | Contact point's travel from the bucket centre | 11.88 mm | 11.98 mm |
 | Bucket radius | 12.98 mm | 12.98 mm |
+| Contact point stays on the bucket | yes | yes |
 | Lobe's least radius of curvature | 2.50 mm | 3.19 mm |
 | Acceleration, peak opening | 6.97 µm/deg² | 16.38 µm/deg² |
 | Acceleration, peak over the nose | -5.79 µm/deg² | -4.11 µm/deg² |

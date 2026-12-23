@@ -149,7 +149,14 @@ def duration_at(theta, lift, level):
 
 def solve_candidate(p):
     """Choose the main half-angle so that the period at the reference lift matches the target."""
-    lo, hi = math.radians(40), math.radians(75)
+    lo, hi = math.radians(20), math.radians(85)
+    def period(half):
+        th, f, *_ = build_candidate(p, half, 8001)
+        return duration_at(th, f[0], p["reference_lift"])
+    reach = [period(lo), period(hi)]
+    if not reach[0] < p["target_duration"] < reach[1]:
+        raise SystemExit("target_duration_cam_deg %.1f is outside what this construction can reach at the reference lift (%.1f to %.1f)"
+                         % tuple(math.degrees(x) for x in (p["target_duration"], reach[0], reach[1])))
     for _ in range(40):
         mid = (lo + hi) / 2
         th, f, *_ = build_candidate(p, mid, 8001)
@@ -157,7 +164,11 @@ def solve_candidate(p):
             lo = mid
         else:
             hi = mid
-    return build_candidate(p, (lo + hi) / 2), (lo + hi) / 2
+    out = build_candidate(p, (lo + hi) / 2)
+    got = duration_at(out[0], out[1][0], p["reference_lift"])
+    if abs(got - p["target_duration"]) > math.radians(0.05):
+        raise SystemExit("the candidate's period at the reference lift is %.2f, not the %.2f asked for" % (math.degrees(got), math.degrees(p["target_duration"])))
+    return out, (lo + hi) / 2
 
 
 # -------------------------------------------------------------------- reporting
@@ -184,6 +195,9 @@ def main():
     rows = []
     for name, th, f in (("Three-arc lobe (model)", th_a, f_a), ("Candidate", th_c, f_c)):
         off, rho = limits(th, f, v["base_radius"])
+        if rho <= 0:
+            raise SystemExit(f"{name}: the lobe's radius of curvature falls to {rho:.2f} mm, so a flat bucket cannot follow it. "
+                             "Lengthen the period, lower the lift or enlarge the base circle.")
         rows.append(dict(name=name, th=th, f=f, offset=off, rho=rho,
                          dur_ref=duration_at(th, f[0], v["reference_lift"]) / deg,
                          dur_open=duration_at(th, f[0], v["inlet_clearance_mm"]) / deg,
@@ -206,6 +220,8 @@ def main():
     L.append(f"| Cam off its base circle | {a['dur_cam']:.1f}° | {c['dur_cam']:.1f}°, ramps included |")
     L.append(f"| Contact point's travel from the bucket centre | {a['offset']:.2f} mm | {c['offset']:.2f} mm |")
     L.append(f"| Bucket radius | {v['bucket_diameter'] / 2:.2f} mm | {v['bucket_diameter'] / 2:.2f} mm |")
+    on = lambda r: "yes" if r["offset"] < v["bucket_diameter"] / 2 else "NO: the contact point runs off the bucket"
+    L.append(f"| Contact point stays on the bucket | {on(a)} | {on(c)} |")
     L.append(f"| Lobe's least radius of curvature | {a['rho']:.2f} mm | {c['rho']:.2f} mm |")
     L.append(f"| Acceleration, peak opening | {a['a_pos'] * deg * deg * 1000:.2f} µm/deg² | {c['a_pos'] * deg * deg * 1000:.2f} µm/deg² |")
     L.append(f"| Acceleration, peak over the nose | {a['a_neg'] * deg * deg * 1000:.2f} µm/deg² | {c['a_neg'] * deg * deg * 1000:.2f} µm/deg² |")
