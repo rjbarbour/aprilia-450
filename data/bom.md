@@ -8,12 +8,12 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 55 | 91 |
+| Lines | 57 | 91 |
 | Bodies counted in the model | no model | 171 |
 | Standard XV part | 40 | 7 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 24 |
-| Off the shelf | 10 | 31 |
+| Off the shelf | 12 | 31 |
 | Custom | 5 | 29 |
 
 The rows from "Standard XV part" down count lines, not pieces.
@@ -45,11 +45,11 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Crankshaft | 1 |  | 32CrMoV13 steel | forge then heat_treat then machine then grind then nitriding | Custom |  |  |
-| Connecting rod | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  |  |
+| Connecting rod | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  | Lead, not chosen: Suzuki GSX-R1000 rod. See docs/reference/donor-parts.md, section 3 |
 | Connecting rod cap | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  | Made as one with the rod |
 | Rod bolt | 4 | Connecting-rod bolt M8 x 1 x 32, fitted shank 8 h6 for 18 mm under the head, 12-point head 12 mm across its flange and 5 mm high | 4340 steel | bought | Off the shelf |  |  |
 | Big-end half-shells, pair | 2 | Plain half-shells, pair, 35 x 38 x 17 | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
-| Piston | 2 |  | 2618-T61 | forge then machine then coat | Global parts bin |  | Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. [Referenced page](https://powersports.jepistons.com/pistons-284718), read 2026-12-23 |
+| Piston | 2 |  | 2618-T61 | forge then machine then coat | Global parts bin |  | Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. More leads: docs/reference/donor-parts.md, section 2. [Referenced page](https://powersports.jepistons.com/pistons-284718), read 2026-12-23 |
 | Gudgeon pin | 2 | Gudgeon pin 17 x 44, DLC coated | Case-hardened steel | bought | Global parts bin |  | Follows the piston |
 | Gudgeon pin circlip | 4 | Wire circlip for a 17 mm gudgeon pin, 1.2 mm round wire | Spring steel | bought | Off the shelf |  |  |
 | Piston ring | 4 | Piston ring 76 x 0.97 | Nitrided steel | bought | Off the shelf |  |  |
@@ -69,8 +69,8 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Inlet valve | 4 | Poppet valve, head 29.5, stem 5, length 80 | 21-4N stainless | bought | Global parts bin |  |  |
-| Exhaust valve | 4 | Poppet valve, head 25, stem 5, length 77.8 | 21-4N stainless | bought | Global parts bin |  |  |
+| Inlet valve | 4 | Poppet valve, head 29.5, stem 5, length 80 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
+| Exhaust valve | 4 | Poppet valve, head 25, stem 5, length 77.8 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
 | Valve spring | 8 | Valve spring, 3 mm wire, 18.5 mean diameter, 28 installed height | Chrome-silicon spring steel | bought | Global parts bin |  | Else custom |
 | Spring retainer and collets | 8 | Valve spring retainer with collets for a 5 mm stem | Titanium 6Al-4V | bought | Global parts bin |  |  |
 | Bucket tappet | 4 | Bucket tappet 26 x 24, DLC coated, with shim | Case-hardened steel | bought | Global parts bin |  |  |
@@ -88,7 +88,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Timing lay shaft | 1 |  | 8620 steel | machine then heat_treat then grind | Custom |  |  |
 | Lay shaft left sprocket and pump drive gear | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Cam sprocket | 2 |  | 8620 steel | machine then heat_treat | Custom |  |  |
-| Cam chain | 2 | Cam chain, 6.35 mm pitch, about 84 links | Steel | bought | Off the shelf |  |  |
+| Cam chain | 2 | Cam chain, 6.35 mm pitch, about 84 links | Steel | bought | Off the shelf |  | Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5 |
 | Lay shaft bearing, left | 1 | Deep-groove ball bearing 12 x 21 x 5 | Bearing steel | bought | Off the shelf |  |  |
 | Lay shaft bearing, right | 1 | Deep-groove ball bearing 15 x 32 x 9 | Bearing steel | bought | Off the shelf |  |  |
 | Lay shaft circlip | 1 | Internal circlip DIN 472, 21 x 1 | Spring steel | bought | Off the shelf |  |  |
@@ -115,7 +115,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primary pinion | 1 | Primary pinion, 22 teeth, from the same engine as the clutch | 8620 steel | bought | Global parts bin |  | With the clutch, else custom |
-| Clutch basket with primary gear | 1 | Complete wet clutch from one production engine, donor not chosen: basket with 56-tooth primary gear, hub, plates, pressure plate and springs | A380 aluminium | bought | Global parts bin |  | Complete clutch from one engine |
+| Clutch basket with primary gear | 1 | Complete wet clutch from one production engine, donor not chosen: basket with 56-tooth primary gear, hub, plates, pressure plate and springs | A380 aluminium | bought | Global parts bin |  | Complete clutch from one engine. Leads, not chosen: docs/reference/donor-parts.md, section 5 |
 | Clutch hub | 1 |  | 7075-T6 | bought | Global parts bin |  | As the basket |
 | Clutch plates | 1 |  | Steel and friction plates | bought | Global parts bin |  | As the basket |
 | Clutch pressure plate | 1 |  | 7075-T6 | bought | Global parts bin |  | As the basket |
@@ -136,13 +136,13 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Throttle body | 2 | Throttle body, 38 mm, with butterfly, cable lever and position sensor | A380 aluminium | bought | Global parts bin |  |  |
 | Inlet sleeve | 2 |  | Nitrile rubber | mold | Custom |  | Only the part in the gap is drawn; spigots and clips and the rubber grade are not chosen |
-| Fuel injector | 2 | Fuel injector, compact top-feed pattern, 14 mm O-rings, with connector | Steel and plastic | bought | Off the shelf |  |  |
+| Fuel injector | 2 | Fuel injector, compact top-feed pattern, 14 mm O-rings, with connector | Steel and plastic | bought | Off the shelf |  | Lead, not chosen: Bosch EV14; the maker publishes a model. See docs/reference/donor-parts.md, section 6 |
 | Injector fuel cap | 2 | Fuel rail cap for one top-feed injector, 14 mm bore, 8 mm hose tail, one M5 fixing | 6061-T6 | turn then mill then coat | Custom |  |  |
 | Fuel cap screw | 2 | Socket head cap screw M5 x 14, class 8.8, with a spring washer | Steel | bought | Off the shelf |  |  |
 | Spark plug | 2 | NGK CR8EB | Steel | bought | Off the shelf | NGK CR8EB |  |
 | Alternator rotor | 1 | Permanent-magnet flywheel rotor, 350 W class, taper bore | Steel with magnets | bought | Global parts bin |  |  |
 | Alternator stator | 1 | Stator, 12 V 350 W | Copper and iron | bought | Global parts bin |  |  |
-| Starter motor | 1 | Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion | Starter motor | bought | Global parts bin |  | Complete starter drive from one engine |
+| Starter motor | 1 | Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion | Starter motor | bought | Global parts bin |  | Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5 |
 | Starter gear with one-way clutch | 1 | Starter driven gear and sprag clutch, 53 teeth, module 1.5 | 8620 steel | bought | Global parts bin |  | Complete starter drive from one engine |
 | Starter double idler | 1 | Starter double idler, 60 teeth module 1 with 11 teeth module 1.5 | Steel | bought | Global parts bin |  | Complete starter drive from one engine |
 | Starter idler | 1 | Starter idler, 42 teeth module 1 | Steel | bought | Global parts bin |  | Complete starter drive from one engine |
@@ -173,23 +173,25 @@ Only parts that are expected to be changed, renewed or measured are listed.
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Crankcase, pair | 1 | documented | keep | Standard XV part | CM155401 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | The Enduro 450 number in the 2009-2011 RXV catalogue. CM155402 is Motard 450 |
+| Crankcase, pair | 1 | documented | keep | Standard XV part | CM155401 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | The Enduro 450 number in the 2009-2011 RXV catalogue. CM155402 is Motard 450. Two dealers price the Enduro 550 pair, AP9150239 (read 2026-12-23): EUR 1399.29 with 3-6 days at oemmotorparts.com, and USD 1653.80 at motorcyclespareparts.eu. Stock is not confirmed, and whether 450 parts fit those cases is not known |
 | Engine gasket kit | 1 | assumed | renew | Off the shelf | Athena P400010850027 | [brixiamoto.com](https://www.brixiamoto.com/en/athena-complete-engine-gasket-kit-p400010850027-294735.html): shipped within 5 days, EUR 240.00 | Listed for the RXV 450. Contents not itemised, so it may repeat the head and cover gaskets listed below. No oil seals. P400010850028 is the 550 kit |
 | Engine oil seal kit | 1 | assumed | renew | Off the shelf | Athena P400010400027 | [brixiamoto.com](https://www.brixiamoto.com/en/athena-engine-oil-seal-kit-p400010400027-278304.html): shipped within 5 days, EUR 130.30 | Listed for the RXV 450. Contents not itemised, so whether it includes the pump seals is not known |
-| Main bearing half-shells | 4 | documented | keep | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | Selected by class mark: AP9150457 yellow, AP9150456 blue, AP9150324 green. Custom if worn. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12 |
+| Crankcase joint sealant | 1 | assumed | renew | Off the shelf | Loctite 5188 |  | Draft choice, decision D-18. Used only if the cases are split. No supplier or price read |
+| Main bearing half-shells | 4 | documented | keep | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | Selected by class mark: AP9150457 yellow, AP9150456 blue, AP9150324 green. A second dealer, oemmotorparts.com, prices the blue one at EUR 54.45, with no stock shown; motorcyclespareparts.eu lists all three as no longer available (read 2026-12-23). Custom if worn. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12 |
 
 ### Crank train
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Crankshaft | 1 | assumed | keep | Standard XV part | 8910375 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): no longer available | Measure before anything else. The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550 |
-| Connecting rod | 2 | documented | keep | Standard XV part | 855530 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): backorder, EUR 480.70 | Renew if out of limits |
-| Rod bolt | 4 | documented | renew | Off the shelf |  |  | Genuine AP9150127 is no longer available at aprilia-parts.nl (read 2026-12-23). Match a bought bolt to the rod. Thread: reference data section 4. Owners report cutting down Volkswagen bolts, with no strength check (reference data section 12) |
+| Connecting rod | 2 | documented | keep | Standard XV part | 855530 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): backorder, EUR 480.70 | Renew if out of limits. Length estimated for the 450 and documented for the 550: docs/reference/donor-parts.md, section 1 |
+| Rod bolt | 4 | documented | renew | Off the shelf |  |  | Genuine AP9150127 is no longer available at aprilia-parts.nl (read 2026-12-23). Match a bought bolt to the rod. Thread: reference data section 4. Owners report cutting down Volkswagen bolts, with no strength check (reference data section 12). Tightening: decision D-18 |
 | Big-end half-shells | 4 | documented | renew | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): available | Selected by class mark: AP9150323 green EUR 36.86, AP9150455 yellow EUR 26.31, AP9150454 blue no longer available. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12 |
-| Piston, lower compression | 2 | documented | replace | Custom |  |  | Genuine 896572 is no longer available at two dealers. No ready-made 450 set was found: T12 Tech (t12tech.com) lists forged Wossner pistons for the 550 only. CP quoted USD 320 each in 2020 for made-to-order pistons on the 450's 16 mm pin (reported in the referenced forum thread, not known to have been made). The original crown height is needed to order. A third ring if it fits. [Referenced page](https://www.apriliaforum.com/forums/archive/index.php/t-357921.html), read 2026-12-23 |
+| Piston, lower compression | 2 | documented | replace | Custom |  |  | Genuine 896572 is no longer available at two dealers. No ready-made 450 set was found: T12 Tech (t12tech.com) lists forged Wossner pistons for the 550 only. CP quoted USD 320 each in 2020 for made-to-order pistons on the 450's 16 mm pin (reported in the referenced forum thread, not known to have been made). The original crown height is needed to order. A third ring if it fits. Leads, not chosen: KTM 250 and Husqvarna 250 pistons share the bore and pin. See docs/reference/donor-parts.md, section 2. Early flat-top originals are not to be reused: decision D-18. [Referenced page](https://www.apriliaforum.com/forums/archive/index.php/t-357921.html), read 2026-12-23 |
 | Piston ring set | 2 | documented | replace | Off the shelf |  |  | Chosen with the piston. Genuine sets for the original piston: AP9150123, 851298 |
 | Gudgeon pin | 2 | documented | replace | Custom |  |  | Supplied with the piston |
 | Flywheel weight | ? |  | add | Custom |  |  | The crank taper and nut must carry it; not calculated |
+| Stator screw M5 | 6 | assumed | renew | Off the shelf |  |  | Draft choice, decision D-18. Refit with Loctite 270. Head type and length not read; measure the old ones |
 
 ### Cylinders and heads
 
@@ -206,14 +208,14 @@ Only parts that are expected to be changed, renewed or measured are listed.
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Inlet valve | 4 | documented | renew | Standard XV part | AP9150022 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): backorder, EUR 112.69 |  |
-| Exhaust valve | 4 | documented | renew | Standard XV part | AP9150023 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): backorder, EUR 108.45 |  |
+| Inlet valve | 4 | documented | renew | Standard XV part | AP9150022 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): backorder, EUR 112.69 | Lead if none can be bought, not chosen: Honda CRF250R, needing work. See docs/reference/donor-parts.md, section 4 |
+| Exhaust valve | 4 | documented | renew | Standard XV part | AP9150023 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): backorder, EUR 108.45 | Lead if none can be bought, not chosen: Honda CRF250R, needing work. See docs/reference/donor-parts.md, section 4 |
 | Valve stem seal | 8 | documented | renew | Standard XV part | AP9150104 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 5.09 |  |
 | Valve spring, wound for a lower rev limit | 8 | documented | replace | Custom |  |  | Genuine: AP9150024 inlet on backorder, AP9150025 exhaust no longer available, at aprilia-parts.nl (read 2026-12-23). Wear limits on free length: reference data section 9 |
 | Lower spring seat | 8 | documented | keep | Standard XV part | AP9150028 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): no longer available |  |
 | Upper spring retainer | 8 | documented | keep | Standard XV part | 891170 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 24.27 |  |
 | Valve collet, half | 16 | documented | keep | Standard XV part | AP9150106 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): no longer available |  |
-| Inlet bucket | 4 | documented | keep | Standard XV part | 855632 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 69.41 |  |
+| Inlet bucket, DLC-coated | 4 | documented | renew | Standard XV part | 855632 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 69.41 | Draft choice, decision D-18. 855632 replaces AP9150107; whether it is the DLC-coated part was not confirmed, so ask before ordering. If not, have new ones coated |
 | Front camshaft | 1 | documented | keep | Standard XV part | 8510025 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | The page marks this number 450 Enduro and 550 Motard. 8510005 is offered instead at EUR 587.26; its cam timing was not read |
 | Rear camshaft | 1 | documented | keep | Standard XV part | 8510035 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/rear-cylinder-timing-system): no longer available | The page marks this number 450 Enduro. 8510015 (550 Motard) is offered at EUR 524.79 |
 | Exhaust rocker | 2 | documented | keep | Standard XV part | AP9150096 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | One per head |
@@ -268,7 +270,7 @@ Only parts that are expected to be changed, renewed or measured are listed.
 
 | Option | Gap | Parts |
 | --- | --- | --- |
-| Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
+| Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Stator screw M5; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
 | Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Cam chain; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Output shaft oil seal; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Cam chain guides; Cam chain tensioner; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |
