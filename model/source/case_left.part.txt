@@ -60,8 +60,11 @@ part "Crankcase, left half" {
   bearing_gap = cut(bearing_gap_plan, depth: 2)
   sketch bearing_wall_plan on yz(45) { openings = circle(d: 9, center: [46.5, 3.5]) + circle(d: 16, center: [-41.5, 10]) + circle(d: 17, center: [7.4, -42]) }
   bearing_wall_openings = cut(bearing_wall_plan, depth: 10)
+  // why: a rim 6 mm wide and 6 mm deep is left behind the wall round the notch, to stiffen the ends of the notch
+  sketch rim_core_plan on yz(49) { behind = offset(offset(circle(r: 56) - circle(r: 29) - rect(31, 12, center: [-31.71, -28.29], turn: -138.264 deg) - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) - offset(round(rect(90, 60, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar) & circle(r: 56), 5), 6), -3.5), 3.5) }
+  rim_core = cut(rim_core_plan, depth: 6)
   sketch chamber_core_plan on yz(60) { ring = round(circle(r: 56) - circle(r: 29) - rect(31, 12, center: [-31.71, -28.29], turn: -138.264 deg) - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]), 3.5) }
-  chamber_core = cut(chamber_core_plan, depth: 17)
+  chamber_core = cut(chamber_core_plan, depth: 11)
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [43, 20.51, 20.51]) + edges(near: [43, 5, -28.57]) + edges(near: [43, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [60, 20.51, 20.51]) + edges(near: [60, 5, -28.57]) + edges(near: [60, -28.9, 2]), 2.5)
@@ -136,9 +139,9 @@ part "Crankcase, left half" {
   rear_mouth = cut(r_mouth_plan, depth: 48)
   sketch r_skirt_plan on rear_cut { m = circle(d: 78.5) }
   // why: the cylinder bore would cut the second wall and the rib beside it in a square corner, which fell far below the fatigue target. A wider opening with 5 mm corners is cut first, so that the bore no longer touches the wall
-  // rough: the ends of this notch, two in each half, are still below the 1.5 fatigue target (calculated: lowest 0.75 left and 0.87 right, at 3,000 rpm with the raised inlet), so its shape needs more work
-  sketch bearing_wall_notch_plan on yz(45) { notch = round(rect(90, 60, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar) & circle(r: 56), 5) }
-  bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 10)
+  // rough: the ends of this notch, two in each half, are still below the 1.5 fatigue target (calculated: lowest 0.99 left and 1.09 right, at 3,000 rpm with the raised inlet), so its shape needs more work
+  sketch bearing_wall_notch_plan on yz(49) { notch = round(rect(90, 60, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar) & circle(r: 56), 5) }
+  bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 14)
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 1.5)
   front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)

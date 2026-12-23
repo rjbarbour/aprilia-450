@@ -1,0 +1,20 @@
+Set-up as in ../results-1798042259-4cfb/solver_logs.txt.
+
+
+    7s max midside offset 11.072411156814617
+   12s nodes 958435 tets 560283 min detJ -5231.915539202796 neg 227 vol 3350025.5677273897
+   20s straightening passes 2 worst ratio 0.2220318199868067 vol 3356337.7530537294
+   39s K blocks 23911675
+   41s surface tris 211806
+   55s coarse dof 438348
+  180s mainLy iters 116 max disp mm 0.011 pin reactions N [ 0. -0. -0. -0. -0. -0.]
+mainLy
+  303s mainLz iters 118 max disp mm 0.0121 pin reactions N [ 0. -0. -0.  0. -0. -0.]
+mainLz
+  419s mainRy iters 114 max disp mm 0.012 pin reactions N [0. 0. 0. 0. 0. 0.]
+mainRy
+  533s mainRz iters 106 max disp mm 0.0189 pin reactions N [-0.  0. -0. -0. -0. -0.]
+mainRz
+  661s gas_front iters 113 max disp mm 0.0087 pin reactions N [-0.  0.  0. -0. -0. -0.]
+  780s gas_rear iters 112 max disp mm 0.0097 pin reactions N [0. 0. 0. 0. 0. 0.]
+  783s done
