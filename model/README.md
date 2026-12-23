@@ -4,10 +4,10 @@ Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-23 from t
 
 **Exceptions:** three groups of files are from later versions.
 
-- The two case halves (`case_left.part.txt`, `case_right.part.txt`) are as in version `1798043944-db66`, which has a second main bearing wall with a stiffening rim round its notches (issue #14, decision D-14).
-- The crank, the rod, the five rod and cap stress set-ups, `build_it.tab.txt` and `change.json` are from version `1798065286-629b`, which has heavier crank webs and titanium rods (issue #12, decision D-16).
+- The two case halves (`case_left.part.txt`, `case_right.part.txt`) are from version `1798066010-f93a`, which has a second main bearing wall with reshaped notches (issue #14, decisions D-14 and D-17).
+- The crank, the rod, the five rod and cap stress set-ups and `build_it.tab.txt` are from version `1798065286-629b`, which has heavier crank webs and titanium rods (issue #12, decision D-16).
 
-Every other design file here is the same in all three versions.
+`change.json` is from version `1798066010-f93a`. Every other design file here is the same in all three versions.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
@@ -57,13 +57,13 @@ Measured in the model unless marked. The printed output behind each figure taken
 
 | Quantity | Value | Output file |
 |---|---|---|
-| Bodies and mass as drawn | 171 bodies, 36.40 kg (was 36.79 kg with steel rods) | `results-1798065286-629b/build.txt`; before: `results-1798043944-db66/build_after_merge.txt` |
+| Bodies and mass as drawn | 171 bodies, 36.36 kg (was 36.40 kg, and 36.79 kg with steel rods) | `results-1798066010-f93a/build.txt`; before: `results-1798065286-629b/build.txt`, `results-1798043944-db66/build_after_merge.txt` |
 | Crank mass and unbalance | 2,815 g; 14,254 g mm away from the crankpin (was 2,802 g; 8,596 g mm) | `results-1798065286-629b/crank_mass.txt` |
 | Shaking force at 9,000 rpm | 8.4 kN (was 21.3 kN); 3.6 kN with the best counterweight for these rods; calculated | `tools/cranktrain/results.md` |
 | Crank webs, least gap | to the case 1.50 mm; to a piston 6.75 mm | `results-1798065286-629b/clearances.txt` |
-| Case halves | left 4.41 kg (was 4.31), right 4.57 kg (was 4.48), with the second bearing wall | `results-1798043944-db66/build.txt` |
-| Main bearing tilt over 24 mm under the 8 MPa firing load, largest | 4.7 µm (was 45.1), calculated | `results-1798043944-db66/bearing_tilt.txt`; before: `results-1798042259-4cfb/bearing_tilt.txt` |
-| Bearing wall fatigue factor, 3,000 rpm, full throttle, raised inlet | first percentile 1.84 left and right (was 1.18, 1.36); lowest 0.99 left, 1.09 right (was 0.78, 0.79); target 1.5 (assumed); calculated | `results-1798043944-db66/wall_fatigue.txt`; before: `results-1798042259-4cfb/wall_fatigue_before.txt` |
+| Case halves | left 4.39 kg (was 4.41), right 4.55 kg (was 4.57) | `results-1798066010-f93a/build.txt`; before: `results-1798043944-db66/build.txt` |
+| Main bearing tilt over 24 mm under the 8 MPa firing load, largest | 5.3 µm (was 4.7, and 45.1 before the second wall), calculated | `results-1798066010-f93a/bearing_tilt.txt`; before: `results-1798043944-db66/bearing_tilt.txt`, `results-1798042259-4cfb/bearing_tilt.txt` |
+| Bearing wall fatigue factor, 3,000 rpm, full throttle, lowest | raised inlet 1.11 left, 1.21 right (was 0.96, 1.10 under the same loads); untuned 1.52, 1.65 (was 1.31, 1.51); target 1.5 (assumed); calculated | `results-1798066010-f93a/wall_fatigue.txt` |
 | Share of case metal in walls over 6 mm | left 27% (was 34%), right 33% (was 43%), on a 2.5 mm grid | `thick_case_left_after.txt`, `thick_case_right_after.txt` and the two `_before` files |
 | Metal under each head stud hole | 6.4 mm or more on all 24 lines probed | `stud_walls_rerun.txt` |
 | Rev ceiling parameter | 9,000 rpm (`source/crank.part.txt`, `rev_limit`); a draft value, see decision D-10 | none: a parameter |
@@ -113,9 +113,9 @@ The crank result rests on a nitriding steel, 32CrMoV13, at 1,300 MPa tensile str
 
 ## Bearing wall stress check (issue #14)
 
-A linear stress check of both halves bonded at the joint, with second-order tetrahedra: 712,000 nodes before the change ([set-up and solver output](checks/results-1798042259-4cfb/solver_logs.txt)) and 958,000 for the shape as it stands ([solver output](checks/results-1798043944-db66/solver_log.txt)). Unit loads on the main bearings and the gas load were combined over the 720° cycle with the load histories from pull request #66, and each surface point was judged on its worst plane with the Goodman rule. Material, sand-cast A356.0-T6: tensile strength 234 MPa ([documented](https://engineersedge.com/materials/mechanical_properties_of_aluminum_sand_castings_15194.htm), for separately cast test bars). The same table allows metal cut from a casting to average 75% of that, 176 MPa; using it would lower the factors by about 6% where the mean stress equals the alternating stress (calculated). Fatigue strength 52.5 MPa is assumed: 0.7, for casting surface and running temperature, of the [75 MPa documented for 356.0-T6](https://makeitfrom.com/material-properties/356.0-T6-Cast-Aluminum). The region checked is the wall round each bearing boss, 33 to 52 mm from the crank axis. Percentiles count surface points, not area, and the finer features carry more points, so compare the lowest values as well. Mesh convergence at the notch ends has not been shown. Residual stress, bearing press fit, joint slip, mounts, gears and chain loads are left out. The stress scripts are not in this repository.
+A linear stress check of both halves bonded at the joint, with second-order tetrahedra: 712,000 nodes before the change ([set-up and solver output](checks/results-1798042259-4cfb/solver_logs.txt)), 958,000 for the wall with its first notches ([solver output](checks/results-1798043944-db66/solver_log.txt)), and 988,000 for the reshaped notches ([solver output](checks/results-1798066010-f93a/solver_log.txt)). The shape as saved differs from the last one solved by one detail: the rib over the left main bearing's feed drilling runs 3 mm further out, away from the notches, which brings the metal over that drilling from 1.6 mm back to more than 2 mm. Unit loads on the main bearings and the gas load were combined over the 720° cycle with the load histories from pull request #66, and each surface point was judged on its worst plane with the Goodman rule. Material, sand-cast A356.0-T6: tensile strength 234 MPa ([documented](https://engineersedge.com/materials/mechanical_properties_of_aluminum_sand_castings_15194.htm), for separately cast test bars). The same table allows metal cut from a casting to average 75% of that, 176 MPa; using it would lower the factors by about 6% where the mean stress equals the alternating stress (calculated). Fatigue strength 52.5 MPa is assumed: 0.7, for casting surface and running temperature, of the [75 MPa documented for 356.0-T6](https://makeitfrom.com/material-properties/356.0-T6-Cast-Aluminum). The region checked is the wall round each bearing boss, 30 to 62 mm from the crank axis (33 to 52 mm in the earlier results, whose percentiles do not compare with these). Percentiles count surface points, not area, and the finer features carry more points, so compare the lowest values as well. Mesh convergence at the notch ends has not been shown. Residual stress, bearing press fit, joint slip, mounts, gears and chain loads are left out. The stress scripts are not in this repository.
 
-Wall thickness, oil path, drilling wall and rod sweep checks were not re-run on the new case halves; the figures for them in the table above are from earlier versions.
+The thinnest wall was measured again and is still 2.0 mm in both halves (`checks/results-1798066010-f93a/min_wall.txt`). Oil path, drilling wall and rod sweep checks were not re-run on the new case halves; the figures for them in the table above are from earlier versions.
 
 ## Changed in this version (issue #67)
 
@@ -167,7 +167,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 
 ## Known faults in this snapshot
 
-1. Cases: the four ends of the bearing wall notches are below the 1.5 fatigue target (lowest 0.99, calculated). Only the walls round the main bearings have been stress-tested; the other pockets, the pivot wall and the mount lug have not. Pockets that open into the chests will hold oil, and no drains are drawn. Casting draft and core support are not considered (issue #14).
+1. Cases: the four ends of the bearing wall notches are below the 1.5 fatigue target at the raised inlet pressure (lowest 1.11, calculated) and just reach it at the untuned pressure (lowest 1.52). Only the walls round the main bearings have been stress-tested; the other pockets, the pivot wall and the mount lug have not. Pockets that open into the chests will hold oil, and no drains are drawn. Casting draft and core support are not considered (issue #14).
 2. Rod: fails the pull criterion at 10,500 rpm, so the rev ceiling stays at 9,000 rpm. Titanium wears against steel: a hard coating on the side faces and a small-end bush or coated pin are needed and not drawn. The big-end bore closes in by about 50 µm across the joint at 9,000 rpm (calculated; 35 µm in steel), and its effect on the oil film is not checked. The crank's wide grooves take away some of the face the rod runs against. The bolt head is drawn 5 mm high; a standard twelve-point head is about 8 mm (recalled) and would need the case groove about 3 mm deeper. Bolts, threads and preload are not tested; socket access to the bolt heads is not checked.
 3. Oil filter: the element is small (30 x 12 x 24 mm), its area against the pump's flow is not calculated, and no bypass valve is drawn.
 4. Both oil galleries cross the case joint, sealed only by the joint sealant.
