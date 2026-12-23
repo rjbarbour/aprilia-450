@@ -10,6 +10,7 @@
 GitHub Issues on `rjbarbour/aprilia-450` is the sole live delivery work tracker, by the owner's decision of 2026-12-22 (decision D-08). This is an explicit exception to the Backlog.md CLI default. Work items are issues, identified as `#N`.
 
 - Status: the labels `status: shaping`, `status: ready`, `status: in progress` and `status: review` hold the status of an open issue; exactly one applies. A closed issue is Done. Milestones A to D hold the horizons. The GitHub Project at https://github.com/users/rjbarbour/projects/2 is a view of these issues; it does not own status unless decision D-08 is revised.
+- Whenever you change a status label, set GitHub's own issue status to match, because the Project's views read it: shaping is `Backlog`, ready is `Todo`, in progress is `In progress`, review is `In review`. Closing an issue sets `Done`. For example: `gh api -X PATCH repos/rjbarbour/aprilia-450/issues/N -f status="In review"`. If the two disagree, the label is right.
 - Two lists, one tracker. An issue that would still matter if the engine were a different one carries `area: tooling` ([open tooling issues](https://github.com/rjbarbour/aprilia-450/issues?q=is%3Aissue+is%3Aopen+label%3A%22area%3A+tooling%22)). Every other issue is engine work ([open engine issues](https://github.com/rjbarbour/aprilia-450/issues?q=is%3Aissue+is%3Aopen+-label%3A%22area%3A+tooling%22)) and carries `engine: modified original`, `engine: custom` or both. When engine work needs a new tool feature, give the feature its own tooling issue and link the two.
 - Each issue records outcome, scope and exclusions, acceptance criteria, and a coordination line: branch, blocker, next action.
 - Repository pattern: Pattern RP-L1 — design repository (documents, model source and tools; no deployable artefact).
@@ -22,7 +23,7 @@ Set an issue to `status: in progress` and record its branch before branch work s
 
 Do not create or maintain `PROJECT.md`, `PLAN.md`, `ROADMAP.md`, `ITEM-BACKLOG.md`, a handwritten backlog file or a Backlog.md CLI project beside the issues.
 
-Access from a Claude cloud session: the repository's REST API works for issues, labels, milestones, comments and pull requests. GraphQL and user-level routes are blocked, so such a session cannot create or edit a GitHub Project, set a project field or delete an issue.
+Access from a Claude cloud session: the repository's REST API works for issues, labels, milestones, comments and pull requests. GraphQL and user-level routes are blocked, so such a session cannot create or edit a GitHub Project, set a project field directly or delete an issue. It can set an issue's status, which reaches the Project's Status field while **Sync with issue status** is on in the Project's Workflows menu.
 
 ## Explicit AXON entry
 
