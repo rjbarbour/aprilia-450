@@ -19,6 +19,7 @@ IN_D, EX_D = 25.0, 21.0            # branch bores, as before
 IN_C, EX_C = 11.0, 9.5             # half the distance between the two branch centres where they end at the fork
 IN_L, EX_L = 16.0, 11.0            # length of each fork, from its first outline to the start of the face bore
 RINGS = {'in': 7, 'ex': 6}         # circles in each branch
+NOSE_R = 1.5                       # radius of the rounded nose on the wall between the two branches, and of the ridges that wall leaves on the roof and floor
 # Direction of flow at the first outline of each fork, as (heading from +y toward +x, elevation), degrees.
 # Inlet: None, the fork is straight and in line with the face bore.
 # Exhaust: the valves stand at 16 degrees and the face bore rises at only 8.6 degrees and points 30 degrees to one side, so one
@@ -67,24 +68,28 @@ def port(key, tag, vx, vy, axis, d, c, L, way, bname, face):
             lines.append('  sketch %s_%s_ring%d on %s_%s_at%d { ring = circle(d: %g) }' % (tag, k, j, tag, k, j, d)); names.append('%s_%s_ring%d' % (tag, k, j))
         lines.append('  %s_port_%s = cut(loft: [%s], leave: %s, arrive: %s)' % (tag, k, ', '.join(names), D(axis), D(m)))
         notes.append('%s branch %s: length %.1f mm; least centre-line bend radius %.1f mm (calculated), so the inside of the bend has a radius of about %.1f mm' % (key, k, length(dense[k]), r, r - d / 2))
+    # The two branch bores meet in a sharp edge: the nose of the wall between them, which runs on along the roof and the floor as a
+    # ridge. The edge is rounded here, before the fork is cut, and the fork's first outline has its two corners rounded to match.
+    lines.append('  %s_septum = fillet(edges(%s_port_a, %s_port_b), %g)' % (tag, tag, tag, NOSE_R))
     # Each fork starts 0.8 mm inside the branch ends, because outlines that coincide with the branch ends would not build. Its first
     # outline is 0.15 mm smaller all round in the inlet and 0.15 mm larger in the exhaust, so the small ledge this leaves faces
     # downstream in both ports.
     lap, grow = (0.8, -0.3) if tag == 'in' else (0.8, 0.3)
     lines.append('  frame %s_fork_start = place(origin: %s, z: %s, x: %s)' % (tag, P(f0 - lap * m), D(m), D(p)))
     lines.append('  frame %s_fork_end = place(origin: %s, z: %s, x: %s)' % (tag, P(b0), D(n), D(q)))
-    lines.append('  sketch %s_fork_a on %s_fork_start { pair = circle(d: %g, center: [%g, 0]) + circle(d: %g, center: [%g, 0]) }' % (tag, tag, d + grow, c, d + grow, -c))
+    lines.append('  sketch %s_fork_a on %s_fork_start { pair = round(circle(d: %g, center: [%g, 0]) + circle(d: %g, center: [%g, 0]), %g) }' % (tag, tag, d + grow, c, d + grow, -c, NOSE_R))
     lines.append('  sketch %s_fork_b on %s_fork_end { round = circle(d: %s) }' % (tag, tag, 'inlet_d' if tag == 'in' else 'exhaust_d'))
     lines.append('  %s_fork = cut(loft: [%s_fork_a, %s_fork_b], leave: %s, arrive: %s)' % (tag, tag, tag, D(m), D(n)))
     lens = 2 * (d / 2) ** 2 * math.acos(c / (d / 2)) - 2 * c * math.sqrt((d / 2) ** 2 - c ** 2)
     turn = math.degrees(math.acos(min(1, m.dot(n))))
-    notes.append('%s fork: %.0f mm long; first outline is two %g mm circles %g mm apart, %.0f mm2 (calculated); last outline is the face bore; it turns %.0f degrees%s' % (key, L, d, 2 * c, 2 * math.pi * (d / 2) ** 2 - lens, turn, '' if turn < 0.5 else ', centre-line radius about %.0f mm' % (L / math.radians(turn))))
+    notes.append('%s fork: %.0f mm long; first outline is two %g mm circles %g mm apart, %.0f mm2 before its two corners are rounded (calculated); last outline is the face bore; it turns %.0f degrees%s' % (key, L, d, 2 * c, 2 * math.pi * (d / 2) ** 2 - lens, turn, '' if turn < 0.5 else ', centre-line radius about %.0f mm' % (L / math.radians(turn))))
     mid = bezier(f0, m, b0, n, L / 3, L / 3, 61)
-    out[key] = dict(a=dense['a'].tolist(), b=dense['b'].tolist(), fork=mid.tolist(), bore=[b0.tolist(), b1.tolist()], face=face)
+    out[key] = dict(a=dense['a'].tolist(), b=dense['b'].tolist(), fork=mid.tolist(), bore=[b0.tolist(), b1.tolist()], face=face, d=d)
 
 head = '''  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
-  // rough: the wall between the two branches starts as a sharp edge, not a rounded nose; the valve guides and seat inserts are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
+  // why: the wall between the two branches used to start as a sharp edge. Its nose now has a 1.5 mm radius, and so have the two ridges it leaves along the roof and floor as far as the fork, where the fork's first outline is rounded to match. A rounded nose is meant to split the inlet flow, and join the exhaust flow, with less disturbance than a knife edge (not tested). The radius is assumed
+  // rough: the valve guides and seat inserts are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
   // These lines are written by gen/ports.py. Change the choices there, not the numbers here'''
 port('inlet', 'in', in_x, in_y, np.array([0, -su, cu]), IN_D, IN_C, IN_L, IN_DIR, 'in_bore', face_origin('inlet_face'))
 k = len(lines)

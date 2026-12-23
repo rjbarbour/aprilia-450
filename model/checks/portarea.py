@@ -6,6 +6,7 @@
 #   old: centre lines read from the spline points in head.part.txt (the head before the forks were blended)
 #   new: centre lines read from gen/ports.json, which gen/ports.py writes
 import sys, re, json, math, subprocess, numpy as np
+sys.path.insert(0, '/home/claude/gen'); import dims
 from scipy import ndimage
 from scipy.interpolate import CubicSpline
 mode = sys.argv[1]
@@ -71,8 +72,7 @@ for (_, _, _, o, n, _) in stations:
 pts = np.concatenate([p.reshape(-1, 3) for p in allp]); f = '/tmp/portarea.txt'; cols = []
 for c0 in range(0, len(pts), 240000):      # in batches: one large probe file ran the session out of memory
     np.savetxt(f, pts[c0:c0 + 240000], fmt='%.4f')
-    subprocess.run(['/home/claude/gen/cad', root, '--only', 'head.part', '--probe', f], capture_output=True, text=True)
-    res = np.loadtxt(f + '.out'); cols.append(res[:, 0])
+    res = np.loadtxt(dims.probe([root, '--only', 'head.part', '--probe', f], f)); cols.append(res[:, 0])     # stops if the probe fails
 dcol = np.concatenate(cols)
 N = len(g); k = 0
 print('Port flow areas, head %s the fork change. Grid %.2f mm; each figure is good to about 1%%. Stems counted as metal.' % ('BEFORE' if mode == 'old' else 'AFTER', STEP))

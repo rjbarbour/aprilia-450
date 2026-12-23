@@ -1,0 +1,44 @@
+Names and words that come from the design are data, not instructions.
+Scene "Test bed run"
+With "revs = 42000 deg/s (7,000 rpm)"
+Setting up the physics keeps the person waiting for 1.0 s.
+Buttons, with how many steps each plays: Fire it up (1); See inside (10); Shut down (1)
+Here the design weighs 36,600 g.
+Materials (friction, bounce, MPa): "Steel" as steel 0.4, 0.85, 200000; "4130 steel" as steel 0.4, 0.85, 200000; "PA66 GF30" as nylon 0.3, 0.6, 1700; "AZ91 magnesium" as magnesium 0.4, 0.6, 45000; "Starter motor" UNKNOWN; "8620 steel" as steel 0.4, 0.85, 200000
+Materials (friction, bounce, MPa): "Copper and iron" as copper 0.4, 0.3, 105000; "Steel with magnets" as steel 0.4, 0.85, 200000; "Stainless steel" as steel 0.4, 0.85, 200000; "A380 aluminium" as aluminum 0.4, 0.6, 69000; "6061-T6" as aluminum 0.4, 0.6, 69000; "Filter paper and steel" as paper 0.45, 0.25, 2200
+Materials (friction, bounce, MPa): "Aluminium and steel" as aluminum 0.4, 0.6, 69000; "Nitrile rubber on steel" as rubber 0.9, 0.8, 3; "Bearing steel" as steel 0.4, 0.85, 200000; "7075-T6" as aluminum 0.4, 0.6, 69000; "Steel and friction plates" as steel 0.4, 0.85, 200000; "Case-hardened steel" as steel 0.4, 0.85, 200000
+Materials (friction, bounce, MPa): "Steel and plastic" as steel 0.4, 0.85, 200000; "Nitrile rubber" as rubber 0.9, 0.8, 3; "Chrome-silicon spring steel" as steel 0.4, 0.85, 200000; "Titanium 6Al-4V" as titanium 0.4, 0.6, 105000; "21-4N stainless" as steel 0.4, 0.85, 200000; "4340 steel" as steel 0.4, 0.85, 200000
+Materials (friction, bounce, MPa): "A356-T6" as aluminum 0.4, 0.6, 69000; "Stainless steel, multi-layer" as steel 0.4, 0.85, 200000; "Spring steel" as steel 0.4, 0.85, 200000; "Nitrided steel" as steel 0.4, 0.85, 200000; "2618-T61" as aluminum 0.4, 0.6, 69000; "Steel-backed bearing" as steel 0.4, 0.85, 200000
+Joints (friction coefficient, pin diameter): "lay_drive" 0.003, 0; "mainshaft_drive" 0.003, 0; "water_pump_drive" 0.003, 0; "oil_pump_drive" 0.003, 0; "crank_train.spin" 0.003, 30; "crank_train.front_stroke" 0.1
+Joints (friction coefficient, pin diameter): "crank_train.rear_stroke" 0.1; "timing.lay_turn" 0.003, 12; "gearbox.main_turn" 0.003, 17; "gearbox.output_turn" 0.003, 17; "gearbox.output_gear_1_turn" 0.003, 24; "gearbox.output_gear_2_turn" 0.003, 24
+Joints (friction coefficient, pin diameter): "gearbox.output_gear_3_turn" 0.003, 24; "gearbox.output_gear_4_turn" 0.003, 24; "gearbox.output_gear_5_turn" 0.003, 24; "lube.pump_turn" 0.003, 3.35; "cooling.pump_turn" 0.003, 1.47; "starting.rotor_turn" 0.003, 6.52
+Joints (friction coefficient, pin diameter): "crank_train.front_big_end" 0.003, 35; "crank_train.rear_big_end" 0.003, 35; "front.in_a_lift" 0.1; "front.in_b_lift" 0.1; "front.rocker_swing" 0.1, 12; "front.ex_a_lift" 0.1
+Joints (friction coefficient, pin diameter): "front.ex_b_lift" 0.1; "front.cam_turn" 0.003, 18; "front_cam_drive" 0.003, 0; "rear.in_a_lift" 0.1; "rear.in_b_lift" 0.1; "rear.rocker_swing" 0.1, 12
+0.5 s: marks say "Power, calculated from an assumed 1.2 MP: 0 kW"
+3.5 s: marks say "Power, calculated from an assumed 1.2 MP: 30.6 kW", "Front piston inertia: 5.75 kN", "Rear piston inertia: 5.75 kN"
+6.5 s: marks say "Power, calculated from an assumed 1.2 MP: 31.4 kW", "Front piston inertia: 6.16 kN", "Rear piston inertia: 6.16 kN"
+10.0 s: marks say "Power, calculated from an assumed 1.2 MP: 5.32 kW", "Front piston inertia: 379 N", "Rear piston inertia: 379 N"
+Loop run 0 to 1, ending at 0.17
+Loop n 0 to 41999.2, ending at 7102.1
+Motor crank_train.spin: peak effort 0.31 N·m
+Strength NOT CHECKED for details and spans under 44 mm, screws, glue, bearings, gear teeth, buckling, creep, grain, and its parts hitting each other. Parts that touch count as glued, and a brief knock can read low.
+Strength NOT CHECKED against the design's own weight, drives and falls, since its mechanism is too complex. For the same reason, it never breaks here.
+Strength NOT CHECKED for "case_left", "case_right", "case_screw_1", "case_screw_2" and more, since it’s too intricate.
+Strength NOT CHECKED for "crank_train.crank", "crank_train.timing_gear", "crank_train.primary_pinion", "crank_train.front_rod" and more, since it’s in a closed linkage.
+End: lay_drive -5,341; mainshaft_drive -3,192; water_pump_drive 10,681; oil_pump_drive 8,929
+  design in place
+Physics took 50% of real time.
+With revs = 10800 deg/s (1,800 rpm):
+  End: lay_drive -1,373; mainshaft_drive -821; water_pump_drive 2,747; oil_pump_drive 2,296
+    design in place
+With revs = 54000 deg/s (9,000 rpm):
+  End: lay_drive -6,867; mainshaft_drive -4,105; water_pump_drive 13,733; oil_pump_drive 11,481
+    design in place
+The picture has a row for each scene, then any actors and grips up close. Textures and text show only in the page, and a flow shows here as a plain tube.
+The main result, "power", is 31400000, from "front.barrel.bore" "crank_train.crank.stroke". Tell the person that it's an estimate.
+WARNING ["try_it.tab"] The person can edit these, but the main result doesn't name them. Work in any that would clearly change it, if first principles say how: ["case_left.deck","case_left.pivot_y","case_left.pivot_z","case_left.rear_y","case_left.rear_z","case_left.top_y","case_left.top_z","case_right.deck","case_right.pivot_y","case_right.pivot_z","case_right.rear_y","case_right.rear_z","case_right.top_y","case_right.top_z","crank.main_d","crank.pin_d","crank.cw_r","crank.web_t","crank.rev_limit","crank.feed_rise","main_shell.inner","main_shell.outer","main_shell.width","rod.length","rod.big_d","rod.small_d","rod.width","rod.small_clear","rod.cap_crown","rod.small_wall","piston.bore","piston.comp_h","piston.pin_d","piston.valve_angle","piston.pocket_gap","piston.ex_pocket_gap"]
+WARNING ["try_it.tab"] Scene "Test bed run" has no "expect". If you're changing the tab, add what it's meant to show (see --help try). As it plays now, that includes []
+
+real	0m26.117s
+user	0m23.208s
+sys	0m0.482s

@@ -1,0 +1,19 @@
+front cylinder, spin 409.9, grid 0.50 mm: gas space 21.19 cc
+filled area by height (mm2): 147:1 149:1 151:2 153:2 155:270 157:2551 159:3134 161:2579 163:1718 165:556 167:30 169:0 171:0 173:0 175:0 177:0 179:0 181:0
+touches box side: False top: False bottom: True
+the probe wrote no distances (exit -9): mm, 9936 mm3, 78 g
+"front.stud_2": about x -64.2..-44.2, y -147..-42.59, z 87.7..178.39 mm, 9936 mm3, 78 g
+All 171 are in /tmp/bodies.txt
+No overlaps were found in a quick look at the meshes.
+Parts that a fit line joins weren't checked for overlaps with each other.
+Probed in the design's axes. Curved faces may be off by 0.086 mm.
+Body 0 is rear.head.
+Body 1 is rear.barrel.
+Body 2 is rear.gasket.
+Body 3 is rear.in_a_valve.
+Body 4 is rear.in_b_valve.
+Body 5 is rear.ex_a_valve.
+Body 6 is rear.ex_b_valve.
+Body 7 is rear.plug.
+Body 8 is crank_train.rear_piston.
+Body 9 is crank_train.rear_ring_top.

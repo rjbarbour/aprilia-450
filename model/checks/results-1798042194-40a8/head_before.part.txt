@@ -1,0 +1,188 @@
+partdown 2
+part "Cylinder head" {
+  material "A356-T6" (density: 0.00268 g/mm3)
+  color "#b9bcc0"
+  made by cast then heat_treat then machine as "Low-pressure sand casting"
+
+  param bore: length = 76 in 74..82 "Bore"
+  param top: length = 98.65 in 90..110 "Camshaft centre above the gasket face"
+  param in_valve: length = 29.5 in 26..32 "Inlet valve head"
+  param ex_valve: length = 25 in 22..28 "Exhaust valve head"
+  param valve_angle: angle = 16 in 10..20 "Valve angle from the bore axis"
+  param inlet_d: length = 36 in 32..40 "Inlet face bore"
+  param exhaust_d: length = 30.2 in 26..34 "Exhaust face bore"
+  let su = sin(valve_angle)
+  let cu = cos(valve_angle)
+  // Valve seat centres on the chamber roof
+  let in_x = 16.5
+  let in_y = -15.5
+  let ex_x = 14.5
+  let ex_y = 15.5
+  let seat_z = 5.4
+  // Camshaft axis, on the inlet valve line 97 above the seat
+  let cam_y = in_y - 97 * su
+  let cam_z = seat_z + 97 * cu
+
+  sketch plan on xy {
+    outline = rect(116, 126, center: [0, -7], corner: 10) + rect(27, 69, center: [67.8, -44.5], corner: 4)
+  }
+  block = extrude(plan, top)
+
+  // Inlet runner to the measured throttle-body face, and exhaust stub to the measured pipe face
+  inlet_runner = tube(along: [[0, -50, 36.4], [0, -92, 64.75]], d: inlet_d + 10)
+  exhaust_stub = tube(along: [[7.6, 47.6, 17.35], [15.5, 61.3, 19.75]], d: exhaust_d + 12)
+  coolant_out = tube(along: [[-52, 0, 39.5], [-76, 0, 39.5]], d: 16)
+
+  trim = cut(below: xy(0))
+
+  // Cam box: deep on the exhaust side for springs and stud nuts, shallow over the inlet runner
+  sketch deep_plan on xy(top) { pocket = rect(108, 71, center: [0, 15.5], corner: 6) }
+  deep_box = cut(deep_plan, depth: top - 46)
+  sketch shallow_plan on xy(top) { pocket = rect(108, 48, center: [0, -42], corner: 6) }
+  shallow_box = cut(shallow_plan, depth: top - 72)
+  // Walls that carry the camshaft journals and the rocker pins
+  sketch web_plan on xy(46) { webs = rect(10, 74, center: [28, -24]) + rect(10, 74, center: [-28, -24]) }
+  webs = extrude(web_plan, top - 46)
+  // Guides for the inlet buckets, along the valve axis
+  bucket_boss_a = tube(along: [[in_x, in_y - 66 * su, seat_z + 66 * cu], [in_x, in_y - 81 * su, seat_z + 81 * cu]], d: 34)
+  bucket_boss_b = tube(along: [[-in_x, in_y - 66 * su, seat_z + 66 * cu], [-in_x, in_y - 81 * su, seat_z + 81 * cu]], d: 34)
+  plug_boss = tube(along: [[0, 0, 40], [0, 0, top - 9]], d: 28)
+
+  // why: the chamber is a shallow pent roof over a circle squish_w inside the bore; the squish band and roof height set the compression ratio, measured at about 11.9:1 with the pocketed piston
+  param squish_w: length = 7 in 3..10 "Squish band width"
+  param roof_h: length = 7 in 6..9 "Chamber roof height"
+  sketch chamber_low on xy { rim = circle(d: bore - 2 * squish_w) }
+  sketch chamber_high on xy(roof_h) { roof = rect(50, 16, corner: 7) }
+  chamber = cut(loft: [chamber_low, chamber_high])
+
+  // Valve head recesses and throats
+  in_seat_a = cut(along: [[in_x, in_y + 9 * su, seat_z - 9 * cu], [in_x, in_y - 2.7 * su, seat_z + 2.7 * cu]], d: in_valve + 0.7)
+  in_seat_b = cut(along: [[-in_x, in_y + 9 * su, seat_z - 9 * cu], [-in_x, in_y - 2.7 * su, seat_z + 2.7 * cu]], d: in_valve + 0.7)
+  ex_seat_a = cut(along: [[ex_x, ex_y - 9 * su, seat_z - 9 * cu], [ex_x, ex_y + 2.7 * su, seat_z + 2.7 * cu]], d: ex_valve + 0.7)
+  ex_seat_b = cut(along: [[-ex_x, ex_y - 9 * su, seat_z - 9 * cu], [-ex_x, ex_y + 2.7 * su, seat_z + 2.7 * cu]], d: ex_valve + 0.7)
+
+  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
+  // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
+  // rough: the wall between the two branches starts as a sharp edge, not a rounded nose; the valve guides and seat inserts are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
+  // These lines are written by gen/ports.py. Change the choices there, not the numbers here
+  frame in_a_at0 = place(origin: [16.50, -15.78, 6.36], z: [0.0000, -0.2756, 0.9613], x: [1.0000, -0.0000, -0.0000])
+  sketch in_a_ring0 on in_a_at0 { ring = circle(d: 25) }
+  frame in_a_at1 = place(origin: [16.09, -18.54, 13.05], z: [-0.1145, -0.4923, 0.8629], x: [0.9740, -0.2265, -0.0000])
+  sketch in_a_ring1 on in_a_at1 { ring = circle(d: 25) }
+  frame in_a_at2 = place(origin: [15.07, -22.25, 18.03], z: [-0.2024, -0.6752, 0.7093], x: [0.9579, -0.2872, -0.0000])
+  sketch in_a_ring2 on in_a_at2 { ring = circle(d: 25) }
+  frame in_a_at3 = place(origin: [13.75, -26.60, 21.76], z: [-0.2376, -0.7911, 0.5637], x: [0.9577, -0.2876, -0.0000])
+  sketch in_a_ring3 on in_a_at3 { ring = circle(d: 25) }
+  frame in_a_at4 = place(origin: [12.43, -31.31, 24.71], z: [-0.2170, -0.8505, 0.4791], x: [0.9690, -0.2472, -0.0000])
+  sketch in_a_ring4 on in_a_at4 { ring = circle(d: 25) }
+  frame in_a_at5 = place(origin: [11.41, -36.09, 27.31], z: [-0.1406, -0.8677, 0.4769], x: [0.9871, -0.1599, -0.0000])
+  sketch in_a_ring5 on in_a_at5 { ring = circle(d: 25) }
+  frame in_a_at6 = place(origin: [11.00, -40.64, 30.04], z: [0.0000, -0.8285, 0.5600], x: [1.0000, -0.0000, -0.0000])
+  sketch in_a_ring6 on in_a_at6 { ring = circle(d: 25) }
+  in_port_a = cut(loft: [in_a_ring0, in_a_ring1, in_a_ring2, in_a_ring3, in_a_ring4, in_a_ring5, in_a_ring6], leave: [0.0000, -0.2756, 0.9613], arrive: [0.0000, -0.8285, 0.5600])
+  frame in_b_at0 = place(origin: [-16.50, -15.78, 6.36], z: [0.0000, -0.2756, 0.9613], x: [1.0000, -0.0000, -0.0000])
+  sketch in_b_ring0 on in_b_at0 { ring = circle(d: 25) }
+  frame in_b_at1 = place(origin: [-16.09, -18.54, 13.05], z: [0.1145, -0.4923, 0.8629], x: [0.9740, 0.2265, -0.0000])
+  sketch in_b_ring1 on in_b_at1 { ring = circle(d: 25) }
+  frame in_b_at2 = place(origin: [-15.07, -22.25, 18.03], z: [0.2024, -0.6752, 0.7093], x: [0.9579, 0.2872, -0.0000])
+  sketch in_b_ring2 on in_b_at2 { ring = circle(d: 25) }
+  frame in_b_at3 = place(origin: [-13.75, -26.60, 21.76], z: [0.2376, -0.7911, 0.5637], x: [0.9577, 0.2876, -0.0000])
+  sketch in_b_ring3 on in_b_at3 { ring = circle(d: 25) }
+  frame in_b_at4 = place(origin: [-12.43, -31.31, 24.71], z: [0.2170, -0.8505, 0.4791], x: [0.9690, 0.2472, -0.0000])
+  sketch in_b_ring4 on in_b_at4 { ring = circle(d: 25) }
+  frame in_b_at5 = place(origin: [-11.41, -36.09, 27.31], z: [0.1406, -0.8677, 0.4769], x: [0.9871, 0.1599, -0.0000])
+  sketch in_b_ring5 on in_b_at5 { ring = circle(d: 25) }
+  frame in_b_at6 = place(origin: [-11.00, -40.64, 30.04], z: [0.0000, -0.8285, 0.5600], x: [1.0000, -0.0000, -0.0000])
+  sketch in_b_ring6 on in_b_at6 { ring = circle(d: 25) }
+  in_port_b = cut(loft: [in_b_ring0, in_b_ring1, in_b_ring2, in_b_ring3, in_b_ring4, in_b_ring5, in_b_ring6], leave: [0.0000, -0.2756, 0.9613], arrive: [0.0000, -0.8285, 0.5600])
+  frame in_fork_start = place(origin: [0.00, -39.98, 29.59], z: [0.0000, -0.8285, 0.5600], x: [1.0000, -0.0000, -0.0000])
+  frame in_fork_end = place(origin: [0.00, -53.90, 39.00], z: [0.0000, -0.8285, 0.5600], x: [1.0000, -0.0000, -0.0000])
+  sketch in_fork_a on in_fork_start { pair = circle(d: 24.7, center: [11, 0]) + circle(d: 24.7, center: [-11, 0]) }
+  sketch in_fork_b on in_fork_end { round = circle(d: inlet_d) }
+  in_fork = cut(loft: [in_fork_a, in_fork_b], leave: [0.0000, -0.8285, 0.5600], arrive: [0.0000, -0.8285, 0.5600])
+  in_bore = cut(along: [[0, -53.9, 39.0], [0, -93.7, 65.9]], d: inlet_d)
+  frame ex_a_at0 = place(origin: [14.50, 15.78, 6.36], z: [0.0000, 0.2756, 0.9613], x: [1.0000, 0.0000, 0.0000])
+  sketch ex_a_ring0 on ex_a_at0 { ring = circle(d: 21) }
+  frame ex_a_at1 = place(origin: [14.12, 17.63, 10.54], z: [-0.1516, 0.5325, 0.8328], x: [0.9618, 0.2737, -0.0000])
+  sketch ex_a_ring1 on ex_a_at1 { ring = circle(d: 21) }
+  frame ex_a_at2 = place(origin: [13.30, 20.54, 13.79], z: [-0.1966, 0.7638, 0.6148], x: [0.9684, 0.2493, -0.0000])
+  sketch ex_a_ring2 on ex_a_at2 { ring = circle(d: 21) }
+  frame ex_a_at3 = place(origin: [12.52, 24.48, 16.03], z: [-0.1269, 0.9267, 0.3538], x: [0.9907, 0.1357, -0.0000])
+  sketch ex_a_ring3 on ex_a_at3 { ring = circle(d: 21) }
+  frame ex_a_at4 = place(origin: [12.24, 29.42, 17.16], z: [0.0256, 0.9946, 0.1001], x: [0.9997, -0.0257, 0.0000])
+  sketch ex_a_ring4 on ex_a_at4 { ring = circle(d: 21) }
+  frame ex_a_at5 = place(origin: [12.95, 35.36, 17.09], z: [0.2068, 0.9728, -0.1045], x: [0.9781, -0.2079, 0.0000])
+  sketch ex_a_ring5 on ex_a_at5 { ring = circle(d: 21) }
+  ex_port_a = cut(loft: [ex_a_ring0, ex_a_ring1, ex_a_ring2, ex_a_ring3, ex_a_ring4, ex_a_ring5], leave: [0.0000, 0.2756, 0.9613], arrive: [0.2068, 0.9728, -0.1045])
+  frame ex_b_at0 = place(origin: [-14.50, 15.78, 6.36], z: [0.0000, 0.2756, 0.9613], x: [1.0000, 0.0000, 0.0000])
+  sketch ex_b_ring0 on ex_b_at0 { ring = circle(d: 21) }
+  frame ex_b_at1 = place(origin: [-13.70, 19.20, 12.89], z: [0.2247, 0.6474, 0.7282], x: [0.9447, -0.3279, 0.0000])
+  sketch ex_b_ring1 on ex_b_at1 { ring = circle(d: 21) }
+  frame ex_b_at2 = place(origin: [-11.74, 24.10, 16.34], z: [0.3706, 0.8590, 0.3533], x: [0.9182, -0.3961, 0.0000])
+  sketch ex_b_ring2 on ex_b_at2 { ring = circle(d: 21) }
+  frame ex_b_at3 = place(origin: [-9.29, 29.65, 17.60], z: [0.4024, 0.9124, 0.0751], x: [0.9150, -0.4035, 0.0000])
+  sketch ex_b_ring3 on ex_b_at3 { ring = circle(d: 21) }
+  frame ex_b_at4 = place(origin: [-7.03, 35.00, 17.56], z: [0.3629, 0.9288, -0.0750], x: [0.9314, -0.3640, 0.0000])
+  sketch ex_b_ring4 on ex_b_at4 { ring = circle(d: 21) }
+  frame ex_b_at5 = place(origin: [-5.63, 39.31, 17.09], z: [0.2068, 0.9728, -0.1045], x: [0.9781, -0.2079, 0.0000])
+  sketch ex_b_ring5 on ex_b_at5 { ring = circle(d: 21) }
+  ex_port_b = cut(loft: [ex_b_ring0, ex_b_ring1, ex_b_ring2, ex_b_ring3, ex_b_ring4, ex_b_ring5], leave: [0.0000, 0.2756, 0.9613], arrive: [0.2068, 0.9728, -0.1045])
+  frame ex_fork_start = place(origin: [3.50, 36.55, 17.18], z: [0.2068, 0.9728, -0.1045], x: [0.9781, -0.2079, 0.0000])
+  frame ex_fork_end = place(origin: [7.60, 47.60, 17.35], z: [0.4947, 0.8560, 0.1501], x: [0.8658, -0.5004, 0.0000])
+  sketch ex_fork_a on ex_fork_start { pair = circle(d: 21.3, center: [9.5, 0]) + circle(d: 21.3, center: [-9.5, 0]) }
+  sketch ex_fork_b on ex_fork_end { round = circle(d: exhaust_d) }
+  ex_fork = cut(loft: [ex_fork_a, ex_fork_b], leave: [0.2068, 0.9728, -0.1045], arrive: [0.4947, 0.8560, 0.1501])
+  ex_bore = cut(along: [[7.6, 47.6, 17.35], [16.5, 63.0, 20.05]], d: exhaust_d)
+
+  // Valve stems and bucket bores
+  in_stem_a = cut(along: [[in_x, in_y, seat_z], [in_x, in_y - 60 * su, seat_z + 60 * cu]], d: 5.02)
+  in_stem_b = cut(along: [[-in_x, in_y, seat_z], [-in_x, in_y - 60 * su, seat_z + 60 * cu]], d: 5.02)
+  ex_stem_a = cut(along: [[ex_x, ex_y, seat_z], [ex_x, ex_y + 60 * su, seat_z + 60 * cu]], d: 5.02)
+  ex_stem_b = cut(along: [[-ex_x, ex_y, seat_z], [-ex_x, ex_y + 60 * su, seat_z + 60 * cu]], d: 5.02)
+  bucket_bore_a = cut(along: [[in_x, in_y - 47 * su, seat_z + 47 * cu], [in_x, in_y - 100 * su, seat_z + 100 * cu]], d: 26.02)
+  bucket_bore_b = cut(along: [[-in_x, in_y - 47 * su, seat_z + 47 * cu], [-in_x, in_y - 100 * su, seat_z + 100 * cu]], d: 26.02)
+
+  // Camshaft bore, split on the top face; caps close it
+  cam_bore = cut(along: [[-34, cam_y, cam_z], [34, cam_y, cam_z]], d: 24.02)
+  // Room for the lobes to turn between the two cam bearings
+  lobe_room = cut(along: [[-23, cam_y, cam_z], [23, cam_y, cam_z]], d: 46)
+  cam_pass = cut(along: [[33, cam_y, cam_z], [85, cam_y, cam_z]], d: 20)
+  // Cam chain tunnel
+  sketch tunnel_plan on xy(top) { tunnel = rect(13, 63, center: [71.8, -44.5], corner: 2) }
+  tunnel = cut(tunnel_plan)
+
+  // Spark plug well and thread
+  plug_well = cut(along: [[0, 0, 22], [0, 0, top + 1]], d: 21)
+  frame plug_seat = place(origin: [0, 0, 22], z: [0, 0, 1], x: [1, 0, 0])
+  plug_thread = hole(plug_seat, at: [0, 0], thread: "M10x1", depth: 18)
+
+  // Head studs: nuts sit on the cam box floor and in two wells beside the camshaft
+  stud_well_a = cut(along: [[44, -40.5, 50], [44, -40.5, top + 1]], d: 22)
+  stud_well_b = cut(along: [[-44, -40.5, 50], [-44, -40.5, top + 1]], d: 22)
+  frame floor = place(origin: [0, 0, 50], z: [0, 0, 1], x: [1, 0, 0])
+  studs = hole(floor, at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]], d: 10.5)
+
+  // Water: kidneys rise from the barrel's open deck at each side, joined over the exhaust ports by a cored gallery, out through the spigot
+  // rough: cores are simplified; the gallery does not pass round the inlet side
+  sketch kidney_plan on xy(36) {
+    kidneys = (circle(r: 48) - circle(r: 43)) & (polygon([[0, 0], [70, -40], [70, 40]]) + polygon([[0, 0], [-70, -40], [-70, 40]]))
+  }
+  kidneys = cut(kidney_plan, depth: 36)
+  sketch gallery_plan on xy(43) {
+    gallery = (circle(r: 48) - circle(r: 43)) - polygon([[0, 0], [-60, -86], [60, -86]])
+  }
+  gallery = cut(gallery_plan, depth: 7)
+  coolant_bore = cut(along: [[-45, 0, 39.5], [-77, 0, 39.5]], d: 11)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_axis = place(origin: [0, cam_y, cam_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame top_face = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame in_a = place(origin: [in_x, in_y, seat_z], z: [0, -su, cu], x: [1, 0, 0])
+  frame in_b = place(origin: [-in_x, in_y, seat_z], z: [0, -su, cu], x: [1, 0, 0])
+  frame ex_a = place(origin: [ex_x, ex_y, seat_z], z: [0, su, cu], x: [1, 0, 0])
+  frame ex_b = place(origin: [-ex_x, ex_y, seat_z], z: [0, su, cu], x: [1, 0, 0])
+  frame inlet_face = place(origin: [0, -92, 64.75], z: [0, -0.829, 0.559], x: [1, 0, 0])
+  frame exhaust_face = place(origin: [15.5, 61.3, 19.75], z: [0.494, 0.857, 0.15], x: [0, -0.172, 0.985])
+  frame plug = place(origin: [0, 0, 22], z: [0, 0, 1], x: [1, 0, 0])
+  frame rocker_axis = place(origin: [0, 2, 111], z: [1, 0, 0], x: [0, 1, 0])
+}
