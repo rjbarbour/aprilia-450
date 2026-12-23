@@ -2,7 +2,7 @@
 # Every test and check in the repository, then every generated result, rebuilt and compared with the committed one.
 # Run from anywhere: bash tools/checks.sh. CI runs the same file (.github/workflows/checks.yml).
 # Everything runs on every change, so a change to one tool's data is always tried against the tools that read it.
-# tools/cylinder/cases.csv is compared to one in the last digit, because rounding falls either way on different processors.
+# tools/cylinder/cases.csv is compared within a small allowance, because the last digits differ between processors.
 # Plots (*.png) and array files (*.npz) are rebuilt but not compared, because their bytes differ between runs or machines.
 cd "$(dirname "$0")/.." || exit 2
 export MPLBACKEND=Agg
