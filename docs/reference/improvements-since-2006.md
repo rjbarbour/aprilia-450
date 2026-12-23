@@ -7,21 +7,21 @@ Research note for issue #6, 2026-12-23. It covers coatings, bearings and seals, 
 1. **Better technology is not the main opportunity.** The remedies for the original's commonest failures were known by 2006: low-friction carbon coatings on bucket tappets were published in 1997 [1] and multi-layer steel head gaskets in 1989 [2]. A sound case joint, a measured barrel height and a double seal on a pump shaft need no new technology (inferred). This supports the failure record's reading that the original suffered from particular choices and build quality.
 2. **What has changed most is what a small maker can order.** Sand cores printed straight from a CAD file, and castings inspected by CT scan, can now be bought in ones and tens. That helps the custom engine far more than the modified original.
 3. **The electronics have moved further than the mechanics.** A small programmable engine computer now does closed-loop mixture and knock control. This helps both engines, and the modified original most, because mixture and starting faults are among its reported problems.
-4. **Modern engines of the same kind do not have the service interval the owner wants.** A KTM 500 EXC-F from 2017 on still takes an oil change every 15 hours (section 3). A longer interval has to come from lower load and speed and more oil, as D-15 already proposes, not from newer parts.
+4. **Modern engines of the same kind do not have the service interval the owner wants.** A KTM 500 EXC-F from 2017 on still takes an oil change every 15 hours, according to a secondary source (section 3). A longer interval has to come from lower load and speed and more oil, as D-15 already proposes, not from newer parts.
 
 ## 2. What each improvement does for the failures
 
-"New" means it became practical for a small order after about 2006. Failure numbers are those of the failure record. The judgements are inferred.
+"New" means it became practical for a small order after about 2006. Failure numbers are those of the failure record. The judgements are inferred. Dates and figures are documented by the numbered source, unless the text says that a seller, retailer or other third party gave them; treat those as recalled.
 
 | Improvement | New? | Failures it bears on | Modified original | Custom engine |
 |---|---|---|---|---|
 | DLC (diamond-like carbon) on inlet buckets | No, published 1997 [1]. A rebuilder reports that Aprilia changed to it in 2011 [3] | 3, bucket and cam wear | **Use.** The most useful single part change | Already specified |
-| Polymer-coated bearing shells | Yes. A maker's paper of 2012 reports better wear and fatigue resistance than uncoated shells, without figures in its abstract [4] | 11, bearing wear, mainly at starting and with thin films | Only if shells of the right size can be had coated. None was found | **Consider.** The least oil film calculated is 1.0 to 2.9 µm as drawn (issue #13), which is where such a coating is meant to help. It is no substitute for a thicker film |
+| Polymer-coated bearing shells | Yes. A maker's paper of 2012 reports better wear and fatigue resistance than uncoated shells, without figures in its abstract [4] | 11, bearing wear, mainly at starting and with thin films | Only if shells of the right size can be had coated. None was found | **Consider.** The least oil film is 1.0 to 2.9 µm as drawn (calculated, issue #13), which is where such a coating is meant to help. It is no substitute for a thicker film |
 | Flexible anaerobic flange sealant | Not established | 1, case joint | **Consider**, with the joint faces checked for corrosion. Loctite 5188 stretches 186% before breaking, and its maker rates it for oil, coolant and 150 °C (documented [5]) | Same, but not alone at the oil galleries |
 | Multi-layer steel head gasket | No, published 1989 [2] | 2, head gasket | No gain until the barrel height is right | Use as normal practice |
 | 3D-printed sand cores | Yes. The first commercial printer of one type in Europe was installed at a UK foundry in late 2012 [6] | 1 and 4, by letting passages be placed and joined freely; also core shapes for issue #14 | None: it keeps its cases | **Use.** Suits a prototype or short run |
 | CT scanning of castings | Partly. A UK foundry had used it for ten years when its undated article was written [7] | 1, where owners blame porous castings | **Consider**, to look for porosity in a doubtful pair of cases | **Use** on the first castings |
-| A20X high-strength casting alloy | Yes, presented for castings in 2012 [8] | None directly. Bears on the bearing wall, which misses its fatigue target at the raised inlet pressure (D-17) | None | **Ask a foundry.** No fatigue figure has been read, so no gain can be claimed yet |
+| A20X high-strength casting alloy | Yes, presented for castings in 2012 as a modified form of the older alloy A201. Its maker's abstract claims properties comparable to wrought 2000 and 7000 series alloys, without figures [8] | None directly. Bears on the bearing wall, which misses its fatigue target at the raised inlet pressure (D-17) | None | **Ask a foundry.** No fatigue figure has been read, so no gain can be claimed yet |
 | 3D-printed pistons | Yes, shown by Porsche and Mahle in 2020: 10% lighter than the forged piston (documented [9]) | 5, piston at the pin | No supplier for a one-off found | Not now. The project's piston can be forged |
 | Programmable engine computer | Yes, in this size and price class (inferred) | 8, starting; also lean running, blamed for some of 2 | **Consider** if the original computer fails or cannot be mapped | **Use** |
 | Lithium starter battery | Yes (inferred) | 8, only through weight | Saves 6 to 10 lb, about 3 to 4.5 kg (a seller's figures [10]). It loses cranking power faster in the cold, which is when this engine is hard to start | Same |
@@ -31,6 +31,8 @@ Research note for issue #6, 2026-12-23. It covers coatings, bearings and seals, 
 **Printed cores.** A published cost model puts the break-even against ordinary patterns at about 26 to 30 castings for its two example parts, and more for complex ones (calculated by its authors [12]). It did not measure strength or porosity. A UK foundry said in September 2026 that new equipment cuts core lead time from six to eight weeks to as little as 24 hours [13]; that is a claim about cores, not finished castings.
 
 ## 3. How long comparable engines last between services
+
+Intervals given by a retailer or secondary source are recalled, not the maker's own.
 
 | Engine | Oil | Valve clearances | Piston | Source |
 |---|---|---|---|---|
@@ -70,7 +72,7 @@ Read 2026-12-23, mostly as page summaries made by a reading tool. Entries marked
 | 5 | Henkel, [Loctite 5188 product information sheet](https://dm.henkel-dam.com/is/content/henkel/LOCTITE-5188-Product-Information-Sheet), August 2025 |
 | 6 | Machinery, [3D printing at Grainger & Worrall](https://www.machinery.co.uk/machinery-features/3d-printing-casting-grainger-worrall), January 2014 |
 | 7 | Automotive Manufacturing Solutions, [CT scrutiny](https://automotivemanufacturingsolutions.com/technology/ct-scrutiny), undated |
-| 8 | ASM AeroMat 2012, [A20X casting alloy](https://asm.confex.com/asm/aero12/webprogram/Paper31607.html) † |
+| 8 | ASM AeroMat 2012, [A20X casting alloy](https://studio.m-anage.com/asm/aero12/webprogram/Paper31607.html) † |
 | 9 | Porsche, [printed pistons](https://newsroom.porsche.com/en/2020/technology/porsche-cooperation-mahle-trumpf-pistons-3d-printer-power-efficiency-911-gt2-rs-21462.html), July 2020 |
 | 10 | Battery Tender, [lithium and lead-acid compared](https://www.batterytender.com/blogs/battery-tender-blog/lithium-vs-lead-acid-motorcycle-batteries-complete-comparison) |
 | 11 | Ecumaster, [EMU Black](https://www.ecumaster.com/products/emu-black/) |
