@@ -111,7 +111,7 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
   - The lower rev limit does not reduce the largest load on the rod bearings, because that load occurs at 3,000 rpm. It is calculated as 36 kN ([modified engine results](../tools/modified/results.md)).
   - The 36 kN figure is too high. It was calculated with the raised inlet pressure, which gives a torque of about 48 Nm at 3,000 rpm (calculated). The published maximum torque is 42 Nm at any speed (documented, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
 - **Option 2 (open).** The strength of the new pistons has to be checked around the piston pin. The remaining original parts are in the same position as in option 1.
-- **Option 3 (open).** The wall that supports the main bearings has not met its fatigue target at the raised inlet pressure. The target is a fatigue factor of at least 1.5 (assumed). The fatigue factor is the calculated margin against fatigue failure.
+- **Option 3 (open).** The bearing wall is the part of the case that supports the main bearings. It misses its fatigue target at the raised inlet pressure. The target is a fatigue factor of at least 1.5 (assumed). The fatigue factor is the calculated margin against fatigue failure.
 
   | Load on the bearing wall | Fatigue factor (calculated) | Meets the target of 1.5? |
   |---|---|---|
@@ -145,11 +145,11 @@ Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/
 All three options are compared with both thresholds: the 45 hp set before scoring, and the 41 hp that follows from the lower published figure.
 
 - **Options 1 and 2 (open).** Peak power is about 49 to 54 hp, which is above both thresholds. The result stays open because this figure rests on the claimed 55 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385)).
-- **Option 3 (open).** Power at 9,000 rpm is 36 to 52 hp (calculated, [cylinder model results](../tools/cylinder/results.md)). Both thresholds fall inside that range. The model that gives these figures has not yet been matched to a real engine.
+- **Option 3 (open).** Power at 9,000 rpm is 36 to 52 hp (calculated, [cylinder model results](../tools/cylinder/results.md)). Both thresholds fall inside that range. The figures come from a model that has not yet been matched to a real engine.
 
 ### K7. Known failures of the original engine
 
-The commonest reported failure of the original engine is that coolant gets into the oil at the joint between the two case halves ([failure record](reference/failure-record.md)). The head gasket also crosses that joint (documented, Aprilia's 2003 course, p. 31).
+In the original engine, coolant can get into the oil at the joint between the two case halves. This is the failure reported most often ([failure record](reference/failure-record.md)). The head gasket also crosses that joint (documented, Aprilia's 2003 course, p. 31).
 
 - **Option 1 (open).** The case joint and the head gasket can both be resealed and checked. The split between the case halves cannot be removed ([failure record](reference/failure-record.md), [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
 - **Option 2 (open).** The new pistons are meant to deal with the weakness of the early original pistons, once the area around the pin has been checked. They do nothing for the case joint.
