@@ -47,16 +47,16 @@ Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 
 
 ## 4. Construction (service manual §3, parts catalogue, technical notes)
 
-1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right).
+1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right). The joint is sealed with a red paste, with no product named (p. 3-92).
 2. Cylinders: separate barrels seated in the crankcase and sealed by O-rings. The barrels must be lifted 20–30 mm before the cases can be split. The gudgeon pin is fitted and removed through a plugged hole in the crankcase (plug M30 × 2).
 3. Crankshaft: one piece, plain main bearings in half-shells. Journals, crankpins and their housings are graded by class marks, which select the shells; the sizes are in section 10.
-4. Connecting rods: split big end, cap screws M8 × 1, tightened to torque plus angle (48–50°).
+4. Connecting rods: split big end, cap screws M8 × 1, tightened to 15 Nm plus 48–50° with Molykote G-n Plus (pp. 2-7 and 2-8; printed "Molicote G-N Plus").
 5. Piston: one compression ring and one oil control ring.
 6. Valve train: inlet valves on buckets (26 mm), exhaust valves through a rocker on a shaft (12 mm). Camshaft on a ball bearing at the timing side. A decompression mechanism is carried on the camshaft.
 7. Cam drive: gear from the crankshaft to a timing lay shaft, then one chain to each head. Timing gears Z 22, 20, 40.
 8. Firing: rear cylinder top dead centre is 283° of crank rotation after the front, so the intervals are 283° and 437°.
 9. Lubrication: dry sump. A feed pump and a scavenge pump on one shaft, driven by gears behind the clutch; the oil tank is in the frame ahead of the engine; pressure-reducing valve M14 × 1.5; a jet feeds each head. The seal between the pump and the gearbox cavity is the one named in bulletin 2006-Q04.
-10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, thread-locked.
+10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, with Loctite 270.
 11. Head fixing: four main bolts (M10 × 1.25, 30 Nm then 50 Nm) and one M6 screw on the timing side, which is removed first. Centring pins locate the head.
 12. Valve adjustment: shims under the inlet buckets and shims on the exhaust valve stems under the rocker. One spring per valve, with a lower cap, stem oil seal, upper cap and collets; the spring's closer-wound end faces down.
 13. Cam chain tensioner: in the head on the timing side, a spring-loaded rod held by a one-way cam, closed by a threaded plug. The front camshaft gear nut is left-handed and the rear right-handed.
