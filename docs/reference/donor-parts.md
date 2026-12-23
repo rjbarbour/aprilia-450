@@ -60,7 +60,7 @@ The original's big-end bore is common to several Suzuki rods, which would let th
 | Suzuki GSX-R1000 2001–04, Carrillo PSR5490A | 109 | 38.006 | 16 | 19.94 | Documented, [catalogue p. 130](https://cp-carrillo-catalog.cld.bz/CP-CARRILLO-CATALOG/130/) |
 | The same engine, standard length, PSR7346 | 111 | 38.006 | 16 | 19.94 | As above |
 
-The model's rod and crown height add up to 132 mm (`rod` and `piston` in `model/source`, 2026-12-23). The 109 mm Suzuki rod with the 2003–05 Husqvarna piston gives 132.5 mm (calculated), both on a 16 mm pin where the model has 17. That pairing would replace a custom rod and piston with catalogue parts and move the deck by only 0.5 mm. Rod strength at this engine's loads, piston clearance and balance are not checked.
+The model's rod and crown height add up to 132 mm (calculated from the model's assumed sizes, `rod` and `piston` in `model/source`, 2026-12-23). The 109 mm Suzuki rod with the 2003–05 Husqvarna piston gives 132.5 mm (calculated), both on a 16 mm pin where the model has 17. That pairing would replace a custom rod and piston with catalogue parts and move the deck by only 0.5 mm. Rod strength at this engine's loads, piston clearance and balance are not checked.
 
 ## 4. Donor valves
 
@@ -71,7 +71,7 @@ The model's rod and crown height add up to 132 mm (`rod` and `piston` in `model/
 
 The Honda valves share the original's 5 mm stem, and their lengths fall inside the drawing's range. This fits the reports of owners cutting them down with new seats (reference data section 12). The original valves are titanium; a steel one is heavier and lowers the speed at which the springs lose control.
 
-For the custom engine, the model draws a 29.5 mm inlet and a 25 mm exhaust. The Honda pair is slightly larger, so the head would be drawn round it.
+For the custom engine, both Honda valves are 1 to 1.5 mm larger across the head than the model draws (calculated against the model's own assumed sizes, `head_d` in `model/source/valve.part.txt` and its settings in `data/parts.csv`; they are not measurements of the original). The cylinder head would be drawn round them.
 
 ## 5. Other parts that are hard to buy
 
