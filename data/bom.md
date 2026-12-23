@@ -8,13 +8,13 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 55 | 90 |
-| Bodies counted in the model | no model | 169 |
+| Lines | 55 | 91 |
+| Bodies counted in the model | no model | 171 |
 | Standard XV part | 40 | 7 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 24 |
 | Off the shelf | 10 | 31 |
-| Custom | 5 | 28 |
+| Custom | 5 | 29 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
@@ -97,7 +97,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Oil pump | 1 | Twin gerotor pump: feed and scavenge rotors on one shaft, 20-tooth drive gear | Aluminium and steel | bought | Global parts bin |  | Bought rotors in a custom housing |
+| Oil pump | 1 | Twin gerotor pump: feed and scavenge rotors on one shaft | Aluminium and steel | bought | Global parts bin |  | Bought rotors in a custom housing |
 | Oil pump drive gear and shaft | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Oil filter element | 1 | Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside | Filter paper and steel | bought | Global parts bin |  |  |
 | Oil filter cap | 1 |  | 6061-T6 | turn then mill | Custom |  |  |
@@ -114,19 +114,15 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Primary pinion | 1 |  | 8620 steel | machine then heat_treat then grind | Global parts bin |  | With the clutch, else custom |
-| Clutch basket with primary gear | 1 |  | A380 aluminium | cast then turn then mill | Global parts bin |  | Complete clutch from one engine |
-| Clutch hub | 1 |  | 7075-T6 | machine then coat | Global parts bin |  | As the basket |
-| Clutch plates | 1 | Clutch pack: 8 friction 2.75, 2 steel 1.5, 5 steel 2.0 | Steel and friction plates | bought | Global parts bin |  | As the basket |
-| Clutch pressure plate | 1 |  | 7075-T6 | machine then coat | Global parts bin |  | As the basket |
-| Gearbox input shaft | 1 |  | 8620 steel | machine then heat_treat then grind | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
-| Gearbox output shaft | 1 |  | 8620 steel | machine then heat_treat then grind | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
-| Gearbox output gear | 1 | Original RXV output gear, 22 teeth, carried over | Case-hardened steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
-| Gearbox output gear | 1 | Original RXV output gear, 23 teeth, carried over | Case-hardened steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
-| Gearbox output gear | 1 | Original RXV output gear, 24 teeth, carried over | Case-hardened steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
-| Gearbox output gear | 1 | Original RXV output gear, 25 teeth, carried over | Case-hardened steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
-| Gearbox output gear | 1 | Original RXV output gear, 31 teeth, carried over | Case-hardened steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
-| Selector drum and shaft | 1 | Original selector drum, forks and shaft, carried over | Steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
+| Primary pinion | 1 | Primary pinion, 22 teeth, from the same engine as the clutch | 8620 steel | bought | Global parts bin |  | With the clutch, else custom |
+| Clutch basket with primary gear | 1 | Complete wet clutch from one production engine, donor not chosen: basket with 56-tooth primary gear, hub, plates, pressure plate and springs | A380 aluminium | bought | Global parts bin |  | Complete clutch from one engine |
+| Clutch hub | 1 |  | 7075-T6 | bought | Global parts bin |  | As the basket |
+| Clutch plates | 1 |  | Steel and friction plates | bought | Global parts bin |  | As the basket |
+| Clutch pressure plate | 1 |  | 7075-T6 | bought | Global parts bin |  | As the basket |
+| Gearbox input shaft | 1 | Original RXV 450 five-speed gear set, complete: mainshaft and output shaft with all their gears, from a used engine | 8620 steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
+| Gearbox output shaft | 1 |  | 8620 steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
+| Gearbox output gear | 5 |  | Case-hardened steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
+| Selector drum and shaft | 1 | Original selector drum, forks, fork shafts, selector shaft and detent, carried over | Steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
 | Gearbox bearing, 25 mm bore | 2 | Deep-groove ball bearing 25 x 52 x 15 | Bearing steel | bought | Off the shelf |  |  |
 | Gearbox bearing, 17 mm bore | 2 | Deep-groove ball bearing 17 x 40 x 12 | Bearing steel | bought | Off the shelf |  |  |
 | Output shaft oil seal | 1 | Oil seal 25 x 40 x 7 | Nitrile rubber on steel | bought | Off the shelf |  |  |
@@ -139,6 +135,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Throttle body | 2 | Throttle body, 38 mm, with butterfly, cable lever and position sensor | A380 aluminium | bought | Global parts bin |  |  |
+| Inlet sleeve | 2 |  | Nitrile rubber | mold | Custom |  | Only the part in the gap is drawn; spigots and clips and the rubber grade are not chosen |
 | Fuel injector | 2 | Fuel injector, compact top-feed pattern, 14 mm O-rings, with connector | Steel and plastic | bought | Off the shelf |  |  |
 | Injector fuel cap | 2 | Fuel rail cap for one top-feed injector, 14 mm bore, 8 mm hose tail, one M5 fixing | 6061-T6 | turn then mill then coat | Custom |  |  |
 | Fuel cap screw | 2 | Socket head cap screw M5 x 14, class 8.8, with a spring washer | Steel | bought | Off the shelf |  |  |
@@ -276,5 +273,5 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Cam chain; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Output shaft oil seal; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Cam chain guides; Cam chain tensioner; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |
 | Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
-| Custom engine | Model says made, source says bought | Piston; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft |
+| Custom engine | Model says made, source says bought | Piston |
 | Custom engine | Model says bought, source says custom | Head gasket |

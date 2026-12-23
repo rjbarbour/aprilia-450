@@ -1,0 +1,22 @@
+case_right, after: thin places found on 21 slices (walls of about 4 mm or less across the slice)
+  x = -2: 216 samples
+  x = -12: 230 samples
+  x = -22: 156 samples
+  x = -30: 130 samples
+  x = -36: 164 samples
+  x = -42: 176 samples
+  x = -50: 185 samples
+  x = -57: 6 samples
+  x = -62: 0 samples
+  z = -90: 33 samples
+  z = -84: 48 samples
+  z = -70: 26 samples
+  z = -60: 0 samples
+  z = -48: 0 samples
+  z = -25: 0 samples
+  z = 0: 24 samples
+  z = 20: 0 samples
+  z = 40: 20 samples
+  z = 60: 10 samples
+  z = 80: 0 samples
+  z = 100: 0 samples

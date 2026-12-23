@@ -2,9 +2,10 @@
 import math, sys, subprocess, numpy as np
 from collections import deque
 cyl = sys.argv[1]; spin = sys.argv[2]; step = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5
-af = math.radians(49.9); ar = math.radians(27.1)
-if cyl == 'front': X = np.array([-1., 0, 0]); Z = np.array([0, -math.sin(af), math.cos(af)]); ox = -10.2
-else: X = np.array([1., 0, 0]); Z = np.array([0, math.sin(ar), math.cos(ar)]); ox = 10.2
+sys.path.insert(0, '/home/claude/gen'); import dims                     # cylinder, head and valve figures are read from the model source
+B = dims.banks()[cyl]; H = dims.head(); S = dims.stack(); V = dims.valve_heads(); lean = math.radians(B['lean']); ox = B['x']
+if cyl == 'front': X = np.array([-1., 0, 0]); Z = np.array([0, -math.sin(lean), math.cos(lean)])
+else: X = np.array([1., 0, 0]); Z = np.array([0, math.sin(lean), math.cos(lean)])
 Y = np.cross(Z, X); O = np.array([ox, 0, 0])
 xs = np.arange(-40, 40 + 1e-9, step); zs = np.arange(147, 182 + 1e-9, step)
 gx, gy, gz = np.meshgrid(xs, xs, zs, indexing='ij')
@@ -16,14 +17,18 @@ import os
 SAVE = f + '.npy'
 if len(sys.argv) > 4 and os.path.exists(SAVE): d = np.load(SAVE)
 else:
-    subprocess.run(['/home/claude/gen/cad', '/home/claude/cad-54f0/project', '--pose', 'crank_train.spin=' + spin, '--probe', bodies + ':' + f], capture_output=True)
+    import time; t0 = time.time()
+    run = subprocess.run(['/home/claude/gen/cad', '/home/claude/cad-54f0/project', '--pose', 'crank_train.spin=' + spin, '--probe', bodies + ':' + f], capture_output=True, text=True)
+    # a probe that fails leaves the last run's distances in place, so stop unless this run wrote them
+    if not os.path.exists(f + '.out') or os.path.getmtime(f + '.out') < t0: sys.exit('the probe wrote no distances (exit %s): %s' % (run.returncode, (run.stderr or run.stdout)[-600:]))
     d = np.loadtxt(f + '.out', usecols=0).reshape(gx.shape); np.save(SAVE, d)
 free = d > 0
 # The valves do not seal on their seats in the model (0.35 mm drawn clearance), so close each port behind its valve head: no gas counts above the closed valve face inside the valve's own cylinder
-va = math.radians(16); su, cu = math.sin(va), math.cos(va)
-hx, hy, hz = gx, gy, gz - (116 + 41 + 0.75)
-for x0, y0, ay, R in ((16.5, -15.5, -su, 14.75), (-16.5, -15.5, -su, 14.75), (14.5, 15.5, su, 12.5), (-14.5, 15.5, su, 12.5)):
-    px, py, pz = hx - x0, hy - y0, hz - 5.4
+va = math.radians(H['valve_angle']); su, cu = math.sin(va), math.cos(va)
+hx, hy, hz = gx, gy, gz - (S['deck'] + S['barrel'] + S['gasket'])
+ri, re_ = V['inlet'] / 2, V['exhaust'] / 2
+for x0, y0, ay, R in ((H['in_x'], H['in_y'], -su, ri), (-H['in_x'], H['in_y'], -su, ri), (H['ex_x'], H['ex_y'], su, re_), (-H['ex_x'], H['ex_y'], su, re_)):
+    px, py, pz = hx - x0, hy - y0, hz - H['seat_z']
     sax = py*ay + pz*cu
     rad = np.sqrt(px**2 + (py - sax*ay)**2 + (pz - sax*cu)**2)
     free &= ~((sax > 0.3) & (rad < R + 1.5))

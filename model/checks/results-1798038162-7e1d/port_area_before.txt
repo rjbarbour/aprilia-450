@@ -1,0 +1,43 @@
+Port flow areas, head BEFORE the fork change. Grid 0.25 mm; each figure is good to about 1%. Stems counted as metal.
+
+INLET port (stations run from the valves to the face)
+  station                                along mm  area mm2  as one d  thinnest wall mm, where    note
+  branches,  12% of their length              7.4       939      34.6    7.3 at [6, -6, 17]       two separate passages, 469 + 470
+  branches,  23% of their length             14.2       941      34.6    4.1 at [7, -10, 26]      two separate passages, 470 + 470
+  branches,  34% of their length             20.9       956      34.9    9.4 at [6, -14, 35]      two separate passages, 478 + 478
+  branches,  45% of their length             27.6       982      35.4    6.1 at [13, -22, 42]     two separate passages, 491 + 491
+  branches,  56% of their length             34.3      1015      35.9    2.8 at [25, -33, 36]     one passage
+  branches,  67% of their length             41.1       928      34.4    3.4 at [10, -36, 47]     one passage
+  branches,  78% of their length             47.9       799      31.9    1.9 at [-12, -41, 47]    one passage
+  branches,  89% of their length             54.6       647      28.7    4.6 at [10, -44, 53]     one passage
+  branches, 100% of their length             61.1      1017      36.0    5.8 at [0, -67, 23]      one passage
+  face bore, 41.0 mm before the face         62.1      1012      35.9    4.7 at [2, -69, 25]
+  face bore, 33.0 mm before the face         70.1      1013      35.9    4.7 at [-13, -74, 33]
+  face bore, 25.0 mm before the face         78.1      1013      35.9    4.7 at [-13, -80, 38]
+  face bore, 17.0 mm before the face         86.1      1014      35.9    2.5 at [0, -67, 71]
+  face bore,  9.0 mm before the face         94.1      1014      35.9    4.7 at [-13, -93, 47]
+  face bore,  1.0 mm before the face        102.1      1013      35.9    2.0 at [-2, -102, 48]
+
+EXHAUST port (stations run from the valves to the face)
+  station                                along mm  area mm2  as one d  thinnest wall mm, where    note
+  branches,  12% of their length              5.6       648      28.7    0.2 at [15, 27, 5]       two separate passages, 324 + 324
+  branches,  23% of their length             10.8       650      28.8    5.8 at [15, 31, 3]       two separate passages, 325 + 325
+  branches,  34% of their length             15.9       672      29.3    6.9 at [17, 32, 3]       two separate passages, 352 + 320
+  branches,  45% of their length             21.1       753      31.0    4.9 at [-14, 28, 32]     two separate passages, 401 + 352
+  branches,  56% of their length             26.2       749      30.9    9.0 at [-16, 36, 33]     one passage
+  branches,  67% of their length             31.3       698      29.8    5.3 at [14, 39, 34]      one passage
+  branches,  78% of their length             36.5       632      28.4    3.5 at [8, 46, 34]       one passage
+  branches,  89% of their length             41.6       657      28.9    5.7 at [15, 43, 3]       one passage
+  branches, 100% of their length             46.5       679      29.4    2.3 at [9, 49, 1]        one passage
+  face bore, 11.0 mm before the face         47.5       714      30.1    3.1 at [13, 53, 2]
+  face bore,  9.0 mm before the face         49.5       714      30.1    3.3 at [12, 56, 2]
+  face bore,  7.0 mm before the face         51.5       714      30.2    3.8 at [15, 57, 2]
+  face bore,  5.0 mm before the face         53.5       714      30.2    3.9 at [14, 59, 2]
+  face bore,  3.0 mm before the face         55.5       714      30.2    4.3 at [15, 61, 2]
+  face bore,  1.0 mm before the face         57.5       714      30.2    2.0 at [1, 69, 20]
+
+inlet: smallest area 647 mm2, at "branches,  89% of their length"
+exhaust: smallest area 632 mm2, at "branches,  78% of their length"
+inlet: thinnest wall beside the port 1.9 mm, at "branches,  78% of their length, at [-12, -41, 47]"
+exhaust: thinnest wall beside the port 0.2 mm, at "branches,  12% of their length, at [15, 27, 5]"
+A wall figure is the metal between the port and the nearest other space in the plane of the station: another port, the water, a bolt hole, the chamber or the outside. The wall between the two branches and the valve guide bores are left out.

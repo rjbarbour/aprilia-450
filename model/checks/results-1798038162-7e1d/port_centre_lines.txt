@@ -1,0 +1,6 @@
+inlet branch a: length 36.1 mm; least centre-line bend radius 24.2 mm (calculated), so the inside of the bend has a radius of about 11.7 mm
+inlet branch b: length 36.1 mm; least centre-line bend radius 24.2 mm (calculated), so the inside of the bend has a radius of about 11.7 mm
+inlet fork: 16 mm long; first outline is two 25 mm circles 22 mm apart, 958 mm2 (calculated); last outline is the face bore; it turns 0 degrees
+exhaust branch a: length 24.8 mm; least centre-line bend radius 13.7 mm (calculated), so the inside of the bend has a radius of about 3.2 mm
+exhaust branch b: length 30.4 mm; least centre-line bend radius 12.7 mm (calculated), so the inside of the bend has a radius of about 2.2 mm
+exhaust fork: 11 mm long; first outline is two 21 mm circles 19 mm apart, 681 mm2 (calculated); last outline is the face bore; it turns 23 degrees, centre-line radius about 27 mm

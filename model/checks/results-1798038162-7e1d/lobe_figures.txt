@@ -1,0 +1,24 @@
+INLET lobe, from tools/cam/candidate-lift.csv
+  lift                         7.500
+  ramp_off_base_deg            176.000
+  at_1mm_deg                   114.000
+  contact_travel               11.963
+  bucket_radius                12.980
+  least_radius                 3.212
+  base_radius                  14.000
+EXHAUST lobe, for the rocker pad
+  valve_lift                   6.700
+  ramp_height                  0.300
+  off_base_deg                 218.000
+  at_1mm_deg                   115.006
+  base_radius                  14.008
+  nose_radius_from_centre      21.236
+  least_convex_radius          8.308
+  least_hollow_radius          none: no part of the lobe is hollow
+  pad_radius                   6.000
+  pad_width                    10.000
+  greatest_pressure_angle      33.127
+  valve_accel_open             0.004
+  valve_accel_nose             -0.005
+  rocker_ratio                 0.927
+outline points: inlet 177, exhaust 219

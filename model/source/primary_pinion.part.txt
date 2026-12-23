@@ -2,7 +2,9 @@ partdown 2
 part "Primary pinion, 22 teeth" {
   material "8620 steel" (density: 0.00785 g/mm3)
   color "#8a9098"
-  made by machine then heat_treat then grind
+  // why: must match the clutch's primary gear, so it comes from the same engine; custom only if no donor pair suits
+  bought
+  designation "Primary pinion, 22 teeth, from the same engine as the clutch"
   // why: 22 to 56 primary reduction, carried over from the original
   sketch plan on yz { g = gear(22, module: 2.5, arcs: true) - circle(d: 30) }
   gear_body = extrude(plan, 12)

@@ -1,0 +1,18 @@
+1. INLET lobe, followed with a flat bucket (calculated from the outline in the part file)
+                                 lift mm   at 1 mm, deg  off base, deg   contact travel  bucket radius
+   new outline                     7.500          114.0          170.5         11.97 mm       12.98 mm
+   greatest difference between the outline's lift and the lift curve in candidate-lift.csv: 0.0005 mm
+   the contact line stays 1.01 mm inside the edge of the bucket's flat top
+   old three-arc outline           7.500          105.5          137.5         11.86 mm       12.98 mm
+
+2. EXHAUST lobe, followed with the rocker pad (radius 6.0 mm), valve geared to the rocker at 255 mm per turn as in the model
+                                 lift mm   at 1 mm, deg  off base, deg   peak at, deg lobe tip radius mm
+   new outline                     6.700          115.0          211.0            0.0              21.24
+   old three-arc outline           6.673           87.5          134.0           -4.0              21.20
+   "peak at" is the cam angle of full lift, measured from where the lobe points straight up the head: 0 means the timing is as the camshaft sets it
+
+3. EXHAUST lobe width
+   lobe 6.0 mm wide; rocker pad 10.0 mm wide; the two inlet buckets stand 7.04 mm apart (2 x 16.5 - 2 x 12.98)
+   the lobe's tip turns at 21.24 mm from the camshaft centre and the bucket tops are 14.00 mm from it, so the tip dips 7.24 mm between the buckets once a turn
+   so the lobe cannot be wider than the gap less a running clearance: 6.0 mm leaves 0.52 mm a side
+   line contact is 6.0 mm long where the pad could carry 10.0: for the same load the contact stress is 29% higher (calculated, stress goes as 1 / square root of length)

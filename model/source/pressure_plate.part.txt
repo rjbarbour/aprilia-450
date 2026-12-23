@@ -2,7 +2,9 @@ partdown 2
 part "Clutch pressure plate" {
   material "7075-T6"
   color "#9da2a8"
-  made by machine then coat
+  // why: comes with the complete clutch, which the basket lists
+  bought
+  designation ""
   // rough: the six springs and their screws are not drawn
   sketch plan on yz(-137) { plate = circle(d: 122) - circle(d: 30) }
   plate = extrude(plan, 6)
