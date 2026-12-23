@@ -14,7 +14,8 @@ STEP, HALF = 0.25, 30.0
 src = open(root + '/head.part.txt').read()
 def par(name): return float(re.search(r'param %s: \w+ = ([\d.]+)' % name, src).group(1))
 ang = math.radians(par('valve_angle')); su, cu = math.sin(ang), math.cos(ang)
-IN = dict(x=16.5, y=-15.5, ax=np.array([0, -su, cu])); EX = dict(x=14.5, y=15.5, ax=np.array([0, su, cu])); SEAT = 5.4
+def let(name): return float(re.search(r'let %s = (-?[\d.]+)' % name, src).group(1))     # valve positions and seat height are defined once, in the head
+IN = dict(x=let('in_x'), y=let('in_y'), ax=np.array([0, -su, cu])); EX = dict(x=let('ex_x'), y=let('ex_y'), ax=np.array([0, su, cu])); SEAT = let('seat_z')
 stems = [(np.array([s * P['x'], P['y'], SEAT]), P['ax']) for P in (IN, EX) for s in (1, -1)]
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 
