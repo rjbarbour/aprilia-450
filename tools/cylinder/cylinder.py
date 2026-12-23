@@ -177,9 +177,9 @@ def run(n, vol, dvol, ain, aex, burn, p_up, T_in, p_ex, port, geo, wall, wos, bu
     # inlet port between throttle and valve: mass, burned share, energy, state
     pm_ = p_up * v_port / (ru * T_in); py = 0.0; pU = pm_ * u_in; pT = T_in; pp = p_up
     P, TT, Q, M = np.zeros(N + 1), np.zeros(N + 1), np.zeros(N + 1), np.zeros(N + 1)
-    acc = np.zeros(8); prev = 0.0; done = 0
+    acc = np.zeros(9); prev = 0.0; done = 0
     for c in range(cycles):
-        acc[:] = 0; pr = 0.0; Tr = 1.0; Vr = 1.0; mf = 0.0
+        acc[:] = 0; acc[8] = y; pr = 0.0; Tr = 1.0; Vr = 1.0; mf = 0.0
         T, p = solve_state(m, y, U, vol[0], T, uu, ru, ub, rb)
         U0 = U; ex_m = 0.0; ex_h = 0.0
         for k in range(N):
@@ -319,7 +319,7 @@ class Engine:
         ambient = s["ambient_pressure"] / (tables[1] * 298.15) * self.vd
         return dict(p=unroll(P), T=unroll(T), imep=imep, fmep=fmep, bmep=imep - fmep, pmax=pmax,
                     pmax_deg=(self.deg[unroll(P)[:-1].argmax()] + 180) % 720 - 180, tmax=T.max(),
-                    heat=acc[1], fuel=fuel, work=acc[0], fresh=acc[4], ve=acc[4] / ambient, cycles=done,
+                    heat=acc[1], fuel=fuel, work=acc[0], fresh=acc[4], ve=acc[4] / ambient, cycles=done, burned_at_closing=acc[8],
                     torque=(imep - fmep) * 2 * self.vd / (4 * math.pi), dq=dq,
                     power=(imep - fmep) * 2 * self.vd * rpm / 120,
                     imbalance=(acc[2] + acc[3] - acc[1] - acc[0] - acc[6]) / fuel if fuel else 0.0,
@@ -373,7 +373,7 @@ def checks(spec, shared, tables):
     # 4. Energy over the cycle, with work taken again from the recorded pressure
     w = float(np.sum((a["p"][1:] + a["p"][:-1]) / 2 * np.diff(e.vol)))
     close = a["imbalance"] + (a["work"] - w) / a["fuel"]
-    out.append(("Energy account, 9,000 rpm", f"closes to {100 * close:.2f}% of the fuel energy (tolerance 0.5%)", abs(close) < 0.005))
+    out.append(("Energy account, 9,000 rpm", f"closes to {round(100 * close, 2) + 0.0:.2f}% of the fuel energy (tolerance 0.5%)", abs(close) < 0.005))
     return out
 
 
@@ -415,7 +415,7 @@ def main():
                                      torque_Nm=round(r["torque"], 2), power_kW=round(r["power"] / 1000, 2),
                                      volumetric_efficiency=round(r["ve"], 3), wall_heat_kW=round(2 * r["heat"] * rpm / 120 / 1000, 2),
                                      wall_heat_share=round(r["heat_share"], 3), fuel_kW=round(2 * r["fuel"] * rpm / 120 / 1000, 2),
-                                     energy_error=round(r["imbalance"], 5), cycle_drift=round(r["drift"], 5)))
+                                     energy_error=round(r["imbalance"], 5) + 0.0, cycle_drift=round(r["drift"], 5) + 0.0))  # + 0.0 turns -0.0 into 0.0
                     hist[f"{name}|{rpm}|{thr}|{boost:.3f}|{d}|{c}"] = r["p"][::4].astype("f4")
                     if thr == 1.0 and d == durations[1]:
                         summary[name, rpm, boost > 1] = r

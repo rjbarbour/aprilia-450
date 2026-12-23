@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: Rod pull 9,000 rpm
-  path: model/checks/results-1797979430-1568/criteria.md
+- keyword: Rod pull, 9,000 rpm | 12.8 kN | 1.86
+  path: model/checks/results-1798065286-629b/criteria.md
   type: file
 result: partial
-reviewed: 8H9mZe-EoM5GGEBRuLEwtk8AdIUnp6EvD6oex5jswpk=
-source: model/checks/results-1797979430-1568/criteria.md
+reviewed: 8lxjHsy5IFhygfY0KEn51wVXfx1fJYVEc5PRgOJQtr0=
+source: model/checks/results-1798065286-629b/criteria.md
 status: calculated
 text: |
-  Rod and cap pass at 9,000 rpm (factors 1.77 and 1.84 against 1.5) and fail at 10,500 rpm. The steel and the allowable stress are assumed. Bolts and threads are not tested.
-version: 1797979430-1568
+  Rod and cap in titanium pass at 9,000 rpm (factors 1.86 and 1.95 against 1.5) and under the firing load (1.59), and fail at 10,500 rpm. The strengths and allowable stresses are assumed. Bolts and threads are not tested.
+version: 1798065286-629b

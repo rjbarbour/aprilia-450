@@ -11,9 +11,9 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Aprilia technical notes 003, 007, 008, 012, 027 of 2006 and US bulletin 2006-Q04 | Read. |
 | XV Asylum wiki (known issues, torque table, tuning, links) | Read. Community source, last edited 2013. |
 | Engine scan, SXV 550 (Hexagon Metrology / Cardiff Racing, 2008) | Points extracted; point cloud loaded. |
-| Frame scan, SXV 450 (GrabCAD STL) | Loaded. Not yet matched to the engine scan. |
+| Frame scan, SXV 450 (GrabCAD STL) | Loaded and matched to the engine scan; section 6. |
 | SXV 450-550 owner's handbook, 128 pp, edition 03, 2008 | Text read in full for technical data and the maintenance charts. The RXV's own handbook has not been read. |
-| Technical course 2003, 82 pp | Not obtained. |
+| Technical course 2003, 82 pp | Obtained 2026-12-23. Pages 17, 18, 23, 46 and 51–82 viewed as images. Text searched for the engine mounts and the frame (pp. 9, 46). Other engine pages were read for issues [#13](https://github.com/rjbarbour/aprilia-450/issues/13) and [#17](https://github.com/rjbarbour/aprilia-450/issues/17), where their figures are recorded. |
 
 ## 2. Main data (service manual §2.1.1)
 
@@ -25,9 +25,22 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Compression ratio | 13 : 1 ± 0.5 | 12.5 : 1 ± 0.5 |
 | Throttle body | 38 mm | 40 mm |
 
-Wear limits, including the piston pin bore, are in section 9. Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm; spark plug NGK CR8EB; generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
+Wear limits, including the piston pin bore, are in section 9. Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm (the technical course, p. 23, agrees); spark plug NGK CR8EB (also course p. 64); generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
 
 Valve timing: SXV intake opens 18° BTDC, closes 48° ABDC; exhaust opens 49° BBDC, closes 15° ATDC. RXV intake opens 18° BTDC, closes 30° ABDC; exhaust opens 31° BBDC, closes 19° ATDC. Valve clearance: intake 0.07–0.12 mm, exhaust 0.17–0.22 mm.
+
+**Published power and torque.** The figures disagree, and none is known to be a measurement of a standard RXV 450.
+
+| Engine | Power | Torque | Status and source |
+|---|---|---|---|
+| RXV 450 | 52 PS (51.3 hp) at 10,000 rpm | 42 Nm at 8,500 rpm | Documented, claimed: MOTORRAD [first ride](https://www.motorradonline.de/enduro/fahrbericht-aprilia-rxv-4-5-auf-neuen-wegen/), data table, November 2005 |
+| RXV 450 | 52.3 PS (51.6 hp) at 10,800 rpm | Not given | Documented; the page does not say whether claimed or measured: MOTORRAD [comparison test](https://www.motorradonline.de/enduro/vergleichstest-sportenduros-the-higher-the-top/), May 2006 |
+| RXV 450 | 55 hp, no speed | Not given | Documented, claimed: [motorcycle.com launch report](https://www.motorcycle.com/manufacturer/aprilia/aprilia-sxv-and-rxv-new-model-introduction-14880.html). Dirt Rider gives ["around 55 bhp"](https://www.dirtrider.com/features/141_0607_2007_aprilia_rxv_450_550) |
+| RXV 450 | 60 hp, no speed | Not given | Documented, claimed: [Cycle World](https://issues.cycleworld.com/article/2006/6/1/aprilia-rxv-45), 2006 |
+| RXV 450 | 60 CV (59.2 hp) at 13,000 rpm | 54.3 Nm at 11,000 rpm | Documented: [moto.it data sheet](https://asset.moto.it/pricelist/moto/b826d297abf2f0d04b819a17c04659ec/it_rxv-4-5.pdf). Not to be used: that torque at that speed is 84 hp (calculated), and 13,000 rpm is above the RXV 450's limiter |
+| SXV 450 | 54.3 hp at 11,000 rpm, rear wheel, Dynojet | Not given | Recalled: on Wikipedia, which gives no citation for it (issue #8 and the evidence review, #29) |
+
+The two MOTORRAD tables are the only ones that agree with each other and give a speed, so they are the better starting point (inferred). A dyno curve of an RXV 450 would settle it.
 
 ## 3. Transmission (service manual §2.1.1)
 
@@ -47,16 +60,16 @@ Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 
 
 ## 4. Construction (service manual §3, parts catalogue, technical notes)
 
-1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right).
+1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right). The joint is sealed with a red paste, with no product named (p. 3-92).
 2. Cylinders: separate barrels seated in the crankcase and sealed by O-rings. The barrels must be lifted 20–30 mm before the cases can be split. The gudgeon pin is fitted and removed through a plugged hole in the crankcase (plug M30 × 2).
 3. Crankshaft: one piece, plain main bearings in half-shells. Journals, crankpins and their housings are graded by class marks, which select the shells; the sizes are in section 10.
-4. Connecting rods: split big end, cap screws M8 × 1, tightened to torque plus angle (48–50°).
+4. Connecting rods: split big end, cap screws M8 × 1, tightened to 15 Nm plus 48–50° with Molykote G-n Plus (pp. 2-7 and 2-8; printed "Molicote G-N Plus").
 5. Piston: one compression ring and one oil control ring.
 6. Valve train: inlet valves on buckets (26 mm), exhaust valves through a rocker on a shaft (12 mm). Camshaft on a ball bearing at the timing side. A decompression mechanism is carried on the camshaft.
 7. Cam drive: gear from the crankshaft to a timing lay shaft, then one chain to each head. Timing gears Z 22, 20, 40.
 8. Firing: rear cylinder top dead centre is 283° of crank rotation after the front, so the intervals are 283° and 437°.
 9. Lubrication: dry sump. A feed pump and a scavenge pump on one shaft, driven by gears behind the clutch; the oil tank is in the frame ahead of the engine; pressure-reducing valve M14 × 1.5; a jet feeds each head. The seal between the pump and the gearbox cavity is the one named in bulletin 2006-Q04.
-10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, thread-locked.
+10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, with Loctite 270.
 11. Head fixing: four main bolts (M10 × 1.25, 30 Nm then 50 Nm) and one M6 screw on the timing side, which is removed first. Centring pins locate the head.
 12. Valve adjustment: shims under the inlet buckets and shims on the exhaust valve stems under the rocker. One spring per valve, with a lower cap, stem oil seal, upper cap and collets; the spring's closer-wound end faces down.
 13. Cam chain tensioner: in the head on the timing side, a spring-loaded rod held by a one-way cam, closed by a threaded plug. The front camshaft gear nut is left-handed and the rear right-handed.
@@ -72,7 +85,7 @@ Separate part numbers by size: crankcase pairs (four numbers: Enduro 450, Motard
 
 ## 6. Interface, measured from the engine scan (SXV 550)
 
-Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative is forward; "up" is the scan's vertical, not yet the installed attitude. Feature names are an interpretation of hole size, direction and position, partly confirmed by the service manual's removal procedure.
+Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative is forward; "up" is the scan's vertical, not the installed attitude, which is given below the table. Feature names are an interpretation of hole size, direction and position, partly confirmed by the service manual's removal procedure.
 
 | Feature | Across | Aft | Up | Hole | Span |
 |---|---|---|---|---|---|
@@ -89,6 +102,56 @@ Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative i
 
 Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 Nm; swingarm shaft nut M14, 100 Nm. Mount bolts in the parts catalogue: M10 × 1.25, lengths 202 mm and 102 mm.
 
+The rest of this section is a draft. It rests on an SXV 550 engine scan and an SXV 450 frame scan, and nothing in it has been checked on an RXV 450. The tape checks on [issue #2](https://github.com/rjbarbour/aprilia-450/issues/2) are still to be done.
+
+### Crank centre
+
+In the axes of the table above, the crank centre is at aft −211.5, up −35.5. The scan has no feature that marks it. The figure was fitted to the scan's point cloud for the first model (calculated). This repository holds no record of that fit, so the figure was checked two other ways:
+
+- **The ports.** Both cylinders use the same head, so the line midway between the two cylinders must pass through the crank centre. Taken from the four port centres in the table, that line leans 11.4° forward of the scan's vertical and passes 0.3 mm from the crank centre (calculated). This checks the position across the line, not along it.
+- **The service manual's side view** (p. 3-61, scaled on the three mounts). The crank reads 2.5 mm from the figure (measured on the drawing). Each of the mounts, left out in turn, reads 0.7 to 3.6 mm out, so this check is no finer than about 4 mm.
+
+Treat the crank centre as good to about 1 mm across that line and 4 mm along it (estimated from the two checks). A bare case, or the scan's cylinder and cover faces, would settle it.
+
+### Installed attitude
+
+With the bike level, the engine sits **6.9° nose-up** from the scan's axes (calculated, unconfirmed). The turn is about the swingarm pivot. It puts the crank centre 214 mm ahead of the pivot and 10 mm below it.
+
+| Step | Angle | Status |
+|---|---|---|
+| Steering head from the vertical, bike level | 27° | documented for the 2009 RXV 450, [press specification](https://www.totalmotorcycle.com/photos/2009models/2009-Aprilia-RXV450) |
+| Steering head from the vertical, in the frame scan's axes | 5.8° | measured on the scan (cylinder fitted to the head tube) |
+| So the frame scan turns nose-up by | 21.2° | calculated |
+| The engine scan turns nose-down onto the frame scan by | 14.3° | calculated from the pivot and upper mount |
+| Engine nose-up from its own axes | 6.9° | calculated |
+
+Fitting all three mounts instead of two gives 6.5°, because the lower rear mount is about 4 mm off (below). An error in the published steering angle passes straight through, degree for degree. The service manual's side view agrees within 0.4° if its page is level with the ground (assumed).
+
+### Match to the frame scan
+
+| Check | Engine | Frame | Difference | Status |
+|---|---|---|---|---|
+| Swingarm pivot to upper mount | 280.3 | 279.3 | 1.0 | measured on both scans |
+| Lower rear mount, position, with the other two lined up | | | about 4 | measured on both scans |
+| Lower rear mount, engine width against the gap between the frame's lugs | 63.0 | 64 | 1 in total | measured on both scans |
+| Upper mount, engine width against the gap between the frame's bosses | 157.2 | 165.5 | 8.3 in total | measured on both scans |
+| Engine centre plane from the frame's | | | 3 to 5, to the right | measured on the scans, provisional |
+
+All in mm. The frame's lugs at the lower rear mount are read from their outside shape, because the scan does not show the hole clearly.
+
+- **Shims.** Aprilia's 2003 technical course (p. 46) says the lower engine pin carries several shims that differ from left to right and from bike to bike, and gives no thicknesses (documented). The sideways position is therefore set on each bike. What fills the 8.3 mm at the upper mount is not known.
+- **Front lower boss (C).** The nearest point of the frame scan is more than 170 mm away (calculated). Nothing on the scanned frame bolts to it directly, which supports decision D-04. Its purpose is still unknown.
+- **Accuracy.** The match is good to about 4 mm at the worst mount. Clearances smaller than that are not settled.
+
+### Still open
+
+- Every position on an RXV 450, starting with the four tape checks on issue #2. Until then decision D-03 is neither confirmed nor reversed.
+- Shim thicknesses, left and right, and the spacers at the upper mount.
+- Positions of the coolant and oil unions, and the chain line.
+- The loads each mount carries.
+
+No change to a mount, the output shaft or a port face is proposed here.
+
 ## 7. Known faults
 
 Documented by Aprilia:
@@ -100,6 +163,8 @@ Documented by Aprilia:
 Reported by the XV Asylum wiki: stator bolts loosening; decompression valves sticking and overloading the starter; misfire and hard starting cured by ECU software.
 
 Unsubstantiated, per the same wiki: harsh vibration; gearbox oil running dry; valve clearances closing with worn buckets; weakened pistons; oil pressure too high or too low.
+
+Owners' and rebuilders' accounts, the rating of each fault and the design decision behind it are in the [failure record](failure-record.md), which also reviews the five unsubstantiated faults.
 
 ## 8. Aprilia's maintenance charts (SXV owner's handbook, 2008)
 
@@ -113,9 +178,9 @@ Source: SXV 450-550 owner's handbook, edition 03, 2008, chapter 6, https://april
 | Valve clearance check | 9,000 km | 90 h | 75 h |
 | Pistons and rings replaced; liners, rods, main bearings, cams, springs and valves checked | 9,000 km | 90 h | 75 h |
 
-The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours. Reading it as a single check after running in, with 15 hours as the repeat, is an assumption that no source here confirms.
+The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours. It very likely is not meant so (inferred): the list under that heading has the same jobs as the road chart's "End of run-in period 500 km" list (documented, handbook), and Aprilia's 2003 technical course gives nothing shorter than 15 hours: 15 for competition, 30 for sport and 3,000 km for road use (documented, p. 18, which does not name the jobs). So 15 hours is taken as the repeat change.
 
-The handbook asks for half these intervals in wet or dusty areas, off road or in sport use. It gives 1.25 litres of engine oil at a change (1.3 litres in its data table).
+The handbook asks for half these intervals in wet or dusty areas, off road or in sport use. Half of 15 hours is 7.5 hours (calculated), which fits the 7 to 15 hours the owner recalls. It gives 1.25 litres of engine oil at a change (1.3 litres in its data table).
 
 ## 9. Wear limits (service manual §2.1.6, p. 30)
 
@@ -220,11 +285,27 @@ A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shoppin
 
 **Clutch plates.** The friction plates are reported to be the same as the Honda CRF450R's (thread [t-210125](https://www.apriliaforum.com/forums/archive/index.php/t-210125.html)). Hinson's plate and spring kit FSC154-8-001 supports this: one seller lists it for the 2006–11 SXV and RXV 450-550, and for the CRF450R from 2002 and TRX450R (documented, [racingpowersports.com](https://www.racingpowersports.com/atv/hinson-clutch-plate-spring-kit-honda-crf450r-trx450r-aprilia-sxv-rxv-450.html)). Hinson sells it for use with its own clutch. Aprilia's basket has the primary gear riveted to it, so the Honda basket does not replace it. Plate diameters were not found.
 
+**Automatic clutch (Rekluse).** Read 2026-12-23; nothing has been tried on a part here. Prices and stock are as the shops listed them that day (documented).
+
+| Kit | What it is | State |
+|---|---|---|
+| RMS-800, z-Start Pro | Automatic clutch made for the Aprilia. Rekluse's [installation guide](https://www.cyclegear.com/assets/0003/4635/191-800_z-Start_Pro_cable.pdf) covers the Aprilia 450/550 and requires Rekluse's own basket on it (documented) | Discontinued (reported, thread [t-304922](https://www.apriliaforum.com/forums/archive/index.php/t-304922.html)); used ones turn up |
+| RMS-813, z-Start Pro | The kit for the Honda CRF450R 2002-08. One owner runs it in an RXV 450. Another says an MXV 450 needs three heavier balls, a thicker cover gasket and longer cover bolts (reported, same thread) | Older model; new stock not found |
+| Core EXP 3.0 for the CRF450R 2002-08 | Automatic; replaces the hub and pressure plate. No report of one in an Aprilia was found | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-core-exp-30-clutch-kit-honda-crf450r-2002-2008), USD 1,179 |
+| Radius X for the CRF450R 2002-08 | Automatic; keeps the original hub and basket and changes the plates. No report of one in an Aprilia was found | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-radius-x-clutch-kit-honda-crf450r-2002-2008), USD 979 |
+| RMS-7001, Core Manual | Made for the Aprilia 2006-12, but a manual clutch, not an automatic one | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-core-manual-clutch-kit-aprilia-45-55-mxv-rxv-sxv-2006-2012), USD 629 |
+| Billet basket | Made for the Aprilia 2006-12 | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-clutch-basket-aprilia-rxv-sxv-mxv-45-55-2006-2012), USD 249 |
+
+- **Basket and cover.** The original basket is riveted to the primary gear, so a new basket means drilling the rivets out (reported, thread [t-210125](https://www.apriliaforum.com/forums/archive/index.php/t-210125.html)). Rekluse's guides use a thicker cover gasket on most models because the pack stands taller (documented). The space inside the Aprilia cover has not been measured. The guide's gap between the plates is 0.028 to 0.045 in, or 0.71 to 1.14 mm (documented).
+- **Fluid.** The clutch shares the gearbox's 75W-90 (documented, section 2), about 500 cm³ and never over 600 (documented, technical note 012-2006). Rekluse asks for oil rated JASO MA or MA2 (documented). The product pages of two motorcycle gear oils, [Motul Twin Gear 75W-90](https://shopusa.motul.com/products/twin-gear-75w-90) and [Liqui Moly Motorbike Gear Oil 75W-90](https://liqui-moly.com/en/ie/motorbike-gear-oil-75w-90-p000248.html), show no JASO rating; the second is listed as API GL-5 (documented). A fluid that suits both the gears and the clutch has to be agreed with Rekluse.
+- **Idle.** An RXV owner puts engagement at about 1,700 to 2,000 rpm (reported, thread [t-284636](https://www.apriliaforum.com/forums/archive/index.php/t-284636.html)), which is the engine's own idle speed, so the motorcycle could creep at idle. The Honda idles at 1,700 rpm through a 2.739 primary drive (documented, [specification page](https://msd.com.ua/?p=111209), which does not name the model; taken as the CRF450R from its figures). At its idle the Aprilia's clutch turns 14 to 27% faster than the Honda's (calculated: 707 to 786 rpm against 621). Expect to change the springs or balls.
+- **Starting.** With these clutches the engine cannot simply be push-started; the plate gap has to be closed first (reported, thread [t-210825](https://www.apriliaforum.com/forums/archive/index.php/t-210825.html); Rekluse's guides for later kits agree). A sound starter matters more, and section 7 lists starter faults.
+
 **Rod bolts.** The original (thread in section 4) has a 12-point head 6.25 mm high and 7.90 mm across the shank under the head. Members have cut down Volkswagen rod bolts (FEBI 02084, class 12.9), which are about 16 mm too long and have a taller head (thread [t-370077](https://www.apriliaforum.com/forums/archive/index.php/t-370077.html)). No strength check was posted. A rod bolt failure wrecks the engine, so this needs a bolt maker's or engineer's judgement.
 
 **Flywheel key.** The original's size is in section 11; a 3 × 5 mm Woodruff key is reported to fit (thread [t-340037](https://www.apriliaforum.com/forums/archive/index.php/t-340037.html)).
 
-**Valves.** Titanium, with the inlet and exhaust stems the same diameter (reported, thread [t-337332](https://www.apriliaforum.com/forums/archive/index.php/t-337332.html)). Members discuss cutting down Honda CRF250 valves with new seats. No head diameter, valve length or lift was found.
+**Valves.** Titanium, with the inlet and exhaust stems the same diameter (reported, thread [t-337332](https://www.apriliaforum.com/forums/archive/index.php/t-337332.html)). Members discuss cutting down Honda CRF250 valves with new seats. No published head diameter, valve length or lift was found; estimates are in [`donor-parts.md`](donor-parts.md), section 1.
 
 ## 13. Three-dimensional models found
 
@@ -237,8 +318,58 @@ A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shoppin
 | 3D Warehouse, SXV 450 engine, 2008 | SketchUp model named in [FSAE.com thread 11233](https://fsae.com/forums/archive/index.php/t-11233.html) | Not opened; accuracy unknown |
 | [Exhaust blanking plate for Aprilia XV engines](https://stlfinder.com/model/exhaust-blanking-plate-for-aprilia-xv-engines-D9ZSLNTE/2115818), on Thingiverse | Gives the exhaust flange: boss about 38 mm across and 9 mm long, two 7 mm holes 50 mm apart. Reported in the model's description, as copied on the linked index page, which does not name the author; not measured here | Thingiverse page not opened |
 
-No model or drawing of an internal part was found: no piston, rod, crank, valve, cam, head or gearbox.
+No model or dimensioned drawing of an internal part was found: no piston, rod, crank, valve, cam, head or gearbox. A second search, with models of bought parts and of other engines, is in [`donor-parts.md`](donor-parts.md), section 6.
 
 ## 14. Searched for and not found
 
+This is the result of the first search. A second one found the 550's rod length, estimates for the 450's rod and valves, and pistons from other engines with the same bore and pin: see [`donor-parts.md`](donor-parts.md).
+
 Web searches on 2026-12-23 gave no source for: a ready-made 450 piston ([Wossner's 2014 motorcycle catalogue](https://www.lasleeve.com/downloads/Wossner-Motorcycle-catalog-2014.pdf) lists no SXV or RXV; [T12 Tech's Wossner set](https://t12tech.com/products/aprilia%20sxv) is for the 550); piston crown height and mass; rod length and mass; crank mass and taper; valve head diameters, lengths and lift; valve spring rate and fitted length; head gasket thickness; clutch plate diameters; cam chain pitch and links for the 450; oil pump flow; any toleranced drawing; or any Aprilia patent or technical paper on this engine. Magazine figures on the whole engine were found: 71.4 lb (32.4 kg) and "over 13,000 rpm" for the SXV 4.5 (documented, [motorcycle.com launch report](https://www.motorcycle.com/manufacturer/aprilia/aprilia-sxv-and-rxv-new-model-introduction-14880.html)). Several forum and shop pages failed to load, so coverage is not complete. The 2009 RXV workshop manual, 206 pages, is on [Scribd](https://www.scribd.com/document/62596599/MSS-RXV-450-550-MY09-English-45325-75-100810153921), but only its cover text can be read without signing in.
+
+## 15. Technical course 2003: service and electrical data
+
+Source: Aprilia SXV/RXV 450-550 dealer training course, 82 pp ([`MANIFEST.md`](../../MANIFEST.md)). Every figure in this section is documented, at the page given. Temperatures are those at which the course quotes a resistance.
+
+### Service
+
+| Item | Figure | Page |
+|---|---|---|
+| Running in, 0 to 3 hours | Reduced-power configuration, at most 8,000 rpm | 17 |
+| Running in, 2 to 15 hours (the course's ranges overlap) | Free configuration allowed, at most 75% throttle, rev limiter not to be reached | 17 |
+| Rev limiter cuts in | SXV 450 12,500 rpm; SXV 550 12,000; RXV 450 11,500; RXV 550 11,000 | 17 |
+| Service interval | Competition 15 hours; sport 30 hours; road 3,000 km | 18 |
+| Idle, warm engine (speed in section 2) | About 5 ± 1° of throttle opening | 23 |
+| Lower engine pin | Shims differ between left and right and between motorcycles | 46 |
+
+The course gives one interval for each type of use and does not say on page 18 which work falls due. The handbook's charts (section 8) list separate steps for oil, filters, valve clearances and pistons.
+
+### Control unit and sensors
+
+One type of control unit serves all the models (p. 59). It works from a map of throttle opening against engine speed, taking both from the crankshaft and throttle position sensors. It corrects for intake air temperature, coolant temperature and atmospheric pressure, the last measured inside the unit. It also reads a tip-over sensor, a vehicle speed sensor and a gear sensor (p. 52). It drives two ignition coils, the injectors, the fuel injection relay, the lights relay (above 800 rpm) and the fan relay (p. 52). The pin table also lists a lambda probe signal and feed on pins 3 and 11 (p. 60), which the sensor list on page 52 omits.
+
+| Part | Position and figure | Page |
+|---|---|---|
+| Crankshaft position sensor | Inside the generator cover, beside the stator; 500 Ω ± 20% at 20 °C | 53 |
+| Throttle position sensor | On the throttle bodies; 4.0 to 6.0 kΩ maximum resistance at 20 °C; 5 V feed | 54 |
+| Intake air temperature sensor | In the airbox; 6 ± 0.6 kΩ at 0 °C, 0.29 to 0.39 kΩ at 80 °C | 55 |
+| Coolant temperature sensor | On the engine; 2.45 ± 0.14 kΩ at 20 °C, 0.32 kΩ at 80 °C | 56 |
+| Tip-over sensor | In the air filter box; 0.4 to 1.4 V upright, 3.7 to 4.4 V tipped (65 ± 10° from vertical). The engine does not start with it disconnected | 57 |
+| Gear sensor | On the gearbox; neutral 470 Ω, 1st 270, 2nd 680, 3rd 1,000, 4th 1,500, 5th 2,700 (each ± 1%) | 58 |
+| Fuel pump and regulator | Regulator inside the pump, about 3.6 bar; pump about 1.5 Ω | 61 |
+| Fuel injector | 12 Ω at 20 °C | 62 |
+| Ignition coil | Primary 3.5 Ω ± 15%, secondary 20.1 kΩ ± 15%, at 20 °C | 63 |
+| Spark plug cap (plug type in section 2) | About 5 kΩ (± 25% at 20 °C, p. 63) | 63, 64 |
+| Starter relay | Coil 4.4 Ω ± 10% at 20 °C | 65 |
+| Vehicle speed sensor | Hall effect, at the front wheel; 1.5 mm from the screw heads, +0.7/−0.9 mm | 66 |
+
+The pages viewed give no figure for the generator, regulator or battery.
+
+### Diagnosis
+
+The dealer tool is Axone, software version 5.0.5 or later for diagnosis and 5.0.6 or later for new maps (p. 67), through the Walbro cable, code 8127819 (pp. 68–69). The connector is at the front on the left of the motorcycle (p. 70).
+
+1. Map codes are five digits: model (1 SXV, 2 RXV), size (4 for 450, 5 for 550) and a three-digit serial. 14001 is SXV 450 map 001 (pp. 71–72).
+2. The tool shows running time in hours and minutes, counted while the engine turns (p. 73).
+3. Stored and present faults are not told apart; the dashboard lamp is lit only for a present one (p. 75). Faults in the speed sensor, tip-over sensor, fuel pump and fan are not detected (p. 77).
+4. Adjustable settings are throttle end-stop learning, idle CO, injection time (± 5%, standard 1.00), wheel circumference and the number of speed-sensor pulses (pp. 79–81).
+5. A replacement control unit needs throttle learning, the wheel settings and the map. Frame number, engine number and activation date cannot be entered again (p. 82).

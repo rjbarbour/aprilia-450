@@ -10,10 +10,12 @@ links:
 normative: true
 ref: ''
 result: against
-reviewed: TnynjQk3BaiAIAvM_BPtzGhCREuyIBP6z86LUbN0wiI=
+reviewed: XdpTXhfn0FfC7dxs9InIiAyIQZ-VmvdwF5Hb49lhZvM=
 source: |
-  https://github.com/rjbarbour/aprilia-450/issues/12#issuecomment-7997607639
+  tools/cranktrain/results.md
+  model/README.md
+  docs/decisions.md
 status: calculated
 text: |
-  The crank as drawn has 31% of the best counterweight, and shakes with 21.2 kN at 9,000 rpm against 4.2 kN at best. Options are on the issue, waiting for a choice.
-version: 1798033873-c4ae
+  The crank as drawn has 72% of the best counterweight, and shakes with 8.4 kN at 9,000 rpm against 3.6 kN at best (decision D-16). The rest needs heavy-metal plugs or a wider crank chamber.
+version: 1798065286-629b

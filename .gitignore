@@ -9,9 +9,12 @@ __pycache__/
 # Regenerated in seconds by tools/cranktrain/bearing_loads.py --histories
 tools/cranktrain/load-histories.npz
 
-# Left behind by installing tools/camlobe
-tools/camlobe/build/
 *.egg-info/
 
 # Built by tools/viewer/build.sh
 tools/viewer/out/
+
+# Working files of the model scripts
+model/scratch/
+model/source/*.mesh.txt
+model/source/*.stress.txt
