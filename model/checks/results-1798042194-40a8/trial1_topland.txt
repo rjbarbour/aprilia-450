@@ -1,0 +1,5 @@
+front piston, spin 49.9: flat crown hits at 28.000 mm above the pin (drawn 28.0); top groove top face 21.50, inner wall radius 34.67
+  inlet a (+x, -y)    straight up 2.83 mm at radius 35.6, 297.5 deg; shortest 2.83 mm from the point at radius 35.6, 297.5 deg, 24.33 above the pin; top land at the outside edge least 3.09 mm at 306.0 deg; deepest point 3.67 mm below the flat crown
+  inlet b (-x, -y)    straight up 2.83 mm at radius 35.6, 242.5 deg; shortest 2.83 mm from the point at radius 35.6, 242.5 deg, 24.33 above the pin; top land at the outside edge least 3.09 mm at 234.0 deg; deepest point 3.67 mm below the flat crown
+  exhaust a (+x, +y)  straight up 4.59 mm at radius 34.7, 53.5 deg; shortest 4.41 mm from the point at radius 33.8, 58.5 deg, 25.83 above the pin; top land at the outside edge least 6.50 mm at 62.0 deg; deepest point 2.26 mm below the flat crown
+  exhaust b (-x, +y)  straight up 4.59 mm at radius 34.7, 126.5 deg; shortest 4.41 mm from the point at radius 33.8, 121.5 deg, 25.83 above the pin; top land at the outside edge least 6.50 mm at 118.0 deg; deepest point 2.26 mm below the flat crown

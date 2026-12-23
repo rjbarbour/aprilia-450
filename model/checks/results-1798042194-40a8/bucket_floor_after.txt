@@ -1,0 +1,3 @@
+Inlet bucket bore floor to the nearest space below it: 1.31 mm, from [-11.3, -39.8, 47.3] toward [0.43, -0.58, -0.69]; 21608 rays
+  bucket bore a: 1.32 mm, ray ends at [10.7, -40.5, 46.4]
+  bucket bore b: 1.31 mm, ray ends at [-10.7, -40.5, 46.4]

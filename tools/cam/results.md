@@ -4,7 +4,7 @@ Written by `tools/cam/cam_lift.py` from `tools/cam/inputs.json`. Angles are cam 
 
 ## Shape
 
-| | Three-arc lobe (model) | Candidate |
+| | Three-arc lobe (superseded) | Candidate (now in the model) |
 |---|---|---|
 | Lift | 7.50 mm | 7.50 mm, of which the ramp is 0.18 mm |
 | Open period at 1 mm lift | 106.0° | 114.0° |
@@ -39,23 +39,23 @@ Moving mass 55 g and spring margin 1.30 are assumed. The spring force is what ho
 
 | Crank rpm | Curve | Peak opening acceleration | Peak deceleration | Spring force at the nose | Seating velocity | Nose contact stress at that speed | Nose contact stress at idle, same spring |
 |---|---|---|---|---|---|---|---|
-| 9,000 | Three-arc lobe (model) | 5,078 m/s² | 4,219 m/s² | 302 N | 1.01 m/s | 291 MPa | 607 MPa |
-| 9,000 | Candidate | 11,943 m/s² | 2,993 m/s² | 214 N | 0.32 m/s | 137 MPa | 285 MPa |
-| 10,500 | Three-arc lobe (model) | 6,912 m/s² | 5,743 m/s² | 411 N | 1.17 m/s | 340 MPa | 708 MPa |
-| 10,500 | Candidate | 16,256 m/s² | 4,074 m/s² | 291 N | 0.38 m/s | 160 MPa | 333 MPa |
-| 11,500 | Three-arc lobe (model) | 8,291 m/s² | 6,889 m/s² | 493 N | 1.29 m/s | 372 MPa | 775 MPa |
-| 11,500 | Candidate | 19,500 m/s² | 4,886 m/s² | 349 N | 0.41 m/s | 175 MPa | 364 MPa |
+| 9,000 | Three-arc lobe (superseded) | 5,078 m/s² | 4,219 m/s² | 302 N | 1.01 m/s | 291 MPa | 607 MPa |
+| 9,000 | Candidate (now in the model) | 11,943 m/s² | 2,993 m/s² | 214 N | 0.32 m/s | 137 MPa | 285 MPa |
+| 10,500 | Three-arc lobe (superseded) | 6,912 m/s² | 5,743 m/s² | 411 N | 1.17 m/s | 340 MPa | 708 MPa |
+| 10,500 | Candidate (now in the model) | 16,256 m/s² | 4,074 m/s² | 291 N | 0.38 m/s | 160 MPa | 333 MPa |
+| 11,500 | Three-arc lobe (superseded) | 8,291 m/s² | 6,889 m/s² | 493 N | 1.29 m/s | 372 MPa | 775 MPa |
+| 11,500 | Candidate (now in the model) | 19,500 m/s² | 4,886 m/s² | 349 N | 0.41 m/s | 175 MPa | 364 MPa |
 
 Seating velocity is the bucket's velocity at the lift where the valve clearance of 0.1 mm is taken up. On the three-arc lobe that point is on the flank; on the candidate it is on the ramp.
 
 | Crank rpm | Curve | Inertia force on the cam at peak opening acceleration |
 |---|---|---|
-| 9,000 | Three-arc lobe (model) | 279 N |
-| 9,000 | Candidate | 657 N |
-| 10,500 | Three-arc lobe (model) | 380 N |
-| 10,500 | Candidate | 894 N |
-| 11,500 | Three-arc lobe (model) | 456 N |
-| 11,500 | Candidate | 1,072 N |
+| 9,000 | Three-arc lobe (superseded) | 279 N |
+| 9,000 | Candidate (now in the model) | 657 N |
+| 10,500 | Three-arc lobe (superseded) | 380 N |
+| 10,500 | Candidate (now in the model) | 894 N |
+| 11,500 | Three-arc lobe (superseded) | 456 N |
+| 11,500 | Candidate (now in the model) | 1,072 N |
 
 The spring's own force adds to that on the opening flank. A spring is not chosen here, so the flank's contact stress is not worked out.
 

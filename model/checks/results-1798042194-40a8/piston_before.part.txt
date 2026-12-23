@@ -1,0 +1,69 @@
+partdown 2
+part "Piston" {
+  material "2618-T61" (density: 0.00276 g/mm3)
+  color "#c3c6ca"
+  made by forge then machine then coat
+  param bore: length = 76 in 74..82 "Bore"
+  param comp_h: length = 28 in 24..32 "Pin to crown"
+  param pin_d: length = 17 in 15..20 "Pin diameter"
+  param valve_angle: angle = 16 in 10..20 "Inlet valve angle, as in the head"
+  param pocket_gap: length = 4.8 in 3.5..6 "Inlet pocket floor below the closed valve face"
+  param ex_pocket_gap: length = 4.2 in 3.5..6 "Exhaust pocket floor below the closed valve face"
+  param dome_h: length = 1 in 0..2.5 "Raised centre of the crown, above the squish face"
+  param dome_r: length = 25 in 18..27 "Radius of the raised centre"
+  let su = sin(valve_angle)
+  let cu = cos(valve_angle)
+  let r = bore / 2 - 0.03
+  let skirt = 17
+  let clip_x = 22.85
+
+  sketch half on xz {
+    profile = polygon([[0, comp_h + dome_h], [dome_r, comp_h + dome_h], [dome_r + 4, comp_h], [r, comp_h], [r, -skirt], [r - 3.2, -skirt], [r - 3.2, 7], [r - 6.5, 10.5], [r - 6.5, comp_h - 7], [0, comp_h - 7]])
+  }
+  body = revolve(half, axis: y)
+  // why: three rings for oil control and ring life; the original has two. The ring pack sits 2.5 mm lower than first drawn, to keep about 3 mm of metal between the inlet valve pockets and the top groove
+  sketch grooves on xz {
+    top = rect(3.4, 1.0, center: [r - 1.6, comp_h - 7])
+    second = rect(3.6, 1.0, center: [r - 1.7, comp_h - 11])
+    oil = rect(3.2, 2.0, center: [r - 1.5, comp_h - 15])
+  }
+  ring_grooves = cut(grooves, axis: y)
+  // Pin bosses hang from the crown, 20.6 apart for the rod
+  sketch boss_plan on yz(10.3) {
+    boss = circle(r: pin_d / 2 + 4.5) + rect(pin_d + 9, comp_h - 7, center: [0, (comp_h - 7) / 2])
+  }
+  boss_right = extrude(boss_plan, 22)
+  boss_left = mirror(boss_right, across: yz)
+  // why: slipper skirt, to clear the crank webs and save weight
+  sketch slipper on xz {
+    side_a = rect(17, 30, center: [34, -5.5])
+    side_b = rect(17, 30, center: [-34, -5.5])
+  }
+  skirt_cut = cut(slipper)
+  pin_bore = cut(along: [[-40, 0, 0], [40, 0, 0]], d: pin_d)
+  // why: a wire circlip in a groove at each end of the pin bore is meant to stop the pin walking out into the cylinder wall (not tested). The bosses are 3 mm longer than first drawn to carry the grooves
+  // rough: groove and wire sizes are typical for a 17 mm pin, not from a maker's table; the removal notch is not drawn
+  sketch clip_plan on xy {
+    groove_a = rect(1.3, 0.7, center: [clip_x, pin_d / 2 + 0.3])
+    groove_b = rect(1.3, 0.7, center: [-clip_x, pin_d / 2 + 0.3])
+  }
+  clip_grooves = cut(clip_plan, axis: x)
+  // why: the centre of the crown is raised dome_h under the chamber roof to bring the compression ratio to about 11.9:1; the squish face outside it stays flat, 1.0 mm from the head
+  // why: all four valve pockets are cut square to their valve stems, inlet toward -Y and exhaust toward +Y, so an open valve keeps its gap to the piston through the overlap; each floor is its gap below the closed valve face, measured along the stem. The first-pass reliefs were flat counterbores along the bore
+  frame pocket_a = place(origin: [16.5, -15.5 - 4 * su, comp_h + 6.4 + 4 * cu], z: [0, -su, cu], x: [1, 0, 0])
+  frame pocket_b = place(origin: [-16.5, -15.5 - 4 * su, comp_h + 6.4 + 4 * cu], z: [0, -su, cu], x: [1, 0, 0])
+  pocket_in_a = hole(pocket_a, at: [[0, 0]], d: 36.5, depth: pocket_gap + 4)
+  pocket_in_b = hole(pocket_b, at: [[0, 0]], d: 36.5, depth: pocket_gap + 4)
+  frame ex_stem_a = place(origin: [14.5, 15.5 + 4 * su, comp_h + 6.4 + 4 * cu], z: [0, su, cu], x: [1, 0, 0])
+  frame ex_stem_b = place(origin: [-14.5, 15.5 + 4 * su, comp_h + 6.4 + 4 * cu], z: [0, su, cu], x: [1, 0, 0])
+  pocket_ex_a = hole(ex_stem_a, at: [[0, 0]], d: 31, depth: ex_pocket_gap + 4)
+  pocket_ex_b = hole(ex_stem_b, at: [[0, 0]], d: 31, depth: ex_pocket_gap + 4)
+
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame clip_a = place(origin: [clip_x, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame clip_b = place(origin: [-clip_x, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_top = place(origin: [0, 0, comp_h - 7], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_second = place(origin: [0, 0, comp_h - 11], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_oil = place(origin: [0, 0, comp_h - 15], z: [0, 0, 1], x: [1, 0, 0])
+}

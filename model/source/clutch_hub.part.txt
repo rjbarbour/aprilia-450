@@ -2,7 +2,9 @@ partdown 2
 part "Clutch hub" {
   material "7075-T6"
   color "#9da2a8"
-  made by machine then coat
+  // why: comes with the complete clutch, which the basket lists
+  bought
+  designation ""
   sketch plan on yz(-131) { hub = circle(d: 96) - circle(d: 25) }
   hub = extrude(plan, 36)
   sketch relief on yz(-95) { r = circle(d: 82) - circle(d: 44) }

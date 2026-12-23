@@ -3,7 +3,8 @@ part "Gearbox output gear" {
   material "Case-hardened steel" (density: 0.00785 g/mm3)
   color "#8a9098"
   bought
-  designation "Original RXV output gear, {teeth} teeth, carried over"
+  // why: comes with the original gear set, which the mainshaft lists
+  designation ""
   param teeth: count = 31 in 20..34 "Teeth"
   param pitch_size: length = 2.616 in 2..3.5 "Tooth module"
   param phase: angle = 0.526 in 0..20 "Tooth phase so it meshes with its mate"
