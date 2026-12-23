@@ -1,0 +1,6 @@
+1 body, 4.4 kg
+"Crankcase, left half": about x 0..95, y -150..228, z -100..186.76 mm, 1641626 mm3, 4.4 kg
+1 body, 4.559 kg
+"Crankcase, right half": about x -95..0, y -127.23..228, z -100.44..186.76 mm, 1701069 mm3, 4.559 kg
+171 bodies, 36.754 kg
+No overlaps were found in a quick look at the meshes.

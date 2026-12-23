@@ -129,8 +129,17 @@ part "Crankcase, left half" {
   gearbox = cut(box_plan, depth: 38)
 
   // why: the side walls are cored to about 5 mm. The crank chamber is deepened to the alternator chest floor round the main bearing boss, with three ribs, one of them carrying the bearing's oil drilling; the gearbox is deepened to 5 mm from the outer face, leaving a boss round the mainshaft bearing, the selector shaft and the guard screw; the output bearing sits in the outer boss
-  sketch chamber_core_plan on yz(60) { ring = circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) }
-  chamber_core = cut(chamber_core_plan, depth: 25)
+  // why: with only the 5 mm outer wall, each main bearing leaned about 40 micrometres over its 24 mm width under firing load and the wall fell below the fatigue target (calculated). A second wall, from 37 to 43 mm from the centre plane, is meant to hold the inner end of the bearing boss. It stands 2.5 mm clear of the crank webs, and three openings let oil drain back and the core be cleared
+  // rough: the oil held behind the wall and the drag on the crank are not worked out; the size of the openings is a first guess
+  sketch bearing_gap_plan on yz(37) { gap = circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) }
+  bearing_gap = cut(bearing_gap_plan, depth: 2)
+  sketch bearing_wall_plan on yz(45) { openings = circle(d: 9, center: [46.5, 3.5]) + circle(d: 16, center: [-41.5, 10]) + circle(d: 17, center: [7.4, -42]) }
+  bearing_wall_openings = cut(bearing_wall_plan, depth: 10)
+  sketch chamber_core_plan on yz(60) { ring = round(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]), 3.5) }
+  chamber_core = cut(chamber_core_plan, depth: 17)
+  // why: the inside corners behind the second wall are rounded for the casting and for fatigue
+  bearing_wall_corners = fillet(edges(near: [43, 20.51, 20.51]) + edges(near: [43, 5, -28.57]) + edges(near: [43, -28.9, 2]), 2.5)
+  side_wall_corners = fillet(edges(near: [60, 20.51, 20.51]) + edges(near: [60, 5, -28.57]) + edges(near: [60, -28.9, 2]), 2.5)
   sketch box_core_plan on yz(55) { deep = box_shape(1) - circle(r: 25, center: [main_y, main_z]) - circle(r: 12, center: [190.3, -33.4]) - circle(r: 9, center: [108.83, -10.57]) - rect(6, 40, center: [main_y, main_z - 40]) - rect(6, 34, center: [out_y, out_z - 60]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 17)
 
@@ -201,7 +210,12 @@ part "Crankcase, left half" {
   sketch r_mouth_plan on rear_cut { m = circle(d: 86.2) }
   rear_mouth = cut(r_mouth_plan, depth: 48)
   sketch r_skirt_plan on rear_cut { m = circle(d: 78.5) }
+  // why: the cylinder bore would cut the second wall and the rib beside it in a square corner, which fell far below the fatigue target. A wider opening with 5 mm corners is cut first, so that the bore no longer touches the wall
+  // rough: the ends of this notch, two in each half, are still below the 1.5 fatigue target (calculated: lowest 0.75 left and 0.87 right, at 3,000 rpm with the raised inlet), so its shape needs more work
+  sketch bearing_wall_notch_plan on yz(45) { notch = round(rect(90, 60, center: [31.89, 62.31], turn: -27.1 deg) & circle(r: 56), 5) }
+  bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 10)
   rear_skirt = cut(r_skirt_plan, depth: 71)
+  bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 1.5)
   front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
   rear_studs = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], thread: "M10x1.25", depth: 25)
   // Rear cam chain rises through the deck into the barrel tunnel
@@ -319,8 +333,18 @@ part "Crankcase, right half" {
   gearbox = cut(box_plan, depth: 38)
 
   // why: the side walls are cored to about 5 mm, as in the left half. Bosses stay round the main bearing, the oil pump, both gearbox bearings and the oil drillings
-  sketch chamber_core_plan on yz(-35) { ring = circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 9.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
-  chamber_core = cut(chamber_core_plan, depth: 25)
+  // why: with only the 5 mm outer wall, each main bearing leaned about 40 micrometres over its 24 mm width under firing load and the wall fell below the fatigue target (calculated). A second wall, from 37 to 43 mm from the centre plane, is meant to hold the inner end of the bearing boss. It stands 2.5 mm clear of the crank webs, and three openings let oil drain back and the core be cleared
+  // why: the upper rib is turned 17 degrees from its place in the left half, so that the front cylinder bore does not cut through it
+  // rough: the oil held behind the wall and the drag on the crank are not worked out; the size of the openings is a first guess
+  sketch bearing_gap_plan on yz(-35) { gap = circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-3.70, 42.34], turn: 95 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 9.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
+  bearing_gap = cut(bearing_gap_plan, depth: 2)
+  sketch bearing_wall_plan on yz(-35) { openings = circle(d: 20, center: [40.4, 14.7]) + circle(d: 10, center: [-43, -19]) + circle(d: 9, center: [2, -37]) }
+  bearing_wall_openings = cut(bearing_wall_plan, depth: 10)
+  sketch chamber_core_plan on yz(-43) { ring = round(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-3.70, 42.34], turn: 95 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 9.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']), 3.5) }
+  chamber_core = cut(chamber_core_plan, depth: 17)
+  // why: the inside corners behind the second wall are rounded for the casting and for fatigue
+  bearing_wall_corners = fillet(edges(near: [-43, 20.51, 20.51]) + edges(near: [-43, 5, -28.57]) + edges(near: [-43, -28.9, 2]), 2.5)
+  side_wall_corners = fillet(edges(near: [-60, 20.51, 20.51]) + edges(near: [-60, 5, -28.57]) + edges(near: [-60, -28.9, 2]), 2.5)
   sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 25, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 17)
 
@@ -401,7 +425,12 @@ part "Crankcase, right half" {
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
   front_mouth = cut(f_mouth_plan, depth: 48)
   sketch f_skirt_plan on front_cut { m = circle(d: 78.5) }
+  // why: the cylinder bore would cut the second wall and the rib beside it in a square corner, which fell far below the fatigue target. A wider opening with 5 mm corners is cut first, so that the bore no longer touches the wall
+  // rough: the ends of this notch, two in each half, are still below the 1.5 fatigue target (calculated: lowest 0.75 left and 0.87 right, at 3,000 rpm with the raised inlet), so its shape needs more work
+  sketch bearing_wall_notch_plan on yz(-35) { notch = round(rect(90, 60, center: [-53.54, 45.09], turn: 49.9 deg) & circle(r: 56), 5) }
+  bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 8)
   front_skirt = cut(f_skirt_plan, depth: 71)
+  bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 1.5)
   sketch r_mouth_plan on rear_cut { m = circle(d: 86.2) }
   rear_mouth = cut(r_mouth_plan, depth: 48)
   sketch r_skirt_plan on rear_cut { m = circle(d: 78.5) }
