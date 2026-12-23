@@ -1,0 +1,19 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Expected peak power
+level: 1.24
+links:
+- REQ010: FLTMMmECTD4ilYSFLQMVa6lhZMVn2YrQwL8iip2ji98=
+- REQ011: L6ErC8SrB-jslfvZERLSANl0XMuLRZGOT352qOLKgxM=
+normative: true
+ref: ''
+result: partial
+reviewed: 491zv2MXPjVID8SpdtEcO1d-AhoM302vIbuVwByrDKU=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385
+status: calculated
+text: |
+  About 49 to 54 hp with a 10,000 rpm limiter, a loss of 1 to 6 hp from the claimed 55. The upper figures rest on that claim, not on a dyno curve.
+version: ''

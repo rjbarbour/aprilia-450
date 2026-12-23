@@ -1,0 +1,26 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Power at 70 mph
+level: 1.5
+links:
+- REQ004: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
+normative: true
+ref: ''
+references:
+- keyword: 7,600 | 6.3 | 6.0 to 6.7 | 7.7 | 29.2 | 23.3 (31
+  path: tools/cylinder/results.md
+  type: file
+- keyword: 7,600 | 8.5 | 8.1 to 9.1 | 10.4 | 45.6 | 36.3 (49
+  path: tools/cylinder/results.md
+  type: file
+result: partial
+reviewed: F40LRPE_Q98R-svd7AqzrtQJIckwR54mcRwyzNlkzO8=
+source: |
+  tools/cylinder/results.md
+  https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105
+status: calculated
+text: |
+  Full throttle gives 31 to 49 hp at 7,600 rpm, against about 18 hp to hold 70 mph (calculated from an assumed drag area, rolling resistance, weight and drivetrain loss). The upper figure is set to match a claimed power, not a measurement.
+version: ''

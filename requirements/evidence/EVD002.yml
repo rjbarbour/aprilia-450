@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Clearance to the frame and front tyre
+level: 1.2
+links:
+- REQ001: CvdOJ844VYBfqV70St9pJYrUlkJJOTECNvoM55GGTeY=
+normative: true
+ref: ''
+result: against
+reviewed: qQgtYKjaIaR3iU8LCZpegPzO1ni4wafy0Ro6tny1wK8=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/60#issuecomment-7995344104
+status: measured
+text: |
+  The cases overlap the lower frame beam by up to 8 mm (measured on scans). The front tyre reaches the front valve cover at about 265 mm of 298 mm fork travel (calculated). Smaller gaps are inside the 4 mm line-up error.
+version: 1798038305-8256

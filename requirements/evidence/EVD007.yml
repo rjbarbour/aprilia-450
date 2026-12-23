@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Flywheel energy at 2,000 rpm
+level: 1.7
+links:
+- REQ005: yGIw1jUdwUa1gpNcfL5jtJUMxweIlzChkkxJrZcuqQk=
+normative: true
+ref: ''
+result: against
+reviewed: eLFizrTn08bmArTRYsKWpA1nUrrHURThb1whJztddj8=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/12#issuecomment-7996373634
+status: calculated
+text: |
+  One firing at 2,000 rpm carries more energy than the crank, rotor and gears store (0.00475 kg m²), so slow running needs work before the inertia is settled.
+version: 1798033873-c4ae

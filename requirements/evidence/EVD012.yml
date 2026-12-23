@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Main bearing walls
+level: 1.12
+links:
+- REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
+normative: true
+ref: ''
+references:
+- keyword: lowest 0.99 left, 1.09 right
+  path: model/README.md
+  type: file
+result: against
+reviewed: _VACasOZrRzmsb0cSf_YlBy0zTw_E-zRPKN4oxJvEtU=
+source: model/README.md
+status: calculated
+text: |
+  The second bearing wall cuts the largest bearing tilt from 45 to 5 µm, and most of the wall passes the fatigue target. The lowest points, at the notch ends, read 0.99 left and 1.09 right against 1.5 (assumed).
+version: 1798043944-db66

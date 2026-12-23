@@ -1,0 +1,19 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Added weight
+level: 1.25
+links:
+- REQ009: 7QA4iMhXbtOSpk21fvPMAbHPcFlw-8Qh_MdSD8-YgyI=
+normative: true
+ref: ''
+result: unclear
+reviewed: Xu2lksPVvHcqvP98KDAvyA_hggmOBf0-YB89YiFsAqU=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/76#issuecomment-8007873763
+  https://github.com/rjbarbour/aprilia-450/issues/77#issuecomment-8007874108
+status: calculated
+text: |
+  About 0.7 kg of oil and up to 0.25 kg of flywheel weight, plus a larger tank. No limit is set to judge it against.
+version: ''

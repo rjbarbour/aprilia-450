@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  A failure-mode list traced to checks (#60), the failure record of the original (#5), and a starting torque calculation.
+header: |
+  Starts and runs dependably
+level: 1.6
+links: []
+normative: true
+ref: ''
+references:
+- keyword: It starts and runs dependably.
+  path: INTENT.md
+  type: file
+reviewed: E0yKK25oR0KO-SdbLIGTa3MtrK7Uvse1BswCbYzn76Q=
+text: |
+  It starts and runs dependably.

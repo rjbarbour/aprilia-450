@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  A figure for response, and an acceleration calculation with the chosen flywheel.
+header: |
+  Power-to-weight and throttle response
+level: 1.11
+links: []
+normative: true
+ref: ''
+references:
+- keyword: Good power-to-weight ratio and quick response to the throttle
+  path: INTENT.md
+  type: file
+reviewed: L6ErC8SrB-jslfvZERLSANl0XMuLRZGOT352qOLKgxM=
+text: |
+  Good power-to-weight ratio and quick response to the throttle

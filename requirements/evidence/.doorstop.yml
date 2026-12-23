@@ -1,0 +1,13 @@
+attributes:
+  reviewed:
+  - engine
+  - result
+  - source
+  - status
+  - version
+settings:
+  digits: 3
+  itemformat: yaml
+  parent: REQ
+  prefix: EVD
+  sep: ''

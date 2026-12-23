@@ -1,0 +1,18 @@
+active: true
+derived: false
+gap: |
+  A heat balance at 70 mph: heat from the engine against what the radiators and oil can carry (#60). A gearing choice (#8, #75).
+header: |
+  Holds 70 mph with power in reserve
+level: 1.4
+links: []
+normative: true
+ref: ''
+references:
+- keyword: It holds 70 mph on a dual carriageway for tens of minutes with acceleration
+    in reserve
+  path: INTENT.md
+  type: file
+reviewed: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
+text: |
+  It holds 70 mph on a dual carriageway for tens of minutes with acceleration in reserve

@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  A figure for the target and an oil life estimate for the custom engine (#13). Only running an engine can confirm an interval.
+header: |
+  Service interval
+level: 1.7
+links: []
+normative: true
+ref: ''
+references:
+- keyword: Service intervals about halfway between the RXV's and a Honda CRF300L's.
+  path: INTENT.md
+  type: file
+reviewed: UldN9vimbLr_SlKhf2qFIZ2kaqK-pUQMaifBcw4ybtU=
+text: |
+  Service intervals about halfway between the RXV's and a Honda CRF300L's.
