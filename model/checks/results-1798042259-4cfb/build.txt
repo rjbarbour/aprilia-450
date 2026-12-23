@@ -4,3 +4,8 @@
 "Crankcase, right half": about x -95..0, y -127.23..228, z -100.44..186.76 mm, 1701069 mm3, 4.559 kg
 171 bodies, 36.754 kg
 No overlaps were found in a quick look at the meshes.
+
+Version 1798042581-5c6a, notch angles taken from the cylinder angles:
+171 bodies, 36.754 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1641628 mm3, 4.4 kg
+"case_right": about x -95..0, y -127.23..228, z -100.44..186.76 mm, 1701071 mm3, 4.559 kg
