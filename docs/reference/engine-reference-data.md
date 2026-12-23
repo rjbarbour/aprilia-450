@@ -233,8 +233,8 @@ A Kawasaki dealer's 2011 ZX-14 parts page lists 0135 at USD 21.95 and shows 0136
 |---|---|---|
 | Engine scan, SXV 550 | The outside only, with measured mounts and ports; the one in section 6. A poster on an FSAE.com forum thread calls it a CT scan, but nothing found supports that, and the pictures show no interior | Held once; the file has to be fetched again |
 | Aprilia's own engine CAD | An FSAE.com forum poster wrote in 2011 that the "original" engine CAD exists as a very large Pro/Engineer IGES file, and offered a solid model by private message (reported, thread 5158) | Not found for download. The old student library at wwufsae.com that hosted an Aprilia folder returns an empty page |
-| 3D CAD Browser 61801, SXV 550 engine | Listed as a CAD solid, with STEP and IGES | Needs an account; contents not seen |
-| 3D CAD Browser 77627, RXV 550 engine | Listed as a CAD solid; the page disagrees with itself on formats | Needs an account; contents not seen |
+| 3D CAD Browser 61801, SXV 550 engine | Listed as a CAD solid, with STEP and IGES. The preview picture shows a simplified outside shape | Needs an account; file not opened. Judged from the picture, no source of part sizes |
+| 3D CAD Browser 77627, RXV 550 engine | Listed as a CAD solid; the page disagrees with itself on formats. The preview picture shows a simplified outside shape with coloured covers | Needs an account; file not opened. Judged from the picture, no source of part sizes |
 | 3D Warehouse, SXV 450 engine, 2008 | SketchUp model named in an FSAE.com forum thread | Not opened; accuracy unknown |
 | Thingiverse, exhaust blanking plate for XV engines | Gives the exhaust flange: boss about 38 mm across and 9 mm long, two 7 mm holes 50 mm apart (reported by its author) | Open |
 
@@ -242,4 +242,4 @@ No model or drawing of an internal part was found: no piston, rod, crank, valve,
 
 ## 14. Searched for and not found
 
-Web searches on 2026-12-23 gave no source for: piston crown height and mass; rod length and mass; crank mass and taper; valve head diameters, lengths and lift; valve spring rate and fitted length; head gasket thickness; clutch plate diameters; cam chain pitch and links for the 450; oil pump flow; any toleranced drawing; or any Aprilia patent or technical paper on this engine. Magazine figures on the whole engine were found: 71.4 lb (32.4 kg) and "over 13,000 rpm" for the SXV 4.5 (documented, motorcycle.com launch report). Two forum pages failed to load, so forum coverage is not complete.
+Web searches on 2026-12-23 gave no source for: a ready-made 450 piston (Wossner's 2014 motorcycle catalogue lists no SXV or RXV; T12 Tech's Wossner set is for the 550); piston crown height and mass; rod length and mass; crank mass and taper; valve head diameters, lengths and lift; valve spring rate and fitted length; head gasket thickness; clutch plate diameters; cam chain pitch and links for the 450; oil pump flow; any toleranced drawing; or any Aprilia patent or technical paper on this engine. Magazine figures on the whole engine were found: 71.4 lb (32.4 kg) and "over 13,000 rpm" for the SXV 4.5 (documented, motorcycle.com launch report). Several forum and shop pages failed to load, so coverage is not complete. The 2009 RXV workshop manual, 206 pages, is on Scribd (document 62596599), but only its cover text can be read without signing in.
