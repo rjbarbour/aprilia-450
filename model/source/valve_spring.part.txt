@@ -7,8 +7,8 @@ part "Valve spring" {
   param seat: length = 47 in 40..55 "Spring seat above the valve face"
   param installed: length = 28 in 24..34 "Installed height"
   param wire: length = 3.2 in 2.5..4 "Wire diameter"
-  param coil_d: length = 17.5 in 15..21 "Mean coil diameter"
-  param coils: count = 3.75 in 3..8 "Working coils"
+  param coil_d: length = 18.25 in 15..21 "Mean coil diameter"
+  param coils: count = 3.5 in 3..8 "Working coils"
   param lift: length = 7.5 in 5..9 "Valve lift"
   // why: a draft spring for each valve, chosen by tools/valvetrain in the project's repository to hold the valve gear on the cam at 9,000 rpm with the least force. The defaults are the inlet spring; the cylinder assemblies give the exhaust sizes. Nothing is built or tested
   // rough: drawn at its full-lift length, because a drawn spring cannot compress; with the valve shut there is a gap under the retainer. Drawn at an even pitch with one coil for the two closed and ground ends

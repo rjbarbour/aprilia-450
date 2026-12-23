@@ -22,7 +22,6 @@ ROOT = HERE.parents[1]
 SOURCE = ROOT / "model" / "source"
 sys.path.insert(0, str(HERE.parent / "cam"))
 import cam_lift  # noqa: E402  (puts the camlobe library on the path)
-import inlet_proposal  # noqa: E402
 from camlobe.loads import cam_speed, hertz_line  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "model" / "generators"))
@@ -135,15 +134,13 @@ def masses(v):
 # ------------------------------------------------------------------ lift curves
 def lifts():
     cam, _ = cam_lift.load_inputs()
-    p = {k: e["value"] for k, e in json.loads((cam_lift.HERE / "proposal.json").read_text()).items() if not k.startswith("_")}
-    now = inlet_proposal.curve(cam, (cam["rise_share"], cam["hold_share"], cam["fall_share"]))
-    new = inlet_proposal.curve(cam, (p["rise_share"], p["hold_share"], p["fall_share"], p["nose_build_share"]))
+    (in_th, f, _, _), _ = cam_lift.solve_candidate(cam_lift.design_choices(cam))
     gap = json.loads((ROOT / "tools/cylinder/inputs.json").read_text())["shared"]["exhaust_clearance"]["value"]
     ex = json.loads((ROOT / "model/generators/camlobes.json").read_text())["exhaust"]
     th = np.array(ex["alpha_deg"]) * DEG
     s = np.array(ex["valve_lift_curve"])
     ds = np.gradient(s, th)
-    return cam, {"present": (now.theta, *now.f[:3]), "proposed": (new.theta, *new.f[:3])}, (th, s, ds, np.gradient(ds, th)), np.array(ex["outline"]), gap
+    return cam, (in_th, *f[:3]), (th, s, ds, np.gradient(ds, th)), np.array(ex["outline"]), gap
 
 
 # ------------------------------------------------------------------ spring
@@ -210,6 +207,14 @@ def need_points(curve, clearance):
     return s[on] - clearance, -dds[on]
 
 
+def drawn_spring(which):
+    """Wire, mean diameter and working coils as the model draws them: the part's defaults for the inlet, the cylinder assembly's figures for the exhaust."""
+    if which == "inlet":
+        return tuple(param("valve_spring", n) for n in ("wire", "coil_d", "coils"))
+    line = re.search(r'ex_a_spring = part\("valve_spring.part", (.*)\)', (SOURCE / "front_cylinder.asm.txt").read_text()).group(1)
+    return tuple(float(re.search(rf"\b{n}: ([\d.]+)", line).group(1)) for n in ("wire", "coil_d", "coils"))
+
+
 # ------------------------------------------------------------------ contact stress
 def inlet_stress(curve, sp, omega, clearance, cam):
     """MPa along the lobe, and the length of the contact line, which the bucket's round edge shortens."""
@@ -256,28 +261,32 @@ def main():
     widest = 2 * (bucket_in - v["retainer_gap"])
     ex_width = float(find(r"exhaust_lobe = extrude\(ex_plan, ([\d.]+)\)", "camshaft").group(1))
     pad = camgeom.rocker_geom()["pad_width"]
-    springs = {k: choose(v["shut_force"]["inlet"], height, c[1].max() - in_gap, need_points(c, in_gap), omega, sum(m_in.values()), v, widest)
-               for k, c in inlet.items()}
-    springs["exhaust"] = choose(v["shut_force"]["exhaust"], height, exhaust[1].max() - ex_gap, need_points(exhaust, ex_gap), omega, sum(m_ex.values()), v, widest)
+    springs = {"inlet": choose(v["shut_force"]["inlet"], height, inlet[1].max() - in_gap, need_points(inlet, in_gap), omega, sum(m_in.values()), v, widest),
+               "exhaust": choose(v["shut_force"]["exhaust"], height, exhaust[1].max() - ex_gap, need_points(exhaust, ex_gap), omega, sum(m_ex.values()), v, widest)}
+    stale = []
     for k, s in springs.items():
         if s is None:
             raise SystemExit(f"no spring in the searched sizes meets the targets for the {k} valve")
+        if drawn_spring(k) != (s["d"], s["D"], s["n"]):
+            print(f"WARNING: the model draws the {k} spring as {drawn_spring(k)} (wire, mean diameter, working coils), not the {s['d'], s['D'], s['n']} chosen here", file=sys.stderr)
+            stale.append(k)
 
     ceiling = format(int(cam["speed_model_ceiling_rpm"]), ",")
     L = ["# Draft valve springs and lobe contact stress", "",
          "Written by `tools/valvetrain/valve_springs.py`; do not edit by hand. Every figure is calculated, from inputs whose evidence status is in `inputs.json`. "
-         "The valve gear is taken as rigid and gas force on the exhaust valve is left out. Nothing has been built or tested, and the model still draws its earlier placeholder spring.", "",
+         "The valve gear is taken as rigid and gas force on the exhaust valve is left out. Nothing has been built or tested. " +
+         ("The model draws these springs." if not stale else f"**The model does not yet draw this spring for the {' or the '.join(stale)} valve.**"), "",
          "## Moving mass at one valve", "", "| Part | Inlet, g | Exhaust, g |", "|---|---|---|"]
     names = list(dict.fromkeys([*m_in, *m_ex]))
     for n in names:
         L.append(f"| {n} | " + " | ".join(f"{1000 * m[n]:.1f}" if n in m else "–" for m in (m_in, m_ex)) + " |")
-    L.append(f"| A third of the spring | {1000 * (springs['present']['moving'] - sum(m_in.values())):.1f} | {1000 * (springs['exhaust']['moving'] - sum(m_ex.values())):.1f} |")
-    L.append(f"| **Total** | **{1000 * springs['present']['moving']:.0f}** | **{1000 * springs['exhaust']['moving']:.0f}** |")
-    L += ["", f"`tools/cam/inputs.json` assumes {1000 * cam['moving_mass_kg']:.0f} g for the inlet. The whole rocker is {1000 * rocker:.0f} g as drawn.", "",
+    L.append(f"| A third of the spring | {1000 * (springs['inlet']['moving'] - sum(m_in.values())):.1f} | {1000 * (springs['exhaust']['moving'] - sum(m_ex.values())):.1f} |")
+    L.append(f"| **Total** | **{1000 * springs['inlet']['moving']:.0f}** | **{1000 * springs['exhaust']['moving']:.0f}** |")
+    L += ["", f"`tools/cam/inputs.json` uses {1000 * cam['moving_mass_kg']:.0f} g for the inlet. The whole rocker is {1000 * rocker:.0f} g as drawn.", "",
           "## Springs", "",
           f"Each is the spring with the least force at full lift that keeps {v['force_margin']:g} times the force needed at {ceiling} rpm at every point of the lift curve, and meets the other targets.", "",
-          "| | Inlet, present lobe | Inlet, proposed lobe | Exhaust | Target |", "|---|---|---|---|---|"]
-    order = [springs[k] for k in ("present", "proposed", "exhaust")]
+          "| | Inlet | Exhaust | Target |", "|---|---|---|---|"]
+    order = [springs[k] for k in ("inlet", "exhaust")]
     rows = [("Wire, mm", "d", ".1f", ""), ("Mean coil diameter, mm", "D", ".2f", ""), ("Working coils", "n", ".2f", ""), ("Free length, mm", "free", ".1f", ""),
             ("Rate, N/mm", "k", ".1f", ""), ("Force, valve shut, N", "shut", ".0f", f"at least {v['shut_force']['inlet']} inlet, {v['shut_force']['exhaust']} exhaust"),
             ("Force at full lift, N", "full", ".0f", "least"), (f"Least force margin at {ceiling} rpm", "margin", ".2f", f"{v['force_margin']:g}"),
@@ -285,28 +294,26 @@ def main():
             (f"Spring's own frequency over the camshaft's at {ceiling} rpm", "surge", ".1f", f"{v['surge_target']:g}"), ("Travel left before the coils touch, mm", "gap", ".1f", f"{v['coil_gap']:g}")]
     for name, key, f, target in rows:
         L.append(f"| {name} | " + " | ".join(format(s[key], f) for s in order) + f" | {target} |")
-    short = [name for name, s in zip(("the inlet's present lobe", "the inlet's proposed lobe", "the exhaust lobe"), order) if s["fatigue"] < v["fatigue_target"]]
+    short = [name for name, s in zip(("the inlet lobe", "the exhaust lobe"), order) if s["fatigue"] < v["fatigue_target"]]
     if short:
         L += ["", f"**For {' and '.join(short)}, no spring in the search meets every target.** The one shown comes nearest on fatigue and meets the rest."]
     L += ["", f"Installed height {height:g} mm, from the model.", "", "## Contact stress along the lobes", "",
-          f"Slow is {v['slow_speed']:,} crank rpm. Each inlet lobe is taken with its own spring, then with the same spring for both. "
+          f"Slow is {v['slow_speed']:,} crank rpm. "
           f"A teaching source gives {v['contact_limit'][0]} to {v['contact_limit'][1]} MPa as the limit for a cam and follower, depending on materials.", "",
-          "| Lobe | Spring | Greatest, slow, MPa | Where, cam degrees from the nose | At the nose, slow | Greatest at %s rpm | Where | Shortest contact line, mm |" % ceiling, "|---|---|---|---|---|---|---|---|"]
+          "| Lobe | Greatest, slow, MPa | Where, cam degrees from the nose | At the nose, slow | Greatest at %s rpm | Where | Shortest contact line, mm |" % ceiling, "|---|---|---|---|---|---|---|"]
 
-    def row(name, spring, curve, a, b, width):
+    def row(name, curve, a, b, width):
         th = curve[0]
         i, j, top = int(a.argmax()), int(b.argmax()), int(curve[1].argmax())
-        L.append(f"| {name} | {spring} | {a[i]:.0f} | {abs(th[i]) / DEG:.0f} | {a[top]:.0f} | {b[j]:.0f} | {abs(th[j]) / DEG:.0f} | {width:.1f} |")
+        L.append(f"| {name} | {a[i]:.0f} | {abs(th[i]) / DEG:.0f} | {a[top]:.0f} | {b[j]:.0f} | {abs(th[j]) / DEG:.0f} | {width:.1f} |")
 
-    for which, own in (("present", "present"), ("proposed", "proposed"), ("present", "proposed")):
-        c, sp = inlet[which], springs[own]
-        a, w, _ = inlet_stress(c, sp, slow, in_gap, cam)
-        b, _, _ = inlet_stress(c, sp, omega, in_gap, cam)
-        row(f"Inlet, {which}", f"for the {own} lobe", c, a, b, w[c[1] > in_gap].min())
+    a, w, _ = inlet_stress(inlet, springs["inlet"], slow, in_gap, cam)
+    b, _, _ = inlet_stress(inlet, springs["inlet"], omega, in_gap, cam)
+    row("Inlet", inlet, a, b, w[inlet[1] > in_gap].min())
     for width, name in ((ex_width, f"Exhaust, {ex_width:g} mm wide as drawn"), (pad, f"Exhaust, if it were {pad:g} mm wide")):
         a, fa = exhaust_stress(exhaust, line, springs["exhaust"], slow, ex_gap, width)
         b, fb = exhaust_stress(exhaust, line, springs["exhaust"], omega, ex_gap, width)
-        row(name, "exhaust", exhaust, a, b, width)
+        row(name, exhaust, a, b, width)
     L += ["", "The bucket's face is round, so a contact line far from its centre is cut short; the last column gives the shortest. "
           "The exhaust lobe bears on both valves' springs through one pad, which is why its stress is higher. Cylinder pressure on the opening exhaust valve adds to it and is not included."]
     (HERE / "results.md").write_text("\n".join(L) + "\n", encoding="utf-8")

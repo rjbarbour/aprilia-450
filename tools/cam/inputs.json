@@ -79,7 +79,7 @@
     "note": "Angle over which the deceleration builds, from the same trial, so that it is lower where the lift is lower and the spring weaker. 0.6 gives a least radius of 5.40 mm but needs more spring force and loses more lift area (calculated). It was the same as fall_share."
   },
   "moving_mass_kg": {
-    "value": 0.079,
+    "value": 0.077,
     "unit": "kg",
     "status": "calculated",
     "note": "One inlet valve with bucket, retainer, shim and a third of the spring, weighed from the drawn parts by tools/valvetrain/valve_springs.py, rounded. It was 0.055, assumed."

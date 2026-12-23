@@ -56,6 +56,14 @@ def model_values():
     return dict(lobe_width=width, bucket_diameter=2 * bucket_r, speed_model_ceiling_rpm=ceiling)
 
 
+def design_choices(v):
+    """The inputs as solve_candidate takes them, with angles in radians."""
+    deg = math.pi / 180
+    return dict(lift=v["lift"], ramp_blend=v["ramp_blend_deg"] * deg, ramp_hold=v["ramp_hold_deg"] * deg,
+                ramp_velocity=v["ramp_velocity_mm_per_deg"] / deg, rise_share=v["rise_share"], hold_share=v["hold_share"],
+                fall_share=v["fall_share"], nose_build_share=v["nose_build_share"], reference_lift=v["reference_lift"], target_duration=v["target_duration_cam_deg"] * deg)
+
+
 def solve_candidate(p):
     """A symmetrical lift curve from the library. Angles in p are radians. model/generators/camlobes.py uses this for the exhaust too."""
     side = Side(*(p[k] for k in ("ramp_blend", "ramp_hold", "ramp_velocity", "rise_share", "hold_share", "fall_share")), p.get("nose_build_share"))
@@ -76,9 +84,7 @@ def limits(theta, f, rb):
 def main():
     v, raw = load_inputs()
     deg = math.pi / 180
-    p = dict(lift=v["lift"], ramp_blend=v["ramp_blend_deg"] * deg, ramp_hold=v["ramp_hold_deg"] * deg,
-             ramp_velocity=v["ramp_velocity_mm_per_deg"] / deg, rise_share=v["rise_share"], hold_share=v["hold_share"],
-             fall_share=v["fall_share"], nose_build_share=v["nose_build_share"], reference_lift=v["reference_lift"], target_duration=v["target_duration_cam_deg"] * deg)
+    p = design_choices(v)
     (th_c, f_c, Ap, An), main_half = solve_candidate(p)
     th_a = np.linspace(th_c[0], th_c[-1], 40001)
     f_a, half_a, gamma_a = three_arc(th_a, v["base_radius"], v["flank_radius"], v["nose_radius"], v["lift"])
