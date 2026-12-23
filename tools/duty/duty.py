@@ -58,10 +58,10 @@ def shaft_planes():
                 sprocket=drawn("output_sprocket.part", rf"param chain_line: length = {num}")[0], primary=start + width / 2)
 
 
-ROAD = {k: get("road", k) for k in SPEC["road"]}
+ROAD = {k: get("road", k) for k in SPEC["road"]} | {"mass": get("bike", "mass", src=BUD)}
 HEAT = dict(zip(("piston_to_oil", "exhaust_port", "friction_to_oil"), get("heat", "split", src=BUD)))
 COOL = {k: get("coolant", k) for k in SPEC["coolant"]} | {"rise": get("heat", "coolant_rise", src=BUD)}
-BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]}
+BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]} | {"chain_pitch": get("bike", "pitch", src=BUD)}
 PLANES = shaft_planes()
 TEETH = [get("gearing", "first", src=MOD), *BOX["teeth_second_to_fourth"], get("gearing", "fifth", src=MOD)]
 FINAL_DRIVES = {"standard": get("gearing", "pairs", src=MOD)[0], "chosen": get("gearing", "chosen", src=MOD)}

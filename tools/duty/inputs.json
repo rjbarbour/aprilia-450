@@ -1,7 +1,6 @@
 {
-  "_note": "Inputs to duty.py: the reference ride, the road load, the coolant and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. First and fifth gear, the final drives, the tyre and the cruising speed are read from tools/modified/inputs.json, the engines from tools/cylinder/inputs.json, and the heat split, coolant rise and petrol density from tools/budgets/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; they stand in for the original's positions, and the sprocket's is a placeholder there.",
+  "_note": "Inputs to duty.py: the reference ride, the road load, the coolant and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. First and fifth gear, the final drives, the tyre and the cruising speed are read from tools/modified/inputs.json, the engines from tools/cylinder/inputs.json, and the heat split, coolant rise, petrol density, motorcycle mass and chain pitch from tools/budgets/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; they stand in for the original's positions, and the sprocket's is a placeholder there.",
   "road": {
-    "mass": {"value": 205, "unit": "kg, motorcycle with rider", "status": "assumed, issue #8"},
     "drag_area": {"value": 0.6, "unit": "m2, drag coefficient times frontal area", "status": "assumed, issue #8"},
     "rolling": {"value": 0.02, "unit": "ratio to weight, on tarmac", "status": "assumed, issue #8"},
     "efficiency": {"value": 0.90, "unit": "ratio, crank to rear tyre", "status": "assumed, issue #8"},
@@ -47,7 +46,6 @@
     "mainshaft_from_crank": {"value": [96.4, 19.7], "unit": "mm, aft and up", "status": "measured on photographs and the engine scan, issue #17: the original's. The custom model draws the shafts about 56.3 mm apart, which the carried-over gears cannot mesh at (EVD018, issue #116), so its shaft centres are not used"},
     "output_from_mainshaft": {"value": [53.6, 10.9], "unit": "mm, aft and up; gives the direction only", "status": "measured on photographs and the engine scan, issue #17: the original's"},
     "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},
-    "chain_pitch": {"value": 15.875, "unit": "mm, 520 chain", "status": "recalled"},
     "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
     "shock": {"value": 1.5, "unit": "ratio on every load", "status": "assumed: firing pulses, chain snatch and landings"}
   }
