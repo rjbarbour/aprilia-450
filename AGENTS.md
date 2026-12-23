@@ -21,6 +21,15 @@ GitHub Issues on `rjbarbour/aprilia-450` is the sole live delivery work tracker,
 
 Set an issue to `status: in progress` and record its branch before branch work starts. Move it to `status: review` when the pull request is ready. Close it only after merge and any post-merge check. Merge a pull request only after the Codex review summary shows completed on the pull request's final head commit, and each finding is resolved or recorded on the issue. A commit pushed after the review needs a new review (`@codex review`). For anything beyond one bounded mechanical edit to an issue, fetch the current Tracked Work and Git Change Integration SOP and follow its route. Report each mutation batch precisely as local-only, pushed, pull-request ready, merged or fully synchronised.
 
+Commands for these steps are in [`tools/delivery/`](tools/delivery/README.md); they apply the rules above and do not replace them. They need only `gh` and Python, so they run in a cloud session too.
+
+- Every check in the repository: `bash tools/checks.sh`, which GitHub also runs on each pull request.
+- A status change, with GitHub's own status and the coordination lines: `python3 tools/delivery/issue_status.py N "in progress" --branch NAME`.
+- Before a merge: `python3 tools/delivery/pr_gate.py N`. Merge with `python3 tools/delivery/pr_gate.py N --merge`, which merges only if every rule passes.
+- Which issues can start: `python3 tools/delivery/issue_waves.py`.
+
+In Claude Code, `/ready-issues`, `/deliver-issue N`, `/review-pr N` and `/integrate-pr N` run the same steps in a fixed order.
+
 Do not create or maintain `PROJECT.md`, `PLAN.md`, `ROADMAP.md`, `ITEM-BACKLOG.md`, a handwritten backlog file or a Backlog.md CLI project beside the issues.
 
 Access from a Claude cloud session: the repository's REST API works for issues, labels, milestones, comments and pull requests. GraphQL and user-level routes are blocked, so such a session cannot create or edit a GitHub Project, set a project field directly or delete an issue. It can set an issue's status, which reaches the Project's Status field while **Sync with issue status** is on in the Project's Workflows menu.

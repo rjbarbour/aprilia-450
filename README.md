@@ -74,6 +74,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Check of the model against the agreed frame mounts, shafts and ports | [`tools/interface/`](tools/interface/) | Script | Supporting; the reference data holds the agreed figures |
 | Sums for the modified original engine: rev limit, piston, springs, gearing, flywheel, oil | [`tools/modified/`](tools/modified/) | Script | Supporting; decision D-15 holds the choices |
 | Library and command line for designing a cam lobe, for any engine | [`tools/camlobe/`](tools/camlobe/) | Library | Supporting; this engine's cam inputs are in `tools/cam/` |
+| The delivery steps as commands and saved workflows: merge gate, all checks, issue order and status | [`tools/delivery/`](tools/delivery/), `.claude/workflows/` | Scripts and Claude Code workflows | Supporting; [`AGENTS.md`](AGENTS.md) holds the rules they apply |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 
 ## Boundaries
