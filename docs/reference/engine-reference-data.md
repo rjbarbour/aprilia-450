@@ -11,9 +11,9 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Aprilia technical notes 003, 007, 008, 012, 027 of 2006 and US bulletin 2006-Q04 | Read. |
 | XV Asylum wiki (known issues, torque table, tuning, links) | Read. Community source, last edited 2013. |
 | Engine scan, SXV 550 (Hexagon Metrology / Cardiff Racing, 2008) | Points extracted; point cloud loaded. |
-| Frame scan, SXV 450 (GrabCAD STL) | Loaded. Not yet matched to the engine scan. |
+| Frame scan, SXV 450 (GrabCAD STL) | Loaded and matched to the engine scan; section 6. |
 | SXV 450-550 owner's handbook, 128 pp, edition 03, 2008 | Text read in full for technical data and the maintenance charts. The RXV's own handbook has not been read. |
-| Technical course 2003, 82 pp | Not obtained. |
+| Technical course 2003, 82 pp | Obtained 2026-12-23. Text searched for the engine mounts and the frame only (pp. 9, 46). |
 
 ## 2. Main data (service manual §2.1.1)
 
@@ -72,7 +72,7 @@ Separate part numbers by size: crankcase pairs (four numbers: Enduro 450, Motard
 
 ## 6. Interface, measured from the engine scan (SXV 550)
 
-Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative is forward; "up" is the scan's vertical, not yet the installed attitude. Feature names are an interpretation of hole size, direction and position, partly confirmed by the service manual's removal procedure.
+Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative is forward; "up" is the scan's vertical, not the installed attitude, which is given below the table. Feature names are an interpretation of hole size, direction and position, partly confirmed by the service manual's removal procedure.
 
 | Feature | Across | Aft | Up | Hole | Span |
 |---|---|---|---|---|---|
@@ -88,6 +88,56 @@ Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative i
 | Exhaust, rear cylinder | +26.0 | −76.5 | +94.7 | 30.3 | |
 
 Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 Nm; swingarm shaft nut M14, 100 Nm. Mount bolts in the parts catalogue: M10 × 1.25, lengths 202 mm and 102 mm.
+
+The rest of this section is a draft. It rests on an SXV 550 engine scan and an SXV 450 frame scan, and nothing in it has been checked on an RXV 450. The tape checks on [issue #2](https://github.com/rjbarbour/aprilia-450/issues/2) are still to be done.
+
+### Crank centre
+
+In the axes of the table above, the crank centre is at aft −211.5, up −35.5. The scan has no feature that marks it. The figure was fitted to the scan's point cloud for the first model (calculated). This repository holds no record of that fit, so the figure was checked two other ways:
+
+- **The ports.** Both cylinders use the same head, so the line midway between the two cylinders must pass through the crank centre. Taken from the four port centres in the table, that line leans 11.4° forward of the scan's vertical and passes 0.3 mm from the crank centre (calculated). This checks the position across the line, not along it.
+- **The service manual's side view** (p. 3-61, scaled on the three mounts). The crank reads 2.5 mm from the figure (measured on the drawing). Each of the mounts, left out in turn, reads 0.7 to 3.6 mm out, so this check is no finer than about 4 mm.
+
+Treat the crank centre as good to about 1 mm across that line and 4 mm along it (estimated from the two checks). A bare case, or the scan's cylinder and cover faces, would settle it.
+
+### Installed attitude
+
+With the bike level, the engine sits **6.9° nose-up** from the scan's axes (calculated, unconfirmed). The turn is about the swingarm pivot. It puts the crank centre 214 mm ahead of the pivot and 10 mm below it.
+
+| Step | Angle | Status |
+|---|---|---|
+| Steering head from the vertical, bike level | 27° | documented for the 2009 RXV 450, [press specification](https://www.totalmotorcycle.com/photos/2009models/2009-Aprilia-RXV450) |
+| Steering head from the vertical, in the frame scan's axes | 5.8° | measured on the scan (cylinder fitted to the head tube) |
+| So the frame scan turns nose-up by | 21.2° | calculated |
+| The engine scan turns nose-down onto the frame scan by | 14.3° | calculated from the pivot and upper mount |
+| Engine nose-up from its own axes | 6.9° | calculated |
+
+Fitting all three mounts instead of two gives 6.5°, because the lower rear mount is about 4 mm off (below). An error in the published steering angle passes straight through, degree for degree. The service manual's side view agrees within 0.4° if its page is level with the ground (assumed).
+
+### Match to the frame scan
+
+| Check | Engine | Frame | Difference | Status |
+|---|---|---|---|---|
+| Swingarm pivot to upper mount | 280.3 | 279.3 | 1.0 | measured on both scans |
+| Lower rear mount, position, with the other two lined up | | | about 4 | measured on both scans |
+| Lower rear mount, engine width against the gap between the frame's lugs | 63.0 | 64 | 1 in total | measured on both scans |
+| Upper mount, engine width against the gap between the frame's bosses | 157.2 | 165.5 | 8.3 in total | measured on both scans |
+| Engine centre plane from the frame's | | | 3 to 5, to the right | measured on the scans, provisional |
+
+All in mm. The frame's lugs at the lower rear mount are read from their outside shape, because the scan does not show the hole clearly.
+
+- **Shims.** Aprilia's 2003 technical course (p. 46) says the lower engine pin carries several shims that differ from left to right and from bike to bike, and gives no thicknesses (documented). The sideways position is therefore set on each bike. What fills the 8.3 mm at the upper mount is not known.
+- **Front lower boss (C).** The nearest point of the frame scan is more than 170 mm away (calculated). Nothing on the scanned frame bolts to it directly, which supports decision D-04. Its purpose is still unknown.
+- **Accuracy.** The match is good to about 4 mm at the worst mount. Clearances smaller than that are not settled.
+
+### Still open
+
+- Every position on an RXV 450, starting with the four tape checks on issue #2. Until then decision D-03 is neither confirmed nor reversed.
+- Shim thicknesses, left and right, and the spacers at the upper mount.
+- Positions of the coolant and oil unions, and the chain line.
+- The loads each mount carries.
+
+No change to a mount, the output shaft or a port face is proposed here.
 
 ## 7. Known faults
 
