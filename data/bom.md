@@ -8,13 +8,13 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 55 | 91 |
-| Bodies counted in the model | no model | 171 |
+| Lines | 55 | 110 |
+| Bodies counted in the model | no model | 217 |
 | Standard XV part | 40 | 7 |
 | Aprilia parts bin | 0 | 0 |
-| Global parts bin | 0 | 24 |
-| Off the shelf | 10 | 31 |
-| Custom | 5 | 29 |
+| Global parts bin | 0 | 25 |
+| Off the shelf | 10 | 40 |
+| Custom | 5 | 38 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
@@ -78,6 +78,11 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Exhaust rocker | 2 |  | 8620 steel | cast then machine then heat_treat | Custom |  |  |
 | Rocker pin | 4 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Cam cap and rocker post | 4 |  | 6061-T6 | machine | Custom |  |  |
+| Decompressor shaft | 2 |  | Case-hardened steel | machine then heat_treat then grind | Custom |  |  |
+| Decompressor lift pin | 2 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
+| Decompressor weight | 2 |  | Steel | machine | Custom |  | Release speed calculated in model/checks/decompressor.py, not tested |
+| Decompressor pivot and stop pin | 4 |  | Case-hardened steel | turn then heat_treat | Custom |  |  |
+| Decompressor spring | 2 | Torsion spring, 0.5 mm wire, 6 mm mean diameter, 5 turns | Spring steel | bought | Off the shelf |  | Or wound to order. The preload is a draft value |
 
 ### Timing drive
 
@@ -88,7 +93,14 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Timing lay shaft | 1 |  | 8620 steel | machine then heat_treat then grind | Custom |  |  |
 | Lay shaft left sprocket and pump drive gear | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Cam sprocket | 2 |  | 8620 steel | machine then heat_treat | Custom |  |  |
-| Cam chain | 2 | Cam chain, 6.35 mm pitch, about 84 links | Steel | bought | Off the shelf |  | Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5 |
+| Cam chain | 2 | Cam chain, 6.35 mm pitch, 84 links | Steel | bought | Off the shelf |  | Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5 |
+| Cam chain guide | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each chain's tight run. A trimmed guide from another engine might serve; none has been checked |
+| Cam chain tensioner blade | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each chain's slack run. A blade from another engine might serve; none has been checked |
+| Shoulder screw for the chain guide and blade | 6 | Shoulder screw, 8 mm shoulder 16 long, M6 x 11, with sealing washer | Steel | bought | Off the shelf |  |  |
+| Cam chain tensioner | 2 | Cam chain tensioner, spring and one-way catch, two M6 screws 30 apart, 14 mm spigot | 6061-T6 | bought | Global parts bin |  | Needs 16.9 mm of reach at the front and 18.7 mm at the rear with a new chain, and 12.7 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen |
+| Tensioner plunger, front | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | Part of the tensioner. Drawn on its own so that it can stand at two lengths |
+| Tensioner plunger, rear | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | As the front |
+| Tensioner screw | 4 | Socket head cap screw M6 x 14 | Steel | bought | Off the shelf |  |  |
 | Lay shaft bearing, left | 1 | Deep-groove ball bearing 12 x 21 x 5 | Bearing steel | bought | Off the shelf |  |  |
 | Lay shaft bearing, right | 1 | Deep-groove ball bearing 15 x 32 x 9 | Bearing steel | bought | Off the shelf |  |  |
 | Lay shaft circlip | 1 | Internal circlip DIN 472, 21 x 1 | Spring steel | bought | Off the shelf |  |  |
@@ -143,9 +155,18 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Alternator rotor | 1 | Permanent-magnet flywheel rotor, 350 W class, taper bore | Steel with magnets | bought | Global parts bin |  |  |
 | Alternator stator | 1 | Stator, 12 V 350 W | Copper and iron | bought | Global parts bin |  |  |
 | Starter motor | 1 | Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion | Starter motor | bought | Global parts bin |  | Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5 |
-| Starter gear with one-way clutch | 1 | Starter driven gear and sprag clutch, 53 teeth, module 1.5 | 8620 steel | bought | Global parts bin |  | Complete starter drive from one engine |
+| Starter gear with one-way clutch | 1 | Starter driven gear, 53 teeth, module 1.5, with a 38.09 mm hub for a sprag clutch and a 30 mm bore for needles | 8620 steel | bought | Global parts bin |  | Complete starter drive from one engine |
 | Starter double idler | 1 | Starter double idler, 60 teeth module 1 with 11 teeth module 1.5 | Steel | bought | Global parts bin |  | Complete starter drive from one engine |
 | Starter idler | 1 | Starter idler, 42 teeth module 1 | Steel | bought | Global parts bin |  | Complete starter drive from one engine |
+| One-way clutch sprag cage | 1 | Sprag cage for a 38.09 mm inner and a 54.75 mm outer track, 10 wide | Bearing steel | bought | Off the shelf |  | Track sizes recalled, not checked against a maker's table. Its torque rating has to be read there |
+| One-way clutch ring | 1 |  | 8620 steel | turn then heat_treat then grind | Custom |  | From the donor if a complete starter drive is used |
+| One-way clutch screw | 6 | Countersunk socket screw M6 x 10, class 10.9 | Steel | bought | Off the shelf |  |  |
+| Needle cage for the starter gear | 1 | Needle roller cage 26 x 30 x 13 | Bearing steel | bought | Off the shelf |  |  |
+| Thrust washer for the starter gear | 2 | Thrust washer 28.2 x 35.6 x 0.9 | Hardened steel | bought | Off the shelf |  |  |
+| Rotor nut and washer | 1 | Nut M14 x 1, 22 across the flats, with washer 15 x 28 x 2.5 | Steel | bought | Off the shelf |  | The original's thread and size (documented) |
+| Starter double idler pin | 1 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
+| Starter idler pin | 1 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
+| Starter idler circlip | 2 | External circlip for a 9 mm shaft, 1 mm | Spring steel | bought | Off the shelf |  |  |
 
 ## Custom engine: parts not drawn
 
@@ -156,8 +177,6 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Engine mount bolts with nuts | Cases | 2 | documented | Standard XV part |  | Reuse the bike's. Sizes in the reference data, section 6 |
 | Valve guide | Valve gear | 8 | assumed | Off the shelf |  | One per valve |
 | Valve seat | Valve gear | 8 | assumed | Off the shelf |  | One per valve |
-| Cam chain guides | Timing drive | 2 | assumed | Global parts bin |  | Sets, one per chain |
-| Cam chain tensioner | Timing drive | 2 | assumed | Global parts bin |  | One per chain |
 | Selector forks, shafts and detent | Clutch, gearbox and final drive | 1 | assumed | Standard XV part |  | One set, carried over |
 | Clutch spring | Clutch, gearbox and final drive | 6 | assumed | Global parts bin |  | The number follows the clutch chosen |
 | Clutch release mechanism and hub nut | Clutch, gearbox and final drive | 1 | assumed | Standard XV part |  | One set, carried over. Would change with a clutch from another engine |
@@ -270,7 +289,7 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | --- | --- | --- |
 | Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
-| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Cam chain; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Output shaft oil seal; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Cam chain guides; Cam chain tensioner; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
+| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Output shaft oil seal; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |
 | Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
 | Custom engine | Model says made, source says bought | Piston |

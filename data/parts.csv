@@ -51,7 +51,7 @@ clutch-steel,modified,"Clutch steel plates, set of 7","Clutch, gearbox and final
 clutch-spring,modified,Clutch spring,"Clutch, gearbox and final drive",renew,xv,AP9150194,aprilia-parts.nl,11.18,EUR,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i,,,6,documented,
 gearbox,modified,"Gearbox, complete","Clutch, gearbox and final drive",keep,xv,,,,,,,,,,1,assumed,"Kept whole. The RXV shafts AP9150256 (12 teeth) and AP9150311 are no longer available at aprilia-parts.nl (read 2026-12-23). Its input shaft gears are listed there, on backorder or available, at EUR 32.67 to 181.98 each"
 front-sprocket,modified,"Front sprocket, 15 teeth","Clutch, gearbox and final drive",renew,off-the-shelf,,,,,,,,,,1,assumed,"Standard size, kept by decision D-15. A 16-tooth sprocket was set aside: an SXV 550 owner reports no clearance to the swingarm. Genuine AP9100600 is the 16-tooth part and is no longer available at aprilia-parts.nl (read 2026-12-23)"
-rear-sprocket,modified,"Rear sprocket, 44 teeth","Clutch, gearbox and final drive",replace,off-the-shelf,,,,,,,,,,1,assumed,"Size chosen in decision D-15. AP9100932 is a 44-tooth ring listed for the Van den Bosch supermoto version (parts catalogue 2006-07); its fit on the RXV hub is not checked"
+rear-sprocket,modified,"Rear sprocket, 44 teeth","Clutch, gearbox and final drive",replace,off-the-shelf,,,,,,,,,,1,assumed,Size chosen in decision D-15. AP9100932 is a 44-tooth ring listed for the Van den Bosch supermoto version (parts catalogue 2006-07); its fit on the RXV hub is not checked
 throttle-body,modified,Throttle bodies and ECU,"Fuel, ignition and electrical",keep,xv,853519,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/throttle-body,,,1,assumed,The European 450 number. New map. The US number 855213 is offered at EUR 496.10
 spark-plug,modified,Spark plug,"Fuel, ignition and electrical",renew,off-the-shelf,NGK CR8EB,,,,,,,,,2,assumed,"Number from the service manual, reference data section 2. One per head assumed"
 crankcase-left,custom,"Crankcase, left half",Cases,,custom,,,,,,,,case_left.part,,,,
@@ -87,12 +87,24 @@ camshaft,custom,Camshaft,Valve gear,,custom,,,,,,,,camshaft.part,,,,
 rocker,custom,Exhaust rocker,Valve gear,,custom,,,,,,,,rocker.part,,,,
 rocker-pin,custom,Rocker pin,Valve gear,,custom,,,,,,,,rocker_pin.part,,,,
 cam-cap,custom,Cam cap and rocker post,Valve gear,,custom,,,,,,,,cam_cap.part,,,,
+decompressor-shaft,custom,Decompressor shaft,Valve gear,,custom,,,,,,,,decomp_shaft.part,,,,
+decompressor-lift-pin,custom,Decompressor lift pin,Valve gear,,custom,,,,,,,,decomp_lift_pin.part,,,,
+decompressor-weight,custom,Decompressor weight,Valve gear,,custom,,,,,,,,decomp_weight.part,,,,"Release speed calculated in model/checks/decompressor.py, not tested"
+decompressor-pin,custom,Decompressor pivot and stop pin,Valve gear,,custom,,,,,,,,decomp_pin.part,,,,
+decompressor-spring,custom,Decompressor spring,Valve gear,,off-the-shelf,,,,,,,,decomp_spring.part,,,,Or wound to order. The preload is a draft value
 timing-gear-crank,custom,Timing gear on the crank,Timing drive,,custom,,,,,,,,timing_gear.part,,,,Could be dropped if the original gear train is confirmed as starting at the primary pinion
 lay-gear,custom,Lay gear,Timing drive,,custom,,,,,,,,lay_gear.part,,,,
 lay-shaft,custom,Timing lay shaft,Timing drive,,custom,,,,,,,,lay_shaft.part,,,,
 lay-sprocket,custom,Lay shaft left sprocket and pump drive gear,Timing drive,,custom,,,,,,,,lay_sprocket_left.part,,,,
 cam-sprocket,custom,Cam sprocket,Timing drive,,custom,,,,,,,,cam_sprocket.part,,,,
 cam-chain,custom,Cam chain,Timing drive,,off-the-shelf,,,,,,,,cam_chain.part,,,,"Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5"
+chain-guide,custom,Cam chain guide,Timing drive,,custom,,,,,,,,chain_guide.part,,,,One on each chain's tight run. A trimmed guide from another engine might serve; none has been checked
+chain-blade,custom,Cam chain tensioner blade,Timing drive,,custom,,,,,,,,chain_blade.part,,,,One on each chain's slack run. A blade from another engine might serve; none has been checked
+chain-screw,custom,Shoulder screw for the chain guide and blade,Timing drive,,off-the-shelf,,,,,,,,chain_screw.part,,,,
+chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,chain_tensioner.part,,,,"Needs 16.9 mm of reach at the front and 18.7 mm at the rear with a new chain, and 12.7 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen"
+tensioner-plunger-front,custom,"Tensioner plunger, front",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=16.92,,,Part of the tensioner. Drawn on its own so that it can stand at two lengths
+tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=18.74,,,As the front
+tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensioner_screw.part,,,,
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
 lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,,,,
@@ -132,13 +144,20 @@ starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,
 starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
 starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_a.part,,,,Complete starter drive from one engine
 starter-idler-b,custom,Starter idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_b.part,,,,Complete starter drive from one engine
+sprag-cage,custom,One-way clutch sprag cage,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_cage.part,,,,"Track sizes recalled, not checked against a maker's table. Its torque rating has to be read there"
+sprag-ring,custom,One-way clutch ring,"Fuel, ignition and electrical",,custom,,,,,,,,sprag_ring.part,,,,From the donor if a complete starter drive is used
+sprag-screw,custom,One-way clutch screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_screw.part,,,,
+starter-gear-needles,custom,Needle cage for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,needle_cage.part,,,,
+starter-gear-washer,custom,Thrust washer for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,thrust_washer.part,,,,
+rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,rotor_nut.part,,,,The original's thread and size (documented)
+starter-idler-pin-a,custom,Starter double idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=16,,,
+starter-idler-pin-b,custom,Starter idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=5.5,,,
+starter-idler-clip,custom,Starter idler circlip,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,idler_clip.part,,,,
 cover-screws,custom,"Cover, cam cap and clutch spring screws",Cases,,off-the-shelf,,,,,,,,,,,,
 seal-set,custom,"Gaskets, O-rings and seals",Cases,,off-the-shelf,,,,,,,,,,,,"Includes the barrel spigot O-rings, the oil pump housing seal, the filter cap and the two gallery joints"
 mount-bolt,custom,Engine mount bolts with nuts,Cases,,xv,,,,,,,,,,2,documented,"Reuse the bike's. Sizes in the reference data, section 6"
 valve-guide,custom,Valve guide,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One per valve
 valve-seat,custom,Valve seat,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One per valve
-chain-guide,custom,Cam chain guides,Timing drive,,global-bin,,,,,,,,,,2,assumed,"Sets, one per chain"
-chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,,,2,assumed,One per chain
 selector-forks,custom,"Selector forks, shafts and detent","Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over"
 clutch-spring,custom,Clutch spring,"Clutch, gearbox and final drive",,global-bin,,,,,,,,,,6,assumed,The number follows the clutch chosen
 clutch-release,custom,Clutch release mechanism and hub nut,"Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over. Would change with a clutch from another engine"

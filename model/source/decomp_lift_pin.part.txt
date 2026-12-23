@@ -4,7 +4,7 @@ part "Decompressor lift pin" {
   color "#2f3237"
   made by turn then heat_treat then grind
   // why: slides in the exhaust lobe. The stud on the decompressor shaft runs in its cross slot, so the pin is pulled in as well as pushed out; a loose pin would be thrown out by the speed and hold the valves open
-  // why: stands 0.9 mm proud of the base circle when starting and 0.46 mm below it when running (calculated)
+  // why: stands 0.9 mm proud of the base circle when starting and 0.48 mm below it when running (calculated)
   // rough: the wear of pin and rocker pad is not worked out; the pin touches the rocker only while starting
   // Drawn as when starting, along +Y
   param proud: length = 0.9 in 0.4..1.2 "Height above the 14 mm base circle when starting"
