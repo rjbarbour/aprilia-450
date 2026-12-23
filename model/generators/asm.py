@@ -148,7 +148,7 @@ def cylinder(cy):
         s.use(v + '_valve', 'valve', head_d=25, length=77.8)
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
-        s.use(v + '_spring', 'valve_spring', seat=45, wire=3, coil_d=18.25, coils=3.25, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
+        s.use(v + '_spring', 'valve_spring', seat=45, wire=3, coil_d=17, coils=3.75, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
     s.use('cam', 'camshaft', hand=hand)
     s.a('  joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: %s deg)' % cam_at)
     for v in ('in_a', 'in_b'): s.a('  close %s_ride = rides(%s_bucket.axle, cam.rim_%s, radius: 3000)' % (v, v, v))

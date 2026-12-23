@@ -9,9 +9,10 @@ Run from the repository root:
     python3 tools/cam/cam_lift.py
 It reads tools/cam/inputs.json and the lobe width, bucket radius and rev ceiling
 from model/source/, and writes results.md, candidate-lift.csv and
-cam-lift-derivatives.png beside it. Needs NumPy and Matplotlib.
+cam-lift-derivatives.png beside it. Needs Matplotlib and
+what requirements.txt lists.
 
-The cam maths is in the library beside this folder, tools/camlobe. This script
+The cam maths is in the library camshaft-profile-designer, pinned in requirements.txt. This script
 holds what belongs to this engine: its inputs, the comparison and the report.
 
 Kinematics only: the valve gear is taken as rigid. Spring surge, bucket
@@ -24,13 +25,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from camshaft_profile_designer.errors import CamError
+from camshaft_profile_designer.lift import Side, duration_at, solve, three_arc
+from camshaft_profile_designer.loads import hertz_line
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "camlobe" / "src"))
-from camlobe.errors import CamError  # noqa: E402
-from camlobe.lift import Side, duration_at, solve, three_arc  # noqa: E402
-from camlobe.loads import hertz_line  # noqa: E402
-
 SOURCE = HERE.parents[1] / "model" / "source"
 NAMES = ["Lift", "Velocity", "Acceleration", "Jerk", "Snap", "Crackle", "Pop"]
 

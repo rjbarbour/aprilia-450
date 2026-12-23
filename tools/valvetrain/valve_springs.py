@@ -21,8 +21,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = ROOT / "model" / "source"
 sys.path.insert(0, str(HERE.parent / "cam"))
-import cam_lift  # noqa: E402  (puts the camlobe library on the path)
-from camlobe.loads import cam_speed, hertz_line  # noqa: E402
+import cam_lift  # noqa: E402
+from camshaft_profile_designer.loads import cam_speed, hertz_line  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "model" / "generators"))
 import camgeom  # noqa: E402
@@ -152,12 +152,17 @@ def spring_mass(d, D, coils):
     return math.pi * d * d / 4 * math.pi * D * coils * density("valve_spring")
 
 
+def spring_felt(d, D, n, v):
+    """The spring's mass as felt at the valve: a third of the working coils, which move in proportion, and all of the closed end on the retainer."""
+    return spring_mass(d, D, n) / 3 + spring_mass(d, D, v["dead_coils"] / 2)
+
+
 def judge(d, D, n, shut, height, travel, need, omega, mass, v):
     """One spring's figures. need is a list of (compression mm, deceleration mm/rad2) points."""
     G = v["shear_modulus"]
     k = G * d ** 4 / (8 * D ** 3 * n)
     full = shut + k * travel
-    moving = mass + spring_mass(d, D, n) / 3
+    moving = mass + spring_felt(d, D, n, v)
     x, a = need
     force = shut + k * x
     margin = float((force / (moving * a / 1000 * omega ** 2)).min())
@@ -185,7 +190,7 @@ def choose(floor, height, travel, need, omega, mass, v, bore_max):
                 if height - travel - (n + v["dead_coils"]) * d < v["coil_gap"]:
                     continue
                 k = v["shear_modulus"] * d ** 4 / (8 * D ** 3 * n)
-                moving = mass + spring_mass(d, D, n) / 3
+                moving = mass + spring_felt(d, D, n, v)
                 x, a = need
                 shut = max(floor, float((v["force_margin"] * moving * a / 1000 * omega ** 2 - k * x).max()))
                 shut = math.ceil(shut / 5) * 5
@@ -280,7 +285,7 @@ def main():
     names = list(dict.fromkeys([*m_in, *m_ex]))
     for n in names:
         L.append(f"| {n} | " + " | ".join(f"{1000 * m[n]:.1f}" if n in m else "–" for m in (m_in, m_ex)) + " |")
-    L.append(f"| A third of the spring | {1000 * (springs['inlet']['moving'] - sum(m_in.values())):.1f} | {1000 * (springs['exhaust']['moving'] - sum(m_ex.values())):.1f} |")
+    L.append(f"| Spring: a third of the working coils and one closed end | {1000 * (springs['inlet']['moving'] - sum(m_in.values())):.1f} | {1000 * (springs['exhaust']['moving'] - sum(m_ex.values())):.1f} |")
     L.append(f"| **Total** | **{1000 * springs['inlet']['moving']:.0f}** | **{1000 * springs['exhaust']['moving']:.0f}** |")
     L += ["", f"`tools/cam/inputs.json` uses {1000 * cam['moving_mass_kg']:.0f} g for the inlet. The whole rocker is {1000 * rocker:.0f} g as drawn.", "",
           "## Springs", "",

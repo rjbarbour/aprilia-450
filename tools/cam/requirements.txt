@@ -1,0 +1,3 @@
+# The cam library, https://github.com/rjbarbour/camshaft-profile-designer, pinned to one commit (version 0.1.0).
+# To move to a later version, change the commit here, run tools/checks.sh and commit any result that changes with it.
+camshaft-profile-designer @ https://github.com/rjbarbour/camshaft-profile-designer/archive/c0cd747f17481c33d98ab2f43c9dadbb678fe7dc.zip

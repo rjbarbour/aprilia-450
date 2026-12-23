@@ -7,7 +7,7 @@ part "Spring retainer and collets" {
   param seat: length = 47 in 40..55 "Spring seat above the valve face"
   param installed: length = 28 in 24..34 "Installed height"
   // why: a flat seat at the installed height for the spring to bear on, and a boss inside it to hold it central. It was a cone, which the spring would have met below that height
-  sketch half on xz { profile = polygon([[2.52, seat + installed - 3], [6.8, seat + installed - 3], [6.8, seat + installed], [10.8, seat + installed], [10.8, seat + installed + 2.5], [2.52, seat + installed + 2.5]]) }
+  sketch half on xz { profile = polygon([[2.52, seat + installed - 3], [6.6, seat + installed - 3], [6.6, seat + installed], [10.8, seat + installed], [10.8, seat + installed + 2.5], [2.52, seat + installed + 2.5]]) }
   retainer = revolve(half, axis: y)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
