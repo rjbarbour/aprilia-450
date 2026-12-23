@@ -36,6 +36,8 @@ def value(entry, name):
         raise SystemExit(f"inputs.json: '{name}' is missing or carries no evidence status")
     if "from" in entry:
         text = (ROOT / entry["from"]).read_text()
+        if "key" in entry:      # an entry in another tool's inputs file, with its own evidence status
+            return value(json.loads(text).get(entry["key"]), name)
         m = re.search(rf"^\s*param {entry['param']}: \w+ = ([\d.]+)", text, re.M)
         if not m:
             raise SystemExit(f"inputs.json: '{name}' not found as param {entry['param']} in {entry['from']}")
@@ -46,23 +48,26 @@ def value(entry, name):
 
 
 def drawn_lobe(kind):
-    """Lift in mm against cam degrees from the nose, for the three-arc lobe in the model source."""
+    """Valve lift in mm against cam degrees from full lift, less the valve clearance, for the lobe in the model source.
+
+    The lift curve is the one model/generators/camlobes.py wrote beside the outline it drew. The outline in the part file is
+    compared with it, so a camshaft changed without the generator stops the script instead of giving the old lift."""
     cam = (ROOT / "model/source/camshaft.part.txt").read_text()
+    curve = json.loads((ROOT / "model/generators/camlobes.json").read_text())[kind]
     shape = re.search(rf"let {kind}_shape = (.*)", cam).group(1)
-    pts = [tuple(map(float, m)) for m in re.findall(r"\[(-?[\d.]+), (-?[\d.]+)\]", shape)]
-    flank_r, nose_r = [float(r) for r in re.findall(r"radius: ([\d.]+)", shape)][:2]
-    base = math.hypot(*pts[0])
-    nose_c = pts[1][0] - math.sqrt(nose_r ** 2 - pts[1][1] ** 2)
-    flank_c = [-pts[0][0] / base * (flank_r - base), -pts[0][1] / base * (flank_r - base)]
-    start = -math.degrees(math.atan2(-pts[0][1], pts[0][0]))
-    join = -math.degrees(math.atan2(-pts[1][1], pts[1][0] - nose_c))
-    a = np.arange(-90, 90.01, 0.05)
-    r, neg = np.radians(-np.abs(a)), -np.abs(a)
-    flank = flank_c[0] * np.cos(r) + flank_c[1] * np.sin(r) + flank_r - base
-    nose = nose_c * np.cos(r) + nose_r - base
-    lift = np.where(neg >= join, nose, np.where(neg >= start, flank, 0.0))
+    if "spline(" not in shape:
+        raise SystemExit(f"camshaft.part.txt: the {kind} lobe is not the spline outline that camlobes.py writes")
+    drawn = np.array([tuple(map(float, m)) for m in re.findall(r"\[(-?[\d.]+), (-?[\d.]+)\]", shape)])
+    drawn = np.delete(drawn, 2, axis=0)      # the third point is the far side of the base circle
+    meant = np.array(curve["outline"])
+    gap = np.sqrt(((drawn[:, None] - meant[None]) ** 2).sum(2)).min(1).max()
+    if gap > 0.02:
+        raise SystemExit(f"camshaft.part.txt: the {kind} lobe is {gap:.2f} mm off the one in camlobes.json; rerun model/generators/camlobes.py")
+    angle, lift = ("theta_deg", "lift_curve") if kind == "inlet" else ("alpha_deg", "valve_lift_curve")
+    shared = json.loads((HERE / "inputs.json").read_text())["shared"]
+    clearance = value(shared[f"{kind}_clearance"], f"{kind}_clearance")
     centre = float(re.search(r"param centre: angle = ([\d.]+)", cam).group(1))
-    return a, np.maximum(lift, 0.0), centre
+    return np.array(curve[angle]), np.maximum(np.array(curve[lift]) - clearance, 0.0), centre
 
 
 def lift_tables(cam, grid):

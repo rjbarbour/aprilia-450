@@ -10,6 +10,7 @@
 GitHub Issues on `rjbarbour/aprilia-450` is the sole live delivery work tracker, by the owner's decision of 2026-12-22 (decision D-08). This is an explicit exception to the Backlog.md CLI default. Work items are issues, identified as `#N`.
 
 - Status: the labels `status: shaping`, `status: ready`, `status: in progress` and `status: review` hold the status of an open issue; exactly one applies. A closed issue is Done. Milestones A to D hold the horizons. The GitHub Project at https://github.com/users/rjbarbour/projects/2 is a view of these issues; it does not own status unless decision D-08 is revised.
+- Two lists, one tracker. An issue that would still matter if the engine were a different one carries `area: tooling` ([open tooling issues](https://github.com/rjbarbour/aprilia-450/issues?q=is%3Aissue+is%3Aopen+label%3A%22area%3A+tooling%22)). Every other issue is engine work ([open engine issues](https://github.com/rjbarbour/aprilia-450/issues?q=is%3Aissue+is%3Aopen+-label%3A%22area%3A+tooling%22)) and carries `engine: modified original`, `engine: custom` or both. When engine work needs a new tool feature, give the feature its own tooling issue and link the two.
 - Each issue records outcome, scope and exclusions, acceptance criteria, and a coordination line: branch, blocker, next action.
 - Repository pattern: Pattern RP-L1 — design repository (documents, model source and tools; no deployable artefact).
 - Primary `main` checkout: read-only during ordinary work.
