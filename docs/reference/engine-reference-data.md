@@ -24,9 +24,8 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Displacement | 449 cm³ | 553 cm³ |
 | Compression ratio | 13 : 1 ± 0.5 | 12.5 : 1 ± 0.5 |
 | Throttle body | 38 mm | 40 mm |
-| Piston pin bore (limit) | 16.02 mm | 17.02 mm |
 
-Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm; spark plug NGK CR8EB; generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
+Wear limits, including the piston pin bore, are in section 9. Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm; spark plug NGK CR8EB; generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
 
 Valve timing: SXV intake opens 18° BTDC, closes 48° ABDC; exhaust opens 49° BBDC, closes 15° ATDC. RXV intake opens 18° BTDC, closes 30° ABDC; exhaust opens 31° BBDC, closes 19° ATDC. Valve clearance: intake 0.07–0.12 mm, exhaust 0.17–0.22 mm.
 
@@ -50,7 +49,7 @@ Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 
 
 1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right).
 2. Cylinders: separate barrels seated in the crankcase and sealed by O-rings. The barrels must be lifted 20–30 mm before the cases can be split. The gudgeon pin is fitted and removed through a plugged hole in the crankcase (plug M30 × 2).
-3. Crankshaft: one piece, plain main bearings in half-shells. Main journal 37.984–38.000 mm in a 41.000–41.016 mm housing. Crankpin 34.984–35.000 mm; connecting-rod big end bore 38.000–38.025 mm. Bearings are selected by class marks.
+3. Crankshaft: one piece, plain main bearings in half-shells. Journals, crankpins and their housings are graded by class marks, which select the shells; the sizes are in section 10.
 4. Connecting rods: split big end, cap screws M8 × 1, tightened to torque plus angle (48–50°).
 5. Piston: one compression ring and one oil control ring.
 6. Valve train: inlet valves on buckets (26 mm), exhaust valves through a rocker on a shaft (12 mm). Camshaft on a ball bearing at the timing side. A decompression mechanism is carried on the camshaft.
@@ -203,7 +202,7 @@ Needle cages: clutch housing 28 × 33 × 13 (two); clutch release 12 × 16 × 10
 
 The water pump seals and the clutch-side cover changed during production. The later parts start at engine number 1460 on the RXV 450, 1502 on the SXV 450, 1101 on the RXV 550 and 1130 on the SXV 550 (documented). One rebuilder measured different sizes from the listed ones on two seals (reported, thread [t-315923](https://www.apriliaforum.com/forums/archive/index.php/t-315923.html)), so measure the old seal before ordering.
 
-Other printed sizes: flywheel key 3 × 4.8; primary pinion key 4 × 6.5; primary pinion nut M18 × 1.25; crank thrust washers (the catalogue says "fifth wheel"; their use is inferred) 44 × 53 × 2 and 36 × 50 × 1.4; head bolts M10 × 58.5; valve stem seal for a 5 mm stem; valve shims 1.40 to 2.30 mm in steps of 0.05; decompressor pieces 5.70 to 5.90; gear bushes 25 × 28 × 9.9; fork shafts 72.5 and 93 long. Gear teeth: pump gear 12, pump idler 22; starter train 21 and 53 on early engines, 9/55, 22 and 52 in the 2008 catalogue.
+Other printed sizes: flywheel key 3 × 4.8; primary pinion key 4 × 6.5; crank thrust washers (the catalogue says "fifth wheel"; their use is inferred) 44 × 53 × 2 and 36 × 50 × 1.4; head bolts 58.5 long; valve stem seal for a 5 mm stem; valve shims 1.40 to 2.30 mm in steps of 0.05; decompressor pieces 5.70 to 5.90; gear bushes 25 × 28 × 9.9; fork shafts 72.5 and 93 long. Gear teeth: pump gear 12, pump idler 22; starter train 21 and 53 on early engines, 9/55, 22 and 52 in the 2008 catalogue.
 
 ## 12. Substitutes reported by owners
 
