@@ -21,7 +21,8 @@ for k in range(4):
 import json
 csv = np.loadtxt('/home/claude/aprilia-450/tools/cam/candidate-lift.csv', delimiter=',', skiprows=1); ex = json.load(open('/home/claude/gen/camlobes.json'))['exhaust']
 centre = float(re.search(r'param centre: angle = ([\d.]+)', open(root + '/camshaft.part.txt').read()).group(1))
-CAM = {'front': (1, 0.5, -24.95), 'rear': (-1, -0.5, 166.45)}          # hand, cam turns per crank turn, cam angle at crank 0: as gen/asm.py
+sys.path.insert(0, '/home/claude/gen'); import camgeom
+CAM = camgeom.CAM          # hand, cam turns per crank turn, cam angle at crank 0: defined once in gen/camgeom.py
 def want(n, a):
     hand, ratio, at = CAM[n.split('.')[0]]; beta = at + ratio * a
     if '.in_' in n: al = (beta - hand * centre + 180) % 360 - 180; return float(np.interp(abs(al), csv[:, 0], csv[:, 1], right=0))

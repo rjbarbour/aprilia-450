@@ -109,7 +109,9 @@ t.use('front_chain', 'cam_chain'); t.fix('front_chain_on', 'chain_front', 'front
 t.use('rear_chain', 'cam_chain'); t.fix('rear_chain_on', 'chain_rear', 'rear_chain.base')
 
 # ---------------------------------------------------------------- cylinders, each in its own axes: origin on the case deck, Z up the bore
-CAM = {'front': (1, 0.5, -24.95), 'rear': (-1, -0.5, 166.45)}
+sys.path.insert(0, '/home/claude/gen'); import camgeom
+CAM = camgeom.CAM                    # each camshaft's hand, turns per crank turn and angle at crank 0, defined once in gen/camgeom.py
+PER_TURN = camgeom.PER_TURN          # mm of exhaust valve travel per turn of the rocker, defined once in gen/camgeom.py
 def _rocker_at(cy):
     # Where the exhaust rocker stands with the crank at its starting angle. The valves are geared to the rocker from this pose, so it
     # must be the swing that the exhaust lobe really gives there, or the valves sit off their seats all the way round.
@@ -119,7 +121,7 @@ def _rocker_at(cy):
     centre = float(re.search(r'param centre: angle = ([\d.]+)', open(P + 'camshaft.part.txt').read()).group(1))
     hand, ratio, cam_at = CAM[cy]; a = (cam_at + hand * centre + 180) % 360 - 180          # cam angle from full exhaust lift
     lift = float(np.interp(abs(a), c['alpha_deg'], c['valve_lift_curve'], right=0))
-    return round(-lift * 360 / 255, 3) + 0.0                                          # the + 0.0 turns a minus zero into zero
+    return round(-lift * 360 / PER_TURN, 3) + 0.0                                          # the + 0.0 turns a minus zero into zero
 ROCK = {cy: _rocker_at(cy) for cy in ('front', 'rear')}
 INJ = {'front': (20, 1), 'rear': (20, 1)}   # injector boss angle about the bore, and connector side
 def cylinder(cy):
@@ -144,7 +146,7 @@ def cylinder(cy):
     s.a('  joint rocker_swing = revolute(head.rocker_axis, rocker.pivot, same_way: true, free: true, limit: -14..2 deg, at: %s deg)' % ROCK[cy])
     for v in ('ex_a', 'ex_b'):
         s.use(v + '_valve', 'valve', head_d=25, length=77.8)
-        s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: 255, limit: -9..1, at: %s)' % (v, v, v, round(ROCK[cy] * 255 / 360, 3)))
+        s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
         s.use(v + '_spring', 'valve_spring', seat=45); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
     s.use('cam', 'camshaft', hand=hand)
