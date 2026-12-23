@@ -52,6 +52,7 @@ See [`INTENT.md`](INTENT.md).
 | `writing-style-primer`, `writing-style-critique`, `write-research-note` | Skills implementing the above | Drafting or reviewing prose | When the Notion page is already loaded and current wording matters | `rjbarbour/skills` |
 | Standard: AXON Project Control-Plane Artefact Model | Artefact roles and profiles | Adding, moving or retiring an entry-point file | Ordinary task work | Notion page `3c3a4c502b17815081d0d6276b08c635` |
 | SOP: Tracked Work and Git Change Integration | Branch, commit, pull request and closeout rules | Any change beyond direct tracker administration | Read-only questions | Notion page `3b5a4c502b17815ea525d3c91dc65cf0` |
+| GH-01: GitHub Credential Identifier Selection and PAT Use | Which GitHub credential to use, and how | Before the first authenticated GitHub or remote Git operation on the owner's computer | In a Claude cloud session | Notion page `3baa4c502b1781c4a645c975b0393dd5` |
 | 3D Builds design instructions | How the CAD model is built, checked and saved | Any change to the model | Document-only work | Supplied by the claude.ai design when opened |
 
 ## Tier 3 factual manifest
