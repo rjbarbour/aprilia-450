@@ -22,6 +22,7 @@ run python3 -m unittest discover -s tools/camlobe/tests
 run python3 -m unittest discover -s tools/bom
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
+run python3 -m unittest discover -s model/checks
 run python3 tools/interface/check_interface.py
 run python3 tools/bom/bom.py --check
 run python3 tools/requirements/matrix.py --check
