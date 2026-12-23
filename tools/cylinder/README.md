@@ -28,6 +28,7 @@ It takes about 20 seconds. `--check` runs the numerical checks only. The script 
 - One zone of gas per cylinder, fed from a port behind a throttle. Iso-octane and air burn to their equilibrium products (Cantera's property data).
 - A prescribed burn curve, for a fast, a middle and a slow burn, plus a fast burn timed too early.
 - Wall heat from Woschni's correlation and friction from a Chen-Flynn formula, both with recalled constants.
+- The custom engine's valve lift is the curve `model/generators/camlobes.py` wrote in `camlobes.json`, less the valve clearance. The script compares the outline in `camshaft.part.txt` with it and stops if they differ.
 - The original's cam lift curves are not held. The model's lobe is stretched to the documented opening and closing angles, which are taken at 1 mm lift.
 
 ## The inlet pressure set

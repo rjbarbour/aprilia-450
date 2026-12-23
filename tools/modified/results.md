@@ -6,12 +6,12 @@ Written by `modified.py`; do not edit by hand. Every figure is calculated from t
 
 | Limiter, rpm | Mean piston speed, m/s | Inertia load against 11,500 rpm | Pull on the crankpin at overlap dead centre, kN | Power there, hp |
 |---|---|---|---|---|
-| 9,000 | 14.8 | 61% | 20.0 | 37 to 54 |
-| 9,500 | 15.7 | 68% | 22.3 | 38 to 55 |
-| 10,000 | 16.5 | 76% | 24.7 | 39 to 55 |
-| 10,500 | 17.3 | 83% | 27.2 | 40 to 55 |
-| 11,000 | 18.1 | 91% | 29.9 | 41 to 55 |
-| 11,500 | 19.0 | 100% | 32.7 | 41 to 55 |
+| 9,000 | 14.8 | 61% | 20.0 | 35 to 53 |
+| 9,500 | 15.7 | 68% | 22.3 | 36 to 54 |
+| 10,000 | 16.5 | 76% | 24.7 | 37 to 55 |
+| 10,500 | 17.3 | 83% | 27.2 | 38 to 55 |
+| 11,000 | 18.1 | 91% | 29.9 | 39 to 55 |
+| 11,500 | 19.0 | 100% | 32.7 | 39 to 55 |
 
 Power at 10,000 rpm if the engine only held the torque of its claimed peak (55 hp at 11,000 rpm): 50 hp. The low end of the range has no pipe tuning in it; the high end matches the claim. No dyno curve of an RXV 450 is held.
 
@@ -19,11 +19,11 @@ Firing loads, full throttle, raised inlet, average cycle:
 
 | rpm | Peak pressure at 13:1, MPa | Rod bearing, kN | Peak pressure at 12:1, MPa | Rod bearing, kN |
 |---|---|---|---|---|
-| 3,000 | 8.4 | 35.6 | 7.9 | 33.2 |
-| 5,000 | 8.6 | 32.5 | 8.0 | 30.0 |
-| 7,600 | 8.4 | 24.4 | 7.9 | 21.9 |
-| 10,000 | 8.0 | 24.6 | 7.4 | 24.6 |
-| 11,500 | 7.5 | 32.6 | 7.0 | 32.6 |
+| 3,000 | 8.5 | 36.0 | 8.0 | 33.7 |
+| 5,000 | 8.6 | 32.9 | 8.1 | 30.5 |
+| 7,600 | 8.5 | 24.6 | 7.9 | 22.1 |
+| 10,000 | 8.0 | 24.6 | 7.5 | 24.6 |
+| 11,500 | 7.6 | 32.6 | 7.0 | 32.6 |
 
 A lower limiter cuts the inertia load only. The largest rod bearing load comes from firing at low speed and full throttle, and the limiter does not change it.
 
@@ -34,8 +34,8 @@ A lower limiter cuts the inertia load only. The largest rod bearing load comes f
 | Clearance volume at 13:1 | 18.71 cm³ a cylinder |
 | Extra volume for 12:1 | 1.70 cm³ a cylinder |
 | Same change as a drop in crown height over the whole bore | 0.38 mm |
-| Peak pressure at 10,000 rpm, raised inlet | 7.95 to 7.41 MPa (-7%) |
-| Power at 10,000 rpm, raised inlet | 55.1 to 54.0 hp |
+| Peak pressure at 10,000 rpm, raised inlet | 8.02 to 7.48 MPa (-7%) |
+| Power at 10,000 rpm, raised inlet | 55.0 to 53.9 hp |
 | If a thicker gasket gave the drop instead: delay of the camshafts | about 1.0° at the cam, 1.9° at the crank |
 | Reciprocating load at 10,000 rpm with a piston 15% heavier, against the original at 11,500 | 83% |
 | Piston mass that would bring the load at 10,000 rpm back to the original's at 11,500 | 1.50 times the original |
@@ -73,19 +73,19 @@ To keep the standard slow speed in first gear with 15/44, the engine would have 
 
 ## Flywheel
 
-Criterion: the energy taken from and given back to the crank within one idle cycle, 37 J at 1,900 rpm with no load, should be no larger a share of the stored energy than it is now. The inertia has to rise as the idle speed falls, by one over speed squared. The custom model's crank, rotor and gears (0.00475 kg m²) stand in for the original's.
+Criterion: the energy taken from and given back to the crank within one idle cycle, 39 J at 1,900 rpm with no load, should be no larger a share of the stored energy than it is now. The inertia has to rise as the idle speed falls, by one over speed squared. The custom model's crank, rotor and gears (0.00475 kg m²) stand in for the original's.
 
 | Ring at 55 mm radius | Added inertia, kg m² | Change | Idle with the same steadiness, rpm | Peak torque through the rotor's taper, N m |
 |---|---|---|---|---|
-| 0 g | 0.00000 | +0% | 1,900 | 198 |
-| 250 g | 0.00076 | +16% | 1,765 | 236 |
-| 500 g | 0.00151 | +32% | 1,655 | 264 |
-| 750 g | 0.00227 | +48% | 1,563 | 287 |
-| 1000 g | 0.00302 | +64% | 1,485 | 305 |
+| 0 g | 0.00000 | +0% | 1,900 | 200 |
+| 250 g | 0.00076 | +16% | 1,765 | 238 |
+| 500 g | 0.00151 | +32% | 1,655 | 267 |
+| 750 g | 0.00227 | +48% | 1,563 | 290 |
+| 1000 g | 0.00302 | +64% | 1,485 | 308 |
 
 The idle that offsets the taller gearing (1,742 rpm) needs 0.00090 kg m² more, a ring of 299 g at that radius. An idle of 1,400 rpm needs 1,323 g.
 
-The taper can pass about 158 to 237 N m at the documented 98 N m on the nut, if the taper is as assumed. The peak crank torque used is 473 N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.
+The taper can pass about 158 to 237 N m at the documented 98 N m on the nut, if the taper is as assumed. The peak crank torque used is 478 N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.
 
 ## Oil
 

@@ -1,0 +1,46 @@
+Bearing wall stress check: set-up and solver logs
+
+Mesh: Gmsh, second-order tetrahedra, largest element 14 mm, 5 mm within 58 mm of the crank axis and 70 mm of the centre plane, at least 10 divisions per turn on curved faces, smallest 1 mm. Both halves bonded at the joint.
+Load cases: 10 kN on each main bearing in y and z, and 10 kN of gas load on each cylinder, solved separately and combined.
+Bearing tilt: 8 MPa (assumed) on a 76 mm bore, 36.3 kN, one cylinder at a time.
+Fatigue: surface points 33 to 52 mm from the crank axis and 34.5 to 65.6 mm from the centre plane; 300 plane directions; tensile strength 234 MPa, fatigue strength 52.5 MPa.
+
+== before: case halves of version 1798035818-2c2f
+
+    5s max midside offset 11.072411156814617
+    9s nodes 711920 tets 409343 min detJ -5604.177423259159 neg 192 vol 3279937.431115198
+   15s straightening passes 2 worst ratio 0.16570686199546514 vol 3286042.6707779244
+   26s K blocks 17604134
+   27s surface tris 166412
+   36s coarse dof 329034
+  149s mainLy iters 121 max disp mm 0.0459 pin reactions N [-0. -0.  0. -0. -0.  0.]
+mainLy
+  253s mainLz iters 127 max disp mm 0.0561 pin reactions N [-0. -0.  0. -0. -0.  0.]
+mainLz
+  336s mainRy iters 109 max disp mm 0.0464 pin reactions N [-0. -0.  0. -0.  0.  0.]
+mainRy
+  438s mainRz iters 120 max disp mm 0.0515 pin reactions N [-0.  0.  0.  0.  0. -0.]
+mainRz
+  540s gas_front iters 113 max disp mm 0.01 pin reactions N [-0. -0.  0.  0.  0.  0.]
+  660s gas_rear iters 122 max disp mm 0.0124 pin reactions N [0. 0. 0. 0. 0. 0.]
+  662s done
+
+== after: case halves of version 1798042259-4cfb
+
+    9s max midside offset 11.072411156814617
+   14s nodes 966775 tets 565581 min detJ -5790.804977451924 neg 241 vol 3342819.7053505457
+   21s straightening passes 2 worst ratio 0.18429489642571723 vol 3349111.474882987
+   39s K blocks 24129079
+   41s surface tris 213034
+   53s coarse dof 441990
+  200s mainLy iters 122 max disp mm 0.0111 pin reactions N [ 0.  0. -0. -0.  0. -0.]
+mainLy
+  363s mainLz iters 126 max disp mm 0.0132 pin reactions N [-0.  0. -0. -0.  0. -0.]
+mainLz
+  521s mainRy iters 118 max disp mm 0.0121 pin reactions N [ 0. -0.  0. -0.  0. -0.]
+mainRy
+  668s mainRz iters 116 max disp mm 0.0192 pin reactions N [-0. -0. -0.  0. -0. -0.]
+mainRz
+  822s gas_front iters 120 max disp mm 0.0088 pin reactions N [-0. -0.  0. -0.  0. -0.]
+  966s gas_rear iters 120 max disp mm 0.0099 pin reactions N [ 0. -0.  0. -0.  0.  0.]
+  969s done

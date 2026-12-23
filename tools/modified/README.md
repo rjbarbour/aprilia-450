@@ -13,8 +13,6 @@ python3 tools/modified/modified.py
 
 `--pressures` first runs `tools/cylinder` again, and then needs what that tool needs.
 
-The committed `pressures.npz` and `performance.csv` were made with `model/source/camshaft.part.txt` as it was before pull request #68. The cylinder model takes its lift curve from that file, and on 2026-12-23 it could not read the file's newer outline. At 13:1 the results match those in `tools/cylinder/results.md`. Run `--pressures` again once the cylinder model reads the newer lobe.
-
 ## Files
 
 | File | What it is |
