@@ -1,7 +1,7 @@
 active: true
 derived: false
 gap: |
-  A heat balance at 70 mph: heat from the engine against what the radiators and oil can carry (#60). A gearing choice (#8, #75).
+  The capacity of the original radiators, and where the oil's heat goes: both need a measurement on a running original engine (#24). A gearing choice (#8, #75).
 header: |
   Holds 70 mph with power in reserve
 level: 1.4
