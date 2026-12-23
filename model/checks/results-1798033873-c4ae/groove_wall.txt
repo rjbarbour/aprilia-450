@@ -1,0 +1,2 @@
+case_left: 5040 points probed 0.5 to 4.5 mm behind the groove; in metal before 2142, after 2142; in metal before and not after: 0
+case_right: 5040 points probed 0.5 to 4.5 mm behind the groove; in metal before 2313, after 2313; in metal before and not after: 0

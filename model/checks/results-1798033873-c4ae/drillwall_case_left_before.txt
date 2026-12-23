@@ -1,0 +1,50 @@
+main_bore        d 41    L  36.0  ring points in air  100 of  576
+      air from 0.5 to 4.5 along it, 80 points, about [32, -0, -0]
+      air from 11.5 to 14.5 along it, 4 points, about [43, -16, -16]
+      air from 35.5 to 35.5 along it, 16 points, about [66, -0, -0]
+lay_bore         d 13    L  67.0  ring points in air   32 of 1072
+      air from 0.5 to 0.5 along it, 16 points, about [-0, -16, 77]
+      air from 66.5 to 66.5 along it, 16 points, about [66, -16, 77]
+lay_bearing_seat d 21    L   9.5  ring points in air    0 of  144
+lay_circlip_groove d 22    L   1.1  ring points in air    0 of   16
+mainshaft_bore   d 40    L  15.0  ring points in air   16 of  240
+      air from 0.5 to 0.5 along it, 16 points, about [38, 96, 14]
+output_bore      d 52    L  16.0  ring points in air   16 of  256
+      air from 0.5 to 0.5 along it, 16 points, about [54, 150, 31]
+output_pass      d 30    L  44.0  ring points in air  656 of  704
+      air from 0.5 to 32.5 along it, 528 points, about [54, 150, 31]
+      air from 36.5 to 43.5 along it, 128 points, about [77, 150, 31]
+seal_bore        d 40    L   8.0  ring points in air   16 of  128
+      air from 7.5 to 7.5 along it, 16 points, about [80, 150, 31]
+shifter_bore     d 13    L  24.0  ring points in air   30 of  384
+      air from 0.5 to 0.5 along it, 14 points, about [38, 189, -33]
+      air from 23.5 to 23.5 along it, 16 points, about [60, 190, -33]
+starter_bore     d 27    L   7.0  ring points in air   32 of  112
+      air from 0.5 to 0.5 along it, 16 points, about [60, -121, -34]
+      air from 6.5 to 6.5 along it, 16 points, about [66, -121, -34]
+pivot_bore       d 17.2  L  62.0  ring points in air  112 of  992
+      air from 0.5 to 0.5 along it, 16 points, about [-0, 212, 36]
+      air from 56.5 to 61.5 along it, 96 points, about [58, 211, 35]
+rear_bore        d 10.6  L  62.0  ring points in air  480 of  992
+      air from 0.5 to 0.5 along it, 16 points, about [-0, 185, -79]
+      air from 33.5 to 61.5 along it, 464 points, about [46, 185, -79]
+top_bore         d 10.6  L  13.0  ring points in air   32 of  208
+      air from 0.5 to 0.5 along it, 16 points, about [68, -32, 174]
+      air from 12.5 to 12.5 along it, 16 points, about [80, -32, 174]
+filter_bore      d 32    L  31.0  ring points in air   16 of  496
+      air from 30.5 to 30.5 along it, 16 points, about [39, -90, -81]
+filter_mouth     d 34.6  L  11.0  ring points in air   16 of  176
+      air from 10.5 to 10.5 along it, 16 points, about [39, -90, -81]
+gallery          d 8     L  45.0  ring points in air   35 of  720
+      air from 0.5 to 0.5 along it, 16 points, about [-0, -62, -55]
+      air from 38.5 to 42.5 along it, 19 points, about [40, -62, -55]
+dirty_gallery    d 6     L  43.0  ring points in air   32 of  688
+      air from 0.5 to 0.5 along it, 16 points, about [-0, -55, -63]
+      air from 37.5 to 42.5 along it, 16 points, about [39, -58, -66]
+main_feed        d 5     L  95.3  ring points in air  415 of 1520
+      air from 0.5 to 0.5 along it, 16 points, about [39, -71, -63]
+      air from 8.5 to 15.5 along it, 79 points, about [40, -62, -55]
+      air from 75.5 to 94.5 along it, 320 points, about [44, -8, -7]
+filter_inlet     d 6     L   8.1  ring points in air   20 of  128
+      air from 0.5 to 0.5 along it, 13 points, about [39, -60, -69]
+      air from 5.5 to 7.5 along it, 7 points, about [35, -56, -64]

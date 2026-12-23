@@ -1,0 +1,8 @@
+case_left: lumps deeper than 4.0 mm below the surface (walls over 8 mm), 1.5 cc or more. Total in these 342 cc
+  207.5 cc  x     6..   61  y  -118..   94  z   -76..  122  deepest 13.2 mm at [49, 22, -66]
+   70.6 cc  x     6..   54  y   187..  222  z   -46..   74  deepest 12.7 mm at [41, 209, -6]
+   36.7 cc  x     6..   54  y   147..  204  z   -96..  -53  deepest 15.2 mm at [16, 164, -76]
+   14.8 cc  x    59..   74  y   117..  184  z    -3..   64  deepest  6.6 mm at [71, 174, 9]
+    7.5 cc  x     6..   61  y   104..  124  z    59..   79  deepest  7.0 mm at [9, 112, 69]
+    2.8 cc  x     6..   54  y   159..  174  z    79..   82  deepest  6.2 mm at [6, 169, 82]
+    2.5 cc  x    56..   59  y    74..   97  z    -3..   37  deepest  6.2 mm at [59, 77, 14]
