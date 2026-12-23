@@ -242,7 +242,7 @@ A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shoppin
 
 **Flywheel key.** The original's size is in section 11; a 3 × 5 mm Woodruff key is reported to fit (thread [t-340037](https://www.apriliaforum.com/forums/archive/index.php/t-340037.html)).
 
-**Valves.** Titanium, with the inlet and exhaust stems the same diameter (reported, thread [t-337332](https://www.apriliaforum.com/forums/archive/index.php/t-337332.html)). Members discuss cutting down Honda CRF250 valves with new seats. No head diameter, valve length or lift was found.
+**Valves.** Titanium, with the inlet and exhaust stems the same diameter (reported, thread [t-337332](https://www.apriliaforum.com/forums/archive/index.php/t-337332.html)). Members discuss cutting down Honda CRF250 valves with new seats. No published head diameter, valve length or lift was found; estimates are in [`donor-parts.md`](donor-parts.md), section 1.
 
 ## 13. Three-dimensional models found
 
@@ -255,8 +255,10 @@ A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shoppin
 | 3D Warehouse, SXV 450 engine, 2008 | SketchUp model named in [FSAE.com thread 11233](https://fsae.com/forums/archive/index.php/t-11233.html) | Not opened; accuracy unknown |
 | [Exhaust blanking plate for Aprilia XV engines](https://stlfinder.com/model/exhaust-blanking-plate-for-aprilia-xv-engines-D9ZSLNTE/2115818), on Thingiverse | Gives the exhaust flange: boss about 38 mm across and 9 mm long, two 7 mm holes 50 mm apart. Reported in the model's description, as copied on the linked index page, which does not name the author; not measured here | Thingiverse page not opened |
 
-No model or drawing of an internal part was found: no piston, rod, crank, valve, cam, head or gearbox.
+No model or dimensioned drawing of an internal part was found: no piston, rod, crank, valve, cam, head or gearbox. A second search, with models of bought parts and of other engines, is in [`donor-parts.md`](donor-parts.md), section 6.
 
 ## 14. Searched for and not found
+
+This is the result of the first search. A second one found the 550's rod length, estimates for the 450's rod and valves, and pistons from other engines with the same bore and pin: see [`donor-parts.md`](donor-parts.md).
 
 Web searches on 2026-12-23 gave no source for: a ready-made 450 piston ([Wossner's 2014 motorcycle catalogue](https://www.lasleeve.com/downloads/Wossner-Motorcycle-catalog-2014.pdf) lists no SXV or RXV; [T12 Tech's Wossner set](https://t12tech.com/products/aprilia%20sxv) is for the 550); piston crown height and mass; rod length and mass; crank mass and taper; valve head diameters, lengths and lift; valve spring rate and fitted length; head gasket thickness; clutch plate diameters; cam chain pitch and links for the 450; oil pump flow; any toleranced drawing; or any Aprilia patent or technical paper on this engine. Magazine figures on the whole engine were found: 71.4 lb (32.4 kg) and "over 13,000 rpm" for the SXV 4.5 (documented, [motorcycle.com launch report](https://www.motorcycle.com/manufacturer/aprilia/aprilia-sxv-and-rxv-new-model-introduction-14880.html)). Several forum and shop pages failed to load, so coverage is not complete. The 2009 RXV workshop manual, 206 pages, is on [Scribd](https://www.scribd.com/document/62596599/MSS-RXV-450-550-MY09-English-45325-75-100810153921), but only its cover text can be read without signing in.
