@@ -1,0 +1,4 @@
+ne8/u.npz front left tilt 1.7 um in plane, 1.0 sideways over 24 mm
+ne8/u.npz front right tilt 4.6 um in plane, 1.5 sideways over 24 mm
+ne8/u.npz rear left tilt 5.3 um in plane, 0.7 sideways over 24 mm
+ne8/u.npz rear right tilt 1.0 um in plane, 0.5 sideways over 24 mm
