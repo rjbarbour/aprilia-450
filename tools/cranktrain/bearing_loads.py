@@ -164,8 +164,10 @@ def checks(g, m):
     one.mr = one.ir = 0.0
     one.unbalance = one.mp * one.r / 2 * 2
     s = np.abs(one.momentum_shake(9000)) / (one.mp * one.r * w2)
-    say("Long-rod limit", abs(s.max() - abs(math.cos(math.radians(77)))) < 1e-3 and np.ptp(s) < 1e-3,
-        f"Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady {s.max():.4f} of one piston's force is left; cos 77° = {math.cos(math.radians(77)):.4f}")
+    vee = g["front_axis"] + g["rear_axis"]
+    left = abs(math.cos(math.radians(vee)))
+    say("Long-rod limit", abs(s.max() - left) < 1e-3 and np.ptp(s) < 1e-3,
+        f"Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady {s.max():.4f} of one piston's force is left; cos {vee:g}° = {left:.4f}")
     try:
         value({"value": 1}, "test")
         say("Missing status", False, "An input without evidence status was accepted")
@@ -253,7 +255,7 @@ def report(spec, g, m, t, rows, lines, kept):
            "## Balance", "", "Unbalance is mass times distance from the crank's axis, on the side away from the crankpin.", "",
            "| Item | g mm |", "|---|---|",
            f"| Needed for the rotating ends of both rods | {rot:,.0f} |",
-           f"| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | {rec:,.0f} |",
+           f"| Needed as well for the pistons and upper rod ends ({g['front_axis'] + g['rear_axis']:g}° V: one cylinder's worth) | {rec:,.0f} |",
            f"| Best value found, smallest peak shaking force | {best:,.0f} |",
            f"| Crank as drawn | {m['crank_unbalance']:,.0f} ({100 * m['crank_unbalance'] / best:.0f}% of the best value) |", "",
            f"One rod with cap, shells and bolts is {t.mr * 1e3:.0f} g, mass centre {t.c * 1e3:.1f} mm from the big end; {ends * 1e3:.0f} g counts as reciprocating and {(t.mr - ends) * 1e3:.0f} g as rotating. One piston with pin, rings and clips is {t.mp * 1e3:.0f} g.", "",
