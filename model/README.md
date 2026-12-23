@@ -7,6 +7,8 @@ Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-23 from t
 - The two case halves (`case_left.part.txt`, `case_right.part.txt`) are from version `1798066010-f93a`, which has a second main bearing wall with reshaped notches (issue #14, decisions D-14 and D-17).
 - The crank, the rod, the five rod and cap stress set-ups and `build_it.tab.txt` are from version `1798065286-629b`, which has heavier crank webs and titanium rods (issue #12, decision D-16).
 
+`try_it.tab.txt` is ahead of the design: it was written by `generators/tryit.py` for issue #19 and has not yet been saved to the design. Remove this paragraph when it has.
+
 `change.json` is from version `1798066010-f93a`. Every other design file here is the same in all three versions.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
@@ -54,6 +56,8 @@ Six generators are current. Run `cases.py`, `ports.py`, `camlobes.py` and `asm.p
 5. `retab.py` renames bodies inside a tab file after `asm.py` changes the hierarchy.
 6. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal what its formulas give for the masses at version `1798065286-629b` (worked out by hand). The cap's 0.59 allowance is the generator's default.
 
+`tryit.py` stands apart from the build order above. It writes the throttle control, the dyno pull and the torque map in `try_it.tab.txt` from [`tools/cylinder/cases.csv`](../tools/cylinder/cases.csv). Run it after that file changes, and do not edit those lines of the tab by hand.
+
 Four generators are historical. Do not run them: each would overwrite a file that has since been edited by hand.
 
 1. `parts2.py` wrote the first version of 33 part files (gears, shafts, clutch, starter, pumps and others).
@@ -97,7 +101,7 @@ Measured in the model unless marked. The printed output behind each figure taken
 | Oil filter cap, lowest point | z = -97.9 mm against a sump floor at z = -100 mm | `extents.txt` |
 | Fuel cap to the other throttle body | 13.8 mm | `fuel_cap_gaps.txt` |
 | Overlaps | none at the drawn pose (exact check); none in the quick motion check | `collisions_static.txt`, `move.txt` |
-| Power shown in Try it | 31.4 kW at 7,000 rpm, calculated from an assumed brake mean effective pressure of 1.2 MPa; no engine simulation or test stands behind it | `try_it.txt` |
+| Torque and power shown in Try it | Custom engine, full throttle, atmospheric inlet: 31.8 N m and 16.6 kW at 5,000 rpm, 26.7 kW at 9,000 rpm. Calculated from assumed inputs by `tools/cylinder`; the scene replays them and is labelled illustrated | `tools/cylinder/cases.csv` |
 | Relief valve setting | 500 kPa (assumed) | none: a parameter |
 | Valve to piston, least through overlap | inlet 2.04 mm (was 1.56), exhaust 2.52 mm (was 2.14), the same on both cylinders; rigid valve gear, clearance not modelled. The targets, 2.0 and 2.5 mm, are assumed | `gaps_after.txt`, `gaps_before.txt` |
 | Piston valve pockets | inlet floor 5.28 mm below the closed valve face (was 4.8), exhaust 4.6 mm (was 4.2); inlet pockets 34.5 mm across (was 36.5), which leaves 2.5 mm round the 29.5 mm valve head | `source/piston.part.txt` |
