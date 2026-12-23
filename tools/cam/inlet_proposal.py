@@ -63,8 +63,9 @@ def main():
         y = b[name][0]
         L.append("| %s | %s | %s | %+.0f%% |" % (name, format(x, ",.%df" % places), format(y, ",.%df" % places), 100 * (y / x - 1)))
     L += ["", "The greatest difference in lift is %.2f mm." % np.abs(np.interp(now.theta, new.theta, new.f[0], left=0, right=0) - now.f[0]).max(), "",
-          "The contact stress away from the nose is not worked out, because it depends on a spring that has not been designed. For the same force it goes as 1 / √radius. "
-          "The effect on the engine's breathing has not been worked out either."]
+          "Contact stress along the lobe, and the spring each lobe needs, are in `tools/valvetrain/results.md`. "
+          "The spring force above uses the assumed moving mass; that file weighs the drawn parts, which are heavier. "
+          "The effect on breathing is recorded on issue #98."]
     (HERE / "inlet-proposal.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     grid = np.arange(math.ceil(new.theta[0] / DEG / 0.5), math.floor(new.theta[-1] / DEG / 0.5) + 1) * 0.5
     np.savetxt(HERE / "proposed-lift.csv", np.c_[grid, np.interp(grid * DEG, new.theta, new.f[0])], fmt=["%.1f", "%.5f"],

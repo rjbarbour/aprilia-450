@@ -76,6 +76,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Sums for the modified original engine: rev limit, piston, springs, gearing, flywheel, oil | [`tools/modified/`](tools/modified/) | Script | Supporting; decision D-15 holds the choices |
 | Whole-engine budgets for the custom engine: mass, heat, fuel, electrical charge, chain pull | [`tools/budgets/`](tools/budgets/) | Script | Supporting; the review that uses them is on issue #60 |
 | Library and command line for designing a cam lobe, for any engine | [`tools/camlobe/`](tools/camlobe/) | Library | Supporting; this engine's cam inputs are in `tools/cam/` |
+| Draft valve springs and contact stress on the cam lobes | [`tools/valvetrain/`](tools/valvetrain/) | Calculation | Supporting; draft |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 
 ## Boundaries

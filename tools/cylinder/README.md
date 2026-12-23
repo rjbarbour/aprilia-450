@@ -42,3 +42,7 @@ Pipe waves, knock, differences between the front and rear cylinder, blow-by, hea
 ## What would improve it
 
 A measured cylinder pressure trace, a dyno curve, a flow-bench test of the head, the original's cam lift, and the inlet and exhaust pipe dimensions, in that order.
+
+## Lobe centres
+
+`lobe_centres.py` runs the same model with the custom engine's lobe centres moved apart, and writes [`lobe-centres.md`](lobe-centres.md). It is for the choice on issue #11 and changes nothing in the model.
