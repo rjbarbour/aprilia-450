@@ -125,7 +125,7 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
 
 Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105)). The power figures below are for full throttle at 7,600 rpm (calculated, [cylinder model results](../tools/cylinder/results.md)).
 
-- **Options 1 and 2 (open).** Full throttle gives 31 to 49 hp. Whether the oil and coolant temperatures stay steady has not been worked out.
+- **Options 1 and 2 (open).** Full throttle gives 31 to 49 hp. Heat has not been worked out, so the result for oil and coolant temperatures is not known.
 - **Option 3 (open).** Full throttle gives 32 to 48 hp. No oil cooler is drawn, and the cooling capacity of the radiators is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)).
 
 ### K5. Oil change interval
@@ -137,7 +137,7 @@ Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/
   | Sport use | 15 hours (documented, [reference data, section 8](reference/engine-reference-data.md)) | 25 hours (calculated from the volume of oil, [D-15](decisions.md)) |
   | Off road, where Aprilia halves the interval | 7.5 hours | 12.5 hours (calculated by halving in the same way) |
 
-  The 15-hour figure is documented. That it means the interval between repeated oil changes is inferred, and very likely ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
+  The 15-hour figure is documented. It is very likely the interval between repeated oil changes, but that meaning is inferred ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
 - **Option 3 (open).** No interval has been worked out.
 
 ### K6. Peak power
@@ -222,7 +222,7 @@ These reasons are judgements. They draw on the evidence in section 4 and on the 
 
 ### Cost breakdown for option 2
 
-The £3,000 to £5,000 is Claude's allowance for option 2. It is not a quotation. Whether the dealers' prices include VAT was not recorded.
+The £3,000 to £5,000 is Claude's allowance for option 2. It is not a quotation. The records do not say whether the dealers' prices include VAT.
 
 | Item | Amount | Status |
 |---|---|---|
