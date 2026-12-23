@@ -11,17 +11,26 @@ It reads tools/cam/inputs.json and the lobe width, bucket radius and rev ceiling
 from model/source/, and writes results.md, candidate-lift.csv and
 cam-lift-derivatives.png beside it. Needs NumPy and Matplotlib.
 
+The cam maths is in the library beside this folder, tools/camlobe. This script
+holds what belongs to this engine: its inputs, the comparison and the report.
+
 Kinematics only: the valve gear is taken as rigid. Spring surge, bucket
 tilt and oil films are outside it. Nothing here has been built or tested.
 """
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "camlobe" / "src"))
+from camlobe.errors import CamError  # noqa: E402
+from camlobe.lift import Side, duration_at, solve, three_arc  # noqa: E402
+from camlobe.loads import hertz_line  # noqa: E402
+
 SOURCE = HERE.parents[1] / "model" / "source"
 NAMES = ["Lift", "Velocity", "Acceleration", "Jerk", "Snap", "Crackle", "Pop"]
 
@@ -47,122 +56,14 @@ def model_values():
     return dict(lobe_width=width, bucket_diameter=2 * bucket_r, speed_model_ceiling_rpm=ceiling)
 
 
-# ---------------------------------------------------------------- three-arc lobe
-def three_arc(theta, rb, flank_r, nose_r, lift):
-    """Lift and derivatives 1..6 (per radian) of a three-arc lobe on a flat follower.
-
-    theta is the cam angle from the nose, in radians. On each arc the lift is a
-    sinusoid, so every derivative is exact. Returns (array[7, n], half_angle,
-    nose_half_angle).
-    """
-    A = flank_r - rb                      # flank centre from the cam centre
-    d = rb + lift - nose_r                # nose centre from the cam centre
-    # the flank meets the nose where the two arcs share a normal
-    beta = math.acos((A * A + d * d - (flank_r - nose_r) ** 2) / (2 * A * d))   # angle at the cam centre between the two centres
-    half = math.pi - beta                 # base circle meets flank this far from the nose
-    gamma = math.asin(A * math.sin(beta) / (flank_r - nose_r))                # nose arc half-angle
-    out = np.zeros((7, theta.size))
-    t = np.abs(theta)
-    sign = np.sign(theta)
-    on_nose = t <= gamma
-    on_flank = (t > gamma) & (t < half)
-    psi = half - t                        # flank angle from the base-circle tangent point
-    for n in range(7):
-        # nose: s = d cos(t) + nose_r - rb ; flank: s = A (1 - cos(psi))
-        nose = d * np.cos(t + n * math.pi / 2)
-        flank = -A * np.cos(psi + n * math.pi / 2) * (-1) ** n
-        if n == 0:
-            nose = nose + nose_r - rb
-            flank = flank + A
-        odd = sign if n % 2 else 1.0      # odd derivatives change sign across the nose
-        out[n] = np.where(on_nose, nose * odd, np.where(on_flank, flank * odd, 0.0))
-    return out, half, gamma
-
-
-# -------------------------------------------------------------- candidate curve
-S9 = np.polynomial.Polynomial([0, 0, 0, 0, 0, 126, -420, 540, -315, 70])   # smooth step, four zero derivatives at each end
-S11 = np.polynomial.Polynomial([0, 0, 0, 0, 0, 0, 462, -1980, 3465, -3080, 1386, -252])   # five zero derivatives at each end
-
-
-def step(x, n=0, poly=S9):
-    """n-th derivative of the smooth step, 0 below x=0 and (for n=0) 1 above x=1."""
-    p = poly.deriv(n) if n else poly
-    y = p(np.clip(x, 0, 1))
-    if n:
-        y = np.where((x <= 0) | (x >= 1), 0.0, y)
-    return y
-
-
-def candidate_half(x, p, main_half):
-    """Opening half of the candidate: acceleration and its derivatives 1..4 per radian.
-
-    x runs from 0 (start of the ramp) to the nose. Returns the shape functions of
-    the ramp pulse, the positive pulse and the negative plateau, each with four
-    derivatives, so the caller can scale them.
-    """
-    r1, r2 = p["ramp_blend"], p["ramp_hold"]
-    w1, h1, w2 = (p["rise_share"] * main_half, p["hold_share"] * main_half, p["fall_share"] * main_half)
-    x0 = r1 + r2                           # main event starts
-    x1 = x0 + w1 + h1                      # positive pulse starts to fall
-    ramp = [step(x / r1, n + 1, S11) / r1 ** (n + 1) for n in range(5)]       # d/dx of a velocity step; one order higher, since it is used through its derivative
-    pos = [(step((x - x0) / w1, n) / w1 ** n) - (step((x - x1) / w2, n) / w2 ** n) for n in range(5)]
-    neg = [step((x - x1) / w2, n) / w2 ** n for n in range(5)]
-    return ramp, pos, neg
-
-
-def cumint(y, dx):
-    return np.concatenate([[0.0], np.cumsum((y[1:] + y[:-1]) * dx / 2)])
-
-
-def build_candidate(p, main_half, n=40001):
-    x_end = p["ramp_blend"] + p["ramp_hold"] + main_half
-    x = np.linspace(0, x_end, n)
-    dx = x[1] - x[0]
-    ramp, pos, neg = candidate_half(x, p, main_half)
-    vr = p["ramp_velocity"]                # mm per radian
-    # two conditions fix the two amplitudes: zero velocity and full lift at the nose
-    Iv = lambda f: cumint(f, dx)
-    v_r, v_p, v_n = Iv(ramp[0]) * vr, Iv(pos[0]), Iv(neg[0])
-    s_r, s_p, s_n = Iv(v_r)[-1], Iv(v_p)[-1], Iv(v_n)[-1]
-    M = np.array([[v_p[-1], -v_n[-1]], [s_p, -s_n]])
-    Ap, An = np.linalg.solve(M, np.array([-v_r[-1], p["lift"] - s_r]))
-    acc = [vr * ramp[k] + Ap * pos[k] - An * neg[k] for k in range(5)]
-    vel = Iv(acc[0])
-    lift = Iv(vel)
-    half = np.vstack([lift, vel] + acc)    # rows: s, v, a, j, snap, crackle, pop
-    # mirror about the nose: even derivatives are even, odd ones odd
-    theta = np.concatenate([x - x_end, (x_end - x)[::-1][1:]])
-    full = np.hstack([half, np.array([(1 if k % 2 == 0 else -1) * half[k][::-1][1:] for k in range(7)])])
-    return theta, full, Ap, An
-
-
-def duration_at(theta, lift, level):
-    above = theta[lift >= level]
-    return float(above[-1] - above[0]) if above.size else 0.0
-
-
 def solve_candidate(p):
-    """Choose the main half-angle so that the period at the reference lift matches the target."""
-    lo, hi = math.radians(20), math.radians(85)
-    def period(half):
-        th, f, *_ = build_candidate(p, half, 8001)
-        return duration_at(th, f[0], p["reference_lift"])
-    reach = [period(lo), period(hi)]
-    if not reach[0] < p["target_duration"] < reach[1]:
-        raise SystemExit("target_duration_cam_deg %.1f is outside what this construction can reach at the reference lift (%.1f to %.1f)"
-                         % tuple(math.degrees(x) for x in (p["target_duration"], reach[0], reach[1])))
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        th, f, *_ = build_candidate(p, mid, 8001)
-        if duration_at(th, f[0], p["reference_lift"]) < p["target_duration"]:
-            lo = mid
-        else:
-            hi = mid
-    out = build_candidate(p, (lo + hi) / 2)
-    got = duration_at(out[0], out[1][0], p["reference_lift"])
-    if abs(got - p["target_duration"]) > math.radians(0.05):
-        raise SystemExit("the candidate's period at the reference lift is %.2f, not the %.2f asked for" % (math.degrees(got), math.degrees(p["target_duration"])))
-    return out, (lo + hi) / 2
+    """A symmetrical lift curve from the library. Angles in p are radians. model/generators/camlobes.py uses this for the exhaust too."""
+    side = Side(*(p[k] for k in ("ramp_blend", "ramp_hold", "ramp_velocity", "rise_share", "hold_share", "fall_share")))
+    try:
+        c = solve(p["lift"], p["reference_lift"], p["target_duration"], side)
+    except CamError as e:
+        raise SystemExit(str(e))
+    return (c.theta, c.f, c.peak_opening, c.nose), c.opening_main
 
 
 # -------------------------------------------------------------------- reporting
@@ -170,10 +71,6 @@ def limits(theta, f, rb):
     offset = np.abs(f[1]).max()                    # contact point's travel across the bucket, mm
     rho = rb + f[0] + f[2]                         # lobe's radius of curvature, mm
     return offset, rho.min()
-
-
-def hertz_line(force, radius_mm, width_mm, e_star=115e9):
-    return math.sqrt(force / (width_mm / 1000) * e_star / (math.pi * radius_mm / 1000)) / 1e6
 
 
 def main():
