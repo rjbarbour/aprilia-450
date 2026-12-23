@@ -25,7 +25,7 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Compression ratio | 13 : 1 ± 0.5 | 12.5 : 1 ± 0.5 |
 | Throttle body | 38 mm | 40 mm |
 
-Wear limits, including the piston pin bore, are in section 9. Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm; spark plug NGK CR8EB; generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
+Wear limits, including the piston pin bore, are in section 9. Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm (the technical course, p. 23, agrees); spark plug NGK CR8EB (also course p. 64); generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
 
 Valve timing: SXV intake opens 18° BTDC, closes 48° ABDC; exhaust opens 49° BBDC, closes 15° ATDC. RXV intake opens 18° BTDC, closes 30° ABDC; exhaust opens 31° BBDC, closes 19° ATDC. Valve clearance: intake 0.07–0.12 mm, exhaust 0.17–0.22 mm.
 
@@ -325,7 +325,7 @@ Source: Aprilia SXV/RXV 450-550 dealer training course, 82 pp ([`MANIFEST.md`](.
 | Running in, 2 to 15 hours (the course's ranges overlap) | Free configuration allowed, at most 75% throttle, rev limiter not to be reached | 17 |
 | Rev limiter cuts in | SXV 450 12,500 rpm; SXV 550 12,000; RXV 450 11,500; RXV 550 11,000 | 17 |
 | Service interval | Competition 15 hours; sport 30 hours; road 3,000 km | 18 |
-| Idle, warm engine | 1,900 ± 100 rpm, about 5 ± 1° of throttle opening | 23 |
+| Idle, warm engine (speed in section 2) | About 5 ± 1° of throttle opening | 23 |
 | Lower engine pin | Shims differ between left and right and between motorcycles | 46 |
 
 The course gives one interval for each type of use and does not say on page 18 which work falls due. The handbook's charts (section 8) list separate steps for oil, filters, valve clearances and pistons.
@@ -345,7 +345,7 @@ One type of control unit serves all the models (p. 59). It works from a map of t
 | Fuel pump and regulator | Regulator inside the pump, about 3.6 bar; pump about 1.5 Ω | 61 |
 | Fuel injector | 12 Ω at 20 °C | 62 |
 | Ignition coil | Primary 3.5 Ω ± 15%, secondary 20.1 kΩ ± 15%, at 20 °C | 63 |
-| Spark plug and cap | NGK CR8EB; cap about 5 kΩ (± 25% at 20 °C, p. 63) | 63, 64 |
+| Spark plug cap (plug type in section 2) | About 5 kΩ (± 25% at 20 °C, p. 63) | 63, 64 |
 | Starter relay | Coil 4.4 Ω ± 10% at 20 °C | 65 |
 | Vehicle speed sensor | Hall effect, at the front wheel; 1.5 mm from the screw heads, +0.7/−0.9 mm | 66 |
 
