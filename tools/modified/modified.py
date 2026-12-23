@@ -151,7 +151,7 @@ def springs(out):
     k = (new * over / race) ** 2
     out += [f"The parts catalogue lists one inlet and one exhaust spring for every version, the race version included. If those springs control the valves at the {race:,} rpm of Aprilia's race map (inferred, and Aprilia warns against that map), {100 * k:.0f}% of their force would do so at {new * over:,.0f} rpm. Contact stress on the cam nose at idle would fall to {100 * math.sqrt(k):.0f}%, as it follows the square root of force.", ""]
     dp = get("valves", "port_difference")
-    f = {s: math.pi / 4 * get("valves", f"{s}_d") ** 2 * dp / 1000 for s in ("inlet", "exhaust")}
+    f = {s: math.pi / 4 * bl.value(CYL["engines"][ENGINE][f"{s}_valve"], f"{s}_valve") ** 2 * dp / 1000 for s in ("inlet", "exhaust")}
     out += [f"Floor for the force with the valve shut: {f['inlet']:.0f} N on an inlet valve and {f['exhaust']:.0f} N on an exhaust valve, to resist {dp} kPa. The original's fitted force is not known.", ""]
 
 
@@ -205,7 +205,7 @@ def flywheel(out, idle_wanted):
 def oil(out):
     v, extra = get("oil", "change_now"), get("oil", "extra")
     total = v + extra
-    road, sport = get("oil", "road_interval"), get("oil", "sport_interval")
+    road, sport, literal = (get("oil", k) for k in ("road_interval", "sport_interval", "sport_interval_literal"))
     rows = [["RXV and SXV, restricted road version", f"{road:,}", v, f"{road / v:,.0f}"]] + [[n, f"{k:,}", l, f"{k / l:,.0f}"] for n, k, l in get("oil", "others")]
     out += ["## Oil", ""] + table(["Engine", "Oil change, km", "Oil, litres", "km a litre"], rows)
     out += table(["Item", "Value"], [
@@ -213,7 +213,8 @@ def oil(out):
         ["Added oil mass", f"{extra * get('oil', 'density'):.1f} kg, before the larger tank"],
         ["Road interval at Aprilia's own km a litre", f"{road * total / v:,.0f} km"],
         ["The same, halved for dust, wet or off-road use as Aprilia asks", f"{road * total / v / 2:,.0f} km"],
-        ["Sport chart, 15 hours, scaled the same way", f"{sport * total / v:.0f} hours"],
+        [f"Sport chart, scaled the same way, if {sport} hours is the repeat change (assumed)", f"{sport * total / v:.0f} hours"],
+        [f"The same, if its \"every {literal} hours\" heading is meant literally", f"{literal * total / v:.0f} hours"],
         [f"Oil volume that {get('oil', 'half_way'):,} km would need at Aprilia's km a litre", f"{get('oil', 'half_way') * v / road:.1f} litres"],
         ["Scavenge pump size against feed pump", f"{(lambda h: h[1] / h[0])(get('oil', 'rotor_heights')):.1f} to 1"]])
     std, (a, b) = 48 / 15, get("gearing", "chosen")

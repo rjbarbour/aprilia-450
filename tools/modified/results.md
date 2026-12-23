@@ -102,7 +102,8 @@ The taper can pass about 158 to 237 N m at the documented 98 N m on the nut, if 
 | Added oil mass | 0.7 kg, before the larger tank |
 | Road interval at Aprilia's own km a litre | 5,040 km |
 | The same, halved for dust, wet or off-road use as Aprilia asks | 2,520 km |
-| Sport chart, 15 hours, scaled the same way | 25 hours |
+| Sport chart, scaled the same way, if 15 hours is the repeat change (assumed) | 25 hours |
+| The same, if its "every 3 hours" heading is meant literally | 5 hours |
 | Oil volume that 6,500 km would need at Aprilia's km a litre | 2.7 litres |
 | Scavenge pump size against feed pump | 2.4 to 1 |
 

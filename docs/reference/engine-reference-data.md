@@ -112,6 +112,6 @@ Source: SXV 450-550 owner's handbook, edition 03, 2008, chapter 6, https://april
 | Valve clearance check | 9,000 km | 90 h | 75 h |
 | Pistons and rings replaced; liners, rods, main bearings, cams, springs and valves checked | 9,000 km | 90 h | 75 h |
 
-The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours.
+The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours. Reading it as a single check after running in, with 15 hours as the repeat, is an assumption that no source here confirms.
 
 The handbook asks for half these intervals in wet or dusty areas, off road or in sport use. It gives 1.25 litres of engine oil at a change (1.3 litres in its data table).

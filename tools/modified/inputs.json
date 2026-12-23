@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs to modified.py, the sums behind the draft specification of the modified original engine (issues #73 to #77). Each entry carries its evidence status. The script stops if one is missing. Bore, stroke, compression ratio and masses are read from tools/cylinder/inputs.json and tools/cranktrain/inputs.json and are not repeated here.",
+  "_note": "Inputs to modified.py, the sums behind the draft specification of the modified original engine (issues #73 to #77). Each entry carries its evidence status. The script stops if one is missing. Bore, stroke, compression ratio, valve diameters and masses are read from tools/cylinder/inputs.json and tools/cranktrain/inputs.json and are not repeated here.",
   "speed": {
     "limiter_now": {"value": 11500, "unit": "rpm", "status": "documented: Aprilia handbook, run-in note, RXV 450"},
     "limiter_race": {"value": 13000, "unit": "rpm", "status": "documented: Aprilia race-map note, handoff/2026-12-22-aprilia-45-2-documents-and-known-faults.md; Aprilia flags the race maps as able to damage a standard engine"},
@@ -23,8 +23,6 @@
     "sprocket_radius": {"value": 22.3, "unit": "mm", "status": "calculated for 22 teeth at an assumed 6.35 mm chain pitch"}
   },
   "valves": {
-    "inlet_d": {"value": 29.5, "unit": "mm", "status": "assumed, as tools/cylinder/inputs.json"},
-    "exhaust_d": {"value": 25, "unit": "mm", "status": "assumed, as tools/cylinder/inputs.json"},
     "port_difference": {"value": 80, "unit": "kPa", "status": "assumed: largest pressure difference trying to lift a closed valve, closed throttle for the inlet, exhaust pulse for the exhaust"}
   },
   "flywheel": {
@@ -44,7 +42,8 @@
     "extra": {"value": 0.85, "unit": "litres", "status": "chosen here"},
     "density": {"value": 0.85, "unit": "kg per litre", "status": "recalled"},
     "road_interval": {"value": 3000, "unit": "km", "status": "documented: same handbook, chart for the restricted road version"},
-    "sport_interval": {"value": 15, "unit": "h", "status": "documented: same handbook, chart for the unrestricted version in hobby sport"},
+    "sport_interval": {"value": 15, "unit": "h", "status": "assumed to be the repeat oil change: the same handbook lists the oil at 15 h for the unrestricted version in hobby sport (documented), but also under its heading 'every 3 hours' (documented, reference data section 8)"},
+    "sport_interval_literal": {"value": 3, "unit": "h", "status": "documented: the other heading, taken literally"},
     "piston_interval": {"value": 9000, "unit": "km", "status": "documented: same handbook, restricted road version"},
     "half_way": {"value": 6500, "unit": "km", "status": "calculated in the options comparison: half way from the owner's 7 to 15 hours to 12,800 km at an assumed 40 km/h"},
     "others": {"value": [["Suzuki DR-Z400S", 6000, 1.8], ["KTM 690 Enduro R", 10000, 1.7], ["Honda CRF300L", 12800, 1.5]], "unit": "name, km, litres", "status": "documented, secondary sources: maintenanceschedule.com for intervals; amsoil.com (1.9 US quarts), manualsdir.com (an earlier 690) and fatboysoffroad.com for oil"},
