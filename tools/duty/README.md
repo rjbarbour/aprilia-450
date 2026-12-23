@@ -17,7 +17,7 @@ It takes about 15 seconds. It stops if an input has no evidence status or a chec
 
 | File | What it is |
 |---|---|
-| `inputs.json` | The ride, road load, heat split, coolant and gearbox figures, each with its evidence status. Engines come from `tools/cylinder/inputs.json`; teeth, tyre, limiters and the modified engine's compression ratio from `tools/modified/inputs.json` |
+| `inputs.json` | The ride, road load, heat split, coolant and gearbox figures, each with its evidence status. The positions along the gearbox shafts and the custom engine's rev ceiling are read from `model/source/`. Engines come from `tools/cylinder/inputs.json`; teeth, tyre, limiters and the modified engine's compression ratio from `tools/modified/inputs.json` |
 | `results.md` | Written by the script |
 
 ## Method

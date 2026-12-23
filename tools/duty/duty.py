@@ -13,6 +13,7 @@ assumed. Nothing has been built or tested.
 import copy
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -37,10 +38,30 @@ def get(*path, src=SPEC):
     return cy.value(entry, ".".join(path))
 
 
+def drawn(part, pattern):
+    """Numbers as drawn, read from the model source so that they are defined once."""
+    found = re.search(pattern, (ROOT / "model/source" / f"{part}.txt").read_text())
+    if not found:
+        raise SystemExit(f"model/source/{part}.txt no longer holds {pattern}")
+    return [float(x) for x in found.groups()]
+
+
+def shaft_planes():
+    """Middle planes along the gearbox shafts, mm from the centre plane, left positive. The bearings are drawn about their frames."""
+    box, num = "gearbox.asm", r"(-?[\d.]+)"
+    at = lambda name: drawn(box, rf"frame {name} = place\(origin: \[{num},")[0]  # noqa: E731
+    start, = drawn("clutch_basket.part", rf"sketch gear_plan on yz\({num}\)")
+    width, = drawn("clutch_basket.part", rf"primary_gear = extrude\(gear_plan, {num}\)")
+    return dict(gears=[drawn(box, rf"joint output_gear_{i}_turn = .*offset_a: place\(origin: \[0, 0, {num}\]")[0] for i in range(1, 6)],
+                main=(at("left_main_bearing"), at("right_main_bearing")), out=(at("left_out_bearing"), at("right_out_bearing")),
+                sprocket=drawn("output_sprocket.part", rf"param chain_line: length = {num}")[0], primary=start + width / 2)
+
+
 ROAD = {k: get("road", k) for k in SPEC["road"]}
 HEAT = {k: get("heat", k) for k in SPEC["heat"]}
 COOL = {k: get("coolant", k) for k in SPEC["coolant"]}
 BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]}
+PLANES = shaft_planes()
 STATES, BUILDS = get("states"), get("builds")
 IDLE = get(*(SPEC["idle_rpm"][k] for k in ("group", "key")), src=MOD)
 TYRE = get("gearing", "circumference", src=MOD)
@@ -71,8 +92,10 @@ class Build:
         if "ratio_from" in spec:
             cyl["engines"][self.engine]["compression_ratio"]["value"] = get("piston", spec["ratio_from"], src=MOD)
         self.e = cy.Engine(self.engine, cyl, shared)
-        if "limit_from" in spec:
-            name = spec["limit_from"]
+        name = spec["limit_from"]
+        if name == "model":
+            self.limit, = drawn("crank.part", r"param rev_limit: \w+ = ([\d.]+)")
+        else:
             self.limit = get("speed", name, src=MOD) if name in MOD["speed"] else \
                 cy.value(json.loads((ROOT / "tools/cam/inputs.json").read_text())["speed_standard_limiter_rpm"], name)
 
@@ -128,15 +151,15 @@ def shaft_loads(gear, torque, sprocket):
     fp = main / (BOX["primary_centres"] / 1000 * PRIMARY[1] / sum(PRIMARY))
     primary = fp * (np.array([-crank[1], crank[0]]) + tan * crank)
     chain = np.array([main * b / a / (BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)), 0.0])
-    plane = BOX["gear_planes"][gear - 1]
+    plane = PLANES["gears"][gear - 1]
 
     def carry(forces, bearings):
         left, right = bearings
         on_left = sum(v * (x - right) for v, x in forces) / (left - right)
         return np.hypot(*on_left), np.hypot(*(sum(v for v, _ in forces) - on_left))
 
-    return dict(main=carry([(-on_output, plane), (primary, BOX["primary_plane"])], BOX["main_bearings"]),
-                out=carry([(on_output, plane), (chain, BOX["sprocket_plane"])], BOX["out_bearings"]))
+    return dict(main=carry([(-on_output, plane), (primary, PLANES["primary"])], PLANES["main"]),
+                out=carry([(on_output, plane), (chain, PLANES["sprocket"])], PLANES["out"]))
 
 
 def bearing_life(build, runs):

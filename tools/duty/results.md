@@ -114,11 +114,11 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 
 | Engine | Bearing | Rating, kN | Life, h | Most of the damage |
 |---|---|---|---|---|
-| Modified original | Input shaft, left | 9.95 | 16,362 | Lane, soft climb, 59% |
-| Modified original | Input shaft, clutch side | 14.8 | 595 | Overtaking, full throttle, 63% |
-| Modified original | Output shaft, sprocket side | 14.8 | 1,007 | Overtaking, full throttle, 74% |
-| Modified original | Output shaft, right | 14.3 | 2,921 | Overtaking, full throttle, 57% |
-| Custom | Input shaft, left | 9.95 | 16,361 | Lane, soft climb, 59% |
-| Custom | Input shaft, clutch side | 14.8 | 596 | Overtaking, full throttle, 63% |
-| Custom | Output shaft, sprocket side | 14.8 | 1,010 | Overtaking, full throttle, 74% |
-| Custom | Output shaft, right | 14.3 | 2,925 | Overtaking, full throttle, 57% |
+| Modified original | Input shaft, left | 9.95 | 8,573 | Overtaking, full throttle, 52% |
+| Modified original | Input shaft, clutch side | 14.8 | 777 | Overtaking, full throttle, 62% |
+| Modified original | Output shaft, sprocket side | 14.8 | 784 | Overtaking, full throttle, 74% |
+| Modified original | Output shaft, right | 14.3 | 3,988 | Overtaking, full throttle, 56% |
+| Custom | Input shaft, left | 9.95 | 8,581 | Overtaking, full throttle, 52% |
+| Custom | Input shaft, clutch side | 14.8 | 779 | Overtaking, full throttle, 62% |
+| Custom | Output shaft, sprocket side | 14.8 | 786 | Overtaking, full throttle, 74% |
+| Custom | Output shaft, right | 14.3 | 3,994 | Overtaking, full throttle, 56% |

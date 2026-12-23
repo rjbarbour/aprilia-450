@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs to duty.py: the reference ride, the road load, the heat split and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. The gear teeth and tyre are read from tools/modified/inputs.json and the engines from tools/cylinder/inputs.json, and are not repeated here.",
+  "_note": "Inputs to duty.py: the reference ride, the road load, the heat split and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. The gear teeth and tyre are read from tools/modified/inputs.json and the engines from tools/cylinder/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; they stand in for the original's positions, and the sprocket's is a placeholder there.",
   "road": {
     "mass": {"value": 205, "unit": "kg, motorcycle with rider", "status": "assumed, issue #8"},
     "drag_area": {"value": 0.6, "unit": "m2, drag coefficient times frontal area", "status": "assumed, issue #8"},
@@ -22,11 +22,11 @@
     "value": [
       {"name": "Original", "engine": "original_rxv", "sprockets": [15, 48], "limit_from": "limiter_now"},
       {"name": "Modified original", "engine": "original_rxv", "ratio_from": "new_ratio", "sprockets": [15, 44], "limit_from": "limiter_new"},
-      {"name": "Custom", "engine": "custom", "sprockets": [15, 44], "limit": 9000},
-      {"name": "Custom, standard gearing", "engine": "custom", "sprockets": [15, 48], "limit": 9000}
+      {"name": "Custom", "engine": "custom", "sprockets": [15, 44], "limit_from": "model"},
+      {"name": "Custom, standard gearing", "engine": "custom", "sprockets": [15, 48], "limit_from": "model"}
     ],
-    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json; front and rear sprocket teeth",
-    "status": "original as documented; modified original as chosen in D-15; the custom engine's 9,000 rpm is the model's draft ceiling and its final drive is not decided, so both are run"
+    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json, or the rev ceiling in model/source/crank.part.txt for \"model\"; front and rear sprocket teeth",
+    "status": "original as documented; modified original as chosen in D-15; the custom engine's ceiling is a draft (issue #23) and its final drive is not decided, so both are run"
   },
   "part_load_mixture": {"value": 1.0, "unit": "equivalence ratio below full throttle", "status": "assumed: a warm engine with an exhaust oxygen sensor; an engine mapped rich uses more"},
   "petrol_density": {"value": 0.745, "unit": "kg/l", "status": "recalled"},
@@ -54,11 +54,6 @@
     "primary_centres": {"value": 98.4, "unit": "mm, crank to mainshaft", "status": "calculated from positions measured on photographs and the scan, issue #17"},
     "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},
     "chain_pitch": {"value": 15.875, "unit": "mm, 520 chain", "status": "recalled"},
-    "gear_planes": {"value": [30, 16, 2, -12, -26], "unit": "mm from the centre plane, first to fifth", "status": "as drawn in the custom model, model/source/gearbox.asm.txt; not the original's order along the shaft"},
-    "out_bearings": {"value": [70, -40], "unit": "mm, left and right middle planes", "status": "as drawn in the custom model; stands in for the original"},
-    "main_bearings": {"value": [52, -40], "unit": "mm, left and right middle planes", "status": "as drawn in the custom model; stands in for the original"},
-    "sprocket_plane": {"value": 97, "unit": "mm", "status": "assumed: placeholder in model/source/output_sprocket.part.txt"},
-    "primary_plane": {"value": -84, "unit": "mm", "status": "as drawn in the custom model, model/source/clutch_basket.part.txt"},
     "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
     "shock": {"value": 1.5, "unit": "ratio on every load", "status": "assumed: firing pulses, chain snatch and landings"}
   }

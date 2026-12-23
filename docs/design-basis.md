@@ -90,14 +90,14 @@ Both engines carry over the gearbox, so this holds for both.
 
 | Bearing | Size | Rating, kN | Basic life over the reference ride, h |
 |---|---|---|---|
-| Input shaft, clutch side | 25 x 52 x 15 | 14.8 | 595 |
-| Output shaft, sprocket side | 25 x 52 x 15 | 14.8 | about 1,010 |
-| Output shaft, right | 17 x 47 x 14 | 14.3 | about 2,920 |
-| Input shaft, left | 17 x 40 x 12 | 9.95 | about 16,400 |
+| Input shaft, clutch side | 25 x 52 x 15 | 14.8 | about 780 |
+| Output shaft, sprocket side | 25 x 52 x 15 | 14.8 | about 780 |
+| Output shaft, right | 17 x 47 x 14 | 14.3 | about 3,990 |
+| Input shaft, left | 17 x 40 x 12 | 9.95 | about 8,570 |
 
-Sizes are documented (reference data, section 11). Ratings are documented for standard SKF bearings of those sizes; that Aprilia's match is inferred. Lives are calculated by ISO 281 with a shock factor of 1.5 (assumed). The positions along the shafts are those drawn in the custom model, not the original's.
+Sizes are documented (reference data, section 11). Ratings are documented for standard SKF bearings of those sizes; that Aprilia's match is inferred. Lives are calculated by ISO 281 with a shock factor of 1.5 (assumed). The positions along the shafts are those drawn in the custom model, not the original's. Moving the bearings by 6 to 7.5 mm changed these lives by a fifth to a half (calculated), so measured positions matter.
 
-All four exceed 500 hours. The clutch-side input bearing does so by only 19%, and most of its damage comes in the 3% of the ride at full throttle, so more hard riding would bring it below. The lives assume clean oil. In a wet clutch gearbox that shares its oil with clutch debris they will be shorter (recalled). Basis: renew all four bearings at any rebuild, and change the gearbox oil on the engine oil's schedule, as Aprilia's charts do (documented, reference data section 8). The custom model draws the right output bearing as 17 x 40 x 12, smaller than the original; #116 covers it.
+All four exceed 500 hours. The two 25 x 52 x 15 bearings do so by a little over half, and most of their damage comes in the 3% of the ride at full throttle, so more hard riding would bring them below. The lives assume clean oil. In a wet clutch gearbox that shares its oil with clutch debris they will be shorter (recalled). Basis: renew all four bearings at any rebuild, and change the gearbox oil on the engine oil's schedule, as Aprilia's charts do (documented, reference data section 8). The custom model draws the right output bearing as 17 x 40 x 12, smaller than the original; #116 covers it.
 
 ## 4. Cooling
 
