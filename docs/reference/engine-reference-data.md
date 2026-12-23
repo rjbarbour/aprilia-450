@@ -29,6 +29,19 @@ Wear limits, including the piston pin bore, are in section 9. Common to both: SO
 
 Valve timing: SXV intake opens 18° BTDC, closes 48° ABDC; exhaust opens 49° BBDC, closes 15° ATDC. RXV intake opens 18° BTDC, closes 30° ABDC; exhaust opens 31° BBDC, closes 19° ATDC. Valve clearance: intake 0.07–0.12 mm, exhaust 0.17–0.22 mm.
 
+**Published power and torque.** The figures disagree, and none is known to be a measurement of a standard RXV 450.
+
+| Engine | Power | Torque | Status and source |
+|---|---|---|---|
+| RXV 450 | 52 PS (51.3 hp) at 10,000 rpm | 42 Nm at 8,500 rpm | Documented, claimed: MOTORRAD [first ride](https://www.motorradonline.de/enduro/fahrbericht-aprilia-rxv-4-5-auf-neuen-wegen/), data table, November 2005 |
+| RXV 450 | 52.3 PS (51.6 hp) at 10,800 rpm | Not given | Documented; the page does not say whether claimed or measured: MOTORRAD [comparison test](https://www.motorradonline.de/enduro/vergleichstest-sportenduros-the-higher-the-top/), May 2006 |
+| RXV 450 | 55 hp, no speed | Not given | Documented, claimed: [motorcycle.com launch report](https://www.motorcycle.com/manufacturer/aprilia/aprilia-sxv-and-rxv-new-model-introduction-14880.html). Dirt Rider gives ["around 55 bhp"](https://www.dirtrider.com/features/141_0607_2007_aprilia_rxv_450_550) |
+| RXV 450 | 60 hp, no speed | Not given | Documented, claimed: [Cycle World](https://issues.cycleworld.com/article/2006/6/1/aprilia-rxv-45), 2006 |
+| RXV 450 | 60 CV (59.2 hp) at 13,000 rpm | 54.3 Nm at 11,000 rpm | Documented: [moto.it data sheet](https://asset.moto.it/pricelist/moto/b826d297abf2f0d04b819a17c04659ec/it_rxv-4-5.pdf). Not to be used: that torque at that speed is 84 hp (calculated), and 13,000 rpm is above the RXV 450's limiter |
+| SXV 450 | 54.3 hp at 11,000 rpm, rear wheel, Dynojet | Not given | Recalled: on Wikipedia, which gives no citation for it (issue #8 and the evidence review, #29) |
+
+The two MOTORRAD tables are the only ones that agree with each other and give a speed, so they are the better starting point (inferred). A dyno curve of an RXV 450 would settle it.
+
 ## 3. Transmission (service manual §2.1.1)
 
 Primary drive 22/56 (2.545). Final drive 15/48.
@@ -165,9 +178,9 @@ Source: SXV 450-550 owner's handbook, edition 03, 2008, chapter 6, https://april
 | Valve clearance check | 9,000 km | 90 h | 75 h |
 | Pistons and rings replaced; liners, rods, main bearings, cams, springs and valves checked | 9,000 km | 90 h | 75 h |
 
-The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours. Reading it as a single check after running in, with 15 hours as the repeat, is an assumption that no source here confirms.
+The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours. It very likely is not meant so (inferred): the list under that heading has the same jobs as the road chart's "End of run-in period 500 km" list (documented, handbook), and Aprilia's 2003 technical course gives nothing shorter than 15 hours: 15 for competition, 30 for sport and 3,000 km for road use (documented, p. 18, which does not name the jobs). So 15 hours is taken as the repeat change.
 
-The handbook asks for half these intervals in wet or dusty areas, off road or in sport use. It gives 1.25 litres of engine oil at a change (1.3 litres in its data table).
+The handbook asks for half these intervals in wet or dusty areas, off road or in sport use. Half of 15 hours is 7.5 hours (calculated), which fits the 7 to 15 hours the owner recalls. It gives 1.25 litres of engine oil at a change (1.3 litres in its data table).
 
 ## 9. Wear limits (service manual §2.1.6, p. 30)
 

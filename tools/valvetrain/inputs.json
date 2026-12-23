@@ -1,0 +1,20 @@
+{
+  "_note": "Inputs to valve_springs.py. Lift curves, part shapes, densities, spring seat height, lobe widths and the rev ceiling are read from tools/cam/ and model/, not repeated here. Each entry carries its evidence status.",
+  "force_margin": {"value": 1.3, "unit": "ratio", "status": "assumed", "note": "Spring force over the force needed at the rev ceiling, held at every point of the lift curve. The same figure as tools/cam/inputs.json, read there for the nose only. 1.3 on force is 14% on speed"},
+  "shim_and_collets": {"value": 0.002, "unit": "kg", "status": "assumed", "note": "Shim on an inlet valve, lash adjuster on an exhaust valve, and what the retainer drawing leaves out of the collets"},
+  "coil_gap": {"value": 1.0, "unit": "mm", "status": "assumed", "note": "Travel left before the coils touch, at full lift"},
+  "retainer_gap": {"value": 0.5, "unit": "mm", "status": "assumed", "note": "Radial space between the spring and the inside of the bucket"},
+  "guide_and_seal_diameter": {"value": 12.0, "unit": "mm", "status": "assumed", "note": "Outside diameter of the valve guide top and its seal, which the model does not draw. The spring's bore has to clear it by the gap below"},
+  "guide_gap": {"value": 0.75, "unit": "mm", "status": "assumed", "note": "Radial"},
+  "dead_coils": {"value": 2.0, "unit": "coils", "status": "recalled", "note": "Closed and ground ends"},
+  "shear_modulus": {"value": 79500, "unit": "MPa", "status": "documented", "note": "Penthor 954, VDSiCrV to EN 10270-2, https://www.wire-pengg.com/images/data/downloads/en/datenblaetter/pengg_austria/954_e.pdf, read 2026-12-23"},
+  "tensile_strength": {"value": [[2.5, 2100], [3.2, 2060], [3.5, 2010]], "unit": "up to wire diameter, mm; lowest strength, MPa", "status": "documented", "note": "Same data sheet"},
+  "shear_strength_share": {"value": 0.67, "unit": "ratio to tensile strength", "status": "recalled", "note": "Usual textbook figure for spring wire"},
+  "endurance": {"value": [398, 534], "unit": "MPa, shear stress amplitude and mean", "status": "documented", "note": "Zimmerli's figures for peened springs, as given at https://amesweb.info/MechanicalSprings/CompressionSpringFatigueDesign.aspx, read 2026-12-23. For wire under 10 mm and long life"},
+  "fatigue_target": {"value": 1.2, "unit": "ratio", "status": "assumed", "note": "On the Goodman line"},
+  "surge_target": {"value": 13, "unit": "ratio of the spring's own frequency to the camshaft's", "status": "recalled", "note": "A common rule for valve springs. One set of lecture slides asks 15 to 20 for springs in general, https://web.itu.edu.tr/~halit/Makel/Ch_10_slides_m.pdf"},
+  "shut_force": {"value": {"inlet": 55, "exhaust": 39}, "unit": "N, least force with the valve shut", "status": "calculated", "note": "To resist 80 kPa on the valve head; tools/modified/results.md"},
+  "contact_limit": {"value": [600, 750], "unit": "MPa", "status": "documented", "note": "Range given for a cam and follower, depending on materials, in lecture notes MCE544, https://prog.lmu.edu.ng/colleges_CMS/document/books/MCE544%20-%20CAMSHAFT.pdf, read 2026-12-23. A teaching source, not a maker's limit for these materials"},
+  "slow_speed": {"value": 1000, "unit": "crank rpm", "status": "assumed", "note": "Stands for cranking and idle, where inertia takes almost nothing off the spring force"},
+  "wire_sizes": {"value": [2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5], "unit": "mm", "status": "chosen", "note": "Sizes searched"}
+}
