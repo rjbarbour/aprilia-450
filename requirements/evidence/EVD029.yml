@@ -1,0 +1,22 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Fuel at 70 mph
+level: 1.29
+links:
+- REQ012: HO8fHs7kwEZsfU6nrpJamyIG3mbiafhilREjTJH9Nas=
+normative: true
+ref: ''
+references:
+- keyword: Modified original, 12:1 | 15/44 | 6,994 | 27.2%
+  path: tools/budgets/results.md
+  type: file
+result: partial
+reviewed: ZiIDGsQV2s9LuGx9_m0tVC9UbzfBb5UF1FAu9JLUojE=
+source: |
+  tools/budgets/results.md
+status: calculated
+text: |
+  About 2 to 3% less fuel than the original at the same power with the proposed 12:1 pistons and a 15/44 final drive, and about 1.5% more if the final drive stays at 15/48. Calculated from an uncalibrated cylinder model.
+version: 1798066010-f93a

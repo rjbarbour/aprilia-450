@@ -1,7 +1,7 @@
 active: true
 derived: false
 gap: |
-  Fuel use at 70 mph for each engine at the same power, from the cylinder model.
+  A target in percent, and fuel use measured on a running engine at 70 mph (#24).
 header: |
   Efficiency at cruising speed
 level: 1.12
