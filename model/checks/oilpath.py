@@ -1,9 +1,10 @@
 # Is the oil path open from the pump to both rod bearings? Samples points 1 mm apart along the middle of every passage, in order,
 # and asks how far each is from the metal of the cases, the crank and the main shells. A point inside metal means a blocked passage.
-# Run after a plain build:  python3 gen/oilpath.py [project folder]
-import sys, json, math, subprocess, numpy as np
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
-O = json.load(open('/home/claude/gen/oil.json'))
+# Run after a plain build:  python3 model/checks/oilpath.py [project folder]
+import pathlib, sys, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
+O = json.load(open(paths.GENERATORS / 'oil.json'))
 G = np.array(O['G']); D = np.array(O['D']); foot = np.array(O['foot']); out = np.array(O['out']); px = O['px']; fx = O['feed_x']; TX = O['tx']
 GR = np.linalg.norm(G); rad = G / GR; FR = np.linalg.norm(foot)
 P3 = lambda x, yz: np.array([x, yz[0], yz[1]])
@@ -34,8 +35,8 @@ rows = []; tag = []
 for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
-f = '/home/claude/gen/q/oilpath.txt'; np.savetxt(f, np.array(rows), fmt='%.3f')
-subprocess.run(['/home/claude/gen/cad', root, '--probe', 'case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right:' + f], capture_output=True)
+f = paths.scratch('oilpath.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
+paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right')
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):

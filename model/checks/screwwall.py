@@ -1,14 +1,11 @@
 # Joint screws: is there metal all round each hole, in both case halves? Rings are probed outside the hole wall along its length.
-import sys, subprocess, math, numpy as np
-sys.argv = sys.argv[:1] + sys.argv[1:]
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
-import importlib.util, io, contextlib
-src = open('/home/claude/gen/cases.py').read().split("COMMON='''")[0]
-ns = {}; exec(src.replace("P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project/'", "P = ''"), ns)
-S = ns['SCREWS']
+import pathlib, sys, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
+S = json.load(open(paths.GENERATORS / 'screws.json'))        # y, z, thread and seat of each screw, written by cases.py
 def probe(body, pts):
-    f = '/home/claude/gen/q/sw_%s.txt' % body; np.savetxt(f, np.array(pts), fmt='%.3f')
-    subprocess.run(['/home/claude/gen/cad', root, '--only', body + '.part', '--probe', f], capture_output=True)
+    f = paths.scratch('sw_%s.txt' % body); np.savetxt(f, np.array(pts), fmt='%.3f')
+    paths.probe(f, root, '--only', body + '.part')
     return np.loadtxt(f + '.out', usecols=0)
 for wall in (2.0, 3.0):
     print('wall %.1f mm' % wall)

@@ -1,8 +1,9 @@
 # Crank oilways: is there metal all round each drilling, and does each cross hole break out on both sides of the pin?
-# Probes the crank alone, in its own axes. Run:  python3 gen/crankoil.py [margin outside the hole wall, mm]
-import sys, re, math, subprocess, numpy as np
+# Probes the crank alone, in its own axes. Run:  python3 model/checks/crankoil.py [margin outside the hole wall, mm]
+import pathlib, sys, re, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 margin = float(sys.argv[1]) if len(sys.argv) > 1 else 1.5
-src = open('/home/claude/cad-54f0/project/crank.part.txt').read()
+src = open(paths.PROJECT / 'crank.part.txt').read()
 par = {k: float(v) for k, v in re.findall(r'param (\w+): \w+ = ([-\d.]+)', src)}
 fx, main_d, pin_d, throw, rise = par['feed_x'], par['main_d'], par['pin_d'], par['stroke'] / 2, par['feed_rise']
 rows = []; tag = []
@@ -17,8 +18,8 @@ for s, nm in ((-1, 'front rod feed'), (1, 'rear rod feed')):
     ring(nm, [s * fx, 0, -main_d / 2], [s * 10.2, 0, throw + rise], 5)
     h = math.sqrt(pin_d * pin_d / 4 - rise * rise)
     ring(nm + ', cross hole', [s * 10.2, -h, throw + rise], [s * 10.2, h, throw + rise], 4)
-f = '/home/claude/gen/q/crankoil.txt'; np.savetxt(f, np.array(rows), fmt='%.3f')
-subprocess.run(['/home/claude/gen/cad', '/home/claude/cad-54f0/project', '--only', 'crank.part', '--probe', f], capture_output=True)
+f = paths.scratch('crankoil.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
+paths.probe(f, str(paths.PROJECT), '--only', 'crank.part')
 d = np.loadtxt(f + '.out', usecols=0)
 print('margin %.1f mm outside each hole wall; journal %.0f, pin %.0f, hole in each journal %.0f mm from the centre plane' % (margin, main_d, pin_d, fx))
 for nm in dict.fromkeys(t[0] for t in tag):

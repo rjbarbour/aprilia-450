@@ -2,10 +2,11 @@
 #   1. Inlet: the outline is read back and followed with a flat bucket. Lift, period and the travel of the contact line across the bucket.
 #   2. Exhaust: the outline is read back and followed with the rocker pad. Valve lift and period, set against the old three-arc lobe.
 #   3. Exhaust lobe width against the rocker pad and the gap between the inlet buckets.
-# Run after gen/camlobes.py: python3 gen/camcheck.py [old camshaft file, for comparison]
-import sys, re, math, numpy as np
+# Run after model/generators/camlobes.py: python3 model/checks/camcheck.py [old camshaft file, for comparison]
+import pathlib, sys, re, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 from scipy.interpolate import CubicSpline
-sys.path.insert(0, '/home/claude/gen'); import camgeom as G
+sys.path.insert(0, str(paths.GENERATORS)); import camgeom as G
 deg = math.pi / 180
 def outline(src, name):
     s = re.search(r'let %s = (.*)' % name, src).group(1); pts = np.array([tuple(map(float, m)) for m in re.findall(r'\[(-?[\d.]+), (-?[\d.]+)\]', s)])
@@ -40,7 +41,7 @@ for nm, src in (('new outline', cur), ('old three-arc outline', old)):
     o, rb = outline(src, 'inlet_shape'); lift, off = flat_follow(o, rb, th)
     print('   %-26s %10.3f %14.1f %14.1f %13.2f mm %11.2f mm' % (nm, lift.max(), period(th, lift, 1.0), period(th, lift, 0.005), np.abs(off).max(), bucket_r))
     if nm == 'new outline':
-        csv = np.loadtxt('/home/claude/aprilia-450/tools/cam/candidate-lift.csv', delimiter=',', skiprows=1); want = np.interp(th / deg, csv[:, 0], csv[:, 1], left=0, right=0)
+        csv = np.loadtxt(paths.REPO / 'tools/cam/candidate-lift.csv', delimiter=',', skiprows=1); want = np.interp(th / deg, csv[:, 0], csv[:, 1], left=0, right=0)
         print('   greatest difference between the outline\'s lift and the lift curve in candidate-lift.csv: %.4f mm' % np.abs(lift - want).max())
         print('   the contact line stays %.2f mm inside the edge of the bucket\'s flat top' % (bucket_r - np.abs(off).max()))
 print('\n2. EXHAUST lobe, followed with the rocker pad (radius %.1f mm), valve geared to the rocker at %.0f mm per turn as in the model' % (R['pad_r'], G.PER_TURN))

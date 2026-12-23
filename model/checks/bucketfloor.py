@@ -1,8 +1,9 @@
 # Metal between the bottom of each inlet bucket bore and the inlet port below it. Rays leave points round the lower half of the
 # bore's bottom edge, and across its bottom face, in many downward directions; the shortest is the wall.
-# Run after a plain build: python3 gen/bucketfloor.py [project folder]
-import sys, re, math, subprocess, numpy as np
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
+# Run after a plain build: python3 model/checks/bucketfloor.py [project folder]
+import pathlib, sys, re, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
 # The valve angle, valve position, seat height and the bucket bore's start and diameter are read from the head, where they are defined.
 src = open(root + '/head.part.txt').read()
 let = lambda name: float(re.search(r'let %s = (-?[\d.]+)' % name, src).group(1))
@@ -20,9 +21,9 @@ for sx in (1, -1):
                 for b in np.radians(np.arange(0, 360, 30)):
                     d = -math.cos(t) * ax + math.sin(t) * (math.cos(b) * e1 + math.sin(b) * e2); rays.append(np.r_[p, d])
                     if t == 0: break
-rays = np.array(rays); f = '/tmp/bucketfloor.txt'; np.savetxt(f, rays, fmt='%.4f')
-sys.path.insert(0, '/home/claude/gen'); import dims
-o = np.loadtxt(dims.probe([root, '--only', 'head.part', '--probe', f], f));     # stops if the probe fails
+rays = np.array(rays); f = paths.scratch('bucketfloor.txt'); np.savetxt(f, rays, fmt='%.4f')
+import dims
+o = np.loadtxt(paths.probe(f, root, '--only', 'head.part'));     # stops if the probe fails
 dist = o[:, 0].copy(); dist[dist < 0.2] = np.inf   # a ray that leaves at once started on an edge that the cam box has cut away
 i = int(np.argmin(dist))
 print('Inlet bucket bore floor to the nearest space below it: %.2f mm, from [%.1f, %.1f, %.1f] toward [%.2f, %.2f, %.2f]; %d rays' % (dist[i], *rays[i, :3], *rays[i, 3:], len(rays)))

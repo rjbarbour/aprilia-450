@@ -1,9 +1,10 @@
 # Generator for the engine's assembly files: main.asm and one .asm per sub-assembly.
-# Source of truth for the assembly structure. Run after cases.py:  python3 gen/asm.py
+# Source of truth for the assembly structure. Run after cases.py:  python3 model/generators/asm.py
 # Frames are read from the generated case files, so the sub-assemblies place their parts on the same axes as the cases.
-import re, json, sys
-OIL = json.load(open('/home/claude/gen/oil.json'))   # written by cases.py
-P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project/'
+import pathlib, re, json, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+OIL = json.load(open(paths.GENERATORS / 'oil.json'))   # written by cases.py
+P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
 
 def read_frames(fname):
     lets, frames = [], {}
@@ -58,7 +59,6 @@ class Asm:
         self.a('}'); open(P + self.fname + '.asm.txt', 'w').write('\n'.join(self.L) + '\n')
 
 SUBS = {}   # instance name in main -> Asm
-RENAME = {} # old flat body name -> new body name
 
 def sub(inst, fname, title, note=None, frames=()):
     s = Asm(fname, title, note, frames); SUBS[inst] = s; return s
@@ -109,15 +109,15 @@ t.use('front_chain', 'cam_chain'); t.fix('front_chain_on', 'chain_front', 'front
 t.use('rear_chain', 'cam_chain'); t.fix('rear_chain_on', 'chain_rear', 'rear_chain.base')
 
 # ---------------------------------------------------------------- cylinders, each in its own axes: origin on the case deck, Z up the bore
-sys.path.insert(0, '/home/claude/gen'); import camgeom
-CAM = camgeom.CAM                    # each camshaft's hand, turns per crank turn and angle at crank 0, defined once in gen/camgeom.py
-PER_TURN = camgeom.PER_TURN          # mm of exhaust valve travel per turn of the rocker, defined once in gen/camgeom.py
+sys.path.insert(0, str(paths.GENERATORS)); import camgeom
+CAM = camgeom.CAM                    # each camshaft's hand, turns per crank turn and angle at crank 0, defined once in model/generators/camgeom.py
+PER_TURN = camgeom.PER_TURN          # mm of exhaust valve travel per turn of the rocker, defined once in model/generators/camgeom.py
 def _rocker_at(cy):
     # Where the exhaust rocker stands with the crank at its starting angle. The valves are geared to the rocker from this pose, so it
     # must be the swing that the exhaust lobe really gives there, or the valves sit off their seats all the way round.
-    # The lift curve is the one gen/camlobes.py drew the lobe from; full lift comes when the lobe points straight up the head.
+    # The lift curve is the one model/generators/camlobes.py drew the lobe from; full lift comes when the lobe points straight up the head.
     import json, re, numpy as np
-    c = json.load(open('/home/claude/gen/camlobes.json'))['exhaust']
+    c = json.load(open(paths.GENERATORS / 'camlobes.json'))['exhaust']
     centre = float(re.search(r'param centre: angle = ([\d.]+)', open(P + 'camshaft.part.txt').read()).group(1))
     hand, ratio, cam_at = CAM[cy]; a = (cam_at + hand * centre + 180) % 360 - 180          # cam angle from full exhaust lift
     lift = float(np.interp(abs(a), c['alpha_deg'], c['valve_lift_curve'], right=0))
@@ -244,7 +244,7 @@ M = Asm('main', '77 degree V-twin engine, second pass',
 M.use('case_left', 'case_left'); M.use('case_right', 'case_right')
 M.fix('case_joint', 'case_left.world_fix', 'case_right.joint_face')
 # Joint screws: positions and sizes come from cases.py. Length is chosen so that about two diameters of thread are in the right half
-SCREWS = json.load(open('/home/claude/gen/screws.json'))
+SCREWS = json.load(open(paths.GENERATORS / 'screws.json'))
 M.a('  // Joint screws, from the left: seven M7 and nine M6')
 for i, (y, z, d, seat) in enumerate(SCREWS, 1):
     length = {65: 80, 60: 75, 54.6: 70}[seat]
@@ -295,10 +295,4 @@ part "Drive link (no shape)" {
   frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 ''')
-# old flat body names -> new, for the tabs
-for inst, s in SUBS.items():
-    for b in s.bodies:
-        old = b if inst not in ('front', 'rear') else inst + '_' + b
-        RENAME[old] = inst + '.' + b
-json.dump(RENAME, open('/home/claude/gen/rename.json', 'w'), indent=0)
 print('files', len(SUBS) + 1, 'bodies', sum(len(s.bodies) for s in SUBS.values()) + 2)

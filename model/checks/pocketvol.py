@@ -1,8 +1,9 @@
 # Volume the four valve pockets take out of the piston crown, worked out from the figures in piston.part (not from the kernel), as a check on the change in chamber volume.
-# Run:  python3 gen/pocketvol.py [<inlet gap> <exhaust gap> <inlet pocket diameter> [<exhaust pocket diameter>]] [project folder]
+# Run:  python3 model/checks/pocketvol.py [<inlet gap> <exhaust gap> <inlet pocket diameter> [<exhaust pocket diameter>]] [project folder]
 # With no sizes it takes them from piston.part; give sizes to try others. Everything else is read from piston.part.
-import math, sys, numpy as np
-sys.path.insert(0, '/home/claude/gen'); import dims
+import pathlib, math, sys, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+import dims
 nums = [float(a) for a in sys.argv[1:] if a.replace('.', '').isdigit()]; root = ([a for a in sys.argv[1:] if not a.replace('.', '').isdigit()] or [None])[0]
 D = dims.piston(root)
 g_in, g_ex, d_in = (nums + [D['in_gap'], D['ex_gap'], D['in_pocket_d']][len(nums):])[:3]; d_ex = nums[3] if len(nums) > 3 else D['ex_pocket_d']

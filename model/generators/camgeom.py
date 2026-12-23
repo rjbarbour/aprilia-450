@@ -1,7 +1,8 @@
 # Shared geometry for the cam lobes: the flat inlet bucket and the exhaust rocker's round pad, as the model draws them.
-# Used by gen/camlobes.py (writes the lobes) and gen/camcheck.py (checks them).
-import math, re, numpy as np
-P = '/home/claude/cad-54f0/project/'
+# Used by model/generators/camlobes.py (writes the lobes) and model/checks/camcheck.py (checks them).
+import pathlib, sys, math, re, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+P = str(paths.PROJECT) + '/'
 def read(part): return open(P + part + '.part.txt').read()
 def head_geom():
     h = read('head'); f = lambda k: float(re.search(r'let %s = (-?[\d.]+)' % k, h).group(1))
@@ -17,9 +18,9 @@ def rocker_geom():
     pad_r = float(re.search(r'circle\(r: ([\d.]+), center: \[%g, %g\]\)' % (pad[0], pad[1]), r).group(1))
     spar_w = float(re.search(r'spar = extrude\(spar_plan, ([\d.]+)\)', r).group(1))
     return dict(pivot=piv, pad=pad, pad_r=pad_r, pad_width=spar_w)
-# Each camshaft's hand, its turns per crank turn and its angle with the crank at 0 (design choices). Defined here only: gen/asm.py and gen/liftsweep.py read it.
+# Each camshaft's hand, its turns per crank turn and its angle with the crank at 0 (design choices). Defined here only: model/generators/asm.py and model/checks/liftsweep.py read it.
 CAM = {'front': (1, 0.5, -24.95), 'rear': (-1, -0.5, 166.45)}
-PER_TURN = 255.0          # mm of exhaust valve travel per turn of the rocker (assumed). Defined here only: gen/asm.py reads it for the valve joints and the rocker's starting angle
+PER_TURN = 255.0          # mm of exhaust valve travel per turn of the rocker (assumed). Defined here only: model/generators/asm.py reads it for the valve joints and the rocker's starting angle
 def pad_centre(valve_lift, R=None, H=None):
     """Pad centre relative to the camshaft centre, head y and z, for an exhaust valve lift in mm. The valve opens as the pad rises."""
     R = R or rocker_geom(); H = H or head_geom(); arm = R['pad'] - R['pivot']

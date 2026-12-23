@@ -1,13 +1,14 @@
 # Compares two runs of wallslices.py and lists thin places that are in the second and were not in the first.
 # Each place is then measured: the metal is probed every 0.1 mm along the two directions of its slice through the middle sample, and the shorter run of metal is the wall there.
 # The same line is probed 1.5 mm to each side, in the slice and out of it, to tell a wall from the tip of a corner.
-# Run:  python3 gen/wallnew.py case_left|case_right <first tag> <second tag> <project folder of the second>
-import sys, subprocess, numpy as np
+# Run:  python3 model/checks/wallnew.py case_left|case_right <first tag> <second tag> <project folder of the second>
+import pathlib, sys, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 from scipy import ndimage as ndi
 body, t0, t1, P = sys.argv[1:5]
 sgn = 1 if body == 'case_left' else -1
 ys = np.arange(-152, 231, 1.0); zs = np.arange(-102, 189, 1.0); xs = np.arange(0.5, 96, 1.0) * sgn
-A = np.load('/home/claude/gen/q/ws_%s_%s.npy' % (body, t0), allow_pickle=True).item(); B = np.load('/home/claude/gen/q/ws_%s_%s.npy' % (body, t1), allow_pickle=True).item()
+A = np.load(paths.scratch('ws_%s_%s.npy' % (body, t0)), allow_pickle=True).item(); B = np.load(paths.scratch('ws_%s_%s.npy' % (body, t1)), allow_pickle=True).item()
 places = []
 for key in B:
     kb, eb = B[key]; ka, ea = A[key]
@@ -36,8 +37,8 @@ def run(line, mid):
     while hi < len(line) - 1 and ins[hi + 1]: hi += 1
     return 99.0 if lo == 0 or hi == len(line) - 1 else (hi - lo + 1) * 0.1
 if places:
-    f = '/home/claude/gen/q/wn_%s.txt' % body; np.savetxt(f, np.vstack(pts), fmt='%.2f')
-    subprocess.run(['/home/claude/gen/cad', P, '--only', body + '.part', '--probe', f], capture_output=True)
+    f = paths.scratch('wn_%s.txt' % body); np.savetxt(f, np.vstack(pts), fmt='%.2f')
+    paths.probe(f, P, '--only', body + '.part')
     d = np.loadtxt(f + '.out', usecols=0).reshape(len(places), 2, 5, len(t)); mid = len(t) // 2; worst = 99; walls = 0
     for (key, box, c, dirs), dd in zip(places, d):
         cen = [run(dd[k][0], mid) for k in (0, 1)]; ks = [k for k in (0, 1) if cen[k] is not None]

@@ -16,8 +16,10 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 | Folder | Contents | Count |
 |---|---|---|
 | `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 74 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 95 files |
-| `generators/` | Python scripts that wrote some of the source files, with three data files they pass between them: `rename.json` (written by `asm.py`), and `screws.json` and `oil.json` (written by `cases.py`); and `rodloads.py`, which works out the rod loads from the model's masses and writes the stress-test files | 16 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`) | 34 scripts and a test, with their recorded outputs for each version |
+| `generators/` | Python scripts that write some of the source files, a test of them, and the four data files they pass between them: `screws.json` and `oil.json` (written by `cases.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 12 files |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps | 32 scripts and a test, with their recorded outputs for each version |
+| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 34 dimensions |
+| `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
 
@@ -25,11 +27,13 @@ Not in this folder, by decision: the built meshes (`design.mesh`, `preview.mesh`
 
 ## Set up the build tool
 
-The scripts that measure the model run the 3D Builds command, which belongs to 3D Builds and is not in this repository. It needs Node 22 or later. `compare.py` and `paths.py` find it and the design's files as below. The other scripts still hold fixed paths (see "What does not work from a fresh clone").
+The scripts that measure the model run the 3D Builds command, which belongs to 3D Builds and is not in this repository. It needs Node 22 or later.
 
 1. Open a 3D Builds design of your own in Claude, or ask for a new one made from `source/`, and ask Claude to copy that design's `artifact-type/` folder to disk and to make the command its instructions describe, a short script that checks `cli.mjs` and runs it.
 2. Set `ENGINE_CAD` to that script's path.
 3. To measure files other than `source/`, set `ENGINE_PROJECT` to their folder. Working files go in `model/scratch/`, which Git ignores, or in the folder named in `ENGINE_SCRATCH`.
+
+Every script finds these through `paths.py` and runs from any folder. A script stops with the command's own message when a measurement fails, so it cannot report the last run's figures. The Python packages they need are in `.github/requirements-ci.txt`. Two runs of the same check at once need a scratch folder each, because a check's working files have fixed names.
 
 ## Before and after a change
 
@@ -43,33 +47,45 @@ python3 model/checks/compare.py compare before.json after.json
 
 A record took about two and a half minutes on four processor cores (measured). Two records of the same files were identical, and a trial copy with the piston crown raised by 0.05 mm was reported as different, with the pistons, their rings and the valve gaps named (both measured on 2026-12-23; the trial's output is [`checks/results-1798066010-f93a/compare_trial.txt`](checks/results-1798066010-f93a/compare_trial.txt)). The record for version `1798066010-f93a` is [`checks/results-1798066010-f93a/measurements.json`](checks/results-1798066010-f93a/measurements.json). A gap is sampled, so a clash between two of the angles is not seen.
 
+## Change a shared dimension
+
+A Partdown file cannot read a value from another, so a size that two parts share is written in both. [`shared.json`](shared.json) holds each such size once, marked with where it comes from, and lists every place that repeats it.
+
+```
+python3 model/generators/shared.py            # after changing a value in shared.json: write it everywhere
+python3 model/generators/cases.py             # then ports.py, camlobes.py and asm.py, then a build
+python3 model/generators/shared.py --check    # change nothing; report a copy that disagrees (part of tools/checks.sh)
+```
+
+- Change a listed size there and not in a part file: the check reports the difference, and the next run would write the old value back.
+- A line that is renamed or reworded is reported as missing, so that its entry is brought up to date.
+- When a new part repeats an existing size, add the place to `copies`. Nothing finds an unlisted copy by itself.
+- The deck height, cylinder angles, mounts, output shaft and ports are not in it: [`tools/interface/`](../tools/interface/README.md) compares every copy of those with the reference data.
+- Agreement is not fit. A size may still need others to change with it, so build and compare as above. An 80 mm bore, for one, also needs its own deck height, rod or piston (issue #33).
+
 ## Which files are generated
 
-Six generators are current. Run `cases.py`, `ports.py`, `camlobes.py` and `asm.py` in that order, then build.
+`shared.py` writes the shared dimensions into the files below and is described above. Five generators write whole files or marked blocks. Run `cases.py`, `ports.py`, `camlobes.py` and `asm.py` in that order, then build.
 
 1. `cases.py` writes `case_left.part.txt`, `case_right.part.txt`, `screws.json` and `oil.json`. It holds the joint screw table and the oil gallery positions.
-2. `asm.py` reads `screws.json` and `oil.json` and writes `main.asm.txt`, the nine sub-assembly files, `drive_link.part.txt` and `rename.json`.
+2. `asm.py` reads `screws.json` and `oil.json` and writes `main.asm.txt`, the nine sub-assembly files and `drive_link.part.txt`.
 3. `ports.py` writes the port lines inside `head.part.txt` (the two branches, the fork and the face bore of each port) and `ports.json`. The rest of `head.part.txt` is edited by hand; do not hand-edit the block it marks as generated.
 4. `camlobes.py` writes the two lobe shapes and three comment lines inside `camshaft.part.txt`, and `camlobes.json`. It takes the inlet lift curve from [`tools/cam/candidate-lift.csv`](../tools/cam/candidate-lift.csv) and the curve's proportions from `tools/cam/inputs.json`; `camgeom.py` holds the rocker geometry it uses for the exhaust lobe, and the two figures that `asm.py` and the lift check share with it: each camshaft's timing and the exhaust valve's travel per turn of the rocker. The rest of `camshaft.part.txt` is edited by hand. The inlet lobe in this snapshot was written from the lift table as it stood before this change, whose lift was 7.50001 mm because the old tool derived it from rounded arc coordinates. Run with that earlier table, `camlobes.py` and `asm.py` reproduce every file in `source/` exactly (checked on a copy). Run with the table as it is now, `camlobes.py` writes an inlet outline that differs by at most 0.0006 mm (calculated). Version `1798042194-40a8` did not run `camlobes.py`, so the outline is still the earlier one; the next run regenerates it.
-5. `retab.py` renames bodies inside a tab file after `asm.py` changes the hierarchy.
-6. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal what its formulas give for the masses at version `1798065286-629b` (worked out by hand). The cap's 0.59 allowance is the generator's default.
+5. `rodloads.py` writes the five `*.test.txt` set-ups, and in the scratch folder `loads.json` and a trial copy of the model with the rod in one piece. It needs the build tool. Run it when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal what its formulas give for the masses at version `1798065286-629b` (worked out by hand). The cap's 0.59 allowance is the generator's default.
 
-Four generators are historical. Do not run them: each would overwrite a file that has since been edited by hand.
+To write to a copy instead of `source/`, set `ENGINE_PROJECT` to its folder; the four data files are still written beside the scripts. `generators/test_generators.py` runs `cases.py`, `ports.py` and `asm.py` on a copy and fails if any committed file would change. It leaves out `camlobes.py` for the reason given above.
 
-1. `parts2.py` wrote the first version of 33 part files (gears, shafts, clutch, starter, pumps and others).
-2. `cam3.py` wrote the three-arc lobes in `camshaft.part.txt`, now replaced by `camlobes.py`. `cam.py` is its lift-curve prototype.
-3. `build.py` wrote `build_it.tab.txt` up to version `1798038162-7e1d`. The tab has since been edited in the 3D Builds design: bought-in parts and new making steps (the parts list work, issue #16), and two notes for the deeper pockets and the rounded septum (issue #67).
+Comments in the source that name a script as `gen/…` mean the one of that name in `generators/` or `checks/`. The scripts that wrote the first versions (`parts2.py`, `cam.py`, `cam3.py`, `build.py`) and the ones that served a finished renaming (`retab.py`, `cmpbodies.py`) were removed in issue #35, because running one would have overwritten later work; they are in the Git history.
 
 These part files are edited by hand and have no generator: `piston`, `inlet_sleeve`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
 
+## Which copy is the record
+
+This folder on `main` is the record (decision D-NN). The 3D Builds design is the working copy of whoever holds the turn to save it. A turn starts by comparing the design's files with this folder, and ends with a pull request that brings the changes back. One session saves at a time.
+
 ## What does not work from a fresh clone
 
-1. **Paths.** Every generator and check script holds absolute paths from the session that wrote it (`/home/claude/cad-54f0/project/`, `/home/claude/gen/`). They do not run elsewhere unedited.
-2. **Build tool.** The checks call the 3D Builds command (`--probe`, `--gap`, `--pose`). There is no way to run them without an open 3D Builds design.
-3. **Two sources of truth.** The 3D Builds design is the working copy. This folder is a snapshot and goes out of date at the design's next save. Issue #34 decides which one owns the model.
-4. **Shared dimensions.** The interface points and the engine parameters (bore, stroke, V angle, deck heights) are repeated across generators and part files instead of defined once.
-
-Issues #33 (code quality review), #34 (architecture review) and #35 (refactor) cover these.
+The measurements need the 3D Builds command, which is set up as above from an open 3D Builds design. Everything else, `tools/checks.sh` included, runs without it.
 
 ## Figures for this snapshot
 

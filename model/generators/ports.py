@@ -1,9 +1,10 @@
 # Port centre lines and forks for the head. Writes the block of head.part.txt between the lines "// Ports:" and "// Valve stems",
-# and gen/ports.json, which gen/portarea.py reads to place its stations. The face bores (in_bore, ex_bore) are not changed here:
+# and model/generators/ports.json, which model/checks/portarea.py reads to place its stations. The face bores (in_bore, ex_bore) are not changed here:
 # their positions are the measured port faces, which are part of the interface.
-# Run:  python3 gen/ports.py [project folder]        then a plain build, then  python3 gen/portarea.py new
-import sys, re, json, math, numpy as np
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
+# Run:  python3 model/generators/ports.py [project folder]        then a plain build, then  python3 model/checks/portarea.py new
+import pathlib, sys, re, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
 path = root + '/head.part.txt'; src = open(path).read()
 def par(name): return float(re.search(r'param %s: \w+ = ([\d.]+)' % name, src).group(1))
 def let(name): return float(re.search(r'let %s = (-?[\d.]+)' % name, src).group(1))
@@ -98,5 +99,5 @@ m_in = re.search(r'\n(  in_bore = cut\(.*?\))\n', src).group(1); m_ex = re.searc
 block = '\n'.join([head] + lines[:k] + [m_in] + lines[k:] + [m_ex]) + '\n\n'
 i0 = src.index('  // Ports:'); i1 = src.index('  // Valve stems')
 open(path, 'w').write(src[:i0] + block + src[i1:])
-json.dump(out, open('/home/claude/gen/ports.json', 'w'))
+json.dump(out, open(paths.GENERATORS / 'ports.json', 'w'))
 print('\n'.join(notes))

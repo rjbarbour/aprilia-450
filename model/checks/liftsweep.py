@@ -1,14 +1,14 @@
 # Valve positions read from the built model at steps of crank angle: the corner of each valve's bounding box moves with the valve,
 # so its distance from where it is when the valve is shut is the lift. Also lists any overlaps at each pose.
-# Run: python3 gen/liftsweep.py STEP_DEG [project folder]
-import sys, re, subprocess, numpy as np
-step = float(sys.argv[1]); root = sys.argv[2] if len(sys.argv) > 2 else '/home/claude/cad-54f0/project'
+# Run: python3 model/checks/liftsweep.py STEP_DEG [project folder]
+import pathlib, sys, re, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+step = float(sys.argv[1]); root = sys.argv[2] if len(sys.argv) > 2 else str(paths.PROJECT)
 names = ['front.in_a_valve', 'front.ex_a_valve', 'rear.in_a_valve', 'rear.ex_a_valve']; rows = []; laps = []
 for a in np.arange(0, 720, step):
-    o = subprocess.run(['/home/claude/gen/cad', root, '--pose', 'crank_train.spin=%g' % a], capture_output=True, text=True).stdout
-    b = open('/tmp/bodies.txt').read(); r = []
+    o = paths.cad(root, '--pose', 'crank_train.spin=%g' % a); r = []
     for n in names:
-        m = re.search(r'"%s": about x (-?[\d.]+)\.\.(-?[\d.]+), y (-?[\d.]+)\.\.(-?[\d.]+), z (-?[\d.]+)\.\.(-?[\d.]+)' % re.escape(n), b); r.append([float(m.group(3)), float(m.group(5))])
+        m = re.search(r'"%s": about x (-?[\d.]+)\.\.(-?[\d.]+), y (-?[\d.]+)\.\.(-?[\d.]+), z (-?[\d.]+)\.\.(-?[\d.]+)' % re.escape(n), o); r.append([float(m.group(3)), float(m.group(5))])
     rows.append(r); laps.append('; '.join(l[8:].split(':')[0] for l in o.splitlines() if l.startswith('OVERLAP')))
 rows = np.array(rows); ang = np.arange(0, 720, step)
 print('crank deg  ' + '  '.join('%-18s' % n for n in names) + '  overlaps')
@@ -17,12 +17,12 @@ for k in range(4):
     p = rows[:, k, :]; d = np.linalg.norm(p[:, None, :] - p[None, :, :], axis=2); i, j = np.unravel_index(d.argmax(), d.shape)
     # the shut end is the one where the valve dwells: more poses lie near it
     shut = i if (d[i] < 0.05).sum() >= (d[j] < 0.05).sum() else j; ref.append(p[shut])
-# what each lift should be, from the curves the lobes were drawn from (inlet: tools/cam/candidate-lift.csv; exhaust: gen/camlobes.json)
+# what each lift should be, from the curves the lobes were drawn from (inlet: tools/cam/candidate-lift.csv; exhaust: model/generators/camlobes.json)
 import json
-csv = np.loadtxt('/home/claude/aprilia-450/tools/cam/candidate-lift.csv', delimiter=',', skiprows=1); ex = json.load(open('/home/claude/gen/camlobes.json'))['exhaust']
+csv = np.loadtxt(paths.REPO / 'tools/cam/candidate-lift.csv', delimiter=',', skiprows=1); ex = json.load(open(paths.GENERATORS / 'camlobes.json'))['exhaust']
 centre = float(re.search(r'param centre: angle = ([\d.]+)', open(root + '/camshaft.part.txt').read()).group(1))
-sys.path.insert(0, '/home/claude/gen'); import camgeom
-CAM = camgeom.CAM          # hand, cam turns per crank turn, cam angle at crank 0: defined once in gen/camgeom.py
+sys.path.insert(0, str(paths.GENERATORS)); import camgeom
+CAM = camgeom.CAM          # hand, cam turns per crank turn, cam angle at crank 0: defined once in model/generators/camgeom.py
 def want(n, a):
     hand, ratio, at = CAM[n.split('.')[0]]; beta = at + ratio * a
     if '.in_' in n: al = (beta - hand * centre + 180) % 360 - 180; return float(np.interp(abs(al), csv[:, 0], csv[:, 1], right=0))

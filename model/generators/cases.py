@@ -1,6 +1,7 @@
-import math, sys
-# Generator for the two crankcase halves. Run first:  python3 gen/cases.py [project folder]
-P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project/'
+import pathlib, math, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+# Generator for the two crankcase halves. Run first:  python3 model/generators/cases.py [project folder]
+P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
 # Two galleries run across the joint, 7.1 mm inside the front lower face. That face runs from (-30, -100) up to (-72, -55).
 # The clean gallery (G) carries filtered oil to both main bearings; the dirty gallery (D) carries the pump's delivery to the filter.
 # why: the filter stands on the left half, where the lower face is free, and the pump is in the right half, so the pump's oil has to cross the joint to reach it and the filtered oil has to cross back to the right main bearing
@@ -36,7 +37,7 @@ BN = (32 / 59.3633, 50 / 59.3633); BY, BZ = 204, 88 - 26 * 32 / 50; BX = -46
 def on_breather(h): return '%s, %.2f, %.2f' % (BX, BY + h * BN[0], BZ + h * BN[1])
 # Joint screws: y, z, thread size, and the x of the face that the head seats on (65 alternator chest floor, 60 outer face, 54.6 swingarm pivot face).
 # why: the third screw stands at (-66, -40), moved from (-62, -44), to leave metal beside the main bearing feed, which now passes there
-# Placed where a 7 mm column of metal runs through both halves clear of every chamber, bore and drilling (gen/landmap.py, gen/landpick.py). The original engine has fifteen: seven M7 and eight M6
+# Placed where a 7 mm column of metal runs through both halves clear of every chamber, bore and drilling (model/checks/landmap.py, model/checks/landpick.py). The original engine has fifteen: seven M7 and eight M6
 SCREWS = [(-108, 20, 6, 65), (-84, -12, 7, 65), (-66, -40, 7, 65), (-33, -66, 7, 65), (8, -93, 6, 60), (58, -88, 7, 60), (106, -88, 6, 60), (148, -85, 6, 60),
           (201, -50, 6, 60), (212, 12, 6, 54.6), (204, 60, 6, 54.6), (180, 76, 6, 60), (131, 81.3, 6, 60), (87, 55, 7, 65), (60, -35, 7, 65), (-23, 112, 7, 65)]
 SCREW_ISLANDS = ''.join(' - circle(r: 7.5, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
@@ -516,6 +517,6 @@ part "Crankcase, right half" {
 '''
 open(P+'case_right.part.txt','w').write(right)
 import json
-json.dump(SCREWS, open('/home/claude/gen/screws.json', 'w'))
-json.dump({'feed_turn': round(GA, 3), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open('/home/claude/gen/oil.json', 'w'))
+json.dump(SCREWS, open(paths.GENERATORS / 'screws.json', 'w'))
+json.dump({'feed_turn': round(GA, 3), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open(paths.GENERATORS / 'oil.json', 'w'))
 print('ok')
