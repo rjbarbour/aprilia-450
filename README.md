@@ -73,6 +73,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | What evidence there is for each requirement, and what has none | [`requirements/matrix.md`](requirements/matrix.md) | Table written from the records beside it | Supporting; [`INTENT.md`](INTENT.md) holds the requirements, issues and results files hold the findings |
 | Check of the model against the agreed frame mounts, shafts and ports | [`tools/interface/`](tools/interface/) | Script | Supporting; the reference data holds the agreed figures |
 | Sums for the modified original engine: rev limit, piston, springs, gearing, flywheel, oil | [`tools/modified/`](tools/modified/) | Script | Supporting; decision D-15 holds the choices |
+| Whole-engine budgets for the custom engine: mass, heat, fuel, electrical charge, chain pull | [`tools/budgets/`](tools/budgets/) | Script | Supporting; the review that uses them is on issue #60 |
 | Library and command line for designing a cam lobe, for any engine | [`tools/camlobe/`](tools/camlobe/) | Library | Supporting; this engine's cam inputs are in `tools/cam/` |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 

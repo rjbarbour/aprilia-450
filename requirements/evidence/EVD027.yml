@@ -1,0 +1,22 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Heat to carry at 70 mph
+level: 1.27
+links:
+- REQ004: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
+normative: true
+ref: ''
+references:
+- keyword: Custom, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.4
+  path: tools/budgets/results.md
+  type: file
+result: against
+reviewed: fL7jyD8cqM03bOZVNAAhfC8hTm4taZh-aBmwtEbstyI=
+source: |
+  tools/budgets/results.md
+status: calculated
+text: |
+  About 10 kW to the coolant and 4.7 kW to the oil at 70 mph on 15/48 (calculated from an uncalibrated cylinder model and an assumed split). The coolant figure is the same as for the original engine at the same power, so the original radiators should serve if they do now; their capacity is unknown. The oil figure is more than twice what the drawn cases, covers and tank are estimated to shed, and no oil cooler is drawn. The original would face the same sum, so the split may be too high.
+version: 1798066010-f93a

@@ -19,15 +19,15 @@ Nothing here has been built or tested. No entry means that a requirement is met:
 | REQ009 | Weight | Unclear | Unclear |
 | REQ010 | Peak power | Partial | Unclear |
 | REQ011 | Power-to-weight and throttle response | Partial | Unclear |
-| REQ012 | Efficiency at cruising speed | **No evidence** | **No evidence** |
+| REQ012 | Efficiency at cruising speed | Partial | Evidence against |
 | REQ013 | Bought parts where they exist | Partial | Partial |
 | REQ014 | Original gearbox carried over | Partial | Evidence against |
 | REQ015 | Realistic to manufacture | **No evidence** | Evidence against |
 
 ## No evidence yet
 
-- **Modified original**, 4 of 15: Stays within the original outline; Starts and runs dependably; Efficiency at cruising speed; Realistic to manufacture.
-- **Custom**, 2 of 15: Service interval; Efficiency at cruising speed.
+- **Modified original**, 3 of 15: Stays within the original outline; Starts and runs dependably; Realistic to manufacture.
+- **Custom**, 1 of 15: Service interval.
 
 ## Each requirement
 
@@ -66,7 +66,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
-| EVD014 | Custom | **Mass as drawn.** 36.4 kg from the model's volumes and assumed densities, 12% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. The outline has not been compared. Taken on model version `1798066010-f93a`. | Cannot be judged yet | Calculated | [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 36.4 kg from the model's volumes and assumed densities, 12% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 3 kg (assumed), which would make it about 38 kg. The outline has not been compared. Taken on model version `1798066010-f93a`. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** The original engine's outline compared with the custom one, from the engine scan.
 
@@ -82,8 +82,9 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | EVD020 | Modified original | **Engine speed at 70 mph with a taller final drive.** A 15/44 final drive gives about 7,000 rpm at 70 mph, 70% of the draft 10,000 rpm limiter. Whether that sprocket fits the RXV hub is not known. | Partly supports it | Calculated | [#75](https://github.com/rjbarbour/aprilia-450/issues/75#issuecomment-8007873392) |
 | EVD004 | Custom | **Power at 70 mph.** Full throttle gives 32 to 48 hp at 7,600 rpm, against about 18 hp to hold 70 mph (calculated from an assumed drag area, rolling resistance, weight and drivetrain loss). The cylinder model is uncalibrated. Nothing here covers heat over tens of minutes. | Partly supports it | Calculated | [`tools/cylinder/results.md`](../tools/cylinder/results.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 | EVD006 | Custom | **Engine speed at 70 mph on standard gearing.** 70 mph is about 7,500 to 7,800 rpm in top gear, 83% to 87% of the 9,000 rpm ceiling now in the model. A taller final drive is proposed but not chosen. | Counts against it | Calculated | [`docs/decisions.md`](../docs/decisions.md) |
+| EVD027 | Custom | **Heat to carry at 70 mph.** About 10 kW to the coolant and 4.7 kW to the oil at 70 mph on 15/48 (calculated from an uncalibrated cylinder model and an assumed split). The coolant figure is the same as for the original engine at the same power, so the original radiators should serve if they do now; their capacity is unknown. The oil figure is more than twice what the drawn cases, covers and tank are estimated to shed, and no oil cooler is drawn. The original would face the same sum, so the split may be too high. Taken on model version `1798066010-f93a`. | Counts against it | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md) |
 
-**Still needed:** A heat balance at 70 mph: heat from the engine against what the radiators and oil can carry (#60). A gearing choice (#8, #75).
+**Still needed:** The capacity of the original radiators, and where the oil's heat goes: both need a measurement on a running original engine (#24). A gearing choice (#8, #75).
 
 ### REQ005 Well behaved at low speed and idle
 
@@ -150,7 +151,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD025 | Modified original | **Added weight.** About 0.7 kg of oil and up to 0.25 kg of flywheel weight, plus a larger tank. No limit is set to judge it against. | Cannot be judged yet | Calculated | [#76](https://github.com/rjbarbour/aprilia-450/issues/76#issuecomment-8007873763), [#77](https://github.com/rjbarbour/aprilia-450/issues/77#issuecomment-8007874108) |
-| EVD014 | Custom | **Mass as drawn.** 36.4 kg from the model's volumes and assumed densities, 12% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. The outline has not been compared. Taken on model version `1798066010-f93a`. | Cannot be judged yet | Calculated | [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 36.4 kg from the model's volumes and assumed densities, 12% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 3 kg (assumed), which would make it about 38 kg. The outline has not been compared. Taken on model version `1798066010-f93a`. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** A limit in kilograms, and the owner's engine weighed.
 
@@ -176,7 +177,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD024 | Modified original | **Expected peak power.** About 49 to 54 hp with a 10,000 rpm limiter, a loss of 1 to 6 hp from the claimed 55. The upper figures rest on that claim, not on a dyno curve. | Partly supports it | Calculated | [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385) |
-| EVD014 | Custom | **Mass as drawn.** 36.4 kg from the model's volumes and assumed densities, 12% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. The outline has not been compared. Taken on model version `1798066010-f93a`. | Cannot be judged yet | Calculated | [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 36.4 kg from the model's volumes and assumed densities, 12% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 3 kg (assumed), which would make it about 38 kg. The outline has not been compared. Taken on model version `1798066010-f93a`. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 | EVD015 | Custom | **Peak power.** 36 to 52 hp at 9,000 rpm. The allowance is 45 to 50 hp, taking 5 to 10 hp from the claimed 55 (documented), so the range runs from below it to above it. The cylinder model is uncalibrated. | Cannot be judged yet | Calculated | [`tools/cylinder/results.md`](../tools/cylinder/results.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** A figure for response, and an acceleration calculation with the chosen flywheel.
@@ -187,7 +188,12 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 Quoted from [`INTENT.md`](../INTENT.md).
 
-**Still needed:** Fuel use at 70 mph for each engine at the same power, from the cylinder model.
+| | Engine | Evidence | Result | Status | Source |
+|---|---|---|---|---|---|
+| EVD029 | Modified original | **Fuel at 70 mph.** About 2 to 3% less fuel than the original at the same power with the proposed 12:1 pistons and a 15/44 final drive, and about 1.5% more if the final drive stays at 15/48. Calculated from an uncalibrated cylinder model. Taken on model version `1798066010-f93a`. | Partly supports it | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md) |
+| EVD028 | Custom | **Fuel at 70 mph.** About 2% more fuel than the original at the same power and gearing, because its compression is lower. A 15/44 final drive turns that into about 2% less, but would give the original 4% less. Calculated from an uncalibrated cylinder model. Taken on model version `1798066010-f93a`. | Counts against it | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md) |
+
+**Still needed:** A target in percent, and fuel use measured on a running engine at 70 mph (#24).
 
 ### REQ013 Bought parts where they exist
 
