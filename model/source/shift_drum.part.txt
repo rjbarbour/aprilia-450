@@ -3,7 +3,7 @@ part "Selector drum and shaft (stand-in)" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#70767e"
   bought
-  designation "Original selector drum, forks and shaft, carried over"
+  designation "Original selector drum, forks, fork shafts, selector shaft and detent, carried over"
   // rough: a stand-in for the original selector parts; only the shaft end is at its measured place
   sketch drum_plan on yz(-34) { d = circle(d: 40, center: [128, -36]) }
   drum = extrude(drum_plan, 68)

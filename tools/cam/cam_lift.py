@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Cam lift curves on a flat bucket: displacement and its six derivatives.
 
-Compares the model's present three-arc inlet lobe with a candidate lift curve
-that has clearance ramps and an acceleration curve smooth enough for jerk,
+Compares the three-arc inlet lobe the model first held with the candidate lift
+curve that replaced it, which has clearance ramps and an acceleration curve smooth enough for jerk,
 snap, crackle and pop to stay finite and continuous.
 
 Run from the repository root:
     python3 tools/cam/cam_lift.py
-It reads tools/cam/inputs.json and the lobe and bucket from model/source/, and writes results.md, candidate-lift.csv and
+It reads tools/cam/inputs.json and the lobe width, bucket radius and rev ceiling
+from model/source/, and writes results.md, candidate-lift.csv and
 cam-lift-derivatives.png beside it. Needs NumPy and Matplotlib.
 
 Kinematics only: the valve gear is taken as rigid. Spring surge, bucket
@@ -32,25 +33,18 @@ def load_inputs():
         raise SystemExit("inputs.json has no value for: " + ", ".join(missing))
     v = {k: e["value"] for k, e in raw.items() if not k.startswith("_")}
     v.update(model_values())
+    v.update(lift=v["lift_mm"], base_radius=v["base_radius_mm"], flank_radius=v["superseded_flank_radius_mm"], nose_radius=v["superseded_nose_radius_mm"])
     return v, raw
 
 
 def model_values():
-    """The lobe and bucket as drawn, read from the model source so that they are defined once."""
+    """Lobe width, bucket radius and rev ceiling as drawn, read from the model source so that they are defined once."""
     cam = (SOURCE / "camshaft.part.txt").read_text()
-    shape = re.search(r"let inlet_shape = (.*)", cam).group(1)
-    pts = [tuple(map(float, m)) for m in re.findall(r"\[(-?[\d.]+), (-?[\d.]+)\]", shape)]
-    radii = [float(r) for r in re.findall(r"radius: ([\d.]+)", shape)]
-    base = math.hypot(*pts[0])                       # the path starts where the base circle meets a flank
-    flank_r, nose_r = radii[0], radii[1]
-    qx, qy = pts[1]                                  # where that flank meets the nose arc
-    nose_centre = qx - math.sqrt(nose_r ** 2 - qy ** 2)
     width = float(re.search(r"inlet_lobe_a = extrude\(in_a_plan, ([\d.]+)\)", cam).group(1))
     bucket = (SOURCE / "bucket.part.txt").read_text()
     bucket_r = float(re.search(r"polygon\(\[\[0, top\], \[([\d.]+), top\]", bucket).group(1))
     ceiling = float(re.search(r"param rev_limit: \w+ = ([\d.]+)", (SOURCE / "crank.part.txt").read_text()).group(1))
-    return dict(base_radius=base, flank_radius=flank_r, nose_radius=nose_r, lift=nose_centre + nose_r - base,
-                lobe_width=width, bucket_diameter=2 * bucket_r, speed_model_ceiling_rpm=ceiling)
+    return dict(lobe_width=width, bucket_diameter=2 * bucket_r, speed_model_ceiling_rpm=ceiling)
 
 
 # ---------------------------------------------------------------- three-arc lobe
@@ -193,7 +187,7 @@ def main():
     f_a, half_a, gamma_a = three_arc(th_a, v["base_radius"], v["flank_radius"], v["nose_radius"], v["lift"])
 
     rows = []
-    for name, th, f in (("Three-arc lobe (model)", th_a, f_a), ("Candidate", th_c, f_c)):
+    for name, th, f in (("Three-arc lobe (superseded)", th_a, f_a), ("Candidate (now in the model)", th_c, f_c)):
         off, rho = limits(th, f, v["base_radius"])
         if rho <= 0:
             raise SystemExit(f"{name}: the lobe's radius of curvature falls to {rho:.2f} mm, so a flat bucket cannot follow it. "
@@ -212,7 +206,7 @@ def main():
              "Every figure is calculated from the inputs, whose evidence status is in the inputs file. "
              "Kinematics only: the valve gear is taken as rigid. Nothing has been built or tested.\n")
     L.append("## Shape\n")
-    L.append("| | Three-arc lobe (model) | Candidate |\n|---|---|---|")
+    L.append("| | Three-arc lobe (superseded) | Candidate (now in the model) |\n|---|---|---|")
     a, c = rows
     L.append(f"| Lift | {v['lift']:.2f} mm | {c['f'][0].max():.2f} mm, of which the ramp is {c['f'][0][np.searchsorted(c['th'], c['th'][0] + p['ramp_blend'] + p['ramp_hold'])]:.2f} mm |")
     L.append(f"| Open period at {v['reference_lift']:g} mm lift | {a['dur_ref']:.1f}° | {c['dur_ref']:.1f}° |")
@@ -302,8 +296,8 @@ def plot(rows, v, deg, half_a, gamma_a):
                 ya[np.abs(a["th"] - s) < 0.15 * deg] = np.nan
             for s in steps:
                 ax.axvline(s / deg, color=blue, lw=0.8, ls=(0, (2, 2)), alpha=0.7)
-        ax.plot(a["th"] / deg, ya, color=blue, lw=2, label="Three-arc lobe in the model")
-        ax.plot(c["th"] / deg, c["f"][k] * sc, color=orange, lw=2, label="Candidate with ramps")
+        ax.plot(a["th"] / deg, ya, color=blue, lw=2, label="Three-arc lobe, superseded")
+        ax.plot(c["th"] / deg, c["f"][k] * sc, color=orange, lw=2, label="Candidate with ramps, now in the model")
         ax.axhline(0, color="#e3e3e3", lw=0.8, zorder=0)
         unit = "mm" if k == 0 else f"mm/deg{'' if k == 1 else '$^{%d}$' % k}"
         ax.set_ylabel(f"{NAMES[k]}\n{unit}", color=ink)

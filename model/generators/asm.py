@@ -29,6 +29,10 @@ FRAMES['rotor_seat'] = 'place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'  
 for k in ('feed_union', 'return_union', 'guard_screw_a', 'guard_screw_b'): FRAMES[k + '_seat'] = FRAMES.pop(k)   # these names are bodies
 FRAMES['sprag_seat'] = 'place(origin: [67, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'
 
+def _size(part, name):
+    import re
+    return re.search(r'param %s: length = ([\d.]+)' % name, open(P + part + '.part.txt').read()).group(1)
+
 class Asm:
     def __init__(self, fname, title, note=None, frames=()):
         self.fname = fname; self.L = ['partdown 2', 'assembly "%s" {' % title]
@@ -105,8 +109,18 @@ t.use('front_chain', 'cam_chain'); t.fix('front_chain_on', 'chain_front', 'front
 t.use('rear_chain', 'cam_chain'); t.fix('rear_chain_on', 'chain_rear', 'rear_chain.base')
 
 # ---------------------------------------------------------------- cylinders, each in its own axes: origin on the case deck, Z up the bore
-ROCK = {'front': -5, 'rear': 0}
 CAM = {'front': (1, 0.5, -24.95), 'rear': (-1, -0.5, 166.45)}
+def _rocker_at(cy):
+    # Where the exhaust rocker stands with the crank at its starting angle. The valves are geared to the rocker from this pose, so it
+    # must be the swing that the exhaust lobe really gives there, or the valves sit off their seats all the way round.
+    # The lift curve is the one gen/camlobes.py drew the lobe from; full lift comes when the lobe points straight up the head.
+    import json, re, numpy as np
+    c = json.load(open('/home/claude/gen/camlobes.json'))['exhaust']
+    centre = float(re.search(r'param centre: angle = ([\d.]+)', open(P + 'camshaft.part.txt').read()).group(1))
+    hand, ratio, cam_at = CAM[cy]; a = (cam_at + hand * centre + 180) % 360 - 180          # cam angle from full exhaust lift
+    lift = float(np.interp(abs(a), c['alpha_deg'], c['valve_lift_curve'], right=0))
+    return round(-lift * 360 / 255, 3) + 0.0                                          # the + 0.0 turns a minus zero into zero
+ROCK = {cy: _rocker_at(cy) for cy in ('front', 'rear')}
 INJ = {'front': (20, 1), 'rear': (20, 1)}   # injector boss angle about the bore, and connector side
 def cylinder(cy):
     hand, ratio, cam_at = CAM[cy]
@@ -145,6 +159,8 @@ def cylinder(cy):
     s.use('plug', 'spark_plug'); s.fix('plug_in', 'head.plug', 'plug.base')
     turn, side = INJ[cy]
     s.use('throttle', 'throttle_body', injector_turn='%s deg' % turn, plug_side=side); s.fix('throttle_on', 'head.inlet_face', 'throttle.base')
+    # the sleeve between head and throttle body takes its two bores from those parts, so each size is written in one place
+    s.use('inlet_sleeve', 'inlet_sleeve', head_bore=_size('head', 'inlet_d'), throttle_bore=_size('throttle_body', 'bore')); s.fix('inlet_sleeve_on', 'head.inlet_face', 'inlet_sleeve.base')
     s.use('injector', 'injector'); s.fix('injector_in', 'throttle.injector_seat', 'injector.seat')
     s.use('fuel_cap', 'fuel_cap'); s.fix('fuel_cap_on', 'throttle.injector_seat', 'fuel_cap.seat')
     s.use('fuel_cap_screw', 'fuel_cap_screw'); s.fix('fuel_cap_screw_in', 'fuel_cap.screw_seat', 'fuel_cap_screw.seat')

@@ -1,5 +1,29 @@
 {
-  "_note": "Inputs to cam_lift.py that are not taken from the model source. The lobe's base, flank and nose radii, its width, the bucket radius and the model's rev ceiling are read from model/source/ (camshaft.part.txt, bucket.part.txt, crank.part.txt). Each entry carries its evidence status.",
+  "_note": "Inputs to cam_lift.py. The inlet lobe in the model is generated from this tool's output (model/generators/camlobes.py reads candidate-lift.csv), so the lift and base circle are defined here. The lobe's width, the bucket radius and the model's rev ceiling are read from model/source/. Each entry carries its evidence status.",
+  "lift_mm": {
+    "value": 7.5,
+    "unit": "mm",
+    "status": "assumed",
+    "note": "Design choice, carried from the first lobe drawn in the model. A quarter of the 29.5 mm inlet valve head drawn in the model."
+  },
+  "base_radius_mm": {
+    "value": 14.0,
+    "unit": "mm",
+    "status": "assumed",
+    "note": "Design choice, carried from the first lobe drawn in the model."
+  },
+  "superseded_flank_radius_mm": {
+    "value": 36.8676,
+    "unit": "mm",
+    "status": "documented",
+    "note": "Flank radius of the three-arc inlet lobe that the model held up to design version 1798035818-2c2f (model/source/camshaft.part.txt in this repository's history, commit a491d70). Kept as the comparison."
+  },
+  "superseded_nose_radius_mm": {
+    "value": 2.5,
+    "unit": "mm",
+    "status": "documented",
+    "note": "Nose radius of the same superseded lobe, same source."
+  },
   "reference_lift": {
     "value": 1.0,
     "unit": "mm",
