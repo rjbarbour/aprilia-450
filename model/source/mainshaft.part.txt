@@ -2,7 +2,9 @@ partdown 2
 part "Gearbox mainshaft" {
   material "8620 steel" (density: 0.00785 g/mm3)
   color "#858b93"
-  made by machine then heat_treat then grind
+  // why: the gearbox is carried over whole from the original engine, so neither shaft nor any of its gears is made
+  bought
+  designation "Original RXV 450 five-speed gear set, complete: mainshaft and output shaft with all their gears, from a used engine"
   // why: the original five-speed set is carried over; tooth counts are the manual's RXV figures (12, 13, 15, 19, 21)
   // rough: gears are drawn fixed to the shaft, with no dogs, bushes or selector grooves
   sketch core on yz(-38) { c = circle(d: 20) }

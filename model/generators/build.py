@@ -77,8 +77,8 @@ for c,tdc in (('front','front top dead centre on its firing stroke'),('rear','re
       [{"on":"case_right","up":"+z"},add(c+'_cam_sprocket',c+'_cam',sa,'screw'),add(c+'_cam',h,a['up']),add([c+'_cam_cap_a',c+'_cam_cap_b'],h,a['up']),add(c+'_rocker',h,a['up']),add(c+'_rocker_pin_a',c+'_rocker',sa),add(c+'_rocker_pin_b',c+'_rocker',sb)])
 S("Fit the oil filter, unions and mount spacer","Stand the filter element on the raised seat in the tower on the front of the left case, then screw in the cap with its O-ring and tighten it to 25 N·m. That figure is assumed for this new cap: it is the torque in Aprilia's technical note 012-2006 for the original filter cover (documented, docs/reference/engine-reference-data.md section 7), carried across untested. Screw in the feed union (the short one, with its hexagon just outside the recess), the return union beside it (the long one, so that the two hexagons do not stand side by side) and the breather union on the sloping face behind the gearbox, with its hose led up and back, away from the rear exhaust pipe. Rest the spacer between the upper mount lugs; the frame bolt holds it.",
   [add('filter_element','case_left',FOUT),add('oil_filter','case_left',FOUT,'screw'),add('feed_union','case_right','-y','screw'),add('return_union','case_right','-y','screw'),add('breather_union','case_right',BNO,'screw'),add('mount_spacer','case_left','+z')])
-S("Fit the valve covers, throttle bodies and injectors","Check the valve clearances first: inlet 0.07 to 0.12 mm, exhaust 0.17 to 0.22 mm, as the original. Oil the O-rings and push an injector into each throttle body's boss. Push a fuel cap over the top of each injector and screw it to the post beside it (M5, 5 N·m, assumed): the cap is what holds the injector in against the fuel pressure. The inlet rubbers and the fuel hose are not drawn.",
-  [add('front_cover','front_head',F),add('rear_cover','rear_head',R),add('front_throttle','front_head',AX['front']['thr']),add('rear_throttle','rear_head',AX['rear']['thr']),
+S("Fit the valve covers, throttle bodies and injectors","Check the valve clearances first: inlet 0.07 to 0.12 mm, exhaust 0.17 to 0.22 mm, as the original. Oil the O-rings and push an injector into each throttle body's boss. Push a fuel cap over the top of each injector and screw it to the post beside it (M5, 5 N·m, assumed): the cap is what holds the injector in against the fuel pressure. Put an inlet sleeve between each head and its throttle body, with its smaller bore toward the head. Only the part of the sleeve in the gap is drawn: the spigots and clips that hold a real inlet rubber, and the fuel hose, are not drawn.",
+  [add('front_cover','front_head',F),add('rear_cover','rear_head',R),add('front_inlet_sleeve','front_head',AX['front']['thr']),add('rear_inlet_sleeve','rear_head',AX['rear']['thr']),add('front_throttle','front_head',AX['front']['thr']),add('rear_throttle','rear_head',AX['rear']['thr']),
    add('front_injector','front_throttle',[-0.242,0.736,0.633]),add('rear_injector','rear_throttle',[0.242,-0.923,0.298]),
    add('front_fuel_cap','front_throttle',[-0.242,0.736,0.633]),add('rear_fuel_cap','rear_throttle',[0.242,-0.923,0.298]),
    add('front_fuel_cap_screw','front_fuel_cap',[-0.242,0.736,0.633],'screw'),add('rear_fuel_cap_screw','rear_fuel_cap',[0.242,-0.923,0.298],'screw')])
@@ -92,7 +92,7 @@ tab={"title":"Build it","about":"Have the parts made, then assemble the engine",
    {"name":"Cam chain guides and tensioners","note":"Not drawn","count":2},
    {"name":"Selector forks, shaft and detent","note":"Not drawn. Carried over from the original five-speed gearbox"},
    {"name":"Clutch springs","count":6},
-   {"name":"Inlet rubbers","note":"Not drawn. The throttle bodies stand 4 mm off the heads for the rubbers","count":2},
+   {"name":"Clips for the inlet sleeves","note":"Not drawn. Two for each sleeve, once its spigots are designed","count":4},
    {"name":"Fuel hose, 8 mm bore, rated for injection pressure, with clips, a pump and a pressure regulator","note":"Not drawn. One supply feeds both fuel caps"},
    {"name":"Clutch release mechanism and clutch hub nut with its lock washer","note":"Not drawn. Carried over from the original engine: release shaft and arm, pushrod and release bearing"},
    {"name":"O-rings for the oil filter cap and the two gallery joints","note":"Not drawn"},
@@ -112,7 +112,7 @@ tab={"title":"Build it","about":"Have the parts made, then assemble the engine",
     {"title":"Heat treat to T6"},
     {"title":"Machine, bore and plate","note":"Machine the faces and spigot, bore and hone, then plate the bore.","by":"mill","with":"machine"}]},
   {"parts":["head.part"],"mark":False,"steps":[
-    {"title":"Cast the heads","note":"A356 aluminium, with cores for the water jacket and ports.","by":"mold","with":"pour","color":"#ff7a1a"},
+    {"title":"Cast the heads","note":"A356 aluminium, with cores for the water jacket and ports. Each port core is two branches that join in a fork before the round face bore; blend the core joints by hand so that no ledge faces the flow.","by":"mold","with":"pour","color":"#ff7a1a"},
     {"title":"Heat treat to T6"},
     {"title":"Machine the faces, seats and bores","note":"Machine the chamber, valve seats, bucket bores and cam bearings. Line-bore the cam bearings with the caps on.","by":"mill","with":"machine"},
     {"title":"Tap the plug thread","by":"thread"}]},
@@ -136,9 +136,11 @@ tab={"title":"Build it","about":"Have the parts made, then assemble the engine",
     {"title":"Turn the skirt and ring grooves","by":"turn","from":"+z"},
     {"title":"Mill the pin bore, circlip grooves and valve pockets","note":"A groove for a wire circlip goes at each end of the pin bore. All four pockets are cut square to their valve stems, {front_piston.valve_angle:0} degrees from the bore axis. The inlet floors are {front_piston.pocket_gap as length} below the closed valve face and the exhaust floors {front_piston.ex_pocket_gap as length}, measured along the stem.","by":"mill","with":"machine"},
     {"title":"Coat the skirt","by":"coat","with":"spray"}]},
+  {"parts":["inlet_sleeve.part"],"mark":False,"steps":[
+    {"title":"Mould the inlet sleeves","note":"Fuel-resistant rubber. The bore tapers from the throttle bore to the head's inlet bore. The spigots and clips that hold it are not designed yet."}]},
   {"parts":["camshaft.part"],"mark":False,"steps":[
     {"title":"Turn the camshaft blank","by":"turn"},
-    {"title":"Harden and grind the lobes","note":"Grind the inlet and exhaust lobes to the profiles in the model, then add opening and closing ramps, which the model does not have."}]}],
+    {"title":"Harden and grind the lobes","note":"Grind the inlet and exhaust lobes to the outlines in the model, which now include the opening and closing ramps. The exhaust lobe is not symmetrical: its outline suits the 6 mm radius of the rocker pad. It is 6 mm wide, because its nose passes between the two inlet buckets. The valve clearances are not drawn in the model."}]}],
  "flexible":["front_chain","rear_chain","front_rod_shell","rear_rod_shell","front_pin","rear_pin","front_ex_a_spring","front_ex_b_spring","rear_ex_a_spring","rear_ex_b_spring","front_ring_top","front_ring_second","front_ring_oil","rear_ring_top","rear_ring_second","rear_ring_oil","front_gasket","rear_gasket","lay_circlip","front_clip_a","front_clip_b","rear_clip_a","rear_clip_b"],
  "steps":steps}
 import re

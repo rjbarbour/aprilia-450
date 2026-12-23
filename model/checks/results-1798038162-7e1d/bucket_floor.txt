@@ -1,0 +1,6 @@
+BEFORE: Inlet bucket bore floor to the nearest space below it: 1.58 mm, from [-10.0, -39.2, 47.5] toward [0.25, -0.18, -0.95]; 21608 rays
+BEFORE:   bucket bore a: 1.60 mm, ray ends at [10.9, -40.1, 45.8]
+BEFORE:   bucket bore b: 1.58 mm, ray ends at [-9.7, -39.5, 45.9]
+AFTER:  Inlet bucket bore floor to the nearest space below it: 1.21 mm, from [-11.3, -39.8, 47.3] toward [0.43, -0.58, -0.69]; 21608 rays
+AFTER:    bucket bore a: 1.21 mm, ray ends at [10.7, -40.5, 46.4]
+AFTER:    bucket bore b: 1.21 mm, ray ends at [-10.7, -40.5, 46.5]

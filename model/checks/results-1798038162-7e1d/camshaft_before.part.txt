@@ -1,0 +1,42 @@
+partdown 2
+part "Camshaft" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#7c838b"
+  made by machine then heat_treat then grind
+  or made by cast then grind, material "Chilled cast iron" (density: 0.0072 g/mm3)
+
+  param hand: count = 1 in -1..1 "1 front head, -1 rear head (mirrored timing)"
+  param centre: angle = 48 in 40..56 "Lobe centre from top dead centre, cam degrees"
+  // why: three-arc lobes, base radius 14, flank radius 36.9, nose radius 2.5.
+  // Inlet lift 7.5 on a flat 26 mm bucket: the contact point moves 11.9 mm off centre, inside the 13 mm bucket radius.
+  // Open period is 140 cam degrees seat to seat and about 106 at 1 mm lift.
+  // rough: no clearance ramps; the exhaust lobe is drawn with the same construction although it runs on a curved rocker pad
+  let inlet_shape = formula(k, is: path([4.7883, -13.1557], arc([20.9511, -1.5631], radius: 36.8676, way: ccw), arc([20.9511, 1.5631], radius: 2.5000, way: ccw), arc([4.7883, 13.1557], radius: 36.8676, way: ccw), arc([4.7883, -13.1557], through: [-14.0000, 0])))
+  let exhaust_shape = formula(k, is: path([4.7883, -13.1557], arc([20.6806, -1.5256], radius: 35.3000, way: ccw), arc([20.6806, 1.5256], radius: 2.5000, way: ccw), arc([4.7883, 13.1557], radius: 35.3000, way: ccw), arc([4.7883, -13.1557], through: [-14.0000, 0])))
+  // Angles are from +Y toward +Z about the shaft, at overlap top dead centre
+  let inlet_at = -74 deg - hand * centre
+  let exhaust_at = 90 deg + hand * centre
+
+  sketch shaft_plan on yz(-35) { shaft = circle(d: 20) }
+  shaft = extrude(shaft_plan, 68)
+  sketch journal_plan on yz(-33) { journal = circle(d: 24) }
+  journal_far = extrude(journal_plan, 10)
+  sketch journal2_plan on yz(23) { journal = circle(d: 24) }
+  journal_near = extrude(journal2_plan, 10)
+  sketch drive_plan on yz(33) { stub = circle(d: 18) }
+  drive_stub = extrude(drive_plan, 44)
+  sketch in_a_plan on yz(10.5) { lobe = turn(inlet_shape(1), inlet_at) }
+  inlet_lobe_a = extrude(in_a_plan, 12)
+  sketch in_b_plan on yz(-22.5) { lobe = turn(inlet_shape(1), inlet_at) }
+  inlet_lobe_b = extrude(in_b_plan, 12)
+  // 6 mm wide so its nose passes between the two inlet buckets, which stand 7 mm apart
+  sketch ex_plan on yz(-3) { lobe = turn(exhaust_shape(1), exhaust_at) }
+  exhaust_lobe = extrude(ex_plan, 6)
+  oil_bore = cut(along: [[-36, 0, 0], [78, 0, 0]], d: 9)
+
+  frame rim_in_a = track(in_a_plan)
+  frame rim_in_b = track(in_b_plan)
+  frame rim_ex = track(ex_plan)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame sprocket_seat = place(origin: [67.8, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
