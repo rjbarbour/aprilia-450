@@ -9,7 +9,7 @@ Written by `cylinder.py`. Do not edit by hand. Every figure below is calculated 
 | Closed adiabatic compression, end temperature | 1478.81 K against 1478.82 K by separate integration | pass |
 | Constant-volume burn from 700 K and 2 MPa | 2932 K, 9.17 MPa against 2932 K, 9.17 MPa | pass |
 | Halving the step at 9,000 rpm | peak pressure 5.811 and 5.808 MPa, work 228.14 and 227.94 J | pass |
-| Energy account, 9,000 rpm | closes to -0.00% of the fuel energy (tolerance 0.5%) | pass |
+| Energy account, 9,000 rpm | closes to 0.00% of the fuel energy (tolerance 0.5%) | pass |
 
 ## How to read the pressures
 

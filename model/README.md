@@ -15,13 +15,33 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 
 | Folder | Contents | Count |
 |---|---|---|
-| `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 74 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json` | 94 files |
+| `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 74 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 95 files |
 | `generators/` | Python scripts that wrote some of the source files, with three data files they pass between them: `rename.json` (written by `asm.py`), and `screws.json` and `oil.json` (written by `cases.py`); and `rodloads.py`, which works out the rod loads from the model's masses and writes the stress-test files | 16 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn | 33 scripts, with their recorded outputs for each version |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`) | 34 scripts and a test, with their recorded outputs for each version |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
 
 Not in this folder, by decision: the built meshes (`design.mesh`, `preview.mesh`), which the build tool regenerates, and the build tool itself, which belongs to 3D Builds and is supplied by the design when it is opened.
+
+## Set up the build tool
+
+The scripts that measure the model run the 3D Builds command, which belongs to 3D Builds and is not in this repository. It needs Node 22 or later. `compare.py` and `paths.py` find it and the design's files as below. The other scripts still hold fixed paths (see "What does not work from a fresh clone").
+
+1. Open a 3D Builds design of your own in Claude, or ask for a new one made from `source/`, and ask Claude to copy that design's `artifact-type/` folder to disk and to make the command its instructions describe, a short script that checks `cli.mjs` and runs it.
+2. Set `ENGINE_CAD` to that script's path.
+3. To measure files other than `source/`, set `ENGINE_PROJECT` to their folder. Working files go in `model/scratch/`, which Git ignores, or in the folder named in `ENGINE_SCRATCH`.
+
+## Before and after a change
+
+`checks/compare.py` shows whether two versions measure the same. It records every body's extents, volume and mass, the overlaps the build reports, and 543 gaps: the crank, rods, caps, bolts and pistons to what is round them at 30° steps through one crank turn, each valve to its piston at five angles through overlap, and the injectors and throttle bodies as drawn.
+
+```
+python3 model/checks/compare.py record before.json                  # before the change
+python3 model/checks/compare.py record after.json                   # after it
+python3 model/checks/compare.py compare before.json after.json
+```
+
+A record took about two and a half minutes on four processor cores (measured). Two records of the same files were identical, and a trial copy with the piston crown raised by 0.05 mm was reported as different, with the pistons, their rings and the valve gaps named (both measured on 2026-12-23; the trial's output is [`checks/results-1798066010-f93a/compare_trial.txt`](checks/results-1798066010-f93a/compare_trial.txt)). The record for version `1798066010-f93a` is [`checks/results-1798066010-f93a/measurements.json`](checks/results-1798066010-f93a/measurements.json). A gap is sampled, so a clash between two of the angles is not seen.
 
 ## Which files are generated
 
@@ -172,7 +192,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 3. Oil filter: the element is small (30 x 12 x 24 mm), its area against the pump's flow is not calculated, and no bypass valve is drawn.
 4. Both oil galleries cross the case joint, sealed only by the joint sealant.
 5. Crank: each journal's oil hole is on the side that takes the firing load. Its effect on the bearing film and on fatigue is not checked. Each journal-to-pin drilling passes 1.34 mm from the groove round the crankpin (calculated), and the rim outside that groove is 0.5 mm wide and needs chamfering.
-6. Breather: no oil separator. The union stands 4.75 mm behind the case's rear face; its room under the frame is unchecked.
+6. Breather: no oil separator. The union stands 4.75 mm behind the case's rear face; the frame scan comes no nearer than about 59 mm to the seat's centre (calculated from the scan match in reference data section 6). The swingarm, shock and hoses are not in that scan.
 7. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
 9. Cover, cam-cap and clutch-spring screws are not drawn; nor are seals, chain guides, tensioners, the clutch release mechanism and selector internals.

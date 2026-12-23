@@ -11,9 +11,9 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Aprilia technical notes 003, 007, 008, 012, 027 of 2006 and US bulletin 2006-Q04 | Read. |
 | XV Asylum wiki (known issues, torque table, tuning, links) | Read. Community source, last edited 2013. |
 | Engine scan, SXV 550 (Hexagon Metrology / Cardiff Racing, 2008) | Points extracted; point cloud loaded. |
-| Frame scan, SXV 450 (GrabCAD STL) | Loaded. Not yet matched to the engine scan. |
+| Frame scan, SXV 450 (GrabCAD STL) | Loaded and matched to the engine scan; section 6. |
 | SXV 450-550 owner's handbook, 128 pp, edition 03, 2008 | Text read in full for technical data and the maintenance charts. The RXV's own handbook has not been read. |
-| Technical course 2003, 82 pp | Not obtained. |
+| Technical course 2003, 82 pp | Obtained 2026-12-23. Text searched for the engine mounts and the frame only (pp. 9, 46). |
 
 ## 2. Main data (service manual §2.1.1)
 
@@ -72,7 +72,7 @@ Separate part numbers by size: crankcase pairs (four numbers: Enduro 450, Motard
 
 ## 6. Interface, measured from the engine scan (SXV 550)
 
-Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative is forward; "up" is the scan's vertical, not yet the installed attitude. Feature names are an interpretation of hole size, direction and position, partly confirmed by the service manual's removal procedure.
+Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative is forward; "up" is the scan's vertical, not the installed attitude, which is given below the table. Feature names are an interpretation of hole size, direction and position, partly confirmed by the service manual's removal procedure.
 
 | Feature | Across | Aft | Up | Hole | Span |
 |---|---|---|---|---|---|
@@ -89,6 +89,56 @@ Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative i
 
 Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 Nm; swingarm shaft nut M14, 100 Nm. Mount bolts in the parts catalogue: M10 × 1.25, lengths 202 mm and 102 mm.
 
+The rest of this section is a draft. It rests on an SXV 550 engine scan and an SXV 450 frame scan, and nothing in it has been checked on an RXV 450. The tape checks on [issue #2](https://github.com/rjbarbour/aprilia-450/issues/2) are still to be done.
+
+### Crank centre
+
+In the axes of the table above, the crank centre is at aft −211.5, up −35.5. The scan has no feature that marks it. The figure was fitted to the scan's point cloud for the first model (calculated). This repository holds no record of that fit, so the figure was checked two other ways:
+
+- **The ports.** Both cylinders use the same head, so the line midway between the two cylinders must pass through the crank centre. Taken from the four port centres in the table, that line leans 11.4° forward of the scan's vertical and passes 0.3 mm from the crank centre (calculated). This checks the position across the line, not along it.
+- **The service manual's side view** (p. 3-61, scaled on the three mounts). The crank reads 2.5 mm from the figure (measured on the drawing). Each of the mounts, left out in turn, reads 0.7 to 3.6 mm out, so this check is no finer than about 4 mm.
+
+Treat the crank centre as good to about 1 mm across that line and 4 mm along it (estimated from the two checks). A bare case, or the scan's cylinder and cover faces, would settle it.
+
+### Installed attitude
+
+With the bike level, the engine sits **6.9° nose-up** from the scan's axes (calculated, unconfirmed). The turn is about the swingarm pivot. It puts the crank centre 214 mm ahead of the pivot and 10 mm below it.
+
+| Step | Angle | Status |
+|---|---|---|
+| Steering head from the vertical, bike level | 27° | documented for the 2009 RXV 450, [press specification](https://www.totalmotorcycle.com/photos/2009models/2009-Aprilia-RXV450) |
+| Steering head from the vertical, in the frame scan's axes | 5.8° | measured on the scan (cylinder fitted to the head tube) |
+| So the frame scan turns nose-up by | 21.2° | calculated |
+| The engine scan turns nose-down onto the frame scan by | 14.3° | calculated from the pivot and upper mount |
+| Engine nose-up from its own axes | 6.9° | calculated |
+
+Fitting all three mounts instead of two gives 6.5°, because the lower rear mount is about 4 mm off (below). An error in the published steering angle passes straight through, degree for degree. The service manual's side view agrees within 0.4° if its page is level with the ground (assumed).
+
+### Match to the frame scan
+
+| Check | Engine | Frame | Difference | Status |
+|---|---|---|---|---|
+| Swingarm pivot to upper mount | 280.3 | 279.3 | 1.0 | measured on both scans |
+| Lower rear mount, position, with the other two lined up | | | about 4 | measured on both scans |
+| Lower rear mount, engine width against the gap between the frame's lugs | 63.0 | 64 | 1 in total | measured on both scans |
+| Upper mount, engine width against the gap between the frame's bosses | 157.2 | 165.5 | 8.3 in total | measured on both scans |
+| Engine centre plane from the frame's | | | 3 to 5, to the right | measured on the scans, provisional |
+
+All in mm. The frame's lugs at the lower rear mount are read from their outside shape, because the scan does not show the hole clearly.
+
+- **Shims.** Aprilia's 2003 technical course (p. 46) says the lower engine pin carries several shims that differ from left to right and from bike to bike, and gives no thicknesses (documented). The sideways position is therefore set on each bike. What fills the 8.3 mm at the upper mount is not known.
+- **Front lower boss (C).** The nearest point of the frame scan is more than 170 mm away (calculated). Nothing on the scanned frame bolts to it directly, which supports decision D-04. Its purpose is still unknown.
+- **Accuracy.** The match is good to about 4 mm at the worst mount. Clearances smaller than that are not settled.
+
+### Still open
+
+- Every position on an RXV 450, starting with the four tape checks on issue #2. Until then decision D-03 is neither confirmed nor reversed.
+- Shim thicknesses, left and right, and the spacers at the upper mount.
+- Positions of the coolant and oil unions, and the chain line.
+- The loads each mount carries.
+
+No change to a mount, the output shaft or a port face is proposed here.
+
 ## 7. Known faults
 
 Documented by Aprilia:
@@ -100,6 +150,8 @@ Documented by Aprilia:
 Reported by the XV Asylum wiki: stator bolts loosening; decompression valves sticking and overloading the starter; misfire and hard starting cured by ECU software.
 
 Unsubstantiated, per the same wiki: harsh vibration; gearbox oil running dry; valve clearances closing with worn buckets; weakened pistons; oil pressure too high or too low.
+
+Owners' and rebuilders' accounts, the rating of each fault and the design decision behind it are in the [failure record](failure-record.md), which also reviews the five unsubstantiated faults.
 
 ## 8. Aprilia's maintenance charts (SXV owner's handbook, 2008)
 
@@ -219,6 +271,22 @@ Reported on ApriliaForum, read 2026-12-23. None has been checked on a part here.
 A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shopping/Parts-Finder/kawasaki/motorcycles/2011/ninja-zx-14/crankshaftpistons/eadf325c-435c-4f7e-a8fd-5fb02d83170d) lists 0135 at USD 21.95 and shows 0136 and 0137 replaced by 92139-1210 and 92139-1211 (documented; stock not shown). The Kawasaki shells are wider, with a big-end shell measured at 18 mm (Aprilia's width is in section 11), so they have to be narrowed and the locating tab reworked. Results are mixed: members say several engines run on them, and one reports metal in the oil after more than 5,000 km. They suspect that the machining damaged the bearing surface, and prefer turning the shells on a lathe in a resin holder. No one posted a measured clearance. Suzuki GSX-R1000 big-end shells have the same two diameters as Aprilia's but were measured at about 15 mm wide, with the tab on the other side. Sources: threads [t-370511](https://www.apriliaforum.com/forums/archive/index.php/t-370511.html), [t-378430](https://www.apriliaforum.com/forums/archive/index.php/t-378430.html) and [t-373457](https://www.apriliaforum.com/forums/archive/index.php/t-373457.html).
 
 **Clutch plates.** The friction plates are reported to be the same as the Honda CRF450R's (thread [t-210125](https://www.apriliaforum.com/forums/archive/index.php/t-210125.html)). Hinson's plate and spring kit FSC154-8-001 supports this: one seller lists it for the 2006–11 SXV and RXV 450-550, and for the CRF450R from 2002 and TRX450R (documented, [racingpowersports.com](https://www.racingpowersports.com/atv/hinson-clutch-plate-spring-kit-honda-crf450r-trx450r-aprilia-sxv-rxv-450.html)). Hinson sells it for use with its own clutch. Aprilia's basket has the primary gear riveted to it, so the Honda basket does not replace it. Plate diameters were not found.
+
+**Automatic clutch (Rekluse).** Read 2026-12-23; nothing has been tried on a part here. Prices and stock are as the shops listed them that day (documented).
+
+| Kit | What it is | State |
+|---|---|---|
+| RMS-800, z-Start Pro | Automatic clutch made for the Aprilia. Rekluse's [installation guide](https://www.cyclegear.com/assets/0003/4635/191-800_z-Start_Pro_cable.pdf) covers the Aprilia 450/550 and requires Rekluse's own basket on it (documented) | Discontinued (reported, thread [t-304922](https://www.apriliaforum.com/forums/archive/index.php/t-304922.html)); used ones turn up |
+| RMS-813, z-Start Pro | The kit for the Honda CRF450R 2002-08. One owner runs it in an RXV 450. Another says an MXV 450 needs three heavier balls, a thicker cover gasket and longer cover bolts (reported, same thread) | Older model; new stock not found |
+| Core EXP 3.0 for the CRF450R 2002-08 | Automatic; replaces the hub and pressure plate. No report of one in an Aprilia was found | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-core-exp-30-clutch-kit-honda-crf450r-2002-2008), USD 1,179 |
+| Radius X for the CRF450R 2002-08 | Automatic; keeps the original hub and basket and changes the plates. No report of one in an Aprilia was found | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-radius-x-clutch-kit-honda-crf450r-2002-2008), USD 979 |
+| RMS-7001, Core Manual | Made for the Aprilia 2006-12, but a manual clutch, not an automatic one | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-core-manual-clutch-kit-aprilia-45-55-mxv-rxv-sxv-2006-2012), USD 629 |
+| Billet basket | Made for the Aprilia 2006-12 | Out of stock at [RevZilla](https://www.revzilla.com/motorcycle/rekluse-clutch-basket-aprilia-rxv-sxv-mxv-45-55-2006-2012), USD 249 |
+
+- **Basket and cover.** The original basket is riveted to the primary gear, so a new basket means drilling the rivets out (reported, thread [t-210125](https://www.apriliaforum.com/forums/archive/index.php/t-210125.html)). Rekluse's guides use a thicker cover gasket on most models because the pack stands taller (documented). The space inside the Aprilia cover has not been measured. The guide's gap between the plates is 0.028 to 0.045 in, or 0.71 to 1.14 mm (documented).
+- **Fluid.** The clutch shares the gearbox's 75W-90 (documented, section 2), about 500 cm³ and never over 600 (documented, technical note 012-2006). Rekluse asks for oil rated JASO MA or MA2 (documented). The product pages of two motorcycle gear oils, [Motul Twin Gear 75W-90](https://shopusa.motul.com/products/twin-gear-75w-90) and [Liqui Moly Motorbike Gear Oil 75W-90](https://liqui-moly.com/en/ie/motorbike-gear-oil-75w-90-p000248.html), show no JASO rating; the second is listed as API GL-5 (documented). A fluid that suits both the gears and the clutch has to be agreed with Rekluse.
+- **Idle.** An RXV owner puts engagement at about 1,700 to 2,000 rpm (reported, thread [t-284636](https://www.apriliaforum.com/forums/archive/index.php/t-284636.html)), which is the engine's own idle speed, so the motorcycle could creep at idle. The Honda idles at 1,700 rpm through a 2.739 primary drive (documented, [specification page](https://msd.com.ua/?p=111209), which does not name the model; taken as the CRF450R from its figures). At its idle the Aprilia's clutch turns 14 to 27% faster than the Honda's (calculated: 707 to 786 rpm against 621). Expect to change the springs or balls.
+- **Starting.** With these clutches the engine cannot simply be push-started; the plate gap has to be closed first (reported, thread [t-210825](https://www.apriliaforum.com/forums/archive/index.php/t-210825.html); Rekluse's guides for later kits agree). A sound starter matters more, and section 7 lists starter faults.
 
 **Rod bolts.** The original (thread in section 4) has a 12-point head 6.25 mm high and 7.90 mm across the shank under the head. Members have cut down Volkswagen rod bolts (FEBI 02084, class 12.9), which are about 16 mm too long and have a taller head (thread [t-370077](https://www.apriliaforum.com/forums/archive/index.php/t-370077.html)). No strength check was posted. A rod bolt failure wrecks the engine, so this needs a bolt maker's or engineer's judgement.
 

@@ -12,3 +12,8 @@ tools/cranktrain/load-histories.npz
 # Left behind by installing tools/camlobe
 tools/camlobe/build/
 *.egg-info/
+
+# Working files of the model scripts
+model/scratch/
+model/source/*.mesh.txt
+model/source/*.stress.txt
