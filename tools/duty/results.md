@@ -8,7 +8,7 @@ Written by `duty.py`; do not edit by hand. Every figure is calculated from `inpu
 |---|---|---|
 | Shares of running time add up to one | 1.000 | pass |
 | Power at 70 mph, against the figure of about 14 kW on issue #8 | 13.7 kW | pass |
-| Engine speed at 70 mph, 15/48, against 7,629 rpm in tools/modified | 7,633 rpm | pass |
+| Engine speed at 70 mph, 15/48, against 7,629 rpm in tools/modified | 7,629 rpm | pass |
 | Chain pull times chain speed equals the crank power, every gear | agrees | pass |
 
 ## The ride
@@ -27,7 +27,7 @@ Average speed 42 km/h.
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 7,633 | 66% | 13.7 | 15.9% | 4.3 | 47.1 | 10.1 | 4.8 |
+| Dual carriageway, 70 mph | 7,629 | 66% | 13.7 | 15.8% | 4.3 | 47.1 | 10.1 | 4.8 |
 | Overtaking, full throttle | 8,166 | 71% | 37.9 | 100.0% | 8.4 | 117.5 | 18.2 | 6.7 |
 | Lane, firm and level | 3,108 | 27% | 0.9 | 0.6% | 1.7 | 6.2 | 2.3 | 1.1 |
 | Lane, soft climb | 2,839 | 25% | 1.9 | 0.9% | 2.3 | 8.5 | 2.7 | 1.1 |
@@ -38,7 +38,7 @@ Average speed 42 km/h.
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 6,997 | 70% | 13.7 | 16.4% | 4.3 | 45.9 | 9.6 | 4.3 |
+| Dual carriageway, 70 mph | 6,994 | 70% | 13.7 | 16.3% | 4.3 | 45.9 | 9.6 | 4.3 |
 | Overtaking, full throttle | 7,485 | 75% | 35.3 | 100.0% | 7.9 | 110.6 | 16.9 | 6.0 |
 | Lane, firm and level | 2,849 | 28% | 0.9 | 0.6% | 1.6 | 5.9 | 2.1 | 1.0 |
 | Lane, soft climb | 2,602 | 26% | 1.9 | 0.9% | 2.2 | 8.3 | 2.6 | 1.0 |
@@ -49,7 +49,7 @@ Average speed 42 km/h.
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 6,997 | 78% | 13.7 | 15.7% | 4.1 | 46.1 | 9.5 | 4.3 |
+| Dual carriageway, 70 mph | 6,994 | 78% | 13.7 | 15.6% | 4.1 | 46.1 | 9.5 | 4.3 |
 | Overtaking, full throttle | 7,485 | 83% | 35.3 | 100.0% | 7.8 | 110.8 | 16.9 | 5.9 |
 | Lane, firm and level | 2,849 | 32% | 0.9 | 0.6% | 1.6 | 5.9 | 2.1 | 1.0 |
 | Lane, soft climb | 2,602 | 29% | 1.9 | 0.9% | 2.1 | 8.3 | 2.5 | 1.0 |
@@ -60,7 +60,7 @@ Average speed 42 km/h.
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 7,633 | 85% | 13.7 | 15.8% | 3.9 | 48.1 | 10.1 | 4.8 |
+| Dual carriageway, 70 mph | 7,629 | 85% | 13.7 | 15.8% | 3.9 | 48.1 | 10.1 | 4.8 |
 | Overtaking, full throttle | 8,166 | 91% | 37.2 | 100.0% | 7.7 | 118.1 | 18.1 | 6.6 |
 | Lane, firm and level | 3,108 | 35% | 0.9 | 0.6% | 1.5 | 6.3 | 2.3 | 1.1 |
 | Lane, soft climb | 2,839 | 32% | 1.9 | 0.9% | 2.0 | 8.6 | 2.6 | 1.1 |
@@ -73,10 +73,10 @@ Averages are over the whole ride. A stress cycle is one firing of one cylinder, 
 
 | Engine | Final drive | Average rpm | Million turns in 25 h | Hours to 10 million stress cycles | Hours to 500 million | Mean heat to oil, kW | Mean heat to coolant, kW | Fuel at 70 mph, l/100 km | Efficiency at 70 mph |
 |---|---|---|---|---|---|---|---|---|---|
-| Original | 15/48 | 4,067 | 6.1 | 82 | 4,098 | 2.0 | 4.5 | 4.6 | 29% |
-| Modified original | 15/44 | 3,744 | 5.6 | 89 | 4,452 | 1.8 | 4.2 | 4.4 | 30% |
-| Custom | 15/44 | 3,744 | 5.6 | 89 | 4,452 | 1.8 | 4.2 | 4.5 | 30% |
-| Custom, standard gearing | 15/48 | 4,067 | 6.1 | 82 | 4,098 | 2.0 | 4.4 | 4.7 | 28% |
+| Original | 15/48 | 4,066 | 6.1 | 82 | 4,099 | 2.0 | 4.5 | 4.6 | 29% |
+| Modified original | 15/44 | 3,743 | 5.6 | 89 | 4,452 | 1.8 | 4.2 | 4.4 | 30% |
+| Custom | 15/44 | 3,743 | 5.6 | 89 | 4,452 | 1.8 | 4.2 | 4.5 | 30% |
+| Custom, standard gearing | 15/48 | 4,066 | 6.1 | 82 | 4,099 | 2.0 | 4.4 | 4.7 | 28% |
 
 ## Reserve at 70 mph
 
@@ -117,8 +117,8 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 | Modified original | Input shaft, left | 9.95 | 8,573 | Overtaking, full throttle, 52% |
 | Modified original | Input shaft, clutch side | 14.8 | 777 | Overtaking, full throttle, 62% |
 | Modified original | Output shaft, sprocket side | 14.8 | 784 | Overtaking, full throttle, 74% |
-| Modified original | Output shaft, right | 14.3 | 3,988 | Overtaking, full throttle, 56% |
-| Custom | Input shaft, left | 9.95 | 8,581 | Overtaking, full throttle, 52% |
-| Custom | Input shaft, clutch side | 14.8 | 779 | Overtaking, full throttle, 62% |
-| Custom | Output shaft, sprocket side | 14.8 | 786 | Overtaking, full throttle, 74% |
-| Custom | Output shaft, right | 14.3 | 3,994 | Overtaking, full throttle, 56% |
+| Modified original | Output shaft, right | 14.3 | 3,991 | Overtaking, full throttle, 56% |
+| Custom | Input shaft, left | 9.95 | 8,582 | Overtaking, full throttle, 52% |
+| Custom | Input shaft, clutch side | 14.8 | 780 | Overtaking, full throttle, 62% |
+| Custom | Output shaft, sprocket side | 14.8 | 787 | Overtaking, full throttle, 74% |
+| Custom | Output shaft, right | 14.3 | 4,001 | Overtaking, full throttle, 56% |

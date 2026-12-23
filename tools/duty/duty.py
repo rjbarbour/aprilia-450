@@ -27,6 +27,7 @@ import cylinder as cy  # noqa: E402
 SPEC = json.loads((HERE / "inputs.json").read_text())
 CYL = json.loads((ROOT / "tools/cylinder/inputs.json").read_text())
 MOD = json.loads((ROOT / "tools/modified/inputs.json").read_text())
+BUD = json.loads((ROOT / "tools/budgets/inputs.json").read_text())
 G = 9.81
 
 
@@ -58,12 +59,14 @@ def shaft_planes():
 
 
 ROAD = {k: get("road", k) for k in SPEC["road"]}
-HEAT = {k: get("heat", k) for k in SPEC["heat"]}
-COOL = {k: get("coolant", k) for k in SPEC["coolant"]}
+HEAT = dict(zip(("piston_to_oil", "exhaust_port", "friction_to_oil"), get("heat", "split", src=BUD)))
+COOL = {k: get("coolant", k) for k in SPEC["coolant"]} | {"rise": get("heat", "coolant_rise", src=BUD)}
 BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]}
 PLANES = shaft_planes()
 TEETH = [get("gearing", "first", src=MOD), *BOX["teeth_second_to_fourth"], get("gearing", "fifth", src=MOD)]
-STATES, BUILDS = get("states"), get("builds")
+FINAL_DRIVES = {"standard": get("gearing", "pairs", src=MOD)[0], "chosen": get("gearing", "chosen", src=MOD)}
+STATES = [s | {"kmh": get("gearing", s["speed_from"], src=MOD) * 1.609344} if "speed_from" in s else s for s in get("states")]   # mph to km/h
+BUILDS = [b | {"sprockets": FINAL_DRIVES[b["sprockets_from"]]} for b in get("builds")]
 IDLE = get(*(SPEC["idle_rpm"][k] for k in ("group", "key")), src=MOD)
 TYRE = get("gearing", "circumference", src=MOD)
 PRIMARY = get("gearing", "primary", src=MOD)
@@ -244,7 +247,7 @@ def main():
         share = [s["share"] for s in STATES]
         revs = sum(x * r["rpm"] for x, r in zip(share, runs)) * 60
         cruise = runs[0]
-        litres = cruise["fuel"] * 1000 / cy.LHV / get("petrol_density") / (STATES[0]["kmh"] / 3600) * 100
+        litres = cruise["fuel"] * 1000 / cy.LHV / get("fuel", "density", src=BUD) / (STATES[0]["kmh"] / 3600) * 100
         summary.append([b.name, f"{b.sprockets[0]}/{b.sprockets[1]}", f"{revs / 60:,.0f}", f"{revs * hours / 1e6:.1f}", f"{1e7 / (revs / 2):,.0f}", f"{5e8 / (revs / 2):,.0f}",
                         f"{sum(x * r['oil'] for x, r in zip(share, runs)):.1f}", f"{sum(x * r['coolant'] for x, r in zip(share, runs)):.1f}", f"{litres:.1f}", f"{cruise['power'] / cruise['fuel']:.0%}"])
         lo, hi = b.full(cruise["rpm"]), b.full(cruise["rpm"], b.raised)

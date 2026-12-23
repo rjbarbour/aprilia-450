@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs to duty.py: the reference ride, the road load, the heat split and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. The gear teeth and tyre are read from tools/modified/inputs.json and the engines from tools/cylinder/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; they stand in for the original's positions, and the sprocket's is a placeholder there.",
+  "_note": "Inputs to duty.py: the reference ride, the road load, the coolant and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. First and fifth gear, the final drives, the tyre and the cruising speed are read from tools/modified/inputs.json, the engines from tools/cylinder/inputs.json, and the heat split, coolant rise and petrol density from tools/budgets/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; they stand in for the original's positions, and the sprocket's is a placeholder there.",
   "road": {
     "mass": {"value": 205, "unit": "kg, motorcycle with rider", "status": "assumed, issue #8"},
     "drag_area": {"value": 0.6, "unit": "m2, drag coefficient times frontal area", "status": "assumed, issue #8"},
@@ -9,34 +9,28 @@
   },
   "states": {
     "value": [
-      {"name": "Dual carriageway, 70 mph", "share": 0.22, "kmh": 112.7, "gear": 5, "rolling": 0.02, "climb": 0.0},
+      {"name": "Dual carriageway, 70 mph", "share": 0.22, "speed_from": "cruise", "gear": 5, "rolling": 0.02, "climb": 0.0},
       {"name": "Overtaking, full throttle", "share": 0.03, "kmh": 100.0, "gear": 4, "full": true},
       {"name": "Lane, firm and level", "share": 0.40, "kmh": 25.0, "gear": 2, "rolling": 0.05, "climb": 0.0},
       {"name": "Lane, soft climb", "share": 0.25, "kmh": 17.0, "gear": 1, "rolling": 0.08, "climb": 0.10},
       {"name": "Standing at idle", "share": 0.10, "kmh": 0.0, "gear": 0}
     ],
-    "unit": "share of running time; speed; gear; rolling resistance as a ratio to weight; climb as a ratio",
+    "unit": "share of running time; speed, or its place in tools/modified/inputs.json; gear; rolling resistance as a ratio to weight; climb as a ratio",
     "status": "assumed: no ride of the owner's has been logged. Chosen to match the use in INTENT.md and the 40 km/h average that tools/modified assumes"
   },
   "builds": {
     "value": [
-      {"name": "Original", "engine": "original_rxv", "sprockets": [15, 48], "limit_from": "limiter_now"},
-      {"name": "Modified original", "engine": "original_rxv", "ratio_from": "new_ratio", "sprockets": [15, 44], "limit_from": "limiter_new"},
-      {"name": "Custom", "engine": "custom", "sprockets": [15, 44], "limit_from": "model"},
-      {"name": "Custom, standard gearing", "engine": "custom", "sprockets": [15, 48], "limit_from": "model"}
+      {"name": "Original", "engine": "original_rxv", "sprockets_from": "standard", "limit_from": "limiter_now"},
+      {"name": "Modified original", "engine": "original_rxv", "ratio_from": "new_ratio", "sprockets_from": "chosen", "limit_from": "limiter_new"},
+      {"name": "Custom", "engine": "custom", "sprockets_from": "chosen", "limit_from": "model"},
+      {"name": "Custom, standard gearing", "engine": "custom", "sprockets_from": "standard", "limit_from": "model"}
     ],
-    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json, or the rev ceiling in model/source/crank.part.txt for \"model\"; front and rear sprocket teeth",
-    "status": "original as documented; modified original as chosen in D-15; the custom engine's ceiling is a draft (issue #23) and its final drive is not decided, so both are run"
+    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json, or the rev ceiling in model/source/crank.part.txt for \"model\"; final drive in tools/modified/inputs.json, \"standard\" being the first of its pairs",
+    "status": "original as documented; modified original as chosen in D-15; the custom engine's ceiling is a draft (issue #23) and its final drive is not decided, so the modified engine's and the standard one are run"
   },
   "part_load_mixture": {"value": 1.0, "unit": "equivalence ratio below full throttle", "status": "assumed: a warm engine with an exhaust oxygen sensor; an engine mapped rich uses more"},
-  "petrol_density": {"value": 0.745, "unit": "kg/l", "status": "recalled"},
   "service_hours": {"value": 25, "unit": "h", "status": "chosen in D-15 as the first oil interval"},
   "idle_rpm": {"from": "tools/modified/inputs.json", "group": "flywheel", "key": "idle_now"},
-  "heat": {
-    "piston_to_oil": {"value": 0.20, "unit": "share of the heat to the cylinder walls", "status": "assumed, issue #13; range there 0.15 to 0.25"},
-    "exhaust_port": {"value": 0.08, "unit": "share of the energy left in the exhaust that enters the coolant", "status": "assumed, issue #13; range there 0.05 to 0.12"},
-    "friction_to_oil": {"value": 0.60, "unit": "share of friction work", "status": "assumed, issue #13; range there 0.50 to 0.70"}
-  },
   "coolant": {
     "specific_heat": {"value": 3.67, "unit": "kJ/(kg K)", "status": "documented: 0.877 kcal/(kg K) between 80 and 90 C for a 50% mixture by weight, engineeringtoolbox.com/ethylene-glycol-d_146.html"},
     "density": {"value": 1.04, "unit": "kg/l", "status": "documented, same page"},
@@ -45,7 +39,6 @@
     "metal_heat": {"value": 0.96, "unit": "kJ/(kg K)", "status": "recalled, cast aluminium"},
     "hot": {"value": 100, "unit": "C, coolant at the engine outlet", "status": "assumed limit for steady running"},
     "air": {"value": 35, "unit": "C, hot day", "status": "assumed"},
-    "rise": {"value": 8, "unit": "K across the engine", "status": "assumed, as on issue #13"},
     "surplus": {"value": 0.5, "unit": "share of the heat the radiators fail to shed", "status": "assumed, to show how fast the coolant warms"}
   },
   "gearbox": {

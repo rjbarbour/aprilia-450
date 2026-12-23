@@ -33,7 +33,7 @@ No ride by the owner has been logged, so the ride below is assumed. It averages 
 
 | State | Share of time (assumed) | rpm | Crank power, kW | Peak cylinder pressure, MPa | Heat to coolant, kW | Heat to oil, kW |
 |---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 22% | 6,997 | 13.7 | 4.3 | 9.6 | 4.3 |
+| Dual carriageway, 70 mph | 22% | 6,994 | 13.7 | 4.3 | 9.6 | 4.3 |
 | Overtaking, full throttle in fourth | 3% | 7,485 | 35.3 | 7.9 | 16.9 | 6.0 |
 | Lane, firm and level, 25 km/h | 40% | 2,849 | 0.9 | 1.6 | 2.1 | 1.0 |
 | Lane, soft climb, 17 km/h | 25% | 2,602 | 1.9 | 2.2 | 2.6 | 1.0 |
