@@ -104,6 +104,13 @@ class File:
             f"frame {name}")
         return axes(self.value(origin), self.value(z), self.value(x))
 
+    def line_across(self, name):
+        """Where a frame that runs straight across the engine stands: its y and z."""
+        origin, x, _, z = self.frame(name)
+        if (origin[0], z, x) != (0, [1, 0, 0], [0, 1, 0]):
+            raise Problem(f"{self.name}: frame {name} does not run straight across from the centre")
+        return origin[1:]
+
     def bore(self, name):
         """A straight hole along X: its centre (y, z) and diameter."""
         along, diameter = self.find(
@@ -187,6 +194,9 @@ def agreed(text):
     return figures
 
 
+UPRIGHT = "place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])"
+ALONG_X = "place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])"
+
 # The placements the figures below rely on. An offset or a changed size here would move a
 # feature without changing the file that draws it, so the script stops if one is different.
 PLACEMENTS = {
@@ -205,6 +215,15 @@ PLACEMENTS = {
                     "joint shift_drum_in = fixed(world, shift_drum.base, same_way: true)"],
     "covers_guards.asm": ['use mount_spacer = part("mount_spacer.part")',
                           "joint spacer_in = fixed(top_mount, mount_spacer.axis, same_way: true)"],
+    # The frames those joints attach to
+    "case_left.part": [f"frame world_fix = {UPRIGHT}"],
+    "case_right.part": [f"frame joint_face = {UPRIGHT}"],
+    "barrel.part": [f"frame base = {UPRIGHT}",
+                    "frame top = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])"],
+    "head.part": [f"frame base = {UPRIGHT}"],
+    "shift_drum.part": [f"frame base = {UPRIGHT}"],
+    "output_shaft.part": [f"frame axis = {ALONG_X}"],
+    "mount_spacer.part": [f"frame axis = {ALONG_X}"],
 }
 
 
@@ -233,12 +252,13 @@ def modelled(source):
     covers, spacer = File(source, "covers_guards.asm"), File(source, "mount_spacer.part")
     hole = float(spacer.find(r"sketch plan on yz \{ t = circle\(d: \S+\) - circle\(d: (\S+)\) \}",
                              "spacer section"))
-    results.append(("D", "mount spacer", [None, *covers.frame("top_mount")[0][1:], hole]))
+    results.append(("D", "mount spacer", [None, *covers.line_across("top_mount"), hole]))
 
     gearbox, shaft = File(source, "gearbox.asm"), File(source, "output_shaft.part")
-    gearbox.find(r"joint output_turn = revolute\(out_axis, output_shaft\.axis, same_way: true",
-                 "output shaft joint")
-    _, y, z = gearbox.frame("out_axis")[0]
+    gearbox.find(r"joint output_turn = revolute\(out_axis, output_shaft\.axis, same_way: true, "
+                 r"follows: main_turn, ratio: [-\d.]+, at: \S+ deg\)\s*$",
+                 "output shaft joint without an offset")
+    y, z = gearbox.line_across("out_axis")
     results.append(("output", "output shaft", [shaft.slab("left", "left_end")[1], y, z, None]))
     drum = File(source, "shift_drum.part")
     diameter, (y, z) = drum.circle("shaft_plan")
@@ -299,13 +319,17 @@ def copies(model):
     for path in files:
         if not path.exists():
             raise Problem(f"{path.name} does not exist")
-        for name, value in re.findall(
-                r"^\s*(?:let|param) (\w+)(?:: \w+)? = (-?[\d.]+)(?: deg)?(?= in |\s*$)",
-                path.read_text(encoding="utf-8"), re.M):
+        text = re.sub(r"//.*", "", path.read_text(encoding="utf-8"))
+        for name, expression in re.findall(
+                r"^\s*(?:let|param) (\w+)(?:: \w+)? = (.+?)(?: in .*)?$", text, re.M):
             if name in SHARED:
                 count += 1
-                if float(value) != master[name]:
-                    faults.append(f"{path.name}: {name} is {value}, "
+                try:
+                    value = evaluate(expression, master)
+                except Problem as problem:
+                    raise Problem(f"{path.name}: {name}: {problem}") from None
+                if abs(value - master[name]) > 1e-9:
+                    faults.append(f"{path.name}: {name} is {value:g}, "
                                   f"case_left.part has {master[name]:g}")
     return count, faults
 

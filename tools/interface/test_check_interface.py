@@ -107,6 +107,40 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("Cannot check: main.asm", output)
 
+    def test_offset_on_the_output_shaft_stops_the_check(self):
+        self.edit("model/source/gearbox.asm.txt",
+                  "output_shaft.axis, same_way: true, follows: main_turn, ratio: -0.3870967, at: 0 deg)",
+                  "output_shaft.axis, same_way: true, follows: main_turn, ratio: -0.3870967, at: 0 deg, "
+                  "offset_a: place(origin: [0, 0, 5], z: [0, 0, 1]))")
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("output shaft joint without an offset", output)
+
+    def test_moved_attachment_frame_stops_the_check(self):
+        self.edit("model/source/barrel.part.txt", "frame top = place(origin: [0, 0, height]",
+                  "frame top = place(origin: [0, 0, height + 5]")
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("Cannot check: barrel.part", output)
+
+    def test_tilted_shaft_axis_stops_the_check(self):
+        self.edit("model/source/gearbox.asm.txt",
+                  "frame out_axis = place(origin: [0, out_y, out_z], z: [1, 0, 0]",
+                  "frame out_axis = place(origin: [0, out_y, out_z], z: [1, 0, 0.1]")
+        self.assertEqual(self.run_check()[0], 1)
+
+    def test_shared_dimension_written_as_arithmetic(self):
+        self.edit("model/generators/cases.py", "param top_z: length = 173.8", "param top_z: length = 173.8 + 5")
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("cases.py: top_z is 178.8", output)
+
+    def test_unreadable_shared_dimension(self):
+        self.edit("model/generators/cases.py", "param top_z: length = 173.8", "param top_z: length = {TOP}")
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("Cannot check: cases.py: top_z", output)
+
     def test_changed_reference_is_reported(self):
         self.edit(check.REFERENCE, "| ±31.5 | −26.1 |", "| ±31.5 | −30.1 |")
         self.assertEqual(self.run_check()[0], 1)
