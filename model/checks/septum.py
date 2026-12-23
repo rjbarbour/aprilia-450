@@ -8,11 +8,11 @@ import sys, json, subprocess, numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 out = sys.argv[1]; root = sys.argv[2] if len(sys.argv) > 2 else '/home/claude/cad-54f0/project'
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
+sys.path.insert(0, '/home/claude/gen'); import dims
 J = json.load(open('/home/claude/gen/ports.json'))
 def probe(pts):
     f = '/home/claude/gen/q/septum.txt'; np.savetxt(f, pts.reshape(-1, 3), fmt='%.3f')
-    subprocess.run(['/home/claude/gen/cad', root, '--only', 'head.part', '--probe', f], capture_output=True)
-    return np.loadtxt(f + '.out')[:, 0].reshape(pts.shape[:-1])
+    return np.loadtxt(dims.probe([root, '--only', 'head.part', '--probe', f], f))[:, 0].reshape(pts.shape[:-1])     # stops if the probe fails
 g = 0.05; fig, ax = plt.subplots(2, 3, figsize=(15, 9))
 for row, key in enumerate(('inlet', 'exhaust')):
     d = J[key]['d']                                   # the branch bore, as gen/ports.py drew it

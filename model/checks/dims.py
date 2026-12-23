@@ -1,6 +1,6 @@
 # Engine figures read from the model source, so that a check script does not define them a second time.
 # Each function takes the project folder and returns a dict. A figure that is not found stops the script with the name it looked for.
-import re, math
+import re, math, os, subprocess
 ROOT = '/home/claude/cad-54f0/project'
 def _src(root, part): return open((root or ROOT).rstrip('/') + '/' + part + '.part.txt').read()
 def _num(src, pattern, what):
@@ -42,3 +42,11 @@ def valve_heads(root=None):
     """Valve head diameters, mm: the inlet is valve.part's own, the exhaust is the size the cylinder assembly passes."""
     r = (root or ROOT).rstrip('/')
     return dict(inlet=_param(_src(root, 'valve'), 'head_d'), exhaust=_num(open(r + '/front_cylinder.asm.txt').read(), r'use ex_a_valve = part\("valve.part", head_d: ([\d.]+)', 'the exhaust valve head'))
+def probe(args, points_file):
+    """Run the build tool's probe and return the path of the distances it wrote. A probe that fails would leave the last
+    run's distances in place, so the old file is removed first and the script stops if no new one appears."""
+    out = points_file + '.out'
+    if os.path.exists(out): os.remove(out)
+    run = subprocess.run(['/home/claude/gen/cad'] + list(args), capture_output=True, text=True)
+    if not os.path.exists(out): raise SystemExit('the probe wrote no distances (exit %s): %s' % (run.returncode, (run.stderr or run.stdout)[-600:]))
+    return out

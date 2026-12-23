@@ -21,8 +21,9 @@ for sx in (1, -1):
                     d = -math.cos(t) * ax + math.sin(t) * (math.cos(b) * e1 + math.sin(b) * e2); rays.append(np.r_[p, d])
                     if t == 0: break
 rays = np.array(rays); f = '/tmp/bucketfloor.txt'; np.savetxt(f, rays, fmt='%.4f')
-subprocess.run(['/home/claude/gen/cad', root, '--only', 'head.part', '--probe', f], capture_output=True)
-o = np.loadtxt(f + '.out'); dist = o[:, 0].copy(); dist[dist < 0.2] = np.inf   # a ray that leaves at once started on an edge that the cam box has cut away
+sys.path.insert(0, '/home/claude/gen'); import dims
+o = np.loadtxt(dims.probe([root, '--only', 'head.part', '--probe', f], f));     # stops if the probe fails
+dist = o[:, 0].copy(); dist[dist < 0.2] = np.inf   # a ray that leaves at once started on an edge that the cam box has cut away
 i = int(np.argmin(dist))
 print('Inlet bucket bore floor to the nearest space below it: %.2f mm, from [%.1f, %.1f, %.1f] toward [%.2f, %.2f, %.2f]; %d rays' % (dist[i], *rays[i, :3], *rays[i, 3:], len(rays)))
 for sx, nm in ((1, 'a'), (-1, 'b')):

@@ -21,8 +21,8 @@ S = O + px[..., None]*X + py[..., None]*Y + (pin + comp_h + start)*Z
 f = '/home/claude/gen/q/topland_%s.txt' % cyl
 with open(f, 'w') as fh:
     for p in S.reshape(-1, 3): fh.write('%.4f %.4f %.4f %.6f %.6f %.6f\n' % (*p, *(-Z)))
-subprocess.run(['/home/claude/gen/cad', proj, '--pose', 'crank_train.spin=' + spin, '--fine', '--probe', 'crank_train.%s_piston:%s' % (cyl, f)], capture_output=True)
-d = np.array([float(l.split()[0]) for l in open(f + '.out') if not l.startswith('#')]).reshape(R.shape)
+out = dims.probe([proj, '--pose', 'crank_train.spin=' + spin, '--fine', '--probe', 'crank_train.%s_piston:%s' % (cyl, f)], f)     # stops if the probe fails
+d = np.array([float(l.split()[0]) for l in open(out) if not l.startswith('#')]).reshape(R.shape)
 z = comp_h + start - d   # height of the hit above the pin
 up = np.where(R >= g_in, z - g_top, np.nan)
 short = np.hypot(np.maximum(g_in - R, 0), np.maximum(z - g_top, 0))
