@@ -119,6 +119,6 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 9. Cover, cam-cap and clutch-spring screws are not drawn; nor are seals, chain guides, tensioners, the clutch release mechanism and selector internals.
 10. Cam profiles have no ramps; the exhaust lobe is 6 mm wide.
 11. The front exhaust valves stand 0.29 mm further into the chamber than the rear at firing top dead centre.
-12. No balance calculation has been run on the crank as drawn.
+12. The crank as drawn has 31% of the counterweight that would make the shaking force smallest (calculated, `tools/cranktrain/results.md`). The comment in `source/crank.part.txt` says about three quarters; the calculation does not support it.
 
 Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, items 10 and 11 to #11, item 12 to #12.
