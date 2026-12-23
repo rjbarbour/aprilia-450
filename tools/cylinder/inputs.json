@@ -1,0 +1,61 @@
+{
+  "_note": "Inputs to cylinder.py. Figures drawn in the model are read from model/source/ and are not repeated here. Each entry carries its evidence status. The script stops if an entry it needs is missing or has no status.",
+  "shared": {
+    "ambient_pressure": {"value": 101325, "unit": "Pa", "status": "assumed"},
+    "inlet_temperature": {"value": 310, "unit": "K", "status": "assumed", "note": "Mixture at the inlet valve"},
+    "exhaust_rise": {"value": 0.10, "unit": "ratio to ambient, at 9,000 rpm", "status": "assumed", "note": "Exhaust back pressure above ambient, rising with speed squared. No pipe waves"},
+    "port_volume": {"value": 120, "unit": "cm3", "status": "assumed", "note": "Inlet tract between throttle plate and valves, one cylinder"},
+    "throttle_coefficient": {"value": 0.8, "unit": "ratio", "status": "assumed", "note": "On the open area of the throttle bore"},
+    "equivalence_ratio": {"value": 1.10, "unit": "ratio", "status": "assumed", "note": "Slightly rich at full throttle"},
+    "burned_fraction": {"value": 0.97, "unit": "ratio", "status": "assumed", "note": "Share of the fresh charge that burns"},
+    "wiebe_shape": {"value": 2.0, "unit": "exponent", "status": "assumed", "note": "Wiebe curve with constant 6.908 (99.9% burned at the end)"},
+    "burn_centre": {"value": 8.0, "unit": "crank deg after TDC", "status": "assumed", "note": "Angle at which half the charge has burned; about the best-torque timing (recalled)"},
+    "burn_family": {"value": [40, 55, 70], "unit": "crank deg, start to 99.9% burned", "status": "assumed", "note": "Fast, middle and slow burn. No measurement stands behind the spread"},
+    "early_centre": {"value": 3.0, "unit": "crank deg after TDC", "status": "assumed", "note": "Over-advanced case, run with the fast burn as a high-pressure bound"},
+    "flow_coefficient": {"value": 0.65, "unit": "ratio", "status": "assumed", "note": "On the smaller of the curtain and throat areas, both valves, both directions"},
+    "wall_head": {"value": 480, "unit": "K", "status": "assumed"},
+    "wall_piston": {"value": 520, "unit": "K", "status": "assumed"},
+    "wall_liner": {"value": 400, "unit": "K", "status": "assumed"},
+    "woschni": {"value": [3.26, 6.18, 2.28, 0.00324], "unit": "scale; gas exchange, closed and combustion constants (kPa, m, K, m/s)", "status": "recalled", "note": "Woschni 1967 as given in Heywood; to be checked against the book"},
+    "friction": {"value": [0.4, 0.005, 0.09, 0.0009], "unit": "bar; per bar of peak pressure; bar per m/s; bar per (m/s)^2 of mean piston speed", "status": "recalled", "note": "Chen-Flynn form with commonly quoted constants. Not fitted to this engine"},
+    "single_cycle_peak": {"value": 1.20, "unit": "ratio to the mean cycle's peak", "status": "assumed", "note": "Allowance for the strongest individual cycles in a spark-ignition engine"}
+  },
+  "engines": {
+    "custom": {
+      "label": "Custom engine as drawn",
+      "bore": {"from": "model/source/barrel.part.txt", "param": "bore"},
+      "stroke": {"from": "model/source/crank.part.txt", "param": "stroke"},
+      "rod": {"from": "model/source/rod.part.txt", "param": "length"},
+      "compression_ratio": {"value": 11.98, "status": "calculated from chamber volumes measured in the model", "note": "Front cylinder; the rear is 11.78. model/README.md"},
+      "inlet_valve": {"from": "model/source/head.part.txt", "param": "in_valve"},
+      "exhaust_valve": {"from": "model/source/head.part.txt", "param": "ex_valve"},
+      "inlet_throat": {"value": 25, "status": "as drawn", "note": "Port bore in model/source/head.part.txt"},
+      "exhaust_throat": {"value": 21, "status": "as drawn", "note": "Port bore in model/source/head.part.txt"},
+      "throttle": {"from": "model/source/throttle_body.part.txt", "param": "bore"},
+      "cam": "as drawn",
+      "speeds": {"value": [2000, 3000, 4000, 5000, 6000, 7000, 7600, 8000, 9000], "status": "chosen; 9,000 rpm is the model's draft ceiling and 7,600 rpm is about 70 mph in top"}
+    },
+    "original_rxv": {
+      "label": "Original 45.2, RXV timing",
+      "bore": {"value": 76, "status": "documented, reference data section 2"},
+      "stroke": {"value": 49.5, "status": "documented, reference data section 2"},
+      "rod": {"value": 104, "status": "assumed: the custom model's rod; the original's length is not held"},
+      "compression_ratio": {"value": 13.0, "status": "documented, reference data section 2 (13:1 +/- 0.5)"},
+      "inlet_valve": {"value": 29.5, "status": "assumed: as the custom model; not read from a source"},
+      "exhaust_valve": {"value": 25, "status": "assumed: as the custom model; not read from a source"},
+      "inlet_throat": {"value": 25, "status": "assumed: as the custom model"},
+      "exhaust_throat": {"value": 21, "status": "assumed: as the custom model"},
+      "throttle": {"value": 38, "status": "documented, reference data section 2"},
+      "claimed_power": {"value": [55, 11000], "unit": "hp, rpm", "status": "documented (launch report, motorcycle.com, quoted on issue #8); that it is at the crank and at 11,000 rpm is assumed"},
+      "cam": {"ivo_btdc": 18, "ivc_abdc": 30, "evo_bbdc": 31, "evc_atdc": 19, "status": "documented, reference data section 2; taken at 1 mm lift (assumed). Lift curve is the model's, stretched to these events (assumed)"},
+      "speeds": {"value": [2000, 3000, 4000, 5000, 6000, 7000, 7600, 8000, 9000, 10000, 11000, 11500], "status": "chosen; 11,500 rpm is the documented limiter"}
+    },
+    "original_sxv": {
+      "label": "Original 45.2, SXV timing",
+      "same_as": "original_rxv",
+      "claimed_power": {"value": [60, 11000], "unit": "hp, rpm", "status": "documented (launch report, motorcycle.com, quoted on issue #8); that it is at the crank and at 11,000 rpm is assumed"},
+      "cam": {"ivo_btdc": 18, "ivc_abdc": 48, "evo_bbdc": 49, "evc_atdc": 15, "status": "documented, reference data section 2; taken at 1 mm lift (assumed). Lift curve is the model's, stretched to these events (assumed)"}
+    }
+  },
+  "throttle_openings": {"value": [1.0, 0.2, 0.1], "unit": "open share of the throttle bore area", "status": "chosen", "note": "Full, part and light throttle"}
+}
