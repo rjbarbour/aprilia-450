@@ -26,7 +26,7 @@ Research note for issue #6, 2026-12-23. It covers coatings, bearings and seals, 
 | Programmable engine computer | Yes, in this size and price class (inferred) | 8, starting; also lean running, blamed for some of 2 | **Consider** if the original computer fails or cannot be mapped | **Use** |
 | Lithium starter battery | Yes (inferred) | 8, only through weight | Saves 6 to 10 lb, about 3 to 4.5 kg (a seller's figures [10]). It loses cranking power faster in the cold, which is when this engine is hard to start | Same |
 
-**Engine computer.** One current example, the Ecumaster EMU Black, weighs 390 g and has a built-in wideband mixture input, two knock channels and control of an electric throttle (documented [11]). Its maker lists odd firing intervals as "application dependent". The original fires at 283° and 437°, so ask that before choosing it.
+**Engine computer.** One current example, the Ecumaster EMU Black, weighs 390 g and has a built-in wideband mixture input, two knock channels and control of an electric throttle (documented [11]). Its maker lists odd firing intervals as "application dependent". The original fires at uneven intervals of 283° and 437° (documented, service manual; [`engine-reference-data.md`](engine-reference-data.md), section 4, item 8), so ask that before choosing it.
 
 **Printed cores.** A published cost model puts the break-even against ordinary patterns at about 26 to 30 castings for its two example parts, and more for complex ones (calculated by its authors [12]). It did not measure strength or porosity. A UK foundry said in September 2026 that new equipment cuts core lead time from six to eight weeks to as little as 24 hours [13]; that is a claim about cores, not finished castings.
 
@@ -42,7 +42,7 @@ Intervals given by a retailer or secondary source are recalled, not the maker's 
 | Honda CRF450L, 2018 on, road use | 1,000 km | 3,000 km | 30,000 km | Secondary source [16] |
 | Honda CRF300L | 12,800 km | 25,600 km | Not listed | Secondary source, quoted in `INTENT.md` |
 
-Two things follow. On paper Aprilia's 90 hours was not short for its day, so the original's reputation comes from engines that failed early (inferred). And the step from a 450 enduro engine to the CRF300L's interval is more than tenfold in oil life, across engines separated by specific output and oil volume much more than by year. The owner's halfway target (D-10) lies outside what any engine of the original's specific output in this table offers.
+Two things follow. On paper Aprilia's 90 hours was not short for its day, so the original's reputation comes from engines that failed early (inferred). And the step from a 450 enduro engine to the CRF300L's interval is more than tenfold in oil life (calculated from the distances in the table), across engines separated by specific output and oil volume much more than by year. The owner's halfway target (D-10) lies outside what any engine of the original's specific output in this table offers.
 
 ## 4. What follows
 
