@@ -414,9 +414,8 @@ def main():
                                      peak_temperature_K=round(r["tmax"]), imep_MPa=round(r["imep"] / 1e6, 4), bmep_MPa=round(r["bmep"] / 1e6, 4),
                                      torque_Nm=round(r["torque"], 2), power_kW=round(r["power"] / 1000, 2),
                                      volumetric_efficiency=round(r["ve"], 3), wall_heat_kW=round(2 * r["heat"] * rpm / 120 / 1000, 2),
-                                     wall_heat_share=round(r["heat_share"], 3), fuel_kW=round(2 * r["fuel"] * rpm / 120 / 1000, 1),
-                                     # the second decimal of fuel_kW, and the sign of a vanishing error, differ between machines; + 0.0 turns a rounded -0.0 into 0.0
-                                     energy_error=round(r["imbalance"], 5) + 0.0, cycle_drift=round(r["drift"], 5) + 0.0))
+                                     wall_heat_share=round(r["heat_share"], 3), fuel_kW=round(2 * r["fuel"] * rpm / 120 / 1000, 2),
+                                     energy_error=round(r["imbalance"], 5), cycle_drift=round(r["drift"], 5)))
                     hist[f"{name}|{rpm}|{thr}|{boost:.3f}|{d}|{c}"] = r["p"][::4].astype("f4")
                     if thr == 1.0 and d == durations[1]:
                         summary[name, rpm, boost > 1] = r
