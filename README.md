@@ -65,6 +65,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Source material and where it lives | [`MANIFEST.md`](MANIFEST.md) | Tier 3 manifest | Canonical |
 | Facts about the original engine | [`docs/reference/engine-reference-data.md`](docs/reference/engine-reference-data.md) | Reference | Canonical, derived from the sources in the manifest |
 | Decisions and what would reverse them | [`docs/decisions.md`](docs/decisions.md) | Decision log | Canonical |
+| How the design is reviewed and what counts as justification | [`docs/design-review-method.md`](docs/design-review-method.md) | Method | Canonical for the third-pass design review; tasks in issue #56 |
 | CAD model source, generators and checks | [`model/`](model/) | Snapshot of the 3D Builds design | Supporting; the design is the working copy until issue #34 decides |
 | Engine simulation tools and test runs | [`resources/simulation/`](resources/simulation/) | Research reference | Supporting |
 | Which simulation level answers which question here | [`docs/simulation-fidelity.md`](docs/simulation-fidelity.md) | Explanation | Canonical for the choice; decision D-09 |
