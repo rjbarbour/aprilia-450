@@ -2,6 +2,8 @@
 
 `cam_lift.py` works out the lift of a cam on a flat bucket and its first six derivatives against cam angle: velocity, acceleration, jerk, snap, crackle and pop. It does this for the three-arc inlet lobe the model first held and for the candidate curve with clearance ramps that replaced it, and compares them. The inlet lobes in the model are generated from this tool's `candidate-lift.csv` by `model/generators/camlobes.py`.
 
+The cam maths is in the library [`tools/camlobe/`](../camlobe/), which holds nothing particular to this engine. This folder holds the engine's inputs, the comparison and the report.
+
 It is kinematics only. The valve gear is taken as rigid, so it says nothing about spring surge or valve bounce. Nothing here has been built or tested, and the candidate is a draft for discussion, not a profile to grind.
 
 ## Run
@@ -36,13 +38,16 @@ Spring choice and surge, bucket tilt and rotation, oil film, the exhaust rocker'
 
 ## Existing software
 
-Found by web search on 2026-12-23; none has been run for this project.
+Found by searches on 2026-12-23 and recorded on [issue #55](https://github.com/rjbarbour/aprilia-450/issues/55). `mechanism` was run at the lift and base circle set in [`inputs.json`](inputs.json) (both assumed design choices); the others were read about, or their code was read, and not run.
 
 | Tool | Kind | What it covers |
 |---|---|---|
-| [`mechanism`](https://pypi.org/project/mechanism/) | Python package, open source | General cam and linkage kinematics with displacement, velocity, acceleration and jerk plots. Not specific to engine valve lift |
+| [CraftLab](https://github.com/kaivyy/CraftLab) | Web app, MIT licence | Camshaft design with several motion laws and lobe outlines. No clearance ramp stage was found in its code |
+| [CamForge](https://github.com/EkaEva/CamForge) | Desktop app with a separate Rust library, MIT licence | General cams with roller and flat followers. Not specific to engine valves, and no clearance ramps were found |
+| [Redline](https://github.com/Ashtonantony28/redline-engine) | Python engine design code, no licence found | Designs a valve lift curve with ramps from a specification and checks the flat follower's limits. Without a licence its code cannot be reused |
+| [`mechanism`](https://pypi.org/project/mechanism/) | Python package, MIT licence | General cam and linkage kinematics. No ramps, and no duration at a reference lift |
 | 4stHEAD (Prof. Blair & Associates) | Commercial | Valve lift design, cam design for manufacture and valve train dynamics; produces cam grinding data |
 | Lotus Concept Valve Train | Commercial (Lotus Engineering Software) | Valve train kinematics with interactive profile design; flags values outside accepted practice |
 | [GT-SUITE valvetrain](https://www.gtisoft.com/gt-suite-applications/multi-body-mechanics/valvetrain-design-analysis/) | Commercial | Multi-polynomial and spline lift synthesis, kinematic and dynamic analysis, contact stress, spring fatigue |
 
-No open command-line tool was found that takes an engine valve lift specification and reports the flat-follower limits, so this script was written. A firm that grinds cams will have one of the commercial tools; the candidate curve here is a starting point for that conversation, not a replacement.
+An earlier version of this page said that no open tool takes a valve lift specification and reports the flat-follower limits. Redline does. No tool with an open licence was found that does both and includes clearance ramps. A firm that grinds cams will have one of the commercial tools; the candidate curve here is a starting point for that conversation, not a replacement.
