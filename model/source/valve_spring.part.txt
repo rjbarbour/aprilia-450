@@ -1,12 +1,18 @@
 partdown 2
 part "Valve spring" {
-  material "Chrome-silicon spring steel" (density: 0.00785 g/mm3)
+  material "Chrome-silicon-vanadium spring steel" (density: 0.00785 g/mm3)
   color "#5d6ea8"
   bought
-  designation "Valve spring, 3 mm wire, 18.5 mean diameter, {installed} installed height"
+  designation "Valve spring, {wire} mm VDSiCrV wire, {coil_d} mean diameter, {coils} working coils, {installed} installed height"
   param seat: length = 47 in 40..55 "Spring seat above the valve face"
   param installed: length = 28 in 24..34 "Installed height"
-  // rough: drawn at its full-lift length, because a drawn spring cannot compress; with the valve shut there is a gap under the retainer
-  spring = tube(along: helix(d: 18.5, pitch: (installed - 12.5) / 4.5, turns: 4.5, about: place(origin: [0, 0, seat + 1.5], z: [0, 0, 1], x: [1, 0, 0])), d: 3)
+  param wire: length = 3.2 in 2.5..4 "Wire diameter"
+  param coil_d: length = 17.5 in 15..21 "Mean coil diameter"
+  param coils: count = 3.75 in 3..8 "Working coils"
+  param lift: length = 7.5 in 5..9 "Valve lift"
+  // why: a draft spring for each valve, chosen by tools/valvetrain in the project's repository to hold the valve gear on the cam at 9,000 rpm with the least force. The defaults are the inlet spring; the cylinder assemblies give the exhaust sizes. Nothing is built or tested
+  // rough: drawn at its full-lift length, because a drawn spring cannot compress; with the valve shut there is a gap under the retainer. Drawn at an even pitch with one coil for the two closed and ground ends
+  let drawn = installed - lift - 0.1
+  spring = tube(along: helix(d: coil_d, pitch: (drawn - wire) / (coils + 1), turns: coils + 1, about: place(origin: [0, 0, seat + wire / 2], z: [0, 0, 1], x: [1, 0, 0])), d: wire)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -61,22 +61,28 @@
     "note": "Angle over which opening acceleration builds."
   },
   "hold_share": {
-    "value": 0.04,
+    "value": 0.0,
     "unit": "share of the main half-period",
     "status": "assumed",
-    "note": "Angle at peak opening acceleration."
+    "note": "No hold: the acceleration turns at its peak. It was 0.04 up to model version 1798067135-89fd."
   },
   "fall_share": {
-    "value": 0.16,
+    "value": 0.2,
     "unit": "share of the main half-period",
     "status": "assumed",
-    "note": "Angle over which acceleration passes from its opening peak to the constant deceleration over the nose."
+    "note": "Angle over which acceleration passes from its opening peak to zero. Chosen from a trial of 48 combinations: with the share below it lowers peak acceleration and jerk as well as widening the least radius. It was 0.16."
+  },
+  "nose_build_share": {
+    "value": 0.5,
+    "unit": "share of the main half-period",
+    "status": "assumed",
+    "note": "Angle over which the deceleration builds, from the same trial, so that it is lower where the lift is lower and the spring weaker. 0.6 gives a least radius of 5.40 mm but needs more spring force and loses more lift area (calculated). It was the same as fall_share."
   },
   "moving_mass_kg": {
-    "value": 0.055,
+    "value": 0.079,
     "unit": "kg",
-    "status": "assumed",
-    "note": "Valve, bucket, shim, retainer, collets and a third of the spring. No part has been weighed and the model's masses have not been summed."
+    "status": "calculated",
+    "note": "One inlet valve with bucket, retainer, shim and a third of the spring, weighed from the drawn parts by tools/valvetrain/valve_springs.py, rounded. It was 0.055, assumed."
   },
   "spring_margin": {
     "value": 1.3,

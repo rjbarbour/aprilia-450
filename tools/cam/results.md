@@ -8,14 +8,14 @@ Written by `tools/cam/cam_lift.py` from `tools/cam/inputs.json`. Angles are cam 
 |---|---|---|
 | Lift | 7.50 mm | 7.50 mm, of which the ramp is 0.18 mm |
 | Open period at 1 mm lift | 106.0° | 114.0° |
-| Valve open, seat to seat (lift above the 0.1 mm clearance) | 129.3° | 153.6° |
-| Cam off its base circle | 139.7° | 175.7°, ramps included |
-| Contact point's travel from the bucket centre | 11.88 mm | 11.98 mm |
+| Valve open, seat to seat (lift above the 0.1 mm clearance) | 129.3° | 153.9° |
+| Cam off its base circle | 139.7° | 176.0°, ramps included |
+| Contact point's travel from the bucket centre | 11.88 mm | 10.82 mm |
 | Bucket radius | 12.98 mm | 12.98 mm |
 | Contact point stays on the bucket | yes | yes |
-| Lobe's least radius of curvature | 2.50 mm | 3.19 mm |
-| Acceleration, peak opening | 6.97 µm/deg² | 16.38 µm/deg² |
-| Acceleration, peak over the nose | -5.79 µm/deg² | -4.11 µm/deg² |
+| Lobe's least radius of curvature | 2.50 mm | 5.23 mm |
+| Acceleration, peak opening | 6.97 µm/deg² | 15.85 µm/deg² |
+| Acceleration, peak over the nose | -5.79 µm/deg² | -4.30 µm/deg² |
 
 ## Derivatives
 
@@ -24,41 +24,41 @@ Peak magnitude of each, per cam degree. On the three-arc lobe the acceleration s
 | Derivative | Unit | Three-arc lobe | Candidate |
 |---|---|---|---|
 | Lift | mm | 7.5 | 7.5 |
-| Velocity | mm/deg | 0.207 | 0.209 |
-| Acceleration | mm/deg^2 | 0.00697 | 0.0164 |
-| Jerk | mm/deg^3 | 6.32e-05 between steps; unbounded at them | 0.00479 |
-| Snap | mm/deg^4 | 2.12e-06 between steps; unbounded at them | 0.00217 |
-| Crackle | mm/deg^5 | 1.92e-08 between steps; unbounded at them | 0.00217 |
-| Pop | mm/deg^6 | 6.46e-10 between steps; unbounded at them | 0.00203 |
+| Velocity | mm/deg | 0.207 | 0.189 |
+| Acceleration | mm/deg^2 | 0.00697 | 0.0158 |
+| Jerk | mm/deg^3 | 6.32e-05 between steps; unbounded at them | 0.00462 |
+| Snap | mm/deg^4 | 2.12e-06 between steps; unbounded at them | 0.00209 |
+| Crackle | mm/deg^5 | 1.92e-08 between steps; unbounded at them | 0.00208 |
+| Pop | mm/deg^6 | 6.46e-10 between steps; unbounded at them | 0.00195 |
 
 ## At speed
 
 Speeds: 9,000 rpm (the model's ceiling, read from `model/source/crank.part.txt`); 10,500 rpm (assumed: a limit under discussion on issue #8); 11,500 rpm (documented: the standard RXV 450 limiter).
 
-Moving mass 55 g and spring margin 1.30 are assumed. The spring force is what holds the bucket on the cam over the nose at that speed: mass times the peak deceleration, times the margin. Contact stress is for a steel lobe 12 mm wide on a steel bucket, on the nose's radius of curvature. At speed the contact force over the nose is the spring force less the inertia force, so it is small; at idle there is no inertia relief and the whole spring force bears on the nose, which is the worse case for a spring sized for that speed.
+Moving mass 79 g is calculated from the drawn parts and spring margin 1.30 is assumed. The spring force is what holds the bucket on the cam over the nose at that speed: mass times the peak deceleration, times the margin. Contact stress is for a steel lobe 12 mm wide on a steel bucket, on the nose's radius of curvature. At speed the contact force over the nose is the spring force less the inertia force, so it is small; at idle there is no inertia relief and the whole spring force bears on the nose, which is the worse case for a spring sized for that speed.
 
 | Crank rpm | Curve | Peak opening acceleration | Peak deceleration | Spring force at the nose | Seating velocity | Nose contact stress at that speed | Nose contact stress at idle, same spring |
 |---|---|---|---|---|---|---|---|
-| 9,000 | Three-arc lobe (superseded) | 5,078 m/s² | 4,219 m/s² | 302 N | 1.01 m/s | 291 MPa | 607 MPa |
-| 9,000 | Candidate (now in the model) | 11,943 m/s² | 2,993 m/s² | 214 N | 0.32 m/s | 137 MPa | 285 MPa |
-| 10,500 | Three-arc lobe (superseded) | 6,912 m/s² | 5,743 m/s² | 411 N | 1.17 m/s | 340 MPa | 708 MPa |
-| 10,500 | Candidate (now in the model) | 16,256 m/s² | 4,074 m/s² | 291 N | 0.38 m/s | 160 MPa | 333 MPa |
-| 11,500 | Three-arc lobe (superseded) | 8,291 m/s² | 6,889 m/s² | 493 N | 1.29 m/s | 372 MPa | 775 MPa |
-| 11,500 | Candidate (now in the model) | 19,500 m/s² | 4,886 m/s² | 349 N | 0.41 m/s | 175 MPa | 364 MPa |
+| 9,000 | Three-arc lobe (superseded) | 5,078 m/s² | 4,219 m/s² | 433 N | 1.01 m/s | 349 MPa | 727 MPa |
+| 9,000 | Candidate (now in the model) | 11,553 m/s² | 3,132 m/s² | 322 N | 0.32 m/s | 175 MPa | 364 MPa |
+| 10,500 | Three-arc lobe (superseded) | 6,912 m/s² | 5,743 m/s² | 590 N | 1.18 m/s | 408 MPa | 848 MPa |
+| 10,500 | Candidate (now in the model) | 15,724 m/s² | 4,262 m/s² | 438 N | 0.38 m/s | 204 MPa | 425 MPa |
+| 11,500 | Three-arc lobe (superseded) | 8,291 m/s² | 6,889 m/s² | 707 N | 1.29 m/s | 446 MPa | 929 MPa |
+| 11,500 | Candidate (now in the model) | 18,862 m/s² | 5,113 m/s² | 525 N | 0.41 m/s | 224 MPa | 465 MPa |
 
 Seating velocity is the bucket's velocity at the lift where the valve clearance of 0.1 mm is taken up. On the three-arc lobe that point is on the flank; on the candidate it is on the ramp.
 
 | Crank rpm | Curve | Inertia force on the cam at peak opening acceleration |
 |---|---|---|
-| 9,000 | Three-arc lobe (superseded) | 279 N |
-| 9,000 | Candidate (now in the model) | 657 N |
-| 10,500 | Three-arc lobe (superseded) | 380 N |
-| 10,500 | Candidate (now in the model) | 894 N |
-| 11,500 | Three-arc lobe (superseded) | 456 N |
-| 11,500 | Candidate (now in the model) | 1,072 N |
+| 9,000 | Three-arc lobe (superseded) | 401 N |
+| 9,000 | Candidate (now in the model) | 913 N |
+| 10,500 | Three-arc lobe (superseded) | 546 N |
+| 10,500 | Candidate (now in the model) | 1,242 N |
+| 11,500 | Three-arc lobe (superseded) | 655 N |
+| 11,500 | Candidate (now in the model) | 1,490 N |
 
-The spring's own force adds to that on the opening flank. A spring is not chosen here, so the flank's contact stress is not worked out.
+The spring's own force adds to that on the opening flank. A draft spring, and the contact stress along the lobe with it, are in `tools/valvetrain/results.md`.
 
 ## Candidate's construction
 
-A constant-velocity ramp of 0.012 mm/deg, blended in over 10° and held for 10°, then one positive acceleration pulse and a constant deceleration over the nose. The pulse rises over 12% of the main half-period, holds for 4% and falls over 16%. Each change of acceleration follows a ninth-order smooth step, which has four zero derivatives at each end; the ramp's velocity follows an eleventh-order one. So the acceleration's first four derivatives (jerk, snap, crackle, pop) are continuous everywhere. The two amplitudes are solved so that velocity is zero and lift is 7.50 mm at the nose; the main half-period (70.12°) is solved so that the period at 1 mm lift is 114°. The closing side mirrors the opening side.
+A constant-velocity ramp of 0.012 mm/deg, blended in over 10° and held for 10°, then one positive acceleration pulse and a deceleration that builds up to a constant value over the nose. The pulse rises over 12% of the main half-period, holds for 0% and falls over 20%. The deceleration builds over 50%. Each change of acceleration follows a ninth-order smooth step, which has four zero derivatives at each end; the ramp's velocity follows an eleventh-order one. So the acceleration's first four derivatives (jerk, snap, crackle, pop) are continuous everywhere. The two amplitudes are solved so that velocity is zero and lift is 7.50 mm at the nose; the main half-period (70.28°) is solved so that the period at 1 mm lift is 114°. The closing side mirrors the opening side.
