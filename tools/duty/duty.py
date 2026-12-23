@@ -147,12 +147,12 @@ def shaft_loads(gear, torque, sprocket):
     a, b = TEETH[gear - 1]
     main = torque * PRIMARY[1] / PRIMARY[0]
     tan = math.tan(math.radians(BOX["pressure_angle"]))
-    along = np.array([53.6, 10.9]); along = along / np.hypot(*along)     # mainshaft to output, positions on issue #17
+    along = np.array(BOX["output_from_mainshaft"]); along = along / np.hypot(*along)
     down = np.array([along[1], -along[0]])
     f = main / (BOX["centres"] / 1000 * a / (a + b))
     on_output = f * (down + tan * along)
-    crank = np.array([96.4, 19.7]); crank = crank / np.hypot(*crank)     # crank to mainshaft, positions on issue #17
-    fp = main / (BOX["primary_centres"] / 1000 * PRIMARY[1] / sum(PRIMARY))
+    crank = np.array(BOX["mainshaft_from_crank"]); primary_centres = np.hypot(*crank); crank = crank / primary_centres
+    fp = main / (primary_centres / 1000 * PRIMARY[1] / sum(PRIMARY))
     primary = fp * (np.array([-crank[1], crank[0]]) + tan * crank)
     chain = np.array([main * b / a / (BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)), 0.0])
     plane = PLANES["gears"][gear - 1]

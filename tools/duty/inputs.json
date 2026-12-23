@@ -44,7 +44,8 @@
   "gearbox": {
     "teeth_second_to_fourth": {"value": [[13, 25], [15, 23], [19, 24]], "status": "documented, reference data section 3, RXV; first and fifth are in tools/modified/inputs.json"},
     "centres": {"value": 53.75, "unit": "mm between the gearbox shafts", "status": "calculated on issue #17 for module 2.5, which is inferred"},
-    "primary_centres": {"value": 98.4, "unit": "mm, crank to mainshaft", "status": "calculated from positions measured on photographs and the scan, issue #17"},
+    "mainshaft_from_crank": {"value": [96.4, 19.7], "unit": "mm, aft and up", "status": "measured on photographs and the engine scan, issue #17: the original's. The custom model draws the shafts about 56.3 mm apart, which the carried-over gears cannot mesh at (EVD018, issue #116), so its shaft centres are not used"},
+    "output_from_mainshaft": {"value": [53.6, 10.9], "unit": "mm, aft and up; gives the direction only", "status": "measured on photographs and the engine scan, issue #17: the original's"},
     "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},
     "chain_pitch": {"value": 15.875, "unit": "mm, 520 chain", "status": "recalled"},
     "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
