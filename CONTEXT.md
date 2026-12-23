@@ -37,6 +37,7 @@ See [`INTENT.md`](INTENT.md).
 | Runtime rules | [`AGENTS.md`](AGENTS.md) |
 | Live delivery state | GitHub Issues and milestones on `rjbarbour/aprilia-450` |
 | Consequential decisions | [`docs/decisions.md`](docs/decisions.md) |
+| Evidence for each requirement | [`requirements/`](requirements/README.md) |
 | Facts about the original engine | [`docs/reference/engine-reference-data.md`](docs/reference/engine-reference-data.md) |
 | Source material | [`MANIFEST.md`](MANIFEST.md) |
 | Part sources, part numbers and prices | [`data/parts.csv`](data/README.md) |

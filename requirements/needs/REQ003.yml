@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  The original engine's outline compared with the custom one, from the engine scan.
+header: |
+  Stays within the original outline
+level: 1.3
+links: []
+normative: true
+ref: ''
+references:
+- keyword: Mass and envelope do not grow beyond the original without a recorded decision.
+  path: INTENT.md
+  type: file
+reviewed: ToNBRUuRWv0qW9OOrlODYaJK0Ex6Xjme1Fzw4jR7Rh8=
+text: |
+  Mass and envelope do not grow beyond the original without a recorded decision.

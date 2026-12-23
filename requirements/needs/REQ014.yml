@@ -1,0 +1,16 @@
+active: true
+derived: false
+gap: The shaft spacing measured on an original gearbox or case (#17).
+header: |
+  Original gearbox carried over
+level: 1.14
+links: []
+normative: true
+ref: ''
+references:
+- keyword: The gearbox is carried over from the original
+  path: INTENT.md
+  type: file
+reviewed: u3dHIA_l0YzhNRCqIl2_w7WIRi8qoyvWefX5ugqjFMw=
+text: |
+  The gearbox is carried over from the original

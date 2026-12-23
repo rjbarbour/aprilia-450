@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Case wall thickness
+level: 1.19
+links:
+- REQ015: JspPCWkmkUC2uKWg4Tcdt0SrdOmkqKDX2KaIP2Dxfxg=
+normative: true
+ref: ''
+references:
+- keyword: Thinnest case wall
+  path: model/README.md
+  type: file
+result: against
+reviewed: 4zlm4MxB5l19TxTN0aJHjcRY0VCDywZR-Krox5OFan0=
+source: model/README.md
+status: measured
+text: |
+  The thinnest case walls are 2.0 mm, below the 3 mm chosen for the check. No foundry or machinist has seen the design.
+version: 1798042194-40a8

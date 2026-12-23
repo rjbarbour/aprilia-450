@@ -1,0 +1,23 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Keeps the original cases, heads and gearbox
+level: 1.3
+links:
+- REQ001: CvdOJ844VYBfqV70St9pJYrUlkJJOTECNvoM55GGTeY=
+- REQ002: ctrPeEFTs3YwRVrJ2dTCOVA954uUEYlXfSHczpUSjG8=
+- REQ014: u3dHIA_l0YzhNRCqIl2_w7WIRi8qoyvWefX5ugqjFMw=
+normative: true
+ref: ''
+references:
+- keyword: 'Modified original: keeps the original cases, crank, heads and gearbox'
+  path: docs/decisions.md
+  type: file
+result: partial
+reviewed: eapmqVq7dMyalC7EUkrwDc_oUVjbUji_-OFW-joY9xI=
+source: docs/decisions.md
+status: documented
+text: |
+  By decision D-12 this option keeps the parts that carry the mounts, ports and gearbox, so its fit should not change. No part of the owner's engine has been inspected.
+version: ''

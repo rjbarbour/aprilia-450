@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Moving parts clear each other in the model
+level: 1.8
+links:
+- REQ006: E0yKK25oR0KO-SdbLIGTa3MtrK7Uvse1BswCbYzn76Q=
+normative: true
+ref: ''
+references:
+- keyword: Valve to piston, least through overlap
+  path: model/README.md
+  type: file
+result: partial
+reviewed: SFFHX8Wqb_zVxo8Q6r4R30nf_evS3OMIVR9Z30p5P_4=
+source: model/README.md
+status: measured
+text: |
+  No overlaps at the drawn pose or in the quick motion check. Valve to piston is 2.04 mm inlet and 2.52 mm exhaust, with rigid valve gear. The least piston skirt to case gap is 1.12 mm.
+version: 1798042194-40a8

@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Lower rev limit
+level: 1.23
+links:
+- REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
+normative: true
+ref: ''
+result: partial
+reviewed: oHYhbcrYKFOIDM7dMNrIW4BnV9YDRKc2f1bL_Bwg4SY=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385
+status: calculated
+text: |
+  A 10,000 rpm limiter cuts the inertia load to 76% of that at 11,500. It does not relieve the big-end bearings, whose highest load is 36.0 kN from firing at 3,000 rpm.
+version: ''

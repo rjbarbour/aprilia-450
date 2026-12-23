@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Engine speed at 70 mph with a taller final drive
+level: '1.20'
+links:
+- REQ004: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
+normative: true
+ref: ''
+result: partial
+reviewed: fqeaqWbqr3IVRj_hGTYn6SmO-tmehUipMk5XllqYGQI=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/75#issuecomment-8007873392
+status: calculated
+text: |
+  A 15/44 final drive gives about 7,000 rpm at 70 mph, 70% of the draft 10,000 rpm limiter. Whether that sprocket fits the RXV hub is not known.
+version: ''

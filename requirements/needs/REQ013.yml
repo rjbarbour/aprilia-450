@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  Makers' numbers and sizes for the parts still listed as missing in data/bom.md.
+header: |
+  Bought parts where they exist
+level: 1.13
+links: []
+normative: true
+ref: ''
+references:
+- keyword: Bought parts are used wherever they exist
+  path: INTENT.md
+  type: file
+reviewed: gvzEAxlMGN2glw55Qzxov8W-WBWIZaDA_MLsd-LiYrY=
+text: |
+  Bought parts are used wherever they exist

@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Oil capacity and interval
+level: 1.22
+links:
+- REQ007: UldN9vimbLr_SlKhf2qFIZ2kaqK-pUQMaifBcw4ybtU=
+normative: true
+ref: ''
+result: partial
+reviewed: HV8mbxoOqn3fky9XWtDLmSka4aPsehVl5MaOdqQJSkw=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/76#issuecomment-8007873763
+status: calculated
+text: |
+  With 2.1 litres of oil in place of 1.25, the draft starts at 25 hours, then 2,500 km and about 5,000 km on the road, each step only if oil analysis supports it. It finds that 6,500 km is not supported at that capacity. Scaled from Aprilia's charts by oil volume.
+version: ''
