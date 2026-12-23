@@ -2,7 +2,7 @@
 
 A side of the lobe is built from the base circle to the nose in three parts:
 a clearance ramp at constant velocity, one pulse of positive acceleration, and
-a constant deceleration over the nose. Every change follows a smooth step, so
+a deceleration that builds up to a constant value over the nose. Every change follows a smooth step, so
 the acceleration and its first four derivatives are continuous everywhere.
 
 Angles are radians of cam rotation from the nose, negative on the opening
@@ -33,11 +33,16 @@ class Side:
     ramp_velocity: float   # mm per radian
     rise_share: float      # shares of the side's main angle over which acceleration builds,
     hold_share: float      # holds at its peak,
-    fall_share: float      # and passes to the constant deceleration over the nose
+    fall_share: float      # and falls away
+    nose_build_share: float | None = None   # share over which the deceleration builds, from the same point; the fall's share if None
 
     @property
     def ramp_angle(self):
         return self.ramp_blend + self.ramp_hold
+
+    @property
+    def build_share(self):
+        return self.fall_share if self.nose_build_share is None else self.nose_build_share
 
     @property
     def ramp_height(self):
@@ -74,10 +79,11 @@ def _shapes(x, side, main):
     r1 = side.ramp_blend
     w1, h1, w2 = side.rise_share * main, side.hold_share * main, side.fall_share * main
     x0 = side.ramp_angle                   # main event starts
-    x1 = x0 + w1 + h1                      # positive pulse starts to fall
+    x1 = x0 + w1 + h1                      # positive pulse starts to fall, and the deceleration to build
+    w3 = side.build_share * main
     ramp = [step(x / r1, n + 1, S11) / r1 ** (n + 1) for n in range(5)]       # derivatives of a velocity step; one order higher, since it is used through its derivative
     pos = [(step((x - x0) / w1, n) / w1 ** n) - (step((x - x1) / w2, n) / w2 ** n) for n in range(5)]
-    neg = [step((x - x1) / w2, n) / w2 ** n for n in range(5)]
+    neg = [step((x - x1) / w3, n) / w3 ** n for n in range(5)]
     return ramp, pos, neg
 
 
@@ -130,8 +136,9 @@ def _heights(side, lift, main):
     x0 = side.ramp_angle
     x1 = x0 + (side.rise_share + side.hold_share) * main
     v_up, s_up = step_integrals(x0, side.rise_share * main)
-    v_n, s_n = step_integrals(x1, side.fall_share * main)
-    v_p, s_p = v_up - v_n, s_up - s_n
+    v_down, s_down = step_integrals(x1, side.fall_share * main)
+    v_n, s_n = step_integrals(x1, side.build_share * main)
+    v_p, s_p = v_up - v_down, s_up - s_down
     s_r = side.ramp_velocity * (side.ramp_blend / 2 + side.ramp_hold + main)
     peak, nose = np.linalg.solve([[v_p, -v_n], [s_p, -s_n]], [-side.ramp_velocity, lift - s_r])
     return float(peak), float(nose)

@@ -7,7 +7,7 @@ A Python library and command line that designs a cam lobe from a short specifica
 - where the follower touches the lobe, the pressure angle, and the sharpest and most hollow parts of the lobe;
 - first sums on spring force, seating velocity and contact stress.
 
-It is a draft. The name is a working name, and no licence has been chosen, so it cannot yet be reused elsewhere. No lobe from it has been made or run. Its sums agree with published worked examples, but on an engine cam it gave a sharper lobe than the published one; see [Compared with published cams](#compared-with-published-cams). It takes the valve gear as rigid, so it says nothing about spring surge, valve bounce or bending. Have a cam grinder check any lobe before it is cut.
+It is a draft. The name is a working name, and no licence has been chosen, so it cannot yet be reused elsewhere. No lobe from it has been made or run. Its sums agree with published worked examples, and on one engine cam it gives a lobe about as sharp as the published one; see [Compared with published cams](#compared-with-published-cams). It takes the valve gear as rigid, so it says nothing about spring surge, valve bounce or bending. Have a cam grinder check any lobe before it is cut.
 
 ## Run
 
@@ -57,13 +57,16 @@ Each side has:
 | `ramp_blend_deg` | Angle over which the clearance ramp's velocity builds from rest |
 | `ramp_hold_deg` | Angle at constant ramp velocity |
 | `ramp_velocity_mm_per_deg` | That velocity |
-| `rise_share`, `hold_share`, `fall_share` | Shares of the side's main angle over which the opening acceleration builds, holds and falls away. They must add up to less than 1; the rest is the constant deceleration over the nose |
+| `rise_share`, `hold_share`, `fall_share` | Shares of the side's main angle over which the opening acceleration builds, holds and falls away |
+| `nose_build_share` | Optional: share over which the deceleration builds, starting where the acceleration starts to fall. The same as `fall_share` if left out. A larger share, such as 0.5 or 0.6, usually gives a less sharp lobe |
+
+The first two shares and the larger of the last two must add up to less than 1. The deceleration is constant over what is left, up to the nose.
 
 In the outline the cam's centre is at 0, 0 and the nose is on the x axis. DXF release 12 has no field for units, so tell the program that opens the file that it is in millimetres.
 
 ## How it works
 
-Each side is a ramp at constant velocity, one pulse of positive acceleration and a constant deceleration over the nose. Every change follows a polynomial step whose first four derivatives are zero at both ends, so the acceleration and its first four derivatives have no jumps. The heights of the pulse and the deceleration are solved so that the follower reaches full lift at rest. The main angle is solved so that the duration is the one asked for, to within 0.05°.
+Each side is a ramp at constant velocity, one pulse of positive acceleration, and a deceleration that builds up to a constant value over the nose. Every change follows a polynomial step whose first four derivatives are zero at both ends, so the acceleration and its first four derivatives have no jumps. The heights of the pulse and the deceleration are solved so that the follower reaches full lift at rest. The main angle is solved so that the duration is the one asked for, to within 0.05°.
 
 When the two sides differ, the tool chooses how the duration is split between them. Only one split gives both sides the same deceleration at the nose, and any other would leave a step in acceleration there.
 
@@ -91,17 +94,16 @@ Done on 2026-12-23. The published figures are documented, and were read from the
 
 The paper does not say what steps it used. On the roller, its figures come out if the path of the roller's centre may not have a hollow tighter than the roller's radius. That gives 5.56 here, and 0.03 for its other figure, the largest roller on a base circle of 1.0. The paper does not state this in the text that could be read, so it is inferred from the two figures. The library sets no such limit, because the lobe lies on the inner side of the path: a hollow in the path is wider on the lobe by the roller's radius, so the lobe does not cross itself. On the outward bends, where it can, the least diameter is 4.56. Only the example's rise was worked, because the paper does not define its return motion.
 
-**On an engine cam, the library's lobe is sharper.** Ball, [*A Tribological Study of the Design and Performance of Automotive Cams*](https://etheses.whiterose.ac.uk/id/eprint/11306/1/566055.pdf) (PhD thesis, University of Leeds, 1988), page 73, gives the equation of a cam for a flat follower: 18 mm base circle, 9.4 mm lift and ramps of 0.02 mm/deg. The library was given the same lift, base circle and ramp velocity, and the same duration at 1 mm lift, 108.4°. About 390 sets of shares were tried at random, and this is the one that gave the largest least radius:
+**On an engine cam, the library's lobe is about as sharp.** Ball, [*A Tribological Study of the Design and Performance of Automotive Cams*](https://etheses.whiterose.ac.uk/id/eprint/11306/1/566055.pdf) (PhD thesis, University of Leeds, 1988), page 73, gives the equation of a cam for a flat follower: 18 mm base circle, 9.4 mm lift and ramps of 0.02 mm/deg. The library was given the same lift, base circle and ramp velocity, and the same duration at 1 mm lift, 108.4°. The shares were chosen by trial. The last column is the best found when the deceleration had to build over the same angle as the acceleration falls, which was the library's only shape at first.
 
-| Calculated from | Thesis equation | Library |
-|---|---|---|
-| Least radius of curvature | 4.41 mm | 2.03 mm |
-| Contact travel from the follower's centre | 14.33 mm | 15.34 mm |
-| Peak opening acceleration | 30.8 µm/deg² | 19.9 µm/deg² |
-| Peak deceleration | 6.5 µm/deg² | 6.4 µm/deg² |
-| Greatest difference in lift, above 1 mm | | 0.10 mm |
+| Calculated from | Thesis equation | Library | Library, `nose_build_share` left out |
+|---|---|---|---|
+| Least radius of curvature | 4.41 mm | 4.40 mm | 2.03 mm |
+| Contact travel from the follower's centre | 14.33 mm | 14.14 mm | 15.34 mm |
+| Peak opening acceleration | 30.8 µm/deg² | 34.1 µm/deg² | 19.9 µm/deg² |
+| Peak deceleration | 6.5 µm/deg² | 6.4 µm/deg² | 6.4 µm/deg² |
 
-A smaller radius raises the contact stress, and more travel needs a wider follower. The library opens the valve more gently in return. The cause is the shape of the deceleration. The library holds it constant to about 37° from the nose, where the lift is down to 4.9 mm, and the lobe is sharpest there. The thesis cam starts to ease it at about 20°, while the lift is still high. A deceleration that eases sooner would be the first improvement to make.
+A smaller radius raises the contact stress, and more travel needs a wider follower. Building the deceleration sooner and more slowly keeps it low where the lift is low, which is where the lobe is sharpest. The price here is a higher opening acceleration.
 
 ## Tests
 

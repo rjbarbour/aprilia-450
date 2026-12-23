@@ -1,0 +1,7 @@
+{
+  "_note": "A proposed shape for the inlet lobe, not used by the model. Lift, base circle, duration and ramps are those in inputs.json. The shares are of the main half-period.",
+  "rise_share": {"value": 0.12, "status": "assumed", "note": "As the present lobe, so that jerk does not rise."},
+  "hold_share": {"value": 0.0, "status": "assumed", "note": "No hold: the acceleration turns at its peak. The present lobe has 0.04."},
+  "fall_share": {"value": 0.2, "status": "assumed", "note": "Chosen from a trial of 48 combinations: this one lowers peak acceleration and jerk as well as widening the least radius."},
+  "nose_build_share": {"value": 0.5, "status": "assumed", "note": "Chosen from the same trial. A larger share, 0.6, gives a least radius of 5.40 mm but needs more spring force and loses more lift area (calculated)."}
+}

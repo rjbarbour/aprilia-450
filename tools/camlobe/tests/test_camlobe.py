@@ -80,7 +80,7 @@ class LiftCurves(unittest.TestCase):
 
     def test_every_row_is_continuous(self):
         """The largest jump between neighbouring samples halves when the samples are twice as close. A step would stay."""
-        side = lift.Side(10 * DEG, 12 * DEG, 0.011 / DEG, 0.2, 0.06, 0.25)
+        side = lift.Side(10 * DEG, 12 * DEG, 0.011 / DEG, 0.2, 0.06, 0.25, 0.5)
         coarse, fine = (lift.build_side(side, 8.0, 70 * DEG, n)[1] for n in (20001, 40001))
         for k in range(7):
             with self.subTest(row=k):
@@ -95,10 +95,18 @@ class LiftCurves(unittest.TestCase):
                 self.assertLess(np.ptp(near), 1e-5 * np.abs(d.curve.f[k]).max())
 
     def test_exact_heights_match_the_integrated_curve(self):
-        side = lift.Side(10 * DEG, 12 * DEG, 0.011 / DEG, 0.2, 0.06, 0.25)
-        built = lift.build_side(side, 8.0, 70 * DEG)
-        for exact, summed in zip(lift._heights(side, 8.0, 70 * DEG), built[2:]):
-            self.assertAlmostEqual(exact / summed, 1, places=6)
+        for build in (None, 0.5):
+            side = lift.Side(10 * DEG, 12 * DEG, 0.011 / DEG, 0.2, 0.06, 0.25, build)
+            built = lift.build_side(side, 8.0, 70 * DEG)
+            for exact, summed in zip(lift._heights(side, 8.0, 70 * DEG), built[2:]):
+                self.assertAlmostEqual(exact / summed, 1, places=6)
+
+    def test_deceleration_builds_over_its_own_share(self):
+        same = design(spec(opening={**EXAMPLE["opening"], "nose_build_share": EXAMPLE["opening"]["fall_share"]}))
+        self.assertTrue(np.array_equal(same.curve.f, self.made["two-sided"].curve.f))
+        slow = {**EXAMPLE["opening"], "nose_build_share": 0.55}
+        eased = design(spec(opening=slow, closing=slow))
+        self.assertGreater(eased.report["limits"]["least_convex_radius_mm"], self.made["symmetrical"].report["limits"]["least_convex_radius_mm"] + 1)
 
     def test_swapping_the_sides_mirrors_the_curve(self):
         d = self.made["two-sided"]
@@ -193,7 +201,7 @@ class Specifications(unittest.TestCase):
     def test_mistakes_are_named(self):
         bad = {"lift_mm": [-1, True, "9", float("nan"), None], "duration_deg": [10, 500], "reference_lift_mm": [9.0, 0.1],
                "follower": [None, {}, {"type": "rocker"}, {"type": "roller"}, {"type": "flat", "raduis_mm": 3}],
-               "opening": [{}, {**EXAMPLE["opening"], "rise_share": 0.8}, {**EXAMPLE["opening"], "ramp_hold_deg": -1}],
+               "opening": [{}, {**EXAMPLE["opening"], "rise_share": 0.8}, {**EXAMPLE["opening"], "nose_build_share": 0.85}, {**EXAMPLE["opening"], "ramp_hold_deg": -1}],
                "rotation": ["left"], "liftmm": [3], "running": [{}, {**EXAMPLE["running"], "cam_rpm": []}]}
         for field, values in bad.items():
             for value in values:
