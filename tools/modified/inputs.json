@@ -1,7 +1,6 @@
 {
-  "_note": "Inputs to modified.py, the sums behind the draft specification of the modified original engine (issues #73 to #77). Each entry carries its evidence status. The script stops if one is missing. Bore, stroke, compression ratio, valve diameters and masses are read from tools/cylinder/inputs.json and tools/cranktrain/inputs.json and are not repeated here.",
+  "_note": "Inputs to modified.py, the sums behind the draft specification of the modified original engine (issues #73 to #77). Each entry carries its evidence status. The script stops if one is missing. Bore, stroke, compression ratio, valve diameters and the strongest-cycle allowance are read from tools/cylinder/inputs.json, masses from tools/cranktrain/inputs.json and the standard limiter from tools/cam/inputs.json, and are not repeated here.",
   "speed": {
-    "limiter_now": {"value": 11500, "unit": "rpm", "status": "documented: Aprilia handbook, run-in note, RXV 450"},
     "limiter_race": {"value": 13000, "unit": "rpm", "status": "documented: Aprilia race-map note, handoff/2026-12-22-aprilia-45-2-documents-and-known-faults.md; Aprilia flags the race maps as able to damage a standard engine"},
     "limiter_new": {"value": 10000, "unit": "rpm", "status": "chosen here"},
     "candidates": {"value": [9000, 9500, 10000, 10500, 11000, 11500], "unit": "rpm", "status": "chosen to compare"},
@@ -34,8 +33,7 @@
     "nut_factor": {"value": [0.16, 0.20], "unit": "ratio", "status": "assumed range, lightly oiled to dry"},
     "taper_radius": {"value": 9.0, "unit": "mm", "status": "assumed mean radius; the taper is not measured"},
     "taper_half_angle": {"value": 5.71, "unit": "deg", "status": "assumed: a 1 in 5 taper; not measured"},
-    "taper_friction": {"value": [0.10, 0.15], "unit": "ratio", "status": "assumed range, clean dry steel"},
-    "strong_cycle": {"value": 1.2, "unit": "ratio", "status": "assumed, as tools/cylinder/inputs.json"}
+    "taper_friction": {"value": [0.10, 0.15], "unit": "ratio", "status": "assumed range, clean dry steel"}
   },
   "oil": {
     "change_now": {"value": 1.25, "unit": "litres", "status": "documented: Aprilia SXV 450-550 handbook 2008, oil change section. Reference data section 2 gives 1.3"},

@@ -1,6 +1,6 @@
 # Modified original engine: results
 
-Written by `modified.py`; do not edit by hand. Every figure is calculated from the inputs in `inputs.json`, `tools/cylinder/inputs.json` and `tools/cranktrain/inputs.json`, whose evidence status is given there. Nothing has been built or tested. The pressures are uncalibrated.
+Written by `modified.py`; do not edit by hand. Every figure is calculated from the inputs in `inputs.json`, `tools/cylinder/inputs.json`, `tools/cranktrain/inputs.json` and `tools/cam/inputs.json`, whose evidence status is given there. Nothing has been built or tested. The pressures are uncalibrated.
 
 ## Rev limit
 

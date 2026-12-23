@@ -37,7 +37,16 @@ CYL = read("tools/cylinder/inputs.json")
 RATIO_NOW = bl.value(CYL["engines"][ENGINE]["compression_ratio"], "compression_ratio")
 
 
+# Figures that another tool's inputs already define.
+SHARED = {
+    ("speed", "limiter_now"): read("tools/cam/inputs.json")["speed_standard_limiter_rpm"],
+    ("flywheel", "strong_cycle"): CYL["shared"]["single_cycle_peak"],
+}
+
+
 def get(group, name):
+    if (group, name) in SHARED:
+        return bl.value(SHARED[group, name], f"{group}.{name}")
     return bl.value(SPEC[group].get(name), f"{group}.{name}")
 
 
@@ -217,8 +226,8 @@ def oil(out):
         [f"The same, if its \"every {literal} hours\" heading is meant literally", f"{literal * total / v:.0f} hours"],
         [f"Oil volume that {get('oil', 'half_way'):,} km would need at Aprilia's km a litre", f"{get('oil', 'half_way') * v / road:.1f} litres"],
         ["Scavenge pump size against feed pump", f"{(lambda h: h[1] / h[0])(get('oil', 'rotor_heights')):.1f} to 1"]])
-    std, (a, b) = 48 / 15, get("gearing", "chosen")
-    out += [f"Aprilia replaces pistons at {get('oil', 'piston_interval'):,} km on the road chart. The same number of crank turns in fifth with {a}/{b} is {get('oil', 'piston_interval') * std / (b / a):,.0f} km.", ""]
+    (c, d), (a, b) = get("gearing", "pairs")[0], get("gearing", "chosen")
+    out += [f"Aprilia replaces pistons at {get('oil', 'piston_interval'):,} km on the road chart. The same number of crank turns in fifth with {a}/{b} is {get('oil', 'piston_interval') * (d / c) / (b / a):,.0f} km.", ""]
 
 
 def main():
@@ -227,7 +236,7 @@ def main():
     perf = {}
     for r in csv.DictReader(open(HERE / "performance.csv")):
         perf[float(r["ratio"]), r["inlet"], int(r["rpm"])] = {k: float(r[k]) for k in ("peak_MPa", "torque_Nm", "power_hp")}
-    out = ["# Modified original engine: results", "", "Written by `modified.py`; do not edit by hand. Every figure is calculated from the inputs in `inputs.json`, `tools/cylinder/inputs.json` and `tools/cranktrain/inputs.json`, whose evidence status is given there. Nothing has been built or tested. The pressures are uncalibrated.", ""]
+    out = ["# Modified original engine: results", "", "Written by `modified.py`; do not edit by hand. Every figure is calculated from the inputs in `inputs.json`, `tools/cylinder/inputs.json`, `tools/cranktrain/inputs.json` and `tools/cam/inputs.json`, whose evidence status is given there. Nothing has been built or tested. The pressures are uncalibrated.", ""]
     limiter(out, perf)
     piston(out, perf)
     springs(out)
