@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -47,10 +48,11 @@ class Copy(unittest.TestCase):
 class Generators(Copy):
     def test_the_generators_reproduce_the_committed_files(self):
         before = self.files()
+        environment = {name: value for name, value in os.environ.items() if not name.startswith("ENGINE_")}
         for script in ("cases.py", "ports.py", "asm.py"):
             # -I: the copy's own paths.py is found from the script's place, never from this repository's
             subprocess.run([sys.executable, "-I", self.folders["generators"] / script], check=True, capture_output=True, cwd=self.model,
-                           env={"PATH": "/usr/bin:/bin"})
+                           env=environment)
         after = self.files()
         self.assertEqual([name for name in before if before[name] != after.get(name)], [])
 
@@ -66,14 +68,28 @@ class Shared(Copy):
         self.assertEqual(code, 0, printed)
 
     def test_each_dimension_can_be_changed_and_changed_back(self):
-        """Changing a value and then restoring it leaves every file as it was, so no other number was touched."""
+        """Changing a value and then restoring it leaves every file as it was, so no other number was touched.
+
+        Zero and the opposite sign are tried too, because a mirrored copy could then be taken for its mirror image.
+        """
         before = self.files()
         for name, dimension in SHARED["dimensions"].items():
-            with self.subTest(name):
-                self.assertEqual(self.write(**{name: dimension["value"] * 1.01})[0], 0)
-                self.assertNotEqual(self.files(), before)
-                self.assertEqual(self.write()[0], 0)
-                self.assertEqual(self.files(), before)
+            for value in (dimension["value"] * 1.01, 0, -dimension["value"]):
+                with self.subTest(name, value=value):
+                    code, printed = self.write(**{name: value})
+                    self.assertEqual(code, 0, printed)
+                    self.assertNotEqual(self.files(), before)
+                    self.assertEqual(self.write()[0], 0)
+                    self.assertEqual(self.files(), before)
+
+    def test_mirrored_copies_keep_their_sides(self):
+        self.assertEqual(self.write(offset=-5, main_z=-1)[0], 0)
+        crank = (self.folders["source"] / "crank.part.txt").read_text(encoding="utf-8")
+        self.assertIn("frame pin_front = place(origin: [5, 0,", crank)
+        self.assertIn("frame pin_rear = place(origin: [-5, 0,", crank)
+        self.assertRegex(crank, r"feed_r = .*\[5, 0, throw")
+        self.assertRegex(crank, r"feed_l = .*\[-5, 0, throw")
+        self.assertIn("let main_z = -1\n", (self.folders["source"] / "right_cover.part.txt").read_text(encoding="utf-8"))
 
     def test_a_copy_that_disagrees_is_reported(self):
         barrel = self.folders["source"] / "barrel.part.txt"

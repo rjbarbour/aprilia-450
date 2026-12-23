@@ -1,5 +1,5 @@
 {
-  "_note": "Each dimension that more than one file of the custom engine repeats, once. Change a value here, run model/generators/shared.py, then the generators and a build (model/README.md, 'Change a shared dimension'). A copy gives the files that repeat it, how many times each does if more than once, and the text they repeat it in, with a name or a sum in braces where the number stands. Not here: the deck height, cylinder angles, mounts, output shaft and ports, which tools/interface/ checks against section 6 of the reference data; and any figure that only one file holds. Lengths in mm, angles in degrees.",
+  "_note": "Each dimension that more than one file of the custom engine repeats, once. Change a value here, run model/generators/shared.py, then the generators and a build (model/README.md, 'Change a shared dimension'). A copy gives the files that repeat it, how many times each does if more than once, and the text they repeat it in, with a name or a sum in braces where the number stands. The search takes a number of either sign, so the text of a mirrored copy must hold enough words to tell it from its mirror image. Not here: the deck height, cylinder angles, mounts, output shaft and ports, which tools/interface/ checks against section 6 of the reference data; and any figure that only one file holds. Lengths in mm, angles in degrees.",
   "dimensions": {
     "bore": {"value": 76, "status": "documented", "about": "Cylinder bore (reference data, section 2)"},
     "offset": {"value": 10.2, "status": "assumed", "about": "Each cylinder's distance from the centre plane; between the 9.7 and 10.6 at which the original's two inlet faces stand (measured, reference data, section 6)"},
@@ -47,10 +47,10 @@
     {"in": ["cases.py"], "text": "frame rear_cut = place(origin: [{offset}, "},
     {"in": ["crank.part.txt"], "text": "sqrt((feed_x - {offset}) * (feed_x - {offset}) +"},
     {"in": ["crank.part.txt"], "text": "let feed_u = (feed_x - {offset}) / feed_run"},
-    {"in": ["crank.part.txt"], "text": "[{-offset}, 0, throw + feed_rise]], d: 5)"},
-    {"in": ["crank.part.txt"], "text": "[{offset}, 0, throw + feed_rise]], d: 5)"},
-    {"in": ["crank.part.txt"], "text": "[[{-offset}, -pin_d / 2 - 1, throw + feed_rise], [{-offset}, pin_d / 2 + 1,"},
-    {"in": ["crank.part.txt"], "text": "[[{offset}, -pin_d / 2 - 1, throw + feed_rise], [{offset}, pin_d / 2 + 1,"},
+    {"in": ["crank.part.txt"], "text": "feed_r = cut(along: [[-feed_x - 3 * feed_u, 0, -main_d / 2 - 3 * feed_w], [{-offset}, 0, throw + feed_rise]], d: 5)"},
+    {"in": ["crank.part.txt"], "text": "feed_l = cut(along: [[feed_x + 3 * feed_u, 0, -main_d / 2 - 3 * feed_w], [{offset}, 0, throw + feed_rise]], d: 5)"},
+    {"in": ["crank.part.txt"], "text": "pin_oil_r = cut(along: [[{-offset}, -pin_d / 2 - 1, throw + feed_rise], [{-offset}, pin_d / 2 + 1,"},
+    {"in": ["crank.part.txt"], "text": "pin_oil_l = cut(along: [[{offset}, -pin_d / 2 - 1, throw + feed_rise], [{offset}, pin_d / 2 + 1,"},
     {"in": ["crank.part.txt"], "text": "frame pin_front = place(origin: [{-offset}, "},
     {"in": ["crank.part.txt"], "text": "frame pin_rear = place(origin: [{offset}, "},
 
@@ -76,10 +76,8 @@
     {"in": ["head_gasket.part.txt"], "text": "repeat(circle(d: 10.5), at: [[{stud_x}, {stud_y}], [{-stud_x}, {stud_y}], [{stud_x}, {-stud_y}], [{-stud_x}, {-stud_y}]]"},
     {"in": ["head.part.txt"], "text": "stud_well_a = cut(along: [[{stud_x}, {-stud_y}, 50], [{stud_x}, {-stud_y}, top + 1]]"},
     {"in": ["head.part.txt"], "text": "stud_well_b = cut(along: [[{-stud_x}, {-stud_y}, 50], [{-stud_x}, {-stud_y}, top + 1]]"},
-    {"in": ["cases.py"], "text": "front_studs = hole(front_cut, at: [[{-stud_x}, {stud_y}], [{-stud_x}, {-stud_y}]]"},
-    {"in": ["cases.py"], "text": "front_studs = hole(front_cut, at: [[{stud_x}, {stud_y}], [{stud_x}, {-stud_y}]]"},
-    {"in": ["cases.py"], "text": "rear_studs = hole(rear_cut, at: [[{stud_x}, {stud_y}], [{stud_x}, {-stud_y}]]"},
-    {"in": ["cases.py"], "text": "rear_studs = hole(rear_cut, at: [[{-stud_x}, {stud_y}], [{-stud_x}, {-stud_y}]]"},
+    {"in": ["cases.py"], "text": "front_studs = hole(front_cut, at: [[{-stud_x}, {stud_y}], [{-stud_x}, {-stud_y}]], thread: \"M10x1.25\", depth: 25)\n  rear_studs = hole(rear_cut, at: [[{stud_x}, {stud_y}], [{stud_x}, {-stud_y}]], thread: \"M10x1.25\", depth: 25)\n  // Rear cam chain"},
+    {"in": ["cases.py"], "text": "front_studs = hole(front_cut, at: [[{stud_x}, {stud_y}], [{stud_x}, {-stud_y}]], thread: \"M10x1.25\", depth: 25)\n  rear_studs = hole(rear_cut, at: [[{-stud_x}, {stud_y}], [{-stud_x}, {-stud_y}]], thread: \"M10x1.25\", depth: 25)\n  // Front cam chain"},
     {"in": ["asm.py"], "text": "for sx in ({stud_x}, {-stud_x}):"},
     {"in": ["asm.py"], "text": "for sy in ({stud_y}, {-stud_y}):"},
 
@@ -121,7 +119,7 @@
     {"in": ["cases.py", "left_cover.part.txt"], "text": "lay_z + {water_reach} * cos({water_turn} deg)"},
 
     {"in": ["cases.py"], "text": "bosses = circle(d: 13, center: [{guard_a_y}, {guard_a_z}]) + circle(d: 14, center: [109.5, 73]) + circle(d: 13, center: [{guard_b_y}, {guard_b_z}])"},
-    {"in": ["cases.py"], "text": "- circle(r: 9, center: [{guard_b_y}, {guard_b_z}])"},
+    {"in": ["cases.py"], "text": "- circle(r: 12, center: [190.3, -33.4]) - circle(r: 9, center: [{guard_b_y}, {guard_b_z}])"},
     {"in": ["cases.py"], "times": 2, "text": "- circle(r: 9, center: [{guard_a_y}, {guard_a_z}]) - circle(r: 9, center: [109.5, 73])"},
     {"in": ["cases.py"], "text": "guard_taps = hole(guard_face, at: [[{guard_a_y}, {guard_a_z}], [{guard_b_y}, {guard_b_z}]]"},
     {"in": ["sprocket_guard.part.txt"], "text": "screw_holes = hole(ear_face, at: [[{guard_a_y}, {guard_a_z}], [{guard_b_y}, {guard_b_z}]]"},

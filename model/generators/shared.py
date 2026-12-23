@@ -39,13 +39,14 @@ def evaluate(text, values):
         if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
             return OPERATORS[type(node.op)](value(node.left), value(node.right))
         raise Problem(f"shared.json: cannot work out {{{text}}}")
-    return round(value(ast.parse(text.strip(), mode="eval").body), 6)
+    return round(value(ast.parse(text.strip(), mode="eval").body), 6) + 0.0   # + 0.0: a mirrored zero is 0, not -0
 
 
 def pattern(text, values):
     """A copy's text as a search pattern, and the value each number in it should have.
 
-    The sign is part of the pattern, so [{-x}, ...] and [{x}, ...] find different lines.
+    The pattern takes a number of either sign, so that a value can be changed to one on the other side of zero. A
+    mirrored pair such as [{-x}, ...] and [{x}, ...] therefore needs words around it that tell the two apart.
     """
     parts, expected = re.split(r"\{([^{}]*[a-z][^{}]*)\}", text), []
     for i in range(1, len(parts), 2):
@@ -53,8 +54,8 @@ def pattern(text, values):
             raise Problem(f"shared.json: cannot read {{{parts[i]}}} in {text!r}")
         expected.append(evaluate(parts[i], values))
     found = re.escape(parts[0])
-    for value, after in zip(expected, parts[2::2]):
-        found += (r"(-" if value < 0 else r"(") + r"\d+(?:\.\d+)?)(?![\d.]*\d)" + re.escape(after)
+    for after in parts[2::2]:
+        found += r"(-?\d+(?:\.\d+)?)(?![\d.]*\d)" + re.escape(after)
     return re.compile(found), expected
 
 
