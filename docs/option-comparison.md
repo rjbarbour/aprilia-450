@@ -72,13 +72,13 @@ No. "Clear" means no evidence against the option was found. "Open" means the rul
 |---|---|---|---|
 | K1 Fit | Clear: keeps the parts that carry the mounts and output shaft (D-12) | Clear, for the same reason | Open. As drawn, the cases overlap the lower frame beam by up to 8 mm (measured on scans), and the front tyre reaches the valve cover at about 265 of 298 mm of fork travel (calculated). A reshaped case and cover clear both on paper, by 1 to 7 mm. They are not adopted, and the thinner lower mount has not been checked for strength ([#60](https://github.com/rjbarbour/aprilia-450/issues/60)) |
 | K2 Parts it cannot do without | **Open, and the rule most likely to decide.** One dealer lists the 450 cases, crank, heads and both gearbox shafts as no longer available (documented, [`data/bom.md`](../data/bom.md)). The option needs sound originals or used parts | **Open.** A new crank could be made, but the cases, heads and gearbox are still needed | Open for the gearbox only, which is also the original |
-| K3 Strength | Open. The 10,000 rpm limit cuts the inertia load to 76% of that at 11,500. The largest rod bearing load, about 36 kN at 3,000 rpm, stays (calculated, [results](../tools/modified/results.md)). No stress check of the original parts exists | Open. New pistons need a check at the pin; the remaining original parts are as option 1 | Open. The bearing wall has a fatigue factor of 1.11 with the raised inlet pressure and 1.52 without it, against a target of 1.5 (calculated, target assumed, D-17) |
-| K4 Road use | Open. Full throttle gives 31 to 49 hp at 7,600 rpm against about 18 hp needed at 70 mph (calculated). Heat has not been worked out | Open, as option 1 | Open. 32 to 48 hp against the same 18 hp (calculated). No oil cooler is drawn, and the radiators' capacity is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)) |
-| K5 Oil interval | Open. 25 hours is proposed against Aprilia's 15 (calculated from oil volume, D-15). It would be about 5 if Aprilia's "every 3 hours" heading is literal. Oil analysis has to support it | Open, as option 1 | Open. No interval has been worked out |
-| K6 Power | Open. About 49 to 54 hp, but this rests on the claimed 55 (calculated) | Open, the same | Open. 36 to 52 hp at 9,000 rpm, from a model not yet matched to a real engine (calculated) |
-| K7 Known failures | Open. The commonest reported failure is coolant entering the oil at the case joint. It depends on resealing the owner's cases ([failure record](reference/failure-record.md)) | Open. New pistons deal with the early piston's weakness, but not with the case joint | Open. No coolant passage was found in its cases, which avoids that failure. Its oil galleries cross the joint with sealant alone |
+| K3 Strength | Open. The 10,000 rpm limit cuts the inertia load to 76% of that at 11,500. The largest rod bearing load, about 36 kN at 3,000 rpm, stays (calculated, [results](../tools/modified/results.md)). No stress check of the original parts exists | Open. New pistons need a check at the pin; the remaining original parts are as option 1 | Open. The bearing wall has a fatigue factor of 1.11 with the raised inlet pressure and 1.52 without it, against a target of 1.5 (calculated, target assumed, [D-17](decisions.md)) |
+| K4 Road use | Open. Full throttle gives 31 to 49 hp at 7,600 rpm ([results](../tools/cylinder/results.md)) against about 18 hp needed at 70 mph ([#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105); both calculated). Heat has not been worked out | Open, as option 1 | Open. 32 to 48 hp against the same 18 hp (calculated, same sources). No oil cooler is drawn, and the radiators' capacity is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)) |
+| K5 Oil interval | Open. 25 hours is proposed against Aprilia's 15 (calculated from oil volume, [D-15](decisions.md); Aprilia's chart is in [reference data, section 8](reference/engine-reference-data.md)). It would be about 5 if Aprilia's "every 3 hours" heading is literal. Oil analysis has to support it | Open, as option 1 | Open. No interval has been worked out |
+| K6 Power | Open. About 49 to 54 hp, but this rests on the claimed 55 (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385)) | Open, the same | Open. 36 to 52 hp at 9,000 rpm, from a model not yet matched to a real engine (calculated, [results](../tools/cylinder/results.md)) |
+| K7 Known failures | Open. The commonest reported failure is coolant entering the oil at the case joint. It depends on resealing the owner's cases ([failure record](reference/failure-record.md)) | Open. New pistons are meant to deal with the early piston's weakness, once their pin area has been checked. They do nothing for the case joint | Open. No coolant passage was found in its cases, so it should not fail in that way; nothing has been built to confirm it. Its oil galleries cross the joint with sealant alone |
 | K8 Gearbox | Clear | Clear | Open. The shafts are drawn 56.3 mm apart and the original gears need 53.75 (calculated, tooth size inferred, [#17](https://github.com/rjbarbour/aprilia-450/issues/17)). The cases can be redrawn |
-| K9 Quotation | Open. No quotation has been asked for | Open | Open, and the hardest of the three. The owner's own estimate is "tens of thousands of pounds" for one engine, and no quotation supports it |
+| K9 Quotation | Open. No quotation has been asked for | Open | Open, and the hardest of the three. The owner's own estimate is "tens of thousands of pounds" for one engine (recalled, in the project conversation, 2026-12-23), and no quotation supports it |
 
 The clean-sheet engine does not remove the need for an original engine. It still takes the gearbox from one.
 
@@ -90,17 +90,30 @@ The number in front is the score; the range follows in brackets. The reasons are
 |---|---|---|---|---|
 | Fits the frame and connections (3) | 3 (2–3) | 3 (2–3) | 1 (0–3) | The original fits already. The custom engine needs the changes in K1 and probably its own air box |
 | Road and lane use (3) | 2 (1–3) | 2 (1–3) | 1 (0–3) | All have power for 70 mph on paper. In the custom engine, one firing at 2,000 rpm carries more energy than its rotating parts store (calculated, [#12](https://github.com/rjbarbour/aprilia-450/issues/12)), so slow running is unsolved |
-| Dependability (3) | 1 (0–3) | 1 (0–3) | 1 (0–2) | The original's worst failures are known and look curable, but only if its cases seal. The custom engine avoids some of them and has open faults of its own, and no engine has run to find the rest |
+| Dependability (3) | 1 (0–3) | 1 (0–3) | 1 (0–2) | The original's worst failures are known and look curable, but only if its cases seal. The custom engine is meant to avoid some of them, and has open faults of its own, and no engine has run to find the rest |
 | Service interval (3) | 1 (0–2) | 1 (0–2) | 1 (0–3) | No option has evidence for halfway to a CRF300L. The custom engine has more freedom to carry extra oil |
-| Realistic to manufacture (2) | 2 (0–3) | 2 (0–3) | 1 (0–2) | Repair work against a full set of castings. The custom cases have walls down to 2.0 mm (measured in the model), and no foundry has seen them |
-| Cost (2) | 3 (1–3) | 2 (1–3) | 0 (0–1) | Parts and outside services for option 2 are put at £3,000 to £5,000 (assumed, from dealer prices and allowances, without labour, case or crank repair, or dyno time). Option 1 leaves out the made-to-order pistons. Option 3 is the owner's estimate in K9 |
+| Realistic to manufacture (2) | 2 (0–3) | 2 (0–3) | 1 (0–2) | Repair work against a full set of castings. The custom cases have walls down to 2.0 mm (measured in the [model](../model/README.md)), and no foundry has seen them |
+| Cost (2) | 3 (1–3) | 2 (1–3) | 0 (0–1) | Parts and outside services for option 2 are put at £3,000 to £5,000 (assumed; breakdown below the table). Option 1 leaves out the made-to-order pistons. Option 3 is the owner's estimate in K9 |
 | Risk of ending without a running engine (2) | 2 (1–3) | 2 (1–2) | 0 (0–1) | Options 1 and 2 start from an engine that has run. Every custom part would be new and untested |
-| Mass (1) | 3 (2–3) | 3 (2–3) | 1 (0–2) | About 0.7 kg more oil and a larger tank (calculated), against 36.4 kg as drawn for the custom engine (measured in the model, densities assumed) and 32.4 kg claimed for the original (documented) |
+| Mass (1) | 3 (2–3) | 3 (2–3) | 1 (0–2) | Options 1 and 2 add about 0.7 kg of oil and a larger tank (calculated, [results](../tools/modified/results.md)). The custom engine is 36.4 kg as drawn (measured in the [model](../model/README.md), densities assumed), against 32.4 kg claimed for the original (documented, [reference data, section 14](reference/engine-reference-data.md)) |
 | Peak power (1) | 2 (1–3) | 2 (1–3) | 1 (0–3) | See K6 |
 | Power-to-weight and response (1) | 2 (1–3) | 2 (1–3) | 1 (0–3) | Follows from the two rows above. Response has not been calculated |
 | Cruising efficiency (1) | 1 (0–3) | 1 (0–3) | 1 (0–3) | No fuel figure exists for any option |
 | Bought parts (1) | 2 (1–2) | 2 (1–2) | 2 (1–3) | 50 of 55 lines standard or off the shelf for the modified engine, some no longer sold. 62 of 91 bought or carried over for the custom one, none confirmed to fit ([`data/bom.md`](../data/bom.md)) |
 | Gearbox carried over (1) | 3 (2–3) | 3 (2–3) | 1 (0–3) | See K8 |
+
+**How the £3,000 to £5,000 is made up.** It is Claude's allowance for option 2, not a quotation. Whether the dealer prices include VAT was not recorded.
+
+| Item | Amount | Status |
+|---|---|---|
+| Lines marked renew or replace that have a price, times quantity, in [`data/parts.csv`](../data/parts.csv) | €2,258, about £1,960 | Prices documented, sum calculated |
+| Four big-end half-shells at €36.86, from the note on their line in the same file | €147, about £130 | The same |
+| Pair of forged pistons, using the [price for the 550](https://t12tech.com/products/aprilia%20sxv) | €500, about £440 | Price documented; its use for a 450 is assumed |
+| Replating two barrels at [about £210 each](https://sjtrials.com/products/cylinder-plating-service) | £420 | Price documented |
+| Items with no price: rod screws, valve springs, oil tank, flywheel weight, DLC coating, engine map | Up to about £2,050 | Assumed |
+| Total | About £2,950 before the last line, £5,000 with it | Calculated at £0.87 to the euro (assumed) |
+
+It leaves out labour, case or crank repair, dyno time, and any part found to be worn that the parts file marks as kept. Option 1 costs less by the difference between new pistons and keeping sound ones.
 
 | Total, share of the most possible | 1 | 2 | 3 |
 |---|---|---|---|
