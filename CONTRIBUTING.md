@@ -36,6 +36,8 @@ A small pull request that changes one thing and shows its check will be read. A 
 
 ## Review
 
+Every pull request runs `bash tools/checks.sh` on GitHub: the tests, the checks on generated files, and a rebuild of each tool's results, which must match what is committed. It does not run the model's generators or check scripts.
+
 An automatic Codex review runs on every pull request against the rules in [`AGENTS.md`](AGENTS.md). Resolve each finding or say why it does not apply. A commit pushed after the review needs a new one. The owner then decides. This is a spare-time project, so there is no promise of a quick reply.
 
 ## Writing
