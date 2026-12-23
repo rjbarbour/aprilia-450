@@ -6,8 +6,8 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 
 | Source | State |
 |---|---|
-| Engine service manual, 148 pp, July 2006 | Text read: pp. 21–31, 41–53, 65–66, 69–90, 92–98, 99–134, 138–148. Pages viewed as images: 50, 51, 99, 137. Not read: 54–64 (refitting the engine, the reverse of removal). Not viewed: the photographs on the procedure pages other than 50, 51, 99 and 137; image-only pages 91, 135, 143, 144. Pages 1–20 are contents, general rules and running-in and were not extracted. |
-| Parts catalogue 2006–07 | Read through a web reader, characters 0–200,000 of 208,424. |
+| Engine service manual, 148 pp, July 2006 | Text read: pp. 21–31, 41–53, 65–66, 69–90, 92–98, 99–134, 138–148. Pages viewed as images: 31, 50, 51, 73–80, 91, 99, 135, 137, 143, 144 (91 and 143 are procedure photographs; 135 and 144 are chapter titles). The text of 54–64 (refitting the engine, the reverse of removal) was searched for dimensions and gave none. Not viewed: the photographs on the other procedure pages. Pages 1–20 are contents, general rules and running-in and were not extracted. |
+| Parts catalogues 2006–07 and 2008 | Text of both extracted from the PDFs and searched for every printed size in the engine tables. Drawings not measured. |
 | Aprilia technical notes 003, 007, 008, 012, 027 of 2006 and US bulletin 2006-Q04 | Read. |
 | XV Asylum wiki (known issues, torque table, tuning, links) | Read. Community source, last edited 2013. |
 | Engine scan, SXV 550 (Hexagon Metrology / Cardiff Racing, 2008) | Points extracted; point cloud loaded. |
@@ -24,9 +24,8 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Displacement | 449 cm³ | 553 cm³ |
 | Compression ratio | 13 : 1 ± 0.5 | 12.5 : 1 ± 0.5 |
 | Throttle body | 38 mm | 40 mm |
-| Piston pin bore (limit) | 16.02 mm | 17.02 mm |
 
-Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm; spark plug NGK CR8EB; generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
+Wear limits, including the piston pin bore, are in section 9. Common to both: SOHC, four valves per cylinder; idle 1800–2000 rpm; spark plug NGK CR8EB; generator 12 V 350 W; starter 12 V 480 W; engine oil 1400 cm³ after overhaul, 1300 cm³ at change, SAE 10W-60; gearbox fluid 75W-90, separate from engine oil; water pump centrifugal, drive ratio 44/22.
 
 Valve timing: SXV intake opens 18° BTDC, closes 48° ABDC; exhaust opens 49° BBDC, closes 15° ATDC. RXV intake opens 18° BTDC, closes 30° ABDC; exhaust opens 31° BBDC, closes 19° ATDC. Valve clearance: intake 0.07–0.12 mm, exhaust 0.17–0.22 mm.
 
@@ -36,19 +35,21 @@ Primary drive 22/56 (2.545). Final drive 15/48.
 
 | Gear | RXV 450 and RXV 550 | SXV 450 and SXV 550 |
 |---|---|---|
-| 1st | 12/31 | 12/30 |
+| 1st | 12/31 | 13/30 (the manual prints 12/30) |
 | 2nd | 13/25 | 15/27 |
 | 3rd | 15/23 | 16/23 |
 | 4th | 19/24 | 20/23 |
 | 5th | 21/22 | 21/21 |
 
-Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 5 × 2 mm), 6 springs, free length 46 mm.
+The SXV first gear is corrected here: the parts catalogue lists its input shaft with 13 teeth (documented), and 30/13 gives the ratio of 2.307 that the manual prints beside 12/30 (calculated). The manual also prints 15/48 for every final drive, but its SXV 450 ratio of 3.067 is 15/46, the catalogue's SXV rear sprocket.
+
+Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 5 × 2 mm), 6 springs, free length 46 mm (printed for the 550; the 450 entry is blank).
 
 ## 4. Construction (service manual §3, parts catalogue, technical notes)
 
 1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right).
 2. Cylinders: separate barrels seated in the crankcase and sealed by O-rings. The barrels must be lifted 20–30 mm before the cases can be split. The gudgeon pin is fitted and removed through a plugged hole in the crankcase (plug M30 × 2).
-3. Crankshaft: one piece, plain main bearings in half-shells. Main journal 37.984–38.000 mm in a 41.000–41.016 mm housing. Crankpin 34.984–35.000 mm; connecting-rod big end bore 38.000–38.025 mm. Bearings are selected by class marks.
+3. Crankshaft: one piece, plain main bearings in half-shells. Journals, crankpins and their housings are graded by class marks, which select the shells; the sizes are in section 10.
 4. Connecting rods: split big end, cap screws M8 × 1, tightened to torque plus angle (48–50°).
 5. Piston: one compression ring and one oil control ring.
 6. Valve train: inlet valves on buckets (26 mm), exhaust valves through a rocker on a shaft (12 mm). Camshaft on a ball bearing at the timing side. A decompression mechanism is carried on the camshaft.
@@ -115,3 +116,129 @@ Source: SXV 450-550 owner's handbook, edition 03, 2008, chapter 6, https://april
 The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours. Reading it as a single check after running in, with 15 hours as the repeat, is an assumption that no source here confirms.
 
 The handbook asks for half these intervals in wet or dusty areas, off road or in sport use. It gives 1.25 litres of engine oil at a change (1.3 litres in its data table).
+
+## 9. Wear limits (service manual §2.1.6, p. 30)
+
+Documented. These are limits, not the sizes of new parts. Where two figures are given, the first is the 450.
+
+| Item | Limit, mm |
+|---|---|
+| Cylinder head distortion | 0.05 |
+| Camshaft run-out | 0.05 |
+| Rocker bore / rocker shaft / clearance between them | 12.04 / 11.96 / 0.08 |
+| Valve stem diameter, inlet and exhaust (printed as "valve wear limit") | 4.96 |
+| Valve stem to guide clearance, inlet and exhaust | 0.08 |
+| Valve stem run-out | 0.01 |
+| "Thickness on seal side", inlet / exhaust valve (meaning not explained in the manual) | 2.2 / 2.5 |
+| Seat contact width, inlet / exhaust | 1.3 / 1.5 |
+| Bucket / bucket bore in the head | 25.96 / 26.04 |
+| Valve spring free length, inlet / exhaust | 37.8 / 35.7 |
+| Valve spring lean | 2.5° to 1.8 (as printed; the unit of the second figure is not given) |
+| Barrel bore | 76.02 / 80.02 |
+| Piston diameter | 75.94 / 79.94 |
+| Pin bore in the piston | 16.02 / 17.02 |
+| Compression ring end gap | 0.45 |
+| Small-end bore | 16.04 / 17.04 |
+| Clutch plate distortion | 0.2 |
+| Clutch plate pack height | 34 |
+| Clutch spring free length | 45.1 |
+
+The valve drawing on p. 77 marks the face at 45° and gives its width as 0.80 to 1.20 mm. The manual refers to a limit for cam lobe height (p. 75), but the chart has none. New clutch plates add up to 35 mm (calculated from the thicknesses in section 3), so the pack limit allows 1 mm of wear.
+
+Reported by owners (ApriliaForum, threads [t-363970](https://www.apriliaforum.com/forums/archive/index.php/t-363970.html) and [t-315923](https://www.apriliaforum.com/forums/archive/index.php/t-315923.html)): piston to barrel clearance 0.04 mm new; new ring end gaps of 0.25 to 0.30 mm, which some rebuilders open to about 0.40 mm.
+
+## 10. Plain bearing classes (service manual §2.1.7, p. 31)
+
+Each part carries a class letter. The crankcase letter is marked on both halves; the letters on the crank and rods are inside the engine.
+
+| Joint | Class A, mm | Class B, mm |
+|---|---|---|
+| Rod big-end bore | 38.000–38.012 | 38.013–38.025 |
+| Crankpin | 34.984–34.991 | 34.992–35.000 |
+| Main bearing bore in the case | 41.000–41.007 | 41.008–41.016 |
+| Main journal | 37.984–37.991 | 37.992–38.000 |
+
+The manual prints the top of main journal class A as 34.991, taken here as a misprint for 37.991. The shell colour follows from the two letters:
+
+| Housing (rod or case) | Shaft | Shell | Big-end clearance, mm | Main clearance, mm |
+|---|---|---|---|---|
+| A | A | Blue | 0.021–0.040 | 0.017–0.031 |
+| B | A | Yellow | 0.014–0.033 | 0.009–0.024 |
+| A | B | Green | 0.016–0.036 | 0.012–0.027 |
+| B | B | Blue | 0.025–0.045 | 0.016–0.032 |
+
+The letters and colours are documented. The clearances are calculated here from the class sizes and from shell thicknesses reported by one ApriliaForum member (thread [t-378430](https://www.apriliaforum.com/forums/archive/index.php/t-378430.html)): big end green 1.492, blue 1.494, yellow 1.504 mm; main green 1.494, blue 1.496, yellow 1.504 mm. They leave out how far the housing stretches when the shell is pressed in. Aprilia's own clearance figures were not found.
+
+## 11. Bought-part sizes (parts catalogues 2006–07 and 2008)
+
+Documented, in mm, as bore × outside diameter × width unless marked. "Standard size" names the bearing of the same dimensions (inferred; dimensions checked against the [igus ball bearing table](https://www.igus.co.uk/ball-bearings/wiki/ball-bearing-dimension-table), except RNA4900, which is in `data/parts.csv`). Aprilia's internal clearance, cage and maker are not given, so matching size does not prove a match in service.
+
+| Place | Part | Size | Standard size |
+|---|---|---|---|
+| Camshafts, each | AP9150364, AP9150372 | 25 × 37 × 7; 25 × 42 × 9 | 6805, 6905 |
+| Timing lay shaft | AP9150387; AP9150366 or 85106R needle | 12 × 28 × 8; 14 × 22 × 13 | 6001, RNA4900 |
+| Gearbox input shaft | AP9150362, AP9150360 | 17 × 40 × 12; 25 × 52 × 15 (width cut off in print, 15 assumed) | 6203, 6205 |
+| Gearbox output shaft | AP9150361, AP9150363 | 17 × 47 × 14; 25 × 52 × 15 | 6303, 6205 |
+| Selector drum | AP9150365, AP9150364 | 25 × 42 × 9; 25 × 37 × 7 | 6905, 6805 |
+| Clutch-side cover, later engines | 851015 | 10 × 19 × 5 | 6800 |
+| Big end | AP9150323, 454, 455 | 35 × 38 × 16.5 | none found |
+
+Needle cages: clutch housing 28 × 33 × 13 (two); clutch release 12 × 16 × 10 and 8 × 12 × 10; clutch thrust 12 × 26 × 2; output shaft 1st gear 20 × 24 × 10; pump idler gear 11 × 16 × 10; starter gear 26 × 30 × 17 (two).
+
+| Seal or O-ring | Part | Size |
+|---|---|---|
+| Crankcase | AP9150435 | 32 × 45 × 6 |
+| Output shaft | AP9150382 | 32 × 40 × 5 |
+| Timing lay shaft | AP9150390 | 20 × 28 × 6 |
+| Gear lever shaft | AP9150393 | 15 × 21 × 3 |
+| Generator cover | 851315 | 12 × 22 × 5.5 |
+| Clutch release shaft | AP9150384 | 12 × 19 × 5 |
+| Oil pump | AP9150385, AP9150443 | 10 × 19 × 7/5.5; 10 × 16 × 4 |
+| Water pump, later engines | AP9150443, 851013 | 10 × 16 × 4; 10 × 18 × 5/8 |
+| Water pump, early engines | AP9150474 | 10 × 22 × 7 |
+| Barrel spigot O-ring | AP9150343 | 82.22 × 2.62 (inside diameter × section) |
+| Clutch cover, water pump cover O-rings | AP9150150, AP9150352 | 171.13 × 2.62; 88.57 × 2.62 |
+| Oil filter cover, pump housing O-rings | AP9150355, AP9150461 | 53.65 × 2.68; 44.17 × 1.78 |
+
+The water pump seals and the clutch-side cover changed during production. The later parts start at engine number 1460 on the RXV 450, 1502 on the SXV 450, 1101 on the RXV 550 and 1130 on the SXV 550 (documented). One rebuilder measured different sizes from the listed ones on two seals (reported, thread [t-315923](https://www.apriliaforum.com/forums/archive/index.php/t-315923.html)), so measure the old seal before ordering.
+
+Other printed sizes: flywheel key 3 × 4.8; primary pinion key 4 × 6.5; crank thrust washers (the catalogue says "fifth wheel"; their use is inferred) 44 × 53 × 2 and 36 × 50 × 1.4; head bolts 58.5 long; valve stem seal for a 5 mm stem; valve shims 1.40 to 2.30 mm in steps of 0.05; decompressor pieces 5.70 to 5.90; gear bushes 25 × 28 × 9.9; fork shafts 72.5 and 93 long. Gear teeth: pump gear 12, pump idler 22; starter train 21 and 53 on early engines, 9/55, 22 and 52 in the 2008 catalogue.
+
+## 12. Substitutes reported by owners
+
+Reported on ApriliaForum, read 2026-12-23. None has been checked on a part here.
+
+**Plain bearings.** Several of Aprilia's shells are no longer sold. Members match them by thickness to Kawasaki shells:
+
+| Aprilia | Kawasaki main (ZZR1400 / ZX-14) | Kawasaki big end (Z750, Z1000) |
+|---|---|---|
+| Yellow, thickest | 92139-0135, blue | 92139-1108, blue |
+| Blue | 92139-0136, black | 92139-1109, black |
+| Green, thinnest | 92139-0137, brown | 92139-1110, brown |
+
+A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shopping/Parts-Finder/kawasaki/motorcycles/2011/ninja-zx-14/crankshaftpistons/eadf325c-435c-4f7e-a8fd-5fb02d83170d) lists 0135 at USD 21.95 and shows 0136 and 0137 replaced by 92139-1210 and 92139-1211 (documented; stock not shown). The Kawasaki shells are wider, with a big-end shell measured at 18 mm (Aprilia's width is in section 11), so they have to be narrowed and the locating tab reworked. Results are mixed: members say several engines run on them, and one reports metal in the oil after more than 5,000 km. They suspect that the machining damaged the bearing surface, and prefer turning the shells on a lathe in a resin holder. No one posted a measured clearance. Suzuki GSX-R1000 big-end shells have the same two diameters as Aprilia's but were measured at about 15 mm wide, with the tab on the other side. Sources: threads [t-370511](https://www.apriliaforum.com/forums/archive/index.php/t-370511.html), [t-378430](https://www.apriliaforum.com/forums/archive/index.php/t-378430.html) and [t-373457](https://www.apriliaforum.com/forums/archive/index.php/t-373457.html).
+
+**Clutch plates.** The friction plates are reported to be the same as the Honda CRF450R's (thread [t-210125](https://www.apriliaforum.com/forums/archive/index.php/t-210125.html)). Hinson's plate and spring kit FSC154-8-001 supports this: one seller lists it for the 2006–11 SXV and RXV 450-550, and for the CRF450R from 2002 and TRX450R (documented, [racingpowersports.com](https://www.racingpowersports.com/atv/hinson-clutch-plate-spring-kit-honda-crf450r-trx450r-aprilia-sxv-rxv-450.html)). Hinson sells it for use with its own clutch. Aprilia's basket has the primary gear riveted to it, so the Honda basket does not replace it. Plate diameters were not found.
+
+**Rod bolts.** The original (thread in section 4) has a 12-point head 6.25 mm high and 7.90 mm across the shank under the head. Members have cut down Volkswagen rod bolts (FEBI 02084, class 12.9), which are about 16 mm too long and have a taller head (thread [t-370077](https://www.apriliaforum.com/forums/archive/index.php/t-370077.html)). No strength check was posted. A rod bolt failure wrecks the engine, so this needs a bolt maker's or engineer's judgement.
+
+**Flywheel key.** The original's size is in section 11; a 3 × 5 mm Woodruff key is reported to fit (thread [t-340037](https://www.apriliaforum.com/forums/archive/index.php/t-340037.html)).
+
+**Valves.** Titanium, with the inlet and exhaust stems the same diameter (reported, thread [t-337332](https://www.apriliaforum.com/forums/archive/index.php/t-337332.html)). Members discuss cutting down Honda CRF250 valves with new seats. No head diameter, valve length or lift was found.
+
+## 13. Three-dimensional models found
+
+| Model | What it is | State |
+|---|---|---|
+| Engine scan, SXV 550 | The outside only, with measured mounts and ports; the one in section 6. A poster on [FSAE.com thread 5158](https://fsae.com/forums/archive/index.php/t-5158.html) calls it a CT scan, but nothing found supports that, and the pictures show no interior | Held once; the file has to be fetched again |
+| Aprilia's own engine CAD | An FSAE.com forum poster wrote in 2011 that the "original" engine CAD exists as a very large Pro/Engineer IGES file, and offered a solid model by private message (reported, [thread 5158](https://fsae.com/forums/archive/index.php/t-5158.html)) | Not found for download. The old student library at wwufsae.com that hosted an Aprilia folder returns an empty page |
+| [3D CAD Browser 61801](https://www.3dcadbrowser.com/3d-model/aprilia-sxv-550-engine), SXV 550 engine | Listed as a CAD solid, with STEP and IGES. The preview picture shows a simplified outside shape | Needs an account; file not opened. Judged from the picture, no source of part sizes |
+| [3D CAD Browser 77627](https://www.3dcadbrowser.com/3d-model/aprilia-rxv-550-v-twin-engine), RXV 550 engine | Listed as a CAD solid; the page disagrees with itself on formats. The preview picture shows a simplified outside shape with coloured covers | Needs an account; file not opened. Judged from the picture, no source of part sizes |
+| 3D Warehouse, SXV 450 engine, 2008 | SketchUp model named in [FSAE.com thread 11233](https://fsae.com/forums/archive/index.php/t-11233.html) | Not opened; accuracy unknown |
+| [Exhaust blanking plate for Aprilia XV engines](https://stlfinder.com/model/exhaust-blanking-plate-for-aprilia-xv-engines-D9ZSLNTE/2115818), on Thingiverse | Gives the exhaust flange: boss about 38 mm across and 9 mm long, two 7 mm holes 50 mm apart. Reported in the model's description, as copied on the linked index page, which does not name the author; not measured here | Thingiverse page not opened |
+
+No model or drawing of an internal part was found: no piston, rod, crank, valve, cam, head or gearbox.
+
+## 14. Searched for and not found
+
+Web searches on 2026-12-23 gave no source for: a ready-made 450 piston ([Wossner's 2014 motorcycle catalogue](https://www.lasleeve.com/downloads/Wossner-Motorcycle-catalog-2014.pdf) lists no SXV or RXV; [T12 Tech's Wossner set](https://t12tech.com/products/aprilia%20sxv) is for the 550); piston crown height and mass; rod length and mass; crank mass and taper; valve head diameters, lengths and lift; valve spring rate and fitted length; head gasket thickness; clutch plate diameters; cam chain pitch and links for the 450; oil pump flow; any toleranced drawing; or any Aprilia patent or technical paper on this engine. Magazine figures on the whole engine were found: 71.4 lb (32.4 kg) and "over 13,000 rpm" for the SXV 4.5 (documented, [motorcycle.com launch report](https://www.motorcycle.com/manufacturer/aprilia/aprilia-sxv-and-rxv-new-model-introduction-14880.html)). Several forum and shop pages failed to load, so coverage is not complete. The 2009 RXV workshop manual, 206 pages, is on [Scribd](https://www.scribd.com/document/62596599/MSS-RXV-450-550-MY09-English-45325-75-100810153921), but only its cover text can be read without signing in.
