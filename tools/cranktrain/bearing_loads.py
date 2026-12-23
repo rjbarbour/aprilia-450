@@ -23,7 +23,6 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-AMBIENT = 101325.0
 N = 720
 
 
@@ -31,6 +30,11 @@ def value(entry, name):
     """A figure with its evidence status, or stop."""
     if not isinstance(entry, dict):
         raise SystemExit(f"inputs.json: '{name}' is missing or carries no evidence status")
+    if "key" in entry:      # an entry in another tool's inputs file, with its own evidence status
+        found = json.loads((ROOT / entry["from"]).read_text())
+        for part in entry["key"].split("."):
+            found = found.get(part) if isinstance(found, dict) else None
+        return value(found, name)
     if "from" in entry:
         pattern = entry.get("match") or rf"^\s*param {entry['param']}: \w+ = ([\d.]+)"
         m = re.search(pattern, (ROOT / entry["from"]).read_text(), re.M)
@@ -40,6 +44,9 @@ def value(entry, name):
     if entry.get("value") is None or not entry.get("status"):
         raise SystemExit(f"inputs.json: '{name}' has no value or no evidence status")
     return entry["value"]
+
+
+AMBIENT = float(value({"from": "tools/cylinder/inputs.json", "key": "shared.ambient_pressure"}, "ambient_pressure"))
 
 
 def rate(f):
@@ -164,8 +171,10 @@ def checks(g, m):
     one.mr = one.ir = 0.0
     one.unbalance = one.mp * one.r / 2 * 2
     s = np.abs(one.momentum_shake(9000)) / (one.mp * one.r * w2)
-    say("Long-rod limit", abs(s.max() - abs(math.cos(math.radians(77)))) < 1e-3 and np.ptp(s) < 1e-3,
-        f"Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady {s.max():.4f} of one piston's force is left; cos 77° = {math.cos(math.radians(77)):.4f}")
+    vee = g["front_axis"] + g["rear_axis"]
+    left = abs(math.cos(math.radians(vee)))
+    say("Long-rod limit", abs(s.max() - left) < 1e-3 and np.ptp(s) < 1e-3,
+        f"Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady {s.max():.4f} of one piston's force is left; cos {vee:g}° = {left:.4f}")
     try:
         value({"value": 1}, "test")
         say("Missing status", False, "An input without evidence status was accepted")
@@ -185,7 +194,8 @@ def main():
     if "--check" in sys.argv:
         return
     data = np.load(ROOT / "tools/cylinder/pressure-histories.npz")
-    strong = value(spec["limits"]["strong_cycle"], "strong_cycle")
+    strong, family, centre, early, openings = (value(spec["pressures"][k], k) for k in ("strong_cycle", "burn_family", "burn_centre", "early_centre", "throttle_openings"))
+    fast, middle, slow = (str(b) for b in family)
     scales = value(spec["original_masses"]["scale"], "scale")
     value(spec["original_masses"]["crank_unbalance"], "crank_unbalance")
     base = Train(g, m)
@@ -200,9 +210,9 @@ def main():
     for source, engine, build, t in trains:
         keys = [k.split("|") for k in data.files if k.startswith(source + "|")]
         for rpm in sorted({int(k[1]) for k in keys}):
-            burns = {("55", "8.0"): "", ("40", "8.0"): ", fast burn", ("70", "8.0"): ", slow burn", ("40", "3.0"): ", fast early burn"}
-            cases = [(f"full throttle, {'untuned' if k[3] == '1.000' else 'raised inlet'}{burns[k[4], k[5]]}", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == "1.0"]
-            cases += [("light throttle", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == "0.1" and k[4] == "55"]
+            burns = {(middle, str(centre)): "", (fast, str(centre)): ", fast burn", (slow, str(centre)): ", slow burn", (fast, str(early)): ", fast early burn"}
+            cases = [(f"full throttle, {'untuned' if k[3] == '1.000' else 'raised inlet'}{burns[k[4], k[5]]}", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == str(max(openings))]
+            cases += [("light throttle", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == str(min(openings)) and k[4] == middle]
             raised = [c for c in cases if c[0] == "full throttle, raised inlet"]
             cases += [("strongest cycle, raised inlet", raised[0][1], strong)] if raised else []
             cases += [("no gas load", None, 1.0)]
@@ -253,7 +263,7 @@ def report(spec, g, m, t, rows, lines, kept):
            "## Balance", "", "Unbalance is mass times distance from the crank's axis, on the side away from the crankpin.", "",
            "| Item | g mm |", "|---|---|",
            f"| Needed for the rotating ends of both rods | {rot:,.0f} |",
-           f"| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | {rec:,.0f} |",
+           f"| Needed as well for the pistons and upper rod ends ({g['front_axis'] + g['rear_axis']:g}° V: one cylinder's worth) | {rec:,.0f} |",
            f"| Best value found, smallest peak shaking force | {best:,.0f} |",
            f"| Crank as drawn | {m['crank_unbalance']:,.0f} ({100 * m['crank_unbalance'] / best:.0f}% of the best value) |", "",
            f"One rod with cap, shells and bolts is {t.mr * 1e3:.0f} g, mass centre {t.c * 1e3:.1f} mm from the big end; {ends * 1e3:.0f} g counts as reciprocating and {(t.mr - ends) * 1e3:.0f} g as rotating. One piston with pin, rings and clips is {t.mp * 1e3:.0f} g.", "",
@@ -262,7 +272,7 @@ def report(spec, g, m, t, rows, lines, kept):
         a, b = (pick(rows, engine="custom", build=x, rpm=rpm, case="no gas load")[0] for x in ("as drawn", "best counterweight"))
         out.append(f"| {rpm:,} | {a['shake_N']:,} | {b['shake_N']:,} | {a['rock_Nm']} |")
     short = best - m["crank_unbalance"]
-    dens = value(spec["limits"]["heavy_metal_density"], "heavy_metal_density") - value(spec["limits"]["steel_density"], "steel_density")
+    dens = value(spec["limits"]["heavy_metal_density"], "heavy_metal_density") - 1e3 * value(spec["limits"]["steel_density"], "steel_density")
     out += ["", f"The crank is short by {short:,.0f} g mm. Heavy-metal plugs centred 45 mm from the axis would need {short / 45 / dens:,.1f} cm³ in all, replacing steel, and would add {short / 45:,.0f} g (calculated from a recalled density).", ""]
     shown = ("full throttle, untuned", "full throttle, raised inlet", "full throttle, raised inlet, fast early burn", "strongest cycle, raised inlet", "no gas load")
     cols = ("Rod bearing", "Left main", "Right main")

@@ -27,9 +27,15 @@
     "scale": {"value": [0.75, 1.0], "status": "assumed: the original's piston and rod masses are not held. Its loads are run with the custom model's masses and with three quarters of them"},
     "crank_unbalance": {"value": "best", "status": "assumed: the original's counterweight is not held, so it is taken at the value that gives the smallest peak shaking force"}
   },
+  "pressures": {
+    "strong_cycle": {"from": "tools/cylinder/inputs.json", "key": "shared.single_cycle_peak", "note": "Strongest single cycles against the mean cycle"},
+    "burn_family": {"from": "tools/cylinder/inputs.json", "key": "shared.burn_family", "note": "Fast, middle and slow; they name the pressure histories to use"},
+    "burn_centre": {"from": "tools/cylinder/inputs.json", "key": "shared.burn_centre"},
+    "early_centre": {"from": "tools/cylinder/inputs.json", "key": "shared.early_centre"},
+    "throttle_openings": {"from": "tools/cylinder/inputs.json", "key": "throttle_openings"}
+  },
   "limits": {
-    "strong_cycle": {"value": 1.2, "status": "assumed, as tools/cylinder/inputs.json", "note": "Strongest single cycles against the mean cycle"},
     "heavy_metal_density": {"value": 17.5, "unit": "g/cm3", "status": "recalled, tungsten alloy; to be checked against a supplier's sheet"},
-    "steel_density": {"value": 7.85, "unit": "g/cm3", "status": "as the model's 4340 entry"}
+    "steel_density": {"from": "model/source/crank.part.txt", "match": "material \"4340 steel\" \\(density: ([\\d.]+) g/mm3", "note": "g/mm3"}
   }
 }
