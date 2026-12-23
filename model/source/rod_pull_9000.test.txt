@@ -14,7 +14,7 @@
   "mark": 3637985209,
   "figuresMark": 2221075662,
   "yieldWhenRun": 1000,
-  "others": "d1eu486t2166136261:00vga,067zc,155qd,1lb5g,1mwjt,2cv8j,2fcbn,3qhs7,3qv21,4e1o2,4lhxz hggmr 4rbqn 2.8 5240000 0 26.2 -24.7 -14,4me5m,5z1ey,6kbz1,721u4,7j892,7n5jg,7s5yr,7wbwb,98gx9,9v9n5,a1ti3 h36wq lthrz 0.423 663000 80.3 10.2 55.4 51.7,a50vo,ab73t,ayhv9,b5uka,cb2r6,e0prg,e2r64,ed38e,evamb,exbdo,f2qg3,fbxce,fl953,fmy1b 3layc zd9ex 0.102 31000 76.6 10.2 51.9 48.6,fy5xm,gj0t0,gjhf4,gs84q,gu0qg,h32s7,h3uct,hme3n,i9vqa,kd3wc,kf0qv,kpf5h,l33wi,laaac,m6422,mfo5i,mledy,mml42,o3wmi,ol552,ore71,q4e70,qb1be,r1dzp,r5zlw,rmrnb,rw6jc,s1zuz,se42t,skmz7,t07ij,uhuiq,vfim1,w1hva,xh0av,you96,z6ec3",
+  "others": "d1v0x4zx2166136261:00vga,067zc,155qd,1lb5g,1mwjt,2cv8j,2fcbn,3qhs7,3qv21,4e1o2,4lhxz hggmr 4rbqn 2.8 5240000 0 26.2 -24.7 -14,4me5m,5z1ey,6kbz1,721u4,7j892,7n5jg,7s5yr,7wbwb,98gx9,9v9n5,a1ti3 pl8mq lthrz 0.421 663000 80.3 10.2 55.4 51.7,a50vo,ab73t,ayhv9,b5uka,cb2r6,e0prg,e2r64,ed38e,evamb,exbdo,f2qg3,fbxce,fl953,fmy1b 3layc zd9ex 0.102 31000 76.6 10.2 51.9 48.6,fy5xm,gj0t0,gjhf4,gs84q,gu0qg,h32s7,h3uct,hme3n,i9vqa,kd3wc,kf0qv,kpf5h,l33wi,laaac,m6422,mfo5i,mledy,mml42,o3wmi,ol552,ore71,q4e70,qb1be,r1dzp,r5zlw,rmrnb,rw6jc,s1zuz,se42t,skmz7,t07ij,uhuiq,vfim1,w1hva,xh0av,you96,z6ec3",
   "touchedWhenRun": [0.29,1,1,1],
   "ranOn": "d18e55t42166136261z 1273397683 588917548 [0,0.869,0.494] 2677280749 6"
  },

@@ -1,0 +1,5 @@
+171 bodies, 36.787 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1645443 mm3, 4.41 kg
+"case_right": about x -95..0, y -127.23..228, z -100.44..186.76 mm, 1704457 mm3, 4.568 kg
+No overlaps were found in a quick look at the meshes.
+Re-measured on the merged source files. build.txt was measured on a copy that still held the earlier camshaft source, which is why it reads 14 g less.

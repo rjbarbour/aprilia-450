@@ -1,8 +1,8 @@
 # Model source
 
-Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-23 from the claude.ai 3D Builds design at version `1798038162-7e1d`. This is the state after the ports were blended (issue #58) and the cam lobes redrawn from a designed lift curve (issue #11).
+Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-23 from the claude.ai 3D Builds design at version `1798042194-40a8`. This is the state after the piston's valve pockets were deepened and the port septum noses rounded (issue #67).
 
-**Exception:** the two case halves (`case_left.part.txt`, `case_right.part.txt`) are from the later version `1798043944-db66`, which has a second main bearing wall with a stiffening rim round its notches (issue #14, decision D-14). That version also holds deeper piston valve pockets and rounded port septa from other work, which are not in this folder yet.
+**Exception:** the two case halves (`case_left.part.txt`, `case_right.part.txt`) are from the later version `1798043944-db66`, which has a second main bearing wall with a stiffening rim round its notches (issue #14, decision D-14). Every other design file here is the same in both versions.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
@@ -12,7 +12,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 |---|---|---|
 | `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 74 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json` | 94 files |
 | `generators/` | Python scripts that wrote some of the source files, with three data files they pass between them: `rename.json` (written by `asm.py`), and `screws.json` and `oil.json` (written by `cases.py`); and `rodloads.py`, which works out the rod loads from the model's masses and writes the stress-test files | 16 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn | 28 scripts, with their recorded outputs for each version |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, injector gaps, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn | 33 scripts, with their recorded outputs for each version |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
 
@@ -20,20 +20,20 @@ Not in this folder, by decision: the built meshes (`design.mesh`, `preview.mesh`
 
 ## Which files are generated
 
-Seven generators are current. Run `cases.py`, `ports.py`, `camlobes.py` and `asm.py` in that order, then build, then run `build.py`.
+Six generators are current. Run `cases.py`, `ports.py`, `camlobes.py` and `asm.py` in that order, then build.
 
 1. `cases.py` writes `case_left.part.txt`, `case_right.part.txt`, `screws.json` and `oil.json`. It holds the joint screw table and the oil gallery positions.
 2. `asm.py` reads `screws.json` and `oil.json` and writes `main.asm.txt`, the nine sub-assembly files, `drive_link.part.txt` and `rename.json`.
-3. `build.py` reads the data files and writes `build_it.tab.txt`.
-4. `ports.py` writes the port lines inside `head.part.txt` (the two branches, the fork and the face bore of each port) and `ports.json`. The rest of `head.part.txt` is edited by hand; do not hand-edit the block it marks as generated.
-5. `camlobes.py` writes the two lobe shapes and three comment lines inside `camshaft.part.txt`, and `camlobes.json`. It takes the inlet lift curve from [`tools/cam/candidate-lift.csv`](../tools/cam/candidate-lift.csv) and the curve's proportions from `tools/cam/inputs.json`; `camgeom.py` holds the rocker geometry it uses for the exhaust lobe, and the two figures that `asm.py` and the lift check share with it: each camshaft's timing and the exhaust valve's travel per turn of the rocker. The rest of `camshaft.part.txt` is edited by hand. The inlet lobe in this snapshot was written from the lift table as it stood before this change, whose lift was 7.50001 mm because the old tool derived it from rounded arc coordinates. Run with that earlier table, `camlobes.py` and `asm.py` reproduce every file in `source/` exactly (checked on a copy). Run with the table as it is now, `camlobes.py` writes an inlet outline that differs by at most 0.0006 mm (calculated). The next model version (issue #67) regenerates it.
-6. `retab.py` renames bodies inside a tab file after `asm.py` changes the hierarchy.
-7. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal the generator's output (checked by regenerating at this version). The cap's 0.59 allowance is the generator's default.
+3. `ports.py` writes the port lines inside `head.part.txt` (the two branches, the fork and the face bore of each port) and `ports.json`. The rest of `head.part.txt` is edited by hand; do not hand-edit the block it marks as generated.
+4. `camlobes.py` writes the two lobe shapes and three comment lines inside `camshaft.part.txt`, and `camlobes.json`. It takes the inlet lift curve from [`tools/cam/candidate-lift.csv`](../tools/cam/candidate-lift.csv) and the curve's proportions from `tools/cam/inputs.json`; `camgeom.py` holds the rocker geometry it uses for the exhaust lobe, and the two figures that `asm.py` and the lift check share with it: each camshaft's timing and the exhaust valve's travel per turn of the rocker. The rest of `camshaft.part.txt` is edited by hand. The inlet lobe in this snapshot was written from the lift table as it stood before this change, whose lift was 7.50001 mm because the old tool derived it from rounded arc coordinates. Run with that earlier table, `camlobes.py` and `asm.py` reproduce every file in `source/` exactly (checked on a copy). Run with the table as it is now, `camlobes.py` writes an inlet outline that differs by at most 0.0006 mm (calculated). Version `1798042194-40a8` did not run `camlobes.py`, so the outline is still the earlier one; the next run regenerates it.
+5. `retab.py` renames bodies inside a tab file after `asm.py` changes the hierarchy.
+6. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal the generator's output (checked by regenerating at this version). The cap's 0.59 allowance is the generator's default.
 
-Three generators are historical. Do not run them: each would overwrite a file that has since been edited by hand.
+Four generators are historical. Do not run them: each would overwrite a file that has since been edited by hand.
 
 1. `parts2.py` wrote the first version of 33 part files (gears, shafts, clutch, starter, pumps and others).
 2. `cam3.py` wrote the three-arc lobes in `camshaft.part.txt`, now replaced by `camlobes.py`. `cam.py` is its lift-curve prototype.
+3. `build.py` wrote `build_it.tab.txt` up to version `1798038162-7e1d`. The tab has since been edited in the 3D Builds design: bought-in parts and new making steps (the parts list work, issue #16), and two notes for the deeper pockets and the rounded septum (issue #67).
 
 These part files are edited by hand and have no generator: `piston`, `inlet_sleeve`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
 
@@ -52,7 +52,7 @@ Measured in the model unless marked. The printed output behind each figure taken
 
 | Quantity | Value | Output file |
 |---|---|---|
-| Bodies and mass as drawn | 171 bodies (reported by the model work; the build output was not kept). Mass 36.59 kg at version `1798033873-c4ae`, before the two inlet sleeves were added | not re-measured |
+| Bodies and mass as drawn | 171 bodies, 36.79 kg with the second bearing wall and rim (was 36.6 kg) | `results-1798043944-db66/build_after_merge.txt`; before: `build_final.txt` |
 | Case halves | left 4.41 kg (was 4.31), right 4.57 kg (was 4.48), with the second bearing wall | `results-1798043944-db66/build.txt` |
 | Main bearing tilt over 24 mm under the 8 MPa firing load, largest | 4.7 µm (was 45.1), calculated | `results-1798043944-db66/bearing_tilt.txt`; before: `results-1798042259-4cfb/bearing_tilt.txt` |
 | Bearing wall fatigue factor, 3,000 rpm, full throttle, raised inlet | first percentile 1.84 left and right (was 1.18, 1.36); lowest 0.99 left, 1.09 right (was 0.78, 0.79); target 1.5 (assumed); calculated | `results-1798043944-db66/wall_fatigue.txt`; before: `results-1798042259-4cfb/wall_fatigue_before.txt` |
@@ -71,14 +71,19 @@ Measured in the model unless marked. The printed output behind each figure taken
 | Overlaps | none at the drawn pose (exact check); none in the quick motion check | `collisions_static.txt`, `move.txt` |
 | Power shown in Try it | 31.4 kW at 7,000 rpm, calculated from an assumed brake mean effective pressure of 1.2 MPa; no engine simulation or test stands behind it | `try_it.txt` |
 | Relief valve setting | 500 kPa (assumed) | none: a parameter |
-| Valve to piston, least through overlap | inlet 1.56 mm (was 2.77), exhaust 2.14 mm (was 3.07), the same on both cylinders; rigid valve gear, clearance not modelled. Below the 2.0 and 2.5 mm that issue #67 takes as its criteria | `valve_to_piston.txt` |
+| Valve to piston, least through overlap | inlet 2.04 mm (was 1.56), exhaust 2.52 mm (was 2.14), the same on both cylinders; rigid valve gear, clearance not modelled. The targets, 2.0 and 2.5 mm, are assumed | `gaps_after.txt`, `gaps_before.txt` |
+| Piston valve pockets | inlet floor 5.28 mm below the closed valve face (was 4.8), exhaust 4.6 mm (was 4.2); inlet pockets 34.5 mm across (was 36.5), which leaves 2.5 mm round the 29.5 mm valve head | `source/piston.part.txt` |
+| Metal over the top ring groove, under the pockets | inlet 3.07 mm (was 3.26), exhaust 4.38 mm (was 4.75), against 3.0 mm (assumed) | `topland_after.txt`, `topland_before.txt` |
+| Piston mass | 210.5 g, about 1 g less | `build_final.txt` |
 | Inlet lobe | lift 7.50 mm; open 114.0 cam degrees at 1 mm lift; contact line travels 11.96 mm on a 12.98 mm bucket radius; least radius of curvature 3.21 mm | `lobe_figures.txt`, `cam_check.txt` |
 | Exhaust lobe | valve lift 6.7 mm (assumed, as the old lobe gave); open 115.0 cam degrees at 1 mm (calculated from the documented RXV timing); ramp 0.30 mm; no hollow flank; 6 mm wide on a 10 mm pad | `lobe_figures.txt` |
 | Lift in the built model against the curves | within 0.02 mm at 24 crank angles | `lift_sweep.txt` |
 | Inlet port, smallest flow area | 938 mm² (was 647), against 1,015 mm² in the face bore | `port_area_after.txt`, `port_area_before.txt` |
-| Exhaust port, smallest flow area | 666 mm² (was 632), against 716 mm² in the face bore | same |
-| Metal under each inlet bucket bore | 1.21 mm above the fork (was 1.58) | `bucket_floor.txt` |
-| Chamber volume, compression ratio, piston to head | as at version `1797969883-526f`: 20.46 cc front, 20.84 cc rear; 11.98:1 and 11.78:1 (calculated); 1.0 mm | not re-measured |
+| Exhaust port, smallest flow area | 667 mm² (was 632), against 716 mm² in the face bore | same |
+| Metal under each inlet bucket bore | 1.31 mm above the fork | `bucket_floor_after.txt` |
+| Septum nose between the branches of each port fork | 1.5 mm radius (assumed); the noses stand 5.1 mm (inlet) and 4.6 mm (exhaust) nearer the valves than the sharp edges did | `septum_after.txt`, `septum_before.txt` |
+| Chamber volume, compression ratio | 21.19 cc on both cylinders (was 20.84), on a 0.5 mm grid, good to about 0.3 cc; 11.60:1 (calculated), so between 11.45:1 and 11.75:1. The 20.46 cc and 11.98:1 recorded for the front cylinder at version `1797969883-526f` did not repeat: the front measured 20.84 cc before this change. The cause was not found | `chamber_after.txt`, `chamber_before.txt`, `pocket_volume_check.txt` |
+| Lobe centres moved apart instead of deeper pockets (not done) | inlet about 5 crank degrees later for 2.0 mm, exhaust about 6.5 earlier for 2.5 mm, with the pockets as they were (calculated) | `lobe_centre_effect.txt` |
 
 The limits in the wall checks (2 mm for the rod, 3 mm for the cases) were chosen for the check and are not taken from a standard.
 
@@ -102,7 +107,16 @@ A linear stress check of both halves bonded at the joint, with second-order tetr
 
 Wall thickness, oil path, drilling wall and rod sweep checks were not re-run on the new case halves; the figures for them in the table above are from earlier versions.
 
-## Changed in this version (issues #58 and #11)
+## Changed in this version (issue #67)
+
+1. Piston: the four valve pockets are deeper, and the inlet pockets are 2 mm narrower so that 3 mm of metal stays over the top ring groove. Deepening alone left 2.83 mm (`trial1_topland.txt`).
+2. Head: the wall between the two branches of each port fork ends in a rounded nose, and the ridges it leaves along the roof and floor are rounded to match. `ports.py` writes this.
+3. `build_it.tab.txt`: two notes changed by hand, for the pockets and the septum.
+4. The five rod and cap stress set-ups were not re-run. Their loads are those of the piston before it lost about 1 g.
+
+New checks: `topland.py`, `pocketvol.py`, `septum.py`, `lobecentre.py`. They and `chamber.py` read the engine's figures from `source/` through `dims.py`. `chamber.py` now stops when its probe fails, instead of reading the previous run's distances.
+
+## Changed in the version before (issues #58 and #11)
 
 Ports:
 
@@ -118,7 +132,7 @@ Cam lobes:
 
 Also in this snapshot, from other work in the 3D Builds design and not from these two issues: the clutch and gear set parts are marked as bought or carried over, with new designations (the parts list work, issue #16).
 
-## Changed in the version before (issue #52)
+## Changed earlier (issue #52)
 
 The owner saw large solid volumes in a section on x = 82.8 mm. The solid metal was behind the chest floor and gearbox face, which the section showed as plates.
 
@@ -152,10 +166,12 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 7. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
 9. Cover, cam-cap and clutch-spring screws are not drawn; nor are seals, chain guides, tensioners, the clutch release mechanism and selector internals.
-10. Valve-to-piston gaps are 1.56 mm inlet and 2.14 mm exhaust after the new lobes (issue #67).
-11. Head: 1.21 mm of metal under each inlet bucket bore; the septum between the branches of each fork starts as a sharp edge; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5] (0.2 mm before this change); the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
+10. Piston: the gap targets (2.0 mm inlet, 2.5 mm exhaust), the 3 mm of metal over the top ring groove and the 2.5 mm round the inlet valve head are rules of thumb (assumed). Crown heat and ring land strength are not worked out. The compression ratio, 11.60:1, stands 0.10 above the 11.5:1 set as the least for this change (assumed), which is less than the measurement's uncertainty.
+11. Head: 1.31 mm of metal under each inlet bucket bore; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
 12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). The model gears the valve to the rocker at a fixed ratio. No valve spring is designed.
-13. The front exhaust valves stand 0.29 mm further into the chamber than the rear at firing top dead centre.
+13. The front exhaust valves stand 0.29 mm further into the chamber than the rear at firing top dead centre. Not re-checked at this version, where both chambers measure the same volume.
 14. No balance calculation has been run on the crank as drawn.
+15. The rod and cap stress set-ups carry the loads of the piston before it lost about 1 g, and were not re-run.
+16. `build_it.tab.txt` has no generator now, so a change to the build order has to be made in the tab by hand.
 
-Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, item 10 to #67, item 11 to #58 and #14, items 12 and 13 to #11, item 14 to #12.
+Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, item 10 to #57, item 11 to #14, items 12 and 13 to #11, items 14 and 15 to #12, item 16 to #33.
