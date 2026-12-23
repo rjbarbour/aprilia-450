@@ -172,7 +172,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 3. Oil filter: the element is small (30 x 12 x 24 mm), its area against the pump's flow is not calculated, and no bypass valve is drawn.
 4. Both oil galleries cross the case joint, sealed only by the joint sealant.
 5. Crank: each journal's oil hole is on the side that takes the firing load. Its effect on the bearing film and on fatigue is not checked. Each journal-to-pin drilling passes 1.34 mm from the groove round the crankpin (calculated), and the rim outside that groove is 0.5 mm wide and needs chamfering.
-6. Breather: no oil separator. The union stands 4.75 mm behind the case's rear face; its room under the frame is unchecked.
+6. Breather: no oil separator. The union stands 4.75 mm behind the case's rear face; the frame scan comes no nearer than about 59 mm to the seat's centre (calculated from the scan match in reference data section 6). The swingarm, shock and hoses are not in that scan.
 7. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
 9. Cover, cam-cap and clutch-spring screws are not drawn; nor are seals, chain guides, tensioners, the clutch release mechanism and selector internals.
