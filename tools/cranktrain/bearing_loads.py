@@ -183,6 +183,12 @@ def checks(g, m):
     return good, lines
 
 
+def original_masses(spec):
+    """Masses that stand in for the original's, which are not held."""
+    masses = spec["masses"] | {k: v for k, v in spec["original_masses"]["stand_in"].items() if k != "_note"}
+    return {k: value(v, k) for k, v in masses.items()}
+
+
 def main():
     spec = json.loads((HERE / "inputs.json").read_text())
     g = {k: value(v, k) for k, v in spec["geometry"].items()}
@@ -200,8 +206,9 @@ def main():
     value(spec["original_masses"]["crank_unbalance"], "crank_unbalance")
     base = Train(g, m)
     trains = [("custom", "custom", "as drawn", base), ("custom", "custom", "best counterweight", Train(g, m, unbalance=base.best_unbalance()))]
+    m_original = original_masses(spec)
     for s in scales:
-        t = Train(g, m, s)
+        t = Train(g, m_original, s)
         t.unbalance = t.best_unbalance() / 1e6
         trains.append(("original_rxv", "original", f"masses x {s:g}, best counterweight", t))
 

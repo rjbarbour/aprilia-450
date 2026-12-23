@@ -1,0 +1,33 @@
+
+    0s nodes 25376 tets 13662 volume 30191.7
+    1s rod with cap: 267.5 g, centre 34.69 mm from the big end, inertia about the big end 895127.0 kg mm2
+    3s factorised 72834
+    5s solved 12
+3000 rpm 1.144|55|8.0 x1.2: small end push 41.2 kN pull 0.8 kN, pin 40.5 kN, cap 1.5 kN, out of balance 8.3 N; lowest factor 1.72; peak von Mises 289
+    [7.3, 18.1, 18.0] factor 1.72, stress on worst plane up to 296, down to -5, von Mises 254
+    [8.6, -18.1, 18.0] factor 2.01, stress on worst plane up to 253, down to -5, von Mises 216
+    [0.0, -1.5, 18.9] factor 2.30, stress on worst plane up to 219, down to -74, von Mises 262
+    [2.6, 5.9, 18.1] factor 2.36, stress on worst plane up to 213, down to -64, von Mises 249
+    [1.2, -18.1, 18.0] factor 2.44, stress on worst plane up to 210, down to -1, von Mises 156
+    [1.2, 18.1, 18.0] factor 2.45, stress on worst plane up to 208, down to -1, von Mises 156
+3000 rpm 1.144|55|8.0 x1: small end push 34.2 kN pull 0.8 kN, pin 33.5 kN, cap 1.5 kN, out of balance 6.9 N; lowest factor 2.07; peak von Mises 240
+    [7.3, 18.1, 18.0] factor 2.07, stress on worst plane up to 245, down to -5, von Mises 211
+    [8.6, -18.1, 18.0] factor 2.42, stress on worst plane up to 210, down to -5, von Mises 179
+    [0.0, -1.5, 18.9] factor 2.76, stress on worst plane up to 182, down to -61, von Mises 217
+    [2.6, 5.9, 18.1] factor 2.84, stress on worst plane up to 177, down to -53, von Mises 206
+    [1.2, -18.1, 18.0] factor 2.95, stress on worst plane up to 174, down to -1, von Mises 129
+    [1.2, 18.1, 18.0] factor 2.97, stress on worst plane up to 172, down to -1, von Mises 129
+9000 rpm 1.144|55|8.0 x1: small end push 26.4 kN pull 7.6 kN, pin 20.5 kN, cap 14.0 kN, out of balance 4.8 N; lowest factor 2.37; peak von Mises 183
+    [2.0, -14.9, 22.6] factor 2.37, stress on worst plane up to 154, down to -144, von Mises 132
+    [0.8, 14.9, 22.6] factor 2.37, stress on worst plane up to 152, down to -146, von Mises 136
+    [7.7, 14.9, 22.5] factor 2.45, stress on worst plane up to 148, down to -141, von Mises 134
+    [8.1, -15.6, 20.8] factor 2.52, stress on worst plane up to 158, down to -104, von Mises 148
+    [0.0, 18.9, 1.5] factor 2.61, stress on worst plane up to 165, down to -72, von Mises 150
+    [0.0, -18.9, 1.5] factor 2.62, stress on worst plane up to 165, down to -70, von Mises 150
+10500 rpm no gas x1: small end push 6.4 kN pull 10.5 kN, pin 19.1 kN, cap 19.1 kN, out of balance 2.4 N; lowest factor 2.15; peak von Mises 211
+    [0.0, 19.0, 0.0] factor 2.15, stress on worst plane up to 230, down to -27, von Mises 211
+    [0.0, -19.0, 0.0] factor 2.16, stress on worst plane up to 229, down to -26, von Mises 210
+    [2.6, 15.1, 21.9] factor 2.18, stress on worst plane up to 214, down to -46, von Mises 189
+    [2.0, -14.9, 22.6] factor 2.19, stress on worst plane up to 210, down to -53, von Mises 181
+    [8.1, -15.6, 20.8] factor 2.21, stress on worst plane up to 216, down to -35, von Mises 202
+    [8.9, 14.9, 22.5] factor 2.33, stress on worst plane up to 198, down to -50, von Mises 189

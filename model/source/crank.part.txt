@@ -1,14 +1,16 @@
 partdown 2
 part "Crankshaft" {
-  material "4340 steel" (density: 0.00785 g/mm3)
+  // why: the corners round the crankpin carry the firing load in bending and set the steel. A nitriding steel hardened to about 1,300 MPa tensile strength, with a nitrided surface, reaches the 1.5 fatigue target there (calculated, on assumed strengths); 4340 at 1,100 MPa without nitriding does not
+  // rough: the fatigue strength is an estimate, not a supplier's figure. The core must keep its strength through nitriding, and the grooves must be nitrided too
+  material "32CrMoV13 steel" (density: 0.00785 g/mm3)
   color "#8f959c"
-  made by forge then machine then heat_treat then grind
-  or made by machine, material "4340 steel" (density: 0.00785 g/mm3)
+  made by forge then heat_treat then machine then grind then "nitriding"
+  or made by machine, material "32CrMoV13 steel" (density: 0.00785 g/mm3)
 
   param stroke: length = 49.5 in 45..60 "Stroke"
   param main_d: length = 38 in 34..42 "Main journal diameter"
   param pin_d: length = 35 in 32..38 "Crankpin diameter"
-  param cw_r: length = 57 in 50..60 "Counterweight radius"
+  param cw_r: length = 59.5 in 50..60 "Counterweight radius"
   param web_t: length = 13.9 in 10..16 "Web thickness"
   param rev_limit: ratio = 9000 in 6000..13000 "Rev ceiling (rpm)"
   param feed_x: length = 43 in 38..52 "Oil hole in each main journal, from the centre plane (set by the assembly from the case feeds)"
@@ -34,12 +36,25 @@ part "Crankshaft" {
   crankpin = extrude(pin_plan, 2 * web_in + 2)
 
   // why: counterweights opposite the pin; radius is limited by the gearbox wall and the piston skirt at bottom dead centre
-  // rough: balance mass is about three quarters of the first-order target for this V angle; heavy-metal slugs or lighter rods would close it
-  let web_shape = formula(k, is: slot(from: [0, 0], to: [0, throw], width: 50) + (circle(r: cw_r) & polygon([[0, 12], [-110, -18], [-110, -90], [110, -90], [110, -18]])))
+  // why: the balance of the crank is worked out for titanium rods; with steel rods the counterweight would be far too light. The web narrows from 50 mm at the main journal to 46 mm at the crankpin, which takes metal off the crankpin side; any narrower and the groove round the crankpin would cut the edge of the web
+  let web_shape = formula(k, is: slot(from: [0, 0], to: [0, throw], width: 50, end_width: 46) + (circle(r: cw_r) & polygon([[0, 12], [-110, -18], [-110, -90], [110, -90], [110, -18]])))
   sketch web_r_plan on yz(-web_out) { web = web_shape(1) }
   web_right = extrude(web_r_plan, web_t)
   sketch web_l_plan on yz(web_in) { web = web_shape(1) }
   web_left = extrude(web_l_plan, web_t)
+
+  // why: a rounded groove cut into each web face round the crankpin and round each main journal, so that no corner is left where the crank bends most. Cut into the web and not built out from it, because the shells stand 1.9 mm (rod) and 0.5 mm (main) from the web faces
+  param fillet_r: length = 2.5 in 1..2.5 "Radius of the groove between web and journals"
+  sketch pin_relief on xy(throw) {
+    in_r = circle(r: fillet_r, center: [-web_in, pin_d / 2 + fillet_r])
+    in_l = circle(r: fillet_r, center: [web_in, pin_d / 2 + fillet_r])
+  }
+  pin_groove = cut(pin_relief, axis: x)
+  sketch main_relief on xy {
+    out_r = circle(r: fillet_r, center: [-web_out, main_d / 2 + fillet_r])
+    out_l = circle(r: fillet_r, center: [web_out, main_d / 2 + fillet_r])
+  }
+  main_groove = cut(main_relief, axis: x)
 
   // why: each rod bearing gets pressure oil from its own main journal. The drilling starts on the journal surface, on the side away from the pin, under the groove of the main bearing shell, and runs steeply through the web into the crankpin under the middle of that rod; a cross hole through the pin, square to the throw, lets the oil out on both sides. Drilled from the journal, so nothing needs plugging. It is aimed feed_rise above the pin's centre, so that it crosses from web to pin well inside the pin: aimed at the centre it broke out at the corner between web and pin. The first drilling of all ran along the outside of the journal and ended blind
   // rough: the holes' edges are to be radiused and polished; their effect on the fatigue strength of the pin and web, and their places against the bearing loads, are not checked

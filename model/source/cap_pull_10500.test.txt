@@ -1,23 +1,18 @@
 {
  "title": "Cap pull 10,500 rpm",
- "format": "2.123",
+ "format": "3.139",
  "target": 1.5,
  "body": "crank_train.front_cap",
- "dependsOn": [
-  "crank_train.front_piston",
-  "crank_train.front_pin",
-  "crank_train.crank",
-  "crank_train.front_rod"
+ "inputs": [
+  "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank.stroke * 0.604513",
+  "abs(crank_train.front_rod.length - 104) < 1"
  ],
- "partMaterial": "4340 steel",
- "partMade": {
-  "formedBy": "forge and heat_treat",
-  "mark": 3637985209,
-  "figuresMark": 2221075662,
-  "yieldWhenRun": 1000,
-  "others": "d1v0x4zx2166136261:00vga,067zc,155qd 9zvb0 uevw2 0.677 318000 44 13.6 14.7 19,1lb5g,1mwjt,2cv8j,2fcbn,3qhs7,3qv21,4e1o2,4lhxz 0s208 ga9fg 2.8 5240000 0 26.2 -24.7 -14,4me5m,5z1ey,6kbz1,721u4,7j892,7n5jg,7s5yr,7wbwb,98gx9,9v9n5,a1ti3 kvu97 7sonu 0.421 663000 80.3 10.2 55.4 51.7,a50vo,ab73t,ayhv9,b5uka,cb2r6,e0prg,e2r64,ed38e,evamb,exbdo,f2qg3,fbxce,fl953,fmy1b cmspr 7sonu 0.102 31000 76.6 10.2 51.9 48.6,fy5xm,gj0t0,gjhf4,gs84q,gu0qg,h32s7,h3uct,hme3n,i9vqa,kd3wc,kf0qv,kpf5h,l33wi,laaac,m6422,mfo5i,mledy,mml42,o3wmi,ol552,ore71,q4e70,qb1be,r1dzp,r5zlw,rmrnb,rw6jc,s1zuz,se42t,skmz7,t07ij,uhuiq,vfim1,w1hva,xh0av,you96,z6ec3",
-  "touchedWhenRun": [1,1,1],
-  "ranOn": "d18e55t42166136261z 3250155439 3376651604 [0,0.869,0.494] 281376846 4"
+ "partMaterial": "Titanium 6Al-4V",
+ "madeFor": {
+  "loads": "source=du023602166136261;axis=z;parts=00vga,1,0 067zc,6,0 155qd,3,3 1lb5g,2,0 1mwjt,5,0 2cv8j,1,0 2fcbn,3,0 3qhs7,1,0 3qv21,2,0 4e1o2,8,0 4lhxz,1,1 4me5m,6,0 5z1ey,1,0 6kbz1,1,0 721u4,2,0 7j892,1,1 7n5jg,2,1 7s5yr,1,0 7wbwb,1,0 98gx9,1,0 9v9n5,1,0 a1ti3,2,0 a50vo,1,0 ab73t,2,0 ayhv9,2,0 b5uka,1,0 cb2r6,1,0 e0prg,2,0 e2r64,8,0 ed38e,2,0 evamb,2,0 exbdo,2,0 f2qg3,1,0 fbxce,2,0 fl953,3,0 fmy1b,2,0 fy5xm,8,0 gj0t0,1,0 gjhf4,1,0 gs84q,1,0 gu0qg,1,0 h32s7,4,2 h3uct,1,0 hme3n,1,1 i9vqa,1,0 kd3wc,2,0 kf0qv,1,0 kpf5h,1,0 l33wi,1,0 laaac,2,0 m6422,2,0 mfo5i,1,0 mledy,4,0 mml42,1,0 o3wmi,4,0 ol552,4,0 ore71,1,0 q4e70,1,0 qb1be,2,0 r1dzp,1,0 r5zlw,1,0 rmrnb,1,0 rw6jc,2,0 s1zuz,2,0 se42t,1,0 skmz7,1,0 t07ij,1,0 uhuiq,7,0 vfim1,2,0 w1hva,8,0 xh0av,1,0 you96,4,0 z6ec3,9,0;155qd:contact=-9.8,9.8,-9.8,9.8,9.8,9.8,9.8,9.8 -31.5,31.5,-31.5,-31.5,-2,2,31.5,31.5 -31,0,-31,-31,0,0,0,0;4lhxz:contact=-9.8,9.8,-9.8,9.8 -31.5,31.5,-31.5,31.5 -31,0,-31,0;7j892:contact=-9.8,9.8,9.8,9.8 -31.5,31.5,-31.5,31.5 -31,0,-31,0;7n5jg:contact=-9.8,9.8,-8.5,8.5 -31.5,31.5,-19,19 -31,0,-19,0;h32s7:contact=-9.8,9.8,-6,-6,6,6 -31.5,31.5,-31.5,19.5,-19.5,31.5 -31,0,-19,-19,0,0;hme3n:contact=-9.8,9.8,-9.8,9.8 -31.5,31.5,-31.5,31.5 -31,0,-31,0;hme3n:material=A356-T6;4lhxz:material=32CrMoV13 steel;h32s7:material=4340 steel;(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank.stroke * 0.604513=10820.45;abs(crank_train.front_rod.length - 104) < 1=true;#=4jfmvo",
+  "touches": "0=1;0:hme3n=1;0:4lhxz=0.66;0:155qd=1;0:h32s7=0.64;1=1;1:hme3n=1;1:4lhxz=1;1:155qd=1;1:h32s7=0.62;2=1;2:hme3n=1;2:4lhxz=1;2:7n5jg=0.96",
+  "strength": "formed=forge and heat_treat;settings=1o5yncp;layers=;figures=192086409;yield=830",
+  "answer": "source=du023602166136261;axis=z;solid=1502464588;strength=2138577078;up=[0,0.869,0.494];asked=2516167659;seconds=2"
  },
  "partBox": [
   [-9.8,-31.5,-31],
@@ -55,7 +50,7 @@
    "faces": [
     "big_bore concave [1,0,0] from [-9.8,-19,-19] to [9.8,19,0] 0t7z-lpm3-157-@g9q6"
    ],
-   "newtons": [0,0,-22223]
+   "newtons": [0,0,-17385]
   }
  ]
 }

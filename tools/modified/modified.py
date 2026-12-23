@@ -85,12 +85,12 @@ def pressures():
 
 
 def train(piston=1.0):
-    """The original's crank mechanism on the custom model's masses, which stand in for unmeasured ones."""
+    """The original's crank mechanism on masses that stand in for unmeasured ones."""
     spec = read("tools/cranktrain/inputs.json")
     g = {k: bl.value(v, k) for k, v in spec["geometry"].items()}
     e = CYL["engines"][ENGINE]
     g |= {k: bl.value(e[k], k) for k in ("bore", "stroke", "rod")}
-    m = {k: bl.value(v, k) for k, v in spec["masses"].items()}
+    m = bl.original_masses(spec)
     m["piston_group"] *= piston
     t = bl.Train(g, m)
     t.unbalance = t.best_unbalance() / 1e6
@@ -148,7 +148,7 @@ def piston(out, perf):
         ["If a thicker gasket gave the drop instead: delay of the camshafts", f"about {lag:.1f}° at the cam, {2 * lag:.1f}° at the crank"],
         [f"Reciprocating load at {ln:,} rpm with a piston {100 * (heavy - 1):.0f}% heavier, against the original at {l0:,}", f"{100 * (ln / l0) ** 2 * rec(heavy) / rec(1):.0f}%"],
         [f"Piston mass that would bring the load at {ln:,} rpm back to the original's at {l0:,}", f"{same:.2f} times the original"]])
-    out += [f"The shares use the custom model's piston ({m['piston_group']:.0f} g with pin and rings) and rod in place of the original's, which have not been weighed.", ""]
+    out += [f"The shares use the custom model's piston ({m['piston_group']:.0f} g with pin and rings) and its earlier steel rod in place of the original's, which have not been weighed.", ""]
 
 
 def springs(out):
