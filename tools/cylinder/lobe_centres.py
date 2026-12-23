@@ -36,12 +36,6 @@ def engine(spec, shared, later=0.0, earlier=0.0, ratio=None):
     return e
 
 
-def leftover(e, r, tables):
-    """Share of the charge at inlet closing that is not fresh, from the pressure and temperature there."""
-    k = int(e.first_closed() / e.step)
-    return 1 - r["fresh"] / (r["p"][k] * e.vol[k] / (tables[1] * r["T"][k]))
-
-
 def main():
     spec = json.loads((C.HERE / "inputs.json").read_text())
     shared = {k: C.value(v, k) for k, v in spec["shared"].items()}
@@ -56,10 +50,10 @@ def main():
     for name, throttle, boost, speeds in CASES:
         for rpm in speeds:
             a, b = (e.cycle(rpm, throttle, shared["burn_family"][1], shared["burn_centre"], tables, boost) for e in (now, apart))
-            left = ["–", "–"] if boost > 1 else [f"{100 * leftover(e, r, tables):.1f}%" for e, r in ((now, a), (apart, b))]
+            left = [f"{100 * r['burned_at_closing']:.1f}%" for r in (a, b)]
             L.append(f"| {name} | {rpm:,} | {a['torque']:.1f} | {b['torque']:.1f} | {100 * (b['torque'] / a['torque'] - 1):+.1f}% | {a['pmax'] / 1e6:.2f} | {b['pmax'] / 1e6:.2f} | {left[0]} | {left[1]} |")
     L += ["", f"The raised inlet, {RAISED:g} times the outside air pressure, stands for pipe tuning. It blows fresh charge through while both valves are open, so it flatters overlap, "
-          "and real pipes would give it only over part of the rev range (recalled). No leftover share is given for it, because some fresh charge leaves through the exhaust."]
+          "and real pipes would give it only over part of the rev range (recalled). Leftover exhaust gas is the burned share of the charge when the inlet valve closes."]
     (C.HERE / "lobe-centres.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
