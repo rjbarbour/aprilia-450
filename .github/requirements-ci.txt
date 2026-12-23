@@ -1,0 +1,6 @@
+# The versions the committed results were reproduced with. Change them together with any result they alter.
+-r ../tools/requirements/requirements.txt
+numpy==2.5.5
+numba==0.68.1
+cantera==3.2.0
+matplotlib==3.11.2

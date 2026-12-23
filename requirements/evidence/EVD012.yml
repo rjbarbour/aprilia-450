@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: lowest 0.99 left, 1.09 right
+- keyword: lowest 1.11, calculated
   path: model/README.md
   type: file
 result: against
-reviewed: _VACasOZrRzmsb0cSf_YlBy0zTw_E-zRPKN4oxJvEtU=
+reviewed: jcfJCck_PjPt0IfsHJfQ0W7DiOR85uqQPe0Jjzr5Z-M=
 source: model/README.md
 status: calculated
 text: |
-  The second bearing wall cuts the largest bearing tilt from 45 to 5 µm, and most of the wall passes the fatigue target. The lowest points, at the notch ends, read 0.99 left and 1.09 right against 1.5 (assumed).
-version: 1798043944-db66
+  The second bearing wall, with reshaped notches, cuts the largest bearing tilt from 45 to 5.3 µm, and most of the wall passes the fatigue target. The lowest points, at the notch ends, read 1.11 left and 1.21 right with the raised inlet against 1.5 (assumed), and 1.52 and 1.65 untuned.
+version: 1798066010-f93a
