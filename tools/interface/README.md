@@ -38,7 +38,7 @@ A gap larger than the finding's own line-up error is `clear` or `OVERLAP`. Anyth
 |---|---|
 | 0 | Everything compared agrees |
 | 1 | The model differs from the agreed interface, copies disagree, or a file cannot be read |
-| 2 | The interface agrees, but the frame finding has an overlap, an unsettled gap or an old version |
+| 2 | The interface agrees, but the frame finding has an overlap, an unsettled gap or another version of the model |
 
 ## Limits
 

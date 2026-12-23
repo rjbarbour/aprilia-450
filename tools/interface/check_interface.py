@@ -359,7 +359,8 @@ def frame_finding(text, snapshot):
         verdict = "UNSETTLED" if abs(gap) <= limit else "OVERLAP" if gap < 0 else "clear"
         results.append((where, gap, verdict))
     stale = "" if version[1] == snapshot else (
-        f"Measured on version {version[1]}; model/ is now {snapshot}. Measure again.")
+        f"Measured on version {version[1]}, but model/ holds {snapshot}. "
+        "The finding may not describe this model.")
     return limit, stale, results
 
 

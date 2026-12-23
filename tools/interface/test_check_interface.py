@@ -152,14 +152,14 @@ class CheckTest(unittest.TestCase):
         for line in ("-8.0  OVERLAP    Lower beam", "2.6  UNSETTLED  Water pump",
                      "5.9  clear      Barrel", "-17.0  OVERLAP    Tyre"):
             self.assertIn(line, output)
-        self.assertNotIn("Measure again", output)
+        self.assertNotIn("may not describe this model", output)
 
     def test_frame_finding_on_another_version(self):
         text = "\n".join(line for line in FINDING.format(version="old-1").splitlines()
                          if not line.startswith(("| Lower", "| Water", "| Tyre")))
         code, output = self.frame(text)
         self.assertEqual(code, 2)
-        self.assertIn("Measure again", output)
+        self.assertIn("may not describe this model", output)
 
     def test_unreadable_frame_gap(self):
         code, output = self.frame(FINDING.format(version="x").replace("5.9 mm", "plenty"))
