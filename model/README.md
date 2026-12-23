@@ -2,7 +2,7 @@
 
 Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-23 from the claude.ai 3D Builds design at version `1798038162-7e1d`. This is the state after the ports were blended (issue #58) and the cam lobes redrawn from a designed lift curve (issue #11).
 
-**Exception:** the two case halves (`case_left.part.txt`, `case_right.part.txt`) are from the later version `1798042259-4cfb`, which adds a second main bearing wall (issue #14, decision D-14). That version also holds deeper piston valve pockets and rounded port septa from other work, which are not in this folder yet.
+**Exception:** the two case halves (`case_left.part.txt`, `case_right.part.txt`) are from the later version `1798042581-5c6a`. Version `1798042259-4cfb` added a second main bearing wall (issue #14, decision D-14) and is the one the results below were recorded for; `1798042581-5c6a` only takes the notch angles from the cylinder angles (case volumes within 2 mm³, not solved again). That version also holds deeper piston valve pockets and rounded port septa from other work, which are not in this folder yet.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 

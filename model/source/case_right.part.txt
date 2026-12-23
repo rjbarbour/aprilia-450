@@ -150,7 +150,7 @@ part "Crankcase, right half" {
   sketch f_skirt_plan on front_cut { m = circle(d: 78.5) }
   // why: the cylinder bore would cut the second wall and the rib beside it in a square corner, which fell far below the fatigue target. A wider opening with 5 mm corners is cut first, so that the bore no longer touches the wall
   // rough: the ends of this notch, two in each half, are still below the 1.5 fatigue target (calculated: lowest 0.75 left and 0.87 right, at 3,000 rpm with the raised inlet), so its shape needs more work
-  sketch bearing_wall_notch_plan on yz(-35) { notch = round(rect(90, 60, center: [-53.54, 45.09], turn: 49.9 deg) & circle(r: 56), 5) }
+  sketch bearing_wall_notch_plan on yz(-35) { notch = round(rect(90, 60, center: [-70 * sin(af), 70 * cos(af)], turn: af) & circle(r: 56), 5) }
   bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 8)
   front_skirt = cut(f_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 1.5)
