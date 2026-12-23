@@ -20,6 +20,8 @@ An item has a claim, the method that would show it, a limit to judge it by, and 
 - **project:** already used in this repository, and assumed there;
 - **proposed:** drafted here, for a qualified designer to confirm or replace.
 
+The durations, speeds and loads that describe how a test is run are proposed here too, unless marked otherwise.
+
 "Both", "Mod" and "Cust" say which engine an item applies to.
 
 ## 3. Measure on a running original engine
@@ -34,7 +36,7 @@ These need no new parts. They apply to both engines because both are calculated 
 | M4 | Fuel used at a steady 70 mph | The fuel figures for both engines (`tools/budgets`) | Measured by weight over 30 minutes or more (proposed) |
 | M5 | Oil pressure at the main gallery, and oil flow in two places, against speed, hot and cold | Pump output, which is undocumented. Pressure alone does not give it, because the relief valve returns some of the flow | A gauge at the gallery; a flow meter in the scavenge return to the tank for what the engine uses; the pump alone on a bench, at the measured pressures and speeds, for its total delivery |
 | M6 | Generator current at idle and at speed, with the lights and fan on | The electrical account, which may not close at idle (#60) | Clamp meter |
-| M7 | Weight of the engine, with a list of what is on it | The claimed 32.4 kg, whose contents are unknown | Within 0.2 kg (proposed) |
+| M7 | Weight of the engine, with a list of what is on it | The claimed 32.4 kg (documented, launch report quoted in [the reference data](reference/engine-reference-data.md), section 13). What it includes is unknown | Within 0.2 kg (proposed) |
 | M8 | Heat carried by the coolant and by the oil, on the dyno at the 70 mph load and at full power | The assumed split of heat between coolant, oil and exhaust (#13), and the oil heat that has no route in the custom engine (#60) | For each fluid: flow from a meter in the line, times its heat capacity, times the temperature change between the engine's outlet and inlet. The sum of power, coolant, oil and exhaust heat agrees with the fuel's energy within 10% (proposed) |
 
 Then rerun the cylinder model with M1 and M2. Until the model matches both, treat every stress and bearing figure as a comparison between designs, not a prediction. A match within 5% on mean pressure and peak pressure is proposed.
@@ -86,11 +88,12 @@ In this order. Each step has to pass before the next.
 | D2 | First start and idle, short runs | Oil and coolant temperature, metal in the filter | Steady temperatures; clean filter |
 | D3 | Run in, then strip and measure | Contact marks on shells, pistons, lobes and gears | Even contact; wear inside the limits in [the reference data](reference/engine-reference-data.md), section 9, where the part is the same |
 | D4 | Map fuel and ignition from low load upward, with knock and cylinder pressure measured | Peak pressure against the design load | Peak pressure at or below the load used in S3 and S4. If it is above, stop and repeat them |
-| D5 | Power, torque and fuel at 70 mph load | The owner's targets | Power within 5 to 10 hp of the original, about 15%; less fuel at the 70 mph load than M4 |
-| D6 | Heat: one hour at the 70 mph load, then the slow-running load with only the fan | Oil and coolant temperature | Both steady, inside the oil maker's limit, and warm enough in slow running to drive fuel and water out of the oil |
-| D7 | Low speed: idle, snap throttle, slow pulls from 2,000 rpm | Stalling and speed swing | No stall in 50 snaps (proposed); the owner judges the feel on the bike |
-| D8 | Rev limiter held on, no load | Overshoot | Never passes the speed the rods and valve gear were tested to |
-| D9 | Endurance, section 7 | Everything above | Section 7 |
+| D5 | Full-throttle sweep from 3,000 rpm to the rev limit, corrected to the same standard as M2 | Peak power and torque, and where they fall | Greatest power is no more than 5 to 10 hp, about 15%, below the greatest measured in M2 (owner's requirement) |
+| D6 | Fuel used at the 70 mph load | Fuel by weight, at the engine speed the chosen gearing gives | Less than M4, at the same power at the wheel |
+| D7 | Heat: one hour at the 70 mph load, then the slow-running load with only the fan | Oil and coolant temperature | Both steady, inside the oil maker's limit, and warm enough in slow running to drive fuel and water out of the oil |
+| D8 | Low speed: idle, snap throttle, slow pulls from 2,000 rpm | Stalling and speed swing | No stall in 50 snaps (proposed); the owner judges the feel on the bike |
+| D9 | Rev limiter held on, no load | Overshoot | Never passes the speed the rods and valve gear were tested to |
+| D10 | Endurance, section 7 | Everything above | Section 7 |
 
 The modified original can skip D1's motoring if its lower end has not been opened, and needs D3 only for the parts that changed.
 
@@ -135,15 +138,15 @@ A calculation or a test can't settle these. Each needs judgement by someone who 
 |---|---|
 | REQ001, REQ002: fits the frame and connections | Tape checks on the bike (#2), then a trial fit |
 | REQ003: stays within the original outline | Comparison with the engine scan; no test needed |
-| REQ004: holds 70 mph with power in reserve | M2, M3, M8, S1, D5, D6 |
-| REQ005: well behaved at low speed and idle | S1, S6, D7 |
-| REQ006: starts and runs dependably | B2, B7, D1, D2, D9 |
-| REQ007: service interval | D9 with oil samples |
-| REQ008: longer life | S3 to S9, B1 to B6, D3, D9 |
+| REQ004: holds 70 mph with power in reserve | M2, M3, M8, S1, D5, D7 |
+| REQ005: well behaved at low speed and idle | S1, S6, D8 |
+| REQ006: starts and runs dependably | B2, B7, D1, D2, D10 |
+| REQ007: service interval | D10 with oil samples |
+| REQ008: longer life | S3 to S9, B1 to B6, D3, D10 |
 | REQ009: weight | M7, then the new engine on the same scale |
-| REQ010: power within 5 to 10 hp | M2, D5 |
-| REQ011: quick response | S6, D7 |
-| REQ012: better efficiency at cruise | M4, D5 |
+| REQ010: peak power within 5 to 10 hp of the original | M2, D5 |
+| REQ011: quick response | S6, D8 |
+| REQ012: better efficiency at cruise | M4, D6 |
 | REQ013: bought parts where they exist | The parts file; no test needed |
 | REQ014: carried-over gearbox | B9, D3 |
 | REQ015: realistic to make | B1, and a foundry's and machinist's review |
