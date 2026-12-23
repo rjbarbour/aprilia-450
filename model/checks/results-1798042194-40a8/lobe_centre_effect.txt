@@ -1,0 +1,6 @@
+inlet: fitted to 9 measured gaps; lobe nose at 96.4 crank degrees after top dead centre; worst misfit 0.001 mm
+  with the pockets as they were, least gap with the lobe centre moved later by (crank degrees): 0: 1.56 mm at +10; 2: 1.74 mm at +10; 4: 1.92 mm at +10; 6: 2.11 mm at +11; 8: 2.30 mm at +11; 10: 2.49 mm at +11. 2.0 mm needs about 5 crank degrees
+  with the pockets as now cut, least gap with the lobe centre moved later by (crank degrees): 0: 2.04 mm at +10; 2: 2.22 mm at +10; 4: 2.40 mm at +10; 6: 2.59 mm at +11; 8: 2.78 mm at +11; 10: 2.97 mm at +11. 2.0 mm needs no move
+exhaust: fitted to 6 measured gaps; lobe nose at 96.0 crank degrees before top dead centre; worst misfit 0.000 mm
+  with the pockets as they were, least gap with the lobe centre moved earlier by (crank degrees): 0: 2.12 mm at -7; 2: 2.25 mm at -7; 4: 2.37 mm at -7; 6: 2.49 mm at -6; 8: 2.60 mm at -6; 10: 2.70 mm at -6. 2.5 mm needs about 6.5 crank degrees
+  with the pockets as now cut, least gap with the lobe centre moved earlier by (crank degrees): 0: 2.52 mm at -7; 2: 2.65 mm at -7; 4: 2.77 mm at -7; 6: 2.89 mm at -6; 8: 3.00 mm at -6; 10: 3.10 mm at -6. 2.5 mm needs no move
