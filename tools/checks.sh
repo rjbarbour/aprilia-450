@@ -30,6 +30,8 @@ run python3 tools/requirements/matrix.py --check
 run python3 tools/cam/cam_lift.py
 run python3 tools/cam/inlet_proposal.py
 run python3 tools/cylinder/cylinder.py
+run python3 tools/cylinder/lobe_centres.py
+run python3 tools/valvetrain/valve_springs.py
 run python3 tools/cranktrain/bearing_loads.py
 run python3 tools/modified/modified.py --pressures
 
