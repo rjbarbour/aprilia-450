@@ -81,12 +81,28 @@ for (const name of NAMES) {
   })
 }
 
+test('every step that reaches GitHub is told where its access comes from', async () => {
+  const runs = [
+    await run('review-pr', { pr: 97, post: true }, { ...cleanReviewLater(), 'post the report': { posted: true } }),
+    await run('integrate-pr', 97, { 'merge gate': { passed: true, failed: [], issue: 96 }, merge: { passed: true, failed: [], issue: 96, merged: true, merge_commit: 'def' }, 'checks on main': { passed: true, failed: [] }, 'close the issue': { ok: true }, 'delete the branch': { ok: true } }),
+    await run('ready-issues', undefined, { 'issue order': { first_wave: [2], later_waves: [], ring: [], underway: [], one_at_a_time: [] }, '#2': null }),
+  ]
+  for (const { calls } of runs) {
+    for (const call of calls) {
+      if (/\bgh api\b|tools\/delivery\/(pr_gate|issue_waves|issue_status)\.py|git (fetch|push)/.test(call.prompt)) {
+        assert.match(call.prompt, /AGENTS\.md[^.]*"GitHub credentials"/, `step "${call.label}"`)
+      }
+    }
+  }
+})
+
 // ---------------------------------------------------------------- review-pr
 
 const PASS = { passed: true, failed: [] }
 const NONE = { findings: [] }
 const LENSES = ['evidence', 'wording and material', 'interface and single definition', 'generated files and rebuild', 'correctness and scope']
 const cleanReview = () => ({ 'merge gate': PASS, checks: PASS, ...Object.fromEntries(LENSES.map(l => [l, NONE])) })
+function cleanReviewLater() { return cleanReview() }
 const finding = (severity = 'must fix') => ({ file: 'docs/x.md', line: 4, rule: 'Code Review Rule 2', problem: 'figure with no status', evidence: '"12 mm"', severity })
 
 test('review-pr: stops without a number and runs nothing', async () => {
@@ -225,6 +241,7 @@ test('deliver-issue: the whole run, in order, on a branch named from the issue',
   assert.deepEqual([result.outcome, result.branch, result.pull_request, result.check_rounds], ['pull request ready for review', BRANCH, 110, 1])
   assert.deepEqual(result.next, ['/review-pr 110', '/integrate-pr 110'])
   assert.ok(!/--merge|pulls\/\d+\/merge/.test(prompts), 'delivery stops before merge')
+  for (const call of calls) assert.match(call.prompt, /AGENTS\.md[^.]*"GitHub credentials"/, `step "${call.label}"`)
 })
 
 test('deliver-issue: an issue that fails a start rule is not claimed', async () => {

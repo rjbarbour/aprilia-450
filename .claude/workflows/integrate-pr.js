@@ -17,6 +17,8 @@ const runStep = command => `You are one mechanical step of a saved workflow. Run
 
 ${command}
 
+GitHub access: where \`gh\` already has access to this repository, as in a Claude cloud session, run it as written. On the owner's computer, AGENTS.md (section "GitHub credentials") applies: run the same command inside the identity-gated batch that runbook gives, so that the command receives the token as GH_TOKEN, and change nothing else about it.
+
 The last command prints one JSON object. Answer with values copied exactly from that object. Do not fix anything, do not run anything else, and do not try again if it reports a failure: a failed rule or check is a valid answer. If a command cannot be run at all, set "error" to what happened.`
 
 // One shell word, for text that goes on a command line.
@@ -50,7 +52,7 @@ const CHECKS = {
 const DONE = { type: 'object', required: ['ok'], properties: { ok: { type: 'boolean', description: 'The value of "set" or "deleted" in the JSON' }, detail: { type: 'string' }, error: { type: 'string' } } }
 
 phase('Gate')
-const gate = await agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --json`), { label: 'merge gate', phase: 'Gate', model: 'haiku', schema: GATE })
+const gate = await agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --json`), { label: 'merge gate', phase: 'Gate', model: 'sonnet', schema: GATE })
 if (!gate || gate.error) {
   return { outcome: 'not merged', at: 'gate', reason: gate ? gate.error : 'The merge gate step did not finish.' }
 }
@@ -61,13 +63,13 @@ if (!gate.passed) {
 // The script applies the gate again itself and merges only the commit it judged,
 // so this step cannot merge a pull request that fails a rule.
 phase('Merge')
-const merge = await agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --merge --json`), { label: 'merge', phase: 'Merge', model: 'haiku', schema: GATE })
+const merge = await agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --merge --json`), { label: 'merge', phase: 'Merge', model: 'sonnet', schema: GATE })
 if (!merge || merge.error || merge.merged !== true) {
   return { outcome: 'not merged', at: 'merge', failed: merge ? merge.failed : [], reason: merge ? merge.error || 'The gate did not pass when the merge was tried.' : 'The merge step did not finish. Read the pull request before trying again.' }
 }
 
 phase('Check main')
-const main = await agent(runStep(`git fetch origin main\ngit checkout --detach origin/main\npython3 tools/delivery/run_checks.py --json`), { label: 'checks on main', phase: 'Check main', model: 'haiku', isolation: 'worktree', schema: CHECKS })
+const main = await agent(runStep(`git fetch origin main\ngit checkout --detach origin/main\npython3 tools/delivery/run_checks.py --json`), { label: 'checks on main', phase: 'Check main', model: 'sonnet', isolation: 'worktree', schema: CHECKS })
 const mainPassed = Boolean(main && !main.error && main.passed)
 const issue = merge.issue || gate.issue
 
@@ -75,15 +77,15 @@ phase('Close out')
 if (!mainPassed) {
   const why = main ? (main.error || `checks fail on main: ${main.failed.join(', ')}`) : 'the checks on main did not finish'
   const note = issue
-    ? await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} review --pr ${pr} --blocker ${quote(`merged as ${merge.merge_commit || 'unknown'}, but ${why}`)} --next "put main right, then close" --json`), { label: 'record the blocker', phase: 'Close out', model: 'haiku', schema: DONE })
+    ? await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} review --pr ${pr} --blocker ${quote(`merged as ${merge.merge_commit || 'unknown'}, but ${why}`)} --next "put main right, then close" --json`), { label: 'record the blocker', phase: 'Close out', model: 'sonnet', schema: DONE })
     : null
   return { outcome: 'merged; issue left open', pull_request: pr, issue, merge_commit: merge.merge_commit, checks_on_main: main || null, blocker_recorded: Boolean(note && note.ok), reason: why }
 }
 
 const closed = issue
-  ? await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} done --pr ${pr} --next "none; merged" --json`), { label: 'close the issue', phase: 'Close out', model: 'haiku', schema: DONE })
+  ? await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} done --pr ${pr} --next "none; merged" --json`), { label: 'close the issue', phase: 'Close out', model: 'sonnet', schema: DONE })
   : null
-const branch = await agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --delete-branch --json`), { label: 'delete the branch', phase: 'Close out', model: 'haiku', schema: DONE })
+const branch = await agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --delete-branch --json`), { label: 'delete the branch', phase: 'Close out', model: 'sonnet', schema: DONE })
 
 return {
   outcome: closed && closed.ok ? 'merged and closed' : 'merged; issue not closed',

@@ -71,9 +71,11 @@ These are Claude Code dynamic workflows ([documented](https://code.claude.com/do
 | A Claude Code cloud session (claude.ai/code) | The documentation says yes; not tried here | Yes |
 | A thread in a claude.ai project | No. On 2026-12-23 a project thread had no tool to start a workflow, and Claude Code inside its container was not signed in | Yes |
 
+On the owner's computer, [`AGENTS.md`](../../AGENTS.md) requires every command that reaches GitHub to follow the GH-01 runbook, so each such step runs its command inside that runbook's batch. The commands suit this: they pass GitHub access to `gh` only through the environment and never read or print a token. It makes each step slower, and it has not been tried. A Claude Code cloud session has its own GitHub access and runs the steps as written.
+
 On Pro, dynamic workflows are switched on in `/config`. Claude Code asks before each run unless the workflow has been allowed for this project. In auto mode, text that a workflow passes to an agent does not count as the user's request, so a step that merges or pushes may be held for approval.
 
-A run uses more of the plan's allowance than doing the same work in conversation: `/review-pr` starts seven agents and one more for each finding, `/deliver-issue` between six and ten, `/ready-issues` one for each issue it judges (twenty at most unless told otherwise), and `/integrate-pr` five. Steps that only run a command use the smallest model.
+A run uses more of the plan's allowance than doing the same work in conversation: `/review-pr` starts seven agents and one more for each finding, `/deliver-issue` between six and ten, `/ready-issues` one for each issue it judges (twenty at most unless told otherwise), and `/integrate-pr` five. Steps that only run a command use Sonnet; the reviewers and the step that makes the change use the session's model.
 
 ### Changing a workflow
 

@@ -24,6 +24,8 @@ const runStep = command => `You are one mechanical step of a saved workflow. Run
 
 ${command}
 
+GitHub access: where \`gh\` already has access to this repository, as in a Claude cloud session, run it as written. On the owner's computer, AGENTS.md (section "GitHub credentials") applies: run the same command inside the identity-gated batch that runbook gives, so that the command receives the token as GH_TOKEN, and change nothing else about it.
+
 The last command prints one JSON object. Answer with values copied exactly from that object. Do not fix anything, do not run anything else, and do not try again if it reports a failure: a failed rule or check is a valid answer. If a command cannot be run at all, set "error" to what happened.`
 
 const VERDICT = {
@@ -41,7 +43,7 @@ const VERDICT = {
 const DONE = { type: 'object', required: ['ok'], properties: { ok: { type: 'boolean', description: 'The value of "set" in the JSON' }, error: { type: 'string' } } }
 
 phase('Can it start')
-const start = await agent(runStep(`python3 tools/delivery/issue_waves.py --issue ${issue} --json`), { label: 'start rules', phase: 'Can it start', model: 'haiku', schema: VERDICT })
+const start = await agent(runStep(`python3 tools/delivery/issue_waves.py --issue ${issue} --json`), { label: 'start rules', phase: 'Can it start', model: 'sonnet', schema: VERDICT })
 if (!start || start.error) {
   return { outcome: 'stopped', at: 'can it start', reason: start ? start.error : 'The step did not finish.' }
 }
@@ -51,7 +53,7 @@ if (!start.passed) {
 
 const shape = await agent(`You are deciding whether issue #${issue} of this repository can be carried out now by an agent working only in a clone of the repository. Decide; do not start the work and change nothing.
 
-Read the issue (gh api repos/{owner}/{repo}/issues/${issue}) and its comments, AGENTS.md, CONTEXT.md, and the files the work would touch.
+Read the issue (gh api repos/{owner}/{repo}/issues/${issue}) and its comments, AGENTS.md, CONTEXT.md, and the files the work would touch. For GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials".
 
 - clear_enough: the outcome and acceptance criteria say what to produce and how it will be checked, without relying on a conversation.
 - needs_owner_first: it cannot be finished without a measurement on the bike, a decision or a file that only the owner can give, and that has not been given.
@@ -86,13 +88,13 @@ if (stops.length > 0) return { outcome: 'stopped', at: 'can it start', issue, st
 const branch = `${EXECUTOR}/${issue}-${slug(start.title || '')}`
 
 phase('Claim')
-const claim = await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} "in progress" --branch ${branch} --blocker none --next ${quote('make the change and open the pull request')} --json`), { label: 'claim', phase: 'Claim', model: 'haiku', schema: DONE })
+const claim = await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} "in progress" --branch ${branch} --blocker none --next ${quote('make the change and open the pull request')} --json`), { label: 'claim', phase: 'Claim', model: 'sonnet', schema: DONE })
 if (!claim || !claim.ok) return { outcome: 'stopped', at: 'claim', issue, reason: claim ? claim.error || 'GitHub did not confirm the status.' : 'The step did not finish.' }
 
 phase('Build')
 const build = await agent(`Carry out issue #${issue} of this repository on the branch ${branch}.
 
-Read AGENTS.md first and follow it, then the issue (gh api repos/{owner}/{repo}/issues/${issue}) and its comments. Before the first edit run:
+Read AGENTS.md first and follow it, including its section "GitHub credentials" for every command that reaches GitHub, then the issue (gh api repos/{owner}/{repo}/issues/${issue}) and its comments. Before the first edit run:
   git fetch origin
   git checkout ${branch} 2>/dev/null || git checkout -b ${branch} origin/main
 If the branch already exists on origin, carry on from it.
@@ -105,7 +107,7 @@ Rules for this step:
 - Mark every figure you write as measured, documented, calculated, recalled or assumed, with its source.
 - Do not touch the live 3D model, and do not move a mount, the output shaft or a port face.
 - Run the checks that bear on your change as you go. Do not change a test to make it pass unless the issue asks for that.
-- Commit in coherent steps with messages that start "#${issue}: ", then: git push -u origin ${branch}
+- Commit in coherent steps with messages that start "#${issue}: ", then push the branch to origin: git push -u origin ${branch} where git already has access, or the push that AGENTS.md (section "GitHub credentials") requires on the owner's computer.
 - Do not open a pull request and do not change the issue. Later steps do both.`, {
   label: 'make the change',
   phase: 'Build',
@@ -123,7 +125,7 @@ Rules for this step:
 })
 if (!build || !build.pushed) {
   const reason = build ? 'the change was not pushed' : 'the step that makes the change did not finish'
-  await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} "in progress" --branch ${branch} --blocker ${quote(reason)} --next ${quote('read the branch, then run the workflow again')} --json`), { label: 'record the blocker', phase: 'Build', model: 'haiku', schema: DONE })
+  await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} "in progress" --branch ${branch} --blocker ${quote(reason)} --next ${quote('read the branch, then run the workflow again')} --json`), { label: 'record the blocker', phase: 'Build', model: 'sonnet', schema: DONE })
   return { outcome: 'stopped', at: 'build', issue, branch, reason, summary: build ? build.summary : '' }
 }
 
@@ -134,7 +136,7 @@ let before = null
 let rounds = 0
 while (rounds < MAX_ROUNDS) {
   rounds += 1
-  checks = await agent(runStep(checksCommand), { label: `checks, round ${rounds}`, phase: 'Checks', model: 'haiku', isolation: 'worktree', schema: VERDICT })
+  checks = await agent(runStep(checksCommand), { label: `checks, round ${rounds}`, phase: 'Checks', model: 'sonnet', isolation: 'worktree', schema: VERDICT })
   if (!checks || checks.error || checks.passed) break
   const now = [...checks.failed].sort().join('|')
   if (now === before || rounds === MAX_ROUNDS) break // no progress, or out of rounds
@@ -150,7 +152,7 @@ Run:
 Failing now: ${checks.failed.join(', ')}
 ${(checks.details || []).join('\n')}
 
-Find the cause in what this branch changed and correct it there. Do not weaken, skip or delete a check to make it pass. A check reported as "not run" needs its tool installed, not a code change: say so in "note" and change nothing for it. Commit with a message that starts "#${issue}: " and push to origin ${branch}.`, {
+Find the cause in what this branch changed and correct it there. Do not weaken, skip or delete a check to make it pass. A check reported as "not run" needs its tool installed, not a code change: say so in "note" and change nothing for it. Commit with a message that starts "#${issue}: " and push to origin ${branch}. For GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials".`, {
     label: `fix, round ${rounds}`,
     phase: 'Checks',
     isolation: 'worktree',
@@ -160,7 +162,7 @@ Find the cause in what this branch changed and correct it there. Do not weaken, 
 }
 if (!checks || checks.error || !checks.passed) {
   const reason = !checks ? 'the checks step did not finish' : checks.error || `checks fail after ${rounds} rounds: ${checks.failed.join(', ')}`
-  await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} "in progress" --branch ${branch} --blocker ${quote(reason)} --next ${quote('put the checks right on the branch')} --json`), { label: 'record the blocker', phase: 'Checks', model: 'haiku', schema: DONE })
+  await agent(runStep(`python3 tools/delivery/issue_status.py ${issue} "in progress" --branch ${branch} --blocker ${quote(reason)} --next ${quote('put the checks right on the branch')} --json`), { label: 'record the blocker', phase: 'Checks', model: 'sonnet', schema: DONE })
   return { outcome: 'stopped', at: 'checks', issue, branch, rounds, failed: checks ? checks.failed : [], details: checks ? checks.details || [] : [], reason }
 }
 
@@ -176,7 +178,7 @@ const handover = await agent(`Open the pull request for branch ${branch}, which 
    gh api -X POST repos/{owner}/{repo}/pulls -f title=... -f head=${branch} -f base=main -F body=@FILE
 4. Then run: python3 tools/delivery/issue_status.py ${issue} review --pr <number> --next "review, then merge" --json
 
-Do not merge and do not ask for a review; the Codex review starts by itself.`, {
+For GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials". Do not merge and do not ask for a review; the Codex review starts by itself.`, {
   label: 'open the pull request',
   phase: 'Hand over',
   schema: {

@@ -15,10 +15,12 @@ const order = await agent(`You are one mechanical step of a saved workflow. Run 
 
 python3 tools/delivery/issue_waves.py --numbers
 
+GitHub access: where \`gh\` already has access to this repository, as in a Claude cloud session, run it as written. On the owner's computer, AGENTS.md (section "GitHub credentials") applies: run the same command inside the identity-gated batch that runbook gives, so that the command receives the token as GH_TOKEN, and change nothing else about it.
+
 It prints one JSON object. Answer with values copied exactly from that object. Do not run anything else. If the command cannot be run, set "error" to what happened and leave the lists empty.`, {
   label: 'issue order',
   phase: 'Order',
-  model: 'haiku',
+  model: 'sonnet',
   schema: {
     type: 'object',
     required: ['first_wave', 'later_waves', 'ring', 'underway', 'one_at_a_time'],
@@ -41,7 +43,7 @@ const toJudge = waiting.slice(0, LIMIT)
 log(`${order.first_wave.length} issues have no open blocker; ${toJudge.length} to judge, ${order.first_wave.length - waiting.length} already under way`)
 
 phase('Ready check')
-const judged = await pipeline(toJudge, n => agent(`Judge whether issue #${n} of this repository is ready to be worked on. Read it (gh api repos/{owner}/{repo}/issues/${n}) with its comments, and AGENTS.md. Change nothing.
+const judged = await pipeline(toJudge, n => agent(`Judge whether issue #${n} of this repository is ready to be worked on. Read it (gh api repos/{owner}/{repo}/issues/${n}) with its comments, and AGENTS.md. For GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials". Change nothing.
 
 Ready means all of these:
 - the outcome is specific and someone could tell when it has been reached;
