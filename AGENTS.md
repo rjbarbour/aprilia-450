@@ -25,6 +25,12 @@ Do not create or maintain `PROJECT.md`, `PLAN.md`, `ROADMAP.md`, `ITEM-BACKLOG.m
 
 Access from a Claude cloud session: the repository's REST API works for issues, labels, milestones, comments and pull requests. GraphQL and user-level routes are blocked, so such a session cannot create or edit a GitHub Project, set a project field directly or delete an issue. It can set an issue's status, which reaches the Project's Status field while **Sync with issue status** is on in the Project's Workflows menu.
 
+## GitHub credentials
+
+GitHub credential identifier: `rjb-personal-github-pat`
+
+On the owner's computer, read the GH-01 runbook (Notion page `3baa4c502b1781c4a645c975b0393dd5`) before the first authenticated GitHub or remote Git operation, and follow it. A Claude cloud session uses its own GitHub access and does not need it.
+
 ## Explicit AXON entry
 
 Use the installed `axon` skill when the user explicitly selects AXON. Session start, compaction, repository location and an AXON mention alone do not start bootstrap. Ordinary authorised work needs no separate AXON command.
