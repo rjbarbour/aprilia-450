@@ -29,7 +29,7 @@ These need no new parts. They apply to both engines because both are calculated 
 | Id | Measure | Replaces | How good it has to be |
 |---|---|---|---|
 | M1 | Cylinder pressure against crank angle, at three speeds from 3,000 rpm upward, at full and part throttle | Burn rate, heat loss and friction in `tools/cylinder`. These set the loads on the piston, rod, crank, bearings and case | Crank position correct to 0.1°: an error of 1° shifts the mean pressure by 3 to 10% (documented, [1]) |
-| M2 | Power and torque against speed on a dyno | The claimed power that sets the "raised inlet" loads | Corrected to a stated standard, ISO 4106 for motorcycles [2] |
+| M2 | Power and torque against speed on a dyno | The claimed power that sets the "raised inlet" loads. Published test figures are lower than the claim, so those loads may be too severe (#29) | Corrected to a stated standard, ISO 4106 for motorcycles [2] |
 | M3 | Oil temperature in the tank, and coolant temperature into and out of the radiators, at a steady 70 mph and in slow running | The assumed split of heat between oil and coolant, and the oil heat that has no route in the custom engine (#60) | Held until steady, 20 minutes or more (proposed) |
 | M4 | Fuel used at a steady 70 mph | The fuel figures for both engines (`tools/budgets`) | Measured by weight over 30 minutes or more (proposed) |
 | M5 | Oil pressure and flow against speed, hot and cold | Pump output, which is undocumented | Gauge at the main gallery |
@@ -86,7 +86,7 @@ In this order. Each step has to pass before the next.
 | D3 | Run in, then strip and measure | Contact marks on shells, pistons, lobes and gears | Even contact; wear inside the limits in [the reference data](reference/engine-reference-data.md), section 9, where the part is the same |
 | D4 | Map fuel and ignition from low load upward, with knock and cylinder pressure measured | Peak pressure against the design load | Peak pressure at or below the load used in S3 and S4. If it is above, stop and repeat them |
 | D5 | Power, torque and fuel at 70 mph load | The owner's targets | Power within 5 to 10 hp of the original, about 15%; less fuel at the 70 mph load than M4 |
-| D6 | Heat: one hour at the 70 mph load, then the slow-running load with only the fan | Oil and coolant temperature | Both steady, inside the oil maker's limit |
+| D6 | Heat: one hour at the 70 mph load, then the slow-running load with only the fan | Oil and coolant temperature | Both steady, inside the oil maker's limit, and warm enough in slow running to drive fuel and water out of the oil |
 | D7 | Low speed: idle, snap throttle, slow pulls from 2,000 rpm | Stalling and speed swing | No stall in 50 snaps (proposed); the owner judges the feel on the bike |
 | D8 | Rev limiter held on, no load | Overshoot | Never passes the speed the rods and valve gear were tested to |
 | D9 | Endurance, section 7 | Everything above | Section 7 |
@@ -99,7 +99,9 @@ The modified original can skip D1's motoring if its lower end has not been opene
 
 **What a test can show.** A published test code for motorcycle engines runs 60 hours for reliability and 100 hours for durability (documented, [3], read from an extract). One engine passing 100 hours shows that nothing fails early. It doesn't prove a life, because owners' reports of the original run from 15 to about 600 hours. That spread is wider than one test can see.
 
-**Proposed way to state the target:** the hours at the owner's own mix of road and lanes after which every wearing part is still inside its limit. Proposed first figure: 150 hours before the pistons are changed. That is about 1.7 times Aprilia's hobby figure and rests on nothing but judgement (assumed). The owner sets it.
+**Two targets are needed.** The crank, rods and cases are meant to outlast several rebuilds. The draft design basis (#8) judges them against 500 hours, which only fatigue sums and part tests can address. The wearing parts set the rebuild.
+
+**Proposed way to state the rebuild target:** the hours at the owner's own mix of road and lanes after which every wearing part is still inside its limit. Proposed first figure: 150 hours before the pistons are changed. That is about 1.7 times Aprilia's hobby figure and rests on nothing but judgement (assumed). The owner sets it.
 
 **Proposed test:**
 
