@@ -1,0 +1,17 @@
+least distance from metal along each passage, mm (below 0 means blocked)
+pump to dirty gallery, right case                     86.5 mm long,  87 points, least   1.91
+dirty gallery, across the joint                       93.0 mm long,  94 points, least   2.85
+inlet port up into the filter tower                    9.1 mm long,  10 points, least   2.85
+tower, round the seat to the middle                   10.7 mm long,  11 points, least   4.00
+down the middle of the seat to the clean gallery      15.1 mm long,  16 points, least   2.23
+left main feed, clean gallery to the journal          63.6 mm long,  64 points, least   1.25
+clean gallery, across the joint                       82.0 mm long,  83 points, least   3.86
+right main feed, clean gallery to the journal         63.5 mm long,  64 points, least   1.16
+right journal to the front rod bearing                62.1 mm long,  63 points, least   0.31
+front rod bearing cross hole                          30.2 mm long,  31 points, least   1.94
+left journal to the rear rod bearing                  62.1 mm long,  63 points, least   0.31
+rear rod bearing cross hole                           30.2 mm long,  31 points, least   1.94
+relief valve seat to the pressure drilling            10.0 mm long,  11 points, least   2.83
+breather, outside to the gearbox                      34.0 mm long,  35 points, least   3.31
+vent, crank chamber to gearbox                        12.0 mm long,  13 points, least   4.00
+blocked points: 0 of 676
