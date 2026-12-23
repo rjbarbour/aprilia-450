@@ -2,25 +2,25 @@
 
 Written by `python3 tools/bom/bom.py` from `data/parts.csv` and `model/source/`. Do not edit it by hand; [`README.md`](README.md) says how to change it.
 
-This is a draft for a design study. Sources are proposals, not choices. Prices and availability are as one dealer's page listed them on the date in the parts file; whether they include VAT was not recorded.
+This is a draft for a design study. Sources are proposals, not choices. Prices and availability are documented: they are what the linked page said on the date in the parts file, and they will change. Whether they include VAT was not recorded.
 
 ## Summary
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 52 | 90 |
+| Lines | 55 | 90 |
 | Bodies counted in the model | no model | 169 |
-| Standard XV part | 42 | 7 |
+| Standard XV part | 40 | 7 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 24 |
-| Off the shelf | 5 | 31 |
+| Off the shelf | 10 | 31 |
 | Custom | 5 | 28 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
 ## Custom engine: drawn parts
 
-Quantity, material, process and size are read from the model.
+Quantity is calculated: the script counts the bodies in the model. Material, process and every size in a description are assumed: they are draft values in the model, not checked against a supplier or a maker's drawing.
 
 ### Cases
 
@@ -49,7 +49,7 @@ Quantity, material, process and size are read from the model.
 | Connecting rod cap | 2 |  | 4340 steel | forge then heat_treat then machine then thread | Custom |  | Made as one with the rod |
 | Rod bolt | 4 | Connecting-rod bolt M8 x 1 x 32, fitted shank 8 h6 for 18 mm under the head, 12-point head 12 mm across its flange and 5 mm high | 4340 steel | bought | Off the shelf |  |  |
 | Big-end half-shells, pair | 2 | Plain half-shells, pair, 35 x 38 x 17 | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
-| Piston | 2 |  | 2618-T61 | forge then machine then coat | Global parts bin |  | Lead: Honda CRF300L, from the comparison document. Pin size, crown height and valve pockets not checked. Else custom |
+| Piston | 2 |  | 2618-T61 | forge then machine then coat | Global parts bin |  | Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R, 76.00 bore, crown height 0.894 in (22.7 mm), about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom |
 | Gudgeon pin | 2 | Gudgeon pin 17 x 44, DLC coated | Case-hardened steel | bought | Global parts bin |  | Follows the piston |
 | Gudgeon pin circlip | 4 | Wire circlip for a 17 mm gudgeon pin, 1.2 mm round wire | Spring steel | bought | Off the shelf |  |  |
 | Piston ring | 4 | Piston ring 76 x 0.97 | Nitrided steel | bought | Off the shelf |  |  |
@@ -176,18 +176,20 @@ Only parts that are expected to be changed, renewed or measured are listed.
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Crankcase, pair | 1 | assumed | keep | Standard XV part |  |  | Four numbers are listed, by engine size and version. CM155402 is marked Motard 450 and CM155404 Motard 550; which of CM155401 and CM155403 is the Enduro 450 was not read |
+| Crankcase, pair | 1 | documented | keep | Standard XV part | CM155401 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | The Enduro 450 number in the 2009-2011 RXV catalogue. CM155402 is Motard 450 |
+| Engine gasket kit | 1 | assumed | renew | Off the shelf | Athena P400010850027 | [brixiamoto.com](https://www.brixiamoto.com/en/athena-complete-engine-gasket-kit-p400010850027-294735.html): shipped within 5 days, EUR 240.00 | Listed for the RXV 450. Contents not itemised, so it may repeat the head and cover gaskets listed below. No oil seals. P400010850028 is the 550 kit |
+| Engine oil seal kit | 1 | assumed | renew | Off the shelf | Athena P400010400027 | [brixiamoto.com](https://www.brixiamoto.com/en/athena-engine-oil-seal-kit-p400010400027-278304.html): shipped within 5 days, EUR 130.30 | Listed for the RXV 450. Contents not itemised, so whether it includes the pump seals is not known |
 | Main bearing half-shells | 4 | documented | keep | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | Selected by class mark: AP9150457 yellow, AP9150456 blue, AP9150324 green. Custom if worn |
 
 ### Crank train
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Crankshaft | 1 | assumed | keep | Standard XV part | 8910375 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): no longer available | Measure before anything else. Taken as the 450 part because 8553745 is marked 550 (inferred) |
+| Crankshaft | 1 | assumed | keep | Standard XV part | 8910375 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): no longer available | Measure before anything else. The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550 |
 | Connecting rod | 2 | documented | keep | Standard XV part | 855530 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): backorder, EUR 480.70 | Renew if out of limits |
 | Rod bolt | 4 | documented | renew | Off the shelf |  |  | Genuine AP9150127 is no longer available at aprilia-parts.nl (read 2026-12-23). Match a bought bolt to the rod |
 | Big-end half-shells | 4 | documented | renew | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): available | Selected by class mark: AP9150323 green EUR 36.86, AP9150455 yellow EUR 26.31, AP9150454 blue no longer available |
-| Piston, lower compression | 2 | documented | replace | Custom |  |  | Genuine 896572 is no longer available at aprilia-parts.nl (read 2026-12-23). A third ring if it fits |
+| Piston, lower compression | 2 | documented | replace | Custom |  |  | Genuine 896572 is no longer available at two dealers. No ready-made 450 set was found: T12 Tech lists forged Wossner pistons for the 550 only. CP quoted USD 320 each in 2020 for made-to-order pistons on the 450's 16 mm pin (reported on apriliaforum.com, not known to have been made). The original crown height is needed to order. A third ring if it fits |
 | Piston ring set | 2 | documented | replace | Off the shelf |  |  | Chosen with the piston. Genuine sets for the original piston: AP9150123, 851298 |
 | Gudgeon pin | 2 | documented | replace | Custom |  |  | Supplied with the piston |
 | Flywheel weight | ? |  | add | Custom |  |  | The crank taper and nut must carry it; not calculated |
@@ -197,10 +199,10 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cylinder barrel | 2 | documented | keep | Standard XV part | AP9150007 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-with-piston): no longer available | Replate |
-| Barrel spigot O-ring | 2 | documented | renew | Standard XV part | AP9150343 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-with-piston): no longer available | Find an equivalent by size |
+| Barrel spigot O-ring | 2 | documented | renew | Off the shelf | AS568-152 |  | The 2009-2011 SXV catalogue gives AP9150343 as 82.22 x 2.62 mm, which is the standard size AS568-152. The original rubber compound was not found; FKM is stocked |
 | Cylinder head | 2 | documented | keep | Standard XV part | AP9150317 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-head): no longer available |  |
 | Head bolt M10 x 58.5 | 8 | documented | renew | Standard XV part | AP9150112 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-head): available, EUR 27.47 |  |
-| Head gasket | 2 | documented | renew | Standard XV part | 855034 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-head): no longer available | The same page offers Centauro 411B03010 at EUR 50.43 and Piaggio 855035 at EUR 38.04; the bore each fits was not read |
+| Head gasket | 2 | documented | renew | Off the shelf | Centauro 411B03010 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts/411b03010-centauro-cylinder-head-gasket-1430160): backorder, EUR 50.43 | Listed as replacing 855034, which the catalogue gives as the 450 gasket and which is no longer available. Its thickness was not read. 855035 is the 550 gasket |
 | Head cover gasket | 2 | documented | renew | Standard XV part | AP9150010 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-head): available, EUR 7.74 |  |
 
 ### Valve gear
@@ -215,22 +217,23 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Upper spring retainer | 8 | documented | keep | Standard XV part | 891170 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 24.27 |  |
 | Valve collet, half | 16 | documented | keep | Standard XV part | AP9150106 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): no longer available |  |
 | Inlet bucket | 4 | documented | keep | Standard XV part | 855632 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 69.41 |  |
-| Front camshaft | 1 | assumed | keep | Standard XV part | 8510025 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | The page marks this number 450 Enduro and 550 Motard. 8510005 is offered instead at EUR 587.26; its cam timing was not read |
-| Rear camshaft | 1 | assumed | keep | Standard XV part | 8510035 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/rear-cylinder-timing-system): no longer available | The page marks this number 450 Enduro. 8510015 (550 Motard) is offered at EUR 524.79 |
-| Exhaust rocker | 2 | assumed | keep | Standard XV part | AP9150096 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | One per head assumed |
+| Front camshaft | 1 | documented | keep | Standard XV part | 8510025 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | The page marks this number 450 Enduro and 550 Motard. 8510005 is offered instead at EUR 587.26; its cam timing was not read |
+| Rear camshaft | 1 | documented | keep | Standard XV part | 8510035 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/rear-cylinder-timing-system): no longer available | The page marks this number 450 Enduro. 8510015 (550 Motard) is offered at EUR 524.79 |
+| Exhaust rocker | 2 | documented | keep | Standard XV part | AP9150096 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | One per head |
 
 ### Timing drive
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cam chain | 2 | documented | renew | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): available | AP9150133 is no longer available; AP9150327 is offered at EUR 39.47. Chains differ by engine size, so check which is the 450 |
+| Cam chain | 2 | documented | renew | Standard XV part | AP9150133 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | The catalogue gives AP9150133 as the 450 chain and AP9150327, still on sale, as the 550 chain. KMC 2034LN-82 is sold for the 550; one page also names the 450 in its title only, so it is unconfirmed. Count the links and measure the pitch of the old chain |
 | Cam chain tensioner | 2 | documented | renew | Standard XV part | AP9150140 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): backorder, EUR 47.38 |  |
-| Chain guide plate | 2 | assumed | renew | Standard XV part | AP9150011 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | AP9150300 is offered at EUR 12.73. Guides differ by engine size, so check which is the 450 |
-| Chain guide | 2 | assumed | renew | Standard XV part | AP9150012 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available |  |
+| Chain guide plate | 2 | documented | renew | Standard XV part | AP9150011 | [eBay UK seller](https://www.ebay.co.uk/itm/284087217926): one left, GBP 9.99 | The catalogue gives this as the 450 plate. Two are needed. Postage was GBP 22.82. AP9150300 is the 550 plate. The MXV 450 uses 851346, still on sale; unconfirmed, no length found |
+| Chain guide | 2 | documented | renew | Standard XV part | AP9150012 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | The catalogue calls it a chain tensioner sliding block. The 450, 550 and MXV 450 all use this number, so no other model supplies it. Custom if none is found |
 | Cam timing gear, 22 teeth | 2 | documented | keep | Standard XV part | AP9150506 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): backorder, EUR 71.64 |  |
-| Timing gear, 20 teeth | 1 | assumed | keep | Standard XV part | AP9150273 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/transmission-shaft): backorder, EUR 360.42 |  |
-| Timing gear, 40 teeth | 1 | assumed | keep | Standard XV part | AP9150285 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/transmission-shaft): no longer available |  |
-| Timing lay shaft | 1 | assumed | keep | Standard XV part | 851009 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/transmission-shaft): no longer available |  |
+| Timing gear, 20 teeth | 1 | documented | keep | Standard XV part | AP9150273 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/transmission-shaft): backorder, EUR 360.42 |  |
+| Timing gear, 40 teeth | 1 | documented | keep | Standard XV part | AP9150285 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/transmission-shaft): no longer available | The MXV 450 has a different gear set (21-tooth shaft and gears), and its large gear AP9150290 is also no longer available. Custom if worn |
+| Timing lay shaft | 1 | documented | keep | Standard XV part | 851009 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/transmission-shaft): no longer available | The MXV 450 shaft 851008 has 21 teeth, not 20, so it does not replace this one alone. Custom if worn |
+| Timing lay shaft needle bearing | 1 | documented | renew | Off the shelf | RNA4900 |  | The catalogue gives 85106R as 14 x 22 x 13 mm; it is no longer available. RNA4900 is a standard bearing of that size. Speed, load and oil feed not checked |
 
 ### Lubrication and cooling
 
@@ -243,17 +246,17 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Oil pump shaft seal, 19 x 10 x 7/5.5 | 1 | assumed | renew | Standard XV part | AP9150385 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/oil-pump): available, EUR 28.21 | Whether this is the seal named in bulletin 2006-Q04 was not checked |
 | Oil pump housings | 2 | assumed | keep | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/oil-pump): no longer available | AP9150158 and AP9150217 |
 | Water pump shaft seals | 2 | assumed | renew | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/water-pump): available | AP9150443 at EUR 12.67 and 851013 at EUR 12.91 |
-| Water pump impeller | 1 | assumed | keep | Standard XV part | AP9150132 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/water-pump): no longer available |  |
+| Water pump impeller | 1 | documented | keep | Standard XV part | AP9150132 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/water-pump): no longer available |  |
 
 ### Clutch, gearbox and final drive
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Primary pinion, 22 teeth | 1 | assumed | keep | Standard XV part | AP9150210 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): backorder, EUR 787.35 | Taken as the primary pinion from its place in the drawing (inferred); the page titles it a front sprocket. Tooth count from the reference data, section 3 |
+| Primary pinion, 22 teeth | 1 | documented | keep | Standard XV part | AP9150210 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): backorder, EUR 787.35 | Taken as the primary pinion from its place in the drawing (inferred); the page titles it a front sprocket. Tooth count from the reference data, section 3 |
 | Clutch friction plates, set of 8 | 1 | documented | renew | Standard XV part | AP8176214 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 194.60 |  |
 | Clutch steel plates, set of 7 | 1 | documented | renew | Standard XV part | AP8176215 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 86.79 |  |
 | Clutch spring | 6 | documented | renew | Standard XV part | AP9150194 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 11.18 |  |
-| Gearbox, complete | 1 | assumed | keep | Standard XV part |  |  | Kept whole. The RXV shafts AP9150256 (12 teeth) and AP9150263 or AP9150311 are no longer available at aprilia-parts.nl (read 2026-12-23) |
+| Gearbox, complete | 1 | assumed | keep | Standard XV part |  |  | Kept whole. The RXV shafts AP9150256 (12 teeth) and AP9150311 are no longer available at aprilia-parts.nl (read 2026-12-23). Its input shaft gears are listed there, on backorder or available, at EUR 32.67 to 181.98 each |
 | Front sprocket, 16 teeth | 1 | assumed | replace | Off the shelf |  |  | Size proposed in the comparison document; clearance not checked. Genuine AP9100600 is no longer available at aprilia-parts.nl (read 2026-12-23) |
 | Rear sprocket, 45 teeth | 1 | assumed | replace | Off the shelf |  |  | Size proposed in the comparison document |
 
@@ -268,10 +271,10 @@ Only parts that are expected to be changed, renewed or measured are listed.
 
 | Option | Gap | Parts |
 | --- | --- | --- |
-| Modified original | Bought part with no maker's number | Crankcase, pair; Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Cam chain; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 16 teeth; Rear sprocket, 45 teeth |
+| Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 16 teeth; Rear sprocket, 45 teeth |
 | Modified original | Quantity not known | Flywheel weight |
 | Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Cam chain; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Output shaft oil seal; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Cam chain guides; Cam chain tensioner; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |
-| Modified original | Needs renewing or adding, but listed as no longer available | Barrel spigot O-ring; Head gasket; Chain guide plate; Chain guide |
+| Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
 | Custom engine | Model says made, source says bought | Piston; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft |
 | Custom engine | Model says bought, source says custom | Head gasket |

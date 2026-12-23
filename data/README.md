@@ -36,8 +36,8 @@ Every drawn part must match exactly one line. The script stops if a part has non
 
 ## Limits
 
-- Every `source` is a proposal, not a choice. Most come from the [comparison of the two options](https://claude.ai/artifact/VBtHLsTUQm6XvUyZ4Knj2T). A global parts bin line names a kind of part to look for; no donor part has been checked for fit.
-- No line uses the Aprilia parts bin yet. Nobody has searched it.
-- Part numbers, prices and availability are documented: read on 2026-12-23 from one dealer's pages for the 2008 bikes. Quantities marked documented on the modified engine come from the same pages. The pages do not always say whether a number is for the 450 or the 550. Check a number against the parts catalogue and the engine before ordering.
+- Every `source` is a proposal, not a choice. Most come from the [comparison of the two options](https://claude.ai/artifact/VBtHLsTUQm6XvUyZ4Knj2T). A global parts bin line names a kind of part to look for; no donor part has been checked for fit. A note says "unconfirmed" where no source gives a matching size or number.
+- No line uses the Aprilia parts bin. A search on 2026-12-23 found that the hard-to-buy parts are shared only within this engine family (RXV, SXV and MXV), not with other Aprilia engines. It covered dealer fit lists and web searches, not Aprilia's full catalogue.
+- Part numbers, prices and availability are documented: read on 2026-12-23, mostly from one dealer's pages for the 2008 bikes. Quantities marked documented on the modified engine come from those pages or the parts catalogues in [`MANIFEST.md`](../MANIFEST.md). "The catalogue" in a note means the 2009-2011 catalogues, which mark many parts as 450 or 550. The dealer's pages often do not. Check a number against the parts catalogue and the engine before ordering.
 - The dealer's pages for the starter, alternator, oil tank, gear selector and cooling system have not been read.
 - Mass per part is not included. It needs a build in 3D Builds.

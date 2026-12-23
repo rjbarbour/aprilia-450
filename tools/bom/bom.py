@@ -209,8 +209,8 @@ def write(rows, facts, count, lines):
            "Written by `python3 tools/bom/bom.py` from `data/parts.csv` and `model/source/`. "
            "Do not edit it by hand; [`README.md`](README.md) says how to change it.", "",
            "This is a draft for a design study. Sources are proposals, not choices. "
-           "Prices and availability are as one dealer's page listed them on the date in the parts file; "
-           "whether they include VAT was not recorded.", "",
+           "Prices and availability are documented: they are what the linked page said on the date in the parts file, "
+           "and they will change. Whether they include VAT was not recorded.", "",
            "## Summary", ""]
     out += table(["", *OPTIONS.values()], [
         ["Lines", len(modified), len(custom)],
@@ -219,7 +219,9 @@ def write(rows, facts, count, lines):
           for key, label in SOURCES.items()]])
     out += ["", "The rows from \"Standard XV part\" down count lines, not pieces.", "",
             "## Custom engine: drawn parts", "",
-            "Quantity, material, process and size are read from the model."]
+            "Quantity is calculated: the script counts the bodies in the model. "
+            "Material, process and every size in a description are assumed: they are draft values in the model, "
+            "not checked against a supplier or a maker's drawing."]
     for group in dict.fromkeys(r["group"] for r in drawn):
         body = []
         for row in (r for r in drawn if r["group"] == group):
