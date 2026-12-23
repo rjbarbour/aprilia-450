@@ -120,7 +120,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
-| EVD022 | Modified original | **Oil capacity and interval.** With 2.1 litres of oil in place of 1.25, the draft starts at 25 hours, then 2,500 km and about 5,000 km on the road, each step only if oil analysis supports it. It finds that 6,500 km is not supported at that capacity. Scaled from Aprilia's charts by oil volume. | Partly supports it | Calculated | [#76](https://github.com/rjbarbour/aprilia-450/issues/76#issuecomment-8007873763) |
+| EVD022 | Modified original | **Oil capacity and interval.** With 2.1 litres of oil in place of 1.25, the draft starts at 25 hours, then 2,500 km and about 5,000 km on the road, each step only if oil analysis supports it. It finds that 6,500 km is not supported at that capacity. Scaled from Aprilia's charts by oil volume. The 25 hours assumes that Aprilia's sport chart repeats the change at 15 hours; its other heading, every 3 hours, would give about 5 hours. | Partly supports it | Calculated | [#76](https://github.com/rjbarbour/aprilia-450/issues/76#issuecomment-8007873763) |
 
 **Still needed:** A figure for the target and an oil life estimate for the custom engine (#13). Only running an engine can confirm an interval.
 

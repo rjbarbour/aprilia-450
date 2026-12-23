@@ -254,8 +254,8 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Clutch steel plates, set of 7 | 1 | documented | renew | Standard XV part | AP8176215 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 86.79 |  |
 | Clutch spring | 6 | documented | renew | Standard XV part | AP9150194 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 11.18 |  |
 | Gearbox, complete | 1 | assumed | keep | Standard XV part |  |  | Kept whole. The RXV shafts AP9150256 (12 teeth) and AP9150311 are no longer available at aprilia-parts.nl (read 2026-12-23). Its input shaft gears are listed there, on backorder or available, at EUR 32.67 to 181.98 each |
-| Front sprocket, 16 teeth | 1 | assumed | replace | Off the shelf |  |  | Size proposed in the comparison document; clearance not checked. Genuine AP9100600 is no longer available at aprilia-parts.nl (read 2026-12-23) |
-| Rear sprocket, 45 teeth | 1 | assumed | replace | Off the shelf |  |  | Size proposed in the comparison document |
+| Front sprocket, 15 teeth | 1 | assumed | renew | Off the shelf |  |  | Standard size, kept by decision D-15. A 16-tooth sprocket was set aside: an SXV 550 owner reports no clearance to the swingarm. Genuine AP9100600 is the 16-tooth part and is no longer available at aprilia-parts.nl (read 2026-12-23) |
+| Rear sprocket, 44 teeth | 1 | assumed | replace | Off the shelf |  |  | Size chosen in decision D-15. AP9100932 is a 44-tooth ring listed for the Van den Bosch supermoto version (parts catalogue 2006-07); its fit on the RXV hub is not checked |
 
 ### Fuel, ignition and electrical
 
@@ -268,7 +268,7 @@ Only parts that are expected to be changed, renewed or measured are listed.
 
 | Option | Gap | Parts |
 | --- | --- | --- |
-| Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 16 teeth; Rear sprocket, 45 teeth |
+| Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
 | Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Cam chain; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Output shaft oil seal; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Cam chain guides; Cam chain tensioner; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |

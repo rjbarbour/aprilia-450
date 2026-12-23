@@ -12,6 +12,7 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | XV Asylum wiki (known issues, torque table, tuning, links) | Read. Community source, last edited 2013. |
 | Engine scan, SXV 550 (Hexagon Metrology / Cardiff Racing, 2008) | Points extracted; point cloud loaded. |
 | Frame scan, SXV 450 (GrabCAD STL) | Loaded. Not yet matched to the engine scan. |
+| SXV 450-550 owner's handbook, 128 pp, edition 03, 2008 | Text read in full for technical data and the maintenance charts. The RXV's own handbook has not been read. |
 | Technical course 2003, 82 pp | Not obtained. |
 
 ## 2. Main data (service manual §2.1.1)
@@ -98,3 +99,19 @@ Documented by Aprilia:
 Reported by the XV Asylum wiki: stator bolts loosening; decompression valves sticking and overloading the starter; misfire and hard starting cured by ECU software.
 
 Unsubstantiated, per the same wiki: harsh vibration; gearbox oil running dry; valve clearances closing with worn buckets; weakened pistons; oil pressure too high or too low.
+
+## 8. Aprilia's maintenance charts (SXV owner's handbook, 2008)
+
+Source: SXV 450-550 owner's handbook, edition 03, 2008, chapter 6, https://apriliasuperstore.com/pdf/179062 (documented, read 2026-12-23). The combined SXV and RXV handbook has pages headed with the same kilometre and hour steps (https://www.manualslib.com/manual/804920/Aprilia-Sxv-Rxv-450-550.html, pages 85 and 86), but which row falls under which step could not be read there. That the charts apply to the RXV is therefore inferred.
+
+| Work | Restricted version, road use | Unrestricted version, hobby sport | Unrestricted version, competition |
+|---|---|---|---|
+| Engine oil and filter | 500 km, then every 3,000 km | Listed under both the 3 h and the 15 h heading; see below | As hobby sport |
+| Gearbox oil | as engine oil | as engine oil | as engine oil |
+| Air filter element, spark plugs | 6,000 km | 60 h | 30 h |
+| Valve clearance check | 9,000 km | 90 h | 75 h |
+| Pistons and rings replaced; liners, rods, main bearings, cams, springs and valves checked | 9,000 km | 90 h | 75 h |
+
+The handbook's heading for the first step of both sport charts reads "End of run-in period and every 3 hours of operation", and lists engine oil and filter under it as well as under 15 hours. Taken literally, that is an oil change every 3 hours. Reading it as a single check after running in, with 15 hours as the repeat, is an assumption that no source here confirms.
+
+The handbook asks for half these intervals in wet or dusty areas, off road or in sport use. It gives 1.25 litres of engine oil at a change (1.3 litres in its data table).
