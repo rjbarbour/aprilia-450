@@ -27,8 +27,13 @@ for path, s in zip(sys.argv[1:3], (a, b)):
 for name, x, y in (("only in the first", a, b), ("only in the second", b, a)):
     print(name)
     for solid in sorted(fuzzy_cut(x, y), key=lambda s: -s.volume):
-        # The kernel also returns the shared body as a piece; leave it out
-        if 20 < solid.volume < 0.5 * x.volume:
-            bb = solid.bounding_box()
-            print(f"  {solid.volume:7.0f} mm3  x {bb.min.X:.1f}..{bb.max.X:.1f}  "
-                  f"y {bb.min.Y:.1f}..{bb.max.Y:.1f}  z {bb.min.Z:.1f}..{bb.max.Z:.1f}")
+        if solid.volume < 20:
+            continue
+        bb = solid.bounding_box()
+        # Where faces coincide the kernel can hand back the shared body as a
+        # piece of the difference. It can't be told apart by size alone, so it is
+        # listed and marked
+        mark = "  <- over half the solid: shared body or a real difference?" \
+            if solid.volume > 0.5 * x.volume else ""
+        print(f"  {solid.volume:7.0f} mm3  x {bb.min.X:.1f}..{bb.max.X:.1f}  "
+              f"y {bb.min.Y:.1f}..{bb.max.Y:.1f}  z {bb.min.Z:.1f}..{bb.max.Z:.1f}{mark}")

@@ -23,6 +23,12 @@ def value(name):
     return float(found.group(1))
 
 
+def diameter(feature):
+    """The `d:` of a one-line cut in the source."""
+    found = re.search(rf"^\s*{feature} = cut\(.*\bd: (-?[\d.]+)\)\s*$", SOURCE, re.M)
+    return float(found.group(1))
+
+
 DECK, AF, AR = value("deck"), value("af"), value("ar")
 HALF_W, CHEST_W = value("half_w"), value("chest_w")
 LAY = (value("lay_y"), value("lay_z"))
@@ -31,6 +37,7 @@ OUT = (value("out_y"), value("out_z"))
 PIVOT = (value("pivot_y"), value("pivot_z"))
 REAR = (value("rear_y"), value("rear_z"))
 TOP = (value("top_y"), value("top_z"))
+PIVOT_D, REAR_D, TOP_D = diameter("pivot_bore"), diameter("rear_bore"), diameter("top_bore")
 
 # ---- 2D helpers (u = world Y, v = world Z for sketches on a yz plane) ----
 
@@ -344,9 +351,9 @@ def build(log):
 
     # Frame mounts
     cut(*pocket(HALF_W, rect(40, 80, (214, 35)), 5.4))
-    cut(shaft(-1, 61, PIVOT, 17.2))
+    cut(shaft(-1, 61, PIVOT, PIVOT_D))
     cut(*pocket(HALF_W, rect(56, 42, (186, -85)), 28.5))
-    cut(shaft(-1, 61, REAR, 10.6), shaft(67, 80, TOP, 10.6))
+    cut(shaft(-1, 61, REAR, REAR_D), shaft(67, 80, TOP, TOP_D))
 
     # Joint screws
     for x, pts, d in [(65, [(-84, -12), (-66, -40), (-33, -66), (87, 55), (60, -35), (-23, 112)], 7.6),

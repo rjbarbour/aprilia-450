@@ -13,9 +13,20 @@ Stay on the 3D Builds design language (D-07). build123d can draw this part, but 
 3. Compared that with the STEP that 3D Builds exports for the same part, using [`compare.py`](compare.py).
 4. Replaced the part in the copy with an imported STEP plus the joint frames copied from the source, then ran the build, a quick overlap check, Try it, Build it and one stress test. The same was done with the 3D Builds STEP where that helped to tell the two causes apart.
 
+## Evidence
+
+The figures below are measured on the files with the tool named, except the stress factors, which are calculated by the 3D Builds solver, and the inertia and power figures, which Try it calculates from the model's assumed values. The retained output is in [`results/`](results/):
+
+| File | What it holds |
+|---|---|
+| `port.txt` | the port's own report: fillets, volume, faces |
+| `compare.txt` | the two STEP files compared |
+| `native-part.txt`, `3dbuilds-step.txt`, `build123d-step.txt` | build, stress test, overlap check and Try it, with each kind of left half in the design |
+| `case.test.txt` | the stress test's set-up. Copy it into a copy of the design's files and run the command line tool with `--test case` |
+
 ## Shape
 
-All measured with OpenCASCADE in build123d 0.15.0.
+Measured with OpenCASCADE in build123d 0.15.0.
 
 | | 3D Builds | build123d |
 |---|---|---|
@@ -32,11 +43,13 @@ The self-intersection is where the end of one 6 mm oil drilling (`dirty_gallery`
 
 ## In the design, with the STEP part in place
 
+The native part, for comparison, builds with 171 bodies and 36.355 kg.
+
 | Check | 3D Builds STEP | build123d STEP |
 |---|---|---|
 | Joints | 171 bodies; no overlap in the quick motion check | the same |
 | Mass | 36.355 kg | 36.353 kg |
-| Try it | not run | same power and inertia figures as the native part |
+| Try it | same power and inertia figures as the native part | the same |
 | Build it | the step "Drill the oilways and tap the threads" loses its animation | the same |
 | Stress test, factor | 0.856 | 0.856, marked ROUGH: "the solver doubts the shape" |
 | Part notes | none about the shape | "faces cross or overlap", "may have been read wrongly" |
