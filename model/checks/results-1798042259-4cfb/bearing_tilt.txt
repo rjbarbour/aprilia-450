@@ -1,0 +1,8 @@
+before front left tilt 23.6 um in plane, 2.7 sideways over 24 mm
+before front right tilt 41.1 um in plane, 6.3 sideways over 24 mm
+before rear left tilt 45.1 um in plane, 9.2 sideways over 24 mm
+before rear right tilt 24.0 um in plane, 2.9 sideways over 24 mm
+after front left tilt 1.7 um in plane, 0.9 sideways over 24 mm
+after front right tilt 5.3 um in plane, 1.4 sideways over 24 mm
+after rear left tilt 6.0 um in plane, 0.7 sideways over 24 mm
+after rear right tilt 0.9 um in plane, 0.4 sideways over 24 mm

@@ -1,0 +1,4 @@
+front left tilt 1.7 um in plane, 1.0 sideways over 24 mm
+front right tilt 4.1 um in plane, 1.5 sideways over 24 mm
+rear left tilt 4.7 um in plane, 0.8 sideways over 24 mm
+rear right tilt 0.9 um in plane, 0.4 sideways over 24 mm
