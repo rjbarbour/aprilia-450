@@ -190,8 +190,8 @@ part "Crankcase, left half" {
   lug_web = extrude(lug_web_plan, 30.5)
   sketch rear_lug_plan on yz(half_w) { r = polygon([[158, -106], [158, -64], [176, -64], [200, -54], [214, -54], [214, -106]]) }
   rear_lug_faces = cut(rear_lug_plan, depth: 28.5)
-  // why: on the scan the right frame lug joins the beam through a rounded corner, so the rear corners of this lug are taken off by 3 mm. The corner is not checked on a real frame
-  sketch rear_lug_corner_plan on xy(-65) { corner = polygon([[31.5, 191.7], [28.5, 194.7], [28.5, 200], [33, 200], [33, 191.7]]) }
+  // why: on the scan the right frame lug joins the beam through a rounded corner, so the rear corners of this lug are taken off by 2 mm, which leaves 2 mm to the bolt hole. The corner is not checked on a real frame
+  sketch rear_lug_corner_plan on xy(-65) { corner = polygon([[31.5, 192.7], [29.5, 194.7], [29.5, 200], [33, 200], [33, 192.7]]) }
   rear_lug_corner = cut(rear_lug_corner_plan, depth: 36)
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
