@@ -99,19 +99,19 @@ Measured in the model unless marked. The printed output behind each figure taken
 | Overlaps | none at the drawn pose (exact check); none in the quick motion check | `collisions_static.txt`, `move.txt` |
 | Power shown in Try it | 31.4 kW at 7,000 rpm, calculated from an assumed brake mean effective pressure of 1.2 MPa; no engine simulation or test stands behind it | `try_it.txt` |
 | Relief valve setting | 500 kPa (assumed) | none: a parameter |
-| Valve to piston, least through overlap | inlet 2.04 mm (was 1.56), exhaust 2.52 mm (was 2.14), the same on both cylinders; rigid valve gear, clearance not modelled. The targets, 2.0 and 2.5 mm, are assumed | `gaps_after.txt`, `gaps_before.txt` |
-| Piston valve pockets | inlet floor 5.28 mm below the closed valve face (was 4.8), exhaust 4.6 mm (was 4.2); inlet pockets 34.5 mm across (was 36.5), which leaves 2.5 mm round the 29.5 mm valve head | `source/piston.part.txt` |
-| Metal over the top ring groove, under the pockets | inlet 3.07 mm (was 3.26), exhaust 4.38 mm (was 4.75), against 3.0 mm (assumed) | `topland_after.txt`, `topland_before.txt` |
+| Valve to piston, least through overlap | inlet 2.17 mm (was 2.04), exhaust 2.54 mm (was 2.52), the same on both cylinders to 0.01 mm; targets 2.0 and 2.5 mm (assumed); rigid valve gear, clearance not modelled | `results-@VER@/gaps_after.txt` |
+| Piston valve pockets | inlet floor 4.8 mm below the closed valve face (was 5.28), exhaust 4.2 mm (was 4.6); inlet pockets 36.5 mm across (was 34.5), which leaves 3.5 mm round the 29.5 mm valve head | `source/piston.part.txt` |
+| Metal over the top ring groove, under the pockets | inlet 3.26 mm (was 3.07), exhaust 4.75 mm (was 4.38), against 3.0 mm (assumed) | `results-@VER@/topland_front.txt`, `topland_rear.txt` |
 | Piston mass | 210.5 g, about 1 g less | `build_final.txt` |
-| Inlet lobe | lift 7.50 mm; open 114.0 cam degrees at 1 mm lift; contact line travels 11.96 mm on a 12.98 mm bucket radius; least radius of curvature 3.21 mm | `lobe_figures.txt`, `cam_check.txt` |
-| Exhaust lobe | valve lift 6.7 mm (assumed, as the old lobe gave); open 115.0 cam degrees at 1 mm (calculated from the documented RXV timing); ramp 0.30 mm; no hollow flank; 6 mm wide on a 10 mm pad | `lobe_figures.txt` |
-| Lift in the built model against the curves | within 0.02 mm at 24 crank angles | `lift_sweep.txt` |
+| Inlet lobe | lift 7.50 mm; open 114.0 cam degrees at 1 mm lift; centre 50.5 cam degrees after top dead centre (was 48); contact line travels 10.82 mm on a 12.98 mm bucket radius; least radius of curvature 5.23 mm (was 3.19) | `results-@VER@/cam_check.txt`, `tools/cam/results.md` |
+| Exhaust lobe | valve lift 6.7 mm (assumed, as the old lobe gave); open 115.0 cam degrees at 1 mm (calculated from the documented RXV timing); centre 51.5 cam degrees before top dead centre (was 48); ramp 0.30 mm; no hollow flank; 6 mm wide on a 10 mm pad | `lobe_figures.txt` |
+| Lift in the built model against the curves | within @LIFT@ mm at 72 crank angles over two turns | `results-@VER@/lift_sweep.txt` |
 | Inlet port, smallest flow area | 938 mm² (was 647), against 1,015 mm² in the face bore | `port_area_after.txt`, `port_area_before.txt` |
 | Exhaust port, smallest flow area | 667 mm² (was 632), against 716 mm² in the face bore | same |
 | Metal under each inlet bucket bore | 1.31 mm above the fork | `bucket_floor_after.txt` |
 | Septum nose between the branches of each port fork | 1.5 mm radius (assumed); the noses stand 5.1 mm (inlet) and 4.6 mm (exhaust) nearer the valves than the sharp edges did | `septum_after.txt`, `septum_before.txt` |
-| Chamber volume, compression ratio | 21.19 cc on both cylinders (was 20.84), on a 0.5 mm grid, good to about 0.3 cc; 11.60:1 (calculated), so between 11.45:1 and 11.75:1. The 20.46 cc and 11.98:1 recorded for the front cylinder at version `1797969883-526f` did not repeat: the front measured 20.84 cc before this change. The cause was not found | `chamber_after.txt`, `chamber_before.txt`, `pocket_volume_check.txt` |
-| Lobe centres moved apart instead of deeper pockets (not done) | inlet about 5 crank degrees later for 2.0 mm, exhaust about 6.5 earlier for 2.5 mm, with the pockets as they were (calculated) | `lobe_centre_effect.txt` |
+| Chamber volume, compression ratio | 20.84 cc on both cylinders (was 21.19), on a 0.5 mm grid, good to about 0.3 cc; 11.78:1 (calculated), so between 11.63:1 and 11.94:1 | `results-@VER@/chamber_after.txt` |
+| Valve springs | draft springs drawn at full-lift length: inlet 3.3 mm wire, 18.5 mm mean diameter; exhaust 3.0 and 17.0 | `tools/valvetrain/results.md` |
 
 The limits in the wall checks (2 mm for the rod, 3 mm for the cases) were chosen for the check and are not taken from a standard.
 
@@ -196,9 +196,9 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 7. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
 9. Cover, cam-cap and clutch-spring screws are not drawn; nor are seals, chain guides, tensioners, the clutch release mechanism and selector internals.
-10. Piston: the gap targets (2.0 mm inlet, 2.5 mm exhaust), the 3 mm of metal over the top ring groove and the 2.5 mm round the inlet valve head are rules of thumb (assumed). Crown heat and ring land strength are not worked out. The compression ratio, 11.60:1, stands 0.10 above the 11.5:1 set as the least for this change (assumed), which is less than the measurement's uncertainty.
+10. Piston: the gap targets (2.0 mm inlet, 2.5 mm exhaust) and the 3 mm of metal over the top ring groove are rules of thumb (assumed). Crown heat and ring land strength are not worked out.
 11. Head: 1.31 mm of metal under each inlet bucket bore; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
-12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). The model gears the valve to the rocker at a fixed ratio. No valve spring is designed.
+12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). With the draft springs it reaches 1,096 MPa against 600 to 750 MPa from a teaching source, so it needs a roller or a wider contact (issue #11). The model gears the valve to the rocker at a fixed ratio.
 13. The front exhaust valves stand 0.29 mm further into the chamber than the rear at firing top dead centre. Not re-checked at this version, where both chambers measure the same volume.
 14. The crank as drawn has 72% of the counterweight that would make the shaking force smallest (calculated, `tools/cranktrain/results.md`; it was 31%). The rest needs heavy-metal plugs or a wider crank chamber.
 15. Crank: the fatigue estimate rests on assumed strengths and one mesh. Torsional vibration is not checked.

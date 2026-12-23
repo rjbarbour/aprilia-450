@@ -9,7 +9,7 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: Custom | 15/48 | 7,629 | 26.0%
+- keyword: Custom | 15/48 | 7,629 | 25.9%
   path: tools/budgets/results.md
   type: file
 result: against
@@ -19,4 +19,4 @@ source: |
 status: calculated
 text: |
   About 2% more fuel than the original at the same power and gearing, because its compression is lower. A 15/44 final drive turns that into about 2% less, but would give the original 4% less. Calculated from an uncalibrated cylinder model.
-version: 1798066010-f93a
+version: 1798067135-89fd
