@@ -22,7 +22,6 @@ cases=$(mktemp)
 trap 'rm -f "$cases"' EXIT
 cp tools/cylinder/cases.csv "$cases"
 
-run python3 -m unittest discover -s tools/camlobe/tests
 run python3 -m unittest discover -s tools/bom
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements

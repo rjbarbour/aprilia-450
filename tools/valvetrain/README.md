@@ -4,7 +4,7 @@
 
     python3 tools/valvetrain/valve_springs.py
 
-It needs NumPy, and writes [`results.md`](results.md). Targets and their sources are in [`inputs.json`](inputs.json).
+It needs what `tools/cam/requirements.txt` lists, and writes [`results.md`](results.md). Targets and their sources are in [`inputs.json`](inputs.json).
 
 ## How a spring is chosen
 

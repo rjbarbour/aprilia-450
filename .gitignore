@@ -9,6 +9,4 @@ __pycache__/
 # Regenerated in seconds by tools/cranktrain/bearing_loads.py --histories
 tools/cranktrain/load-histories.npz
 
-# Left behind by installing tools/camlobe
-tools/camlobe/build/
 *.egg-info/

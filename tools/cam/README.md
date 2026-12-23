@@ -2,22 +2,24 @@
 
 `cam_lift.py` works out the lift of a cam on a flat bucket and its first six derivatives against cam angle: velocity, acceleration, jerk, snap, crackle and pop. It does this for the three-arc inlet lobe the model first held and for the candidate curve with clearance ramps that replaced it, and compares them. The inlet lobes in the model are generated from this tool's `candidate-lift.csv` by `model/generators/camlobes.py`.
 
-The cam maths is in the library [`tools/camlobe/`](../camlobe/), which holds nothing particular to this engine. This folder holds the engine's inputs, the comparison and the report.
+The cam maths is in the library [camshaft-profile-designer](https://github.com/rjbarbour/camshaft-profile-designer), which has its own repository and holds nothing particular to this engine. `requirements.txt` pins the version used here. This folder holds the engine's inputs, the comparison and the report.
 
 It is kinematics only. The valve gear is taken as rigid, so it says nothing about spring surge or valve bounce. Nothing here has been built or tested, and the candidate is a draft for discussion, not a profile to grind.
 
 ## Run
 
 ```
+pip install -r tools/cam/requirements.txt matplotlib
 python3 tools/cam/cam_lift.py
 ```
 
-From the repository root, with NumPy and Matplotlib installed.
+From the repository root.
 
 ## Files
 
 | File | What it is |
 |---|---|
+| `requirements.txt` | The cam library, pinned to one commit |
 | `inputs.json` | The candidate's design choices and the assumed figures, each with its evidence status |
 | `results.md` | Written by the script: shape, derivative peaks, and accelerations, spring force and contact stress at three speeds |
 | `cam-lift-derivatives.png` | Written by the script: the seven curves for both lobes |
