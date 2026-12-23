@@ -1,7 +1,7 @@
 active: true
 derived: false
 gap: |
-  A figure for the target, Aprilia's own schedule, and an oil life estimate (#13, #76). Only running an engine can confirm an interval.
+  A figure for the target and an oil life estimate for the custom engine (#13). Only running an engine can confirm an interval.
 header: |
   Service interval
 level: 1.7

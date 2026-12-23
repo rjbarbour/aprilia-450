@@ -13,8 +13,8 @@ references:
   path: docs/decisions.md
   type: file
 result: against
-reviewed: oRdT5YLVOnKP3uz_A2NdddDJ0_--J3161vColdXg2Qs=
-source: https://github.com/rjbarbour/aprilia-450/issues/8
+reviewed: zIDaAQQVhqymlCEgBcV6QrWEtI2eXegU-3DHPMRrqnQ=
+source: docs/decisions.md
 status: calculated
 text: |
   70 mph is about 7,500 to 7,800 rpm in top gear, 83% to 87% of the 9,000 rpm ceiling now in the model. A taller final drive is proposed but not chosen.

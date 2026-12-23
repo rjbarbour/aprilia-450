@@ -10,8 +10,10 @@ links:
 normative: true
 ref: ''
 result: against
-reviewed: hpOnfmBdGdcv9eY8CMweTqAh2LKaYEh1LJqvPhYTtjk=
-source: https://github.com/rjbarbour/aprilia-450/issues/13
+reviewed: O1-yCR_r3Qo6W_7CvI1P35YHI_3vzINAD6LVcjsWYeM=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-7995599443
+  https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-7996373985
 status: calculated
 text: |
   The vent to the gearbox would choke, and the left main bearing is fed 9° to 17° from its heaviest load. Neither has been redrawn.

@@ -2,20 +2,20 @@ active: true
 derived: false
 engine: custom
 header: |
-  Mass growth has no recorded decision
+  Sources in the parts file
 level: 1.16
 links:
-- REQ003: ToNBRUuRWv0qW9OOrlODYaJK0Ex6Xjme1Fzw4jR7Rh8=
+- REQ013: gvzEAxlMGN2glw55Qzxov8W-WBWIZaDA_MLsd-LiYrY=
 normative: true
 ref: ''
 references:
-- keyword: 171 bodies, 36.6 kg
-  path: model/README.md
+- keyword: Bought part with no maker
+  path: data/bom.md
   type: file
-result: against
-reviewed: sazfqHDRdKbvkme2J8HaTJbbEOF2-3uZBIuS44MmsBA=
-source: model/README.md
-status: calculated
+result: partial
+reviewed: PR3JYY-7dib99pQEIGxUfyk-dfpB_we5ZRoaflcqOec=
+source: data/bom.md
+status: assumed
 text: |
-  The model is 36.6 kg against a claimed 32.4 kg for the original (documented), and docs/decisions.md records no decision to accept it. The outline has not been compared.
+  62 of 91 lines are proposed as bought or carried over and 29 as custom. Many bought parts still have no maker's number, and none is confirmed to fit.
 version: 1798042194-40a8

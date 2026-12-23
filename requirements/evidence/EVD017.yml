@@ -1,6 +1,6 @@
 active: true
 derived: false
-engine: custom
+engine: modified original
 header: |
   Sources in the parts file
 level: 1.17
@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: Bought part with no maker
+- keyword: listed as no longer available
   path: data/bom.md
   type: file
 result: partial
-reviewed: XC7EK1w13MI8aStlRQ7B4KH2s3jnppkGRSf9VovF9Hk=
+reviewed: bbufh7ZZrwXr_AOde5WKVk4URknw9eJPzGnT_BiISjs=
 source: data/bom.md
-status: assumed
+status: documented
 text: |
-  62 of 91 lines are proposed as bought or carried over and 29 as custom. Many bought parts still have no maker's number, and none is confirmed to fit.
-version: 1798042194-40a8
+  50 of 55 lines are standard or off the shelf. Some of the parts it needs, such as the cam chain, are listed as no longer available.
+version: ''

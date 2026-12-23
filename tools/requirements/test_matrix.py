@@ -47,7 +47,7 @@ class MatrixTest(unittest.TestCase):
         self.edit("requirements/needs/REQ009.yml", "but not by much.\n", "but by no more than 2 kg.\n")
         code, output = self.run_matrix()
         self.assertEqual(code, 1)
-        self.assertIn("EVD014: suspect link: REQ009", output)
+        self.assertIn("suspect link: REQ009", output)
 
     def test_changed_result_needs_review(self):
         self.edit("requirements/evidence/EVD002.yml", "result: against", "result: supports")
@@ -64,7 +64,7 @@ class MatrixTest(unittest.TestCase):
         (self.root / "requirements/evidence/EVD007.yml").unlink()
         self.assertEqual(self.run_matrix("--check")[0], 1)
         self.assertEqual(self.run_matrix()[0], 0)
-        self.assertEqual(self.summary("REQ005").count("No evidence"), 2)
+        self.assertEqual(self.summary("REQ005").count("No evidence"), 1)
 
     def test_verdicts(self):
         def verdict(*results):

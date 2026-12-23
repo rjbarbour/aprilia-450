@@ -5,18 +5,21 @@ header: |
   Mass as drawn
 level: 1.14
 links:
+- REQ003: ToNBRUuRWv0qW9OOrlODYaJK0Ex6Xjme1Fzw4jR7Rh8=
 - REQ009: 7QA4iMhXbtOSpk21fvPMAbHPcFlw-8Qh_MdSD8-YgyI=
 - REQ011: L6ErC8SrB-jslfvZERLSANl0XMuLRZGOT352qOLKgxM=
 normative: true
 ref: ''
 references:
-- keyword: 171 bodies, 36.6 kg
+- keyword: 171 bodies, 36.79 kg
   path: model/README.md
   type: file
 result: unclear
-reviewed: Z31wJ0zCfb7eSLU2fVx8ugm8-W0IZsIKrdpevijuFmw=
-source: model/README.md
+reviewed: ZPwEVSl_Alf_LysnnKpToP30wsPXdsI3nGooolZh9DU=
+source: |
+  model/README.md
+  https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105
 status: calculated
 text: |
-  36.6 kg from the model's volumes and assumed densities, against a claimed 32.4 kg for the original (documented): 13% more. No limit is set, so it cannot be judged.
-version: 1798042194-40a8
+  36.8 kg from the model's volumes and assumed densities, 14% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. The outline has not been compared.
+version: 1798043944-db66

@@ -1,21 +1,18 @@
 active: true
 derived: false
-engine: custom
+engine: modified original
 header: |
-  Case wall thickness
+  Engine speed at 70 mph with a taller final drive
 level: '1.20'
 links:
-- REQ015: JspPCWkmkUC2uKWg4Tcdt0SrdOmkqKDX2KaIP2Dxfxg=
+- REQ004: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
 normative: true
 ref: ''
-references:
-- keyword: Thinnest case wall
-  path: model/README.md
-  type: file
-result: against
-reviewed: Zwbg4vH7WYKU9Gh7OnwGDF97B3cfzNoj62IjE5ZmNos=
-source: model/README.md
-status: measured
+result: partial
+reviewed: fqeaqWbqr3IVRj_hGTYn6SmO-tmehUipMk5XllqYGQI=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/75#issuecomment-8007873392
+status: calculated
 text: |
-  The thinnest case walls are 2.0 mm, below the 3 mm chosen for the check. No foundry or machinist has seen the design.
-version: 1798042194-40a8
+  A 15/44 final drive gives about 7,000 rpm at 70 mph, 70% of the draft 10,000 rpm limiter. Whether that sprocket fits the RXV hub is not known.
+version: ''

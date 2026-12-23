@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Added flywheel weight
+level: 1.21
+links:
+- REQ005: yGIw1jUdwUa1gpNcfL5jtJUMxweIlzChkkxJrZcuqQk=
+normative: true
+ref: ''
+result: unclear
+reviewed: 1DXL_LNoHbzaAT7vdghBgP8RP_QPxXFhQ2c3ikZ4Gsw=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/77#issuecomment-8007874108
+status: calculated
+text: |
+  A weight of up to 250 g would allow about 1,765 rpm for the same idle steadiness. The crank taper may not carry the extra torque: its size, angle and friction are assumed.
+version: ''

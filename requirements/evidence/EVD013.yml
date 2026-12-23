@@ -9,11 +9,11 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: Seating velocity is the bucket
+- keyword: 2,993 m/s² | 214 N | 0.32 m/s
   path: tools/cam/results.md
   type: file
 result: partial
-reviewed: DZtCxwXt1sSHVuhu1ZFnltNRddCXQGEhMEYTCjgiqfw=
+reviewed: CWE1M2WFgLekX_yy9jOESUmcscLMX9JcOEObTEo2V1k=
 source: tools/cam/results.md
 status: calculated
 text: |

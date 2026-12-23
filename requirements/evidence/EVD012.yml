@@ -8,11 +8,14 @@ links:
 - REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
 normative: true
 ref: ''
+references:
+- keyword: lowest 0.99 left, 1.09 right
+  path: model/README.md
+  type: file
 result: against
-reviewed: Y2I37jBtONZGCsbcqhx6dIWe-v1zItjHxlCn405Ctng=
-source: |
-  https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8000645260
+reviewed: _VACasOZrRzmsb0cSf_YlBy0zTw_E-zRPKN4oxJvEtU=
+source: model/README.md
 status: calculated
 text: |
-  With the second bearing wall, bearing tilt falls from 45 to 6 µm and most of the wall passes. The notch ends read 0.99 to 1.25 against an assumed target of 1.5. The change is in pull request 71, not yet in model/.
+  The second bearing wall cuts the largest bearing tilt from 45 to 5 µm, and most of the wall passes the fatigue target. The lowest points, at the notch ends, read 0.99 left and 1.09 right against 1.5 (assumed).
 version: 1798043944-db66

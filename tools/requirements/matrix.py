@@ -128,12 +128,12 @@ def render(needs, evidence, snapshot):
                 str(item.uid), text(item, "engine").capitalize(),
                 f"**{cell(item.header)}.** {cell(item.text)}{note}",
                 RESULTS[text(item, "result")].capitalize(), text(item, "status").capitalize(),
-                link(text(item, "source"))]) + " |")
+                ", ".join(map(link, text(item, "source").split()))]) + " |")
         if found:
             lines.append("")
         lines.append(f"**Still needed:** {cell(text(need, 'gap'))}")
-    lines += ["", f"The model in `model/` is version `{snapshot}`. Evidence taken on another version "
-              "says so, and may not describe this one.", ""]
+    lines += ["", f"`model/README.md` gives the model as version `{snapshot}`, with any exceptions. Evidence "
+              "taken on another version says so, and may not describe what is there now.", ""]
     return "\n".join(lines)
 
 
