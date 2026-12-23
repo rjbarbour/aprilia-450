@@ -63,6 +63,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Source material and where it lives | [`MANIFEST.md`](MANIFEST.md) | Tier 3 manifest | Canonical |
 | Facts about the original engine | [`docs/reference/engine-reference-data.md`](docs/reference/engine-reference-data.md) | Reference | Canonical, derived from the sources in the manifest |
 | Decisions and what would reverse them | [`docs/decisions.md`](docs/decisions.md) | Decision log | Canonical |
+| What each engine is designed to do, and the figures it is designed from | [`docs/design-basis.md`](docs/design-basis.md) | Reference, draft | Canonical for loads, duty and working limits; the owner chooses between the engines |
 | How the design is reviewed and what counts as justification | [`docs/design-review-method.md`](docs/design-review-method.md) | Method | Canonical for the third-pass design review; tasks in issue #56 |
 | CAD model source, generators and checks | [`model/`](model/) | Snapshot of the 3D Builds design | Supporting; the design is the working copy until issue #34 decides |
 | Parts for both engine options, their sources and prices | [`data/parts.csv`](data/README.md) | Parts file; [`data/bom.md`](data/bom.md) is written from it and the model | Canonical for part sources; the model holds quantity, material and process of drawn parts |
@@ -73,6 +74,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | What evidence there is for each requirement, and what has none | [`requirements/matrix.md`](requirements/matrix.md) | Table written from the records beside it | Supporting; [`INTENT.md`](INTENT.md) holds the requirements, issues and results files hold the findings |
 | Check of the model against the agreed frame mounts, shafts and ports | [`tools/interface/`](tools/interface/) | Script | Supporting; the reference data holds the agreed figures |
 | Sums for the modified original engine: rev limit, piston, springs, gearing, flywheel, oil | [`tools/modified/`](tools/modified/) | Script | Supporting; decision D-15 holds the choices |
+| Reference ride: engine speed, heat and gearbox bearing life | [`tools/duty/`](tools/duty/) | Script | Supporting; the design basis quotes it |
 | Library and command line for designing a cam lobe, for any engine | [`tools/camlobe/`](tools/camlobe/) | Library | Supporting; this engine's cam inputs are in `tools/cam/` |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 

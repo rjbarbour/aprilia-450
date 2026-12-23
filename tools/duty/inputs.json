@@ -1,0 +1,65 @@
+{
+  "_note": "Inputs to duty.py: the reference ride, the road load, the heat split and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. The gear teeth and tyre are read from tools/modified/inputs.json and the engines from tools/cylinder/inputs.json, and are not repeated here.",
+  "road": {
+    "mass": {"value": 205, "unit": "kg, motorcycle with rider", "status": "assumed, issue #8"},
+    "drag_area": {"value": 0.6, "unit": "m2, drag coefficient times frontal area", "status": "assumed, issue #8"},
+    "rolling": {"value": 0.02, "unit": "ratio to weight, on tarmac", "status": "assumed, issue #8"},
+    "efficiency": {"value": 0.90, "unit": "ratio, crank to rear tyre", "status": "assumed, issue #8"},
+    "air_density": {"value": 1.2, "unit": "kg/m3", "status": "recalled, at about 20 C"}
+  },
+  "states": {
+    "value": [
+      {"name": "Dual carriageway, 70 mph", "share": 0.22, "kmh": 112.7, "gear": 5, "rolling": 0.02, "climb": 0.0},
+      {"name": "Overtaking, full throttle", "share": 0.03, "kmh": 100.0, "gear": 4, "full": true},
+      {"name": "Lane, firm and level", "share": 0.40, "kmh": 25.0, "gear": 2, "rolling": 0.05, "climb": 0.0},
+      {"name": "Lane, soft climb", "share": 0.25, "kmh": 17.0, "gear": 1, "rolling": 0.08, "climb": 0.10},
+      {"name": "Standing at idle", "share": 0.10, "kmh": 0.0, "gear": 0}
+    ],
+    "unit": "share of running time; speed; gear; rolling resistance as a ratio to weight; climb as a ratio",
+    "status": "assumed: no ride of the owner's has been logged. Chosen to match the use in INTENT.md and the 40 km/h average that tools/modified assumes"
+  },
+  "builds": {
+    "value": [
+      {"name": "Original", "engine": "original_rxv", "sprockets": [15, 48], "limit_from": "limiter_now"},
+      {"name": "Modified original", "engine": "original_rxv", "ratio_from": "new_ratio", "sprockets": [15, 44], "limit_from": "limiter_new"},
+      {"name": "Custom", "engine": "custom", "sprockets": [15, 44], "limit": 9000},
+      {"name": "Custom, standard gearing", "engine": "custom", "sprockets": [15, 48], "limit": 9000}
+    ],
+    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json; front and rear sprocket teeth",
+    "status": "original as documented; modified original as chosen in D-15; the custom engine's 9,000 rpm is the model's draft ceiling and its final drive is not decided, so both are run"
+  },
+  "part_load_mixture": {"value": 1.0, "unit": "equivalence ratio below full throttle", "status": "assumed: a warm engine with an exhaust oxygen sensor; an engine mapped rich uses more"},
+  "petrol_density": {"value": 0.745, "unit": "kg/l", "status": "recalled"},
+  "service_hours": {"value": 25, "unit": "h", "status": "chosen in D-15 as the first oil interval"},
+  "idle_rpm": {"from": "tools/modified/inputs.json", "group": "flywheel", "key": "idle_now"},
+  "heat": {
+    "piston_to_oil": {"value": 0.20, "unit": "share of the heat to the cylinder walls", "status": "assumed, issue #13; range there 0.15 to 0.25"},
+    "exhaust_port": {"value": 0.08, "unit": "share of the energy left in the exhaust that enters the coolant", "status": "assumed, issue #13; range there 0.05 to 0.12"},
+    "friction_to_oil": {"value": 0.60, "unit": "share of friction work", "status": "assumed, issue #13; range there 0.50 to 0.70"}
+  },
+  "coolant": {
+    "specific_heat": {"value": 3.67, "unit": "kJ/(kg K)", "status": "documented: 0.877 kcal/(kg K) between 80 and 90 C for a 50% mixture by weight, engineeringtoolbox.com/ethylene-glycol-d_146.html"},
+    "density": {"value": 1.04, "unit": "kg/l", "status": "documented, same page"},
+    "volume": {"value": 1.1, "unit": "l", "status": "documented: SXV 450-550 handbook 2008, apriliasuperstore.com/pdf/179062; taken for the RXV (inferred)"},
+    "warm_metal": {"value": 12.0, "unit": "kg of aluminium that warms with the coolant", "status": "assumed: about the heads, barrels and the upper cases"},
+    "metal_heat": {"value": 0.96, "unit": "kJ/(kg K)", "status": "recalled, cast aluminium"},
+    "hot": {"value": 100, "unit": "C, coolant at the engine outlet", "status": "assumed limit for steady running"},
+    "air": {"value": 35, "unit": "C, hot day", "status": "assumed"},
+    "rise": {"value": 8, "unit": "K across the engine", "status": "assumed, as on issue #13"},
+    "surplus": {"value": 0.5, "unit": "share of the heat the radiators fail to shed", "status": "assumed, to show how fast the coolant warms"}
+  },
+  "gearbox": {
+    "teeth": {"value": [[12, 31], [13, 25], [15, 23], [19, 24], [21, 22]], "status": "documented, reference data section 3, RXV"},
+    "centres": {"value": 53.75, "unit": "mm between the gearbox shafts", "status": "calculated on issue #17 for module 2.5, which is inferred"},
+    "primary_centres": {"value": 98.4, "unit": "mm, crank to mainshaft", "status": "calculated from positions measured on photographs and the scan, issue #17"},
+    "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},
+    "chain_pitch": {"value": 15.875, "unit": "mm, 520 chain", "status": "recalled"},
+    "gear_planes": {"value": [30, 16, 2, -12, -26], "unit": "mm from the centre plane, first to fifth", "status": "as drawn in the custom model, model/source/gearbox.asm.txt; not the original's order along the shaft"},
+    "out_bearings": {"value": [70, -40], "unit": "mm, left and right middle planes", "status": "as drawn in the custom model; stands in for the original"},
+    "main_bearings": {"value": [52, -40], "unit": "mm, left and right middle planes", "status": "as drawn in the custom model; stands in for the original"},
+    "sprocket_plane": {"value": 97, "unit": "mm", "status": "assumed: placeholder in model/source/output_sprocket.part.txt"},
+    "primary_plane": {"value": -84, "unit": "mm", "status": "as drawn in the custom model, model/source/clutch_basket.part.txt"},
+    "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
+    "shock": {"value": 1.5, "unit": "ratio on every load", "status": "assumed: firing pulses, chain snatch and landings"}
+  }
+}
