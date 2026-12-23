@@ -200,6 +200,13 @@ def supply(row):
     return ": ".join(t for t in (where, said) if t)
 
 
+def note(row):
+    """The note, with its page where no supplier link already carries it."""
+    if row["reference"] and not row["supplier"]:
+        return f"{row['note']}. [Referenced page]({row['reference']}), read {row['checked']}"
+    return row["note"]
+
+
 def write(rows, facts, count, lines):
     custom = [r for r in rows if r["option"] == "custom"]
     modified = [r for r in rows if r["option"] == "modified"]
@@ -228,21 +235,21 @@ def write(rows, facts, count, lines):
             fact = facts[row["model_file"]]
             for text, quantity in sorted(lines[row["id"]].items()):
                 body.append([row["name"], quantity, text, fact["material"], fact["process"],
-                             SOURCES[row["source"]], row["maker_number"], row["note"]])
+                             SOURCES[row["source"]], row["maker_number"], note(row)])
         out += ["", f"### {group}", ""] + table(
             ["Part", "Qty", "Description to order by", "Material", "Process in the model", "Source",
              "Maker's number", "Note"], body)
     out += ["", "## Custom engine: parts not drawn", ""] + table(
         ["Part", "Group", "Qty", "Quantity is", "Source", "Maker's number", "Note"],
         [[r["name"], r["group"], r["quantity"] or "?", r["quantity_status"], SOURCES[r["source"]],
-          r["maker_number"], r["note"]] for r in undrawn])
+          r["maker_number"], note(r)] for r in undrawn])
     out += ["", "## Modified original", "",
             "Only parts that are expected to be changed, renewed or measured are listed."]
     for group in dict.fromkeys(r["group"] for r in modified):
         out += ["", f"### {group}", ""] + table(
             ["Part", "Qty", "Quantity is", "Action", "Source", "Maker's number", "Supply", "Note"],
             [[r["name"], r["quantity"] or "?", r["quantity_status"], r["action"], SOURCES[r["source"]],
-              r["maker_number"], supply(r), r["note"]] for r in modified if r["group"] == group])
+              r["maker_number"], supply(r), note(r)] for r in modified if r["group"] == group])
 
     def names(chosen):
         return "; ".join(r["name"] for r in chosen) or "none"
