@@ -48,8 +48,9 @@ def model_values():
     width = float(re.search(r"inlet_lobe_a = extrude\(in_a_plan, ([\d.]+)\)", cam).group(1))
     bucket = (SOURCE / "bucket.part.txt").read_text()
     bucket_r = float(re.search(r"polygon\(\[\[0, top\], \[([\d.]+), top\]", bucket).group(1))
+    ceiling = float(re.search(r"param rev_limit: \w+ = ([\d.]+)", (SOURCE / "crank.part.txt").read_text()).group(1))
     return dict(base_radius=base, flank_radius=flank_r, nose_radius=nose_r, lift=nose_centre + nose_r - base,
-                lobe_width=width, bucket_diameter=2 * bucket_r)
+                lobe_width=width, bucket_diameter=2 * bucket_r, speed_model_ceiling_rpm=ceiling)
 
 
 # ---------------------------------------------------------------- three-arc lobe
@@ -185,7 +186,8 @@ def main():
         off, rho = limits(th, f, v["base_radius"])
         rows.append(dict(name=name, th=th, f=f, offset=off, rho=rho,
                          dur_ref=duration_at(th, f[0], v["reference_lift"]) / deg,
-                         dur_seat=duration_at(th, f[0], 1e-4) / deg,
+                         dur_open=duration_at(th, f[0], v["inlet_clearance_mm"]) / deg,
+                         dur_cam=duration_at(th, f[0], 1e-4) / deg,
                          a_pos=f[2].max(), a_neg=f[2].min(),
                          peaks=[np.abs(f[k]).max() for k in range(7)]))
 
@@ -200,7 +202,8 @@ def main():
     a, c = rows
     L.append(f"| Lift | {v['lift']:.2f} mm | {c['f'][0].max():.2f} mm, of which the ramp is {c['f'][0][np.searchsorted(c['th'], c['th'][0] + p['ramp_blend'] + p['ramp_hold'])]:.2f} mm |")
     L.append(f"| Open period at {v['reference_lift']:g} mm lift | {a['dur_ref']:.1f}° | {c['dur_ref']:.1f}° |")
-    L.append(f"| Open period seat to seat | {a['dur_seat']:.1f}° | {c['dur_seat']:.1f}°, ramps included |")
+    L.append(f"| Valve open, seat to seat (lift above the {v['inlet_clearance_mm']:g} mm clearance) | {a['dur_open']:.1f}° | {c['dur_open']:.1f}° |")
+    L.append(f"| Cam off its base circle | {a['dur_cam']:.1f}° | {c['dur_cam']:.1f}°, ramps included |")
     L.append(f"| Contact point's travel from the bucket centre | {a['offset']:.2f} mm | {c['offset']:.2f} mm |")
     L.append(f"| Bucket radius | {v['bucket_diameter'] / 2:.2f} mm | {v['bucket_diameter'] / 2:.2f} mm |")
     L.append(f"| Lobe's least radius of curvature | {a['rho']:.2f} mm | {c['rho']:.2f} mm |")
@@ -217,23 +220,30 @@ def main():
         L.append(f"| {NAMES[k]} | {unit} | {ta} | {c['peaks'][k] * deg ** k:.3g} |")
     L.append("\n## At speed\n")
     m = v["moving_mass_kg"]
+    speeds = [(int(v["speed_model_ceiling_rpm"]), "the model's ceiling, read from `model/source/crank.part.txt`"),
+              (int(v["speed_discussed_rpm"]), "assumed: a limit under discussion on issue #8"),
+              (int(v["speed_standard_limiter_rpm"]), "documented: the standard RXV 450 limiter")]
+    L.append("Speeds: " + "; ".join(f"{r:,} rpm ({why})" for r, why in speeds) + ".\n")
     L.append(f"Moving mass {m * 1000:.0f} g and spring margin {v['spring_margin']:.2f} are assumed. "
-             "The spring force is what holds the bucket on the cam over the nose: mass times the peak deceleration, times the margin. "
-             f"Contact stress is for a steel lobe {v['lobe_width']:g} mm wide on a steel bucket at that force, on the nose's radius of curvature.\n")
-    L.append("| Crank rpm | Curve | Peak opening acceleration | Peak deceleration | Spring force at the nose | Seating velocity | Nose contact stress |\n|---|---|---|---|---|---|---|")
-    for rpm in v["speeds_rpm"]:
+             "The spring force is what holds the bucket on the cam over the nose at that speed: mass times the peak deceleration, times the margin. "
+             f"Contact stress is for a steel lobe {v['lobe_width']:g} mm wide on a steel bucket, on the nose's radius of curvature. "
+             "At speed the contact force over the nose is the spring force less the inertia force, so it is small; "
+             "at idle there is no inertia relief and the whole spring force bears on the nose, which is the worse case for a spring sized for that speed.\n")
+    L.append("| Crank rpm | Curve | Peak opening acceleration | Peak deceleration | Spring force at the nose | Seating velocity | Nose contact stress at that speed | Nose contact stress at idle, same spring |\n|---|---|---|---|---|---|---|---|")
+    for rpm, _ in speeds:
         w = rpm / 2 * 2 * math.pi / 60
         for r in rows:
             th, f = r["th"], r["f"]
             force = m * abs(r["a_neg"]) / 1000 * w * w * v["spring_margin"]
             seat = abs(f[1][np.argmax(f[0] >= v["inlet_clearance_mm"])])      # velocity where the clearance is taken up
             rho_nose = (v["base_radius"] + f[0] + f[2])[np.argmax(f[0])]
+            net = force - m * abs(r["a_neg"]) / 1000 * w * w           # contact force over the nose at speed
             L.append(f"| {rpm:,} | {r['name']} | {r['a_pos'] / 1000 * w * w:,.0f} m/s² | {abs(r['a_neg']) / 1000 * w * w:,.0f} m/s² | "
-                     f"{force:,.0f} N | {seat / 1000 * w:.2f} m/s | {hertz_line(force, rho_nose, v['lobe_width']):,.0f} MPa |")
+                     f"{force:,.0f} N | {seat / 1000 * w:.2f} m/s | {hertz_line(net, rho_nose, v['lobe_width']):,.0f} MPa | {hertz_line(force, rho_nose, v['lobe_width']):,.0f} MPa |")
     L.append(f"\nSeating velocity is the bucket's velocity at the lift where the valve clearance of {v['inlet_clearance_mm']:g} mm is taken up. "
              "On the three-arc lobe that point is on the flank; on the candidate it is on the ramp.\n")
     L.append("| Crank rpm | Curve | Inertia force on the cam at peak opening acceleration |\n|---|---|---|")
-    for rpm in v["speeds_rpm"]:
+    for rpm, _ in speeds:
         w = rpm / 2 * 2 * math.pi / 60
         for r in rows:
             L.append(f"| {rpm:,} | {r['name']} | {m * r['a_pos'] / 1000 * w * w:,.0f} N |")

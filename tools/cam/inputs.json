@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs to cam_lift.py that are not taken from the model source. The lobe's base, flank and nose radii, its width and the bucket radius are read from model/source/camshaft.part.txt and bucket.part.txt. Each entry carries its evidence status.",
+  "_note": "Inputs to cam_lift.py that are not taken from the model source. The lobe's base, flank and nose radii, its width, the bucket radius and the model's rev ceiling are read from model/source/ (camshaft.part.txt, bucket.part.txt, crank.part.txt). Each entry carries its evidence status.",
   "reference_lift": {
     "value": 1.0,
     "unit": "mm",
@@ -60,20 +60,22 @@
     "status": "assumed",
     "note": "Spring force over the force that just holds the bucket on the cam."
   },
-  "speeds_rpm": {
-    "value": [
-      9000,
-      10500,
-      11500
-    ],
-    "unit": "crank rpm",
-    "status": "chosen",
-    "note": "The model's present ceiling, the limit under discussion on issue #8, and the standard RXV 450 limiter (documented, service manual)."
-  },
   "inlet_clearance_mm": {
     "value": 0.1,
     "unit": "mm",
     "status": "documented",
     "note": "Middle of the service manual's inlet valve clearance, 0.07 to 0.12 mm."
+  },
+  "speed_discussed_rpm": {
+    "value": 10500,
+    "unit": "crank rpm",
+    "status": "assumed",
+    "note": "A rev limit under discussion on issue #8; not adopted."
+  },
+  "speed_standard_limiter_rpm": {
+    "value": 11500,
+    "unit": "crank rpm",
+    "status": "documented",
+    "note": "Standard RXV 450 limiter, engine service manual (running-in note); docs/reference/engine-reference-data.md."
   }
 }

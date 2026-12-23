@@ -8,7 +8,8 @@ Written by `tools/cam/cam_lift.py` from `tools/cam/inputs.json`. Angles are cam 
 |---|---|---|
 | Lift | 7.50 mm | 7.50 mm, of which the ramp is 0.18 mm |
 | Open period at 1 mm lift | 106.0° | 114.0° |
-| Open period seat to seat | 139.7° | 175.7°, ramps included |
+| Valve open, seat to seat (lift above the 0.1 mm clearance) | 129.3° | 153.6° |
+| Cam off its base circle | 139.7° | 175.7°, ramps included |
 | Contact point's travel from the bucket centre | 11.88 mm | 11.98 mm |
 | Bucket radius | 12.98 mm | 12.98 mm |
 | Lobe's least radius of curvature | 2.50 mm | 3.19 mm |
@@ -31,16 +32,18 @@ Peak magnitude of each, per cam degree. On the three-arc lobe the acceleration s
 
 ## At speed
 
-Moving mass 55 g and spring margin 1.30 are assumed. The spring force is what holds the bucket on the cam over the nose: mass times the peak deceleration, times the margin. Contact stress is for a steel lobe 12 mm wide on a steel bucket at that force, on the nose's radius of curvature.
+Speeds: 9,000 rpm (the model's ceiling, read from `model/source/crank.part.txt`); 10,500 rpm (assumed: a limit under discussion on issue #8); 11,500 rpm (documented: the standard RXV 450 limiter).
 
-| Crank rpm | Curve | Peak opening acceleration | Peak deceleration | Spring force at the nose | Seating velocity | Nose contact stress |
-|---|---|---|---|---|---|---|
-| 9,000 | Three-arc lobe (model) | 5,078 m/s² | 4,219 m/s² | 302 N | 1.01 m/s | 607 MPa |
-| 9,000 | Candidate | 11,943 m/s² | 2,993 m/s² | 214 N | 0.32 m/s | 285 MPa |
-| 10,500 | Three-arc lobe (model) | 6,912 m/s² | 5,743 m/s² | 411 N | 1.17 m/s | 708 MPa |
-| 10,500 | Candidate | 16,256 m/s² | 4,074 m/s² | 291 N | 0.38 m/s | 333 MPa |
-| 11,500 | Three-arc lobe (model) | 8,291 m/s² | 6,889 m/s² | 493 N | 1.29 m/s | 775 MPa |
-| 11,500 | Candidate | 19,500 m/s² | 4,886 m/s² | 349 N | 0.41 m/s | 364 MPa |
+Moving mass 55 g and spring margin 1.30 are assumed. The spring force is what holds the bucket on the cam over the nose at that speed: mass times the peak deceleration, times the margin. Contact stress is for a steel lobe 12 mm wide on a steel bucket, on the nose's radius of curvature. At speed the contact force over the nose is the spring force less the inertia force, so it is small; at idle there is no inertia relief and the whole spring force bears on the nose, which is the worse case for a spring sized for that speed.
+
+| Crank rpm | Curve | Peak opening acceleration | Peak deceleration | Spring force at the nose | Seating velocity | Nose contact stress at that speed | Nose contact stress at idle, same spring |
+|---|---|---|---|---|---|---|---|
+| 9,000 | Three-arc lobe (model) | 5,078 m/s² | 4,219 m/s² | 302 N | 1.01 m/s | 291 MPa | 607 MPa |
+| 9,000 | Candidate | 11,943 m/s² | 2,993 m/s² | 214 N | 0.32 m/s | 137 MPa | 285 MPa |
+| 10,500 | Three-arc lobe (model) | 6,912 m/s² | 5,743 m/s² | 411 N | 1.17 m/s | 340 MPa | 708 MPa |
+| 10,500 | Candidate | 16,256 m/s² | 4,074 m/s² | 291 N | 0.38 m/s | 160 MPa | 333 MPa |
+| 11,500 | Three-arc lobe (model) | 8,291 m/s² | 6,889 m/s² | 493 N | 1.29 m/s | 372 MPa | 775 MPa |
+| 11,500 | Candidate | 19,500 m/s² | 4,886 m/s² | 349 N | 0.41 m/s | 175 MPa | 364 MPa |
 
 Seating velocity is the bucket's velocity at the lift where the valve clearance of 0.1 mm is taken up. On the three-arc lobe that point is on the flank; on the candidate it is on the ramp.
 
