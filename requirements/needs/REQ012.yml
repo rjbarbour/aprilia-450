@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  Fuel use at 70 mph for each engine at the same power, from the cylinder model.
+header: |
+  Efficiency at cruising speed
+level: 1.12
+links: []
+normative: true
+ref: ''
+references:
+- keyword: Somewhat better efficiency at cruising speed than the original.
+  path: INTENT.md
+  type: file
+reviewed: HO8fHs7kwEZsfU6nrpJamyIG3mbiafhilREjTJH9Nas=
+text: |
+  Somewhat better efficiency at cruising speed than the original.

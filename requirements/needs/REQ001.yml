@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  Tape checks of the mounts on the RXV 450 (#2), and the custom engine reshaped where it overlaps the frame and tyre (#60).
+header: |
+  Fits the frame
+level: 1.1
+links: []
+normative: true
+ref: ''
+references:
+- keyword: The engine bolts into the standard frame in place of the original
+  path: INTENT.md
+  type: file
+reviewed: CvdOJ844VYBfqV70St9pJYrUlkJJOTECNvoM55GGTeY=
+text: |
+  The engine bolts into the standard frame in place of the original

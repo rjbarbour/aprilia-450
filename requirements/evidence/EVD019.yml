@@ -1,0 +1,22 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Gearbox shaft spacing
+level: 1.19
+links:
+- REQ014: u3dHIA_l0YzhNRCqIl2_w7WIRi8qoyvWefX5ugqjFMw=
+normative: true
+ref: ''
+references:
+- keyword: let main_z = 14.24
+  path: model/source/gearbox.asm.txt
+  type: file
+result: against
+reviewed: mQy6DaGoR4XHm7QFLm46veJExv9AeWKSmFZpxqvUPpA=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483
+status: calculated
+text: |
+  The mainshaft is drawn 56.3 mm from the output shaft. The original gears need 53.75 mm (module inferred), and a photograph gives 53.6 mm.
+version: ''

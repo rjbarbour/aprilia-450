@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  A target figure for rebuild life, oil film calculations for the rod and main bearings, a crank stress test (#12), and fatigue data for the casting (#14).
+header: |
+  Longer life
+level: 1.8
+links: []
+normative: true
+ref: ''
+references:
+- keyword: in exchange for longer life
+  path: INTENT.md
+  type: file
+reviewed: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
+text: |
+  in exchange for longer life

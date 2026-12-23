@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Mounts, shafts and port faces against the engine scan
+level: 1.1
+links:
+- REQ001: CvdOJ844VYBfqV70St9pJYrUlkJJOTECNvoM55GGTeY=
+- REQ002: ctrPeEFTs3YwRVrJ2dTCOVA954uUEYlXfSHczpUSjG8=
+normative: true
+ref: ''
+references:
+- path: tools/interface/check_interface.py
+  type: file
+result: partial
+reviewed: waOkXTwAgu5Tk97FzMcKTtvdd8JbSlSTtqSx6mOCdVk=
+source: tools/interface/README.md
+status: calculated
+text: |
+  All 50 figures agree with the agreed interface within 0.5 mm. That interface was measured on an SXV 550 scan and is not confirmed on an RXV 450. Coolant and oil unions are not compared.
+version: 1798042194-40a8

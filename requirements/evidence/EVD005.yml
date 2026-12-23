@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: modified original
+header: |
+  Power at 70 mph
+level: 1.5
+links:
+- REQ004: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
+normative: true
+ref: ''
+references:
+- keyword: Original 45.2, RXV timing
+  path: tools/cylinder/results.md
+  type: file
+result: partial
+reviewed: Dz3W5NS3VakjhQw9xHREkE4DhsQeJo3bDic8qnjUcak=
+source: tools/cylinder/results.md
+status: calculated
+text: |
+  Full throttle gives 33 to 49 hp at 7,600 rpm, against about 18 hp needed to hold 70 mph. The upper figure is set to match a claimed power, not a measurement.
+version: ''

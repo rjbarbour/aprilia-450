@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Crank chamber vent and main bearing oil feed
+level: 1.9
+links:
+- REQ006: E0yKK25oR0KO-SdbLIGTa3MtrK7Uvse1BswCbYzn76Q=
+- REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
+normative: true
+ref: ''
+result: against
+reviewed: hpOnfmBdGdcv9eY8CMweTqAh2LKaYEh1LJqvPhYTtjk=
+source: https://github.com/rjbarbour/aprilia-450/issues/13
+status: calculated
+text: |
+  The vent to the gearbox would choke, and the left main bearing is fed 9° to 17° from its heaviest load. Neither has been redrawn.
+version: ''

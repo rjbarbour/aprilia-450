@@ -1,0 +1,19 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Crank balance
+level: 1.11
+links:
+- REQ006: E0yKK25oR0KO-SdbLIGTa3MtrK7Uvse1BswCbYzn76Q=
+- REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
+normative: true
+ref: ''
+result: against
+reviewed: TnynjQk3BaiAIAvM_BPtzGhCREuyIBP6z86LUbN0wiI=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/12#issuecomment-7997607639
+status: calculated
+text: |
+  The crank as drawn has 31% of the best counterweight, and shakes with 21.2 kN at 9,000 rpm against 4.2 kN at best. Options are on the issue, waiting for a choice.
+version: 1798033873-c4ae

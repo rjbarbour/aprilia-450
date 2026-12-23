@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Sources in the parts file
+level: 1.17
+links:
+- REQ013: gvzEAxlMGN2glw55Qzxov8W-WBWIZaDA_MLsd-LiYrY=
+normative: true
+ref: ''
+references:
+- keyword: Bought part with no maker
+  path: data/bom.md
+  type: file
+result: partial
+reviewed: XC7EK1w13MI8aStlRQ7B4KH2s3jnppkGRSf9VovF9Hk=
+source: data/bom.md
+status: assumed
+text: |
+  62 of 91 lines are proposed as bought or carried over and 29 as custom. Many bought parts still have no maker's number, and none is confirmed to fit.
+version: 1798042194-40a8

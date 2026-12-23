@@ -1,0 +1,17 @@
+active: true
+derived: false
+gap: |
+  A calculation of speed variation at idle and low speed, with the flywheel chosen (#12, #77), and of the effect of valve overlap (#11).
+header: |
+  Well behaved at low speed and idle
+level: 1.5
+links: []
+normative: true
+ref: ''
+references:
+- keyword: is well behaved at low speed and at idle once on the lanes.
+  path: INTENT.md
+  type: file
+reviewed: yGIw1jUdwUa1gpNcfL5jtJUMxweIlzChkkxJrZcuqQk=
+text: |
+  is well behaved at low speed and at idle once on the lanes.

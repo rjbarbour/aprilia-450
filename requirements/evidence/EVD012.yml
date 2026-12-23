@@ -1,0 +1,18 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Main bearing walls
+level: 1.12
+links:
+- REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
+normative: true
+ref: ''
+result: against
+reviewed: Y2I37jBtONZGCsbcqhx6dIWe-v1zItjHxlCn405Ctng=
+source: |
+  https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8000645260
+status: calculated
+text: |
+  With the second bearing wall, bearing tilt falls from 45 to 6 µm and most of the wall passes. The notch ends read 0.99 to 1.25 against an assumed target of 1.5. The change is in pull request 71, not yet in model/.
+version: 1798043944-db66

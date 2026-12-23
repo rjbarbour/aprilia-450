@@ -1,0 +1,18 @@
+active: true
+derived: false
+gap: |
+  Positions of the coolant and oil unions on the original, which are not in the reference data, and the chain line (#2).
+header: |
+  Connects to the rest of the bike
+level: 1.2
+links: []
+normative: true
+ref: ''
+references:
+- keyword: connects to the original intake, exhaust, cooling, oil and final-drive
+    positions
+  path: INTENT.md
+  type: file
+reviewed: ctrPeEFTs3YwRVrJ2dTCOVA954uUEYlXfSHczpUSjG8=
+text: |
+  connects to the original intake, exhaust, cooling, oil and final-drive positions

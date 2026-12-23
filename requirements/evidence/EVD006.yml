@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Engine speed at 70 mph on standard gearing
+level: 1.6
+links:
+- REQ004: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
+normative: true
+ref: ''
+references:
+- keyword: at 9,000 rpm, 70 mph is 83% to 87% of the ceiling
+  path: docs/decisions.md
+  type: file
+result: against
+reviewed: oRdT5YLVOnKP3uz_A2NdddDJ0_--J3161vColdXg2Qs=
+source: https://github.com/rjbarbour/aprilia-450/issues/8
+status: calculated
+text: |
+  70 mph is about 7,500 to 7,800 rpm in top gear, 83% to 87% of the 9,000 rpm ceiling now in the model. A taller final drive is proposed but not chosen.
+version: ''

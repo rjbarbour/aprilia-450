@@ -1,0 +1,22 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Mass as drawn
+level: 1.14
+links:
+- REQ009: 7QA4iMhXbtOSpk21fvPMAbHPcFlw-8Qh_MdSD8-YgyI=
+- REQ011: L6ErC8SrB-jslfvZERLSANl0XMuLRZGOT352qOLKgxM=
+normative: true
+ref: ''
+references:
+- keyword: 171 bodies, 36.6 kg
+  path: model/README.md
+  type: file
+result: unclear
+reviewed: Z31wJ0zCfb7eSLU2fVx8ugm8-W0IZsIKrdpevijuFmw=
+source: model/README.md
+status: calculated
+text: |
+  36.6 kg from the model's volumes and assumed densities, against a claimed 32.4 kg for the original (documented): 13% more. No limit is set, so it cannot be judged.
+version: 1798042194-40a8

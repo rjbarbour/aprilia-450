@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Mass growth has no recorded decision
+level: 1.16
+links:
+- REQ003: ToNBRUuRWv0qW9OOrlODYaJK0Ex6Xjme1Fzw4jR7Rh8=
+normative: true
+ref: ''
+references:
+- keyword: 171 bodies, 36.6 kg
+  path: model/README.md
+  type: file
+result: against
+reviewed: sazfqHDRdKbvkme2J8HaTJbbEOF2-3uZBIuS44MmsBA=
+source: model/README.md
+status: calculated
+text: |
+  The model is 36.6 kg against a claimed 32.4 kg for the original (documented), and docs/decisions.md records no decision to accept it. The outline has not been compared.
+version: 1798042194-40a8

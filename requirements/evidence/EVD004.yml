@@ -1,0 +1,21 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Power at 70 mph
+level: 1.4
+links:
+- REQ004: oQsynnNWYpb4BCmHpazR-lB1xjNYikhRxXr8uldP38g=
+normative: true
+ref: ''
+references:
+- keyword: Custom engine as drawn
+  path: tools/cylinder/results.md
+  type: file
+result: partial
+reviewed: 01BMmnPcD9s2CYxRHP_iyhdh6qB9LOpDyzuSxlf0ZSU=
+source: tools/cylinder/results.md
+status: calculated
+text: |
+  Full throttle gives 36 to 48 hp at 7,600 rpm, against about 18 hp needed to hold 70 mph. The cylinder model is uncalibrated. Nothing here covers heat over tens of minutes.
+version: 1798033873-c4ae

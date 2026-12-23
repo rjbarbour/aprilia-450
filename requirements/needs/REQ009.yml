@@ -1,0 +1,16 @@
+active: true
+derived: false
+gap: A limit in kilograms, and the owner's engine weighed.
+header: |
+  Weight
+level: 1.9
+links: []
+normative: true
+ref: ''
+references:
+- keyword: It may be heavier than the original, but not by much.
+  path: INTENT.md
+  type: file
+reviewed: 7QA4iMhXbtOSpk21fvPMAbHPcFlw-8Qh_MdSD8-YgyI=
+text: |
+  It may be heavier than the original, but not by much.
