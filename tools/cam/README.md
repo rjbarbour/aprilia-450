@@ -38,7 +38,7 @@ Spring choice and surge, bucket tilt and rotation, oil film, the exhaust rocker'
 
 ## Existing software
 
-Found by searches on 2026-12-23 and recorded on [issue #55](https://github.com/rjbarbour/aprilia-450/issues/55). `mechanism` was run on a 7.5 mm lift; the others were read about, or their code was read, and not run.
+Found by searches on 2026-12-23 and recorded on [issue #55](https://github.com/rjbarbour/aprilia-450/issues/55). `mechanism` was run at the lift and base circle set in [`inputs.json`](inputs.json) (both assumed design choices); the others were read about, or their code was read, and not run.
 
 | Tool | Kind | What it covers |
 |---|---|---|
