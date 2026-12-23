@@ -17,7 +17,7 @@ It takes a few seconds. `--check` runs the numerical checks only. The script sto
 
 | File | What it is |
 |---|---|
-| `inputs.json` | Masses measured in the model, positions, and assumptions, each with its evidence status. Bore, stroke, rod length and journal diameters are read from `model/source/` |
+| `inputs.json` | Masses measured in the model, positions, and assumptions, each with its evidence status. Dimensions, cylinder angles, bearing positions and the oil feed angle are read from `model/source/` |
 | `results.md` | Written by the script: checks, balance, bearing loads, oil feed position, flywheel |
 | `cases.csv` | Written by the script: every case, one line each |
 | `load-histories.npz` | Written only with `--histories`, about 6 MB and not committed: load in newtons every crank degree. Names are engine, build, rpm and case, separated by bars. Six rows: front rod, rear rod, left main, right main, front and rear piston thrust. Complex numbers: real part rearward, imaginary part up |
@@ -28,7 +28,8 @@ It takes a few seconds. `--check` runs the numerical checks only. The script sto
 - Pistons and rods are rigid bodies. The crank turns at a steady speed.
 - Each rod's load is shared between the main bearings by its place along the shaft, as if the shaft were a stiff beam on two supports.
 - The masses in `inputs.json` were measured from the model at design version 1798033873-c4ae. They must be measured again if the crank, rod or piston changes.
-- Raising the load by 1.2 for the strongest single cycles follows `tools/cylinder`.
+- The burn is run at a middle, fast and slow rate, and fast with early timing as a high-pressure bound, as in `tools/cylinder`.
+- Raising the pressure by 1.2 for the strongest single cycles follows `tools/cylinder`.
 
 ## The original engine
 

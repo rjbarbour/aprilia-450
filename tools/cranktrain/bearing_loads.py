@@ -32,9 +32,10 @@ def value(entry, name):
     if not isinstance(entry, dict):
         raise SystemExit(f"inputs.json: '{name}' is missing or carries no evidence status")
     if "from" in entry:
-        m = re.search(rf"^\s*param {entry['param']}: \w+ = ([\d.]+)", (ROOT / entry["from"]).read_text(), re.M)
+        pattern = entry.get("match") or rf"^\s*param {entry['param']}: \w+ = ([\d.]+)"
+        m = re.search(pattern, (ROOT / entry["from"]).read_text(), re.M)
         if not m:
-            raise SystemExit(f"inputs.json: '{name}' not found as param {entry['param']} in {entry['from']}")
+            raise SystemExit(f"inputs.json: '{name}' not found in {entry['from']}")
         return float(m.group(1))
     if entry.get("value") is None or not entry.get("status"):
         raise SystemExit(f"inputs.json: '{name}' has no value or no evidence status")
@@ -74,7 +75,7 @@ class Train:
         self.x = np.arange(N)
         self.pin = 1j * np.exp(1j * np.radians(g["front_axis"] + self.x))
         self.cyl = []
-        for axis, fired, side in ((g["front_axis"], 0, -1), (g["rear_axis"], g["firing_interval"], 1)):
+        for axis, fired, side in ((g["front_axis"], 0, -1), (360 - g["rear_axis"], round(g["firing_interval"]), 1)):
             phi = np.radians(self.x + g["front_axis"] - axis)
             lean = np.arcsin(self.r * np.sin(phi) / self.l)
             along = np.exp(-1j * lean)                              # rod, big end to small end, in the cylinder's own axes
@@ -137,6 +138,8 @@ def checks(g, m):
         good &= bool(ok)
         lines.append(f"| {name} | {text} | {'pass' if ok else 'FAIL'} |")
 
+    apart = 360 - g["rear_axis"] - g["front_axis"]
+    say("Firing order", abs(apart - g["firing_interval"]) < 0.01, f"Rear top dead centre in the model is {apart:.1f}° after the front; documented {g['firing_interval']}°")
     t = Train(g, m)
     p = 1e5 + 6e6 * np.exp(-((np.arange(N) - 14) / 25.0) ** 2)
     a = t.loads(p, 9000)
@@ -195,11 +198,12 @@ def main():
     pin_area, main_area = g["pin_d"] * g["rod_bearing_width"], g["main_d"] * g["main_bearing_width"]
     rows, kept = [], {"crank_deg": np.arange(N)}
     for source, engine, build, t in trains:
-        keys = [k.split("|") for k in data.files if k.startswith(source + "|") and k.endswith("|55|8.0")]
+        keys = [k.split("|") for k in data.files if k.startswith(source + "|")]
         for rpm in sorted({int(k[1]) for k in keys}):
-            cases = [(f"full throttle, {'untuned' if k[3] == '1.000' else 'raised inlet'}", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == "1.0"]
-            cases += [("light throttle", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == "0.1"]
-            raised = [c for c in cases if "raised" in c[0]]
+            burns = {("55", "8.0"): "", ("40", "8.0"): ", fast burn", ("70", "8.0"): ", slow burn", ("40", "3.0"): ", fast early burn"}
+            cases = [(f"full throttle, {'untuned' if k[3] == '1.000' else 'raised inlet'}{burns[k[4], k[5]]}", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == "1.0"]
+            cases += [("light throttle", data["|".join(k)], 1.0) for k in keys if int(k[1]) == rpm and k[2] == "0.1" and k[4] == "55"]
+            raised = [c for c in cases if c[0] == "full throttle, raised inlet"]
             cases += [("strongest cycle, raised inlet", raised[0][1], strong)] if raised else []
             cases += [("no gas load", None, 1.0)]
             for name, p, factor in cases:
@@ -260,14 +264,15 @@ def report(spec, g, m, t, rows, lines, kept):
     short = best - m["crank_unbalance"]
     dens = value(spec["limits"]["heavy_metal_density"], "heavy_metal_density") - value(spec["limits"]["steel_density"], "steel_density")
     out += ["", f"The crank is short by {short:,.0f} g mm. Heavy-metal plugs centred 45 mm from the axis would need {short / 45 / dens:,.1f} cm³ in all, replacing steel, and would add {short / 45:,.0f} g (calculated from a recalled density).", ""]
+    shown = ("full throttle, untuned", "full throttle, raised inlet", "full throttle, raised inlet, fast early burn", "strongest cycle, raised inlet", "no gas load")
     cols = ("Rod bearing", "Left main", "Right main")
     for engine, build, speeds in (("custom", "as drawn", (3000, 5000, 7600, 9000)), ("custom", "best counterweight", (3000, 5000, 7600, 9000)),
                                   ("original", "masses x 0.75, best counterweight", (5000, 9000, 11000, 11500)), ("original", "masses x 1, best counterweight", (5000, 9000, 11000, 11500))):
-        out += [f"## {engine.capitalize()} engine, {build}", "", "Peak load in kN, with the average pressure over the bearing's projected area in MPa.", "",
+        out += [f"## {engine.capitalize()} engine, {build}", "", "Peak load in kN, with the average pressure over the bearing's projected area in MPa. Fast and slow burns are in `cases.csv`.", "",
                 "| Speed | Case | " + " | ".join(cols) + " | Main, mean over cycle, MPa | Piston side thrust, kN |", "|---|---|---|---|---|---|---|"]
         for rpm in speeds:
             for r in pick(rows, engine=engine, build=build, rpm=rpm):
-                if r["case"] == "light throttle":
+                if r["case"] not in shown:
                     continue
                 rod = max(("front_rod", "rear_rod"), key=lambda k: r[k + "_peak_N"])
                 cell = lambda k: f"{r[k + '_peak_N'] / 1e3:.1f} ({r[k + '_peak_MPa']:.0f})"
