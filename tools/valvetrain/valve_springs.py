@@ -21,9 +21,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = ROOT / "model" / "source"
 sys.path.insert(0, str(HERE.parent / "cam"))
-import cam_lift  # noqa: E402  (puts the camlobe library on the path)
+import cam_lift  # noqa: E402
 import inlet_proposal  # noqa: E402
-from camlobe.loads import cam_speed, hertz_line  # noqa: E402
+from camshaft_profile_designer.loads import cam_speed, hertz_line  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "model" / "generators"))
 import camgeom  # noqa: E402

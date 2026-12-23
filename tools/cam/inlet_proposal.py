@@ -13,8 +13,8 @@ import math
 import numpy as np
 
 from cam_lift import HERE, load_inputs
-from camlobe import CamError, Side, duration_at, solve
-from camlobe.loads import cam_speed, hertz_line, holding_force
+from camshaft_profile_designer import CamError, Side, duration_at, solve
+from camshaft_profile_designer.loads import cam_speed, hertz_line, holding_force
 
 DEG = math.pi / 180
 
