@@ -1,0 +1,18 @@
+Rejected alternative: plain outer wall 8.5 mm thick, no second wall. Coarser mesh, bonded joint, 8 MPa firing pressure, one cylinder at a time. Calculated.
+Case halves before the change: left 4.313 kg, right 4.477 kg. With the 8.5 mm wall:
+1 body, 4.371 kg
+"Crankcase, left half": about x 0..95, y -150..228, z -100..186.76 mm, 1631121 mm3, 4.371 kg
+1 body, 4.533 kg
+"Crankcase, right half": about x -95..0, y -127.23..228, z -100.44..186.76 mm, 1691402 mm3, 4.533 kg
+
+8.5 mm wall:
+front left bore sinks 20 um, tilt -0.61 mrad = 15 um over 24 mm width; sideways tilt -0.18 mrad; bore radial change -12..31 um
+front right bore sinks 22 um, tilt 1.13 mrad = 27 um over 24 mm width; sideways tilt 0.38 mrad; bore radial change -18..50 um
+rear left bore sinks 15 um, tilt -1.08 mrad = 26 um over 24 mm width; sideways tilt 0.39 mrad; bore radial change -11..41 um
+rear right bore sinks 14 um, tilt 0.52 mrad = 12 um over 24 mm width; sideways tilt -0.18 mrad; bore radial change -6..24 um
+
+Case before the change, same analysis:
+front left bore sinks 31 um, tilt -0.97 mrad = 23 um over 24 mm width; sideways tilt -0.36 mrad; bore radial change -23..45 um
+front right bore sinks 37 um, tilt 1.66 mrad = 40 um over 24 mm width; sideways tilt 0.63 mrad; bore radial change -33..67 um
+rear left bore sinks 26 um, tilt -1.64 mrad = 39 um over 24 mm width; sideways tilt 0.70 mrad; bore radial change -28..58 um
+rear right bore sinks 22 um, tilt 0.77 mrad = 18 um over 24 mm width; sideways tilt -0.30 mrad; bore radial change -15..32 um
