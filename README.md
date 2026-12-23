@@ -67,6 +67,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Decisions and what would reverse them | [`docs/decisions.md`](docs/decisions.md) | Decision log | Canonical |
 | How the design is reviewed and what counts as justification | [`docs/design-review-method.md`](docs/design-review-method.md) | Method | Canonical for the third-pass design review; tasks in issue #56 |
 | CAD model source, generators and checks | [`model/`](model/) | Snapshot of the 3D Builds design | Supporting; the design is the working copy until issue #34 decides |
+| Parts for both engine options, their sources and prices | [`data/parts.csv`](data/README.md) | Parts file; [`data/bom.md`](data/bom.md) is written from it and the model | Canonical for part sources; the model holds quantity, material and process of drawn parts |
 | Engine simulation tools and test runs | [`resources/simulation/`](resources/simulation/) | Research reference | Supporting |
 | Which simulation level answers which question here | [`docs/simulation-fidelity.md`](docs/simulation-fidelity.md) | Explanation | Canonical for the choice; decision D-09 |
 | Pictures used in this file | [`docs/images/`](docs/images/) | Renders of the draft model | Supporting; out of date at the model's next change |
