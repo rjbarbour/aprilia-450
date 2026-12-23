@@ -101,6 +101,8 @@ Reported by the XV Asylum wiki: stator bolts loosening; decompression valves sti
 
 Unsubstantiated, per the same wiki: harsh vibration; gearbox oil running dry; valve clearances closing with worn buckets; weakened pistons; oil pressure too high or too low.
 
+Owners' and rebuilders' accounts, the rating of each fault and the design decision behind it are in the [failure record](failure-record.md), which also reviews the five unsubstantiated faults.
+
 ## 8. Aprilia's maintenance charts (SXV owner's handbook, 2008)
 
 Source: SXV 450-550 owner's handbook, edition 03, 2008, chapter 6, https://apriliasuperstore.com/pdf/179062 (documented, read 2026-12-23). The combined SXV and RXV handbook has pages headed with the same kilometre and hour steps (https://www.manualslib.com/manual/804920/Aprilia-Sxv-Rxv-450-550.html, pages 85 and 86), but which row falls under which step could not be read there. That the charts apply to the RXV is therefore inferred.
