@@ -1,0 +1,89 @@
+"""Checks on the take-apart planner with shapes whose answer is known.
+
+    python3 -m unittest discover tools/viewer     (needs numpy, scipy, python-fcl)
+"""
+import unittest
+
+import numpy as np
+
+import disassembly
+
+
+def box(low, high):
+    """A closed box as (vertices, normals, faces), with its own corners for each face."""
+    low, high = np.array(low, float), np.array(high, float)
+    vertices, normals, faces = [], [], []
+    for axis in range(3):
+        u, v = (axis + 1) % 3, (axis + 2) % 3
+        for end, sign in ((low, -1), (high, 1)):
+            start = len(vertices)
+            normal = np.zeros(3)
+            normal[axis] = sign
+            for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                p = np.zeros(3)
+                p[axis] = end[axis]
+                p[u] = (low, high)[a][u]
+                p[v] = (low, high)[b][v]
+                vertices.append(p)
+                normals.append(normal)
+            faces += [[start, start + 1, start + 2], [start, start + 2, start + 3]]
+    return np.array(vertices), np.array(normals), np.array(faces)
+
+
+def together(*meshes):
+    offset, out = 0, ([], [], [])
+    for v, n, f in meshes:
+        out[0].append(v)
+        out[1].append(n)
+        out[2].append(f + offset)
+        offset += len(v)
+    return tuple(np.concatenate(x) for x in out)
+
+
+X = np.array([1.0, 0, 0])
+
+
+def plan(meshes, moves, **kw):
+    return disassembly.plan(meshes, moves, list(meshes), kw.get("on", {}), kw.get("flexible", set()))
+
+
+class Planner(unittest.TestCase):
+    def test_takes_another_way_when_the_stated_way_is_blocked(self):
+        meshes = {"block": box((0, 0, 0), (10, 10, 10)), "wall": box((20, -20, -20), (25, 30, 30))}
+        out = plan(meshes, [("a", ["wall"], None), ("b", ["block"], -X * -1)])
+        first = out["units"][0]
+        self.assertEqual(first["parts"], ["block"])
+        self.assertLessEqual(first["by"][0], 0)
+        self.assertEqual(out["blocked"], [])
+
+    def test_waits_for_the_part_in_the_way(self):
+        # A pin in a closed-ended socket with a lid over its open end.
+        socket = together(box((0, -10, -10), (5, 10, 10)), box((5, 6, -10), (30, 10, 10)),
+                          box((5, -10, -10), (30, -6, 10)), box((5, -6, 6), (30, 6, 10)),
+                          box((5, -6, -10), (30, 6, -6)))
+        meshes = {"socket": socket, "pin": box((6, -4, -4), (28, 4, 4)), "lid": box((31, -10, -10), (34, 10, 10))}
+        # Build it lists the lid before the pin, so the pin is tried first and has to wait.
+        out = plan(meshes, [("a", ["socket"], None), ("b", ["lid"], X), ("c", ["pin"], X)])
+        order = [u["parts"][0] for u in out["units"]]
+        self.assertLess(order.index("lid"), order.index("pin"))
+        self.assertEqual(out["blocked"], [])
+
+    def test_reports_a_part_with_no_way_out(self):
+        cage = together(box((-10, -10, -10), (-6, 10, 10)), box((6, -10, -10), (10, 10, 10)),
+                        box((-6, -10, -10), (6, -6, 10)), box((-6, 6, -10), (6, 10, 10)),
+                        box((-6, -6, -10), (6, 6, -6)), box((-6, -6, 6), (6, 6, 10)))
+        meshes = {"cage": cage, "ball": box((-3, -3, -3), (3, 3, 3))}
+        out = disassembly.plan(meshes, [("a", ["cage"], None), ("b", ["ball"], X)], list(meshes), {}, set())
+        self.assertTrue(out["blocked"])
+
+    def test_a_part_built_on_to_another_leaves_with_it(self):
+        meshes = {"base": box((-20, -20, -20), (0, 20, 20)), "head": box((0, -10, -10), (10, 10, 10)),
+                  "valve": box((10, -2, -2), (14, 2, 2))}
+        out = plan(meshes, [("a", ["base"], None), ("b", ["valve"], X), ("c", ["head"], X)],
+                   on={"valve": "head"})
+        self.assertEqual(out["units"][0]["parts"], ["head", "valve"])
+        self.assertEqual(out["units"][1]["parts"], ["valve"])
+
+
+if __name__ == "__main__":
+    unittest.main()
