@@ -40,6 +40,7 @@ See [`INTENT.md`](INTENT.md).
 | Evidence for each requirement | [`requirements/`](requirements/README.md) |
 | Facts about the original engine | [`docs/reference/engine-reference-data.md`](docs/reference/engine-reference-data.md) |
 | How the original engine fails | [`docs/reference/failure-record.md`](docs/reference/failure-record.md) |
+| What has improved since 2006 | [`docs/reference/improvements-since-2006.md`](docs/reference/improvements-since-2006.md) |
 | Source material | [`MANIFEST.md`](MANIFEST.md) |
 | Part sources, part numbers and prices | [`data/parts.csv`](data/README.md) |
 
