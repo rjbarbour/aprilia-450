@@ -13,9 +13,9 @@ references:
   path: tools/cam/results.md
   type: file
 result: partial
-reviewed: CWE1M2WFgLekX_yy9jOESUmcscLMX9JcOEObTEo2V1k=
+reviewed: f6jXFBIGnt7HV5DqT3pL6GJ3ry_yD0KrqZ_H_JqeV64=
 source: tools/cam/results.md
 status: calculated
 text: |
-  The valve seats at 0.32 m/s at 9,000 rpm against 1.01 m/s for the first lobe. The valve gear is taken as rigid and the valve spring is not designed.
+  The valve seats at 0.32 m/s at 9,000 rpm against 1.01 m/s for the first lobe. The valve gear is taken as rigid. A later draft found no spring for this lobe that meets every target; see the valve spring record.
 version: 1798038162-7e1d
