@@ -54,7 +54,7 @@ All but the shares are calculated ([`results.md`](../tools/duty/results.md)). Th
 
 ## 3. Gas pressures and power
 
-The engine is a 76 x 49.5 mm twin of 449 cm³ in both options, because the original's size is kept (D-02). The size is therefore settled. This section gives the cylinder pressures and torque used to check the other parts.
+Both options keep the original's bore and stroke, which are defined in [D-02](decisions.md). The engine size is therefore settled. This section gives the cylinder pressures and torque used to check the other parts.
 
 | Set, full throttle, middle burn | Custom, 3,000 rpm | Custom, 9,000 rpm | Original at 13:1, 3,000 rpm | Original at 13:1, 11,500 rpm |
 |---|---|---|---|---|
@@ -71,7 +71,7 @@ All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned s
 
 ## 4. Configuration, crank and balance
 
-Both engines keep the 77° V, with both rods on one crankpin. The firing intervals are 283° and 437° (documented, reference data section 4), so the engine turns 437° without a firing once in every two turns. The flywheel inertia has to carry the crank through that gap at low speed.
+Both engines keep the original's V angle ([README](../README.md)), with both rods on one crankpin. The firing intervals are 283° and 437° (documented, reference data section 4), so the engine turns 437° without a firing once in every two turns. The flywheel inertia has to carry the crank through that gap at low speed.
 
 | Quantity | Custom engine | Modified original |
 |---|---|---|
@@ -92,13 +92,15 @@ Calculated ([`tools/cranktrain`](../tools/cranktrain/results.md), [crank and rod
 
 ## 5. Chamber, valves and cam drive
 
+The chamber, port and gap figures were read from model version 1798042194-40a8.
+
 | Item | Custom engine | Modified original |
 |---|---|---|
-| Compression ratio | 11.60:1 (11.45 to 11.75) as drawn (measured in the model) | 12:1 (chosen, D-15) |
-| Valve lift | 7.5 mm inlet (chosen); 6.7 mm exhaust (assumed) | not known |
-| Smallest port area | 938 mm² inlet, 667 mm² exhaust (measured in the model) | not known |
-| Least gap, valve to piston | 2.04 mm inlet, 2.52 mm exhaust (calculated, rigid valve gear) | to be checked with the new piston |
-| Cam drive | 25 to 38 teeth, then 19 to 25 by chain | 22 to 40, then 20 to 22 by chain (inferred) |
+| Compression ratio | 11.60:1 (11.45 to 11.75) as drawn (measured in the model, [chamber check](../model/checks/results-1798042194-40a8/chamber_after.txt)) | 12:1 (chosen, D-15) |
+| Valve lift | 7.5 mm inlet (chosen, [`tools/cam`](../tools/cam/results.md)); 6.7 mm exhaust (assumed, [`camshaft.part.txt`](../model/source/camshaft.part.txt)) | not known |
+| Smallest port area | 938 mm² inlet, 667 mm² exhaust (measured in the model, [port check](../model/checks/results-1798042194-40a8/port_area_after.txt)) | not known |
+| Least gap, valve to piston | 2.04 mm inlet, 2.52 mm exhaust (calculated with rigid valve gear, [gap check](../model/checks/results-1798042194-40a8/gaps_after.txt)); targets 2.0 and 2.5 mm (assumed) | to be checked with the new piston |
+| Cam drive | 25 to 38 teeth, then 19 to 25 by chain (as drawn, [`model/source`](../model/source): `timing_gear`, `lay_gear`, `lay_shaft` and `cam_sprocket`) | 22 to 40 (documented, reference data section 4), then 20 to 22 by chain (inferred) |
 
 **Springs, custom engine.** Each spring must hold the valve gear on the cam with 1.3 times the force needed at 9,000 rpm, and reach a fatigue factor of 1.2 (both assumed). Calculated in [`tools/valvetrain`](../tools/valvetrain/results.md):
 
@@ -238,7 +240,7 @@ All are calculated in [`tools/duty`](../tools/duty/results.md). The whole-engine
 | The same at 42 N m | about 1.26 and 1.37 (interpolated, #29) | 1.5 |
 | The same, untuned | 1.52 and 1.65 | 1.5 |
 | Bearing tilt over 24 mm | 5.3 µm | none set |
-| Head walls | down to 0.1 mm read beside the exhaust branches | not acceptable; to be redrawn |
+| Head walls | down to 0.1 mm read beside the exhaust branches ([port check](../model/checks/results-1798042194-40a8/port_area_after.txt)) | not acceptable; to be redrawn |
 
 Calculated for D-17, on assumed casting strength, except the head walls, which were measured in the model.
 
