@@ -1,7 +1,11 @@
 # Metal between each side pocket and the head stud hole above it: probes down each stud's axis from inside the hole, every 0.1 mm, and reports the run of metal below the hole's end
 import sys, subprocess, numpy as np, math
 P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
-bores = {'front': (139.9, -10.2), 'rear': (62.9, 10.2)}
+import re
+_src = open(P + '/case_left.part.txt').read()                       # cylinder angles and offsets are read from the case source, not repeated here
+_af, _ar = (float(re.search(r'let %s = ([\d.]+) deg' % k, _src).group(1)) for k in ('af', 'ar'))
+_xf, _xr = (float(re.search(r'frame %s_deck = place\(origin: \[(-?[\d.]+),' % k, _src).group(1)) for k in ('front', 'rear'))
+bores = {'front': (float('%g' % (90 + _af)), _xf), 'rear': (float('%g' % (90 - _ar)), _xr)}
 for body, sgn in (('case_left', 1), ('case_right', -1)):
     rows = []; pts = []
     for name, (turn, xb) in bores.items():
