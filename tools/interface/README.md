@@ -13,7 +13,7 @@ Run it after any change to `model/source/` or `model/generators/`, and before a 
 
 ## What it compares
 
-The agreed figures are read from section 6 of the reference data, and the model's from `model/source/`. Neither is typed into the script. It compares:
+The agreed figures are read from the table of features in section 6 of the reference data, and the model's from `model/source/`. Neither is typed into the script. It compares:
 
 1. **Position**, measured from the swingarm pivot. For the ports it follows the model from the case deck through the barrel and gasket to the head.
 2. **Hole sizes and the width across each mount.**
