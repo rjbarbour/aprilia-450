@@ -72,7 +72,7 @@ The external interface (three frame mounts, output shaft, shifter shaft, port fa
 
 Every statement about the design should be a claim with an argument and evidence behind it:
 
-- **Claim:** for example, "the rod and cap are estimated to carry the inertia load at 9,000 rpm".
+- **Claim:** for example, "the rod and cap are estimated to carry the inertia load at 9,000 rpm" (calculated from assumed inputs; [`criteria.md`](../model/checks/results-1797979430-1568/criteria.md) holds the method, the inputs and the solver output).
 - **Argument:** the method and the acceptance criterion.
 - **Evidence:** the inputs and the recorded output.
 
@@ -94,6 +94,28 @@ Four things feed that chain, and they are different in kind.
 
 Nothing in the project is at rank 1, because nothing has been built. Most results so far are at rank 4. The review states the rank of each result and what measurement would raise it; the validation plan (issue #24) collects those.
 
+## Balances that must close
+
+Holtzapple and Reece's *Foundations of Engineering* treats each conservation law as an account: choose a system and a period, then input minus output, plus generation minus consumption, equals accumulation (the equation's form is recalled from the book, not checked against a copy). The method suits this review because an error shows up as an account that does not close.
+
+| Quantity | System | Account | What it sizes or checks | Issue |
+|---|---|---|---|---|
+| Air and fuel mass | One cylinder; the engine | Air in plus fuel in equals exhaust out plus blow-by | Port areas, injector flow, breather | #57, #58 |
+| Oil mass | Pressure circuit; crankcase | Pump delivery equals bearing, jet and cam flows plus relief flow; scavenge out at least equals feed in | Pump, relief valve, scavenge, tank | #13 |
+| Coolant mass | Coolant circuit | Pump flow equals the sum of the branch flows | Pump and passages | #13 |
+| Energy | The engine, over a cycle | Fuel energy equals brake work plus heat to coolant, heat to oil, exhaust energy and friction | Cooling and oil heat loads; the cylinder model's own closure test | #57, #13, #60 |
+| Linear momentum | Pistons and rods; the engine on its mounts | Net force equals the rate of change of momentum of the moving parts | Balance, bearing loads, mount reactions | #12, #60 |
+| Angular momentum | The crank and everything geared to it | Gas torque less load, friction and drive torques equals inertia times angular acceleration | Flywheel inertia, idle, the dyno pull, torque reaction at the mounts | #12, #19 |
+| Charge | Electrical system | Generator current equals the loads plus battery charging | Generator against injection, ignition, fuel pump and lights | #60 |
+| Entropy | The cycle | Not a design budget here. It limits efficiency and shows where the fuel's capacity to do work is lost | A check on the cylinder model | #57 |
+| Money | | Outside this project: the finished product is a design study ([`INTENT.md`](../INTENT.md)) | | |
+
+Two quantities are not conserved in the physical sense but are budgeted the same way: the engine's mass, where the parts must sum to the total (#60), and length, where a tolerance stack must sum to the gap it leaves (#59).
+
+Every flow in an interface definition appears in two accounts, once as an output and once as an input. If the two disagree, one of the interface definitions is wrong.
+
+Accounts say whether quantities balance. They do not say whether a part is strong enough or how fast it wears. Those need rate and material laws, a criterion and evidence, as in the section above.
+
 ## Methods and standards to apply
 
 Recalled, not yet checked against the documents themselves. Each is to be confirmed before a result cites it.
@@ -109,6 +131,7 @@ Recalled, not yet checked against the documents themselves. Each is to be confir
 | Failure modes | AIAG and VDA FMEA handbook: boundary diagram, interface matrix, parameter diagram, then the failure-mode table |
 | Cam and valve train | Norton, Cam Design and Manufacturing Handbook; Blair, Design and Simulation of Four-Stroke Engines |
 | Engine layout and system order | Hoag and Dondlinger, Vehicular Engine Design |
+| Conservation accounts | Holtzapple and Reece, Foundations of Engineering, section IV (Accounting for mass, charge, linear momentum, angular momentum, energy, entropy and money; chapter list documented, https://www.mheducation.com/highered/product/foundations-engineering-holtzapple-reece/1264161549.html, read 2026-12-23) |
 | Gas exchange, combustion, heat transfer, friction | Heywood, Internal Combustion Engine Fundamentals |
 
 ## Who reviews
