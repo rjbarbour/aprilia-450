@@ -1,0 +1,12 @@
+partdown 2
+part "Cam chain shoulder screw" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Shoulder screw, 8 mm shoulder 16 long, M6 x 11, with sealing washer"
+  // why: one size for the blade's pivot and the guide's two screws. The shoulder bottoms on the inner wall of the tunnel, so tightening does not squeeze the plastic or the thin outer wall; the washer under the head seals the oil in
+  // rough: the original's pivot screw is M6 at 9.8 Nm with thread lock, and its guide screw M6 at 12 Nm (documented)
+  sketch half on xz { profile = polygon([[0, -27], [3, -27], [3, -16], [4, -16], [4, 0], [6.5, 0], [6.5, 1], [6, 1], [6, 5], [2.5, 5], [2.5, 2.5], [0, 2.5]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -2,6 +2,7 @@
 # Source of truth for the assembly structure. Run after cases.py:  python3 gen/asm.py
 # Frames are read from the generated case files, so the sub-assemblies place their parts on the same axes as the cases.
 import re, json, sys
+CHAIN = json.load(open('/home/claude/gen/chainpath.json'))   # written by chainpath.py
 OIL = json.load(open('/home/claude/gen/oil.json'))   # written by cases.py
 P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project/'
 
@@ -27,7 +28,7 @@ for k in ('main_shell', 'main_bearing', 'out_bearing'):
 FRAMES['right_lay_bearing'] = 'place(origin: [-101.5, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])'   # in the clutch cover: its face is at -95, bearing 6.5 in
 FRAMES['rotor_seat'] = 'place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'                     # as crank.rotor_seat and left_cover.stator_seat
 for k in ('feed_union', 'return_union', 'guard_screw_a', 'guard_screw_b'): FRAMES[k + '_seat'] = FRAMES.pop(k)   # these names are bodies
-FRAMES['sprag_seat'] = 'place(origin: [67, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'
+FRAMES['sprag_seat'] = 'place(origin: [79.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'
 
 def _size(part, name):
     import re
@@ -105,8 +106,10 @@ t.use('lay_sprocket_left', 'lay_sprocket_left'); t.fix('lay_sprocket_left_on', '
 t.use('lay_bearing_left', 'bearing', bore=12, outer=21, width=5); t.fix('lay_bearing_left_in', 'lay_bearing', 'lay_bearing_left.base')
 t.use('lay_circlip', 'circlip', bore=21); t.fix('lay_circlip_in', 'lay_circlip_seat', 'lay_circlip.base')
 t.use('lay_bearing_right', 'bearing', bore=15, outer=32, width=9); t.fix('lay_bearing_right_in', 'right_lay_bearing', 'lay_bearing_right.base')
-t.use('front_chain', 'cam_chain'); t.fix('front_chain_on', 'chain_front', 'front_chain.base')
-t.use('rear_chain', 'cam_chain'); t.fix('rear_chain_on', 'chain_rear', 'rear_chain.base')
+# The guide and blade are drawn in the chain's own axes, so they go on the same frames as the chains (chainpath.py)
+for cy in ('front', 'rear'):
+    for n in ('chain', 'guide', 'blade'):
+        t.use('%s_%s' % (cy, n), {'chain': 'cam_chain'}.get(n, 'chain_' + n)); t.fix('%s_%s_on' % (cy, n), 'chain_' + cy, '%s_%s.base' % (cy, n))
 
 # ---------------------------------------------------------------- cylinders, each in its own axes: origin on the case deck, Z up the bore
 sys.path.insert(0, '/home/claude/gen'); import camgeom
@@ -128,9 +131,10 @@ def cylinder(cy):
     hand, ratio, cam_at = CAM[cy]
     s = sub(cy, cy + '_cylinder', cy.capitalize() + ' cylinder',
             'Own axes: origin on the crankcase deck at the bore centre, Z up the bore, so sections on X and Y are on the cylinder axis. cam_turn is tied to the crank in main.asm')
-    s.use('barrel', 'barrel'); s.fix('barrel_on', 'world', 'barrel.base')
+    s.a('  param held: count = 0 in 0..1 "Decompressor: 1 as when starting, 0 as when running"')
+    s.use('barrel', 'barrel', hand=hand); s.fix('barrel_on', 'world', 'barrel.base')
     s.use('gasket', 'head_gasket'); s.fix('gasket_on', 'barrel.top', 'gasket.base')
-    s.use('head', 'head'); s.fix('head_on', 'barrel.top', 'head.base', off='0, 0, 0.75')
+    s.use('head', 'head', hand=hand); s.fix('head_on', 'barrel.top', 'head.base', off='0, 0, 0.75')
     i = 0
     for sx in (44, -44):
         for sy in (40.5, -40.5):
@@ -154,6 +158,22 @@ def cylinder(cy):
     for v in ('in_a', 'in_b'): s.a('  close %s_ride = rides(%s_bucket.axle, cam.rim_%s, radius: 3000)' % (v, v, v))
     s.a('  close rocker_ride = rides(rocker.pad, cam.rim_ex, radius: 6)')
     s.use('cam_sprocket', 'cam_sprocket'); s.fix('cam_sprocket_on', 'cam.sprocket_seat', 'cam_sprocket.axis')
+    for nm, at in (('blade_pivot', 'blade_pivot'), ('guide_screw_a', 'guide_screw_a'), ('guide_screw_b', 'guide_screw_b')):
+        s.use(nm, 'chain_screw'); s.fix(nm + '_in', 'barrel.' + at, nm + '.seat')
+    s.use('tensioner', 'chain_tensioner'); s.fix('tensioner_on', 'head.tensioner_seat', 'tensioner.seat')
+    s.use('plunger', 'tensioner_plunger', reach=CHAIN['reach_' + cy]); s.fix('plunger_in', 'head.tensioner_seat', 'plunger.axis')
+    for nm in ('a', 'b'):
+        s.use('tensioner_screw_' + nm, 'tensioner_screw'); s.fix('tensioner_screw_%s_in' % nm, 'tensioner.screw_' + nm, 'tensioner_screw_%s.seat' % nm)
+    # The decompressor turns with the camshaft. held swaps it between its two rest positions; the angles and the lift are those of the parts' slots
+    s.a('  let shaft_turn = (1 - held) * 85.403 deg')
+    s.a('  let weight_turn = held * -28.2 deg')
+    s.a('  let pin_in = (1 - held) * -1.38')
+    s.use('decomp_shaft', 'decomp_shaft'); s.a('  joint decomp_shaft_in = fixed(cam.decomp, decomp_shaft.axis, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(shaft_turn), sin(shaft_turn), 0]))')
+    s.use('decomp_lift_pin', 'decomp_lift_pin'); s.a('  joint decomp_lift_pin_in = fixed(cam.decomp, decomp_lift_pin.axis, same_way: true, offset_a: place(origin: [pin_in, 0, 0], z: [0, 0, 1]))')
+    s.use('decomp_weight', 'decomp_weight'); s.a('  joint decomp_weight_on = fixed(cam.decomp_pivot, decomp_weight.pivot, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(weight_turn), sin(weight_turn), 0]))')
+    s.use('decomp_pivot_pin', 'decomp_pin'); s.fix('decomp_pivot_pin_in', 'cam.decomp_pivot', 'decomp_pivot_pin.axis')
+    s.use('decomp_stop_pin', 'decomp_pin'); s.fix('decomp_stop_pin_in', 'cam.decomp_stop', 'decomp_stop_pin.axis')
+    s.use('decomp_spring', 'decomp_spring'); s.fix('decomp_spring_on', 'cam.decomp_pivot', 'decomp_spring.axis')
     for sd, nm in ((1, 'a'), (-1, 'b')):
         s.use('rocker_pin_' + nm, 'rocker_pin', side=sd); s.fix('rocker_pin_%s_in' % nm, 'head.base', 'rocker_pin_%s.base' % nm)
         s.use('cam_cap_' + nm, 'cam_cap', side=sd); s.fix('cam_cap_%s_on' % nm, 'head.base', 'cam_cap_%s.base' % nm)
@@ -168,6 +188,8 @@ def cylinder(cy):
     s.use('fuel_cap_screw', 'fuel_cap_screw'); s.fix('fuel_cap_screw_in', 'fuel_cap.screw_seat', 'fuel_cap_screw.seat')
     s.a('  fit fuel_cap_screw_thread = threaded(fuel_cap_screw, throttle, pitch: 0.8)')
     s.a('  fit plug_thread = threaded(plug, head, pitch: 1)')
+    for nm in ('blade_pivot', 'guide_screw_a', 'guide_screw_b'): s.a('  fit %s_thread = threaded(%s, barrel, pitch: 1)' % (nm, nm))
+    for nm in ('a', 'b'): s.a('  fit tensioner_screw_%s_thread = threaded(tensioner_screw_%s, head, pitch: 1)' % (nm, nm))
     return s
 cylinder('front'); cylinder('rear')
 
@@ -225,6 +247,18 @@ e.use('rotor', 'rotor')
 e.a('  joint rotor_turn = revolute(rotor_seat, rotor.axis, same_way: true, free: true, at: 0 deg)')
 e.use('stator', 'stator'); e.fix('stator_on', 'rotor_seat', 'stator.axis')
 e.use('sprag_gear', 'sprag_gear'); e.fix('sprag_gear_on', 'sprag_seat', 'sprag_gear.axis')
+e.use('sprag_cage', 'sprag_cage'); e.fix('sprag_cage_in', 'rotor.axis', 'sprag_cage.axis', off='0, 0, -10.2')
+e.use('sprag_ring', 'sprag_ring'); e.fix('sprag_ring_on', 'rotor.axis', 'sprag_ring.axis', off='0, 0, -11')
+for i in range(6):
+    e.use('sprag_screw_%d' % (i + 1), 'sprag_screw'); e.fix('sprag_screw_%d_in' % (i + 1), 'rotor.outer_face', 'sprag_screw_%d.seat' % (i + 1), off='34 * cos(%d deg), 34 * sin(%d deg), 0' % (60 * i, 60 * i))
+for i in range(1, 7): e.a('  fit sprag_screw_%d_thread = threaded(sprag_screw_%d, sprag_ring, pitch: 1)' % (i, i))
+e.use('starter_needles', 'needle_cage'); e.fix('starter_needles_in', 'sprag_seat', 'starter_needles.axis', off='0, 0, 0.7')
+e.use('thrust_inner', 'thrust_washer'); e.fix('thrust_inner_on', 'sprag_seat', 'thrust_inner.axis', off='0, 0, -1')
+e.use('thrust_outer', 'thrust_washer'); e.fix('thrust_outer_on', 'sprag_seat', 'thrust_outer.axis', off='0, 0, 14.5')
+e.use('rotor_nut', 'rotor_nut'); e.fix('rotor_nut_on', 'rotor.nut_seat', 'rotor_nut.axis')
+for nm, run, press, tail in (('a', 16, 19, 1.2), ('b', 5.5, 6, 20)):
+    e.use('idler_pin_' + nm, 'idler_pin', run=run, press=press, tail=tail); e.fix('idler_pin_%s_in' % nm, 'idler_' + nm, 'idler_pin_%s.axis' % nm)
+    e.use('idler_clip_' + nm, 'idler_clip'); e.fix('idler_clip_%s_on' % nm, 'idler_pin_%s.clip' % nm, 'idler_clip_%s.axis' % nm)
 e.use('starter_idler_a', 'starter_idler_a'); e.fix('idler_a_on', 'idler_a', 'starter_idler_a.axis')
 e.use('starter_idler_b', 'starter_idler_b'); e.fix('idler_b_on', 'idler_b', 'starter_idler_b.axis')
 e.use('starter', 'starter'); e.fix('starter_on', 'starter_seat', 'starter.axis')

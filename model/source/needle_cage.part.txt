@@ -1,0 +1,14 @@
+partdown 2
+part "Needle cage" {
+  material "Bearing steel" (density: 0.005 g/mm3)
+  color "#c8ccd1"
+  bought
+  designation "Needle roller cage {bore} x {outer} x {width}"
+  // why: the original's starter gear runs on two cages of 26 x 30 x 17 (documented); there is room here for one, 13 wide
+  param bore: length = 26 in 8..60 "Inside the needles"
+  param outer: length = 30 in 11..70 "Outside the needles"
+  param width: length = 13 in 8..40 "Width"
+  sketch plan on yz { r = circle(d: outer - 0.02) - circle(d: bore + 0.02) }
+  cage = extrude(plan, width)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

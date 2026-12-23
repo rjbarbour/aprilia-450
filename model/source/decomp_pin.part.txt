@@ -1,0 +1,10 @@
+partdown 2
+part "Decompressor pivot and stop pin" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#2f3237"
+  made by turn then heat_treat
+  // why: one part used twice on each camshaft, pressed into its flange: once as the weight's pivot and once as its stop. The head keeps the weight on
+  sketch half on xy { profile = polygon([[-47, 0], [-47, 3.2], [-46.1, 3.2], [-46.1, 2], [-35, 2], [-35, 0]]) }
+  pin = revolve(half, axis: x)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

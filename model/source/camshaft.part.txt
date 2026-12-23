@@ -17,8 +17,8 @@ part "Camshaft" {
   let inlet_at = -74 deg - hand * centre
   let exhaust_at = 90 deg + hand * centre
 
-  sketch shaft_plan on yz(-35) { shaft = circle(d: 20) }
-  shaft = extrude(shaft_plan, 68)
+  sketch shaft_plan on yz(-36) { shaft = circle(d: 20) }
+  shaft = extrude(shaft_plan, 69)
   sketch journal_plan on yz(-33) { journal = circle(d: 24) }
   journal_far = extrude(journal_plan, 10)
   sketch journal2_plan on yz(23) { journal = circle(d: 24) }
@@ -32,7 +32,19 @@ part "Camshaft" {
   // why: 6 mm wide so its nose passes between the two inlet buckets, which stand 7.04 mm apart; the rocker pad is 10 mm wide, so the lobe bears on 6 mm of it. A wider lobe needs the buckets further apart or the exhaust lobe moved outside them
   sketch ex_plan on yz(-3) { lobe = turn(exhaust_shape(1), exhaust_at) }
   exhaust_lobe = extrude(ex_plan, 6)
-  oil_bore = cut(along: [[-36, 0, 0], [78, 0, 0]], d: 9)
+  oil_bore = cut(along: [[-39, 0, 0], [78, 0, 0]], d: 9)
+  // why: the decompressor. A pin comes out of the exhaust lobe's base circle and holds the exhaust valves a little open while the starter turns the engine, so that it has less compression to push against. The original carries its decompressor inside a hollow camshaft too. The pin meets the rocker pad hold_at crank degrees before top dead centre on the compression stroke
+  // why: the flange on the end carries the weight that draws the pin in once the engine runs. The weight swings about a pin 12 mm off the shaft's axis; a weight on the axis itself would feel no pull from the speed
+  param hold_at: angle = 105 in 70..140 "Decompressor pin meets the rocker, crank degrees before top dead centre"
+  let pin_at = 90 deg - hand * (180 deg - hold_at / 2)
+  sketch flange_plan on yz(-38) { flange = circle(r: 15) - circle(d: 9) }
+  end_flange = extrude(flange_plan, 3)
+  lift_pin_hole = cut(along: [[0, 0, 0], [0, 16 * cos(pin_at), 16 * sin(pin_at)]], d: 4.02)
+  pivot_pin_hole = cut(along: [[-39, 12 * cos(pin_at + 90 deg), 12 * sin(pin_at + 90 deg)], [-34, 12 * cos(pin_at + 90 deg), 12 * sin(pin_at + 90 deg)]], d: 4)
+  stop_pin_hole = cut(along: [[-39, 10.404 * cos(pin_at + 35.218 deg), 10.404 * sin(pin_at + 35.218 deg)], [-34, 10.404 * cos(pin_at + 35.218 deg), 10.404 * sin(pin_at + 35.218 deg)]], d: 4)
+  frame decomp = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, cos(pin_at), sin(pin_at)])
+  frame decomp_pivot = place(origin: [0, 12 * cos(pin_at + 90 deg), 12 * sin(pin_at + 90 deg)], z: [1, 0, 0], x: [0, cos(pin_at), sin(pin_at)])
+  frame decomp_stop = place(origin: [0, 10.404 * cos(pin_at + 35.218 deg), 10.404 * sin(pin_at + 35.218 deg)], z: [1, 0, 0], x: [0, cos(pin_at), sin(pin_at)])
 
   frame rim_in_a = track(in_a_plan)
   frame rim_in_b = track(in_b_plan)

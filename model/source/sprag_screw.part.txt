@@ -1,0 +1,11 @@
+partdown 2
+part "One-way clutch screw" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Countersunk socket screw M6 x 10, class 10.9"
+  // rough: the original's screws are M6, tightened to 13 Nm with thread lock (documented); the figure for these countersunk ones is not worked out
+  sketch half on xz { profile = polygon([[0, -10], [3, -10], [3, -3], [5.9, -0.1], [5.9, 0], [2, 0], [2, -2], [0, -2]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

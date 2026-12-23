@@ -24,8 +24,10 @@ part "Crankshaft" {
     profile = polygon([[-100, 0], [-100, 8], [-90, 8], [-90, 15], [-66, 15], [-66, 17.5], [-60, 17.5], [-60, main_d / 2], [-web_out + 1, main_d / 2], [-web_out + 1, 0]])
   }
   right_shaft = revolve(shaft_half, axis: x)
+  // why: 26 mm under the starter gear, for the needle cage the original uses, then the flywheel's taper on the same line as before, from x = 95 to 120
+  // rough: the keyway for the flywheel is not drawn
   sketch left_half on xy {
-    profile = polygon([[web_out - 1, 0], [web_out - 1, main_d / 2], [60, main_d / 2], [60, 15], [80, 15], [82, 13], [120, 10], [120, 6.5], [132, 6.5], [132, 0]])
+    profile = polygon([[web_out - 1, 0], [web_out - 1, main_d / 2], [60, main_d / 2], [60, 15], [78.4, 15], [78.4, 13], [95, 13], [95, 11.9737], [120, 10], [120, 7], [132, 7], [132, 0]], corner: [0, 0, 0, 0, 0, 0.8, 0, 0.8, 0, 0.8, 0, 0])
   }
   left_shaft = revolve(left_half, axis: x)
 
