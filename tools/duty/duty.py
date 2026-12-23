@@ -62,6 +62,7 @@ HEAT = {k: get("heat", k) for k in SPEC["heat"]}
 COOL = {k: get("coolant", k) for k in SPEC["coolant"]}
 BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]}
 PLANES = shaft_planes()
+TEETH = [get("gearing", "first", src=MOD), *BOX["teeth_second_to_fourth"], get("gearing", "fifth", src=MOD)]
 STATES, BUILDS = get("states"), get("builds")
 IDLE = get(*(SPEC["idle_rpm"][k] for k in ("group", "key")), src=MOD)
 TYRE = get("gearing", "circumference", src=MOD)
@@ -71,7 +72,7 @@ PRIMARY = get("gearing", "primary", src=MOD)
 def crank_speed(state, build):
     if not state["gear"]:
         return IDLE
-    a, b = BOX["teeth"][state["gear"] - 1]
+    a, b = TEETH[state["gear"] - 1]
     front, rear = build["sprockets"]
     return state["kmh"] / 0.06 / TYRE * rear / front * b / a * PRIMARY[1] / PRIMARY[0]
 
@@ -140,7 +141,7 @@ def shaft_loads(gear, torque, sprocket):
     """Bearing loads in N on the mainshaft and output shaft for a crank torque in N m, shock left out.
 
     Plane axes are aft and up. The output shaft turns so that its top moves forward and the chain's top run pulls aft."""
-    a, b = BOX["teeth"][gear - 1]
+    a, b = TEETH[gear - 1]
     main = torque * PRIMARY[1] / PRIMARY[0]
     tan = math.tan(math.radians(BOX["pressure_angle"]))
     along = np.array([53.6, 10.9]); along = along / np.hypot(*along)     # mainshaft to output, positions on issue #17
@@ -174,7 +175,7 @@ def bearing_life(build, runs):
                     continue
                 rpm = r["rpm"] * PRIMARY[0] / PRIMARY[1]
                 if shaft == "out":
-                    a, b = BOX["teeth"][s["gear"] - 1]
+                    a, b = TEETH[s["gear"] - 1]
                     rpm *= a / b
                 load = BOX["shock"] * shaft_loads(s["gear"], r["torque"], build.sprockets[0])[shaft][side]
                 damage.append(s["share"] * rpm * 60 / (1e6 * (rating * 1000 / load) ** 3))
@@ -193,7 +194,7 @@ def checks(builds):
     # Work done on the output shaft against work into the mainshaft: chain pull times its speed against the power put in
     torque, rpm = 40.0, 6000.0
     for gear in range(1, 6):
-        a, b = BOX["teeth"][gear - 1]
+        a, b = TEETH[gear - 1]
         out_rpm = rpm * PRIMARY[0] / PRIMARY[1] * a / b
         r = BOX["chain_pitch"] / 2000 / math.sin(math.pi / 15)
         pull = torque * PRIMARY[1] / PRIMARY[0] * b / a / r

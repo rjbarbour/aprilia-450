@@ -34,6 +34,7 @@ run python3 tools/cylinder/cylinder.py
 run python3 tools/cranktrain/bearing_loads.py
 run python3 tools/modified/modified.py --pressures
 run python3 tools/duty/duty.py
+run python3 tools/budgets/budgets.py
 
 echo
 echo "=== generated results against the committed ones"

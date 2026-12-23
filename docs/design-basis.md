@@ -47,7 +47,7 @@ All but the shares are calculated ([`results.md`](../tools/duty/results.md)). Th
 2. **Final drive.** At 70 mph, 15/44 puts the modified original at 70% of its limiter and the custom engine at 78%. On the standard 15/48 the custom engine would run at 85% (calculated). So the custom engine has the stronger need for the taller drive.
 3. **Reserve at 70 mph.** Fifth gear offers 21 to 34 kW against the 13.7 kW needed, enough for 1.1 to 2.8 m/s² (calculated). The low end leaves out all pipe tuning. No dyno curve is held to say where in the range the engine falls.
 4. **Fatigue.** A part stressed once for each firing sees 10 million cycles in about 90 hours, and about 56 million in 500 hours (calculated). Parts must therefore be judged on long-life fatigue strength. Aluminium has no true endurance limit (recalled), so a strength quoted at 500 million cycles is the right kind to use.
-5. **Fuel.** At 70 mph the model gives 4.6 l/100 km for the original on 15/48, 4.4 for the modified engine and 4.5 for the custom one on 15/44, and 4.7 for the custom one on 15/48 (calculated). The gain comes from the gearing. The differences are small against the model's uncertainty.
+5. **Fuel.** At 70 mph the model gives 4.6 l/100 km for the original on 15/48, 4.4 for the modified engine and 4.5 for the custom one on 15/44, and 4.7 for the custom one on 15/48 (calculated). The gain comes from the gearing. The differences are small against the model's uncertainty. [`tools/budgets`](../tools/budgets/results.md) gives 4.9 to 5.2 because it keeps the mixture 10% rich; this section assumes a chemically correct mixture at part load.
 
 ## 3. Bearings
 
@@ -113,7 +113,7 @@ The split between coolant, oil and exhaust is assumed (#13). On that issue its r
 | Limiter at full throttle, heat to coolant | 21.1 kW | 19.5 kW | 23.5 kW |
 | Limiter at full throttle, heat to oil | 8.6 kW | 7.5 kW | 10.5 kW |
 
-All are calculated in [`tools/duty`](../tools/duty/results.md).
+All are calculated in [`tools/duty`](../tools/duty/results.md). The whole-engine budgets in `tools/budgets` give 9.8 to 9.9 kW to coolant at 70 mph on 15/44, from the same model with a round 14 kW of power and a richer mixture.
 
 **Reading.** Each engine puts less heat into coolant and oil than the original in every case. The original's radiators and tank should therefore serve either engine at least as well as they serve the original, provided the air reaches them as before (inferred). Whether they serve the original well is not known: neither their size nor any temperature has been measured.
 
@@ -129,7 +129,7 @@ All are calculated in [`tools/duty`](../tools/duty/results.md).
 
 1. **Full power is treated as a burst.** If the radiators shed only half of the overtaking heat, the coolant warms by about 32 °C a minute (calculated, with 12 kg of metal warming alongside, assumed). An overtake of ten seconds is covered. Minutes at the limiter are not, and would need 300 to 325 W/K.
 2. **The lanes may run the engine too cold.** The lane state gives the coolant only 2.1 kW. Radiators that pass the steady point, taken at half their conductance at lane speed (assumed), would shed that with the coolant about 23 °C above the air (calculated). Cold running lets fuel and water collect in the oil (recalled), which works against a longer oil interval. A search of the service manual's text and the SXV handbook found no thermostat (documented as absent from the text; drawings not checked). **Proposal:** fit a thermostat to the custom engine, and look for one on the owner's.
-3. **Oil heat.** At 70 mph 4.3 kW has to leave through the tank and cases. No oil cooler is drawn. The original has the same task and slightly more heat, so a cooler is not required to match it. Measuring the original's oil temperature after a steady 70 mph run would show whether matching it is good enough.
+3. **Oil heat.** At 70 mph 4.3 kW has to leave through the tank and cases. No oil cooler is drawn. [`tools/budgets`](../tools/budgets/results.md) estimates that the cases, covers and tank shed only 0.7 to 2.1 kW (calculated from assumed air cooling), which would leave half of the heat or more for the coolant or a cooler. The original faces the same sum with slightly more heat, so either it runs hot or the assumed split is too high (inferred). **Proposal:** leave room for an oil cooler on both engines, and decide on it once the original's oil temperature after a steady 70 mph run is known.
 4. **Keep coolant away from the case joint.** This is the original's commonest reported failure. The custom engine has no coolant passage in its cases (checked in the model, failure record), and that is to be kept. The modified engine depends on how well the joint is resealed.
 
 ## 5. Materials and manufacturing route

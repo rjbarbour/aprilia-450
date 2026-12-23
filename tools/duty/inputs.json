@@ -49,7 +49,7 @@
     "surplus": {"value": 0.5, "unit": "share of the heat the radiators fail to shed", "status": "assumed, to show how fast the coolant warms"}
   },
   "gearbox": {
-    "teeth": {"value": [[12, 31], [13, 25], [15, 23], [19, 24], [21, 22]], "status": "documented, reference data section 3, RXV"},
+    "teeth_second_to_fourth": {"value": [[13, 25], [15, 23], [19, 24]], "status": "documented, reference data section 3, RXV; first and fifth are in tools/modified/inputs.json"},
     "centres": {"value": 53.75, "unit": "mm between the gearbox shafts", "status": "calculated on issue #17 for module 2.5, which is inferred"},
     "primary_centres": {"value": 98.4, "unit": "mm, crank to mainshaft", "status": "calculated from positions measured on photographs and the scan, issue #17"},
     "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},

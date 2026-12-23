@@ -4,10 +4,10 @@ gasket-kit,modified,Engine gasket kit,Cases,renew,off-the-shelf,Athena P40001085
 seal-kit,modified,Engine oil seal kit,Cases,renew,off-the-shelf,Athena P400010400027,brixiamoto.com,130.30,EUR,2026-12-23,shipped within 5 days,https://www.brixiamoto.com/en/athena-engine-oil-seal-kit-p400010400027-278304.html,,,1,assumed,"Listed for the RXV 450. Contents not itemised, so whether it includes the pump seals is not known"
 main-shell,modified,Main bearing half-shells,Cases,keep,xv,,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i,,,4,documented,"Selected by class mark: AP9150457 yellow, AP9150456 blue, AP9150324 green. Custom if worn. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12"
 crank,modified,Crankshaft,Crank train,keep,xv,8910375,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,1,assumed,"Measure before anything else. The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550"
-rod,modified,Connecting rod,Crank train,keep,xv,855530,aprilia-parts.nl,480.70,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,2,documented,Renew if out of limits
+rod,modified,Connecting rod,Crank train,keep,xv,855530,aprilia-parts.nl,480.70,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,2,documented,"Renew if out of limits. Length estimated for the 450 and documented for the 550: docs/reference/donor-parts.md, section 1"
 rod-bolt,modified,Rod bolt,Crank train,renew,off-the-shelf,,,,,,,,,,4,documented,"Genuine AP9150127 is no longer available at aprilia-parts.nl (read 2026-12-23). Match a bought bolt to the rod. Thread: reference data section 4. Owners report cutting down Volkswagen bolts, with no strength check (reference data section 12)"
 rod-shell,modified,Big-end half-shells,Crank train,renew,xv,,aprilia-parts.nl,,,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,4,documented,"Selected by class mark: AP9150323 green EUR 36.86, AP9150455 yellow EUR 26.31, AP9150454 blue no longer available. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12"
-piston,modified,"Piston, lower compression",Crank train,replace,custom,,,,,2026-12-23,,https://www.apriliaforum.com/forums/archive/index.php/t-357921.html,,,2,documented,"Genuine 896572 is no longer available at two dealers. No ready-made 450 set was found: T12 Tech (t12tech.com) lists forged Wossner pistons for the 550 only. CP quoted USD 320 each in 2020 for made-to-order pistons on the 450's 16 mm pin (reported in the referenced forum thread, not known to have been made). The original crown height is needed to order. A third ring if it fits"
+piston,modified,"Piston, lower compression",Crank train,replace,custom,,,,,2026-12-23,,https://www.apriliaforum.com/forums/archive/index.php/t-357921.html,,,2,documented,"Genuine 896572 is no longer available at two dealers. No ready-made 450 set was found: T12 Tech (t12tech.com) lists forged Wossner pistons for the 550 only. CP quoted USD 320 each in 2020 for made-to-order pistons on the 450's 16 mm pin (reported in the referenced forum thread, not known to have been made). The original crown height is needed to order. A third ring if it fits. Leads, not chosen: KTM 250 and Husqvarna 250 pistons share the bore and pin. See docs/reference/donor-parts.md, section 2"
 piston-ring,modified,Piston ring set,Crank train,replace,off-the-shelf,,,,,,,,,,2,documented,"Chosen with the piston. Genuine sets for the original piston: AP9150123, 851298"
 gudgeon-pin,modified,Gudgeon pin,Crank train,replace,custom,,,,,,,,,,2,documented,Supplied with the piston
 flywheel-weight,modified,Flywheel weight,Crank train,add,custom,,,,,,,,,,,,The crank taper and nut must carry it; not calculated
@@ -17,8 +17,8 @@ head,modified,Cylinder head,Cylinders and heads,keep,xv,AP9150317,aprilia-parts.
 head-bolt,modified,Head bolt M10 x 58.5,Cylinders and heads,renew,xv,AP9150112,aprilia-parts.nl,27.47,EUR,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-head,,,8,documented,
 head-gasket,modified,Head gasket,Cylinders and heads,renew,off-the-shelf,Centauro 411B03010,aprilia-parts.nl,50.43,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts/411b03010-centauro-cylinder-head-gasket-1430160,,,2,documented,"Listed as replacing 855034, which the catalogue gives as the 450 gasket and which is no longer available. Its thickness was not read. 855035 is the 550 gasket"
 valve-cover-gasket,modified,Head cover gasket,Cylinders and heads,renew,xv,AP9150010,aprilia-parts.nl,7.74,EUR,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/cylinder-head,,,2,documented,
-valve-inlet,modified,Inlet valve,Valve gear,renew,xv,AP9150022,aprilia-parts.nl,112.69,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,4,documented,
-valve-exhaust,modified,Exhaust valve,Valve gear,renew,xv,AP9150023,aprilia-parts.nl,108.45,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,4,documented,
+valve-inlet,modified,Inlet valve,Valve gear,renew,xv,AP9150022,aprilia-parts.nl,112.69,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,4,documented,"Lead if none can be bought, not chosen: Honda CRF250R, needing work. See docs/reference/donor-parts.md, section 4"
+valve-exhaust,modified,Exhaust valve,Valve gear,renew,xv,AP9150023,aprilia-parts.nl,108.45,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,4,documented,"Lead if none can be bought, not chosen: Honda CRF250R, needing work. See docs/reference/donor-parts.md, section 4"
 valve-stem-seal,modified,Valve stem seal,Valve gear,renew,xv,AP9150104,aprilia-parts.nl,5.09,EUR,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,8,documented,
 valve-spring,modified,"Valve spring, wound for a lower rev limit",Valve gear,replace,custom,,,,,,,,,,8,documented,"Genuine: AP9150024 inlet on backorder, AP9150025 exhaust no longer available, at aprilia-parts.nl (read 2026-12-23). Wear limits on free length: reference data section 9"
 spring-seat,modified,Lower spring seat,Valve gear,keep,xv,AP9150028,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,8,documented,
@@ -65,11 +65,11 @@ right-cover,custom,Clutch cover,Cases,,custom,,,,,,,,right_cover.part,,,,
 sprocket-guard,custom,Sprocket guard,Cases,,custom,,,,,,,,sprocket_guard.part,,,,
 guard-screw,custom,Guard screw,Cases,,off-the-shelf,,,,,,,,guard_screw.part,,,,
 crank,custom,Crankshaft,Crank train,,custom,,,,,,,,crank.part,,,,
-rod,custom,Connecting rod,Crank train,,custom,,,,,,,,rod.part,piece=0,,,
+rod,custom,Connecting rod,Crank train,,custom,,,,,,,,rod.part,piece=0,,,"Lead, not chosen: Suzuki GSX-R1000 rod. See docs/reference/donor-parts.md, section 3"
 rod-cap,custom,Connecting rod cap,Crank train,,custom,,,,,,,,rod.part,piece=1,,,Made as one with the rod
 rod-bolt,custom,Rod bolt,Crank train,,off-the-shelf,,,,,,,,rod_bolt.part,,,,
 rod-shell,custom,"Big-end half-shells, pair",Crank train,,off-the-shelf,,,,,,,,shell.part,,,,Size the crank to suit a bought shell
-piston,custom,Piston,Crank train,,global-bin,,,,,2026-12-23,,https://powersports.jepistons.com/pistons-284718,piston.part,,,,"Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom"
+piston,custom,Piston,Crank train,,global-bin,,,,,2026-12-23,,https://powersports.jepistons.com/pistons-284718,piston.part,,,,"Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. More leads: docs/reference/donor-parts.md, section 2"
 gudgeon-pin,custom,Gudgeon pin,Crank train,,global-bin,,,,,,,,wrist_pin.part,,,,Follows the piston
 gudgeon-clip,custom,Gudgeon pin circlip,Crank train,,off-the-shelf,,,,,,,,pin_circlip.part,,,,
 piston-ring,custom,Piston ring,Crank train,,off-the-shelf,,,,,,,,piston_ring.part,,,,
@@ -78,8 +78,8 @@ head,custom,Cylinder head,Cylinders and heads,,custom,,,,,,,,head.part,,,,
 head-stud,custom,Head stud,Cylinders and heads,,off-the-shelf,,,,,,,,stud.part,,,,
 head-gasket,custom,Head gasket,Cylinders and heads,,custom,,,,,,,,head_gasket.part,,,,
 valve-cover,custom,Valve cover,Cylinders and heads,,custom,,,,,,,,valve_cover.part,,,,
-valve-inlet,custom,Inlet valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=29.5,,,
-valve-exhaust,custom,Exhaust valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=25,,,
+valve-inlet,custom,Inlet valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=29.5,,,"Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4"
+valve-exhaust,custom,Exhaust valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=25,,,"Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4"
 valve-spring,custom,Valve spring,Valve gear,,global-bin,,,,,,,,valve_spring.part,,,,Else custom
 retainer,custom,Spring retainer and collets,Valve gear,,global-bin,,,,,,,,retainer.part,,,,
 bucket,custom,Bucket tappet,Valve gear,,global-bin,,,,,,,,bucket.part,,,,
@@ -92,7 +92,7 @@ lay-gear,custom,Lay gear,Timing drive,,custom,,,,,,,,lay_gear.part,,,,
 lay-shaft,custom,Timing lay shaft,Timing drive,,custom,,,,,,,,lay_shaft.part,,,,
 lay-sprocket,custom,Lay shaft left sprocket and pump drive gear,Timing drive,,custom,,,,,,,,lay_sprocket_left.part,,,,
 cam-sprocket,custom,Cam sprocket,Timing drive,,custom,,,,,,,,cam_sprocket.part,,,,
-cam-chain,custom,Cam chain,Timing drive,,off-the-shelf,,,,,,,,cam_chain.part,,,,
+cam-chain,custom,Cam chain,Timing drive,,off-the-shelf,,,,,,,,cam_chain.part,,,,"Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5"
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
 lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,,,,
@@ -106,7 +106,7 @@ oil-plug,custom,Oilway plug,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_pl
 water-pump,custom,Water pump housing,Lubrication and cooling,,custom,,,,,,,,water_pump.part,,,,
 water-pump-shaft,custom,Water pump gear and shaft,Lubrication and cooling,,custom,,,,,,,,water_pump_shaft.part,,,,
 primary-pinion,custom,Primary pinion,"Clutch, gearbox and final drive",,global-bin,,,,,,,,primary_pinion.part,,,,"With the clutch, else custom"
-clutch-basket,custom,Clutch basket with primary gear,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_basket.part,,,,Complete clutch from one engine
+clutch-basket,custom,Clutch basket with primary gear,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_basket.part,,,,"Complete clutch from one engine. Leads, not chosen: docs/reference/donor-parts.md, section 5"
 clutch-hub,custom,Clutch hub,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_hub.part,,,,As the basket
 clutch-pack,custom,Clutch plates,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_pack.part,,,,As the basket
 clutch-pressure-plate,custom,Clutch pressure plate,"Clutch, gearbox and final drive",,global-bin,,,,,,,,pressure_plate.part,,,,As the basket
@@ -122,13 +122,13 @@ plate-screw,custom,Retaining plate screw,"Clutch, gearbox and final drive",,off-
 front-sprocket,custom,Front sprocket,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,output_sprocket.part,,,,
 throttle-body,custom,Throttle body,"Fuel, ignition and electrical",,global-bin,,,,,,,,throttle_body.part,,,,
 inlet-sleeve,custom,Inlet sleeve,"Fuel, ignition and electrical",,custom,,,,,,,,inlet_sleeve.part,,,,Only the part in the gap is drawn; spigots and clips and the rubber grade are not chosen
-injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,injector.part,,,,
+injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,injector.part,,,,"Lead, not chosen: Bosch EV14; the maker publishes a model. See docs/reference/donor-parts.md, section 6"
 fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,,fuel_cap.part,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
 spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK CR8EB,,,,,,,spark_plug.part,,,,
 alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,global-bin,,,,,,,,rotor.part,,,,
 alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,
-starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,Complete starter drive from one engine
+starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5"
 starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
 starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_a.part,,,,Complete starter drive from one engine
 starter-idler-b,custom,Starter idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_b.part,,,,Complete starter drive from one engine
