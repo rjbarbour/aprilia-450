@@ -7,7 +7,7 @@ It covers the modified original and the custom engine. It lists what has to be s
 ## 1. Main points
 
 1. **Nothing about either engine has been measured on hardware.** Nearly every load, heat and life figure rests on a cylinder model that has never been compared with a real engine.
-2. **The cheapest useful step is to measure a running original engine.** Seven measurements (section 3) would replace the assumptions behind most figures for both engines. Three of them (M3, M6 and M7) need only temperature probes, a clamp meter and a scale.
+2. **The cheapest useful step is to measure a running original engine.** Eight measurements (section 3) would replace the assumptions behind most figures for both engines. Three of them (M3, M6 and M7) need only temperature probes, a clamp meter and a scale.
 3. **Simulation can rule a design out. It can't show that one will last.** Wear, sealing, casting quality and assembly are known only from running engines.
 4. **The two engines need different amounts of proof.** The modified original changes a few parts in an engine with a service record, so its tests centre on those parts. The custom engine has to prove everything outside its carried-over gearbox.
 5. **The rebuild life can't be proved yet, because no figure is set.** Section 6 proposes one way to state and test it.
@@ -30,11 +30,12 @@ These need no new parts. They apply to both engines because both are calculated 
 |---|---|---|---|
 | M1 | Cylinder pressure against crank angle, at three speeds from 3,000 rpm upward, at full and part throttle | Burn rate, heat loss and friction in `tools/cylinder`. These set the loads on the piston, rod, crank, bearings and case | Crank position correct to 0.1°: an error of 1° shifts the mean pressure by 3 to 10% (documented, [1]) |
 | M2 | Power and torque against speed on a dyno | The claimed power that sets the "raised inlet" loads. Published test figures are lower than the claim, so those loads may be too severe (#29) | Corrected to a stated standard, ISO 4106 for motorcycles [2] |
-| M3 | Oil temperature in the tank, and coolant temperature into and out of the radiators, at a steady 70 mph and in slow running | The assumed split of heat between oil and coolant, and the oil heat that has no route in the custom engine (#60) | Held until steady, 20 minutes or more (proposed) |
+| M3 | Oil temperature in the tank and coolant temperature at the radiators, at a steady 70 mph and in slow running | The assumed 110 °C oil and 90 °C coolant. It shows whether the original gets rid of its oil heat, not how much heat that is | Held until steady, 20 minutes or more (proposed) |
 | M4 | Fuel used at a steady 70 mph | The fuel figures for both engines (`tools/budgets`) | Measured by weight over 30 minutes or more (proposed) |
-| M5 | Oil pressure and flow against speed, hot and cold | Pump output, which is undocumented | Gauge at the main gallery |
+| M5 | Oil pressure at the main gallery, and oil flow in two places, against speed, hot and cold | Pump output, which is undocumented. Pressure alone does not give it, because the relief valve returns some of the flow | A gauge at the gallery; a flow meter in the scavenge return to the tank for what the engine uses; the pump alone on a bench, at the measured pressures and speeds, for its total delivery |
 | M6 | Generator current at idle and at speed, with the lights and fan on | The electrical account, which may not close at idle (#60) | Clamp meter |
 | M7 | Weight of the engine, with a list of what is on it | The claimed 32.4 kg, whose contents are unknown | Within 0.2 kg (proposed) |
+| M8 | Heat carried by the coolant and by the oil, on the dyno at the 70 mph load and at full power | The assumed split of heat between coolant, oil and exhaust (#13), and the oil heat that has no route in the custom engine (#60) | For each fluid: flow from a meter in the line, times its heat capacity, times the temperature change between the engine's outlet and inlet. The sum of power, coolant, oil and exhaust heat agrees with the fuel's energy within 10% (proposed) |
 
 Then rerun the cylinder model with M1 and M2. Until the model matches both, treat every stress and bearing figure as a comparison between designs, not a prediction. A match within 5% on mean pressure and peak pressure is proposed.
 
@@ -49,10 +50,10 @@ These come after section 3 where they can, because better inputs matter more tha
 | S1 | Both | Torque suits slow lanes and 70 mph | One-dimensional gas flow with the real intake and exhaust lengths | Beats or matches the original below 6,000 rpm (proposed) | Not started. Pipe dimensions missing |
 | S2 | Both | The mixture does not knock on pump fuel | Knock model fitted to M1 | No knock at full load with the hottest expected intake air (proposed) | Not started |
 | S3 | Cust | Crank fatigue at the crankpin and drillings | Stress over the whole cycle, two mesh sizes | 1.5 (project) | Being redrawn, #13 |
-| S4 | Cust | Case walls round the main bearings | As S3, with the casting strength from B1 | 1.5 (project) | 1.11 at the raised inlet loads, #14 |
-| S5 | Cust | Mounts and output bearing under chain pull | Stress with about 5.5 kN of chain pull, and a shock case the designer sets | 1.5 (project) | Being solved, #14 |
+| S4 | Cust | Case walls round the main bearings | As S3, with the casting strength from B1 | 1.5 (project) | Lowest 1.11 at the raised inlet loads (calculated from assumed strengths, [`model/README.md`](../model/README.md)) |
+| S5 | Cust | Mounts and output bearing under chain pull | Stress with about 5.5 kN of chain pull (calculated from an assumed limit of tyre grip, [`tools/budgets/results.md`](../tools/budgets/results.md)), and a shock case the designer sets | 1.5 (project) | Being solved, #14 |
 | S6 | Both | The crank's twisting frequencies stay clear of the firing pulses | Mass and spring model, including the rotor, the primary gear and any added flywheel | No resonance in the working range, or its stress shown to be low (proposed) | Not started |
-| S7 | Cust | Main and rod bearing films | Bearing model with a flexible housing and tilt | Least film above the combined roughness of shaft and shell; the designer sets it | Rigid model only, #13: 1.0 µm as drawn, 2.0 to 2.2 µm proposed. The 5.3 µm tilt is left out |
+| S7 | Cust | Main and rod bearing films | Bearing model with a flexible housing and tilt | Least film above the combined roughness of shaft and shell; the designer sets it | Rigid model only: least film 1.0 µm as drawn and 2.0 to 2.2 µm proposed, at 3,000 rpm (calculated from an assumed oil viscosity, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075)). It leaves out the bearing's 5.3 µm tilt (calculated, [`model/README.md`](../model/README.md)) |
 | S8 | Both | Valve gear follows the cam | Flexible valve gear model up to 10% over the rev limit | No loss of contact, no spring coils touching (proposed) | Rigid sums only |
 | S9 | Both | Piston crown, pin bosses and ring lands | Heat and stress together | 1.5 on fatigue (project) and the alloy's strength at temperature | Not started. The original's early pistons broke here |
 | S10 | Cust | Head temperature between the valve seats, and coolant flow | Coolant flow and heat model of the real jackets | Set by the head alloy; no boiling (proposed) | Not started. The jackets are simplified |
@@ -97,9 +98,9 @@ The modified original can skip D1's motoring if its lower end has not been opene
 
 **What is wanted.** Intervals about halfway between the RXV's and a Honda CRF300L's (owner). No figure is set for rebuild life. Aprilia asks for new pistons and rings at 9,000 km on the restricted road version, 90 hours for hobby sport and 75 hours in competition (documented; reference data, section 8).
 
-**What a test can show.** A published test code for motorcycle engines runs 60 hours for reliability and 100 hours for durability (documented, [3], read from an extract). One engine passing 100 hours shows that nothing fails early. It doesn't prove a life, because owners' reports of the original run from 15 to about 600 hours. That spread is wider than one test can see.
+**What a test can show.** A published test code for motorcycle engines runs 60 hours for reliability and 100 hours for durability (documented, [3], read from an extract). One engine passing 100 hours shows that nothing fails early. It doesn't prove a life, because owners' reports of the original run from 15 to about 600 hours (recalled by owners, [failure record](reference/failure-record.md)). That spread is wider than one test can see.
 
-**Two targets are needed.** The crank, rods and cases are meant to outlast several rebuilds. The draft design basis (#8) judges them against 500 hours, which only fatigue sums and part tests can address. The wearing parts set the rebuild.
+**Two targets are needed.** The crank, rods and cases are meant to outlast several rebuilds. The draft design basis (#8) judges them against 500 hours (assumed), which only fatigue sums and part tests can address. The wearing parts set the rebuild.
 
 **Proposed way to state the rebuild target:** the hours at the owner's own mix of road and lanes after which every wearing part is still inside its limit. Proposed first figure: 150 hours before the pistons are changed. That is about 1.7 times Aprilia's hobby figure and rests on nothing but judgement (assumed). The owner sets it.
 
@@ -134,7 +135,7 @@ A calculation or a test can't settle these. Each needs judgement by someone who 
 |---|---|
 | REQ001, REQ002: fits the frame and connections | Tape checks on the bike (#2), then a trial fit |
 | REQ003: stays within the original outline | Comparison with the engine scan; no test needed |
-| REQ004: holds 70 mph with power in reserve | M2, M3, S1, D5, D6 |
+| REQ004: holds 70 mph with power in reserve | M2, M3, M8, S1, D5, D6 |
 | REQ005: well behaved at low speed and idle | S1, S6, D7 |
 | REQ006: starts and runs dependably | B2, B7, D1, D2, D9 |
 | REQ007: service interval | D9 with oil samples |
@@ -152,7 +153,7 @@ The failure modes these items have to cover are in [the integration review on is
 ## 10. Limits of this plan
 
 - Claude wrote it from general practice and the project's own findings. No engine designer has reviewed it.
-- The oil items (S7, S12, B7) will change when #13 settles the oil route. The frame items wait for #2.
+- The oil items (M5, S7, S12, B7) will change when #13 settles the oil route. The frame items wait for #2.
 - It gives no costs. None has been quoted.
 
 ## 11. Sources
