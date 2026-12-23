@@ -78,6 +78,7 @@ class Train:
         self.mp = m["piston_group"] / 1e3 * scale
         self.mr, self.c, self.ir = assemble(m["rod_parts"])
         self.mr, self.ir = self.mr * scale, self.ir * scale
+        self.inertia = (m["crank_inertia"] + m["attached_inertia"]) / 1e6
         self.unbalance = (m["crank_unbalance"] if unbalance is None else unbalance) / 1e6   # kg m, away from the pin
         self.x = np.arange(N)
         self.pin = 1j * np.exp(1j * np.radians(g["front_axis"] + self.x))
@@ -244,8 +245,7 @@ def main():
                 row["rock_Nm"] = round(np.abs(a["rock"]).max(), 1)
                 row["torque_mean_Nm"] = round(a["torque"].mean(), 1)
                 e = np.cumsum(a["torque"] - a["torque"].mean()) * math.radians(1)
-                inertia = (m["crank_inertia"] + m["attached_inertia"]) / 1e6
-                row["speed_swing_pct"] = round(100 * np.ptp(e) / (inertia * (rpm * math.pi / 30) ** 2), 1)
+                row["speed_swing_pct"] = round(100 * np.ptp(e) / (t.inertia * (rpm * math.pi / 30) ** 2), 1)
                 rows.append(row)
     with open(HERE / "cases.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n")

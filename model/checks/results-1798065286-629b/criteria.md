@@ -14,9 +14,9 @@ Design version 1798065286-629b, 2026-12-23. Nothing has been built. Every result
 |---|---|---|---|---|
 | 32CrMoV13 crank, nitrided | 1,300 | not used | 780 | tensile: [documented](https://www.smithmetal.com/pdf/steel/32-cdv-13.pdf) as an upper figure for the core; the maker's table lists 1,080 and 1,280 after tempering. Fatigue: assumed, 0.5 x 1,300 x 0.8 for surface and size x 1.5 for nitriding |
 | 4340 crank, not nitrided, for comparison | 1,100 | not used | 440 | assumed, 0.5 x 1,100 x 0.8 |
-| Titanium 6Al-4V rods | 900 | 830 | 357 | yield: documented (voestalpine data sheet); tensile: assumed; fatigue: assumed, 0.7 of the 510 MPa documented for smooth bars |
+| Titanium 6Al-4V rods | 900 | 830 | 357 | yield: documented ([voestalpine, Titanium Grade 5 data sheet](https://www.voestalpine.com/specialtymetals/eu/app/uploads/sites/251/2026/03/Titanium-Grade-5-Ti6Al4V.pdf)); tensile: assumed; fatigue: assumed, 0.7 of the 510 MPa documented for smooth bars ([Aerospace Metals, Ti-6Al-4V Grade 5 annealed data sheet](https://www.aerospacemetals.com/wp-content/uploads/2023/07/Titanium-Ti-6Al-4V-Grade-5-Annealed.pdf)) |
 
-The 1.5 for nitriding rests on one paper (Politecnico di Milano, on a steel equivalent to 4340 at 1,010 MPa tensile): the rotating-bending limit rose 51%, from 491 to about 743 MPa (documented). It has not been shown for this steel, this depth of case or a groove of this radius. With nitrided 4340 at 1,100 MPa the lowest factor would be about 1.3 (calculated).
+The 1.5 for nitriding rests on one paper ([Guagliano and others, Politecnico di Milano, "Nitriding duration reduction without sacrificing mechanical characteristics and fatigue behavior"](https://re.public.polimi.it/retrieve/e0c31c0d-9431-4599-e053-1705fe0aef77/Nitriding%20duration%20reduction%20without%20sacrificing%20mechanical%20characteristics%20and%20fatigue%20behavior_11311-968456_Guagliano.pdf), on a steel equivalent to 4340 at 1,010 MPa tensile): the rotating-bending limit rose 51%, from 491 to about 743 MPa (documented). It has not been shown for this steel, this depth of case or a groove of this radius. With nitrided 4340 at 1,100 MPa the lowest factor would be about 1.3 (calculated).
 
 ## Crank, lowest fatigue factor
 
