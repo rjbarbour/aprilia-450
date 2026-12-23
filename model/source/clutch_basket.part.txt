@@ -2,8 +2,10 @@ partdown 2
 part "Clutch basket with primary gear, 56 teeth" {
   material "A380 aluminium" (density: 0.0027 g/mm3)
   color "#a9adb3"
-  made by cast then turn then mill as "Die casting"
-  // why: a cup turned from a casting, with the finger slots milled; the steel gear ring is riveted on in the real part
+  bought
+  designation "Complete wet clutch from one production engine, donor not chosen: basket with 56-tooth primary gear, hub, plates, pressure plate and springs"
+  // why: the parts list proposes a complete clutch from another engine, bought as one item
+  // rough: a stand-in drawn to the original's tooth count and plate sizes until a donor is chosen
   sketch gear_plan on yz(-90) { g = gear(56, module: 2.5, arcs: true, turn: 2.055 deg) - circle(d: 32) }
   primary_gear = extrude(gear_plan, 12)
   sketch back_plan on yz(-93) { b = circle(d: 134) - circle(d: 32) }

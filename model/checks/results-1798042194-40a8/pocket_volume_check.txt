@@ -1,0 +1,4 @@
+inlet gap 4.80, exhaust gap 4.20, inlet pocket 36.5 mm, exhaust pocket 31.0 mm: pockets take 1.267 cc out of the crown (0.1 mm grid, calculated from the drawn figures)
+inlet gap 5.25, exhaust gap 4.57, inlet pocket 36.5 mm, exhaust pocket 31.0 mm: pockets take 1.753 cc out of the crown (0.1 mm grid, calculated from the drawn figures)
+inlet gap 5.28, exhaust gap 4.60, inlet pocket 34.5 mm, exhaust pocket 31.0 mm: pockets take 1.623 cc out of the crown (0.1 mm grid, calculated from the drawn figures)
+inlet gap 4.80, exhaust gap 4.60, inlet pocket 36.5 mm, exhaust pocket 31.0 mm: pockets take 1.434 cc out of the crown (0.1 mm grid, calculated from the drawn figures)

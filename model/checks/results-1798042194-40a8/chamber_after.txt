@@ -1,0 +1,10 @@
+Chamber volume at firing top dead centre, by flood fill of the gas space on a 0.5 mm grid of the kernel's distances (gen/chamber.py). The grid figure is good to about 0.3 cc (calculated on the model; nothing is built).
+Swept volume of one cylinder: 76 x 49.5 mm = 224.55 cc (calculated). Compression ratio = (swept + chamber) / chamber.
+
+front (spin 409.9) before 20.84 cc, 11.78:1; after 21.19 cc, 11.60:1; with the grid figure 0.3 cc either way, after lies between 11.45:1 and 11.75:1
+rear (spin 692.9)  before 20.84 cc, 11.78:1; after 21.19 cc, 11.60:1; with the grid figure 0.3 cc either way, after lies between 11.45:1 and 11.75:1
+
+Check by calculation from the drawn pocket figures (gen/pocketvol.py, pocket_volume_check.txt): the pockets took 1.267 cc out of the crown before and take 1.623 cc now, 0.356 cc more; the grid figures above differ by 0.35 cc.
+Stop limit in the task: 11.5:1, which is 21.39 cc of chamber.
+The first rear run after the change stopped because its probe was killed for lack of memory (chamber_after_raw.txt); the rear figure is from the re-run (chamber_after_rear_retry.txt).
+An earlier record gave the front chamber as 20.46 cc and the rear as 20.84 cc. Both measure 20.84 cc now, before this change; the cause of the earlier 20.46 was not found. gen/chamber.py used to read the last run's distances when a probe failed without a message, which may be the cause; it now stops instead.

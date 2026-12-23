@@ -1,0 +1,15 @@
+case_right: thin places in "after" that were not in "before". Each is measured on lines 0.1 mm fine through the middle sample and 1.5 mm to each side of it. A wall reads about the same to both sides. The tip of a corner grows by 1.5 mm or more to one side and shrinks or ends to the other
+  x=-2: y -11..-6, z -98..-97, at [-2.0, -8, -98]: wall 4.9 mm
+  x=-2: y 22..45, z -98..-97, at [-2.0, 34, -98]: wall 4.9 mm
+  x=-2: y 162..167, z -98..-97, at [-2.0, 165, -98]: wall 4.9 mm
+  x=-2: y 162..168, z -62..-61, at [-2.0, 165, -61]: wall 4.9 mm
+  x=-12: y -11..-6, z -98..-97, at [-12.0, -8, -98]: wall 4.9 mm
+  x=-12: y 22..45, z -98..-97, at [-12.0, 34, -98]: wall 4.9 mm
+  x=-12: y 162..167, z -98..-97, at [-12.0, 165, -98]: wall 4.9 mm
+  x=-12: y 162..168, z -62..-61, at [-12.0, 165, -61]: wall 4.9 mm
+  x=-22: y 162..167, z -98..-97, at [-22.0, 165, -98]: wall 4.9 mm
+  x=-22: y 162..168, z -62..-61, at [-22.0, 165, -61]: wall 4.9 mm
+  z=-90: x -30..-28, y 159..171, at [-29.5, 159, -90]: wall 4.9 mm
+  z=-84: x -30..-28, y 159..171, at [-29.5, 159, -84]: wall 4.9 mm
+  z=-70: x -30..-28, y 159..171, at [-29.5, 159, -70]: wall 4.9 mm
+  new places: 13, of which walls: 13; thinnest new wall 4.9 mm

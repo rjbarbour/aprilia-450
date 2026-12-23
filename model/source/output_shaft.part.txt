@@ -2,7 +2,9 @@ partdown 2
 part "Gearbox output shaft" {
   material "8620 steel" (density: 0.00785 g/mm3)
   color "#858b93"
-  made by machine then heat_treat then grind
+  // why: comes with the original gear set, which the mainshaft lists
+  bought
+  designation ""
   // Tooth counts are the manual's RXV figures (31, 25, 23, 24, 22). The end stands 115.4 from the centre plane, as measured on the scan
   // rough: gears are drawn fixed to the shaft
   sketch core on yz(-38) { c = circle(d: 24) }
