@@ -1,0 +1,41 @@
+{
+  "_note": "Inputs to bearing_loads.py. Dimensions drawn in the model are read from model/source/ and are not repeated here. Each entry carries its evidence status. The script stops if an entry it needs is missing or has no status. Masses in g, lengths in mm, moments of inertia in kg mm2.",
+  "geometry": {
+    "bore": {"from": "model/source/barrel.part.txt", "param": "bore"},
+    "stroke": {"from": "model/source/crank.part.txt", "param": "stroke"},
+    "rod": {"from": "model/source/rod.part.txt", "param": "length"},
+    "pin_d": {"from": "model/source/crank.part.txt", "param": "pin_d"},
+    "main_d": {"from": "model/source/crank.part.txt", "param": "main_d"},
+    "rod_bearing_width": {"from": "model/source/crank_train.asm.txt", "match": "use front_rod_shell = .*width: ([\\d.]+)\\)"},
+    "main_bearing_width": {"from": "model/source/main_shell.part.txt", "param": "width"},
+    "front_axis": {"from": "model/source/crank_train.asm.txt", "match": "let af = ([\\d.]+) deg", "note": "Front cylinder, degrees forward of vertical; also the crank angle of its top dead centre, as the crankpin is straight up at 0"},
+    "rear_axis": {"from": "model/source/crank_train.asm.txt", "match": "let ar = ([\\d.]+) deg", "note": "Rear cylinder, degrees rearward of vertical"},
+    "firing_interval": {"value": 283, "status": "documented, reference data section 2, item 8: rear fires after front"},
+    "rod_offset": {"from": "model/source/crank.part.txt", "match": "frame pin_rear = place\\(origin: \\[([\\d.]+),", "note": "Front rod to the right of the centre plane, rear rod to the left"},
+    "main_offset": {"from": "model/source/crank_train.asm.txt", "match": "frame left_main_shell = place\\(origin: \\[([\\d.]+),", "note": "Middle of each main bearing from the centre plane"},
+    "oil_feed": {"from": "model/source/crank_train.asm.txt", "match": "use main_shell_left = .*feed_turn: (-?[\\d.]+) deg", "note": "Main bearing feed hole, degrees from the rearward axis, up positive"}
+  },
+  "masses": {
+    "piston_group": {"value": 283.84, "status": "measured in the model", "note": "Piston 211.5, pin 51.2, rings 20.2, clips 0.94"},
+    "rod_parts": {"value": [["rod half", 338.68, 53.098, 505.62], ["cap", 127.51, -16.395, 49.48], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model; shell inertia calculated as a thin ring", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
+    "crank_mass": {"value": 2802.24, "status": "measured in the model"},
+    "crank_unbalance": {"value": 8596, "unit": "g mm", "status": "measured in the model: mass centre 3.068 mm from the axis, on the side away from the crankpin", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
+    "crank_inertia": {"value": 2578, "status": "measured in the model, about the crank's axis"},
+    "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced"}
+  },
+  "original_masses": {
+    "scale": {"value": [0.75, 1.0], "status": "assumed: the original's piston and rod masses are not held. Its loads are run with the custom model's masses and with three quarters of them"},
+    "crank_unbalance": {"value": "best", "status": "assumed: the original's counterweight is not held, so it is taken at the value that gives the smallest peak shaking force"}
+  },
+  "pressures": {
+    "strong_cycle": {"from": "tools/cylinder/inputs.json", "key": "shared.single_cycle_peak", "note": "Strongest single cycles against the mean cycle"},
+    "burn_family": {"from": "tools/cylinder/inputs.json", "key": "shared.burn_family", "note": "Fast, middle and slow; they name the pressure histories to use"},
+    "burn_centre": {"from": "tools/cylinder/inputs.json", "key": "shared.burn_centre"},
+    "early_centre": {"from": "tools/cylinder/inputs.json", "key": "shared.early_centre"},
+    "throttle_openings": {"from": "tools/cylinder/inputs.json", "key": "throttle_openings"}
+  },
+  "limits": {
+    "heavy_metal_density": {"value": 17.5, "unit": "g/cm3", "status": "recalled, tungsten alloy; to be checked against a supplier's sheet"},
+    "steel_density": {"from": "model/source/crank.part.txt", "match": "material \"4340 steel\" \\(density: ([\\d.]+) g/mm3", "note": "g/mm3"}
+  }
+}

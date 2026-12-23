@@ -5,3 +5,6 @@ sources/
 *.stl
 *.npy
 __pycache__/
+
+# Regenerated in seconds by tools/cranktrain/bearing_loads.py --histories
+tools/cranktrain/load-histories.npz

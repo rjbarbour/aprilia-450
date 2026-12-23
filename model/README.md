@@ -170,7 +170,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 11. Head: 1.31 mm of metal under each inlet bucket bore; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
 12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). The model gears the valve to the rocker at a fixed ratio. No valve spring is designed.
 13. The front exhaust valves stand 0.29 mm further into the chamber than the rear at firing top dead centre. Not re-checked at this version, where both chambers measure the same volume.
-14. No balance calculation has been run on the crank as drawn.
+14. The crank as drawn has 31% of the counterweight that would make the shaking force smallest (calculated, `tools/cranktrain/results.md`). The comment in `source/crank.part.txt` says about three quarters; the calculation does not support it.
 15. The rod and cap stress set-ups carry the loads of the piston before it lost about 1 g, and were not re-run.
 16. `build_it.tab.txt` has no generator now, so a change to the build order has to be made in the tab by hand.
 
