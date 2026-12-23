@@ -6,9 +6,9 @@ Written by `cylinder.py`. Do not edit by hand. Every figure below is calculated 
 
 | Check | Result | |
 |---|---|---|
-| Closed adiabatic compression, end temperature | 1478.81 K against 1478.82 K by separate integration | pass |
+| Closed adiabatic compression, end temperature | 1484.10 K against 1484.11 K by separate integration | pass |
 | Constant-volume burn from 700 K and 2 MPa | 2932 K, 9.17 MPa against 2932 K, 9.17 MPa | pass |
-| Halving the step at 9,000 rpm | peak pressure 5.811 and 5.808 MPa, work 228.14 and 227.94 J | pass |
+| Halving the step at 9,000 rpm | peak pressure 6.027 and 6.023 MPa, work 237.88 and 237.70 J | pass |
 | Energy account, 9,000 rpm | closes to 0.00% of the fuel energy (tolerance 0.5%) | pass |
 
 ## How to read the pressures
@@ -23,29 +23,29 @@ Each peak is for the average cycle with the middle burn, then the range from slo
 
 | rpm | Peak, MPa | Range | Early | Brake torque, N m | Brake power, kW (hp) | Volumetric efficiency | Heat to walls, kW |
 |---|---|---|---|---|---|---|---|
-| 2,000 | 5.8 | 5.5 to 6.2 | 7.0 | 31.6 | 6.6 (9) | 0.77 | 4.7 |
-| 3,000 | 5.7 | 5.5 to 6.2 | 7.0 | 31.8 | 10.0 (13) | 0.75 | 5.7 |
-| 4,000 | 5.8 | 5.5 to 6.2 | 7.0 | 32.0 | 13.4 (18) | 0.75 | 6.7 |
-| 5,000 | 5.8 | 5.6 to 6.2 | 7.1 | 31.8 | 16.6 (22) | 0.75 | 7.7 |
-| 6,000 | 5.8 | 5.6 to 6.2 | 7.1 | 31.2 | 19.6 (26) | 0.75 | 8.7 |
-| 7,000 | 5.8 | 5.6 to 6.2 | 7.1 | 30.5 | 22.3 (30) | 0.74 | 9.6 |
-| 7,600 | 5.8 | 5.6 to 6.2 | 7.1 | 29.9 | 23.8 (32) | 0.74 | 10.2 |
-| 8,000 | 5.8 | 5.6 to 6.2 | 7.1 | 29.5 | 24.7 (33) | 0.74 | 10.5 |
-| 9,000 | 5.8 | 5.6 to 6.2 | 7.1 | 28.4 | 26.7 (36) | 0.73 | 11.4 |
+| 2,000 | 5.8 | 5.6 to 6.3 | 7.1 | 31.6 | 6.6 (9) | 0.78 | 4.7 |
+| 3,000 | 5.9 | 5.6 to 6.3 | 7.2 | 32.4 | 10.2 (14) | 0.77 | 5.8 |
+| 4,000 | 6.0 | 5.7 to 6.4 | 7.3 | 32.9 | 13.8 (18) | 0.77 | 6.8 |
+| 5,000 | 6.0 | 5.7 to 6.4 | 7.3 | 32.9 | 17.2 (23) | 0.77 | 7.8 |
+| 6,000 | 6.0 | 5.8 to 6.5 | 7.3 | 32.5 | 20.4 (27) | 0.77 | 8.8 |
+| 7,000 | 6.0 | 5.8 to 6.5 | 7.4 | 31.8 | 23.3 (31) | 0.77 | 9.7 |
+| 7,600 | 6.0 | 5.8 to 6.5 | 7.4 | 31.3 | 24.9 (33) | 0.77 | 10.3 |
+| 8,000 | 6.0 | 5.8 to 6.5 | 7.4 | 30.9 | 25.9 (35) | 0.77 | 10.7 |
+| 9,000 | 6.0 | 5.8 to 6.4 | 7.3 | 29.9 | 28.1 (38) | 0.76 | 11.6 |
 
 **Raised inlet, ratio 1.144**
 
 | rpm | Peak, MPa | Range | Early | Brake torque, N m | Brake power, kW (hp) | Volumetric efficiency | Heat to walls, kW |
 |---|---|---|---|---|---|---|---|
-| 2,000 | 7.6 | 7.3 to 8.2 | 9.3 | 45.9 | 9.6 (13) | 1.34 | 6.1 |
-| 3,000 | 7.8 | 7.4 to 8.4 | 9.5 | 48.0 | 15.1 (20) | 1.23 | 7.4 |
-| 4,000 | 7.9 | 7.5 to 8.4 | 9.6 | 48.6 | 20.3 (27) | 1.17 | 8.7 |
-| 5,000 | 7.9 | 7.5 to 8.5 | 9.6 | 48.3 | 25.3 (34) | 1.14 | 9.8 |
-| 6,000 | 7.9 | 7.5 to 8.4 | 9.6 | 47.4 | 29.8 (40) | 1.10 | 10.9 |
-| 7,000 | 7.8 | 7.4 to 8.4 | 9.5 | 45.9 | 33.6 (45) | 1.07 | 12.0 |
-| 7,600 | 7.7 | 7.4 to 8.3 | 9.4 | 44.8 | 35.6 (48) | 1.05 | 12.6 |
-| 8,000 | 7.7 | 7.3 to 8.2 | 9.4 | 43.9 | 36.8 (49) | 1.03 | 13.0 |
-| 9,000 | 7.5 | 7.2 to 8.1 | 9.2 | 41.4 | 39.0 (52) | 1.00 | 13.9 |
+| 2,000 | 7.5 | 7.2 to 8.1 | 9.2 | 44.3 | 9.3 (12) | 1.22 | 5.9 |
+| 3,000 | 7.7 | 7.3 to 8.3 | 9.4 | 46.5 | 14.6 (20) | 1.15 | 7.3 |
+| 4,000 | 7.8 | 7.4 to 8.4 | 9.5 | 47.2 | 19.8 (27) | 1.11 | 8.5 |
+| 5,000 | 7.8 | 7.5 to 8.4 | 9.5 | 47.1 | 24.7 (33) | 1.09 | 9.6 |
+| 6,000 | 7.8 | 7.5 to 8.4 | 9.5 | 46.5 | 29.2 (39) | 1.06 | 10.8 |
+| 7,000 | 7.8 | 7.4 to 8.3 | 9.5 | 45.2 | 33.1 (44) | 1.04 | 11.8 |
+| 7,600 | 7.7 | 7.4 to 8.3 | 9.4 | 44.2 | 35.2 (47) | 1.02 | 12.4 |
+| 8,000 | 7.7 | 7.3 to 8.2 | 9.3 | 43.4 | 36.3 (49) | 1.01 | 12.8 |
+| 9,000 | 7.5 | 7.2 to 8.1 | 9.2 | 41.1 | 38.8 (52) | 0.98 | 13.8 |
 
 
 ## Original 45.2, RXV timing
@@ -122,4 +122,4 @@ Each peak is for the average cycle with the middle burn, then the range from slo
 | 11,500 | 8.0 | 7.7 to 8.6 | 9.8 | 37.5 | 45.2 (61) | 0.94 | 16.8 |
 
 
-Worst energy error over all cases: 0.00% of fuel energy; worst drift between cycles: 0.000%.
+Worst energy error over all cases: 0.00% of fuel energy; worst drift between cycles: 0.001%.
