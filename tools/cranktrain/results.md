@@ -42,23 +42,23 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 
 | Speed | Case | Rod bearing | Left main | Right main | Main, mean over cycle, MPa | Piston side thrust, kN |
 |---|---|---|---|---|---|---|
-| 3,000 | full throttle, untuned | 24.7 (41) | 15.5 (17) | 15.5 (17) | 2.6 | 2.1 |
-| 3,000 | full throttle, raised inlet | 33.0 (56) | 20.5 (22) | 20.5 (22) | 3.3 | 2.8 |
-| 3,000 | full throttle, raised inlet, fast early burn | 40.6 (68) | 25.2 (28) | 25.2 (28) | 3.5 | 2.8 |
+| 3,000 | full throttle, untuned | 24.6 (41) | 15.5 (17) | 15.5 (17) | 2.6 | 2.1 |
+| 3,000 | full throttle, raised inlet | 33.0 (55) | 20.5 (22) | 20.5 (22) | 3.3 | 2.8 |
+| 3,000 | full throttle, raised inlet, fast early burn | 40.5 (68) | 25.1 (28) | 25.1 (28) | 3.5 | 2.8 |
 | 3,000 | strongest cycle, raised inlet | 40.0 (67) | 24.8 (27) | 24.8 (27) | 3.9 | 3.4 |
 | 3,000 | no gas load | 1.7 (3) | 0.6 (1) | 0.6 (1) | 0.4 | 0.1 |
 | 5,000 | full throttle, untuned | 22.3 (38) | 14.9 (16) | 14.9 (16) | 2.9 | 2.0 |
 | 5,000 | full throttle, raised inlet | 30.6 (52) | 19.9 (22) | 19.9 (22) | 3.7 | 2.7 |
 | 5,000 | full throttle, raised inlet, fast early burn | 38.3 (64) | 24.6 (27) | 24.6 (27) | 3.9 | 2.7 |
-| 5,000 | strongest cycle, raised inlet | 37.8 (63) | 24.3 (27) | 24.3 (27) | 4.3 | 3.3 |
+| 5,000 | strongest cycle, raised inlet | 37.7 (63) | 24.3 (27) | 24.2 (27) | 4.3 | 3.3 |
 | 5,000 | no gas load | 4.7 (8) | 1.5 (2) | 1.5 (2) | 1.1 | 0.3 |
 | 7,600 | full throttle, untuned | 16.7 (28) | 13.1 (14) | 13.1 (14) | 3.6 | 1.6 |
-| 7,600 | full throttle, raised inlet | 24.3 (41) | 17.8 (20) | 17.7 (20) | 4.3 | 2.3 |
+| 7,600 | full throttle, raised inlet | 24.3 (41) | 17.7 (20) | 17.7 (20) | 4.3 | 2.3 |
 | 7,600 | full throttle, raised inlet, fast early burn | 31.7 (53) | 22.3 (24) | 22.3 (24) | 4.5 | 2.3 |
 | 7,600 | strongest cycle, raised inlet | 31.3 (53) | 22.0 (24) | 22.0 (24) | 4.9 | 2.9 |
 | 7,600 | no gas load | 10.9 (18) | 3.5 (4) | 3.5 (4) | 2.5 | 0.8 |
 | 9,000 | full throttle, untuned | 15.3 (26) | 11.7 (13) | 11.7 (13) | 4.2 | 1.4 |
-| 9,000 | full throttle, raised inlet | 19.4 (33) | 15.9 (18) | 15.9 (17) | 4.8 | 2.0 |
+| 9,000 | full throttle, raised inlet | 19.4 (33) | 15.9 (17) | 15.9 (17) | 4.8 | 1.9 |
 | 9,000 | full throttle, raised inlet, fast early burn | 26.4 (44) | 20.3 (22) | 20.3 (22) | 5.0 | 2.0 |
 | 9,000 | strongest cycle, raised inlet | 26.2 (44) | 20.1 (22) | 20.1 (22) | 5.3 | 2.5 |
 | 9,000 | no gas load | 15.3 (26) | 5.0 (5) | 5.0 (5) | 3.5 | 1.1 |
@@ -69,25 +69,25 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 
 | Speed | Case | Rod bearing | Left main | Right main | Main, mean over cycle, MPa | Piston side thrust, kN |
 |---|---|---|---|---|---|---|
-| 3,000 | full throttle, untuned | 24.7 (41) | 15.7 (17) | 15.7 (17) | 2.5 | 2.1 |
-| 3,000 | full throttle, raised inlet | 33.0 (56) | 20.8 (23) | 20.8 (23) | 3.3 | 2.8 |
-| 3,000 | full throttle, raised inlet, fast early burn | 40.6 (68) | 25.4 (28) | 25.4 (28) | 3.5 | 2.8 |
+| 3,000 | full throttle, untuned | 24.6 (41) | 15.7 (17) | 15.7 (17) | 2.5 | 2.1 |
+| 3,000 | full throttle, raised inlet | 33.0 (55) | 20.8 (23) | 20.8 (23) | 3.3 | 2.8 |
+| 3,000 | full throttle, raised inlet, fast early burn | 40.5 (68) | 25.4 (28) | 25.4 (28) | 3.5 | 2.8 |
 | 3,000 | strongest cycle, raised inlet | 40.0 (67) | 25.1 (28) | 25.1 (28) | 3.9 | 3.4 |
 | 3,000 | no gas load | 1.7 (3) | 0.3 (0) | 0.3 (0) | 0.2 | 0.1 |
 | 5,000 | full throttle, untuned | 22.3 (38) | 15.6 (17) | 15.6 (17) | 2.8 | 2.0 |
 | 5,000 | full throttle, raised inlet | 30.6 (52) | 20.6 (23) | 20.6 (23) | 3.5 | 2.7 |
 | 5,000 | full throttle, raised inlet, fast early burn | 38.3 (64) | 25.3 (28) | 25.3 (28) | 3.8 | 2.7 |
-| 5,000 | strongest cycle, raised inlet | 37.8 (63) | 25.0 (27) | 25.0 (27) | 4.1 | 3.3 |
+| 5,000 | strongest cycle, raised inlet | 37.7 (63) | 25.0 (27) | 25.0 (27) | 4.1 | 3.3 |
 | 5,000 | no gas load | 4.7 (8) | 0.8 (1) | 0.8 (1) | 0.5 | 0.3 |
 | 7,600 | full throttle, untuned | 16.7 (28) | 14.7 (16) | 14.7 (16) | 3.1 | 1.6 |
 | 7,600 | full throttle, raised inlet | 24.3 (41) | 19.4 (21) | 19.4 (21) | 3.9 | 2.3 |
-| 7,600 | full throttle, raised inlet, fast early burn | 31.7 (53) | 24.0 (26) | 24.0 (26) | 4.1 | 2.3 |
-| 7,600 | strongest cycle, raised inlet | 31.3 (53) | 23.7 (26) | 23.7 (26) | 4.5 | 2.9 |
+| 7,600 | full throttle, raised inlet, fast early burn | 31.7 (53) | 23.9 (26) | 23.9 (26) | 4.1 | 2.3 |
+| 7,600 | strongest cycle, raised inlet | 31.3 (53) | 23.6 (26) | 23.6 (26) | 4.5 | 2.9 |
 | 7,600 | no gas load | 10.9 (18) | 1.8 (2) | 1.8 (2) | 1.1 | 0.8 |
 | 9,000 | full throttle, untuned | 15.3 (26) | 14.0 (15) | 14.0 (15) | 3.4 | 1.4 |
-| 9,000 | full throttle, raised inlet | 19.4 (33) | 18.2 (20) | 18.2 (20) | 4.0 | 2.0 |
+| 9,000 | full throttle, raised inlet | 19.4 (33) | 18.2 (20) | 18.2 (20) | 4.0 | 1.9 |
 | 9,000 | full throttle, raised inlet, fast early burn | 26.4 (44) | 22.6 (25) | 22.6 (25) | 4.3 | 2.0 |
-| 9,000 | strongest cycle, raised inlet | 26.2 (44) | 22.4 (24) | 22.4 (24) | 4.6 | 2.5 |
+| 9,000 | strongest cycle, raised inlet | 26.2 (44) | 22.3 (24) | 22.3 (24) | 4.6 | 2.5 |
 | 9,000 | no gas load | 15.3 (26) | 2.6 (3) | 2.6 (3) | 1.6 | 1.1 |
 
 ## Original engine, masses x 0.75, best counterweight
@@ -96,25 +96,25 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 
 | Speed | Case | Rod bearing | Left main | Right main | Main, mean over cycle, MPa | Piston side thrust, kN |
 |---|---|---|---|---|---|---|
-| 5,000 | full throttle, untuned | 23.5 (39) | 16.3 (18) | 16.3 (18) | 2.8 | 2.0 |
+| 5,000 | full throttle, untuned | 23.5 (40) | 16.3 (18) | 16.3 (18) | 2.8 | 2.0 |
 | 5,000 | full throttle, raised inlet | 34.4 (58) | 23.0 (25) | 23.0 (25) | 3.8 | 2.9 |
 | 5,000 | full throttle, raised inlet, fast early burn | 43.2 (73) | 28.4 (31) | 28.4 (31) | 4.0 | 2.9 |
-| 5,000 | strongest cycle, raised inlet | 42.2 (71) | 27.8 (30) | 27.8 (30) | 4.4 | 3.6 |
+| 5,000 | strongest cycle, raised inlet | 42.2 (71) | 27.7 (30) | 27.7 (30) | 4.4 | 3.6 |
 | 5,000 | no gas load | 4.6 (8) | 0.7 (1) | 0.7 (1) | 0.4 | 0.3 |
 | 9,000 | full throttle, untuned | 15.0 (25) | 14.9 (16) | 14.9 (16) | 3.3 | 1.5 |
 | 9,000 | full throttle, raised inlet | 22.8 (38) | 20.4 (22) | 20.4 (22) | 4.2 | 2.2 |
-| 9,000 | full throttle, raised inlet, fast early burn | 31.0 (52) | 25.6 (28) | 25.6 (28) | 4.4 | 2.3 |
+| 9,000 | full throttle, raised inlet, fast early burn | 30.9 (52) | 25.5 (28) | 25.5 (28) | 4.4 | 2.3 |
 | 9,000 | strongest cycle, raised inlet | 30.3 (51) | 25.0 (27) | 25.0 (27) | 4.8 | 2.8 |
 | 9,000 | no gas load | 15.0 (25) | 2.2 (2) | 2.2 (2) | 1.4 | 1.0 |
 | 11,000 | full throttle, untuned | 22.4 (38) | 13.6 (15) | 13.6 (15) | 3.7 | 1.6 |
 | 11,000 | full throttle, raised inlet | 22.3 (38) | 17.9 (20) | 17.9 (20) | 4.3 | 1.8 |
-| 11,000 | full throttle, raised inlet, fast early burn | 22.3 (38) | 22.7 (25) | 22.7 (25) | 4.6 | 1.8 |
+| 11,000 | full throttle, raised inlet, fast early burn | 22.3 (38) | 22.6 (25) | 22.6 (25) | 4.6 | 1.8 |
 | 11,000 | strongest cycle, raised inlet | 22.3 (38) | 22.2 (24) | 22.2 (24) | 4.9 | 2.2 |
 | 11,000 | no gas load | 22.4 (38) | 3.3 (4) | 3.3 (4) | 2.1 | 1.4 |
 | 11,500 | full throttle, untuned | 24.5 (41) | 13.2 (14) | 13.2 (14) | 3.8 | 1.7 |
-| 11,500 | full throttle, raised inlet | 24.4 (41) | 17.3 (19) | 17.3 (19) | 4.4 | 1.9 |
+| 11,500 | full throttle, raised inlet | 24.4 (41) | 17.2 (19) | 17.2 (19) | 4.4 | 1.9 |
 | 11,500 | full throttle, raised inlet, fast early burn | 24.4 (41) | 21.9 (24) | 21.9 (24) | 4.6 | 1.9 |
-| 11,500 | strongest cycle, raised inlet | 24.4 (41) | 21.5 (24) | 21.5 (24) | 5.0 | 2.0 |
+| 11,500 | strongest cycle, raised inlet | 24.4 (41) | 21.4 (24) | 21.4 (24) | 5.0 | 2.0 |
 | 11,500 | no gas load | 24.5 (41) | 3.6 (4) | 3.6 (4) | 2.3 | 1.6 |
 
 ## Original engine, masses x 1, best counterweight
@@ -124,7 +124,7 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | Speed | Case | Rod bearing | Left main | Right main | Main, mean over cycle, MPa | Piston side thrust, kN |
 |---|---|---|---|---|---|---|
 | 5,000 | full throttle, untuned | 22.0 (37) | 16.1 (18) | 16.1 (18) | 2.9 | 1.9 |
-| 5,000 | full throttle, raised inlet | 32.9 (55) | 22.7 (25) | 22.8 (25) | 3.8 | 2.8 |
+| 5,000 | full throttle, raised inlet | 32.9 (55) | 22.7 (25) | 22.7 (25) | 3.8 | 2.8 |
 | 5,000 | full throttle, raised inlet, fast early burn | 41.7 (70) | 28.2 (31) | 28.2 (31) | 4.1 | 2.9 |
 | 5,000 | strongest cycle, raised inlet | 40.8 (68) | 27.5 (30) | 27.5 (30) | 4.5 | 3.5 |
 | 5,000 | no gas load | 6.2 (10) | 0.9 (1) | 0.9 (1) | 0.6 | 0.4 |
@@ -134,14 +134,14 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 9,000 | strongest cycle, raised inlet | 25.6 (43) | 24.3 (27) | 24.3 (27) | 5.0 | 2.6 |
 | 9,000 | no gas load | 20.0 (34) | 3.0 (3) | 3.0 (3) | 1.9 | 1.3 |
 | 11,000 | full throttle, untuned | 29.8 (50) | 12.5 (14) | 12.5 (14) | 4.1 | 2.1 |
-| 11,000 | full throttle, raised inlet | 29.8 (50) | 16.9 (18) | 16.9 (18) | 4.7 | 2.2 |
-| 11,000 | full throttle, raised inlet, fast early burn | 29.8 (50) | 21.6 (24) | 21.6 (24) | 5.0 | 2.2 |
+| 11,000 | full throttle, raised inlet | 29.8 (50) | 16.8 (18) | 16.8 (18) | 4.7 | 2.2 |
+| 11,000 | full throttle, raised inlet, fast early burn | 29.8 (50) | 21.5 (24) | 21.5 (24) | 5.0 | 2.2 |
 | 11,000 | strongest cycle, raised inlet | 29.8 (50) | 21.1 (23) | 21.1 (23) | 5.3 | 2.3 |
 | 11,000 | no gas load | 29.9 (50) | 4.5 (5) | 4.5 (5) | 2.8 | 1.9 |
 | 11,500 | full throttle, untuned | 32.6 (55) | 12.0 (13) | 12.0 (13) | 4.2 | 2.2 |
 | 11,500 | full throttle, raised inlet | 32.6 (55) | 16.1 (18) | 16.1 (18) | 4.8 | 2.3 |
 | 11,500 | full throttle, raised inlet, fast early burn | 32.6 (55) | 20.7 (23) | 20.7 (23) | 5.1 | 2.3 |
-| 11,500 | strongest cycle, raised inlet | 32.6 (55) | 20.3 (22) | 20.3 (22) | 5.4 | 2.4 |
+| 11,500 | strongest cycle, raised inlet | 32.6 (55) | 20.2 (22) | 20.2 (22) | 5.4 | 2.4 |
 | 11,500 | no gas load | 32.7 (55) | 4.9 (5) | 4.9 (5) | 3.0 | 2.1 |
 
 ## Main bearing load against the oil feed hole
@@ -153,11 +153,11 @@ The feed hole is at -138° (rearward is 0°, up is 90°). The table gives the hi
 | as drawn | 3,000 | 22.5, 10% | 14.5, 7% | -121° | -44° |
 | as drawn | 5,000 | 21.8, 10% | 14.2, 7% | -121° | -44° |
 | as drawn | 7,600 | 19.5, 10% | 12.9, 8% | -122° | -45° |
-| as drawn | 9,000 | 17.5, 13% | 11.8, 7% | -123° | -46° |
+| as drawn | 9,000 | 17.4, 13% | 11.8, 7% | -123° | -46° |
 | best counterweight | 3,000 | 22.8, 10% | 14.8, 8% | -121° | -44° |
 | best counterweight | 5,000 | 22.6, 10% | 15.0, 8% | -121° | -43° |
-| best counterweight | 7,600 | 21.3, 10% | 14.7, 8% | -120° | -43° |
-| best counterweight | 9,000 | 20.0, 10% | 14.2, 9% | -120° | -43° |
+| best counterweight | 7,600 | 21.2, 10% | 14.7, 8% | -120° | -43° |
+| best counterweight | 9,000 | 19.9, 10% | 14.2, 9% | -120° | -43° |
 
 ## Flywheel
 

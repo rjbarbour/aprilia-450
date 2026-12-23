@@ -49,10 +49,10 @@ part "Piston" {
     groove_b = rect(1.3, 0.7, center: [-clip_x, pin_d / 2 + 0.3])
   }
   clip_grooves = cut(clip_plan, axis: x)
-  // why: the centre of the crown is raised dome_h under the chamber roof to raise the compression ratio; the squish face outside it stays flat, 1.0 mm from the head. With the pockets below, the ratio measures about @CR@:1 (calculated from the model's chamber volume, @CC@ cc on a 0.5 mm grid, give or take 0.3 cc)
+  // why: the centre of the crown is raised dome_h under the chamber roof to raise the compression ratio; the squish face outside it stays flat, 1.0 mm from the head. With the pockets below, the ratio measures about 11.78:1 (calculated from the model's chamber volume, 20.8 cc on a 0.5 mm grid, give or take 0.3 cc)
   // why: all four valve pockets are cut square to their valve stems, inlet toward -Y and exhaust toward +Y, so an open valve keeps its gap to the piston through the overlap; each floor is its gap below the closed valve face, measured along the stem. The first-pass reliefs were flat counterbores along the bore
-  // why: the lobe centres stand further apart (camshaft.part), so the floors are back at their first depth, @IN@ (inlet) and @EX@ (exhaust) being the least gaps through the overlap in the model (calculated). The targets, 2.0 and 2.5 mm, are assumed: a common rule for steel rods and rigid valve gear, recalled, not from a source. The gaps are meant to keep valve and piston apart at speed (not tested)
-  // why: the inlet pockets are 36.5 mm across, which leaves 3.5 mm round the 29.5 mm valve head and @LAND@ of metal over the top ring groove (calculated; 3 mm is assumed as the least)
+  // why: the lobe centres stand further apart (camshaft.part), so the floors are back at their first depth, 2.17 mm (inlet) and 2.54 mm (exhaust) being the least gaps through the overlap in the model (calculated). The targets, 2.0 and 2.5 mm, are assumed: a common rule for steel rods and rigid valve gear, recalled, not from a source. The gaps are meant to keep valve and piston apart at speed (not tested)
+  // why: the inlet pockets are 36.5 mm across, which leaves 3.5 mm round the 29.5 mm valve head and 3.26 mm of metal over the top ring groove (calculated; 3 mm is assumed as the least)
   // rough: 3 mm over the top groove, 3.5 mm round the valve head and the gap targets are rules of thumb; the crown's heat and the ring land's strength are not worked out
   frame pocket_a = place(origin: [16.5, -15.5 - 4 * su, comp_h + 6.4 + 4 * cu], z: [0, -su, cu], x: [1, 0, 0])
   frame pocket_b = place(origin: [-16.5, -15.5 - 4 * su, comp_h + 6.4 + 4 * cu], z: [0, -su, cu], x: [1, 0, 0])

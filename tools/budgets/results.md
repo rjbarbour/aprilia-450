@@ -54,9 +54,9 @@ What the engine hands to its two fluids, by the split assumed on issue #13. The 
 
 | Case | rpm | Power, kW | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|
-| Custom, 9,000 rpm, full throttle, raised inlet | 9,000 | 39.0 | 126 | 19.5 (16.1 to 23.6) | 7.5 (6.0 to 8.9) |
-| Original, 11,500 rpm, full throttle, raised inlet | 11,500 | 40.9 | 142 | 23.5 (19.3 to 28.4) | 10.5 (8.5 to 12.5) |
-| Custom, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.4 (8.7 to 12.4) | 4.7 (3.8 to 5.7) |
+| Custom, 9,000 rpm, full throttle, raised inlet | 9,000 | 38.7 | 124 | 19.2 (15.9 to 23.3) | 7.4 (6.0 to 8.9) |
+| Original, 11,500 rpm, full throttle, raised inlet | 11,500 | 40.8 | 142 | 23.5 (19.3 to 28.4) | 10.5 (8.5 to 12.5) |
+| Custom, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.4 (8.6 to 12.4) | 4.7 (3.8 to 5.6) |
 | Original, 70 mph, final drive 15/48 | 7,629 | 14.0 | 53 | 10.4 (8.7 to 12.4) | 4.8 (3.9 to 5.7) |
 | Modified original, 12:1, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.5 (8.7 to 12.5) | 4.8 (3.9 to 5.7) |
 | Custom, 70 mph, final drive 15/44 | 6,994 | 14.0 | 52 | 9.8 (8.2 to 11.7) | 4.3 (3.4 to 5.1) |
@@ -70,8 +70,8 @@ What that asks of the radiators, with coolant 60 K above the air, and of the wat
 
 | Case | Heat carried per degree, W/K | Coolant flow, l/min |
 |---|---|---|
-| Custom, 9,000 rpm, full throttle, raised inlet | 325 | 40 |
-| Original, 11,500 rpm, full throttle, raised inlet | 392 | 48 |
+| Custom, 9,000 rpm, full throttle, raised inlet | 321 | 40 |
+| Original, 11,500 rpm, full throttle, raised inlet | 391 | 48 |
 | Custom, 70 mph, final drive 15/48 | 173 | 21 |
 | Custom, 70 mph, final drive 15/44 | 164 | 20 |
 | Custom, slow running, 3,000 rpm | 58 | 7 |
@@ -80,7 +80,7 @@ Oil account at 70 mph on the standard final drive. No oil cooler is drawn.
 
 | Item | kW |
 |---|---|
-| Heat into the oil | 4.7 (3.8 to 5.7) |
+| Heat into the oil | 4.7 (3.8 to 5.6) |
 | Shed by the cases, covers and tank to the air, oil 80 K hotter | 1.4 (0.7 to 2.1) |
 | **Left over**, to go into the coolant or a cooler | 3.3 (1.7 to 4.9) |
 
@@ -88,16 +88,16 @@ Oil flow to carry the heat for a rise of 20 K: 8 l/min at 70 mph and 12 l/min at
 
 ## Fuel
 
-At 9,000 rpm and full throttle with the raised inlet each injector has to pass 85 g/min. Open for at most 80% of the time, it must be rated at **107 g/min or more** (143 cm³/min). The pump has to deliver 14 l/h.
+At 9,000 rpm and full throttle with the raised inlet each injector has to pass 84 g/min. Open for at most 80% of the time, it must be rated at **105 g/min or more** (141 cm³/min). The pump has to deliver 14 l/h.
 
 Fuel at 70 mph, at the same power for each engine:
 
 | Engine | Final drive | rpm | Brake efficiency | l/100 km | mpg (UK) | Fuel against the original on 15/48 |
 |---|---|---|---|---|---|---|
-| Custom | 15/48 | 7,629 | 26.0% | 5.2 | 54 | +2.0% |
+| Custom | 15/48 | 7,629 | 25.9% | 5.2 | 54 | +2.1% |
 | Original | 15/48 | 7,629 | 26.5% | 5.1 | 55 | +0.0% |
 | Modified original, 12:1 | 15/48 | 7,629 | 26.1% | 5.2 | 54 | +1.5% |
-| Custom | 15/44 | 6,994 | 27.1% | 5.0 | 56 | -2.1% |
+| Custom | 15/44 | 6,994 | 27.0% | 5.0 | 56 | -2.0% |
 | Original | 15/44 | 6,994 | 27.6% | 4.9 | 57 | -4.0% |
 | Modified original, 12:1 | 15/44 | 6,994 | 27.2% | 5.0 | 57 | -2.6% |
 
@@ -121,4 +121,4 @@ The mixture is held 10% rich, as in the cylinder model, so real figures at a ste
 
 ## Chain pull on the output shaft
 
-First gear at 49 N m, the highest average torque of the raised inlet set, would pull the chain with 8.4 kN. With the whole weight of bike and rider on the rear wheel the tyre lets go at 5.5 kN on 15/48. So the load that the output bearing, the case and the mounts must take steadily is about **5.5 kN**, before shocks from landing with the throttle open.
+First gear at 47 N m, the highest average torque of the raised inlet set, would pull the chain with 8.1 kN. With the whole weight of bike and rider on the rear wheel the tyre lets go at 5.5 kN on 15/48. So the load that the output bearing, the case and the mounts must take steadily is about **5.5 kN**, before shocks from landing with the throttle open.

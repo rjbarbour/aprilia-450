@@ -5,7 +5,7 @@ Run from the repository root:
     python3 tools/cylinder/lobe_centres.py
 It uses cylinder.py, its inputs.json and the lobe centres drawn in
 model/source/camshaft.part.txt, and writes lobe-centres.md. It turns the lobes back to where they stood
-before decision D-18 and compares the two.
+before they were moved apart and compares the two.
 """
 import copy
 import json
