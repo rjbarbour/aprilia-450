@@ -41,7 +41,7 @@ python3 model/checks/compare.py record after.json                   # after it
 python3 model/checks/compare.py compare before.json after.json
 ```
 
-A record took about two and a half minutes on four processor cores (measured). Two records of the same files were identical, and a piston crown raised by 0.05 mm was reported (both checked on 2026-12-23). The record for version `1798066010-f93a` is [`checks/results-1798066010-f93a/measurements.json`](checks/results-1798066010-f93a/measurements.json). A gap is sampled, so a clash between two of the angles is not seen.
+A record took about two and a half minutes on four processor cores (measured). Two records of the same files were identical, and a trial copy with the piston crown raised by 0.05 mm was reported as different, with the pistons, their rings and the valve gaps named (both measured on 2026-12-23; the trial's output is [`checks/results-1798066010-f93a/compare_trial.txt`](checks/results-1798066010-f93a/compare_trial.txt)). The record for version `1798066010-f93a` is [`checks/results-1798066010-f93a/measurements.json`](checks/results-1798066010-f93a/measurements.json). A gap is sampled, so a clash between two of the angles is not seen.
 
 ## Which files are generated
 
