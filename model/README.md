@@ -17,7 +17,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 |---|---|---|
 | `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 74 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 95 files |
 | `generators/` | Python scripts that write some of the source files, a test of them, and the four data files they pass between them: `screws.json` and `oil.json` (written by `cases.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 12 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps | 32 scripts and a test, with their recorded outputs for each version |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps | 32 scripts and two tests, with their recorded outputs for each version |
 | `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 34 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
@@ -81,7 +81,7 @@ These part files are edited by hand and have no generator: `piston`, `inlet_slee
 
 ## Which copy is the record
 
-This folder on `main` is the record (decision D-NN). The 3D Builds design is the working copy of whoever holds the turn to save it. A turn starts by comparing the design's files with this folder, and ends with a pull request that brings the changes back. One session saves at a time.
+This folder on `main` is the record (decision D-19). The 3D Builds design is the working copy of whoever holds the turn to save it. A turn starts by comparing the design's files with this folder, and ends with a pull request that brings the changes back. One session saves at a time.
 
 ## What does not work from a fresh clone
 
