@@ -216,24 +216,83 @@ class StatusTest(unittest.TestCase):
 
 
 class ChecksTest(unittest.TestCase):
-    def test_every_check_names_a_file_or_folder_that_exists(self):
-        for name, command, folder, _, _ in run_checks.CHECKS:
-            self.assertTrue((run_checks.ROOT / folder).is_dir(), name)
-            paths = [part for part in command[1:] if "/" in part or part == "tests"]
-            self.assertTrue(paths, name)
-            for part in paths:
-                self.assertTrue((run_checks.ROOT / folder / part).exists(), f"{name}: {part}")
+    def fake_git(self, fail=None, head="a" * 40, dirty=""):
+        calls = []
 
-    def test_a_missing_tool_is_not_a_pass(self):
-        result = run_checks.run_one("x", [run_checks.PY, "-c", "pass"], ".", ["no_such_module_here"], ["no-such-program-here"], 5)
-        self.assertEqual(result["state"], "not run")
-        self.assertIn("no_such_module_here", result["detail"])
-        self.assertIn("no-such-program-here", result["detail"])
+        def git(*words):
+            calls.append(" ".join(words))
+            if fail and words[0] == fail:
+                raise run_checks.NotRun(f"git {words[0]} failed")
+            if words[0] == "status":
+                return dirty
+            return head if words[0] == "rev-parse" else ""
+        return git, calls
 
-    def test_pass_and_fail_follow_the_exit_code(self):
-        ok = run_checks.run_one("x", [run_checks.PY, "-c", "print('fine')"], ".", [], [], 30)
-        bad = run_checks.run_one("x", [run_checks.PY, "-c", "import sys; print('broke'); sys.exit(3)"], ".", [], [], 30)
-        self.assertEqual((ok["state"], bad["state"], bad["detail"]), ("passed", "failed", "broke"))
+    def test_the_checks_file_exists(self):
+        self.assertTrue((run_checks.ROOT / run_checks.CHECKS).is_file())
+
+    def test_fetches_and_checks_out_before_anything_else(self):
+        git, calls = self.fake_git()
+        self.assertEqual(run_checks.prepare("pull/113/head", git=git), "a" * 40)
+        self.assertEqual(calls, ["status --porcelain --untracked-files=no", "fetch origin pull/113/head",
+                                 "checkout --detach FETCH_HEAD", "rev-parse HEAD"])
+
+    def test_a_failed_fetch_or_checkout_stops_it(self):
+        for step in ("fetch", "checkout"):
+            git, calls = self.fake_git(fail=step)
+            with self.assertRaises(run_checks.NotRun):
+                run_checks.prepare("main", git=git)
+            self.assertNotIn("rev-parse HEAD", calls, step)
+
+    def test_main_reports_not_run_and_runs_no_check(self):
+        import contextlib, io
+        original = (run_checks.prepare, run_checks.run)
+        ran = []
+        run_checks.run = lambda timeout: ran.append(1) or (True, [], "")
+
+        def refuse(*args, **kwargs):
+            raise run_checks.NotRun("git fetch origin main: no route")
+        run_checks.prepare = refuse
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(run_checks.main(["--ref", "main", "--json"]), 2)
+        finally:
+            run_checks.prepare, run_checks.run = original
+        self.assertEqual(ran, [])
+        self.assertIn('"passed": false', out.getvalue())
+        self.assertIn("no route", out.getvalue())
+
+    def test_uncommitted_changes_stop_it(self):
+        git, calls = self.fake_git(dirty=" M AGENTS.md")
+        with self.assertRaises(run_checks.NotRun):
+            run_checks.prepare("main", git=git)
+        self.assertEqual(calls, ["status --porcelain --untracked-files=no"])
+
+    def test_the_commit_must_be_the_one_expected(self):
+        git, _ = self.fake_git(head="b" * 40)
+        with self.assertRaises(run_checks.NotRun):
+            run_checks.prepare("pull/113/head", expect="a" * 40, git=git)
+        self.assertEqual(run_checks.prepare("pull/113/head", expect="b" * 40, git=git), "b" * 40)
+
+    def test_main_must_contain_the_merge(self):
+        git, calls = self.fake_git(fail="merge-base")
+        with self.assertRaises(run_checks.NotRun):
+            run_checks.prepare("main", contains="c" * 40, git=git)
+        git, calls = self.fake_git()
+        run_checks.prepare("main", contains="c" * 40, git=git)
+        self.assertEqual(calls[-1], "merge-base --is-ancestor " + "c" * 40 + " HEAD")
+
+    def test_without_a_ref_it_checks_what_is_there(self):
+        git, calls = self.fake_git()
+        run_checks.prepare(None, git=git)
+        self.assertEqual(calls, ["rev-parse HEAD"])
+
+    def test_reads_the_failed_list(self):
+        output = "=== x\nok\n\nFAILED:\n  python3 tools/interface/check_interface.py\n  generated results are out of date: run the tool\n"
+        self.assertEqual(run_checks.failed_checks(output),
+                         ["python3 tools/interface/check_interface.py", "generated results are out of date: run the tool"])
+        self.assertEqual(run_checks.failed_checks("All checks passed.\n"), [])
 
 
 if __name__ == "__main__":

@@ -84,7 +84,7 @@ for (const name of NAMES) {
 test('every step that reaches GitHub is told where its access comes from', async () => {
   const runs = [
     await run('review-pr', { pr: 97, post: true }, { ...cleanReviewLater(), 'post the report': { posted: true } }),
-    await run('integrate-pr', 97, { 'merge gate': { passed: true, failed: [], issue: 96 }, merge: { passed: true, failed: [], issue: 96, merged: true, merge_commit: 'def' }, 'checks on main': { passed: true, failed: [] }, 'close the issue': { ok: true }, 'delete the branch': { ok: true } }),
+    await run('integrate-pr', 97, { 'merge gate': { passed: true, failed: [], issue: 96 }, merge: { passed: true, failed: [], issue: 96, merged: true, merge_commit: 'c'.repeat(40) }, 'checks on main': { passed: true, failed: [], commit: 'c'.repeat(40) }, 'close the issue': { ok: true }, 'delete the branch': { ok: true } }),
     await run('ready-issues', undefined, { 'issue order': { first_wave: [2], later_waves: [], ring: [], underway: [], one_at_a_time: [] }, '#2': null }),
   ]
   for (const { calls } of runs) {
@@ -98,10 +98,15 @@ test('every step that reaches GitHub is told where its access comes from', async
 
 // ---------------------------------------------------------------- review-pr
 
-const PASS = { passed: true, failed: [] }
-const NONE = { findings: [] }
+const HEAD = 'a'.repeat(40)
+const OTHER = 'b'.repeat(40)
+const MERGE = 'c'.repeat(40)
+const PASS = { passed: true, failed: [], commit: HEAD }
+const GATE_PASS = { passed: true, failed: [], head: HEAD }
+const NONE = { reviewed_commit: HEAD, findings: [] }
+const STANDS = { checked_commit: HEAD, stands: true, reason: 'the figure is unmarked' }
 const LENSES = ['evidence', 'wording and material', 'interface and single definition', 'generated files and rebuild', 'correctness and scope']
-const cleanReview = () => ({ 'merge gate': PASS, checks: PASS, ...Object.fromEntries(LENSES.map(l => [l, NONE])) })
+const cleanReview = () => ({ 'merge gate': GATE_PASS, checks: PASS, ...Object.fromEntries(LENSES.map(l => [l, NONE])) })
 function cleanReviewLater() { return cleanReview() }
 const finding = (severity = 'must fix') => ({ file: 'docs/x.md', line: 4, rule: 'Code Review Rule 2', problem: 'figure with no status', evidence: '"12 mm"', severity })
 
@@ -116,7 +121,8 @@ test('review-pr: a clean pull request is clear to merge, and nothing is changed'
   assert.equal(result.outcome, 'clear to merge')
   assert.deepEqual(labels.slice().sort(), ['merge gate', 'checks', ...LENSES].sort())
   assert.match(prompts, /python3 tools\/delivery\/pr_gate\.py 97 --json/)
-  assert.match(prompts, /git fetch origin pull\/97\/head\ngit checkout --detach FETCH_HEAD\npython3 tools\/delivery\/run_checks\.py --json/)
+  assert.ok(prompts.includes(`python3 tools/delivery/run_checks.py --ref pull/97/head --expect ${HEAD} --json`))
+  assert.ok(prompts.includes(`git fetch origin pull/97/head && git checkout --detach ${HEAD} && git rev-parse HEAD`))
   assert.ok(!/--merge|issue_status|-X (POST|PUT|PATCH|DELETE)|git push/.test(prompts), 'a review must not change anything')
   assert.equal(result.posted, false)
 })
@@ -129,7 +135,7 @@ test('review-pr: the number can come as text or in an object', async () => {
 })
 
 test('review-pr: a confirmed must-fix finding means changes are needed', async () => {
-  const answers = { ...cleanReview(), evidence: { findings: [finding()] }, 'docs/x.md*': { stands: true, reason: 'the figure is unmarked' } }
+  const answers = { ...cleanReview(), evidence: { reviewed_commit: HEAD, findings: [finding()] }, 'docs/x.md*': STANDS }
   const { result } = await run('review-pr', 97, answers)
   assert.equal(result.outcome, 'changes needed')
   assert.equal(result.findings[0].second_look, 'confirmed')
@@ -137,21 +143,21 @@ test('review-pr: a confirmed must-fix finding means changes are needed', async (
 })
 
 test('review-pr: a refuted finding is dropped', async () => {
-  const answers = { ...cleanReview(), evidence: { findings: [finding()] }, 'docs/x.md*': { stands: false, reason: 'it was there before' } }
+  const answers = { ...cleanReview(), evidence: { reviewed_commit: HEAD, findings: [finding()] }, 'docs/x.md*': { ...STANDS, stands: false, reason: 'it was there before' } }
   const { result } = await run('review-pr', 97, answers)
   assert.equal(result.outcome, 'clear to merge')
   assert.deepEqual([result.findings.length, result.refuted], [0, 1])
 })
 
 test('review-pr: a finding whose second look did not finish is kept', async () => {
-  const answers = { ...cleanReview(), evidence: { findings: [finding()] }, 'docs/x.md*': null }
+  const answers = { ...cleanReview(), evidence: { reviewed_commit: HEAD, findings: [finding()] }, 'docs/x.md*': null }
   const { result } = await run('review-pr', 97, answers)
   assert.equal(result.outcome, 'changes needed')
   assert.equal(result.findings[0].second_look, 'not checked')
 })
 
 test('review-pr: a should-fix finding alone does not block', async () => {
-  const answers = { ...cleanReview(), evidence: { findings: [finding('should fix')] }, 'docs/x.md*': { stands: true, reason: 'yes' } }
+  const answers = { ...cleanReview(), evidence: { reviewed_commit: HEAD, findings: [finding('should fix')] }, 'docs/x.md*': STANDS }
   const { result } = await run('review-pr', 97, answers)
   assert.equal(result.outcome, 'clear to merge')
   assert.equal(result.findings.length, 1)
@@ -166,12 +172,36 @@ test('review-pr: a review that did not finish is never reported as clear', async
 })
 
 test('review-pr: failing checks or a failed gate are reported as such', async () => {
-  const failing = await run('review-pr', 97, { ...cleanReview(), checks: { passed: false, failed: ['interface check'] } })
+  const failing = await run('review-pr', 97, { ...cleanReview(), checks: { passed: false, failed: ['interface check'], commit: HEAD } })
   assert.equal(failing.result.outcome, 'changes needed')
-  const gate = await run('review-pr', 97, { ...cleanReview(), 'merge gate': { passed: false, failed: ['Codex review of this commit'] } })
+  const gate = await run('review-pr', 97, { ...cleanReview(), 'merge gate': { passed: false, failed: ['Codex review of this commit'], head: HEAD } })
   assert.equal(gate.result.outcome, 'review clear; merge gate not yet passed')
   const unread = await run('review-pr', 97, { 'merge gate': { passed: false, failed: [], error: 'HTTP 404' }, checks: PASS })
   assert.deepEqual([unread.result.outcome, unread.result.at], ['stopped', 'gate'])
+})
+
+test('review-pr: a reviewer, a second look or the checks that read another commit do not count', async () => {
+  const stale = await run('review-pr', 97, { ...cleanReview(), evidence: { reviewed_commit: OTHER, findings: [finding()] } })
+  assert.equal(stale.result.outcome, 'review incomplete')
+  assert.deepEqual([stale.result.not_reviewed, stale.result.findings.length], [['evidence'], 0])
+  const look = await run('review-pr', 97, { ...cleanReview(), evidence: { reviewed_commit: HEAD, findings: [finding()] }, 'docs/x.md*': { checked_commit: OTHER, stands: false, reason: 'not there' } })
+  assert.equal(look.result.findings[0].second_look, 'not checked')
+  assert.equal(look.result.outcome, 'changes needed')
+  const checks = await run('review-pr', 97, { ...cleanReview(), checks: { passed: true, failed: [], commit: OTHER } })
+  assert.equal(checks.result.outcome, 'review incomplete')
+  const notRun = await run('review-pr', 97, { ...cleanReview(), checks: { passed: false, failed: [], error: 'git fetch origin pull/97/head: no route' } })
+  assert.equal(notRun.result.outcome, 'review incomplete')
+})
+
+test('review-pr: stops if the gate does not name the head commit', async () => {
+  const { result, labels } = await run('review-pr', 97, { 'merge gate': { passed: true, failed: [], head: 'main; rm -rf x' } })
+  assert.deepEqual([result.outcome, result.at], ['stopped', 'gate'])
+  assert.deepEqual(labels, ['merge gate'])
+})
+
+test('review-pr: reviewers and second looks work in their own checkout of the pull request', async () => {
+  const { calls } = await run('review-pr', 97, { ...cleanReview(), evidence: { reviewed_commit: HEAD, findings: [finding()] }, 'docs/x.md*': STANDS })
+  for (const call of calls.filter(c => c.label !== 'merge gate')) assert.equal(call.opts.isolation, 'worktree', call.label)
 })
 
 test('review-pr: posts the report only when asked', async () => {
@@ -183,7 +213,7 @@ test('review-pr: posts the report only when asked', async () => {
 // -------------------------------------------------------------- integrate-pr
 
 const GATE_OK = { passed: true, failed: [], issue: 96, branch: 'claude/96-ease-deceleration', head: 'abc' }
-const MERGED = { ...GATE_OK, merged: true, merge_commit: 'def456' }
+const MERGED = { ...GATE_OK, merged: true, merge_commit: MERGE }
 
 test('integrate-pr: a failed gate stops before any merge', async () => {
   const { result, labels, prompts } = await run('integrate-pr', 97, { 'merge gate': { passed: false, failed: ['no open Codex finding'] } })
@@ -198,11 +228,11 @@ test('integrate-pr: merges, checks main, closes the issue, deletes the branch, i
   })
   assert.deepEqual(labels, ['merge gate', 'merge', 'checks on main', 'close the issue', 'delete the branch'])
   assert.match(calls[1].prompt, /python3 tools\/delivery\/pr_gate\.py 97 --merge --json/)
-  assert.match(calls[2].prompt, /git fetch origin main\ngit checkout --detach origin\/main\npython3 tools\/delivery\/run_checks\.py --json/)
+  assert.ok(calls[2].prompt.includes(`python3 tools/delivery/run_checks.py --ref main --contains ${MERGE} --json`))
   assert.match(calls[3].prompt, /python3 tools\/delivery\/issue_status\.py 96 done --pr 97/)
   assert.match(calls[4].prompt, /python3 tools\/delivery\/pr_gate\.py 97 --delete-branch --json/)
   assert.equal(result.outcome, 'merged and closed')
-  assert.equal(result.merge_commit, 'def456')
+  assert.equal(result.merge_commit, MERGE)
 })
 
 test('integrate-pr: if the merge is refused or does not finish, nothing follows', async () => {
@@ -215,11 +245,27 @@ test('integrate-pr: if the merge is refused or does not finish, nothing follows'
 
 test('integrate-pr: failing checks on main leave the issue open and the branch in place', async () => {
   const { result, labels, calls } = await run('integrate-pr', 97, {
-    'merge gate': GATE_OK, merge: MERGED, 'checks on main': { passed: false, failed: ['interface check'] }, 'record the blocker': { ok: true },
+    'merge gate': GATE_OK, merge: MERGED, 'checks on main': { passed: false, failed: ['interface check'], commit: MERGE }, 'record the blocker': { ok: true },
   })
   assert.deepEqual(labels, ['merge gate', 'merge', 'checks on main', 'record the blocker'])
-  assert.match(calls[3].prompt, /issue_status\.py 96 review --pr 97 --blocker 'merged as def456, but checks fail on main: interface check'/)
+  assert.match(calls[3].prompt, /issue_status\.py 96 review --pr 97 --blocker 'merged as c{40}, but checks fail on main: interface check'/)
   assert.equal(result.outcome, 'merged; issue left open')
+})
+
+test('integrate-pr: checks that did not run on the merged main never close the issue', async () => {
+  const cases = [
+    { passed: false, failed: [], error: 'git fetch origin main: no route' },
+    { passed: true, failed: [] }, // no commit named
+    null,
+  ]
+  for (const main of cases) {
+    const { result, labels } = await run('integrate-pr', 97, { 'merge gate': GATE_OK, merge: MERGED, 'checks on main': main, 'record the blocker': { ok: true } })
+    assert.equal(result.outcome, 'merged; issue left open')
+    assert.ok(!labels.includes('close the issue') && !labels.includes('delete the branch'))
+  }
+  const noCommit = await run('integrate-pr', 97, { 'merge gate': GATE_OK, merge: { ...MERGED, merge_commit: '' }, 'record the blocker': { ok: true } })
+  assert.equal(noCommit.result.outcome, 'merged; issue left open')
+  assert.deepEqual(noCommit.labels, ['merge gate', 'merge', 'record the blocker'])
 })
 
 // ------------------------------------------------------------- deliver-issue
@@ -237,6 +283,7 @@ test('deliver-issue: the whole run, in order, on a branch named from the issue',
   assert.match(calls[0].prompt, /python3 tools\/delivery\/issue_waves\.py --issue 35 --json/)
   assert.match(calls[2].prompt, new RegExp(`issue_status\\.py 35 "in progress" --branch ${BRANCH} `))
   assert.ok(calls[3].prompt.includes(`git checkout -b ${BRANCH} origin/main`))
+  assert.ok(calls[4].prompt.includes(`python3 tools/delivery/run_checks.py --ref ${BRANCH} --json`))
   assert.equal(calls[3].opts.isolation, 'worktree')
   assert.deepEqual([result.outcome, result.branch, result.pull_request, result.check_rounds], ['pull request ready for review', BRANCH, 110, 1])
   assert.deepEqual(result.next, ['/review-pr 110', '/integrate-pr 110'])

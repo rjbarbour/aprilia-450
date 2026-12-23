@@ -43,6 +43,7 @@ const CHECKS = {
   type: 'object',
   required: ['passed', 'failed'],
   properties: {
+    commit: { type: 'string', description: 'The full commit hash in "commit"' },
     passed: { type: 'boolean' },
     failed: { type: 'array', items: { type: 'string' } },
     details: { type: 'array', items: { type: 'string' } },
@@ -69,8 +70,12 @@ if (!merge || merge.error || merge.merged !== true) {
 }
 
 phase('Check main')
-const main = await agent(runStep(`git fetch origin main\ngit checkout --detach origin/main\npython3 tools/delivery/run_checks.py --json`), { label: 'checks on main', phase: 'Check main', model: 'sonnet', isolation: 'worktree', schema: CHECKS })
-const mainPassed = Boolean(main && !main.error && main.passed)
+// The checks script fetches main itself and stops, without running a check, unless main holds the merge.
+const mergeCommit = String(merge.merge_commit || '')
+const main = /^[0-9a-f]{40}$/.test(mergeCommit)
+  ? await agent(runStep(`python3 tools/delivery/run_checks.py --ref main --contains ${mergeCommit} --json`), { label: 'checks on main', phase: 'Check main', model: 'sonnet', isolation: 'worktree', schema: CHECKS })
+  : { passed: false, failed: [], error: 'the merge step did not give the merge commit, so main could not be checked against it' }
+const mainPassed = Boolean(main && !main.error && main.passed && main.commit)
 const issue = merge.issue || gate.issue
 
 phase('Close out')

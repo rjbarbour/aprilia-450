@@ -30,14 +30,17 @@ const VERDICT = {
     passed: { type: 'boolean' },
     failed: { type: 'array', items: { type: 'string' } },
     details: { type: 'array', items: { type: 'string' }, description: 'For each failed rule or check, its name and detail' },
+    head: { type: 'string', description: 'From the merge gate: the full commit hash in "head"' },
+    commit: { type: 'string', description: 'From the checks: the full commit hash in "commit"' },
     error: { type: 'string' },
   },
 }
 
 const FINDINGS = {
   type: 'object',
-  required: ['findings'],
+  required: ['reviewed_commit', 'findings'],
   properties: {
+    reviewed_commit: { type: 'string', description: 'What "git rev-parse HEAD" printed after the checkout' },
     findings: {
       type: 'array',
       items: {
@@ -83,7 +86,11 @@ const reviewPrompt = lens => `You are an independent reviewer of pull request #$
 
 ${lens.brief}
 
-Read AGENTS.md (section "Code Review Rules") and CONTRIBUTING.md first. Read the pull request with:
+First put the pull request's files in front of you. Run this, and stop with an empty list if any part of it fails:
+  git fetch origin pull/${pr}/head && git checkout --detach ${head} && git rev-parse HEAD
+"reviewed_commit" is the hash the last command prints. Every file you open is then the pull request's version.
+
+Read AGENTS.md (section "Code Review Rules") and CONTRIBUTING.md. Read the pull request with:
   gh api repos/{owner}/{repo}/pulls/${pr}
   gh api repos/{owner}/{repo}/pulls/${pr} -H "Accept: application/vnd.github.diff"
 Open the files in the repository where the diff alone does not settle a point. For GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials".
@@ -97,47 +104,60 @@ Rule: ${f.rule}
 Problem: ${f.problem}
 Evidence given: ${f.evidence}
 
-Read the pull request's diff (gh api repos/{owner}/{repo}/pulls/${pr} -H "Accept: application/vnd.github.diff") and the file; for GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials". "stands" is true only if the quoted evidence is really there and the rule is really broken by this pull request, not by something that was there before it. Change nothing.`
+First run this, and answer "stands": true with the reason "could not check out the pull request" if any part of it fails:
+  git fetch origin pull/${pr}/head && git checkout --detach ${head} && git rev-parse HEAD
+"checked_commit" is the hash the last command prints. Then read the pull request's diff (gh api repos/{owner}/{repo}/pulls/${pr} -H "Accept: application/vnd.github.diff") and the file; for GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials". "stands" is true only if the quoted evidence is really there and the rule is really broken by this pull request, not by something that was there before it. Change nothing.`
 
 phase('Gate and checks')
-const [gate, checks] = await parallel([
-  () => agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --json`), { label: 'merge gate', phase: 'Gate and checks', model: 'sonnet', schema: VERDICT }),
-  () => agent(runStep(`git fetch origin pull/${pr}/head\ngit checkout --detach FETCH_HEAD\npython3 tools/delivery/run_checks.py --json`), { label: 'checks', phase: 'Gate and checks', model: 'sonnet', isolation: 'worktree', schema: VERDICT }),
-])
+const gate = await agent(runStep(`python3 tools/delivery/pr_gate.py ${pr} --json`), { label: 'merge gate', phase: 'Gate and checks', model: 'sonnet', schema: VERDICT })
 if (!gate || gate.error) {
   return { outcome: 'stopped', at: 'gate', reason: gate ? gate.error : 'The merge gate step did not finish.' }
 }
+// Everything after this reads the commit the gate judged, and says which commit it read.
+const head = String(gate.head || '')
+if (!/^[0-9a-f]{40}$/.test(head)) {
+  return { outcome: 'stopped', at: 'gate', reason: 'The merge gate did not give the head commit of the pull request.' }
+}
 
 phase('Review')
-const reviews = await parallel(LENSES.map(lens => () => agent(reviewPrompt(lens), { label: lens.key, phase: 'Review', schema: FINDINGS })))
-const notReviewed = LENSES.filter((lens, i) => !reviews[i]).map(lens => lens.key)
-const reported = reviews.flatMap((r, i) => (r ? r.findings.map(f => ({ ...f, lens: LENSES[i].key })) : []))
+const [checks, ...reviews] = await parallel([
+  () => agent(runStep(`python3 tools/delivery/run_checks.py --ref pull/${pr}/head --expect ${head} --json`), { label: 'checks', phase: 'Gate and checks', model: 'sonnet', isolation: 'worktree', schema: VERDICT }),
+  ...LENSES.map(lens => () => agent(reviewPrompt(lens), { label: lens.key, phase: 'Review', isolation: 'worktree', schema: FINDINGS })),
+])
+const read = reviews.map(r => (r && r.reviewed_commit === head ? r : null))
+const notReviewed = LENSES.filter((lens, i) => !read[i]).map(lens => lens.key)
+const reported = read.flatMap((r, i) => (r ? r.findings.map(f => ({ ...f, lens: LENSES[i].key })) : []))
 const considered = reported.slice(0, MAX_FINDINGS)
-log(`${reported.length} findings reported; ${notReviewed.length} of ${LENSES.length} reviews did not finish`)
+log(`${reported.length} findings reported; ${notReviewed.length} of ${LENSES.length} reviews did not finish on ${head.slice(0, 8)}`)
 
 phase('Second look')
 const looks = await pipeline(considered, f => agent(secondLookPrompt(f), {
   label: `${f.file}: ${f.rule}`,
   phase: 'Second look',
-  schema: { type: 'object', required: ['stands', 'reason'], properties: { stands: { type: 'boolean' }, reason: { type: 'string' } } },
+  isolation: 'worktree',
+  schema: { type: 'object', required: ['checked_commit', 'stands', 'reason'], properties: { checked_commit: { type: 'string' }, stands: { type: 'boolean' }, reason: { type: 'string' } } },
 }))
 const findings = considered
-  .map((f, i) => ({ ...f, second_look: looks[i] ? (looks[i].stands ? 'confirmed' : 'refuted') : 'not checked', second_look_reason: looks[i] ? looks[i].reason : '' }))
+  .map((f, i) => {
+    const look = looks[i] && looks[i].checked_commit === head ? looks[i] : null
+    return { ...f, second_look: look ? (look.stands ? 'confirmed' : 'refuted') : 'not checked', second_look_reason: look ? look.reason : '' }
+  })
   .filter(f => f.second_look !== 'refuted')
 const mustFix = findings.filter(f => f.severity === 'must fix')
-const checksPassed = Boolean(checks && !checks.error && checks.passed)
+const checksPassed = Boolean(checks && !checks.error && checks.passed && checks.commit === head)
 
 let outcome
 if (mustFix.length > 0 || (checks && !checks.error && !checks.passed)) outcome = 'changes needed'
-else if (notReviewed.length > 0 || !checks || checks.error) outcome = 'review incomplete'
+else if (notReviewed.length > 0 || !checksPassed) outcome = 'review incomplete'
 else if (gate.passed) outcome = 'clear to merge'
 else outcome = 'review clear; merge gate not yet passed'
 
 const result = {
   outcome,
   pull_request: pr,
+  head,
   merge_gate: { passed: gate.passed, failed: gate.failed, details: gate.details || [] },
-  checks: checks ? { passed: checksPassed, failed: checks.failed, details: checks.details || [], error: checks.error } : { passed: false, failed: [], error: 'The checks step did not finish.' },
+  checks: checks ? { passed: checksPassed, commit: checks.commit || '', failed: checks.failed, details: checks.details || [], error: checks.error } : { passed: false, failed: [], error: 'The checks step did not finish.' },
   findings,
   refuted: considered.length - findings.length,
   dropped_over_limit: reported.length - considered.length,

@@ -106,7 +106,7 @@ Rules for this step:
 - Do what the issue's scope and acceptance criteria ask and nothing else. Work you discover that is outside them goes in "not_done", not in the branch.
 - Mark every figure you write as measured, documented, calculated, recalled or assumed, with its source.
 - Do not touch the live 3D model, and do not move a mount, the output shaft or a port face.
-- Run the checks that bear on your change as you go. Do not change a test to make it pass unless the issue asks for that.
+- Run the checks that bear on your change as you go (bash tools/checks.sh runs them all). Do not change a test to make it pass unless the issue asks for that.
 - Commit in coherent steps with messages that start "#${issue}: ", then push the branch to origin: git push -u origin ${branch} where git already has access, or the push that AGENTS.md (section "GitHub credentials") requires on the owner's computer.
 - Do not open a pull request and do not change the issue. Later steps do both.`, {
   label: 'make the change',
@@ -130,7 +130,8 @@ if (!build || !build.pushed) {
 }
 
 phase('Checks')
-const checksCommand = `git fetch origin ${branch}\ngit checkout --detach origin/${branch}\npython3 tools/delivery/run_checks.py --json`
+// The checks script fetches the branch itself and stops, without running a check, if it cannot.
+const checksCommand = `python3 tools/delivery/run_checks.py --ref ${branch} --json`
 let checks = null
 let before = null
 let rounds = 0
@@ -147,12 +148,12 @@ Run:
   git fetch origin ${branch}
   git checkout ${branch} 2>/dev/null || git checkout -b ${branch} origin/${branch}
   git pull --ff-only origin ${branch}
-  python3 tools/delivery/run_checks.py
+  bash tools/checks.sh
 
 Failing now: ${checks.failed.join(', ')}
 ${(checks.details || []).join('\n')}
 
-Find the cause in what this branch changed and correct it there. Do not weaken, skip or delete a check to make it pass. A check reported as "not run" needs its tool installed, not a code change: say so in "note" and change nothing for it. Commit with a message that starts "#${issue}: " and push to origin ${branch}. For GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials".`, {
+Find the cause in what this branch changed and correct it there. Do not weaken, skip or delete a check to make it pass. If a generated result is out of date, run the tool that writes it and commit what it writes, leaving out *.png and *.npz files when nothing else changed. A check that fails only because a package is not installed needs the packages in .github/requirements-ci.txt, not a code change: say so in "note" and change nothing for it. Commit with a message that starts "#${issue}: " and push to origin ${branch}. For GitHub access on the owner's computer, follow AGENTS.md, section "GitHub credentials".`, {
     label: `fix, round ${rounds}`,
     phase: 'Checks',
     isolation: 'worktree',
@@ -173,7 +174,7 @@ const handover = await agent(`Open the pull request for branch ${branch}, which 
 2. Read the issue, the branch's commits and its diff against origin/main (git fetch origin; git diff origin/main...origin/${branch}).
 3. Write the description as CONTRIBUTING.md requires, in plain British English: what changed and why in the first two sentences, and that this is #${issue}; where each figure comes from; what was checked, with the command and what it printed; what it leaves wrong. Use only what the diff and these notes support.
    Notes from the step that made the change: ${JSON.stringify({ summary: build.summary, checked: build.checked || [], not_done: build.not_done })}
-   The repository's checks all passed on the branch head (python3 tools/delivery/run_checks.py).
+   The repository's checks all passed on the branch head (bash tools/checks.sh).
    Create it, not as a draft, with title "#${issue}: <the issue's title>", base main, head ${branch}:
    gh api -X POST repos/{owner}/{repo}/pulls -f title=... -f head=${branch} -f base=main -F body=@FILE
 4. Then run: python3 tools/delivery/issue_status.py ${issue} review --pr <number> --next "review, then merge" --json

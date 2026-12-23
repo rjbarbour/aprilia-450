@@ -23,7 +23,7 @@ Set an issue to `status: in progress` and record its branch before branch work s
 
 Commands for these steps are in [`tools/delivery/`](tools/delivery/README.md); they apply the rules above and do not replace them. They need only `gh` and Python, so they run in a cloud session too.
 
-- Every check in the repository: `python3 tools/delivery/run_checks.py`.
+- Every check in the repository: `bash tools/checks.sh`, which GitHub also runs on each pull request.
 - A status change, with GitHub's own status and the coordination lines: `python3 tools/delivery/issue_status.py N "in progress" --branch NAME`.
 - Before a merge: `python3 tools/delivery/pr_gate.py N`. Merge with `python3 tools/delivery/pr_gate.py N --merge`, which merges only if every rule passes.
 - Which issues can start: `python3 tools/delivery/issue_waves.py`.

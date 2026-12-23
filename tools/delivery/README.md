@@ -15,7 +15,8 @@ The rules themselves are in [`AGENTS.md`](../../AGENTS.md). Nothing here changes
 They need Python 3.9 or later and the `gh` command, signed in, run from inside a clone. They use only GitHub's REST routes, so they work in a Claude cloud session as well as on a computer.
 
 ```sh
-python3 tools/delivery/run_checks.py                 # every check in the repository
+bash tools/checks.sh                                 # every check in the repository; GitHub runs the same on each pull request
+python3 tools/delivery/run_checks.py --json          # the same checks, answered as pass or fail with the names that failed
 python3 tools/delivery/issue_waves.py                # open issues in the order their "blocked by" links allow
 python3 tools/delivery/issue_waves.py --issue 35     # can this issue start?
 python3 tools/delivery/issue_status.py 35 "in progress" --branch claude/35-refactor
@@ -44,11 +45,18 @@ Each prints a line for each rule, or one JSON object with `--json`. Exit code 0 
 
 It cannot tell whether a finding that Codex marks as resolved was put right or only answered. Reading the review is still a person's or a reviewer's job. `/review-pr` is the independent review.
 
-### What `run_checks.py` runs
+### What `run_checks.py` does
 
-`python3 tools/delivery/run_checks.py --list` prints the commands. A check whose tool is not installed is reported as `not run` and counts as a failure. The requirements checks need `pip install -r tools/requirements/requirements.txt`, the cam library tests need `numpy`, and the workflow tests need Node 18 or later.
+The list of checks is in [`tools/checks.sh`](../checks.sh) and nowhere else. `run_checks.py` runs that file and reports whether it passed, which checks failed and which commit was checked, in a form a workflow step can copy.
 
-It does not run the model's own checks in `model/checks/`. Those need an open 3D Builds design ([`model/README.md`](../../model/README.md)).
+```sh
+python3 tools/delivery/run_checks.py --ref pull/97/head --expect COMMIT --json   # check that pull request, and only if its head is COMMIT
+python3 tools/delivery/run_checks.py --ref main --contains COMMIT --json         # check main, and only if it holds COMMIT
+```
+
+With `--ref` it fetches that branch and checks it out before it runs anything. If the fetch or the checkout fails, if the tree has uncommitted changes, or if the commit is not the one asked for, it runs no check and answers that the checks did not pass, with the reason. It never falls back to the files that happen to be checked out. The workflows rely on this: a step cannot report a pass for a commit it did not check. `--ref` leaves the clone on that commit with no branch, so use it in a spare worktree.
+
+The checks need the packages in `.github/requirements-ci.txt` and Node 18 or later. They do not run the model's own checks in `model/checks/`. Those need an open 3D Builds design ([`model/README.md`](../../model/README.md)).
 
 ## Workflows
 
@@ -58,8 +66,8 @@ These are Claude Code dynamic workflows ([documented](https://code.claude.com/do
 |---|---|---|
 | `/ready-issues` | Takes the issues with no open blocker and judges each against the ready rules: clear outcome, scope, checkable acceptance, small enough, nothing undecided | Nothing |
 | `/deliver-issue 35` | Checks the issue can start; decides whether an agent in a clone can do it; claims it; makes the change on its own branch; runs the checks and fixes failures, for at most three rounds; opens the pull request; sets the issue to review. Stops before merge | The issue, one branch, one pull request |
-| `/review-pr 97` | Runs the merge gate and the checks; five reviewers each read the change for one group of the Code Review Rules; every finding is tested by a second agent, which tries to refute it | Nothing, unless asked to post: `/review-pr {"pr": 97, "post": true}` |
-| `/integrate-pr 97` | Runs the merge gate; merges through `pr_gate.py --merge`; runs the checks on `main`; closes the issue; deletes the branch. If the checks fail on `main` it leaves the issue open and records why | Merges, closes, deletes the branch |
+| `/review-pr 97` | Runs the merge gate, then the checks on the pull request's head commit; five reviewers each check out that commit in their own worktree and read the change for one group of the Code Review Rules; every finding is tested by a second agent, which tries to refute it. A reviewer or a check that reports another commit does not count | Nothing, unless asked to post: `/review-pr {"pr": 97, "post": true}` |
+| `/integrate-pr 97` | Runs the merge gate; merges through `pr_gate.py --merge`; runs the checks on `main` once it holds the merge commit; closes the issue; deletes the branch. If the checks fail on `main`, or could not be run on it, it leaves the issue open and records why | Merges, closes, deletes the branch |
 
 `/deliver-issue` stops, without claiming the issue, when the issue is not labelled `status: ready` or `status: in progress`, when another open issue blocks it, when it needs something from the owner first, when it needs a change to the live 3D model, or when it changes the interface and `docs/decisions.md` has no entry. Admitting an issue as ready stays with the owner or the coordinator.
 
@@ -87,6 +95,5 @@ Keep `export const meta` first and made only of literal values, with `phases` li
 
 ## Not here
 
-- Running the tests on every pull request automatically. Issue #103 covers that; `run_checks.py` is the one command it can call.
 - A step that reloads the live 3D Builds design before a save. The design is edited in claude.ai, where these workflows do not run.
 - The owner's other projects. The workflows could be packaged as a Claude Code plugin; nothing here does that.
