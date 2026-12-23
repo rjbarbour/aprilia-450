@@ -140,15 +140,14 @@ def removal_order(solids, moves, members, fits, base=(), riders=None, log=None):
     already built on to it, which leave with it and are taken off it later.
     """
     riders = riders or {}
-    wanted = set(members) - set(base)
+    carried = {p for passengers in riders.values() for p in passengers}
+    wanted = set(members) - set(base) - carried  # a rider comes off its carrier later, not here
     pending = []
     for _, names, preferred in reversed(moves):
         unit = [n for n in names if n in wanted]
         if unit:
             pending.append((unit, preferred))
-    left = set(members)
-    for passengers in riders.values():
-        left -= set(passengers)
+    left = set(members) - carried
     done = []
     stuck = {}  # (unit, direction) -> a part that was in the way; still is while that part is on
 

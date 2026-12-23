@@ -81,8 +81,7 @@ class Planner(unittest.TestCase):
                   "valve": box((10, -2, -2), (14, 2, 2))}
         out = plan(meshes, [("a", ["base"], None), ("b", ["valve"], X), ("c", ["head"], X)],
                    on={"valve": "head"})
-        self.assertEqual(out["units"][0]["parts"], ["head", "valve"])
-        self.assertEqual(out["units"][1]["parts"], ["valve"])
+        self.assertEqual([u["parts"] for u in out["units"]], [["head", "valve"], ["base"], ["valve"]])
 
 
 if __name__ == "__main__":

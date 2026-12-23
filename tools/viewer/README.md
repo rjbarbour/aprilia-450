@@ -29,7 +29,7 @@ node tools/viewer/check_page.mjs tools/viewer/out/site /tmp/pictures   # needs p
 
 ## How the paths are checked, and what that does not show
 
-`disassembly.py` moves each part along a straight line and tests its mesh against every part still in place, every 1.5 mm, with the moving mesh shrunk by 0.6 mm. Where the stated way is blocked it tries other straight lines, and waits for more parts to come off.
+`disassembly.py` moves each part along a straight line and tests its mesh against every part still in place, every 1.5 mm, with the moving mesh shrunk by 0.6 mm; faces within 0.3 mm of each other count as meeting. All three figures are **assumed** checking allowances, chosen to suit these meshes rather than measured or taken from a source (`SWEEP`, `SHRINK` and `NEAR` in `disassembly.py`). Where the stated way is blocked it tries other straight lines, and waits for more parts to come off.
 
 It does not show that the engine can be taken apart in a workshop:
 
