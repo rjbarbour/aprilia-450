@@ -19,7 +19,8 @@ FORMAT = 1                 # of the report; raised when a field changes meaning 
 TOP = {"lift_mm": (True, 0, False), "base_radius_mm": (True, 0, False), "reference_lift_mm": (True, 0, False),
        "duration_deg": (True, 0, False)}
 SIDE = {"ramp_blend_deg": (True, 0, False), "ramp_hold_deg": (True, 0, True), "ramp_velocity_mm_per_deg": (True, 0, True),
-        "rise_share": (True, 0, False), "hold_share": (True, 0, True), "fall_share": (True, 0, False)}
+        "rise_share": (True, 0, False), "hold_share": (True, 0, True), "fall_share": (True, 0, False),
+        "nose_build_share": (False, 0, False)}
 FLAT = {"radius_mm": (False, 0, False)}
 ROLLER = {"radius_mm": (True, 0, False), "max_pressure_angle_deg": (False, 0, False)}
 RUNNING = {"moving_mass_kg": (True, 0, False), "spring_margin": (True, 1, True), "clearance_mm": (True, 0, True),
@@ -70,10 +71,10 @@ def _choice(what, x, allowed):
 
 def _side(where, given, reference_lift):
     v = _numbers(where, given, SIDE)
-    if v["rise_share"] + v["hold_share"] + v["fall_share"] >= 1:
-        raise CamError("%s: the three shares must add up to less than 1, to leave room for the nose" % where)
+    if v["rise_share"] + v["hold_share"] + max(v["fall_share"], v.get("nose_build_share", 0)) >= 1:
+        raise CamError("%s: rise_share, hold_share and the larger of fall_share and nose_build_share must add up to less than 1, to leave room for the nose" % where)
     side = Side(v["ramp_blend_deg"] * DEG, v["ramp_hold_deg"] * DEG, v["ramp_velocity_mm_per_deg"] / DEG,
-                v["rise_share"], v["hold_share"], v["fall_share"])
+                v["rise_share"], v["hold_share"], v["fall_share"], v.get("nose_build_share"))
     if side.ramp_height >= reference_lift:
         raise CamError("%s: the ramp is %.3f mm high, which is not below the reference lift" % (where, side.ramp_height))
     return side

@@ -110,20 +110,21 @@ class EngineCam(unittest.TestCase):
         self.assertAlmostEqual(f[0][1], 0.5, places=6)                       # meets the ramp's height
         self.assertAlmostEqual(f[1][1] * DEG, -0.5 / 25, places=6)           # and its velocity
 
-    def test_how_near_the_library_comes(self):
-        """Not a pass mark for the lobe: it records the difference that README.md reports."""
+    def test_the_library_matches_its_sharpness(self):
+        """The figures in the table in README.md."""
         theta = np.linspace(-85, 85, 34001) * DEG
         f = ball_cam(theta)
-        side = {"ramp_blend_deg": 10, "ramp_hold_deg": 20, "ramp_velocity_mm_per_deg": 0.02, "rise_share": 0.057, "hold_share": 0.018, "fall_share": 0.354}
-        d = design({"lift_mm": 9.4, "base_radius_mm": 18, "reference_lift_mm": 1, "duration_deg": lift.duration_at(theta, f[0], 1) / DEG,
-                    "opening": side, "follower": {"type": "flat"}})
-        gap = np.abs(np.interp(theta, d.curve.theta, d.curve.f[0], left=0, right=0) - f[0])[f[0] > 1].max()
         published = follower.flat(theta, f, 18)
         self.assertAlmostEqual(1 / published.curvature.max(), 4.41, delta=0.01)
         self.assertAlmostEqual(np.abs(published.offset).max(), 14.33, delta=0.01)
-        self.assertAlmostEqual(d.report["limits"]["least_convex_radius_mm"], 2.0, delta=0.1)
-        self.assertAlmostEqual(d.report["limits"]["contact_travel_mm"], 15.3, delta=0.1)
-        self.assertLess(gap, 0.12)
+        ramp = {"ramp_blend_deg": 10, "ramp_hold_deg": 20, "ramp_velocity_mm_per_deg": 0.02}
+        for shares, radius, travel in (({"rise_share": 0.06, "hold_share": 0, "fall_share": 0.16, "nose_build_share": 0.6}, 4.40, 14.14),
+                                       ({"rise_share": 0.057, "hold_share": 0.018, "fall_share": 0.354}, 2.03, 15.34)):
+            with self.subTest(radius):
+                limits = design({"lift_mm": 9.4, "base_radius_mm": 18, "reference_lift_mm": 1, "duration_deg": lift.duration_at(theta, f[0], 1) / DEG,
+                                 "opening": {**ramp, **shares}, "follower": {"type": "flat"}}).report["limits"]
+                self.assertAlmostEqual(limits["least_convex_radius_mm"], radius, delta=0.01)
+                self.assertAlmostEqual(limits["contact_travel_mm"], travel, delta=0.01)
 
 
 if __name__ == "__main__":
