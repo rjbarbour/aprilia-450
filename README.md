@@ -39,9 +39,7 @@ The four pictures in the table, and the one at the top, are renders of the secon
 | ![The whole engine from outside](docs/images/engine-outside.png) | ![The right crankcase half, inside and outside](docs/images/right-case-half.png) |
 | **The whole engine.** 140 bodies, 36.6 kg as drawn (measured in the model). Outer shapes are blocks, not cast forms. | **Right case half.** Walls cored to 5 mm in issue #10; mass 4.75 kg (measured in the model). |
 
-The last picture is the only one of the original engine. It is a side view of the point cloud from the SXV 550 engine scan published by Hexagon Metrology and Cardiff Racing, with the points measured from it marked: the three frame mounts (A, B, D), the front lower boss (C), the output shaft, the shifter shaft and the port faces. The model's interface is set from these points. Axes are in millimetres from the swingarm shaft bore.
-
-![Side view of the engine scan's point cloud with the measured interface points marked](docs/reference/engine-scan-measured-points.png)
+The model's interface is set from points measured on the SXV 550 engine scan published by Hexagon Metrology and Cardiff Racing: the three frame mounts, the front lower boss, the output shaft, the shifter shaft and the port faces. [Section 6 of the reference data](docs/reference/engine-reference-data.md) lists them. The scan itself is not in this repository.
 
 ## Usage
 
