@@ -60,16 +60,16 @@ Clutch: wet multiplate, 8 friction plates 2.75 mm, 7 steel plates (2 × 1.5 mm, 
 
 ## 4. Construction (service manual §3, parts catalogue, technical notes)
 
-1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right).
+1. Crankcase: two halves split on the vertical centre plane, 15 bolts (14 from the left: 7 × M7, 7 × M6; 1 from the right). The joint is sealed with a red paste, with no product named (p. 3-92).
 2. Cylinders: separate barrels seated in the crankcase and sealed by O-rings. The barrels must be lifted 20–30 mm before the cases can be split. The gudgeon pin is fitted and removed through a plugged hole in the crankcase (plug M30 × 2).
 3. Crankshaft: one piece, plain main bearings in half-shells. Journals, crankpins and their housings are graded by class marks, which select the shells; the sizes are in section 10.
-4. Connecting rods: split big end, cap screws M8 × 1, tightened to torque plus angle (48–50°).
+4. Connecting rods: split big end, cap screws M8 × 1, tightened to 15 Nm plus 48–50° with Molykote G-n Plus (pp. 2-7 and 2-8; printed "Molicote G-N Plus").
 5. Piston: one compression ring and one oil control ring.
 6. Valve train: inlet valves on buckets (26 mm), exhaust valves through a rocker on a shaft (12 mm). Camshaft on a ball bearing at the timing side. A decompression mechanism is carried on the camshaft.
 7. Cam drive: gear from the crankshaft to a timing lay shaft, then one chain to each head. Timing gears Z 22, 20, 40.
 8. Firing: rear cylinder top dead centre is 283° of crank rotation after the front, so the intervals are 283° and 437°.
 9. Lubrication: dry sump. A feed pump and a scavenge pump on one shaft, driven by gears behind the clutch; the oil tank is in the frame ahead of the engine; pressure-reducing valve M14 × 1.5; a jet feeds each head. The seal between the pump and the gearbox cavity is the one named in bulletin 2006-Q04.
-10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, thread-locked.
+10. Flywheel: on a taper with key, nut M14 × 1, 98 Nm (100 Nm in technical note 007-2006). Stator held by M5 screws, 8 Nm, with Loctite 270.
 11. Head fixing: four main bolts (M10 × 1.25, 30 Nm then 50 Nm) and one M6 screw on the timing side, which is removed first. Centring pins locate the head.
 12. Valve adjustment: shims under the inlet buckets and shims on the exhaust valve stems under the rocker. One spring per valve, with a lower cap, stem oil seal, upper cap and collets; the spring's closer-wound end faces down.
 13. Cam chain tensioner: in the head on the timing side, a spring-loaded rod held by a one-way cam, closed by a threaded plug. The front camshaft gear nut is left-handed and the rear right-handed.
@@ -305,7 +305,7 @@ A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shoppin
 
 **Flywheel key.** The original's size is in section 11; a 3 × 5 mm Woodruff key is reported to fit (thread [t-340037](https://www.apriliaforum.com/forums/archive/index.php/t-340037.html)).
 
-**Valves.** Titanium, with the inlet and exhaust stems the same diameter (reported, thread [t-337332](https://www.apriliaforum.com/forums/archive/index.php/t-337332.html)). Members discuss cutting down Honda CRF250 valves with new seats. No head diameter, valve length or lift was found.
+**Valves.** Titanium, with the inlet and exhaust stems the same diameter (reported, thread [t-337332](https://www.apriliaforum.com/forums/archive/index.php/t-337332.html)). Members discuss cutting down Honda CRF250 valves with new seats. No published head diameter, valve length or lift was found; estimates are in [`donor-parts.md`](donor-parts.md), section 1.
 
 ## 13. Three-dimensional models found
 
@@ -318,8 +318,10 @@ A Kawasaki dealer's [2011 ZX-14 parts page](https://hammertimesports.com/Shoppin
 | 3D Warehouse, SXV 450 engine, 2008 | SketchUp model named in [FSAE.com thread 11233](https://fsae.com/forums/archive/index.php/t-11233.html) | Not opened; accuracy unknown |
 | [Exhaust blanking plate for Aprilia XV engines](https://stlfinder.com/model/exhaust-blanking-plate-for-aprilia-xv-engines-D9ZSLNTE/2115818), on Thingiverse | Gives the exhaust flange: boss about 38 mm across and 9 mm long, two 7 mm holes 50 mm apart. Reported in the model's description, as copied on the linked index page, which does not name the author; not measured here | Thingiverse page not opened |
 
-No model or drawing of an internal part was found: no piston, rod, crank, valve, cam, head or gearbox.
+No model or dimensioned drawing of an internal part was found: no piston, rod, crank, valve, cam, head or gearbox. A second search, with models of bought parts and of other engines, is in [`donor-parts.md`](donor-parts.md), section 6.
 
 ## 14. Searched for and not found
+
+This is the result of the first search. A second one found the 550's rod length, estimates for the 450's rod and valves, and pistons from other engines with the same bore and pin: see [`donor-parts.md`](donor-parts.md).
 
 Web searches on 2026-12-23 gave no source for: a ready-made 450 piston ([Wossner's 2014 motorcycle catalogue](https://www.lasleeve.com/downloads/Wossner-Motorcycle-catalog-2014.pdf) lists no SXV or RXV; [T12 Tech's Wossner set](https://t12tech.com/products/aprilia%20sxv) is for the 550); piston crown height and mass; rod length and mass; crank mass and taper; valve head diameters, lengths and lift; valve spring rate and fitted length; head gasket thickness; clutch plate diameters; cam chain pitch and links for the 450; oil pump flow; any toleranced drawing; or any Aprilia patent or technical paper on this engine. Magazine figures on the whole engine were found: 71.4 lb (32.4 kg) and "over 13,000 rpm" for the SXV 4.5 (documented, [motorcycle.com launch report](https://www.motorcycle.com/manufacturer/aprilia/aprilia-sxv-and-rxv-new-model-introduction-14880.html)). Several forum and shop pages failed to load, so coverage is not complete. The 2009 RXV workshop manual, 206 pages, is on [Scribd](https://www.scribd.com/document/62596599/MSS-RXV-450-550-MY09-English-45325-75-100810153921), but only its cover text can be read without signing in.
