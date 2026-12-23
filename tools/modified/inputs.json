@@ -1,0 +1,53 @@
+{
+  "_note": "Inputs to modified.py, the sums behind the draft specification of the modified original engine (issues #73 to #77). Each entry carries its evidence status. The script stops if one is missing. Bore, stroke, compression ratio and masses are read from tools/cylinder/inputs.json and tools/cranktrain/inputs.json and are not repeated here.",
+  "speed": {
+    "limiter_now": {"value": 11500, "unit": "rpm", "status": "documented: Aprilia handbook, run-in note, RXV 450"},
+    "limiter_race": {"value": 13000, "unit": "rpm", "status": "documented: Aprilia race-map note, handoff/2026-12-22-aprilia-45-2-documents-and-known-faults.md; Aprilia flags the race maps as able to damage a standard engine"},
+    "limiter_new": {"value": 10000, "unit": "rpm", "status": "chosen here"},
+    "candidates": {"value": [9000, 9500, 10000, 10500, 11000, 11500], "unit": "rpm", "status": "chosen to compare"},
+    "overspeed": {"value": 1.10, "unit": "ratio", "status": "assumed: a missed downshift can take the engine past the limiter, which only cuts fuel or spark"}
+  },
+  "gearing": {
+    "primary": {"value": [22, 56], "status": "documented, reference data section 3"},
+    "first": {"value": [12, 31], "status": "documented, reference data section 3, RXV"},
+    "fifth": {"value": [21, 22], "status": "documented, reference data section 3, RXV"},
+    "circumference": {"value": 2.10, "unit": "m", "status": "assumed: 140/80-18 rear tyre, issue #8"},
+    "pairs": {"value": [[15, 48], [15, 46], [15, 45], [15, 44], [15, 42], [16, 45]], "status": "15/48 documented as standard; the others chosen to compare"},
+    "chosen": {"value": [15, 44], "status": "chosen here"},
+    "cruise": {"value": 70, "unit": "mph", "status": "requirement set by the owner, INTENT.md"},
+    "cruise_power": {"value": 14, "unit": "kW at the crank", "status": "calculated on issue #8 from an assumed drag area, tyre resistance and weight"}
+  },
+  "piston": {
+    "new_ratio": {"value": 12.0, "unit": "to 1", "status": "chosen here"},
+    "heavier": {"value": 1.15, "unit": "ratio of new piston mass to the original's", "status": "chosen here as the upper limit"},
+    "sprocket_radius": {"value": 22.3, "unit": "mm", "status": "calculated for 22 teeth at an assumed 6.35 mm chain pitch"}
+  },
+  "valves": {
+    "inlet_d": {"value": 29.5, "unit": "mm", "status": "assumed, as tools/cylinder/inputs.json"},
+    "exhaust_d": {"value": 25, "unit": "mm", "status": "assumed, as tools/cylinder/inputs.json"},
+    "port_difference": {"value": 80, "unit": "kPa", "status": "assumed: largest pressure difference trying to lift a closed valve, closed throttle for the inlet, exhaust pulse for the exhaust"}
+  },
+  "flywheel": {
+    "idle_now": {"value": 1900, "unit": "rpm", "status": "documented: middle of 1,800 to 2,000 rpm, reference data section 2"},
+    "ring_radius": {"value": 55, "unit": "mm", "status": "assumed mean radius of an added ring; the room inside the cover is not measured"},
+    "ring_masses": {"value": [250, 500, 750, 1000], "unit": "g", "status": "chosen to compare; bolt-on weights for 450 singles are about 9 oz, 255 g (documented, motocrossactionmag.com, Steahly test)"},
+    "nut_torque": {"value": 98, "unit": "N m", "status": "documented, reference data section 4"},
+    "nut_thread": {"value": 14, "unit": "mm", "status": "documented, M14 x 1"},
+    "nut_factor": {"value": [0.16, 0.20], "unit": "ratio", "status": "assumed range, lightly oiled to dry"},
+    "taper_radius": {"value": 9.0, "unit": "mm", "status": "assumed mean radius; the taper is not measured"},
+    "taper_half_angle": {"value": 5.71, "unit": "deg", "status": "assumed: a 1 in 5 taper; not measured"},
+    "taper_friction": {"value": [0.10, 0.15], "unit": "ratio", "status": "assumed range, clean dry steel"},
+    "strong_cycle": {"value": 1.2, "unit": "ratio", "status": "assumed, as tools/cylinder/inputs.json"}
+  },
+  "oil": {
+    "change_now": {"value": 1.25, "unit": "litres", "status": "documented: Aprilia SXV 450-550 handbook 2008, oil change section. Reference data section 2 gives 1.3"},
+    "extra": {"value": 0.85, "unit": "litres", "status": "chosen here"},
+    "density": {"value": 0.85, "unit": "kg per litre", "status": "recalled"},
+    "road_interval": {"value": 3000, "unit": "km", "status": "documented: same handbook, chart for the restricted road version"},
+    "sport_interval": {"value": 15, "unit": "h", "status": "documented: same handbook, chart for the unrestricted version in hobby sport"},
+    "piston_interval": {"value": 9000, "unit": "km", "status": "documented: same handbook, restricted road version"},
+    "half_way": {"value": 6500, "unit": "km", "status": "calculated in the options comparison: half way from the owner's 7 to 15 hours to 12,800 km at an assumed 40 km/h"},
+    "others": {"value": [["Suzuki DR-Z400S", 6000, 1.8], ["KTM 690 Enduro R", 10000, 1.7], ["Honda CRF300L", 12800, 1.5]], "unit": "name, km, litres", "status": "documented, secondary sources: maintenanceschedule.com for intervals; amsoil.com (1.9 US quarts), manualsdir.com (an earlier 690) and fatboysoffroad.com for oil"},
+    "rotor_heights": {"value": [8, 19], "unit": "mm, feed and scavenge", "status": "documented: parts catalogue, oil pump; which pair does which duty is inferred, as is that both have the same rotor profile"}
+  }
+}

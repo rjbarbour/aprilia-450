@@ -73,6 +73,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Pictures used in this file | [`docs/images/`](docs/images/) | Renders of the draft model | Supporting; out of date at the model's next change |
 | Working notes from 2026-12-22 | [`handoff/`](handoff/) | Dated notes | Historical; superseded by the reference data where they differ |
 | Check of the model against the agreed frame mounts, shafts and ports | [`tools/interface/`](tools/interface/) | Script | Supporting; the reference data holds the agreed figures |
+| Sums for the modified original engine: rev limit, piston, springs, gearing, flywheel, oil | [`tools/modified/`](tools/modified/) | Script | Supporting; decision D-15 holds the choices |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 
 ## Boundaries
