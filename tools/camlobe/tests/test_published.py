@@ -83,6 +83,23 @@ class Undercutting(unittest.TestCase):
         self.assertTrue(follower.flat(u * turn, f, 4.29 / 2).undercut)
         self.assertFalse(follower.flat(u * turn, f, 4.31 / 2).undercut)
 
+    def test_least_base_circle_for_a_roller(self):
+        """The same paper: 5.56 for a 4.0 roller, on a simple harmonic rise of 2.5 over 50 deg. That limits hollows in the path of the
+        roller's centre too. The library does not, since the lobe's own hollow is wider than the path's by the roller's radius."""
+        turn, x = 50 * DEG, np.linspace(0, math.pi, 5001)
+        f = np.array([1.25 * (1 - np.cos(x)), 1.25 * math.pi / turn * np.sin(x), 1.25 * (math.pi / turn) ** 2 * np.cos(x)])
+
+        def path_hollow(base, roller):                            # a very small roller on the same path shows the path itself
+            c = follower.roller(x / math.pi * turn, f, base + roller - 1e-9, 1e-9).curvature
+            return -1 / c.min()
+
+        self.assertAlmostEqual(path_hollow(5.56 / 2, 2), 2, delta=0.005)
+        self.assertAlmostEqual(2 * path_hollow(0.5, 0.015), 0.03, delta=0.005)
+        c = follower.roller(x / math.pi * turn, f, 5.56 / 2, 2).curvature
+        self.assertAlmostEqual(-1 / c.min(), path_hollow(5.56 / 2, 2) + 2, places=6)
+        self.assertTrue(follower.roller(x / math.pi * turn, f, 4.55 / 2, 2).undercut)
+        self.assertFalse(follower.roller(x / math.pi * turn, f, 4.57 / 2, 2).undercut)
+
 
 class EngineCam(unittest.TestCase):
     """Ball's cam: 18 mm base circle, 9.4 mm lift, flat follower."""
