@@ -1,0 +1,77 @@
+TEST "Cap pull 10,500 rpm" (cap_pull_10500.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,0.49,-0.87], [0,0.87,0.49]. Its origin is at [-10.2,0,24.75] in the assembly.
+  As the design is drawn, down is [0,-0.869,-0.494] in this part's axes. Check that the test's "down", [0,0,0], is what you mean.
+  Clamp "Joint face A": flat face of seam at [0,25.2,0], 195 mm2
+  Clamp "Joint face B": flat face of seam at [0,-25.2,0], 195 mm2
+  Force "Crankpin": [0,0,-17400] N ([0,15100,-8590] in the assembly's axes) spread out, through [0,0,-12.09], on concave face of big_bore at [0,0,-12.1], 1170 mm2
+  FAIL against a target of 1.5. Safety factor 1.43 in "Titanium 6Al-4V", which yields at 161.6 MPa with allowances for ["repeated every revolution","rod and cap flex as one ring"].
+  If a FAIL is yours to fix, first save the design with the test and its result, so that the person sees the weak spot. Skip that for a trial on a copy, a test that you set up wrong, or if you aren't allowed to save.
+  Peak 112 MPa at [8.1,19,0], at a clamp's rim. It moves at most 0.0171 mm, at [9.8,-0.3,-19].
+  "down" leaves its own weight out.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Local peaks, roughly: 100 MPa at [6,-18,-5], 99.9 MPa at [-5,18,-5], 99.9 MPa at [6,18,-5], 99.8 MPa at [-5,-18,-5], 99.3 MPa at [0,-18,-15], 98.5 MPa at [0,18,-15]
+  The fixed clamps bear [0,3552.9,8692.5] N and [-14520,0,0] N mm about [0,25,0], [0,-3552.9,8692.5] N and [14520,0,0] N mm about [0,-25,0]
+TEST "Rod pull 10,500 rpm" (rod_pull_10500.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,0.49,-0.87], [0,0.87,0.49]. Its origin is at [-10.2,0,24.75] in the assembly.
+  As the design is drawn, down is [0,-0.869,-0.494] in this part's axes. Check that the test's "down", [0,0,0], is what you mean.
+  Clamp "Thread A": hole face of bolt_tap_a at [0,25.5,10.9], 304 mm2
+  Clamp "Thread B": hole face of bolt_tap_b at [0,-25.5,10.9], 304 mm2
+  Force "Piston and pin": [0,0,14200] N ([0,-12300,7020] in the assembly's axes) spread out, through [0,0,103.94], on hole face of small_bore at [0,0,103.9], 1040 mm2
+  Force "Big-end mass": [0,0,3180] N ([0,-2770,1570] in the assembly's axes) spread out, through [0,0,12.08], on concave face of big_bore at [0,0,12.1], 1170 mm2
+  FAIL against a target of 1.5. Safety factor 1.36 in "Titanium 6Al-4V", which yields at 273.9 MPa with allowances for ["repeated every revolution"].
+  If a FAIL is yours to fix, first save the design with the test and its result, so that the person sees the weak spot. Skip that for a trial on a copy, a test that you set up wrong, or if you aren't allowed to save.
+  Peak 200 MPa at [7.4,-8.5,104.5]. It moves at most 0.0803 mm, at [9.8,0.1,112.5].
+  "down" leaves its own weight out.
+  A hole is held as if its pin fills it. If it's really on a loose pin, this can read far too safe.
+  Local peaks, roughly: 200 MPa at [-7,8,104], 200 MPa at [7,8,104], 155 MPa at [1,7,112], 155 MPa at [1,-7,112], 150 MPa at [0,-16,20], 149 MPa at [-1,16,20]
+  The fixed clamps bear [0,5449.1,-8692.5] N and [56512,-1,-2] N mm about [0,25,11], [0,-5449.1,-8692.5] N and [-56515,0,1] N mm about [0,-25,11]
+TEST "Cap pull 9,000 rpm" (cap_pull_9000.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,0.49,-0.87], [0,0.87,0.49]. Its origin is at [-10.2,0,24.75] in the assembly.
+  As the design is drawn, down is [0,-0.869,-0.494] in this part's axes. Check that the test's "down", [0,0,0], is what you mean.
+  Clamp "Joint face A": flat face of seam at [0,25.2,0], 195 mm2
+  Clamp "Joint face B": flat face of seam at [0,-25.2,0], 195 mm2
+  Force "Crankpin": [0,0,-12800] N ([0,11100,-6310] in the assembly's axes) spread out, through [0,0,-12.09], on concave face of big_bore at [0,0,-12.1], 1170 mm2
+  PASS against a target of 1.5. Safety factor 1.95 in "Titanium 6Al-4V", which yields at 161.6 MPa with allowances for ["repeated every revolution","rod and cap flex as one ring"].
+  Peak 82.5 MPa at [8.1,19,0], at a clamp's rim. It moves at most 0.0126 mm, at [9.8,-0.3,-19].
+  "down" leaves its own weight out.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  Local peaks, roughly: 73.4 MPa at [6,-18,-5], 73.4 MPa at [-5,18,-5], 73.4 MPa at [6,18,-5], 73.3 MPa at [-5,-18,-5], 73 MPa at [0,-18,-15], 72.4 MPa at [0,18,-15]
+  The fixed clamps bear [0,2610.2,6386] N and [-10668,0,0] N mm about [0,25,0], [0,-2610.2,6386] N and [10667,0,0] N mm about [0,-25,0]
+TEST "Rod firing load" (rod_firing.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,0.49,-0.87], [0,0.87,0.49]. Its origin is at [-10.2,0,24.75] in the assembly.
+  As the design is drawn, down is [0,-0.869,-0.494] in this part's axes. Check that the test's "down", [0,0,0], is what you mean.
+  Clamp "Crankpin": concave face of big_bore at [0,0,12.1], 1170 mm2
+  Force "Gas load": [0,0,-36300] N ([0,31600,-17900] in the assembly's axes) spread out, through [0,0,103.94], on hole face of small_bore at [0,0,103.9], 1040 mm2
+  PASS against a target of 1.5. Safety factor 1.59, Buckling factor 8.4 in "Titanium 6Al-4V", which yields at 415 MPa with allowances for ["repeated, compression"].
+  Peak 261 MPa at [0.5,-0.2,95.5]. It moves at most 0.0869 mm, at [9.8,0,115].
+  There is a sharp inside corner at [-3,-0.6,89.5], where the real stress may be higher than that peak. Give it a fillet to learn how much.
+  "down" leaves its own weight out.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  Local peaks, roughly: 261 MPa at [0,0,95], 249 MPa at [9,-3,96], 248 MPa at [-9,-3,96], 200 MPa at [8,-5,85], 200 MPa at [-8,-5,85], 199 MPa at [8,5,85]
+  The fixed clamps bear [0,0,36292] N and [-1,0,24] N mm about [0,0,12]
+TEST "Rod pull 9,000 rpm" (rod_pull_9000.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,0.49,-0.87], [0,0.87,0.49]. Its origin is at [-10.2,0,24.75] in the assembly.
+  As the design is drawn, down is [0,-0.869,-0.494] in this part's axes. Check that the test's "down", [0,0,0], is what you mean.
+  Clamp "Thread A": hole face of bolt_tap_a at [0,25.5,10.9], 304 mm2
+  Clamp "Thread B": hole face of bolt_tap_b at [0,-25.5,10.9], 304 mm2
+  Force "Piston and pin": [0,0,10400] N ([0,-9070,5160] in the assembly's axes) spread out, through [0,0,103.94], on hole face of small_bore at [0,0,103.9], 1040 mm2
+  Force "Big-end mass": [0,0,2340] N ([0,-2030,1150] in the assembly's axes) spread out, through [0,0,12.08], on concave face of big_bore at [0,0,12.1], 1170 mm2
+  PASS against a target of 1.5. Safety factor 1.86 in "Titanium 6Al-4V", which yields at 273.9 MPa with allowances for ["repeated every revolution"].
+  Peak 147 MPa at [7.4,-8.5,104.5]. It moves at most 0.059 mm, at [9.8,0.1,112.5].
+  "down" leaves its own weight out.
+  A hole is held as if its pin fills it. If it's really on a loose pin, this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  Local peaks, roughly: 147 MPa at [-7,8,104], 147 MPa at [7,8,104], 114 MPa at [1,7,112], 114 MPa at [1,-7,112], 109 MPa at [0,-16,20], 109 MPa at [-1,16,20]
+  The fixed clamps bear [0,4003.3,-6386] N and [41517,-1,-2] N mm about [0,25,11], [0,-4003.3,-6386] N and [-41518,0,0] N mm about [0,-25,11]
+If you have changes to save, include project/preview.mesh.txt, which is the picture on the design's card.
+If you have changes to save, include project/manifest.txt, so that their page builds them as this did.
+RESULT ["cap_pull_10500.test"] FAIL, at a factor of 1.43 against 1.5. Its tab says Too weak. Read its limits, under TEST.
+RESULT ["rod_pull_10500.test"] FAIL, at a factor of 1.36 against 1.5. Its tab says Too weak. Read its limits, under TEST.
+RESULT ["cap_pull_9000.test"] PASS, at a factor of 1.95 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.
+RESULT ["rod_firing.test"] PASS, at a factor of 1.59 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.
+RESULT ["rod_pull_9000.test"] PASS, at a factor of 1.86 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.

@@ -2,7 +2,12 @@
 
 Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-23 from the claude.ai 3D Builds design at version `1798042194-40a8`. This is the state after the piston's valve pockets were deepened and the port septum noses rounded (issue #67).
 
-**Exception:** the two case halves (`case_left.part.txt`, `case_right.part.txt`) are from the later version `1798043944-db66`, which has a second main bearing wall with a stiffening rim round its notches (issue #14, decision D-14). Every other design file here is the same in both versions.
+**Exceptions:** three groups of files are from later versions.
+
+- The two case halves (`case_left.part.txt`, `case_right.part.txt`) are as in version `1798043944-db66`, which has a second main bearing wall with a stiffening rim round its notches (issue #14, decision D-14).
+- The crank, the rod, the five rod and cap stress set-ups, `build_it.tab.txt` and `change.json` are from version `1798065286-629b`, which has heavier crank webs and titanium rods (issue #12, decision D-16).
+
+Every other design file here is the same in all three versions.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
@@ -27,7 +32,7 @@ Six generators are current. Run `cases.py`, `ports.py`, `camlobes.py` and `asm.p
 3. `ports.py` writes the port lines inside `head.part.txt` (the two branches, the fork and the face bore of each port) and `ports.json`. The rest of `head.part.txt` is edited by hand; do not hand-edit the block it marks as generated.
 4. `camlobes.py` writes the two lobe shapes and three comment lines inside `camshaft.part.txt`, and `camlobes.json`. It takes the inlet lift curve from [`tools/cam/candidate-lift.csv`](../tools/cam/candidate-lift.csv) and the curve's proportions from `tools/cam/inputs.json`; `camgeom.py` holds the rocker geometry it uses for the exhaust lobe, and the two figures that `asm.py` and the lift check share with it: each camshaft's timing and the exhaust valve's travel per turn of the rocker. The rest of `camshaft.part.txt` is edited by hand. The inlet lobe in this snapshot was written from the lift table as it stood before this change, whose lift was 7.50001 mm because the old tool derived it from rounded arc coordinates. Run with that earlier table, `camlobes.py` and `asm.py` reproduce every file in `source/` exactly (checked on a copy). Run with the table as it is now, `camlobes.py` writes an inlet outline that differs by at most 0.0006 mm (calculated). Version `1798042194-40a8` did not run `camlobes.py`, so the outline is still the earlier one; the next run regenerates it.
 5. `retab.py` renames bodies inside a tab file after `asm.py` changes the hierarchy.
-6. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal the generator's output (checked by regenerating at this version). The cap's 0.59 allowance is the generator's default.
+6. `rodloads.py` writes the five `*.test.txt` set-ups and `loads.json`. Run it after a build, when a mass in the crank train changes. The build tool rewrites each set-up when it runs the test: it names the loaded faces and adds the part's material and size. The files here are in that rewritten form; their loads, allowances and target equal what its formulas give for the masses at version `1798065286-629b` (worked out by hand). The cap's 0.59 allowance is the generator's default.
 
 Four generators are historical. Do not run them: each would overwrite a file that has since been edited by hand.
 
@@ -52,7 +57,10 @@ Measured in the model unless marked. The printed output behind each figure taken
 
 | Quantity | Value | Output file |
 |---|---|---|
-| Bodies and mass as drawn | 171 bodies, 36.79 kg with the second bearing wall and rim (was 36.6 kg) | `results-1798043944-db66/build_after_merge.txt`; before: `build_final.txt` |
+| Bodies and mass as drawn | 171 bodies, 36.40 kg (was 36.79 kg with steel rods) | `results-1798065286-629b/build.txt`; before: `results-1798043944-db66/build_after_merge.txt` |
+| Crank mass and unbalance | 2,815 g; 14,254 g mm away from the crankpin (was 2,802 g; 8,596 g mm) | `results-1798065286-629b/crank_mass.txt` |
+| Shaking force at 9,000 rpm | 8.4 kN (was 21.3 kN); 3.6 kN with the best counterweight for these rods; calculated | `tools/cranktrain/results.md` |
+| Crank webs, least gap | to the case 1.50 mm; to a piston 6.75 mm | `results-1798065286-629b/clearances.txt` |
 | Case halves | left 4.41 kg (was 4.31), right 4.57 kg (was 4.48), with the second bearing wall | `results-1798043944-db66/build.txt` |
 | Main bearing tilt over 24 mm under the 8 MPa firing load, largest | 4.7 µm (was 45.1), calculated | `results-1798043944-db66/bearing_tilt.txt`; before: `results-1798042259-4cfb/bearing_tilt.txt` |
 | Bearing wall fatigue factor, 3,000 rpm, full throttle, raised inlet | first percentile 1.84 left and right (was 1.18, 1.36); lowest 0.99 left, 1.09 right (was 0.78, 0.79); target 1.5 (assumed); calculated | `results-1798043944-db66/wall_fatigue.txt`; before: `results-1798042259-4cfb/wall_fatigue_before.txt` |
@@ -87,19 +95,21 @@ Measured in the model unless marked. The printed output behind each figure taken
 
 The limits in the wall checks (2 mm for the rod, 3 mm for the cases) were chosen for the check and are not taken from a standard.
 
-## Rod stress tests (issue #50)
+## Rod and crank stress checks (issues #50 and #12)
 
-Criteria, assumed figures, loads and results are in [`checks/results-1797979430-1568/criteria.md`](checks/results-1797979430-1568/criteria.md), written before and after solving; the solver's output is in `tests_final.txt` and `trial_whole_rod.txt` beside it. Every result is an estimate for one part under a steady load.
+Criteria, assumed figures, loads and results are in [`checks/results-1798065286-629b/criteria.md`](checks/results-1798065286-629b/criteria.md); the solver's output is beside it. Every result is an estimate on assumed strengths. The steel rods' results are in [`checks/results-1797979430-1568/criteria.md`](checks/results-1797979430-1568/criteria.md).
 
 | Test | Load (calculated) | Factor | Needed | Result |
 |---|---|---|---|---|
-| Rod pull, 9,000 rpm | 12.4 kN | 1.77 | 1.5 | estimated pass |
-| Rod pull, 10,500 rpm | 16.9 kN | 1.30 | 1.5 | fail |
-| Rod firing load | 36.3 kN | 1.63 | 1.5 | estimated pass |
-| Cap pull, 9,000 rpm | 16.3 kN | 1.84 | 1.5 | estimated pass |
-| Cap pull, 10,500 rpm | 22.2 kN | 1.35 | 1.5 | fail |
+| Rod pull, 9,000 rpm | 12.8 kN | 1.86 | 1.5 | estimated pass |
+| Rod pull, 10,500 rpm | 17.4 kN | 1.36 | 1.5 | fail |
+| Rod firing load | 36.3 kN | 1.59 | 1.5 | estimated pass |
+| Cap pull, 9,000 rpm | 12.8 kN | 1.95 | 1.5 | estimated pass |
+| Cap pull, 10,500 rpm | 17.4 kN | 1.43 | 1.5 | fail |
+| Crank fatigue, 3,000 rpm, full throttle, raised inlet | rod 33.4 kN | 1.55 | 1.5 | estimated pass |
+| Crank fatigue, the same, strongest single cycles | rod 40.5 kN | 1.29 | not judged | reported |
 
-The factor falls to 1.5 at about 9,800 rpm (calculated: loads go with speed squared). Assumed: 4340 steel at 1,000 MPa yield; 8 MPa peak cylinder pressure; allowable peak stress 0.33 of yield for the repeated pull and 0.5 for the firing load. Masses are as drawn (measured in the model): piston group 283.8 g, rod half 338.7 g. The bolts, threads and preload are not tested.
+The crank result rests on a nitriding steel, 32CrMoV13, at 1,300 MPa tensile strength and on an assumed gain of half from nitriding. In 4340 at 1,100 MPa without nitriding it does not reach the target.
 
 ## Bearing wall stress check (issue #14)
 
@@ -158,10 +168,10 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 ## Known faults in this snapshot
 
 1. Cases: the four ends of the bearing wall notches are below the 1.5 fatigue target (lowest 0.99, calculated). Only the walls round the main bearings have been stress-tested; the other pockets, the pivot wall and the mount lug have not. Pockets that open into the chests will hold oil, and no drains are drawn. Casting draft and core support are not considered (issue #14).
-2. Rod: fails the pull criterion at 10,500 rpm, so the rev ceiling stays at 9,000 rpm. The bolt head is drawn 5 mm high; a standard twelve-point head is about 8 mm (recalled) and would need the case groove about 3 mm deeper. Bolts, threads and preload are not tested; socket access to the bolt heads is not checked. Balance is not re-estimated for the heavier rod (issue #12).
+2. Rod: fails the pull criterion at 10,500 rpm, so the rev ceiling stays at 9,000 rpm. Titanium wears against steel: a hard coating on the side faces and a small-end bush or coated pin are needed and not drawn. The big-end bore closes in by about 50 µm across the joint at 9,000 rpm (calculated; 35 µm in steel), and its effect on the oil film is not checked. The crank's wide grooves take away some of the face the rod runs against. The bolt head is drawn 5 mm high; a standard twelve-point head is about 8 mm (recalled) and would need the case groove about 3 mm deeper. Bolts, threads and preload are not tested; socket access to the bolt heads is not checked.
 3. Oil filter: the element is small (30 x 12 x 24 mm), its area against the pump's flow is not calculated, and no bypass valve is drawn.
 4. Both oil galleries cross the case joint, sealed only by the joint sealant.
-5. Crank: each journal's oil hole is on the side that takes the firing load. Its effect on the bearing film and on fatigue is not checked.
+5. Crank: each journal's oil hole is on the side that takes the firing load. Its effect on the bearing film and on fatigue is not checked. Each journal-to-pin drilling passes 1.34 mm from the groove round the crankpin (calculated), and the rim outside that groove is 0.5 mm wide and needs chamfering.
 6. Breather: no oil separator. The union stands 4.75 mm behind the case's rear face; its room under the frame is unchecked.
 7. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
@@ -170,8 +180,8 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 11. Head: 1.31 mm of metal under each inlet bucket bore; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
 12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). The model gears the valve to the rocker at a fixed ratio. No valve spring is designed.
 13. The front exhaust valves stand 0.29 mm further into the chamber than the rear at firing top dead centre. Not re-checked at this version, where both chambers measure the same volume.
-14. The crank as drawn has 31% of the counterweight that would make the shaking force smallest (calculated, `tools/cranktrain/results.md`). The comment in `source/crank.part.txt` says about three quarters; the calculation does not support it.
-15. The rod and cap stress set-ups carry the loads of the piston before it lost about 1 g, and were not re-run.
+14. The crank as drawn has 72% of the counterweight that would make the shaking force smallest (calculated, `tools/cranktrain/results.md`; it was 31%). The rest needs heavy-metal plugs or a wider crank chamber.
+15. Crank: the fatigue estimate rests on assumed strengths and one mesh. Torsional vibration is not checked.
 16. `build_it.tab.txt` has no generator now, so a change to the build order has to be made in the tab by hand.
 
 Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, item 10 to #57, item 11 to #14, items 12 and 13 to #11, items 14 and 15 to #12, item 16 to #33.

@@ -27,13 +27,13 @@ It takes a few seconds. `--check` runs the numerical checks only. The script sto
 
 - Pistons and rods are rigid bodies. The crank turns at a steady speed.
 - Each rod's load is shared between the main bearings by its place along the shaft, as if the shaft were a stiff beam on two supports.
-- The masses in `inputs.json` were measured from the model at design version 1798033873-c4ae. They must be measured again if the crank, rod or piston changes.
+- The masses in `inputs.json` were measured from the model at design version 1798065286-629b, with titanium rods and wider counterweights. They must be measured again if the crank, rod or piston changes.
 - The burn is run at a middle, fast and slow rate, and fast with early timing as a high-pressure bound, as in `tools/cylinder`.
 - Raising the pressure by 1.2 for the strongest single cycles follows `tools/cylinder`.
 
 ## The original engine
 
-Bore, stroke, V angle, firing intervals and journal sizes are documented. Its rod length, piston and rod masses and counterweight are not held. The script uses the custom model's rod length, runs its loads with the custom model's masses and with three quarters of them, and gives it the best possible counterweight. Its figures are a range to compare against, not a statement about the real engine.
+Bore, stroke, V angle, firing intervals and journal sizes are documented. Its rod length, piston and rod masses and counterweight are not held. The script uses the custom model's rod length, runs its loads with stand-in masses and with three quarters of them, and gives it the best possible counterweight. The stand-ins are the custom model's masses from when it had steel rods (`original_masses` in `inputs.json`), so a change to the custom rods does not move the original's figures. Its figures are a range to compare against, not a statement about the real engine.
 
 ## What it leaves out
 

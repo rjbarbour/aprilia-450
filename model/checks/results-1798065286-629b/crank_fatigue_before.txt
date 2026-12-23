@@ -1,0 +1,50 @@
+
+    4s nodes 271045 tets 185337 volume 316126.0
+   18s unbalance of the meshed part 8760 g mm away from the pin
+   92s factorised 813129
+  134s solved 18
+3000 rpm 1.144|55|8.0 x1.2: rod 40.0 kN, main 24.4 kN, torque up to 446 N m, left over 674 N 41781 N mm; lowest factor 0.74, peak von Mises 770
+    [21.4, 0.5, 7.0] factor 0.74, up to 821, down to -73, von Mises 708
+    [-21.4, -3.7, 7.4] factor 0.75, up to 808, down to -64, von Mises 673
+    [-21.4, 1.8, 7.1] factor 0.79, up to 762, down to -73, von Mises 614
+    [21.7, -5.5, 7.6] factor 0.81, up to 754, down to -48, von Mises 629
+    [-33.4, 0.7, 19.5] factor 0.87, up to 103, down to -915, von Mises 720
+    [21.6, -10.1, 9.9] factor 0.91, up to 678, down to -36, von Mises 567
+    [33.4, 6.4, 18.4] factor 0.92, up to 71, down to -888, von Mises 723
+    [33.4, -0.7, 19.5] factor 0.92, up to 92, down to -868, von Mises 702
+3000 rpm 1.144|55|8.0 x1: rod 32.9 kN, main 20.1 kN, torque up to 370 N m, left over 557 N 34235 N mm; lowest factor 0.90, peak von Mises 633
+    [21.4, 0.5, 7.0] factor 0.90, up to 675, down to -64, von Mises 582
+    [-21.4, -3.7, 7.4] factor 0.91, up to 665, down to -56, von Mises 554
+    [-21.4, 1.8, 7.1] factor 0.96, up to 627, down to -64, von Mises 506
+    [21.7, -5.5, 7.6] factor 0.98, up to 621, down to -43, von Mises 518
+    [-33.4, 0.7, 19.5] factor 1.05, up to 90, down to -752, von Mises 592
+    [21.6, -10.1, 9.9] factor 1.10, up to 559, down to -32, von Mises 468
+    [33.4, 6.4, 18.4] factor 1.11, up to 64, down to -730, von Mises 594
+    [33.4, -0.7, 19.5] factor 1.11, up to 82, down to -713, von Mises 576
+9000 rpm 1.144|55|8.0 x1: rod 19.9 kN, main 11.6 kN, torque up to 352 N m, left over 512 N 28990 N mm; lowest factor 1.02, peak von Mises 413
+    [-33.4, 0.7, 19.5] factor 1.02, up to 492, down to -319, von Mises 381
+    [33.2, 0.5, 19.8] factor 1.05, up to 485, down to -266, von Mises 413
+    [33.4, 6.4, 18.4] factor 1.07, up to 455, down to -320, von Mises 370
+    [-33.3, -4.5, 19.0] factor 1.08, up to 476, down to -278, von Mises 397
+    [33.4, -5.0, 18.9] factor 1.12, up to 461, down to -230, von Mises 383
+    [-33.3, 6.0, 18.6] factor 1.14, up to 437, down to -300, von Mises 358
+    [33.5, 11.0, 16.0] factor 1.34, up to 347, down to -288, von Mises 276
+    [21.4, 0.5, 7.0] factor 1.35, up to 311, down to -342, von Mises 293
+9000 rpm no gas x1: rod 20.0 kN, main 11.4 kN, torque up to 98 N m, left over 425 N 26855 N mm; lowest factor 1.76, peak von Mises 414
+    [33.2, 0.5, 19.8] factor 1.76, up to 485, down to 19, von Mises 414
+    [-33.4, 0.7, 19.5] factor 1.76, up to 483, down to 49, von Mises 372
+    [33.4, -5.0, 18.9] factor 1.81, up to 463, down to 23, von Mises 385
+    [-33.3, -4.5, 19.0] factor 1.83, up to 465, down to 22, von Mises 390
+    [33.4, 6.4, 18.4] factor 1.88, up to 453, down to 30, von Mises 368
+    [-33.3, 6.0, 18.6] factor 1.97, up to 429, down to 29, von Mises 349
+    [-33.4, -9.4, 17.1] factor 2.26, up to 372, down to 11, von Mises 318
+    [33.3, -9.9, 16.9] factor 2.31, up to 356, down to 12, von Mises 303
+10500 rpm no gas x1: rod 27.2 kN, main 15.5 kN, torque up to 134 N m, left over 579 N 36552 N mm; lowest factor 1.29, peak von Mises 563
+    [33.2, 0.5, 19.8] factor 1.29, up to 661, down to 26, von Mises 563
+    [-33.4, 0.7, 19.5] factor 1.30, up to 657, down to 67, von Mises 506
+    [33.4, -5.0, 18.9] factor 1.33, up to 630, down to 31, von Mises 523
+    [-33.3, -4.5, 19.0] factor 1.34, up to 633, down to 30, von Mises 531
+    [33.4, 6.4, 18.4] factor 1.38, up to 616, down to 41, von Mises 501
+    [-33.3, 6.0, 18.6] factor 1.45, up to 584, down to 39, von Mises 475
+    [-33.4, -9.4, 17.1] factor 1.66, up to 506, down to 16, von Mises 433
+    [33.3, -9.9, 16.9] factor 1.70, up to 485, down to 17, von Mises 413

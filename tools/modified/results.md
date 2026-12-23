@@ -40,7 +40,7 @@ A lower limiter cuts the inertia load only. The largest rod bearing load comes f
 | Reciprocating load at 10,000 rpm with a piston 15% heavier, against the original at 11,500 | 83% |
 | Piston mass that would bring the load at 10,000 rpm back to the original's at 11,500 | 1.50 times the original |
 
-The shares use the custom model's piston (284 g with pin and rings) and rod in place of the original's, which have not been weighed.
+The shares use the custom model's piston (284 g with pin and rings) and its earlier steel rod in place of the original's, which have not been weighed.
 
 ## Valve springs
 

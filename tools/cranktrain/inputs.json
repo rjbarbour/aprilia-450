@@ -16,15 +16,22 @@
     "oil_feed": {"from": "model/source/crank_train.asm.txt", "match": "use main_shell_left = .*feed_turn: (-?[\\d.]+) deg", "note": "Main bearing feed hole, degrees from the rearward axis, up positive"}
   },
   "masses": {
-    "piston_group": {"value": 283.84, "status": "measured in the model", "note": "Piston 211.5, pin 51.2, rings 20.2, clips 0.94"},
-    "rod_parts": {"value": [["rod half", 338.68, 53.098, 505.62], ["cap", 127.51, -16.395, 49.48], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model; shell inertia calculated as a thin ring", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
-    "crank_mass": {"value": 2802.24, "status": "measured in the model"},
-    "crank_unbalance": {"value": 8596, "unit": "g mm", "status": "measured in the model: mass centre 3.068 mm from the axis, on the side away from the crankpin", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
-    "crank_inertia": {"value": 2578, "status": "measured in the model, about the crank's axis"},
+    "piston_group": {"value": 282.84, "status": "measured in the model", "note": "Piston 210.5, pin 51.2, rings 20.2, clips 0.94"},
+    "rod_parts": {"value": [["rod half", 195.54, 53.488, 288.43], ["cap", 71.96, -16.395, 27.92], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model, titanium rod and cap; shell inertia calculated as a thin ring", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
+    "crank_mass": {"value": 2815.14, "status": "measured in the model"},
+    "crank_unbalance": {"value": 14254, "unit": "g mm", "status": "measured in the model: mass centre 5.063 mm from the axis, on the side away from the crankpin", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
+    "crank_inertia": {"value": 2800, "status": "measured in the model, about the crank's axis"},
     "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced"}
   },
   "original_masses": {
-    "scale": {"value": [0.75, 1.0], "status": "assumed: the original's piston and rod masses are not held. Its loads are run with the custom model's masses and with three quarters of them"},
+    "stand_in": {
+      "_note": "The original's own masses are not held. These are the custom model's masses with 4340 steel rods, at design version 1798033873-c4ae, and stand in for them. They replace the entries of the same name under masses",
+      "piston_group": {"value": 283.84, "status": "assumed for the original; measured in the custom model at that version"},
+      "rod_parts": {"value": [["rod half", 338.68, 53.098, 505.62], ["cap", 127.51, -16.395, 49.48], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "assumed for the original; measured in the custom model at that version"},
+      "crank_mass": {"value": 2802.24, "status": "assumed for the original; measured in the custom model at that version"},
+      "crank_inertia": {"value": 2578, "status": "assumed for the original; measured in the custom model at that version"}
+    },
+    "scale": {"value": [0.75, 1.0], "status": "assumed: the original's piston and rod masses are not held. Its loads are run with the stand-in masses and with three quarters of them"},
     "crank_unbalance": {"value": "best", "status": "assumed: the original's counterweight is not held, so it is taken at the value that gives the smallest peak shaking force"}
   },
   "pressures": {
@@ -36,6 +43,6 @@
   },
   "limits": {
     "heavy_metal_density": {"value": 17.5, "unit": "g/cm3", "status": "recalled, tungsten alloy; to be checked against a supplier's sheet"},
-    "steel_density": {"from": "model/source/crank.part.txt", "match": "material \"4340 steel\" \\(density: ([\\d.]+) g/mm3", "note": "g/mm3"}
+    "steel_density": {"from": "model/source/crank.part.txt", "match": "material \"32CrMoV13 steel\" \\(density: ([\\d.]+) g/mm3", "note": "g/mm3"}
   }
 }

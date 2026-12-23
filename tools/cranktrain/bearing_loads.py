@@ -78,6 +78,7 @@ class Train:
         self.mp = m["piston_group"] / 1e3 * scale
         self.mr, self.c, self.ir = assemble(m["rod_parts"])
         self.mr, self.ir = self.mr * scale, self.ir * scale
+        self.inertia = (m["crank_inertia"] + m["attached_inertia"]) / 1e6
         self.unbalance = (m["crank_unbalance"] if unbalance is None else unbalance) / 1e6   # kg m, away from the pin
         self.x = np.arange(N)
         self.pin = 1j * np.exp(1j * np.radians(g["front_axis"] + self.x))
@@ -183,6 +184,12 @@ def checks(g, m):
     return good, lines
 
 
+def original_masses(spec):
+    """Masses that stand in for the original's, which are not held."""
+    masses = spec["masses"] | {k: v for k, v in spec["original_masses"]["stand_in"].items() if k != "_note"}
+    return {k: value(v, k) for k, v in masses.items()}
+
+
 def main():
     spec = json.loads((HERE / "inputs.json").read_text())
     g = {k: value(v, k) for k, v in spec["geometry"].items()}
@@ -200,8 +207,9 @@ def main():
     value(spec["original_masses"]["crank_unbalance"], "crank_unbalance")
     base = Train(g, m)
     trains = [("custom", "custom", "as drawn", base), ("custom", "custom", "best counterweight", Train(g, m, unbalance=base.best_unbalance()))]
+    m_original = original_masses(spec)
     for s in scales:
-        t = Train(g, m, s)
+        t = Train(g, m_original, s)
         t.unbalance = t.best_unbalance() / 1e6
         trains.append(("original_rxv", "original", f"masses x {s:g}, best counterweight", t))
 
@@ -237,8 +245,7 @@ def main():
                 row["rock_Nm"] = round(np.abs(a["rock"]).max(), 1)
                 row["torque_mean_Nm"] = round(a["torque"].mean(), 1)
                 e = np.cumsum(a["torque"] - a["torque"].mean()) * math.radians(1)
-                inertia = (m["crank_inertia"] + m["attached_inertia"]) / 1e6
-                row["speed_swing_pct"] = round(100 * np.ptp(e) / (inertia * (rpm * math.pi / 30) ** 2), 1)
+                row["speed_swing_pct"] = round(100 * np.ptp(e) / (t.inertia * (rpm * math.pi / 30) ** 2), 1)
                 rows.append(row)
     with open(HERE / "cases.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n")
