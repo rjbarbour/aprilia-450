@@ -1,0 +1,48 @@
+# Cam lift curve tool
+
+`cam_lift.py` works out the lift of a cam on a flat bucket and its first six derivatives against cam angle: velocity, acceleration, jerk, snap, crackle and pop. It does this for the three-arc inlet lobe drawn in the model and for a candidate curve with clearance ramps, and compares them.
+
+It is kinematics only. The valve gear is taken as rigid, so it says nothing about spring surge or valve bounce. Nothing here has been built or tested, and the candidate is a draft for discussion, not a profile to grind.
+
+## Run
+
+```
+python3 tools/cam/cam_lift.py
+```
+
+From the repository root, with NumPy and Matplotlib installed.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `inputs.json` | The candidate's design choices and the assumed figures, each with its evidence status |
+| `results.md` | Written by the script: shape, derivative peaks, and accelerations, spring force and contact stress at three speeds |
+| `cam-lift-derivatives.png` | Written by the script: the seven curves for both lobes |
+| `candidate-lift.csv` | Written by the script: the candidate's lift every 0.5 cam degrees |
+
+The lobe's base, flank and nose radii, its width and the bucket radius are read from `model/source/camshaft.part.txt` and `model/source/bucket.part.txt`, so they are defined once.
+
+## What it checks
+
+1. Continuity. The three-arc lobe's acceleration steps at four points, so its jerk and every higher derivative are unbounded there. The candidate's acceleration is built from smooth steps with four zero derivatives at each end, so everything through pop is continuous.
+2. The flat-follower limits: the contact point must stay on the bucket (its travel from the centre equals the velocity per radian), and the lobe's radius of curvature must stay positive.
+3. What the curve asks of the spring: mass times peak deceleration over the nose, at each speed.
+4. Seating velocity: the bucket's velocity where the valve clearance is taken up.
+
+## What it leaves out
+
+Spring choice and surge, bucket tilt and rotation, oil film, the exhaust rocker's geometry (the exhaust lobe runs on a curved pad, not a flat bucket), and the chain drive's effect on cam speed.
+
+## Existing software
+
+Found by web search on 2026-12-23; none has been run for this project.
+
+| Tool | Kind | What it covers |
+|---|---|---|
+| [`mechanism`](https://pypi.org/project/mechanism/) | Python package, open source | General cam and linkage kinematics with displacement, velocity, acceleration and jerk plots. Not specific to engine valve lift |
+| 4stHEAD (Prof. Blair & Associates) | Commercial | Valve lift design, cam design for manufacture and valve train dynamics; produces cam grinding data |
+| Lotus Concept Valve Train | Commercial (Lotus Engineering Software) | Valve train kinematics with interactive profile design; flags values outside accepted practice |
+| [GT-SUITE valvetrain](https://www.gtisoft.com/gt-suite-applications/multi-body-mechanics/valvetrain-design-analysis/) | Commercial | Multi-polynomial and spline lift synthesis, kinematic and dynamic analysis, contact stress, spring fatigue |
+
+No open command-line tool was found that takes an engine valve lift specification and reports the flat-follower limits, so this script was written. A firm that grinds cams will have one of the commercial tools; the candidate curve here is a starting point for that conversation, not a replacement.
