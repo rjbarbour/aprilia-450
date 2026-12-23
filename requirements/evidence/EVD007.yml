@@ -9,10 +9,11 @@ links:
 normative: true
 ref: ''
 result: against
-reviewed: eLFizrTn08bmArTRYsKWpA1nUrrHURThb1whJztddj8=
+reviewed: sPRcujwGVFOdfyeqDSXlBtpcIrKk7U5p0H3UScj2DPE=
 source: |
   https://github.com/rjbarbour/aprilia-450/issues/12#issuecomment-7996373634
+  tools/cranktrain/results.md
 status: calculated
 text: |
-  One firing at 2,000 rpm carries more energy than the crank, rotor and gears store (0.00475 kg m²), so slow running needs work before the inertia is settled.
-version: 1798033873-c4ae
+  One firing at 2,000 rpm carries more energy than the crank, rotor and gears store (0.00498 kg m²), so slow running needs work before the inertia is settled.
+version: 1798065286-629b

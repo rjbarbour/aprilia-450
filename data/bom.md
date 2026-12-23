@@ -44,9 +44,9 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Crankshaft | 1 |  | 4340 steel | forge then machine then heat_treat then grind | Custom |  |  |
-| Connecting rod | 2 |  | 4340 steel | forge then heat_treat then machine then thread | Custom |  |  |
-| Connecting rod cap | 2 |  | 4340 steel | forge then heat_treat then machine then thread | Custom |  | Made as one with the rod |
+| Crankshaft | 1 |  | 32CrMoV13 steel | forge then heat_treat then machine then grind then nitriding | Custom |  |  |
+| Connecting rod | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  |  |
+| Connecting rod cap | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  | Made as one with the rod |
 | Rod bolt | 4 | Connecting-rod bolt M8 x 1 x 32, fitted shank 8 h6 for 18 mm under the head, 12-point head 12 mm across its flange and 5 mm high | 4340 steel | bought | Off the shelf |  |  |
 | Big-end half-shells, pair | 2 | Plain half-shells, pair, 35 x 38 x 17 | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
 | Piston | 2 |  | 2618-T61 | forge then machine then coat | Global parts bin |  | Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. [Referenced page](https://powersports.jepistons.com/pistons-284718), read 2026-12-23 |
