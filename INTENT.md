@@ -6,7 +6,7 @@ Statements marked (owner) were made by the owner. Those dated 2026-12-22 are his
 
 Establish whether the attractive characteristics of the Aprilia RXV 450 engine can be kept without its reliability, maintenance and ownership drawbacks, and produce a design that does so. (owner) The owner's RXV 450 has repeatedly been out of use, including after a full engine rebuild. (owner)
 
-The central question: were the engine's shortcomings intrinsic to combining low mass, compactness, high specific output and V-twin character, or were they consequences of particular implementation choices? (owner) The answer decides between reworking the original engine and replacing it. (inferred)
+The central question: were the engine's shortcomings intrinsic to combining low mass, compactness, high specific output and V-twin character, or were they consequences of particular implementation choices? (owner) The answer bears on whether to rework the original engine or replace it. (inferred) Work on a modified original engine and on a custom engine runs side by side. (owner, 2026-12-23)
 
 ## 2. Desired outcomes
 
@@ -39,7 +39,7 @@ A personal project. Others may fork the repository and propose changes by pull r
 
 - Prefer incremental improvement over completeness in any one pass. (owner)
 - Derive the design from targets and evidence in engine-design order, and compare the original engine under the same headings. (owner)
-- Consider reworking the existing engine before committing to a clean-sheet design. (owner raised it as an option; preferring it is inferred)
+- Work on the modified original engine and the custom engine side by side, accepting slower progress on each. (owner, 2026-12-23; decision D-12) Neither is committed to as the final design. (inferred)
 - Treat crank inertia, reciprocating mass, balance and firing characteristics as design variables from the start. (owner)
 
 ### 5.2 Hard constraints
