@@ -13,7 +13,7 @@ Reference page. Data extracted on 2026-12-22. Each section names its source. "Re
 | Engine scan, SXV 550 (Hexagon Metrology / Cardiff Racing, 2008) | Points extracted; point cloud loaded. |
 | Frame scan, SXV 450 (GrabCAD STL) | Loaded. Not yet matched to the engine scan. |
 | SXV 450-550 owner's handbook, 128 pp, edition 03, 2008 | Text read in full for technical data and the maintenance charts. The RXV's own handbook has not been read. |
-| Technical course 2003, 82 pp | Not obtained. |
+| Technical course 2003, 82 pp | Pages 17, 18, 23, 46 and 51–82 viewed as images. Other engine pages were read for issues [#13](https://github.com/rjbarbour/aprilia-450/issues/13) and [#17](https://github.com/rjbarbour/aprilia-450/issues/17), where their figures are recorded. |
 
 ## 2. Main data (service manual §2.1.1)
 
@@ -260,3 +260,51 @@ No model or drawing of an internal part was found: no piston, rod, crank, valve,
 ## 14. Searched for and not found
 
 Web searches on 2026-12-23 gave no source for: a ready-made 450 piston ([Wossner's 2014 motorcycle catalogue](https://www.lasleeve.com/downloads/Wossner-Motorcycle-catalog-2014.pdf) lists no SXV or RXV; [T12 Tech's Wossner set](https://t12tech.com/products/aprilia%20sxv) is for the 550); piston crown height and mass; rod length and mass; crank mass and taper; valve head diameters, lengths and lift; valve spring rate and fitted length; head gasket thickness; clutch plate diameters; cam chain pitch and links for the 450; oil pump flow; any toleranced drawing; or any Aprilia patent or technical paper on this engine. Magazine figures on the whole engine were found: 71.4 lb (32.4 kg) and "over 13,000 rpm" for the SXV 4.5 (documented, [motorcycle.com launch report](https://www.motorcycle.com/manufacturer/aprilia/aprilia-sxv-and-rxv-new-model-introduction-14880.html)). Several forum and shop pages failed to load, so coverage is not complete. The 2009 RXV workshop manual, 206 pages, is on [Scribd](https://www.scribd.com/document/62596599/MSS-RXV-450-550-MY09-English-45325-75-100810153921), but only its cover text can be read without signing in.
+
+## 15. Technical course 2003: service and electrical data
+
+Source: Aprilia SXV/RXV 450-550 dealer training course, 82 pp ([`MANIFEST.md`](../../MANIFEST.md)). Every figure in this section is documented, at the page given. Temperatures are those at which the course quotes a resistance.
+
+### Service
+
+| Item | Figure | Page |
+|---|---|---|
+| Running in, 0 to 3 hours | Reduced-power configuration, at most 8,000 rpm | 17 |
+| Running in, 2 to 15 hours (the course's ranges overlap) | Free configuration allowed, at most 75% throttle, rev limiter not to be reached | 17 |
+| Rev limiter cuts in | SXV 450 12,500 rpm; SXV 550 12,000; RXV 450 11,500; RXV 550 11,000 | 17 |
+| Service interval | Competition 15 hours; sport 30 hours; road 3,000 km | 18 |
+| Idle, warm engine | 1,900 ± 100 rpm, about 5 ± 1° of throttle opening | 23 |
+| Lower engine pin | Shims differ between left and right and between motorcycles | 46 |
+
+The course gives one interval for each type of use and does not say on page 18 which work falls due. The handbook's charts (section 8) list separate steps for oil, filters, valve clearances and pistons.
+
+### Control unit and sensors
+
+One type of control unit serves all the models (p. 59). It works from a map of throttle opening against engine speed, taking both from the crankshaft and throttle position sensors. It corrects for intake air temperature, coolant temperature and atmospheric pressure, the last measured inside the unit. It also reads a tip-over sensor, a vehicle speed sensor and a gear sensor (p. 52). It drives two ignition coils, the injectors, the fuel injection relay, the lights relay (above 800 rpm) and the fan relay (p. 52). The pin table also lists a lambda probe signal and feed on pins 3 and 11 (p. 60), which the sensor list on page 52 omits.
+
+| Part | Position and figure | Page |
+|---|---|---|
+| Crankshaft position sensor | Inside the generator cover, beside the stator; 500 Ω ± 20% at 20 °C | 53 |
+| Throttle position sensor | On the throttle bodies; 4.0 to 6.0 kΩ maximum resistance at 20 °C; 5 V feed | 54 |
+| Intake air temperature sensor | In the airbox; 6 ± 0.6 kΩ at 0 °C, 0.29 to 0.39 kΩ at 80 °C | 55 |
+| Coolant temperature sensor | On the engine; 2.45 ± 0.14 kΩ at 20 °C, 0.32 kΩ at 80 °C | 56 |
+| Tip-over sensor | In the air filter box; 0.4 to 1.4 V upright, 3.7 to 4.4 V tipped (65 ± 10° from vertical). The engine does not start with it disconnected | 57 |
+| Gear sensor | On the gearbox; neutral 470 Ω, 1st 270, 2nd 680, 3rd 1,000, 4th 1,500, 5th 2,700 (each ± 1%) | 58 |
+| Fuel pump and regulator | Regulator inside the pump, about 3.6 bar; pump about 1.5 Ω | 61 |
+| Fuel injector | 12 Ω at 20 °C | 62 |
+| Ignition coil | Primary 3.5 Ω ± 15%, secondary 20.1 kΩ ± 15%, at 20 °C | 63 |
+| Spark plug and cap | NGK CR8EB; cap about 5 kΩ (± 25% at 20 °C, p. 63) | 63, 64 |
+| Starter relay | Coil 4.4 Ω ± 10% at 20 °C | 65 |
+| Vehicle speed sensor | Hall effect, at the front wheel; 1.5 mm from the screw heads, +0.7/−0.9 mm | 66 |
+
+The pages viewed give no figure for the generator, regulator or battery.
+
+### Diagnosis
+
+The dealer tool is Axone, software version 5.0.5 or later for diagnosis and 5.0.6 or later for new maps (p. 67), through the Walbro cable, code 8127819 (pp. 68–69). The connector is at the front on the left of the motorcycle (p. 70).
+
+1. Map codes are five digits: model (1 SXV, 2 RXV), size (4 for 450, 5 for 550) and a three-digit serial. 14001 is SXV 450 map 001 (pp. 71–72).
+2. The tool shows running time in hours and minutes, counted while the engine turns (p. 73).
+3. Stored and present faults are not told apart; the dashboard lamp is lit only for a present one (p. 75). Faults in the speed sensor, tip-over sensor, fuel pump and fan are not detected (p. 77).
+4. Adjustable settings are throttle end-stop learning, idle CO, injection time (± 5%, standard 1.00), wheel circumference and the number of speed-sensor pulses (pp. 79–81).
+5. A replacement control unit needs throttle learning, the wheel settings and the map. Frame number, engine number and activation date cannot be entered again (p. 82).
