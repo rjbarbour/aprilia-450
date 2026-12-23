@@ -103,7 +103,8 @@ Holtzapple and Reece's *Foundations of Engineering* treats each conservation law
 | Air and fuel mass | One cylinder; the engine | Air in plus fuel in equals exhaust out plus blow-by | Port areas, injector flow, breather | #57, #58 |
 | Oil mass | Pressure circuit; crankcase | Pump delivery equals bearing, jet and cam flows plus relief flow; scavenge out at least equals feed in | Pump, relief valve, scavenge, tank | #13 |
 | Coolant mass | Coolant circuit | Pump flow equals the sum of the branch flows | Pump and passages | #13 |
-| Energy | The engine, over a cycle | Fuel energy equals brake work plus heat to coolant, heat to oil, exhaust energy and friction | Cooling and oil heat loads; the cylinder model's own closure test | #57, #13, #60 |
+| Energy | The engine, over a cycle | Fuel energy equals brake work plus heat to coolant, heat to oil, exhaust energy, heat lost direct to the surroundings and unburnt fuel. Friction is not a separate term: it is work turned to heat inside the boundary, and leaves in the oil and coolant | Cooling and oil heat loads; the cylinder model's own closure test | #57, #13, #60 |
+| Work | The crank train, over a cycle | Indicated work on the pistons equals brake work plus friction work | Friction estimate; mechanical efficiency | #57, #12 |
 | Linear momentum | Pistons and rods; the engine on its mounts | Net force equals the rate of change of momentum of the moving parts | Balance, bearing loads, mount reactions | #12, #60 |
 | Angular momentum | The crank and everything geared to it | Gas torque less load, friction and drive torques equals inertia times angular acceleration | Flywheel inertia, idle, the dyno pull, torque reaction at the mounts | #12, #19 |
 | Charge | Electrical system | Generator current equals the loads plus battery charging | Generator against injection, ignition, fuel pump and lights | #60 |
