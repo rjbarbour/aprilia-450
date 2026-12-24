@@ -19,6 +19,8 @@ The port flow needs OpenFOAM (Ubuntu package `openfoam`, version 1912) and `scik
 python3 tools/airflow/cfd/port_flow.py FOLDER_OUTSIDE_THE_REPOSITORY
 ```
 
+The script finds the Ubuntu package by itself. For another installation, set `WM_PROJECT_DIR` to the folder that holds its `etc/controlDict`.
+
 ## Files
 
 | File | What it is |
