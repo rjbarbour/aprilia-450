@@ -2,14 +2,14 @@
 
     python3 model/generators/tryit.py [path/to/try_it.tab.txt] [--curves FILE.csv]
 
-The torque map is read from tools/cylinder/cases.csv: the custom engine, middle
-burn, centred 8 degrees after top dead centre, atmospheric inlet. --curves gives
-other torque curves, with the columns tune, rpm, throttle_area and torque_Nm.
-The throttle areas are 0.1, 0.2 and 1.0, and any other is refused. 1.0 is
-needed for each tune; where 0.1 or 0.2 is left out, the
-cylinder model's part-throttle figure is scaled by the tune's full-throttle one.
-Two or more tunes add a slider, in the order the file names them. Every other
-part of the tab is left as it is, so running it again changes nothing.
+The full-throttle torque curves are read from tools/airflow/curves.csv, with the
+columns tune, rpm, throttle_area and torque_Nm; --curves reads another file laid
+out the same way. The throttle areas are 0.1, 0.2 and 1.0, and any other is
+refused. 1.0 is needed for each tune. Where 0.1 or 0.2 is left out, the part
+throttle figure from tools/cylinder/cases.csv (custom engine) is scaled by the
+tune's full-throttle one. Two or more tunes add a slider, in the order the file
+names them. A tune is not run past the last speed of its full-throttle curve.
+Every other part of the tab is left as it is, so running it again changes nothing.
 """
 import argparse
 import csv
@@ -19,7 +19,7 @@ import pathlib
 repo = pathlib.Path(__file__).resolve().parents[2]
 ap = argparse.ArgumentParser()
 ap.add_argument('tab', nargs='?', default=repo / 'model' / 'source' / 'try_it.tab.txt')
-ap.add_argument('--curves')
+ap.add_argument('--curves', default=repo / 'tools' / 'airflow' / 'curves.csv')
 args = ap.parse_args()
 path = args.tab
 rows = [r for r in csv.DictReader(open(f'{repo}/tools/cylinder/cases.csv'))
@@ -32,9 +32,7 @@ def curve(area, ratio):
 base = {a: curve(a, '1.0') for a in (0.1, 0.2, 1.0)}
 
 def tunes():
-    """[(name, {throttle area: [(rpm, torque)]})], the built-in curve if no file is given."""
-    if not args.curves:
-        return [('cylinder model', base)]
+    """[(name, {throttle area: [(rpm, torque)]})]"""
     given = {}
     for r in csv.DictReader(open(args.curves)):
         area = given.setdefault(r['tune'], {}).setdefault(float(r['throttle_area']), [])
@@ -46,8 +44,9 @@ def tunes():
         for area in areas:
             areas[area].sort()
         for part in (0.1, 0.2):
+            speeds = sorted({n for n, _ in base[part]} | {n for n, _ in areas[1.0]})
             areas.setdefault(part, [
-                (n, round(y * at(areas[1.0], n) / at(base[1.0], n), 2)) for n, y in base[part]])
+                (n, round(at(base[part], n) * at(areas[1.0], n) / at(base[1.0], n), 2)) for n in speeds])
     return list(given.items())
 
 def at(pts, x):
@@ -58,12 +57,20 @@ def at(pts, x):
             return ya + (yb - ya) * (x - a) / (b - a)
     return pts[-1][1]
 
-def chosen(area):
-    """The formula for one throttle area, picking between tunes by the slider."""
-    out = linear(curves[-1][1][area], 'x')
+def chosen(area, name):
+    """Loop formulas for one throttle area: one for each tune, then the pick by the slider.
+
+    A single formula holding every curve is longer than the page accepts.
+    """
+    if len(curves) == 1:
+        return {name: linear(curves[0][1][area], 'x')}
+    out = {f'{name}_{k}': linear(areas[area], 'x') for k, (_, areas) in enumerate(curves, 1)}
+    pick = f'{name}_{len(curves)}'
     for k in range(len(curves) - 1, 0, -1):
-        out = f'if(tune < {k + 0.5}, {linear(curves[k - 1][1][area], "x")}, {out})'
+        pick = f'if(tune < {k + 0.5}, {name}_{k}, {pick})'
+    out[name] = pick
     return out
+
 
 def linear(pts, x):
     """Straight lines between the calculated points, as one formula."""
@@ -75,9 +82,14 @@ def linear(pts, x):
 text = pathlib.Path(path).read_text(encoding='utf-8')
 head, tab = text[:text.index('{')], json.loads(text[text.index('{'):])
 curves = tunes()
-upper = [r for r in rows if r['inlet_ratio'] != '1.0' and float(r['throttle_area']) == 1.0]
-best_power = max(upper, key=lambda r: float(r['power_kW']))
 L = tab['let']
+ends = [areas[1.0][-1][0] for _, areas in curves]
+L['limit'] = f'{max(ends)} rpm'
+top = f'{ends[-1]}'
+for k in range(len(ends) - 1, 0, -1):
+    top = f'if(tune < {k + 0.5}, {ends[k - 1]}, {top})'
+if len(curves) == 1:
+    top = f'{ends[0]}'
 L.pop('bmep', None)
 L.pop('fullTorque', None)
 L.pop('power', None)
@@ -94,13 +106,14 @@ if len(curves) > 1:
 e = tab['electronics']
 e['loop'] = {
     "run": "smooth(lit, 0.7)",
+    "top": f"({top}) * 1 rpm",
     "pulling": "pull * (held(pull) < 12 s)",
-    "rpmNow": "smooth(if(pulling, min(limit, 2000 rpm + held(pull) * (700 rpm / 1 s)), revs), 0.4)",
+    "rpmNow": "smooth(min(top, if(pulling, 2000 rpm + held(pull) * (900 rpm / 1 s), revs)), 0.4)",
     "x": "rpmNow / 1 rpm",
     "gap": "if(pulling, 100, th)",
-    "t10": chosen(0.1),
-    "t20": chosen(0.2),
-    "t100": chosen(1.0),
+    **chosen(0.1, 't10'),
+    **chosen(0.2, 't20'),
+    **chosen(1.0, 't100'),
     "tq": "if(gap < 20, t10 + (t20 - t10) * clamp((gap - 10) / 10, 0, 1), t20 + (t100 - t20) * clamp((gap - 20) / 80, 0, 1))",
     "torque": "tq * run * 1 N·m",
     "out": "torque * rpmNow / 1 rad",
@@ -119,9 +132,9 @@ def mark(name, z, text):
     return {"mark": name, "at": ["design", 0, 0, z], "text": text}
 e['outputs'] += [
     mark("Speed", 390, "{rpmNow as spin (rpm)}"),
-    mark("Torque, uncalibrated estimate", 345, "{torque as torque (N·m)}"),
-    mark("Power, uncalibrated estimate", 300, "{out as power (kW)}"),
-    mark("Peak of this pull, uncalibrated estimate", 255, "{peak as power (kW)}"),
+    mark("Torque, calculated, unmeasured", 345, "{torque as torque (N·m)}"),
+    mark("Power, calculated, unmeasured", 300, "{out as power (kW)}"),
+    mark("Peak, calculated, unmeasured", 255, "{peak as power (kW)}"),
 ]
 tab['scenes'] = [{
     "title": "Test bed run", "seconds": 22, "expect": [],
@@ -136,14 +149,14 @@ tab['scenes'] = [{
 for s in tab['scenes'][0]['steps']:
     if s.get('change') == 'case_left':
         s['button'] = 'See inside'
-tab['about'] = ("Twist the throttle, or press Dyno pull for a sweep from 2,000 rpm to the rev limit. "
+tab['about'] = ("Choose a tune, twist the throttle, or press Dyno pull for a sweep from 2,000 rpm to the end of that tune's curve. "
                 "The scene is illustrated: it replays a torque map and does not simulate the engine. "
-                "Torque and power are uncalibrated estimates at the crank; nothing has been built or measured. "
-                + (f"They come from the project's cylinder model (tools/cylinder, atmospheric inlet, middle burn, "
-                   f"assumed inputs). With the inlet pressure raised to stand for tuned pipes, the model's upper "
-                   f"figure is about {float(best_power['torque_Nm']):.0f} N·m and {float(best_power['power_kW']):.0f} kW at "
-                   f"{int(best_power['rpm']):,} rpm. " if not args.curves else
+                "Torque and power are at the crank, calculated and unmeasured; nothing has been built. "
+                + (f"The full-throttle curves come from the project's airflow model (tools/airflow), mostly from "
+                   f"assumed inputs; the original engine's is matched to its published torque and power. "
+                   if args.curves == ap.get_default('curves') else
                    f"The curves come from {pathlib.Path(args.curves).name}. ")
+                + "Part-throttle figures are scaled from a simpler cylinder model. "
                 +
                 "How fast the revs rise, the sound and the flames are illustrated.")
 pathlib.Path(path).write_text(head + json.dumps(tab, ensure_ascii=False), encoding='utf-8')
