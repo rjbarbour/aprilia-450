@@ -121,9 +121,9 @@ def on_deck(hand, along):          # the riser at the deck, engine axes. along: 
     t, x, y = (-math.radians(_AF), -OFFSET - HX, -HY) if hand > 0 else (math.radians(_AR), OFFSET + HX, HY)
     return (x, along * math.sin(t) + y * math.cos(t), along * math.cos(t) - y * math.sin(t))
 FEED_F, FEED_R = (-51.5, GY, GZ), (49.5, -17.3, 13.5)          # where the drilling for the front head leaves the gallery, and the one for the rear head leaves the channel
-def on_line(a, b, t):              # t mm from a toward b; past b if t is negative
+def on_line(a, b, t, dx=0):        # t mm from a toward b, past b if t is negative, then moved by dx along the crank
     L = math.dist(a, b); t = t if t >= 0 else L - t
-    return '%.2f, %.2f, %.2f' % tuple(p + (q - p) * t / L for p, q in zip(a, b))
+    return '%.2f, %.2f, %.2f' % tuple(p + (q - p) * t / L + d for p, q, d in zip(a, b, (dx, 0, 0)))
 DECK = float(_re.search(r'param deck: length = ([\d.]+)', COMMON).group(1))
 DECK_F, DECK_R = on_deck(1, DECK), on_deck(-1, DECK)
 CHANNEL_L = 'round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], %s, %s, %s, %s]), 1)' % (_arc(30, 137), _arc(36, SHELL_TURN - 8), _arc(36, 195), _arc(30, GA + 360 + 6))
@@ -250,6 +250,8 @@ part "Crankcase, left half" {
 
   // why: the oil drilling for the rear cylinder head passes through the hollow behind the bearing wall, and the chest's drain passes through the hollow floor, so each has a cast tube of metal round it there
   head_feed_rib = tube(along: [['''+on_line(FEED_R, DECK_R, 6)+'''], ['''+on_line(FEED_R, DECK_R, math.dist(FEED_R, DECK_R) - 8)+''']], d: 9)
+  // why: beside the notch for the barrel this tube only just touched the rim behind the bearing wall, which left a sharp crevice where the calculated stress was high (#14). A short second tube, 3 mm nearer the wall, joins the two over their whole width there
+  head_feed_joint = tube(along: [['''+on_line(FEED_R, DECK_R, 20, -3)+'''], ['''+on_line(FEED_R, DECK_R, 46, -3)+''']], d: 9)
   head_feed_boss = tube(along: [['''+'%.2f, %.2f, %.2f' % on_deck(-1, DECK - 0.01)+'''], ['''+'%.2f, %.2f, %.2f' % on_deck(-1, DECK - 12)+''']], d: 11)
   chest_drain_rib = tube(along: [['''+on_line(DRAIN_J, DRAIN_L, 8)+'''], ['''+on_line(DRAIN_L, DRAIN_J, 6)+''']], d: 13)
   sketch chest_drain_foot_plan on yz(14) { foot = slot(from: ['''+'%s, %s' % DRAIN_J[1:]+'''], to: ['''+'%.2f, %.2f' % tuple(DRAIN_J[i] + (DRAIN_L[i] - DRAIN_J[i]) * 14 / DRAIN_L[0] for i in (1, 2))+'''], width: 13) }
@@ -336,7 +338,7 @@ part "Crankcase, left half" {
   // why: the rear cylinder head's oil. The channel runs on past the shell's hole and widens outward at its end, so that the drilling clears the notch in the second wall. A 4 mm drilling made from the deck meets it there and carries oil up to the barrel. The gallery in the floor cannot reach this deck, because the starter idler's pin stands in the way. The jet that measures the oil is in the head
   sketch feed_channel_end_plan on yz(51.5) { channel_end = '''+CHANNEL_END+''' }
   feed_channel_end = cut(feed_channel_end_plan, depth: 9)
-  // rough: a 4 mm drilling about 115 mm long needs a gun drill. Its effect on the strength of the bearing wall is not yet calculated
+  // rough: a 4 mm drilling about 115 mm long needs a gun drill. With it, the bearing wall's lowest fatigue factor is in model/README.md
   rear_head_feed = cut(along: [['''+on_line(FEED_R, DECK_R, 0)+'''], ['''+on_line(FEED_R, DECK_R, -2)+''']], d: 4)
   // why: oil that falls into the alternator chest, from the rear cam chain tunnel, had no way out. One of the pump's four rotor sets draws it from the chest's lowest corner through this drilling, made from the joint face. It is a suction line with its own rotors, so it is meant not to let crankcase gas past the breather valve (not tested)
   // rough: sealed at the joint only by the joint sealant
