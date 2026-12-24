@@ -72,6 +72,26 @@ Clearance 15 µm on the radius, the middle of Aprilia's range. The rod is taken 
 | 9,000 | 35 | 168 | 4.2 | 0.7 | 270 | 0.7 | 0.9 | 0.6 |
 | 10,000 | 43 | 171 | 4.0 | 0.6 | 267 | 0.6 | 0.8 | 0.5 |
 
+## Full throttle on the upper estimate of the torque
+
+The second load case of `tools/loadcases`: the upper end of the torque range that `tools/airflow` calculates, which is uncalibrated. The oil arrives at 120 °C. The film at 42 N m is beside it.
+
+| Engine | rpm | Torque, N m | Least film, average cycle, µm | The same at 42 N m, µm | Least film, strongest cycles, µm | The same at 42 N m, µm |
+|---|---|---|---|---|---|---|
+| Custom | 2,000 | 38.5 | 0.64 | 0.59 | 0.53 | 0.49 |
+| Custom | 3,000 | 42.7 | 0.88 | 0.90 | 0.72 | 0.73 |
+| Custom | 5,000 | 46.0 | 1.43 | 1.47 | 1.16 | 1.27 |
+| Custom | 7,000 | 48.0 | 1.13 | 1.17 | 1.09 | 1.12 |
+| Custom | 8,000 | 46.9 | 1.01 | 1.04 | 0.97 | 1.00 |
+| Custom | 9,000 | 44.9 | 0.92 | 0.94 | 0.87 | 0.90 |
+| Modified original | 2,000 | 38.1 | 0.70 | 0.65 | 0.58 | 0.54 |
+| Modified original | 3,000 | 42.2 | 0.94 | 0.94 | 0.78 | 0.78 |
+| Modified original | 5,000 | 46.9 | 1.15 | 1.19 | 1.09 | 1.13 |
+| Modified original | 7,000 | 48.7 | 0.88 | 0.92 | 0.84 | 0.87 |
+| Modified original | 8,000 | 47.2 | 0.78 | 0.81 | 0.75 | 0.77 |
+| Modified original | 9,000 | 44.7 | 0.69 | 0.72 | 0.66 | 0.68 |
+| Modified original | 10,000 | 41.1 | 0.62 | 0.64 | 0.61 | 0.60 |
+
 ## At a fixed viscosity
 
 The same strongest cycles with the viscosities that issue #13 used for the main bearings, so that the two bearings can be compared.

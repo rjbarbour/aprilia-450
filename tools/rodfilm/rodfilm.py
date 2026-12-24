@@ -210,6 +210,16 @@ def main():
             rows.append([f"{rpm:,}", f"{a['load']:.0f}", f"{a['celsius']:.0f}", f"{a['mu']:.1f}", um(a["least"]), str(a["where"]), um(cases[1]["least"]), um(cases[2]["least"]), um(hotter["least"])])
         out += table(["rpm", "Highest load, average cycle, MPa", "Oil in the film, °C", "Viscosity, mPa·s", "Least film, average cycle, µm", "At, degrees after firing top dead centre", "Least film, strongest cycles, µm", "Least film, no gas load, µm", f"Strongest cycles, oil arriving at {hot} °C, µm"], rows)
 
+    out += ["## Full throttle on the upper estimate of the torque", "", f"The second load case of `tools/loadcases`: the upper end of the torque range that `tools/airflow` calculates, which is uncalibrated. The oil arrives at {supply} °C. The film at {lc.CAP:g} N m is beside it.", ""]
+    upper, rows = lc.upper_torque(), []
+    for engine, rod in rods.items():
+        for rpm in speeds[engine]:
+            torque = upper[engine](rpm)
+            p = lc.history(lc.reaching(specs[engine], rpm, torque)[0])
+            a, b = rod.solve(p, rpm, supply), rod.solve(lc.strongest(p, strong), rpm, supply)
+            rows.append([engine, f"{rpm:,}", f"{torque:.1f}", f"{a['least']:.2f}", f"{found[engine, rpm][0]['least']:.2f}", f"{b['least']:.2f}", f"{found[engine, rpm][1]['least']:.2f}"])
+    out += table(["Engine", "rpm", "Torque, N m", "Least film, average cycle, µm", f"The same at {lc.CAP:g} N m, µm", "Least film, strongest cycles, µm", f"The same at {lc.CAP:g} N m, µm"], rows)
+
     out += ["## At a fixed viscosity", "", "The same strongest cycles with the viscosities that issue #13 used for the main bearings, so that the two bearings can be compared.", ""]
     fixed = budgets.get("oil", "film_viscosity")
     out += table(["Engine", "rpm", *(f"{m:g} mPa·s, µm" for m in fixed)],
