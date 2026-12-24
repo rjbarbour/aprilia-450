@@ -2,7 +2,7 @@ partdown 2
 assembly "Front cylinder" {
   // Own axes: origin on the crankcase deck at the bore centre, Z up the bore, so sections on X and Y are on the cylinder axis. cam_turn is tied to the crank in main.asm
   param held: count = 0 in 0..1 "Decompressor: 1 as when starting, 0 as when running"
-  param proud: length = 0.9 in 0.4..1.2 "Decompressor lift pin, height above the 14 mm base circle when starting"
+  param proud: length = 0.9 in 0.4..1.2 "Decompressor lift pin, height above the exhaust lobe's base circle when starting"
   use barrel = part("barrel.part", hand: 1)
   joint barrel_on = fixed(world, barrel.base, same_way: true)
   use gasket = part("head_gasket.part")
@@ -47,7 +47,7 @@ assembly "Front cylinder" {
   joint ex_b_retainer_on = fixed(ex_b_valve.base, ex_b_retainer.base, same_way: true)
   use ex_b_spring = part("valve_spring.part", seat: 45, wire: 3, coil_d: 17, coils: 3.75, lift: 6.7)
   joint ex_b_spring_in = fixed(head.ex_b, ex_b_spring.base, same_way: true)
-  use cam = part("camshaft.part", hand: 1, held: held, proud: proud)
+  use cam = part("camshaft.part", hand: 1, held: held, proud: proud, ex_base: 14.01)
   joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: -24.95 deg)
   close in_a_ride = rides(in_a_bucket.axle, cam.rim_in_a, radius: 3000)
   close in_b_ride = rides(in_b_bucket.axle, cam.rim_in_b, radius: 3000)
@@ -73,7 +73,7 @@ assembly "Front cylinder" {
   let pin_in = (1 - held) * -1.38
   use decomp_shaft = part("decomp_shaft.part")
   joint decomp_shaft_in = fixed(cam.decomp, decomp_shaft.axis, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(shaft_turn), sin(shaft_turn), 0]))
-  use decomp_lift_pin = part("decomp_lift_pin.part", proud: proud)
+  use decomp_lift_pin = part("decomp_lift_pin.part", proud: proud, ex_base: 14.01)
   joint decomp_lift_pin_in = fixed(cam.decomp, decomp_lift_pin.axis, same_way: true, offset_a: place(origin: [pin_in, 0, 0], z: [0, 0, 1]))
   use decomp_weight = part("decomp_weight.part")
   joint decomp_weight_on = fixed(cam.decomp_pivot, decomp_weight.pivot, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(weight_turn), sin(weight_turn), 0]))

@@ -29,6 +29,9 @@ def pad_centre(valve_lift, R=None, H=None):
     c, s = np.cos(-phi), np.sin(-phi)
     y = R['pivot'][0] + c * arm[0] - s * arm[1] - H['cam'][0]; z = R['pivot'][1] + s * arm[0] + c * arm[1] - H['cam'][1]
     return np.stack([y, z], axis=-1)
+def ex_base():
+    """Radius of the exhaust lobe's base circle, mm: what the camshaft's and the rocker's places leave for it. camlobes.py cuts the lobe to it, and the decompressor's lift pin stands on it."""
+    return round(float(np.linalg.norm(pad_centre(0.0))) - rocker_geom()['pad_r'], 2)
 def rot(pts, a):
     c, s = np.cos(a), np.sin(a); x, y = pts[..., 0], pts[..., 1]
     return np.stack([c * x - s * y, s * x + c * y], axis=-1)

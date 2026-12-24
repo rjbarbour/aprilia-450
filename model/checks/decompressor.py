@@ -32,7 +32,7 @@ SHAFT_TURN = math.radians(num(asm, r'let shaft_turn = \(1 - held\) \* ([\d.]+) d
 PIN_IN = num(asm, r'let pin_in = \(1 - held\) \* (-?[\d.]+)')
 
 # ---- 1. lift against crank angle
-BASE_R = 14.0
+BASE_R = camgeom.ex_base()
 hold_at, proud, pin_d, tip_r = param(cam, 'hold_at'), param(pin, 'proud'), num(pin, r'circle\(d: ([\d.]+)\)'), num(pin, r'fillet\(edges\(rod.end\), ([\d.]+)\)')
 R, H = camgeom.rocker_geom(), camgeom.head_geom()
 
