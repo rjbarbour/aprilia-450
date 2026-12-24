@@ -434,7 +434,7 @@ def assembly(d, title):
     a.turning('mainshaft', 'mainshaft', a.shaft('main_axis', 0, main), main_ratio)
     for n in ('clutch_basket', 'clutch_hub', 'pressure_plate', 'push_rod'):
         a.fixed(n, n, 'mainshaft.axis', own='axis')
-    a.fixed('clutch_nut', 'hex_nut', 'mainshaft.clutch_nut_seat', own='axis', across=30, thread=18, height=5)
+    a.fixed('clutch_nut', 'hex_nut', 'mainshaft.clutch_nut_seat', own='axis', across=30, thread=d['clutch_nut_d'], height=5)
     x = -125.9
     steels = [1.5, 2, 2, 2, 2, 2, 1.5]  # the thin plates first and last (documented, course p. 34)
     for i in range(d['friction_n']):
@@ -473,9 +473,9 @@ def assembly(d, title):
     r1 = st[4] / st[3]
     a.fixed('starter', 'starter', a.shaft('starter_axis', 0, (d['start_y'], d['start_z'])), own='axis')
     a.fixed('starter_double', 'starter_double', a.shaft('double_axis', 0, at[1]), own='axis')
-    a.fixed('double_pin', 'gear_pin', a.shaft('double_pin_seat', 71, at[1]), own='axis', dia=10, length=11.5)
+    a.fixed('double_pin', 'gear_pin', a.shaft('double_pin_seat', 71, at[1]), own='axis', dia=d['double_pin_d'], length=11.5)
     a.fixed('starter_idler', 'starter_idler', a.shaft('idler_axis', 0, at[2]), own='axis')
-    a.fixed('idler_pin', 'gear_pin', a.shaft('idler_pin_seat', 67.6, at[2]), own='axis', dia=12, length=8.2)
+    a.fixed('idler_pin', 'gear_pin', a.shaft('idler_pin_seat', 67.6, at[2]), own='axis', dia=d['idler_pin_d'], length=8.2)
     a.fixed('starter_ring', 'starter_ring', a.shaft('starter_ring_axis', 0, (0, 0)), own='axis')
     a.fixed('ring_needles', 'bearing', a.shaft('ring_needles_seat', 75, (0, 0)), **ring(d, 'ring_brg'))
     for n in ('one_way_clutch', 'flywheel'):
@@ -486,11 +486,11 @@ def assembly(d, title):
     a.add('// Oil and water')
     oil, turn = d['oil_at'], d['oil_turn']
     z1, z2, z3 = d['oil_drive_teeth'], d['oil_idler_teeth'], d['oil_pump_teeth']
-    a.turning('oil_idler', 'small_gear', a.shaft('oil_idler_axis', -70.5, oil[1]), main_ratio * -z1 / z2, teeth=z2, size=d['oil_m'], bore=10.4, phase=f'{turn[1]:.4f}')
-    a.turning('oil_pump_gear', 'small_gear', a.shaft('oil_pump_gear_axis', -70.5, oil[2]), main_ratio * z1 / z3, teeth=z3, size=d['oil_m'], phase=f'{turn[2]:.4f}')
+    a.turning('oil_idler', 'small_gear', a.shaft('oil_idler_axis', -70.5, oil[1]), main_ratio * -z1 / z2, teeth=z2, size=d['oil_m'], bore=d['oil_idler_pin_d'], phase=f'{turn[1]:.4f}')
+    a.turning('oil_pump_gear', 'small_gear', a.shaft('oil_pump_gear_axis', -70.5, oil[2]), main_ratio * z1 / z3, teeth=z3, size=d['oil_m'], bore=d['oil_pump_pin_d'], phase=f'{turn[2]:.4f}')
     a.fixed('oil_pump', 'oil_pump', a.shaft('oil_pump_axis', 0, oil[2]), own='axis')
-    a.fixed('oil_idler_pin', 'gear_pin', a.shaft('oil_idler_pin_seat', -71, oil[1]), own='axis', dia=10.4, length=23)
-    a.fixed('oil_pump_pin', 'gear_pin', a.shaft('oil_pump_pin_seat', -71, oil[2]), own='axis', dia=10, length=18)
+    a.fixed('oil_idler_pin', 'gear_pin', a.shaft('oil_idler_pin_seat', -71, oil[1]), own='axis', dia=d['oil_idler_pin_d'], length=23)
+    a.fixed('oil_pump_pin', 'gear_pin', a.shaft('oil_pump_pin_seat', -71, oil[2]), own='axis', dia=d['oil_pump_pin_d'], length=18)
     a.fixed('oil_filter', 'oil_filter', a.shaft('filter_axis', 0, (d['filter_y'], d['filter_z'])), own='axis')
 
     a.add('// Covers')

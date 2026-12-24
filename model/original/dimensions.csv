@@ -167,6 +167,14 @@ pump_y,-16.0,mm,measured,"Water pump cover, fore and aft",engine scan
 pump_z,76.0,mm,measured,"Water pump cover, height",engine scan
 throttle_d,38,mm,documented,"Throttle body bore, RXV 450",service manual
 wall,3,mm,assumed,Cover and head walls,
+head_bolt_d,10,mm,documented,"Head bolt thread, M10x1.25",parts catalogue 2006-07
+clutch_nut_d,18,mm,documented,"Clutch nut thread, M18x1.25",parts catalogue 2006-07
+crank_nose_d,26,mm,assumed,Crank seat under the primary pinion,
+cam_flange_d,17,mm,assumed,Camshaft seat under the cam sprocket,
+double_pin_d,10,mm,assumed,Shaft of the starter double gear,
+idler_pin_d,12,mm,assumed,Shaft of the starter intermediate gear,
+oil_idler_pin_d,10.4,mm,assumed,Shaft of the oil pump idler gear,
+oil_pump_pin_d,10,mm,assumed,Shaft of the oil pumps,
 main_brg_right,25x52x15,mm,documented,"Input shaft bearing, clutch end",parts catalogue 2006-07
 main_brg_left,17x40x12,mm,documented,"Input shaft bearing, generator end",parts catalogue 2006-07
 out_brg_right,17x47x14,mm,documented,"Output shaft bearing, far end",parts catalogue 2006-07

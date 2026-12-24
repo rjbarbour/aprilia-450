@@ -18,7 +18,7 @@ def part(key, name, color, material, body, made='made by machine', params=''):
 part('crank', 'Crankshaft', '#8f959c', STEEL, '''
   // One piece, on plain main bearings (documented). The crankpin is straight up at 0 degrees
   let throw = $stroke / 2$
-  sketch right_half on xy { profile = polygon([[$-crank_r$, 0], [$-crank_r$, $nut_r_d / 2$], [-85, $nut_r_d / 2$], [-85, 13], [-64.6, 13], [-64.6, $main_d / 2$], [$-web_out + 1$, $main_d / 2$], [$-web_out + 1$, 0]]) }
+  sketch right_half on xy { profile = polygon([[$-crank_r$, 0], [$-crank_r$, $nut_r_d / 2$], [-85, $nut_r_d / 2$], [-85, $crank_nose_d/2$], [-64.6, $crank_nose_d/2$], [-64.6, $main_d / 2$], [$-web_out + 1$, $main_d / 2$], [$-web_out + 1$, 0]]) }
   right_shaft = revolve(right_half, axis: x)
   // rough: the 26 mm seat under the starter gear and the flywheel taper of 1 in 12.5 are assumed; the key is not drawn
   sketch left_half on xy { profile = polygon([[$web_out - 1$, 0], [$web_out - 1$, $main_d / 2$], [63.6, $main_d / 2$], [63.6, $ring_brg_bore/2$], [90, $ring_brg_bore/2$], [90, 12], [118, 9.76], [118, $nut_l_d / 2$], [$crank_l$, $nut_l_d / 2$], [$crank_l$, 0]]) }
@@ -77,8 +77,8 @@ part('rod', 'Connecting rod', '#7d848c', STEEL, '''
   frame small = place(origin: [0, 0, $rod_len$], z: [1, 0, 0], x: [0, 1, 0])
   ''' + BASE, 'made by forge then machine', 'param piece: count = 0 in 0..1 "0 rod, 1 cap"')
 
-part('rod_bolt', 'Rod cap screw M8x1', '#3d4147', STEEL, '''
-  sketch half on xz { profile = polygon([[0, -5], [5.6, -5], [6, 0], [4, 0], [4, 23], [0, 23]]) }
+part('rod_bolt', 'Rod cap screw M$rod_bolt_d$x1', '#3d4147', STEEL, '''
+  sketch half on xz { profile = polygon([[0, -5], [5.6, -5], [6, 0], [$rod_bolt_d/2$, 0], [$rod_bolt_d/2$, 23], [0, 23]]) }
   bolt = revolve(half, axis: y)
   ''' + BASE, 'bought')
 
@@ -147,7 +147,7 @@ part('o_ring', 'Barrel O-ring 82.22 x 2.62', '#26282b', 'material "FKM" (density
   ''' + BASE, 'bought')
 
 part('head_gasket', 'Head gasket', '#6d7278', STEEL, '''
-  sketch plan on xy { g = $head_plan$ - circle(d: $bore + 1.5$) - $bolt_circles(11)$ - polygon([[-56, -78], [-74, -78], [-77, -52], [-75, -11], [-56, -14]], corner: 2) }
+  sketch plan on xy { g = $head_plan$ - circle(d: $bore + 1.5$) - $bolt_circles(head_bolt_d + 1)$ - polygon([[-56, -78], [-74, -78], [-77, -52], [-75, -11], [-56, -14]], corner: 2) }
   gasket = extrude(plan, $gasket_t$)
   ''' + BASE, 'bought')
 
@@ -219,7 +219,7 @@ part('head', 'Cylinder head', '#b9bdc1', CASE, '''
   // Head bolts stand on the floor of the head, at the height the documented bolt length gives
   frame bolts_top = place(origin: [0, 0, 100], z: [0, 0, 1], x: [1, 0, 0])
   bolt_wells = hole(bolts_top, at: [[$bolt_x$, $bolt_y$], [$-bolt_x$, $bolt_y$], [$bolt_x$, $-bolt_y$], [$-bolt_x$, $-bolt_y$]], d: 19, depth: $100 - bolt_seat$)
-  bolt_holes = hole(bolts_top, at: [[$bolt_x$, $bolt_y$], [$-bolt_x$, $bolt_y$], [$bolt_x$, $-bolt_y$], [$-bolt_x$, $-bolt_y$]], d: 10.5)
+  bolt_holes = hole(bolts_top, at: [[$bolt_x$, $bolt_y$], [$-bolt_x$, $bolt_y$], [$bolt_x$, $-bolt_y$], [$-bolt_x$, $-bolt_y$]], d: $head_bolt_d + 0.5$)
   ''' + BASE, 'made by cast then machine as "Casting"')
 
 part('cover', 'Cam cover', '#8d9298', 'material "Magnesium alloy" (density: 0.0018 g/mm3)', '''
@@ -238,8 +238,8 @@ part('cover', 'Cam cover', '#8d9298', 'material "Magnesium alloy" (density: 0.00
   inlet_gap = cut(along: [[0, $-in_y - 20*0.829$, $in_z + 20*0.559$], [0, $-in_y + 34*0.829$, $in_z - 34*0.559$]], d: $in_d + 8.4$)
   ''' + BASE, 'made by cast then machine as "Casting"')
 
-part('head_bolt', 'Head bolt M10x1.25x58.5', '#3d4147', STEEL, '''
-  sketch half on xz { profile = polygon([[0, 9], [8, 9], [9, 0], [4.98, 0], [4.98, -38], [4.36, -39], [4.36, $-bolt_len$], [0, $-bolt_len$]]) }
+part('head_bolt', 'Head bolt M$head_bolt_d$x1.25x$bolt_len$', '#3d4147', STEEL, '''
+  sketch half on xz { profile = polygon([[0, 9], [8, 9], [9, 0], [$head_bolt_d/2 - 0.02$, 0], [$head_bolt_d/2 - 0.02$, -38], [$head_bolt_d/2 - 0.64$, -39], [$head_bolt_d/2 - 0.64$, $-bolt_len$], [0, $-bolt_len$]]) }
   bolt = revolve(half, axis: y)
   ''' + BASE, 'bought')
 
@@ -307,7 +307,7 @@ CAM = '''
   seat_a = extrude(seat_plan, $cam_brg_a_w$)
   sketch seat_b_plan on yz($cam_brg_b_x - cam_brg_b_w/2$) { seat = circle(d: $cam_brg_b_bore$) }
   seat_b = extrude(seat_b_plan, $cam_brg_b_w$)
-  sketch flange_plan on yz(-70) { flange = circle(d: 17) }
+  sketch flange_plan on yz(-70) { flange = circle(d: $cam_flange_d$) }
   flange = extrude(flange_plan, 12)
   sketch in_a_plan on yz($in_x - in_lobe_w/2$) { lobe = $inlet_lobe(HAND)$ }
   inlet_lobe_a = extrude(in_a_plan, $in_lobe_w$)
@@ -327,7 +327,7 @@ part('cam_rear', 'Camshaft, rear', '#7c838b', STEEL, CAM.replace('HAND', '-1'), 
 # ---------------------------------------------------------------- timing drive
 part('cam_sprocket', 'Cam sprocket', '#8a9098', STEEL, '''
   // rough: sprocket teeth are drawn as gear teeth
-  sketch plan on yz(-1.4) { s = gear($cam_teeth$, module: $chain_d(cam_teeth)/cam_teeth$) - circle(d: 17.02) }
+  sketch plan on yz(-1.4) { s = gear($cam_teeth$, module: $chain_d(cam_teeth)/cam_teeth$) - circle(d: $cam_flange_d + 0.02$) }
   sprocket = extrude(plan, 2.8)
   ''' + AXIS, 'made by machine then heat_treat')
 
@@ -381,10 +381,10 @@ part('lay_gear', 'Timing gear', '#8a9098', STEEL, '''
 # ---------------------------------------------------------------- primary drive and clutch
 part('primary_pinion', 'Primary pinion', '#8a9098', STEEL, '''
   // The same pinion turns the clutch gear and the timing gear (inferred: module 2.5 fits both shaft distances)
-  sketch plan on yz($primary_x - primary_w/2$) { g = gear($pinion_teeth$, module: $primary_m$, arcs: true) - circle(d: 26.02) }
+  sketch plan on yz($primary_x - primary_w/2$) { g = gear($pinion_teeth$, module: $primary_m$, arcs: true) - circle(d: $crank_nose_d + 0.02$) }
   gear_body = extrude(plan, $primary_w$)
   // rough: a hub through the crank seal, down to the main journal
-  sketch hub_plan on yz($primary_x + primary_w/2 - 0.1$) { hub = circle(d: 32) - circle(d: 26.02) }
+  sketch hub_plan on yz($primary_x + primary_w/2 - 0.1$) { hub = circle(d: 32) - circle(d: $crank_nose_d + 0.02$) }
   hub = extrude(hub_plan, $-64.7 - primary_x - primary_w/2$)
   ''' + AXIS, 'made by machine then heat_treat')
 
@@ -460,8 +460,8 @@ part('mainshaft', 'Gearbox primary shaft with gears', '#858b93', STEEL, '''
   core = extrude(core_plan, 84.4)
   sketch right on yz(-112) { c = circle(d: $main_brg_right_bore$) }
   right_end = extrude(right, 69.3)
-  // Clutch nut thread M18 x 1.25 (documented)
-  sketch nut_plan on yz(-119) { c = circle(d: 18) }
+  // Clutch nut thread
+  sketch nut_plan on yz(-119) { c = circle(d: $clutch_nut_d$) }
   nut_end = extrude(nut_plan, 7.1)
   sketch left on yz(41.6) { c = circle(d: $main_brg_left_bore$) }
   left_end = extrude(left, 12.3)
@@ -568,13 +568,13 @@ part('starter', 'Starter motor', '#2d3035', 'material "Starter motor" (density: 
   ''' + AXIS, 'bought')
 part('starter_double', 'Starter double gear', '#8a9098', STEEL, '''
   // Tooth counts are documented. rough: modules, planes and shaft places are assumed
-  sketch large_plan on yz(76) { g = gear($st[1]$, module: 1, turn: $st_turn[1]$ deg) - circle(d: 10.04) }
+  sketch large_plan on yz(76) { g = gear($st[1]$, module: 1, turn: $st_turn[1]$ deg) - circle(d: $double_pin_d + 0.04$) }
   large = extrude(large_plan, 5)
-  sketch small_plan on yz(70.9) { g = gear($st[2]$, module: 2, turn: $st_turn[2]$ deg) - circle(d: 10.04) }
+  sketch small_plan on yz(70.9) { g = gear($st[2]$, module: 2, turn: $st_turn[2]$ deg) - circle(d: $double_pin_d + 0.04$) }
   small = extrude(small_plan, 5.2)
   ''' + AXIS, 'bought')
 part('starter_idler', 'Starter intermediate gear', '#8a9098', STEEL, '''
-  sketch plan on yz(71) { g = gear($st[3]$, module: 2, turn: $st_turn[3]$ deg) - circle(d: 12.04) }
+  sketch plan on yz(71) { g = gear($st[3]$, module: 2, turn: $st_turn[3]$ deg) - circle(d: $idler_pin_d + 0.04$) }
   gear_body = extrude(plan, 4.8)
   ''' + AXIS, 'bought')
 part('starter_ring', 'Starter gear on the crank', '#8a9098', STEEL, '''
@@ -607,7 +607,7 @@ part('stator', 'Stator', '#b06a2c', 'material "Copper and iron" (density: 0.0065
 # ---------------------------------------------------------------- oil and water
 part('oil_pump', 'Oil pumps, feed and scavenge', '#8f6f3a', 'material "Aluminium and steel" (density: 0.004 g/mm3)', '''
   // Feed and scavenge pumps on one shaft, driven by gears behind the clutch (documented); rotor sets 19 and 8 mm wide (documented). Their place follows two screw holes in the case photographs. rough: the housing is a stand-in
-  sketch body on yz(-64.5) { b = circle(d: 38) - circle(d: 10.02) }
+  sketch body on yz(-64.5) { b = circle(d: 38) - circle(d: $oil_pump_pin_d + 0.02$) }
   housing = extrude(body, 12)
   ''' + AXIS, 'bought')
 part('small_gear', 'Oil pump gear', '#8a9098', STEEL, '''
