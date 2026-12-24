@@ -2,10 +2,10 @@
 #   1. Is each new passage open from end to end?
 #   2. How much metal is left round each one, away from its ends and the places where it meets another passage on purpose?
 #   3. How much oil stays in each cam box when the engine stands upright in the frame, once the rest has run out?
-# Run after a plain build:  python3 model/checks/headoil.py [project folder]
+# Run after a plain build:  python3 model/checks/headoil.py [project folder]          add --passages to leave out question 3
 import heapq, json, math, pathlib, re, sys, numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
-root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
+args = [a for a in sys.argv[1:] if a != '--passages']; root = args[0] if args else str(paths.PROJECT)
 O = json.load(open(paths.GENERATORS / 'oil.json'))
 def text(part): return open('%s/%s.part.txt' % (root, part)).read()
 def num(src, pattern): return float(re.search(pattern, src).group(1))
@@ -28,18 +28,21 @@ ox, oy, gx, gy, gz = (let(k) for k in ('oil_x', 'oil_y', 'gallery_x', 'gallery_y
 open_end = num(head, r'frame oil_plug_seat = place\(origin: \[(-?[\d.]+)') + 8        # the cross gallery's far end, clear of its plug's thread
 def bore(src, name): return num(src, r' %s = cut\(along: .*\], d: ([\d.]+)\)' % name)
 right = text('case_right'); L, J, R = O['chest_drain']
+# The feeds end inside the camshaft's bore, so their last 7 mm are left out of question 2 but not of question 1
 rows = [('front feed, gallery to deck', 'case_right', *O['head_feeds']['front'], bore(right, 'front_head_feed'), 6, 7),
         ('rear feed, bearing channel to deck', 'case_left', *O['head_feeds']['rear'], bore(case, 'rear_head_feed'), 8, 7),
         ('chest drain, left half', 'case_left', J, L, bore(case, 'chest_drain'), 7, 8),
         ('chest drain, right half, to the pump', 'case_right', J, list(np.array(J) + (np.array(R) - J) * 40 / (J[0] - R[0])), bore(right, 'chest_drain'), 3, 7)]
-drain = [np.array([float(v) for v in m.split(',')]) for m in re.search(r'cam_box_drain = cut\(along: \[\[(.*?)\], \[(.*?)\]\]', head).groups()]
+def ends(name):                    # a drilling's two ends; a name in place of a number is one of the head's own sizes
+    return [np.array([float(v) if re.fullmatch(r'-?[\d.]+', v) else let(v) for v in m.split(', ')]) for m in re.search(r' %s = cut\(along: \[\[(.*?)\], \[(.*?)\]\]' % name, head).groups()]
+drain = ends('cam_box_drain')
 for cy in ('front', 'rear'):
     up = lambda p: engine(cy, np.array(p) + [0, 0, FACE])
     rows += [('%s barrel riser' % cy, cy + '.barrel', engine(cy, [ox, oy, 0]), engine(cy, [ox, oy, HEIGHT]), bore(barrel, 'oil_riser'), 3, 1),
              ('%s head riser' % cy, cy + '.head', up([ox, oy, 0]), up([gx, gy, gz]), bore(head, 'oil_riser'), 4, 4),
              ('%s cam box drain' % cy, cy + '.head', up(drain[0]), up(drain[1]), bore(head, 'cam_box_drain'), 18, 19)]
     rows += [('%s cross gallery' % cy, cy + '.head', up([open_end, gy, gz]), up([gx, gy, gz]), bore(head, 'oil_gallery'), 1, 4)]
-    rows += [('%s feed to a camshaft bearing' % cy, cy + '.head', up([28 * s, gy, gz]), up([28 * s, -51.4, 86]), bore(head, 'cam_feed_a'), 4, 1) for s in (1, -1)]
+    rows += [('%s feed to a camshaft bearing' % cy, cy + '.head', *(up(p) for p in ends(name)), bore(head, name), 4, 7) for name in ('cam_feed_a', 'cam_feed_b')]
 STEPS = np.array([0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4])
 print('%-38s %8s %9s %s' % ('passage', 'length', 'blocked', 'least metal round it, mm'))
 for name, body, a, b, d, skip_a, skip_b in rows:
@@ -53,6 +56,8 @@ for name, body, a, b, d, skip_a, skip_b in rows:
     got = probe(np.vstack([mid, ring.reshape(-1, 3)]), body); air = got[len(mid):].reshape(ring.shape[:3]) >= 0
     first = np.where(air.any(2), STEPS[air.argmax(2)] - 0.125, STEPS[-1]); at = np.unravel_index(first.argmin(), first.shape)
     print('%-38s %6.1f %5d of %d  %s%.1f, %.0f mm from the first end' % (name, length, (got[:len(mid)] < 0).sum(), len(mid), 'over ' if first.min() == STEPS[-1] else '', first.min(), ts[at[0]]))
+
+if '--passages' in sys.argv: sys.exit()
 
 # ---- 3. oil left standing: water-level search outward from the drain over the open space of the cam box, 1.5 mm grid
 S = 1.5; X, Y, Z = (np.arange(*r, S) for r in ((-64, 80), (-78, 60), (-2, 125)))

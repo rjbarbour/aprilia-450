@@ -7,14 +7,14 @@ front barrel riser                       41.0     0 of 41  2.1, 7 mm from the fi
 front head riser                         72.1     0 of 72  3.4, 9 mm from the first end
 front cam box drain                      91.3     0 of 91  2.9, 18 mm from the first end
 front cross gallery                     110.5     0 of 110  2.4, 5 mm from the first end
-front feed to a camshaft bearing         18.9     0 of 19  3.4, 5 mm from the first end
-front feed to a camshaft bearing         18.9     0 of 19  3.4, 5 mm from the first end
+front feed to a camshaft bearing         25.7     0 of 26  2.9, 18 mm from the first end
+front feed to a camshaft bearing         25.7     0 of 26  2.9, 18 mm from the first end
 rear barrel riser                        41.0     0 of 41  2.9, 8 mm from the first end
 rear head riser                          72.1     0 of 72  3.4, 9 mm from the first end
 rear cam box drain                       91.3     0 of 91  2.9, 18 mm from the first end
 rear cross gallery                      110.5     0 of 110  2.4, 5 mm from the first end
-rear feed to a camshaft bearing          18.9     0 of 19  3.4, 5 mm from the first end
-rear feed to a camshaft bearing          18.9     0 of 19  3.4, 5 mm from the first end
+rear feed to a camshaft bearing          25.7     0 of 26  2.9, 18 mm from the first end
+rear feed to a camshaft bearing          25.7     0 of 26  2.9, 18 mm from the first end
 
 front cam box: 728 cm3 of open space, 31 cm3 of oil left standing, deepest 18 mm, at [-50.0, 50.0, 46.0] in the head's axes
 rear cam box: 726 cm3 of open space, 4 cm3 of oil left standing, deepest 20 mm, at [41.0, -30.0, 50.0] in the head's axes

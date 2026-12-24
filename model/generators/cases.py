@@ -116,8 +116,9 @@ _AF, _AR = (float(_re.search(r'let %s = ([\d.]+) deg' % k, COMMON).group(1)) for
 FRONT_T, REAR_T = float('%g' % (90 + _AF)), float('%g' % (90 - _AR))   # bore axes in the yz plane, from the one definition of the cylinder angles in COMMON
 # Oil to the cylinder heads: one drilling up through each deck, barrel, gasket and head, in a cylinder's own axes. The front head is fed from the clean gallery in the right half; the rear head from the channel behind the left main shell, which runs further round for it
 HX, HY = 52, -32
+OFFSET = float(_re.search(r'frame rear_deck = place\(origin: \[([\d.]+)', frames()).group(1))          # each cylinder's distance from the centre plane, as the deck frames have it
 def on_deck(hand, along):          # the riser at the deck, engine axes. along: distance up the bore axis from the crank
-    t, x, y = (-math.radians(_AF), -10.2 - HX, -HY) if hand > 0 else (math.radians(_AR), 10.2 + HX, HY)
+    t, x, y = (-math.radians(_AF), -OFFSET - HX, -HY) if hand > 0 else (math.radians(_AR), OFFSET + HX, HY)
     return (x, along * math.sin(t) + y * math.cos(t), along * math.cos(t) - y * math.sin(t))
 FEED_F, FEED_R = (-51.5, GY, GZ), (49.5, -17.3, 13.5)          # where the drilling for the front head leaves the gallery, and the one for the rear head leaves the channel
 def on_line(a, b, t):              # t mm from a toward b; past b if t is negative
