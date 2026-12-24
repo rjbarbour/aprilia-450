@@ -73,7 +73,7 @@ To write to a copy instead of `source/`, set `ENGINE_PROJECT` to its folder; the
 
 Comments in the source that name a script as `gen/…` mean the one of that name in `generators/` or `checks/`. The scripts that wrote the first versions (`parts2.py`, `cam.py`, `cam3.py`, `build.py`) and the ones that served a finished renaming (`retab.py`, `cmpbodies.py`) were removed in issue #35, because running one would have overwritten later work; they are in the Git history.
 
-These part files are edited by hand and have no generator: `piston`, `inlet_sleeve`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `reed_valve`, `reed_screw`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
+These part files are edited by hand and have no generator: `piston`, `inlet_spacer`, `inlet_o_ring`, `inlet_screw`, `stator`, `stator_screw`, `clutch_bush`, `clutch_hub`, `clutch_pack`, `pressure_plate`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `reed_valve`, `reed_screw`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
 
 ## Which copy is the record
 
@@ -283,7 +283,7 @@ New checks: `topland.py`, `pocketvol.py`, `septum.py`, `lobecentre.py`. They and
 Ports:
 
 1. Each branch leaves its valve along the valve axis, makes one bend and joins the round face bore through a blended fork. The face bores have not moved, so the interface is unchanged.
-2. A rubber inlet sleeve fills the 4 mm gap between each throttle body and its head, tapering from the 38 mm throttle bore to the 36 mm head bore. Only the part in the gap is drawn.
+2. A rubber inlet sleeve fills the 4 mm gap between each throttle body and its head, tapering from the 38 mm throttle bore to the 36 mm head bore. Only the part in the gap is drawn (replaced by a screwed spacer, issue #173).
 3. One ledge of 0.15 mm remains at the start of each fork, facing downstream.
 
 Cam lobes:

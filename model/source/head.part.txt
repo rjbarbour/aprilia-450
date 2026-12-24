@@ -297,4 +297,16 @@ part "Cylinder head" {
   frame exhaust_face = place(origin: [15.5, 61.3, 19.75], z: [0.494, 0.857, 0.15], x: [0, -0.172, 0.985])
   frame plug = place(origin: [0, 0, plug_z], z: [0, 0, 1], x: [1, 0, 0])
   frame rocker_axis = place(origin: [0, 2, 111], z: [1, 0, 0], x: [0, 1, 0])
+  // why: the exhaust pipe seats in a socket and is held by two screws, copied from the scan of the original head: the socket is about 38 mm across and 6.4 mm deep, and the lugs stand 49.5 mm apart on a diagonal. The outlet was a bare tube end before. The measured face, at the bottom of the socket, and its bore have not moved
+  // rough: the thread is assumed from the hole's size on the scan. The lower lug hangs below the gasket face, clear of the barrel, so the face cannot be milled in one straight pass there
+  sketch ex_lug_plan on exhaust_face { lugs = circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]) - circle(d: 38.2) }
+  ex_lugs = extrude(ex_lug_plan, 11)
+  sketch ex_foot_plan on exhaust_face { foot = circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]) - circle(d: exhaust_d) }
+  ex_foot = extrude(ex_foot_plan, 3, down: true)
+  sketch ex_web_plan on exhaust_face { web = circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) - circle(d: exhaust_d) - rect(8, 60, center: [-27, 0]) }
+  ex_web = extrude(ex_web_plan, 10, down: true)
+  sketch ex_socket_plan on exhaust_face { ring = circle(d: 46) - circle(d: 38.2) }
+  ex_socket = extrude(ex_socket_plan, 6.4)
+  frame exhaust_lugs = place(origin: [20.931, 70.722, 21.399], z: [0.494, 0.857, 0.15], x: [0, -0.172, 0.985])
+  ex_taps = hole(exhaust_lugs, at: [[17.7, -17.3], [-17.7, 17.3]], thread: "M6", depth: 12, thread_depth: 11)
 }
