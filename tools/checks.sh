@@ -29,10 +29,12 @@ run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
 run python3 -m unittest discover -s model/checks
 run python3 -m unittest discover -s model/generators
+run python3 -m unittest discover -s model/original
 run python3 -m unittest discover -s tools/viewer
 run python3 tools/interface/check_interface.py
 run python3 model/generators/shared.py --check
 run python3 model/checks/contacts.py check
+run python3 model/original/contacts.py check
 run python3 tools/bom/bom.py --check
 run python3 tools/requirements/matrix.py --check
 
