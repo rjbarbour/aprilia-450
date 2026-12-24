@@ -17,7 +17,7 @@ This document compares three ways to rework or replace the engine of the owner's
 | 2. New internals in the original cases | This is option 1 with newly made internal parts. The first are pistons that give a 12:1 compression ratio. New springs, rods or a crank follow only if they are needed. The original cases, heads and gearbox are kept. |
 | 3. Custom engine | This is the engine drawn in [`model/`](../model/README.md). It has new cases, crank, barrels and heads, and it uses the original gearbox. `INTENT.md` calls this option the "clean-sheet replacement". |
 
-The draft specification of the modified engine (decision [D-15](decisions.md)) covers parts of both option 1 and option 2. If the original pistons are sound, the work starts as option 1. It becomes option 2 when the new pistons are fitted.
+The draft specification of the modified engine (decision [D-15](decisions.md)) covers parts of both option 1 and option 2. If the original pistons are sound and of the later type, the work starts as option 1 ([D-18](decisions.md) rules out reusing the early type). It becomes option 2 when the new pistons are fitted.
 
 ### What the owner reports about the existing engine
 
@@ -126,37 +126,48 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
 
   | Load on the bearing wall | Fatigue factor (calculated) | Meets the target of 1.5? |
   |---|---|---|
-  | With the raised inlet pressure ([D-17](decisions.md)) | 1.11 | No |
-  | At the published maximum torque of 42 Nm, by straight-line interpolation ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)) | About 1.26 | No |
-  | Without the raised inlet pressure ([D-17](decisions.md)) | 1.52 | Yes |
+  | At 3,000 rpm with the raised inlet pressure | 1.13 | No |
+  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.23 | No |
+  | At 3,000 rpm without the raised inlet pressure | 1.55 | Yes |
+
+  These are the lowest factors for the weaker wall, in the left case half ([wall results by load](../model/checks/results-1798071962-5505/wall_fatigue.txt) and [by speed](../model/checks/results-1798071962-5505/wall_by_speed.txt)).
 
   The load with the raised inlet pressure is too severe, for the reason given under option 1.
 
 ### K4. Sustained road speed
 
-Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105)). The power figures below are for full throttle at 7,600 rpm (calculated, [cylinder model results](../tools/cylinder/results.md)).
+Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105)). The table gives the engine speed at 70 mph in fifth gear and the power at full throttle at that speed. The speeds are calculated in the [modified engine results](../tools/modified/results.md) and the powers in the [cylinder model results](../tools/cylinder/results.md). The low figure in each range leaves out pipe tuning, and the high figure uses the raised inlet pressure. These figures suggest that each engine has power in reserve. They must not be used to rank the engines, for the reasons given under rule K6.
 
-- **Options 1 and 2 (open).** Full throttle gives 31 to 49 hp. Heat has not been worked out, so the result for oil and coolant temperatures is not known.
-- **Option 3 (open).** Full throttle gives 32 to 48 hp. No oil cooler is drawn, although the owner has said that oil cooling is needed (2026-12-24), and the cooling capacity of the radiators is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)).
+| Sprockets | Engine speed at 70 mph | Options 1 and 2 | Option 3 |
+|---|---|---|---|
+| Standard, 15/48 | about 7,600 rpm | 31 to 49 hp | 33 to 47 hp |
+| Proposed for options 1 and 2, 15/44 ([D-15](decisions.md)) | about 7,000 rpm | 29 to 46 hp | 31 to 44 hp |
+
+- **Options 1 and 2 (open).** Heat has not been worked out, so the result for oil and coolant temperatures is not known. The powers are for the original 13:1 pistons. The 12:1 pistons of option 2 would lower them slightly.
+- **Option 3 (open).** No oil cooler is drawn, although the owner has said that oil cooling is needed (2026-12-24), and the cooling capacity of the radiators is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)).
 
 ### K5. Oil change interval
 
-- **Options 1 and 2 (open).** The proposed interval is longer than the one that Aprilia published. Oil analysis has to support the proposed figure, whether it is the one for sport use or the one for off-road use.
+- **Options 1 and 2 (open).** The proposed interval for sport use is 25 hours. It is longer than one of the two intervals that Aprilia published and shorter than the other, so whether it passes this rule depends on which one applies.
 
-  | Use | Aprilia's interval | Proposed interval |
-  |---|---|---|
-  | Sport use | 15 hours (documented, [reference data, section 8](reference/engine-reference-data.md)) | 25 hours (calculated from the volume of oil, [D-15](decisions.md)) |
-  | Off road, where Aprilia halves the interval | 7.5 hours | 12.5 hours (calculated by halving in the same way) |
+  | Source | Aprilia's interval for sport use | Proposed interval | The same, halved for off-road use |
+  |---|---|---|---|
+  | SXV handbook, 2008 | 15 hours (documented, [reference data, section 8](reference/engine-reference-data.md)) | 25 hours (calculated from the 15 hours and the larger volume of oil, [D-15](decisions.md)) | Aprilia 7.5 hours, proposed 12.5 hours (calculated) |
+  | Dealer training course, 2003 | 30 hours (documented, [reference data, section 15](reference/engine-reference-data.md)). The course gives 15 hours for competition use | No interval has been proposed from this figure. Scaling it by the volume of oil in the same way would give about 50 hours (calculated) | Aprilia 15 hours, scaled 25 hours (calculated) |
 
-  The 15-hour figure is documented. It is very likely the interval between repeated oil changes, but that meaning is inferred ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
+  - This comparison uses the handbook's figure. The handbook is later and names oil and filter among the jobs due. The course does not say which jobs fall due at its intervals.
+  - It is very likely that the handbook's 15 hours is the interval between repeated oil changes, but that meaning is inferred ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
+  - If the course's 30 hours is an oil change interval for the same use, the proposed 25 hours does not meet this rule. The engine would then need an interval longer than 30 hours. Oil analysis has to support any interval longer than Aprilia's.
 - **Option 3 (open).** No interval has been worked out.
 
 ### K6. Peak power
 
 All three options are compared with both thresholds: the 45 hp set before scoring, and the 41 hp that follows from the lower published figure.
 
-- **Options 1 and 2 (open).** Peak power is about 49 to 54 hp, which is above both thresholds. The result stays open because this figure rests on the claimed 55 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385)).
-- **Option 3 (open).** Power at 9,000 rpm is 36 to 52 hp (calculated, [cylinder model results](../tools/cylinder/results.md)). Both thresholds fall inside that range. The figures come from a model that has not yet been matched to a real engine.
+**The power figures for the options are not comparable, and they must not be used to rank the engines.** Both ranges below come from the same cylinder model. The low figure leaves out pipe tuning. The high figure uses the inlet pressure that makes the model match the claimed 55 hp of the original engine. The custom engine was given the same rise in pressure, although its own pipe tuning has not been worked out. Separate work is estimating both engines on the same basis, and its results will replace these figures.
+
+- **Options 1 and 2 (open).** At the proposed limit of 10,000 rpm, the model gives 37 to 55 hp (calculated, [modified engine results](../tools/modified/results.md)). Both thresholds fall inside that range. An earlier version of this comparison gave 49 to 54 hp, which assumed that the engine makes its claimed 55 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385)). The published figures of 51.3 and 55 hp for the standard engine are above both thresholds (documented). They apply to the standard engine, and the owner's engine has not been tested.
+- **Option 3 (open).** At 9,000 rpm, the highest speed calculated, the model gives 38 to 52 hp (calculated, [cylinder model results](../tools/cylinder/results.md)). Both thresholds fall inside that range too. The model has not been matched to a real engine.
 
 ### K7. Known failures of the original engine
 
@@ -222,17 +233,17 @@ These reasons are judgements. They draw on the evidence in section 4 and on the 
 - **Dependability.** The evidence differs between the original engine and the custom engine.
   - The owner's account answers the earlier doubts about the crank and the case joint. The engine still does not start, however, and the fault has come back after earlier visits to the specialist. The score therefore stays at 1 until the cause is found. It should rise to 2 when the fault has been cured and the engine has kept running for longer than the few months it managed before. The top of the range rises from 2 to 3.
   - If the fault is in the wiring, the engine computer or another part that stays on the motorcycle, a custom engine that uses the same part would inherit it.
-  - Reports from other owners are mixed. One engine locked up 60 hours after it had been resealed and given inlet buckets with a hard carbon (DLC) coating, and the cause was not found (recalled by its owner on a forum, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)). One 2007 RXV 450 passed 20,000 km without being rebuilt first (recalled by its owner on a forum, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013297900)).
+  - Reports from other owners are mixed. One engine locked up 60 hours after it had been resealed and given inlet buckets with a hard carbon (DLC) coating, and the cause was not found (recalled by its owner on a forum, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)). One 2007 RXV 450 passed 20,000 km without being rebuilt first, and another had coolant in its engine after 51 miles (both recalled on a forum, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013297900)).
   - The custom engine is meant to avoid some of the original engine's worst failures. It also has unresolved faults of its own. No custom engine has been run, so any further faults have not been found.
-- **Service interval.** No option has evidence that it can reach an interval halfway to that of a CRF300L. The custom engine has more freedom to carry extra oil.
+- **Service interval.** Aprilia's two published intervals for sport use differ, as rule K5 explains. If the longer one applies, the interval proposed for options 1 and 2 is no improvement. The low end of their range, 0, already allows for that, so their score does not change. No option has evidence that it can reach an interval halfway to that of a CRF300L. The custom engine has more freedom to carry extra oil.
 - **Realistic to manufacture.** Option 1 needs repair work of a kind that a specialist has already done on this engine, so its score rises from 2 to 3. Option 2 also needs new pistons, which nobody has yet agreed to make. By contrast, the custom engine needs a full set of castings. The walls of the custom cases are as thin as 2.0 mm (measured in the [model](../model/README.md)), and no foundry has seen the design.
 - **Cost.** Parts and outside services for option 2 are put at £3,000 to £5,000 (assumed; the breakdown is below). Option 1 leaves out the made-to-order pistons, and the rebuild may already have covered some of the listed work. The score for option 3 uses the owner's estimate given under rule K9.
 - **Risk of ending without a running engine.** Options 1 and 2 start from an engine that has run since its rebuild, although it does not start at present. Every custom part would be new and untested.
-- **Mass.** Options 1 and 2 add about 0.7 kg of oil and a larger oil tank (calculated, [modified engine results](../tools/modified/results.md)). The custom engine is 36.4 kg as drawn (measured in the [model](../model/README.md), with assumed densities). The claimed mass of the original engine is 32.4 kg (documented, [reference data, section 14](reference/engine-reference-data.md)).
-- **Peak power.** Rule K6 in section 4 gives the evidence.
+- **Mass.** Options 1 and 2 add about 0.7 kg of oil and a larger oil tank (calculated, [modified engine results](../tools/modified/results.md)). The custom engine is 36.9 kg as drawn (measured in the [model](../model/README.md), with assumed densities), and about 39 kg with the parts that are not yet drawn (assumed, [budgets](../tools/budgets/results.md)). The claimed mass of the original engine is 32.4 kg (documented, [reference data, section 14](reference/engine-reference-data.md)).
+- **Peak power.** Rule K6 in section 4 gives the evidence. The calculated ranges do not separate the options. Options 1 and 2 score one point more because published figures exist for the original engine, whereas no custom engine has been run.
 - **Power-to-weight and response.** This score follows from the scores for mass and peak power. Response has not been calculated.
 - **Cruising efficiency.** No fuel consumption figure exists for any option.
-- **Bought parts.** For the modified engine, 50 of the 55 lines in the parts list are standard or off the shelf, but some of those parts are no longer sold. For the custom engine, 62 of 91 lines are bought or carried over, and none has been confirmed to fit ([`data/bom.md`](../data/bom.md)).
+- **Bought parts.** For the modified engine, 51 of the 56 lines in the parts list are standard or off the shelf, but some of those parts are no longer sold. For the custom engine, 77 of 115 lines are bought or carried over, and none has been confirmed to fit ([`data/bom.md`](../data/bom.md)).
 - **Gearbox carried over.** Rule K8 in section 4 gives the evidence.
 
 ### Cost breakdown for option 2
@@ -255,12 +266,12 @@ The allowance leaves out labour, repairs to the cases or crank, and dyno time. I
 The comparison shows which engine would cost less to try and would carry less risk of ending without a running engine. It does not show which engine would be the most dependable.
 
 - **Options 1 and 2 are not separated.** The difference of five percentage points is well inside the uncertainty. The two options are also two stages of the same engine.
-- **The lead of options 1 and 2 over option 3 does not depend on the weights that were tried.** They still lead when all the weights are equal, and when cost and risk are left out.
+- **The lead of options 1 and 2 over option 3 does not depend on the weights that were tried.** They still lead when all the weights are equal, and when cost and risk are left out. They would also still lead if the power estimates now being made gave the custom engine the same scores as options 1 and 2 for peak power and for power-to-weight and response. Its total would rise from 31% to 33%.
 - **Their lead does depend on the missing evidence.** If everything unknown went against options 1 and 2, they would fall to 36% and 31%. The custom engine scores 31% today, so option 1 would be a little above it and option 2 level with it. If everything unknown also went in favour of the custom engine, the custom engine would lead by a wide margin.
 - **Dependability and service interval do not separate the options.** Both are among the four outcomes with the highest weight.
 - **The comparison may be biased.** Claude recommended starting with the modified original engine earlier the same day (D-12), then wrote these rules and gave the scores. The evidence on the custom engine is also harsher, because more has been calculated for it.
 - **An independent review has checked the comparison.** The evidence review ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)) recalculated the totals. It lowered the best case for options 1 and 2 on dependability, and the owner's account has since raised it again. The order of the options did not change. The changes made on 2026-12-24 have not had an independent review.
-- **The owner's account carries much of the weight.** The clear results for K2 and K7 rest on it. The specialist's record of the rebuild would confirm it.
+- **The owner's account carries much of the weight.** The clear results for K2 and K7 rest on it. The owner does not want the details of the repair followed up (2026-12-24), so this comparison does not depend on getting them.
 
 ## 7. Proposed next steps if the owner agrees
 
@@ -268,10 +279,9 @@ These are proposals. The choice is still open.
 
 1. **First stage: rework the original engine (option 1).**
    1. Find out why the engine does not start, and cure the fault, before any design change.
-   2. Ask the specialist for the record of the rebuild: the crank and bearing sizes, the type of pistons and buckets, the height of the barrels, and which seals and rod screws were fitted. The owner would make this request. It could replace several measurements that need the engine opened.
-   3. Set the rev limit to 10,000 rpm, and fit the 15/44 sprockets and the larger oil fill described in D-15.
-   4. At the next time the engine is opened, fit any of these that the rebuild did not include: DLC-coated buckets and the later type of seals. Fit new rod screws every time a rod is opened, whatever the rebuild included ([D-18](decisions.md)).
-   5. Keep the original pistons if they are sound and of the later type.
+   2. Set the rev limit to 10,000 rpm, and fit the 15/44 sprockets and the larger oil fill described in D-15.
+   3. When the engine is next opened, check which of these it already has and fit the others: DLC-coated buckets and the later type of seals. Fit new rod screws every time a rod is opened, whatever the rebuild included ([D-18](decisions.md)).
+   4. Keep the original pistons if they are sound and of the later type.
 2. **Second stage: fit new internal parts (option 2).** Fit the 12:1 pistons. Fit other new internal parts only where a measurement shows that they are needed.
 3. **Custom engine (option 3).** Carry on with the design without spending money outside the project. Do not ask for castings or quotations until the first stage has shown what the original engine can do, or has shown that it cannot be saved.
 
@@ -286,6 +296,8 @@ Agreeing to this decides which engine the design work puts first. Building an en
 | The specialist stops working on these engines | Options 1 and 2 lose their main source of repair, and rule K9 becomes the most serious one for them |
 | The gearbox is worn beyond use and no replacement can be found | This counts against all three options |
 | Oil analysis does not support an interval longer than that of the original engine | Options 1 and 2 are excluded under rule K5, unless the oil system can be changed further |
+| The 30 hours in Aprilia's 2003 course proves to be an oil change interval for the same use | Options 1 and 2 need an interval longer than 30 hours to pass rule K5, and the 25 hours proposed in D-15 has to be worked out again |
+| The new power estimates show that an option cannot reach the threshold in rule K6 | That option is excluded, if the estimate rests on inputs confirmed on a real part. Otherwise its power scores change |
 | The owner decides that a product with long-term production matters more than the existing motorcycle | The outcomes and weights change, and the comparison has to be done again. Options 1 and 2 cannot be produced in number, because one dealer lists their main parts as no longer available |
 | A foundry and a machinist quote well below the owner's estimate | The scores of option 3 rise for cost and for being realistic to manufacture. Option 3 would still trail, because full marks on both would raise its total only to 44% |
 | A measurement or a later correction changes a figure used here | The score concerned is revised, and the change is recorded on issue #7 |
