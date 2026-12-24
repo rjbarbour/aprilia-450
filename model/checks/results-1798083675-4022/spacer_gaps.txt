@@ -1,0 +1,9 @@
+Least gap from the upper mount spacer to each nearby part, as printed by the 3D Builds command: --gap covers.mount_spacer:PARTS
+GAP to rear.barrel (body 1): 17.951 mm at [58.2, -22.86, 168.16] mm
+GAP to front.barrel (body 0): 22.16 mm at [-63.1, -39.9, 165.85] mm
+GAP to rear.head (body 1): 22.984 mm at [68, -21.35, 174.36] mm
+GAP to front.head (body 0): 28.296 mm at [-68, -42.9, 170.87] mm
+GAP to timing.rear_chain (body 1): 39.677 mm at [68, -24.02, 166.56] mm
+GAP to timing.front_chain (body 0): 40.547 mm at [-68, -38.36, 164.62] mm
+GAP to rear.throttle (body 1): 53.845 mm at [10.2, -27.09, 183.49] mm
+GAP to front.throttle (body 0): 57.27 mm at [-10.2, -41.2, 180.27] mm
