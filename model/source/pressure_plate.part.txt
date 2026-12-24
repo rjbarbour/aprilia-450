@@ -6,9 +6,9 @@ part "Clutch pressure plate" {
   bought
   designation ""
   // rough: the six springs and their screws are not drawn
-  sketch plan on yz(-137) { plate = circle(d: 122) - circle(d: 30) }
+  sketch plan on yz(-138) { plate = circle(d: 122) - circle(d: 30) }
   plate = extrude(plan, 6)
   sketch posts on yz(-142) { p = spin(circle(d: 15, center: [36, 0]), count: 6) }
-  spring_posts = extrude(posts, 5)
+  spring_posts = extrude(posts, 4)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

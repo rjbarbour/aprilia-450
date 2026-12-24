@@ -1,0 +1,11 @@
+partdown 2
+part "Throttle body screw M6 x 25" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Socket head cap screw M6 x 25, class 8.8, zinc plated"
+  // why: passes through the throttle body's 10 mm flange and the 4 mm spacer, and holds 11 mm of thread in the head
+  sketch half on xz { profile = polygon([[0, -25], [3, -25], [3, 0], [5, 0], [5, 6], [2.5, 6], [2.5, 3], [0, 3]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

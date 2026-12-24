@@ -1,0 +1,11 @@
+partdown 2
+part "O-ring, inlet spacer" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring 42 x 2 mm, FKM 75, fuel resistant"
+  // why: one on each side of the inlet spacer, so that no air is drawn in past it. Drawn as squeezed into its 1.5 mm deep groove, from 2 mm
+  sketch half on xz { profile = polygon([[20.95, 0], [23.05, 0], [23.05, 1.5], [20.95, 1.5]], corner: 0.4) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

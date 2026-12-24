@@ -1,0 +1,49 @@
+before: 257 bodies, 36.564 kg, 543 gaps, 0 overlaps
+after:  269 bodies, 36.895 kg, 543 gaps, 0 overlaps
+source files that differ: clutch_bush.part.txt, clutch_hub.part.txt, clutch_pack.part.txt, front_cylinder.asm.txt, gearbox.asm.txt, head.part.txt, inlet_o_ring.part.txt, inlet_screw.part.txt, inlet_sleeve.part.txt, inlet_spacer.part.txt, left_cover.part.txt, main.asm.txt, pressure_plate.part.txt, rear_cylinder.asm.txt, starting_charging.asm.txt, stator.part.txt, stator_screw.part.txt, throttle_body.part.txt
+only before: body front.inlet_sleeve
+only before: body rear.inlet_sleeve
+only after: body front.inlet_spacer
+only after: body front.inlet_o_ring_head
+only after: body front.inlet_o_ring_throttle
+only after: body front.inlet_screw_a
+only after: body front.inlet_screw_b
+only after: body rear.inlet_spacer
+only after: body rear.inlet_o_ring_head
+only after: body rear.inlet_o_ring_throttle
+only after: body rear.inlet_screw_a
+only after: body rear.inlet_screw_b
+only after: body gearbox.clutch_bush
+only after: body starting.stator_screw_1
+only after: body starting.stator_screw_2
+only after: body starting.stator_screw_3
+front.head: extents differ by up to 5.13 mm
+front.head: volume 827501 before, 836764 mm3 after
+front.head: mass 2218 before, 2243 g after
+front.throttle: extents differ by up to 4.40 mm
+front.throttle: volume 64616 before, 73117 mm3 after
+front.throttle: mass 174.5 before, 197.4 g after
+rear.head: extents differ by up to 5.12 mm
+rear.head: volume 827501 before, 836764 mm3 after
+rear.head: mass 2218 before, 2243 g after
+rear.throttle: extents differ by up to 4.40 mm
+rear.throttle: volume 64616 before, 73117 mm3 after
+rear.throttle: mass 174.5 before, 197.4 g after
+gearbox.clutch_hub: extents differ by up to 13.00 mm
+gearbox.clutch_hub: volume 137611 before, 154530 mm3 after
+gearbox.clutch_hub: mass 384.8 before, 432.1 g after
+gearbox.clutch_pack: extents differ by up to 4.00 mm
+gearbox.clutch_pack: volume 158666 before, 176539 mm3 after
+gearbox.clutch_pack: mass 714 before, 794.4 g after
+gearbox.pressure_plate: extents differ by up to 1.00 mm
+gearbox.pressure_plate: volume 71199 before, 70139 mm3 after
+gearbox.pressure_plate: mass 199.1 before, 196.1 g after
+starting.stator: volume 136395 before, 133695 mm3 after
+starting.stator: mass 886.6 before, 869 g after
+covers.left_cover: volume 251271 before, 257135 mm3 after
+covers.left_cover: mass 454.8 before, 465.4 g after
+gap front.throttle to front.cover, crank at 0: 16.733 before, 14.803 mm after
+gap front.throttle to covers.mount_spacer, crank at 0: 57.27 before, 55.595 mm after
+gap rear.throttle to rear.cover, crank at 0: 16.733 before, 14.803 mm after
+gap rear.throttle to covers.mount_spacer, crank at 0: 53.845 before, 52.243 mm after
+gap rear.throttle to lube.breather_union, crank at 0: 237.008 before, 236.291 mm after
