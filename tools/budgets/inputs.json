@@ -49,7 +49,7 @@
     "groove_width": {"from": "model/source/main_shell.part.txt", "match": "groove(?:_plan on xz \\{ g = rect\\([\\d.]+, | = cut\\(groove_plan, depth: )([\\d.]+)"},
     "main_play": {"from": "model/source/main_shell.part.txt", "match": "circle\\(d: inner \\+ ([\\d.]+)\\)", "note": "mm on the diameter"},
     "main_housing": {"from": "model/source/main_shell.part.txt", "param": "outer"},
-    "proposed": {"value": 0.015, "unit": "mm: main bearing clearance on the radius, cold, after the shell is pressed in", "status": "proposed on issue #59, with an interference of 0.070 mm on the diameter; not in the model"},
+    "main_press": {"from": "model/source/main_shell.part.txt", "param": "press", "note": "mm on the diameter"},
     "crankpin": {"from": "model/source/crank.part.txt", "param": "pin_d"},
     "rod_width": {"from": "model/source/crank_train.asm.txt", "match": "use front_rod_shell = .*width: ([\\d.]+)\\)"},
     "rod_play": {"from": "model/source/shell.part.txt", "match": "circle\\(d: inner \\+ ([\\d.]+)\\)", "note": "mm on the diameter"},

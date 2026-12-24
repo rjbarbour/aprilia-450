@@ -35,7 +35,7 @@ f, fd = OIL['feed']; up45 = (0, fd[2], -fd[1]); turn = along(f, fd, size('oil_el
 hose('cooler_hose_in', 'Oil hose, pump to cooler', 'why: from the union on the pump\'s pressure drilling, up between the arms of the bracket and over the starter motor to the cooler\'s left port',
      [along(turn, out45, 13), along(turn, out45, 43.5), (f[0] - 4, -152.5, -17.4), along(elbow_l, (-1, 0, 0), 60), along(elbow_l, (-1, 0, 0), 16)], 36)
 hose('cooler_hose_out', 'Oil hose, cooler to filter', 'why: from the cooler\'s right port, down outside the bracket and across below it to the union on the filter tower',
-     [along(elbow_r, BACK, 16), (elbow_r[0], -127, -24), (-94, -101, -47), along(r, rd, 66), along(r, rd, 18 + 10)], 30)
+     [along(elbow_r, BACK, 16), along(elbow_r, BACK, 62), (-97, -104, -52), along(r, rd, 66), along(r, rd, 18 + 10)], 30)
 
 # The bracket: a base plate on the case's four bosses, two arms, and a frame behind the cooler
 U, N, F, H = OIL['down'], OIL['ahead'], OIL['face'], OIL['boss_h']

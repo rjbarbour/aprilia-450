@@ -1,0 +1,13 @@
+partdown 2
+part "Parallel key" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#c0843a"
+  bought
+  designation "Parallel key {width} x {width} x {length}"
+  param width: length = 4 in 3..8 "Width and height"
+  param length: length = 8 in 6..30 "Length"
+  // Origin at the middle of the underside, X along the shaft, Z outward
+  sketch plan on xy { flat = rect(length, width) }
+  key = extrude(plan, width)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

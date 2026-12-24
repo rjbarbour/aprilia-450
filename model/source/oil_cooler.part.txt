@@ -23,7 +23,7 @@ part "Oil cooler" {
   fins = extrude(fin_plan, 112)
   port_a = tube(along: [[port_x, 0, tall / 2 - 3], [port_x, 0, tall / 2 + 8]], d: 30)
   port_b = tube(along: [[-port_x, 0, tall / 2 - 3], [-port_x, 0, tall / 2 + 8]], d: 30)
-  sketch ear_plan on rear_face { ears = rect(24, tall, center: [ear_x - 1, 0], corner: 4) + rect(24, tall, center: [1 - ear_x, 0], corner: 4) }
+  sketch ear_plan on rear_face { ears = rect(28, tall, center: [ear_x - 3, 0], corner: 4) + rect(28, tall, center: [3 - ear_x, 0], corner: 4) }
   ears = extrude(ear_plan, 3)
   frame ear_1 = place(origin: [ear_x, deep / 2, ear_z], z: [0, 1, 0], x: [1, 0, 0])
   frame ear_2 = place(origin: [-ear_x, deep / 2, ear_z], z: [0, 1, 0], x: [1, 0, 0])
@@ -35,7 +35,7 @@ part "Oil cooler" {
   ear_holes_d = cut(along: [[-ear_x, 10, -ear_z], [-ear_x, 40, -ear_z]], d: 6.6)
   frame left_port = place(origin: [port_x, 0, tall / 2 + 8], z: [0, 0, 1], x: [-1, 0, 0])
   frame right_port = place(origin: [-port_x, 0, tall / 2 + 8], z: [0, 0, 1], x: [0, 1, 0])
-  left_thread = hole(left_port, at: [0, 0], thread: "M22x1.5", depth: 13, thread_depth: 12)
-  right_thread = hole(right_port, at: [0, 0], thread: "M22x1.5", depth: 13, thread_depth: 12)
+  left_thread = hole(left_port, at: [0, 0], thread: "M22x1.5", depth: 10.4, thread_depth: 10)
+  right_thread = hole(right_port, at: [0, 0], thread: "M22x1.5", depth: 10.4, thread_depth: 10)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

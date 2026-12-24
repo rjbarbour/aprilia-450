@@ -15,6 +15,10 @@
     "jacket_gap": {"value": 3.5, "status": "calculated", "about": "Width of the barrel's coolant jacket (model/checks/barreljacket.py)"},
     "head_top": {"value": 98.65, "status": "assumed", "about": "Top face of the head, above the gasket"},
     "valve_angle": {"value": 16, "status": "assumed", "about": "Each valve from the bore's axis"},
+    "in_screw_x": {"value": 27.9, "status": "measured", "about": "Inlet flange screws, one each side of the port's axis on a diagonal; read from the engine scan by tools/scan/port_faces.py"},
+    "in_screw_y": {"value": 16.25, "status": "measured", "about": "Inlet flange screws, the other direction on the port's face"},
+    "ex_screw_x": {"value": 17.7, "status": "measured", "about": "Exhaust outlet screws, one each side of the port's axis on a diagonal; read from the engine scan by tools/scan/port_faces.py"},
+    "ex_screw_y": {"value": -17.3, "status": "measured", "about": "Exhaust outlet screws, the other direction on the port's face"},
     "in_x": {"value": 16.5, "status": "assumed", "about": "Inlet valve centres at the seat, along the crank"},
     "in_y": {"value": -15.5, "status": "assumed", "about": "Inlet valve centres at the seat, across the crank"},
     "ex_x": {"value": 14.5, "status": "assumed", "about": "Exhaust valve centres at the seat, along the crank"},
@@ -172,6 +176,15 @@
     {"in": ["camshaft.part.txt", "decomp_lift_pin.part.txt", "asm.py"], "text": "param proud: length = {pin_proud} in 0.4..1.2"},
     {"in": ["cases.py"], "text": "HX, HY = {oil_x}, {oil_y}\n"},
     {"in": ["barrel.part.txt", "head_gasket.part.txt", "head.part.txt"], "text": "let oil_x = {oil_x}\n"},
-    {"in": ["barrel.part.txt", "head_gasket.part.txt", "head.part.txt"], "text": "let oil_y = {oil_y}\n"}
+    {"in": ["barrel.part.txt", "head_gasket.part.txt", "head.part.txt"], "text": "let oil_y = {oil_y}\n"},
+    {"in": ["head.part.txt", "inlet_spacer.part.txt", "throttle_body.part.txt"], "text": "= slot(from: [0, 0], to: [{in_screw_x}, {in_screw_y}], width: 52, end_width: 17) + slot(from: [0, 0], to: [{-in_screw_x}, {-in_screw_y}], width: 52, end_width: 17)"},
+    {"in": ["head.part.txt"], "text": "inlet_taps = hole(inlet_face, at: [[{in_screw_x}, {in_screw_y}], [{-in_screw_x}, {-in_screw_y}]]"},
+    {"in": ["inlet_spacer.part.txt", "throttle_body.part.txt"], "text": "- circle(d: 6.6, center: [{in_screw_x}, {in_screw_y}]) - circle(d: 6.6, center: [{-in_screw_x}, {-in_screw_y}])"},
+    {"in": ["throttle_body.part.txt"], "text": "frame screw_a = place(origin: [{in_screw_x}, {in_screw_y}, "},
+    {"in": ["throttle_body.part.txt"], "text": "frame screw_b = place(origin: [{-in_screw_x}, {-in_screw_y}, "},
+    {"in": ["head.part.txt"], "text": "lugs = circle(r: 8.5, center: [{ex_screw_x}, {ex_screw_y}]) + circle(r: 8.5, center: [{-ex_screw_x}, {-ex_screw_y}])"},
+    {"in": ["head.part.txt"], "text": "foot = circle(d: 46) + circle(r: 8.5, center: [{ex_screw_x}, {ex_screw_y}]) + circle(r: 8.5, center: [{-ex_screw_x}, {-ex_screw_y}])"},
+    {"in": ["head.part.txt"], "text": "web = circle(d: 46) + circle(r: 8.5, center: [{ex_screw_x}, {ex_screw_y}])"},
+    {"in": ["head.part.txt"], "text": "ex_taps = hole(exhaust_lugs, at: [[{ex_screw_x}, {ex_screw_y}], [{-ex_screw_x}, {-ex_screw_y}]]"}
   ]
 }

@@ -1,0 +1,11 @@
+partdown 2
+part "Valve stem seal" {
+  material "Fluoroelastomer on steel" (density: 0.0035 g/mm3)
+  color "#3d6b4a"
+  bought
+  designation "Valve stem seal, 5 mm stem, for a 10 mm guide"
+  param top: length = 56 in 40..70 "Top of the guide above the valve's face"
+  sketch half on xz { profile = polygon([[5, top - 5], [6.2, top - 5], [6.2, top + 1.5], [4.2, top + 4.5], [2.52, top + 4.5], [2.52, top + 3], [3.6, top + 1.5], [3.6, top], [5, top]]) }
+  seal = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
