@@ -95,7 +95,14 @@
     "crank_washer_at": {"value": 36.6, "status": "assumed", "about": "Face of the right case half that carries the inner crank thrust washer, from the engine's centre plane"},
     "lay_shaft_d": {"value": 12, "status": "assumed", "about": "Lay shaft, diameter between its bearings"},
     "cam_stub_d": {"value": 18, "status": "assumed", "about": "Camshaft, diameter of the stub that carries the sprocket"},
-    "rocker_pin_d": {"value": 12, "status": "assumed", "about": "Rocker pins, diameter"}
+    "rocker_pin_d": {"value": 12, "status": "assumed", "about": "Rocker pins, diameter"},
+    "stem_d": {"value": 5, "status": "assumed", "about": "Valve stem, diameter"},
+    "shim_d": {"value": 9, "status": "assumed", "about": "Valve shim, diameter"},
+    "collet_wide": {"value": 4.12, "status": "assumed", "about": "Valve collets, outer radius at the top of the taper"},
+    "collet_narrow": {"value": 3.52, "status": "assumed", "about": "Valve collets, outer radius at the bottom of the taper"},
+    "cam_screw_d": {"value": 10, "status": "assumed", "about": "Screw that holds each cam sprocket, thread diameter"},
+    "lay_screw_d": {"value": 6, "status": "assumed", "about": "Screw that holds the lay shaft's left sprocket, thread diameter"},
+    "rotor_key_h": {"value": 5, "status": "assumed", "about": "Woodruff key at the alternator rotor, height"}
   },
   "copies": [
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
@@ -273,7 +280,7 @@
     {"in": ["crank.part.txt"], "text": "slot_c = circle(d: {rotor_key_disc},"},
     {"in": ["crank.part.txt"], "text": "rotor_key_slot = cut(rotor_key_plan, depth: {rotor_key_w})"},
     {"in": ["rotor.part.txt"], "text": "slot = rect(4.55, {rotor_key_w + 0.02},"},
-    {"in": ["asm.py"], "text": "'woodruff_key', width={rotor_key_w}, height=5, disc={rotor_key_disc})"},
+    {"in": ["asm.py"], "text": "'woodruff_key', width={rotor_key_w}, height={rotor_key_h}, disc={rotor_key_disc})"},
     {"in": ["lay_shaft.part.txt"], "text": "splines = gear({lay_spline_n}, module: {lay_spline_m})"},
     {"in": ["lay_sprocket_left.part.txt"], "text": "splines = offset(gear({lay_spline_n}, module: {lay_spline_m}), 0.03)"},
     {"in": ["camshaft.part.txt"], "text": "timing_pin_hole = cut(along: [[64.8, {cam_pin_r}, 0], [69, {cam_pin_r}, 0]], d: {cam_pin_d})"},
@@ -283,8 +290,8 @@
     {"in": ["cases.py"], "text": "thrust_recess = cut(along: [[-34, 0, 0], [{-crank_washer_at}, 0, 0]], d: {crank_washer_od + 0.4})"},
     {"in": ["asm.py"], "text": "inner=44, outer={crank_washer_od}, thick=2"},
     {"in": ["barrel.part.txt"], "text": "groove_ring = circle(d: bore + 12) - circle(d: bore + {spigot_groove})"},
-    {"in": ["spigot_ring.part.txt"], "text": "polygon([[{bore / 2 + spigot_groove / 2}, 0.45], [43.1, 0.45], [43.1, 3.15], [{bore / 2 + spigot_groove / 2}, 3.15]]"},
-    {"in": ["valve_guide.part.txt"], "text": "ring = circle(d: {guide_d}) - circle(d: 5.02)"},
+    {"in": ["spigot_ring.part.txt"], "text": "polygon([[{bore / 2 + spigot_groove / 2}, 0.45], [{bore / 2 + 5.1}, 0.45], [{bore / 2 + 5.1}, 3.15], [{bore / 2 + spigot_groove / 2}, 3.15]]"},
+    {"in": ["valve_guide.part.txt"], "text": "ring = circle(d: {guide_d}) - circle(d: {stem_d + 0.02})"},
     {"in": ["head.part.txt"], "times": 4, "text": "seat_z + 60 * cu]], d: {guide_d})"},
     {"in": ["head.part.txt"], "text": "let in_guide = {in_guide}"},
     {"in": ["head.part.txt"], "text": "let ex_guide = {ex_guide}"},
@@ -308,6 +315,19 @@
     {"in": ["cam_sprocket.part.txt"], "text": "shaft_bore = cut(along: [[-3, 0, 0], [0.5, 0, 0]], d: {cam_stub_d + 0.02})"},
     {"in": ["rocker_pin.part.txt"], "text": "pin = circle(d: {rocker_pin_d}, center: [2, 111])"},
     {"in": ["asm.py"], "text": "'rocker_washer_' + nm, 'thrust_washer', inner={rocker_pin_d + 0.1},"},
-    {"in": ["rocker.part.txt"], "text": "pin_bore = cut(along: [[-23, 2, 111], [23, 2, 111]], d: {rocker_pin_d + 0.02})"}
+    {"in": ["rocker.part.txt"], "text": "pin_bore = cut(along: [[-23, 2, 111], [23, 2, 111]], d: {rocker_pin_d + 0.02})"},
+    {"in": ["stem_seal.part.txt"], "text": "polygon([[{guide_d / 2}, top - 5], [6.2, top - 5], [6.2, top + 1.5], [4.2, top + 4.5], [{stem_d / 2 + 0.02}, top + 4.5], [{stem_d / 2 + 0.02}, top + 3], [3.6, top + 1.5], [3.6, top], [{guide_d / 2}, top]]"},
+    {"in": ["valve_shim.part.txt"], "text": "disc = circle(d: {shim_d})"},
+    {"in": ["retainer.part.txt"], "text": "[{shim_d / 2 + 0.05}, seat + installed + 3.6], [{shim_d / 2 + 0.05}, seat + installed + 2.3], [{collet_wide + 0.08}, seat + installed + 2.3]]"},
+    {"in": ["retainer.part.txt"], "text": "polygon([[{collet_narrow - 0.02}, seat + installed - 3]"},
+    {"in": ["valve_collets.part.txt"], "text": "polygon([[{stem_d / 2 + 0.02}, seat + installed - 2.6], [{collet_narrow}, seat + installed - 2.6], [{collet_wide}, seat + installed + 2], [{stem_d / 2 + 0.02}, seat + installed + 2], [{stem_d / 2 + 0.02}, seat + installed + 0.9]"},
+    {"in": ["valve_collets.part.txt"], "text": "[{stem_d / 2 + 0.02}, seat + installed - 0.5]]"},
+    {"in": ["asm.py"], "text": "'low_head_screw', d={cam_screw_d}, length=20"},
+    {"in": ["camshaft.part.txt"], "text": "thread: \"M{cam_screw_d}x1\""},
+    {"in": ["cam_sprocket.part.txt"], "text": "screw_hole = cut(along: [[0, 0, 0], [4, 0, 0]], d: {cam_screw_d + 0.4})"},
+    {"in": ["low_head_screw.part.txt"], "text": "param d: length = {lay_screw_d} in"},
+    {"in": ["lay_shaft.part.txt"], "text": "left_tap = hole(left_end, at: [0, 0], thread: \"M{lay_screw_d}\""},
+    {"in": ["lay_sprocket_left.part.txt"], "text": "screw_hole = cut(along: [[87, 0, 0], [94, 0, 0]], d: {lay_screw_d + 0.4})"},
+    {"in": ["valve.part.txt"], "text": "[3.6, 11], [{stem_d / 2}, 20]]), line([{stem_d / 2}, length - 3.5]), line([2.1, length - 3]), line([2.1, length - 2]), line([{stem_d / 2}, length - 1.5]), line([{stem_d / 2}, length])"}
   ]
 }
