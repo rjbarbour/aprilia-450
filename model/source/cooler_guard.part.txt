@@ -1,0 +1,28 @@
+partdown 2
+part "Oil cooler stone guard" {
+  // Own axes are the cooler's
+  // why: the cooler stands behind the front wheel, which throws stones and mud at it. The guard is meant to take the stones and let the air through (not tested)
+  // rough: the slots leave about 60% of the face open; how much that slows the air is not worked out
+  material "5052 aluminium" (density: 0.00268 g/mm3)
+  color "#54595f"
+  made by laser then bend
+  param deep: length = 50 in 40..55 "Cooler's thickness"
+  param ear_x: length = 94 in 88..98 "Mounting holes from the middle, across"
+  param ear_z: length = 45 in 30..52 "Mounting holes from the middle, up and down"
+  let front = -deep / 2 - 9
+  let foot = deep / 2 - 3
+  sketch plan on xy(-59) { bend = polygon([[-85, front], [85, front], [85, foot - 1.5], [102, foot - 1.5], [102, foot], [83.5, foot], [83.5, front + 1.5], [-83.5, front + 1.5], [-83.5, foot], [-102, foot], [-102, foot - 1.5], [-85, foot - 1.5]]) }
+  sheet = extrude(plan, 118)
+  frame ahead = place(origin: [0, front - 1, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch slot_plan on ahead { slots = repeat(rect(48, 8, corner: 3.5), at: [[-54, -48], [0, -48], [54, -48], [-54, -36], [0, -36], [54, -36], [-54, -24], [0, -24], [54, -24], [-54, -12], [0, -12], [54, -12], [-54, 0], [0, 0], [54, 0], [-54, 12], [0, 12], [54, 12], [-54, 24], [0, 24], [54, 24], [-54, 36], [0, 36], [54, 36], [-54, 48], [0, 48], [54, 48]]) }
+  slots = cut(slot_plan, depth: 4)
+  hole_a = cut(along: [[ear_x, foot - 5, ear_z], [ear_x, foot + 5, ear_z]], d: 6.6)
+  hole_b = cut(along: [[-ear_x, foot - 5, ear_z], [-ear_x, foot + 5, ear_z]], d: 6.6)
+  hole_c = cut(along: [[ear_x, foot - 5, -ear_z], [ear_x, foot + 5, -ear_z]], d: 6.6)
+  hole_d = cut(along: [[-ear_x, foot - 5, -ear_z], [-ear_x, foot + 5, -ear_z]], d: 6.6)
+  frame nut_1 = place(origin: [ear_x, foot - 1.5, ear_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_2 = place(origin: [-ear_x, foot - 1.5, ear_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_3 = place(origin: [ear_x, foot - 1.5, -ear_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_4 = place(origin: [-ear_x, foot - 1.5, -ear_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

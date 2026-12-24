@@ -1,0 +1,14 @@
+partdown 2
+part "Oil cooler heat shield" {
+  // Own axes are the cooler's
+  // why: the front exhaust pipe passes about 30 mm above the cooler and its hoses. The shield is meant to stop most of the heat that the pipe radiates at them (not worked out, not tested)
+  // rough: the pipe's route is a guess, taken from the bike mock-up. The four rivets to the guard are not drawn
+  material "304 stainless" (density: 0.008 g/mm3)
+  color "#c7bfae"
+  made by laser then bend
+  param deep: length = 50 in 40..55 "Cooler's thickness"
+  let front = -deep / 2 - 9
+  sketch plan on yz(-95) { strip = polygon([[front, 50], [front, 68], [-17, 82], [-8, 95], [14, 101], [14, 101.6], [-8.4, 95.6], [-17.5, 82.4], [front - 0.6, 68.3], [front - 0.6, 50]]) }
+  sheet = extrude(plan, 185)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

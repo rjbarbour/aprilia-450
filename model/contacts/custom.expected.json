@@ -45,6 +45,8 @@
   {"parts": ["rear.stud_3", "rear.washer_3"], "reason": "The stud's nut clamps the washer."},
   {"parts": ["rear.washer_3", "rear.head"], "reason": "The washer clamps the head."},
   {"parts": ["rear.stud_4", "rear.washer_4"], "reason": "The stud's nut clamps the washer."},
-  {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."}
+  {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."},
+  {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."},
+  {"parts": ["lube.cooler_bracket", "case_right"], "reason": "The case carries the oil cooler's bracket."}
  ]
 }

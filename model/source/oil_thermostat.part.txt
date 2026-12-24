@@ -1,0 +1,16 @@
+partdown 2
+part "Oil thermostat valve" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8a6a35"
+  bought
+  designation "Screw-in thermostat valve, M18 x 1.5, wax element, closing from about 80 C, its spring letting the valve lift at about 150 kPa"
+  // why: one valve in the case does the work of a thermostat block in the hoses, and saves four of the eight hose joints. The spring is meant to let oil past if the cooler is blocked
+  // rough: a stand-in. No valve of this size has been found or chosen; both settings are assumed. Drawn cold, open by {gap}
+  param gap: length = 3 in 0..4 "Opening left at the gallery's mouth"
+  param bore: length = 18 in 15..24 "Depth of its bore in the case"
+  sketch half on xz { profile = polygon([[0, gap - bore], [3, gap - bore], [4.6, gap - bore + 1.6], [4.6, gap - bore + 3.5], [2.5, gap - bore + 3.5], [2.5, -9], [8.1, -9], [8.1, 0], [11, 0], [11, 1.5], [0, 1.5]]) }
+  valve = revolve(half, axis: y)
+  sketch hex_plan on xy(1.5) { hex = ngon(6, across: 19) }
+  hexagon = extrude(hex_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
