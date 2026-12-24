@@ -1,6 +1,6 @@
 Gudgeon pin, by hand. Gas force on the average and the strongest cycle, inertia left out
-  average: 32.7 kN; pressure on the bosses 86 MPa, in the rod 98 MPa; bending 351 to 423 MPa, factor 1.87 at the higher figure
-  strongest: 39.2 kN; pressure on the bosses 103 MPa, in the rod 118 MPa; bending 422 to 508 MPa, factor 1.56 at the higher figure
+  average: 32.7 kN; pressure on the bosses 86 MPa, in the small end bush 103 MPa; bending 361 to 433 MPa, factor 1.83 at the higher figure
+  strongest: 39.2 kN; pressure on the bosses 103 MPa, in the small end bush 124 MPa; bending 433 to 519 MPa, factor 1.52 at the higher figure
 Piston, 102045 nodes in the half. Mass 225 g; pull at 9000 rpm 6.1 kN
   tension, gas: 97 MPa at [16.0, -27.1, 13.7]; 88 MPa at [16.0, 27.1, 13.7]; 72 MPa at [10.3, 0.0, 8.5]; 67 MPa at [10.3, 4.2, 7.4]
   compression, gas: 177 MPa at [10.3, 0.0, 8.5]; 153 MPa at [10.3, -4.3, 7.4]; 151 MPa at [10.3, 4.2, 7.4]; 123 MPa at [14.3, 2.0, 8.3]
