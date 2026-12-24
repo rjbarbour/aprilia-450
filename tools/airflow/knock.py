@@ -78,7 +78,7 @@ def cycle_need(job):
     r = af.run(name, q, rpm, joined, record=9000, centre=centre, hotter=hotter, throttle_loss=loss); kept = r["kept"]
     e = af.engine(name, q["flow"], q["original_head"]); closes = e["deg"][(e["ain"] > 0) & (e["deg"] > 400)].max() - 719
     start = centre - (math.log(2) / 6.908) ** (1 / 3) * q["burn"]; need = []
-    for j, phase in enumerate((0, -af.FIXED["firing"] % 720)):
+    for j, phase in enumerate((0, -af.FIRING % 720)):
         th = (kept[:, 0] + phase + 360) % 720 - 360; o = np.argsort(th); th, p, T = th[o], kept[o, 2 + 3 * j], kept[o, 3 + 3 * j]
         m = (th >= closes) & (th < 120); th, p, T = th[m], p[m], T[m]
         need.append(octane_needed((th - th[0]) / (6 * rpm) * 1000, p, T[0], wiebe((th - start) / q["burn"]), tab, K["burned_at_end"]["value"])[0])
