@@ -122,7 +122,7 @@ Two draft choices made by Claude, not by the owner, for issues #98 and #11. They
 - **Gentler inlet lobe**: same lift, base circle, open period and ramps. The deceleration builds over half of each side, so it is lower where the lift is lower and the spring weaker. No spring tried met every target with the lobe it replaces; one does with this lobe, at about 25% less force at full lift. The least radius of curvature is 5.23 mm (was 3.19). The area under the lift curve is about 1% smaller. Reversal: a cam grinder's advice, or valve gear measured to be much lighter or heavier than the 82 g used here. To reverse, set `hold_share` to 0.04, `fall_share` to 0.16 and leave out `nose_build_share` in `tools/cam/inputs.json`.
 - **Draft springs**: inlet 3.3 mm wire, 18.5 mm mean diameter and 3.5 working coils; exhaust 3.0, 17.0 and 3.75. Seat and full-lift forces are 70 and 464 N, and 120 and 404 N. The targets are 1.3 times the force needed at 9,000 rpm, a fatigue factor of 1.2, and a natural frequency 13 times the camshaft's (all assumed or recalled). Reversal: a spring maker's advice, or a different rev limit.
 
-The exhaust lobe stays overloaded: 1,096 MPa on its 6 mm width against 600 to 750 MPa from a teaching source (documented). A 14 mm roller drawn on a copy of the model fits and gives the same lift, but its contact stress is also about 1,100 MPa. It is not adopted, because no published limit for a rolling steel cam contact has been found ([#11](https://github.com/rjbarbour/aprilia-450/issues/11#issuecomment-8014333448)). D-26 later adopted a roller. No mount, output shaft or port face moves. Sums: [`tools/cylinder/lobe-centres.md`](../tools/cylinder/lobe-centres.md) and [`tools/valvetrain/results.md`](../tools/valvetrain/results.md); the comparison with the replaced lobe is in `model/checks/results-1798072148-e299/valve_springs_before.md`. Saved in model version `1798072148-e299`.
+The exhaust lobe stays overloaded: 1,096 MPa on its 6 mm width against 600 to 750 MPa from a teaching source (documented). A 14 mm roller drawn on a copy of the model fits and gives the same lift, but its contact stress is also about 1,100 MPa. It is not adopted, because no published limit for a rolling steel cam contact has been found ([#11](https://github.com/rjbarbour/aprilia-450/issues/11#issuecomment-8014333448)). D-31 later adopted a roller. No mount, output shaft or port face moves. Sums: [`tools/cylinder/lobe-centres.md`](../tools/cylinder/lobe-centres.md) and [`tools/valvetrain/results.md`](../tools/valvetrain/results.md); the comparison with the replaced lobe is in `model/checks/results-1798072148-e299/valve_springs_before.md`. Saved in model version `1798072148-e299`.
 
 ## D-22 Chain guides, decompressor, starter clutch, separate oils and frame clearance in the custom engine (2026-12-24)
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #15 and #138. Nothing has been built. The figures and their sources are in [`model/README.md`](../model/README.md) and [`model/checks/results-1798075416-7866/`](../model/checks/results-1798075416-7866/).
@@ -173,13 +173,36 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: a clamp load above about 44 kN, which would bring the pressure on the lugs back near 150 MPa (calculated); corrosion between the aluminium and the steel bolt that a coating or grease does not prevent; or a barrel or throttle that needs the space.
 
-## D-26 A roller on the exhaust rocker of the custom engine (2026-12-24)
+## D-26 The goal is three complete engine models: unmodified, modified and custom (2026-12-24)
+Set by the owner on 2026-12-24: "Let's set a goal to do those three models: unmodified, modified, and custom." It extends D-12, which covered the last two. The rest of this entry is Claude's arrangement of the work, not the owner's.
+
+- **Unmodified:** Aprilia's RXV 450 engine as built, with the evidence status of each main dimension (issue #175).
+- **Modified:** the unmodified model with only the parts of D-15 and D-18 changed, so that a correction to an original part reaches both (issue #177).
+- **Custom:** the existing custom engine model, corrected until a repeat review finds no fault that blocks the design (issue #186).
+- **Milestones.** Each model has its own milestone, and each ends with a review by someone who did not draw the model.
+
+This does not choose an engine: that stays with the owner on issue #30. It does not extend the project to drawings or a prototype, which `INTENT.md`, section 7, leaves to the owner (issue #187). Reversal: the owner drops a model or chooses one engine to finish first.
+
+## D-27 Corrected cylinder head: coolant path, valve seats, nut, plug and spring seats, cap screws and inlet flange in the custom engine (2026-12-24)
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #162. They answer findings from the part review on issue #32. Nothing has been built. The figures and their basis are in [`model/README.md`](../model/README.md).
+
+- **Coolant path.** Coolant now enters each head through five holes in the gasket on the cam chain side, crosses over the exhaust ports and leaves on the other side at the highest point. Before, most of it would have missed the exhaust ports. Two small drillings lead coolant between the exhaust valves.
+- **Outlet.** The coolant outlet of each head moves 21 mm towards the valley between the cylinders.
+- **Valve seats.** Pressed-in seat rings are drawn for all valves. A ring 3 mm wide at the throat is the widest that leaves 2 mm of the head between two rings.
+- **Compression ratio.** The seat pockets and a relief above the top piston ring lower it from 11.78:1 to 11.32:1 (calculated). The ratio is kept for now. A higher piston crown could restore it.
+- **Inlet flange.** Each inlet port face gains a flange with two M6 holes, 64 mm apart on a diagonal, as the original has (measured on the engine scan). It is meant to hold the throttle body, which nothing held before.
+
+**Interface.** The inlet port face keeps its position, angle and 36 mm bore. Its outline changes from a 46 mm ring to a 52 mm ring with two lugs. No frame mount, output shaft or exhaust port face changes.
+
+Reversal: a heat test or a better heat estimate that shows the metal between the exhaust valves too hot for A356; a gasket maker who cannot hold the holes; or a foundry that cannot cast the coolant space.
+
+## D-31 A roller on the exhaust rocker of the custom engine (2026-12-24)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #11. It replaces the solid pad that slid on the exhaust lobe. Nothing has been built or tested. Figures are calculated in [`tools/valvetrain/results.md`](../tools/valvetrain/results.md) unless marked.
 
 - **Fault.** The exhaust lobe is 6 mm wide, because its nose passes between the two inlet buckets. It works both exhaust valves. The pad pressed on it at 1,096 MPa, before cylinder pressure was counted. A teaching source gives 600 to 750 MPa as the limit for a sliding follower (documented).
-- **Change.** A roller of 14 mm diameter and 7 mm width turns on a 6 mm pin in a fork at the end of the rocker. The lobe is redrawn for the roller and gives the valves the same lift. Its base circle is 12.4 mm in radius (was 14.0), so that the roller clears the sloped valve cover. The exhaust springs change to 3.2 mm wire, 17.0 mm mean diameter and 4 working coils, because the rocker is heavier: 188 g with its roller and pin, against 145 g.
-- **Rocker arm.** The arm that reaches the lobe was 5 mm deep, and its fatigue factor was about 0.5 against a target of 1.5 ([finding 7 on issue #32](https://github.com/rjbarbour/aprilia-450/issues/32#issuecomment-8018110036)). It is now about 12 mm deep and joins both side arms across its whole width. The factor is 1.59, for a force of 1,400 N at the roller on every cam turn. One sharp inside corner beside the pivot is left, where the real stress may be higher than the test shows (calculated in the build tool's stress test; the yield strength of 650 MPa and the fatigue allowance of 0.33 are assumed).
+- **Change.** A roller of 14 mm diameter and 7 mm width turns on a 6 mm pin in a fork at the end of the rocker. The lobe is redrawn for the roller and gives the valves the same lift. Its base circle is 12.4 mm in radius (was 14.0), so that the roller clears the sloped valve cover. The exhaust springs change to 3.2 mm wire, 17.0 mm mean diameter and 4 working coils, because the rocker is heavier: 189 g with its roller and pin, against 145 g.
+- **Rocker arm.** The arm that reaches the lobe was 5 mm deep, and its fatigue factor was about 0.5 against a target of 1.5 ([finding 7 on issue #32](https://github.com/rjbarbour/aprilia-450/issues/32#issuecomment-8018110036)). It is now about 12 mm deep and joins both side arms across its whole width. The factor is 1.57, for a force of 1,400 N at the roller on every cam turn. One sharp inside corner beside the pivot is left, where the real stress may be higher than the test shows (calculated in the build tool's stress test; the yield strength of 650 MPa and the fatigue allowance of 0.33 are assumed).
 - **Limit.** RBC Bearings gives 2,055 MPa as the greatest contact stress for unlimited life of a cam follower's track at a hardness of HRC 58 ([technical data](https://www.rbcbearings.com/literature/pdfs/rbc-cf.pdf), documented). Ford reported 1,627 MPa at the nose of a production roller camshaft ([Virginia Tech thesis](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/c14619ba-91b5-4cc9-9d6f-6a438cadadad/content), documented).
 - **Result.** The greatest stress is about 1,360 MPa, with the highest calculated cylinder pressure at exhaust opening. The limit is 1.5 times that.
 - **Hardness.** The lobes and the roller must be at least HRC 58. Chilled cast iron is dropped as an alternative material for the camshaft, because no limit was found for it under a roller.
@@ -191,6 +214,8 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | A 14 mm roller on the old 14 mm base circle | It overlapped the valve cover by about 0.2 mm at full lift (measured on a copy of the model) |
 
 **Not settled.** No supplier's roller is chosen. It needs a dynamic rating of at least 2,800 N, because RBC keeps the load within half the rating. With 2,510 N, the rating of a slightly larger catalogue roller, the bearing is calculated to last about 570 hours over the reference ride and about 80 hours at 9,000 rpm and full throttle. The roller slips when the valve clearance unloads it, and that wear is not calculated. Oil reaches the roller only as spray from the holes over the lobes. The staked ends that are meant to hold the pin are not drawn.
+
+**Clearances.** Through two crank turns, with the decompressor pin in and out, the rocker keeps at least 0.8 mm from the inlet lobes and 1.5 mm from the head, the cam caps and their screws. The roller keeps 1.5 mm from the valve cover. No parts overlap. These are measured on a copy of the model at every 20 degrees of crank, and the rocker's own bending is not included.
 
 **Interface.** No frame mount, output shaft or port face moves.
 

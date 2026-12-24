@@ -58,13 +58,13 @@ For rolling contact a bearing maker, RBC, gives 2,055 MPa at a surface hardness 
 
 | Crank rpm, full throttle | Greatest force on the roller, N | Greatest contact stress, MPa | Where, cam degrees from the nose | Limit over stress | Roller speed, rpm | Bearing life, h |
 |---|---|---|---|---|---|---|
-| 1,000 | 1249 | 1301 | 90 | 1.58 | 1022 | 1902 |
-| 4,000 | 1342 | 1349 | 90 | 1.52 | 4088 | 411 |
-| 6,000 | 1367 | 1361 | 90 | 1.51 | 6132 | 222 |
-| 9,000 | 1399 | 1344 | 90 | 1.53 | 9198 | 84 |
+| 1,000 | 1256 | 1305 | 90 | 1.57 | 1022 | 1887 |
+| 4,000 | 1346 | 1351 | 90 | 1.52 | 4088 | 407 |
+| 6,000 | 1369 | 1363 | 90 | 1.51 | 6132 | 220 |
+| 9,000 | 1401 | 1345 | 90 | 1.53 | 9198 | 84 |
 
 The lowest speed uses the cylinder model's pressures at its own lowest speed, 2,000 rpm.
 
-**Bearing life over the reference ride: about 570 hours** (`tools/duty/results.md`), against a working life of 500 hours for the engine. One roller in ten is expected to fail by then. The rating used is 2,510 N, that of a catalogue roller of nearly the same size, because no supplier part is chosen. Its static rating is 2,500 N, 1.8 times the greatest force. RBC also keeps the load within half the dynamic rating, so the roller that is chosen has to be rated at 2,800 N or more, which this one is not. The lives assume clean oil and no slip. The roller will slip on the base circle, where the valve clearance takes the load off it; the effect is not calculated.
+**Bearing life over the reference ride: about 570 hours** (`tools/duty/results.md`), against a working life of 500 hours for the engine. One roller in ten is expected to fail by then. The rating used is 2,510 N, that of a catalogue roller of nearly the same size, because no supplier part is chosen. Its static rating is 2,500 N, 1.8 times the greatest force. RBC also keeps the load within half the dynamic rating, so the roller that is chosen has to be rated at 2,900 N or more, which this one is not. The lives assume clean oil and no slip. The roller will slip on the base circle, where the valve clearance takes the load off it; the effect is not calculated.
 
 The roller's pin, 6 mm in diameter, bends to about 200 MPa under the greatest force, taken at the middle of the pin.

@@ -77,10 +77,13 @@ piston-ring,custom,Piston ring,Crank train,,off-the-shelf,,,,,,,,piston_ring.par
 barrel,custom,Cylinder barrel,Cylinders and heads,,custom,,,,,,,,barrel.part,,,,
 head,custom,Cylinder head,Cylinders and heads,,custom,,,,,,,,head.part,,,,
 head-stud,custom,Head stud,Cylinders and heads,,off-the-shelf,,,,,,,,stud.part,,,,
+head-washer,custom,Head stud washer,Cylinders and heads,,off-the-shelf,,,,,,,,head_washer.part,,,,
 head-gasket,custom,Head gasket,Cylinders and heads,,custom,,,,,,,,head_gasket.part,,,,
 valve-cover,custom,Valve cover,Cylinders and heads,,custom,,,,,,,,valve_cover.part,,,,
 valve-inlet,custom,Inlet valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=29.5,,,"Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4"
 valve-exhaust,custom,Exhaust valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=25,,,"Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4"
+valve-seat-inlet,custom,Inlet valve seat,Valve gear,,off-the-shelf,,,,,,,,valve_seat.part,head_d=29.5,,,
+valve-seat-exhaust,custom,Exhaust valve seat,Valve gear,,off-the-shelf,,,,,,,,valve_seat.part,head_d=25,,,
 valve-spring,custom,Valve spring,Valve gear,,global-bin,,,,,,,,valve_spring.part,,,,Else custom
 retainer,custom,Spring retainer and collets,Valve gear,,global-bin,,,,,,,,retainer.part,,,,
 bucket,custom,Bucket tappet,Valve gear,,global-bin,,,,,,,,bucket.part,,,,
@@ -90,6 +93,7 @@ rocker-roller,custom,Exhaust rocker roller,Valve gear,,off-the-shelf,,,,,,,,rock
 roller-pin,custom,Pin for the exhaust rocker roller,Valve gear,,custom,,,,,,,,roller_pin.part,,,,
 rocker-pin,custom,Rocker pin,Valve gear,,custom,,,,,,,,rocker_pin.part,,,,
 cam-cap,custom,Cam cap and rocker post,Valve gear,,custom,,,,,,,,cam_cap.part,,,,
+cam-cap-screw,custom,Cam cap screw,Valve gear,,off-the-shelf,,,,,,,,cam_cap_screw.part,,,,
 decompressor-shaft,custom,Decompressor shaft,Valve gear,,custom,,,,,,,,decomp_shaft.part,,,,
 decompressor-lift-pin,custom,Decompressor lift pin,Valve gear,,custom,,,,,,,,decomp_lift_pin.part,,,,
 decompressor-weight,custom,Decompressor weight,Valve gear,,custom,,,,,,,,decomp_weight.part,,,,"Release speed calculated in model/checks/decompressor.py, not tested"
@@ -161,11 +165,10 @@ rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-s
 starter-idler-pin-a,custom,Starter double idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=16,,,
 starter-idler-pin-b,custom,Starter idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=5.5,,,
 starter-idler-clip,custom,Starter idler circlip,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,idler_clip.part,,,,
-cover-screws,custom,"Cover, cam cap and clutch spring screws",Cases,,off-the-shelf,,,,,,,,,,,,
+cover-screws,custom,Cover and clutch spring screws,Cases,,off-the-shelf,,,,,,,,,,,,
 seal-set,custom,"Gaskets, O-rings and seals",Cases,,off-the-shelf,,,,,,,,,,,,"Includes the barrel spigot O-rings, the oil pump housing seal, the filter cap and the two gallery joints"
 mount-bolt,custom,Engine mount bolts with nuts,Cases,,xv,,,,,,,,,,2,documented,"Reuse the bike's. Sizes in the reference data, section 6"
 valve-guide,custom,Valve guide,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One per valve
-valve-seat,custom,Valve seat,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One per valve
 selector-forks,custom,"Selector forks, shafts and detent","Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over"
 clutch-spring,custom,Clutch spring,"Clutch, gearbox and final drive",,global-bin,,,,,,,,,,6,assumed,The number follows the clutch chosen
 clutch-release,custom,Clutch release mechanism and hub nut,"Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over. Would change with a clutch from another engine"

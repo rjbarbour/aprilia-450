@@ -5,7 +5,7 @@ Which level of simulation answers which question about the draft engine, what ea
 ## Recommendation
 
 1. **Dyno pull and throttle control in Try it (issue #19): level 1**, a torque-map replay. It is labelled in the scene as illustrated, because the torque map is assumed.
-2. **Load checks in the Model and checks milestone (issues #11, #12 and the stress tests): level 2**, a crank-angle cylinder model run as a script outside the 3D Builds design. It supplies cylinder pressure against crank angle, which level 1 cannot.
+2. **Load checks on the engine models (issues #11, #12, #14, #170 and #178): level 2**, a crank-angle cylinder model run as a script outside the 3D Builds design. It supplies cylinder pressure against crank angle, which level 1 cannot.
 3. **Levels 3 and 4 wait.** Level 3 needs intake and exhaust dimensions that the project does not have. Level 4 is commissioned work and belongs after the option decision (issue #7).
 
 The reason for the split is in the guide's fourth test: two pressure curves with the same mean indicated torque, 35.78 N·m, gave peak big-end reactions of 16.22 kN and 37.92 kN (calculated, synthetic single cylinder). A torque curve can drive a dyno display. It cannot size a rod or a bearing.

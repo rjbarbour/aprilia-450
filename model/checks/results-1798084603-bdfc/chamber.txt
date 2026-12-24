@@ -1,0 +1,6 @@
+front cylinder, spin 409.9, grid 0.50 mm: gas space 21.76 cc
+filled area by height (mm2): 147:1 149:1 151:57 153:57 155:230 157:2431 159:3213 161:2627 163:1802 165:626 167:48 169:0 171:0 173:0 175:0 177:0 179:0 181:0
+touches box side: False top: False bottom: True
+rear cylinder, spin 692.9, grid 0.50 mm: gas space 21.76 cc
+filled area by height (mm2): 147:1 149:1 151:57 153:57 155:230 157:2432 159:3213 161:2627 163:1802 165:626 167:48 169:0 171:0 173:0 175:0 177:0 179:0 181:0
+touches box side: False top: False bottom: True

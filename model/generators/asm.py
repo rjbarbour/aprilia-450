@@ -134,6 +134,8 @@ PAD_AT = camgeom.pad_at()         # the lift pin meets the roller from this dire
 drawn = float(re.search(r'param pad_at: angle = ([\d.]+)', camgeom.read('camshaft')).group(1))
 if drawn != PAD_AT: raise SystemExit('camshaft.part.txt has the roller at %s degrees, and the head and rocker put it at %s: change param pad_at there' % (drawn, PAD_AT))
 INJ = {'front': (20, 1), 'rear': (20, 1)}   # injector boss angle about the bore, and connector side
+def _let(part, name): return re.search(r'let %s = (-?[\d.]+)' % name, open(P + part + '.part.txt').read()).group(1)
+FACE = float(_size('barrel', 'height')) + float(re.search(r'gasket = extrude\(plan, ([\d.]+)\)', open(P + 'head_gasket.part.txt').read()).group(1))     # the head's gasket face above the case deck
 def cylinder(cy):
     hand, ratio, cam_at = CAM[cy]
     s = sub(cy, cy + '_cylinder', cy.capitalize() + ' cylinder',
@@ -146,15 +148,20 @@ def cylinder(cy):
     s.use('oil_ring', 'oil_ring'); s.fix('oil_ring_in', 'barrel.oil_ring_seat', 'oil_ring.base')
     s.use('oil_jet', 'oil_jet'); s.fix('oil_jet_in', 'head.oil_jet_seat', 'oil_jet.seat')
     s.use('oil_plug', 'oil_plug_flush', d=6); s.fix('oil_plug_in', 'head.oil_plug_seat', 'oil_plug.seat'); s.a('  fit oil_plug_thread = threaded(oil_plug, head, pitch: 1)')
+    for k in 'ab': s.use('bridge_plug_' + k, 'oil_plug_flush', d=6); s.fix('bridge_plug_%s_in' % k, 'head.bridge_plug_' + k, 'bridge_plug_%s.seat' % k); s.a('  fit bridge_plug_%s_thread = threaded(bridge_plug_%s, head, pitch: 1)' % (k, k))
     i = 0
     for sx in (44, -44):
         for sy in (40.5, -40.5):
             i += 1
-            s.use('stud_%d' % i, 'stud'); s.fix('stud_%d_in' % i, 'barrel.base', 'stud_%d.base' % i, off='%s, %s, 0' % (sx, sy))
+            # the nut stands on a washer on the head's seat: the seats beside the inlet runner are higher than those on the cam box floor
+            seat = FACE + float(_let('head', 'ex_nut_seat' if sy > 0 else 'in_nut_seat'))
+            s.use('washer_%d' % i, 'head_washer'); s.fix('washer_%d_on' % i, 'barrel.base', 'washer_%d.seat' % i, off='%s, %s, %g' % (sx, sy, seat))
+            s.use('stud_%d' % i, 'stud', nut_at=round(seat + float(_size('head_washer', 'thick')), 3)); s.fix('stud_%d_in' % i, 'barrel.base', 'stud_%d.base' % i, off='%s, %s, 0' % (sx, sy))
     for v in ('in_a', 'in_b'):
         s.use(v + '_bucket', 'bucket')
         s.a('  joint %s_lift = prismatic(head.%s, %s_bucket.base, same_way: true, free: true, limit: -9..1, at: 0)' % (v, v, v))
         s.use(v + '_valve', 'valve'); s.fix(v + '_valve_in', v + '_bucket.base', v + '_valve.base')
+        s.use(v + '_seat', 'valve_seat'); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
         s.use(v + '_retainer', 'retainer'); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
         s.use(v + '_spring', 'valve_spring'); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
     s.use('rocker', 'rocker')
@@ -162,6 +169,7 @@ def cylinder(cy):
     s.use('rocker_roller', 'rocker_roller'); s.fix('rocker_roller_on', 'rocker.pad', 'rocker_roller.axis')
     s.use('roller_pin', 'roller_pin'); s.fix('roller_pin_in', 'rocker.pad', 'roller_pin.axis')
     for v in ('ex_a', 'ex_b'):
+        s.use(v + '_seat', 'valve_seat', head_d=25, od=27, bore=21); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
         s.use(v + '_valve', 'valve', head_d=25, length=77.8)
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
@@ -190,6 +198,8 @@ def cylinder(cy):
     for sd, nm in ((1, 'a'), (-1, 'b')):
         s.use('rocker_pin_' + nm, 'rocker_pin', side=sd); s.fix('rocker_pin_%s_in' % nm, 'head.base', 'rocker_pin_%s.base' % nm)
         s.use('cam_cap_' + nm, 'cam_cap', side=sd); s.fix('cam_cap_%s_on' % nm, 'head.base', 'cam_cap_%s.base' % nm)
+        for end in ('front', 'rear'):
+            s.use('cap_screw_%s_%s' % (nm, end), 'cam_cap_screw'); s.fix('cap_screw_%s_%s_in' % (nm, end), 'cam_cap_%s.screw_%s' % (nm, end), 'cap_screw_%s_%s.seat' % (nm, end))
     s.use('cover', 'valve_cover'); s.fix('cover_on', 'head.base', 'cover.base')
     s.use('plug', 'spark_plug'); s.fix('plug_in', 'head.plug', 'plug.base')
     turn, side = INJ[cy]
@@ -202,6 +212,8 @@ def cylinder(cy):
     s.a('  fit fuel_cap_screw_thread = threaded(fuel_cap_screw, throttle, pitch: 0.8)')
     s.a('  fit plug_thread = threaded(plug, head, pitch: 1)')
     for nm in ('blade_pivot', 'guide_screw_a', 'guide_screw_b'): s.a('  fit %s_thread = threaded(%s, barrel, pitch: 1)' % (nm, nm))
+    for nm in ('a', 'b'):
+        for end in ('front', 'rear'): s.a('  fit cap_screw_%s_%s_thread = threaded(cap_screw_%s_%s, head, pitch: 1)' % (nm, end, nm, end))
     for nm in ('a', 'b'): s.a('  fit tensioner_screw_%s_thread = threaded(tensioner_screw_%s, head, pitch: 1)' % (nm, nm))
     return s
 cylinder('front'); cylinder('rear')
