@@ -182,7 +182,7 @@ Both engines use plain shells on a 35 mm crankpin and 38 mm main journals (docum
 | The same, strongest single cycles | 40.0 kN, 67 MPa | 24.8 kN, 27 MPa | calculated, same |
 | Modified original, 12:1, average cycle, 3,000 rpm | 33.7 kN, 58 MPa over 16.5 mm | not worked out; about 23 kN, 25 MPa for the original at 5,000 rpm | calculated, [`modified`](../tools/modified/results.md) and `cranktrain` |
 | Highest load on the 42 N m curve, strongest cycles, 2,000 rpm | 64 MPa custom, 67 MPa modified | not worked out | calculated, [`tools/loadcases`](../tools/loadcases/results.md) |
-| Least oil film, custom, 3,000 rpm, oil at 7 mPa·s (assumed) | not worked out | 2.0 to 2.2 µm with the half groove now drawn (D-20); 1.0 µm with the full groove drawn before. At the clearance of a warm case, 46 µm on the radius, 1.1 to 1.2 µm | calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075) |
+| Least oil film, custom, 3,000 rpm, oil at 7 mPa·s (assumed for the main bearing; from a heat balance for the rod bearing) | 0.9 µm, and 0.7 µm in the strongest cycles ([`tools/rodfilm`](../tools/rodfilm/results.md)) | 2.0 to 2.2 µm with the half groove now drawn (D-20); 1.0 µm with the full groove drawn before. At the clearance of a warm case, 46 µm on the radius, 1.1 to 1.2 µm | calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075) |
 | Tilt of the housing across the bearing, custom | not worked out | 5.1 µm | calculated, D-20 |
 
 Pressures are load over projected area. The shell's oil groove, feed hole and chamfers reduce that area and are not allowed for. The raised inlet stands for the original's claimed power; at 3,000 rpm the real inlet is unlikely to be helped that much (inferred), and without it the custom rod bearing sees 41 MPa. The film figures predate the crank change of D-16, which moves the loads by about 4% at 3,000 rpm (calculated, same comment). They also assume no tilt and an oil viscosity of 7 mPa·s. At 4.5 mPa·s the half-groove film falls to 1.4 µm (calculated, same comment).
@@ -205,7 +205,29 @@ Basis for either engine:
 3. **A lower limiter does not relieve the rod bearing, and limiting torque at low speed barely does.** Its worst load is full throttle at the lowest speed. On the 42 N m curve its average-cycle load is 53 MPa at 2,000 rpm and still 46 MPa at 5,000 (calculated, custom). The shell has to be strong enough. The reference ride never uses full throttle that low.
 4. **Clearance.** The custom mains are drawn with 50 µm on diameter. The original's grading gives 9 to 32 µm (calculated from sizes reported by an owner, reference data section 10). A tighter bearing usually carries a thicker film at low speed and runs hotter at high speed (recalled). An aluminium case that warms by 100 K (assumed) adds about 21 µm on the radius to the 25 µm drawn, which halves the film at 3,000 rpm to 1.1 to 1.2 µm. At 31 µm warm it is 1.7 to 1.8 µm (calculated, [film at each clearance](../model/checks/results-1798071962-5505/oil_film_warm.txt)). **Proposal:** draw about 10 µm on the radius cold, inside the original's range, and check that it still turns freely in frost.
 5. **Dirt.** Coolant in the oil is the commonest route to bearing failure in the owners' accounts (failure record, failure 1). No figure above allows for it.
-6. **Rod bearing oil film.** It has not been calculated for either engine, although this bearing carries the highest pressure. It has to be calculated on the 42 N m curve before a shell and a clearance are chosen (#13).
+6. **Rod bearing oil film.** It is thinner than wanted in both engines over most of the full-throttle curve (calculated, [`tools/rodfilm`](../tools/rodfilm/results.md), #196). The next part gives the figures and what follows from them.
+
+### Rod bearing oil film
+
+The film wanted is 1.5 µm, because King says that mixed lubrication, with some metal contact, occurs frequently at that thickness or less (documented, same source as the shell table above). The oil is taken to reach the bearing at 120 °C, the temperature proposed in section 7. Its viscosity comes from the data sheet of one 10W-60 oil (documented, in the tool's inputs). The bearing's own friction then warms the oil in the film to between 130 °C and 171 °C at full throttle (calculated).
+
+| Least film, µm | Custom | Modified original |
+|---|---|---|
+| Full throttle, 2,000 rpm, average cycle | 0.6 | 0.6 |
+| The same, strongest cycles | 0.5 | 0.5 |
+| Full throttle, 5,000 rpm, average cycle | 1.5 | 1.2 |
+| Full throttle, 8,000 rpm, the adventure limiter | 1.0 | 0.8 |
+| Full throttle at the sport limiter | 0.9 | 0.6 |
+| Steady 70 mph, both tunings | 1.4 | 1.1 |
+| The same, with oil arriving at 140 °C | 1.1 | 0.9 |
+
+All are calculated. The clearance on the radius when warm is 21 µm in the custom engine and 15 µm in the modified one, the middle of Aprilia's range. Both tunings give the same film at the same speed and torque. On six published cases the method gives films 5% to 16% thinner than the published calculation. The sum takes the bearing as rigid, round, parallel and always full of oil. Tilt and a poor oil supply would make the film thinner. Oil thickens under pressure, which would make the film thicker (recalled).
+
+1. **Compare the figures with the original's.** The same sum gives the unmodified original 0.6 µm at 2,000 rpm and 0.6 µm at 11,500 rpm in the average cycle (calculated). The custom engine's film is therefore about as thin as that of a bearing already in service, but neither engine reaches the 1.5 µm wanted.
+2. **Hours at 70 mph need cool oil.** The custom engine reaches 1.5 µm there if the oil arrives at 115 °C or less (calculated). The modified engine would need about 85 °C, which is lower than such an engine is likely to run (inferred). **Proposal:** size the custom engine's oil cooler to deliver oil at 115 °C or less at a steady 70 mph, and not the 120 °C of section 7.
+3. **The two demands on the shell material conflict.** King prefers aluminium-silicon where the film is often 1.5 µm or less, but rates it at 55 MPa, below the load at low speed. **Proposal:** ask the maker for a shell of the strength in point 1 of the basis above that also tolerates frequent metal contact, and send these film figures with the enquiry.
+4. **A tighter clearance does not solve it.** Between 10 and 30 µm warm, the custom engine's least film at 2,000 rpm changes only from 0.6 to 0.4 µm. A tighter bearing runs much hotter: at the limiter the oil in the film reaches 193 °C at 10 µm, against 151 °C at 20 µm (calculated). **Proposal:** keep the custom engine's clearance as drawn, 25 µm cold, until a shell maker has answered.
+5. **One of the two oil holes in the custom engine's crankpin is badly placed.** The cross drilling comes out 61° either side of the outward end of the throw. At full throttle and 2,000 rpm the film over the trailing hole falls to 0.6 µm, close to the thinnest anywhere on the pin, 0.5 µm. Near the leading hole the film stays at 2.5 µm or more in the cases checked (calculated). **Proposal:** drill the crankpin to the leading side only. The crank's strength and the oil supply have to be checked before the model is changed.
 
 ### Gearbox bearings
 
@@ -399,7 +421,7 @@ The custom engine's materials are as drawn in the model and listed with their pr
 | How the heat splits between coolant, oil and exhaust | Section 8 | Coolant flow and temperatures on the original |
 | Radiator and tank capacity | Whether either engine stays cool | Size and temperatures of the original's |
 | Fatigue strengths of the casting, the crank steel and the titanium, and the effect of nitriding | Every fatigue factor in sections 4 and 9. In nitrided 4340 the crank's factor would be about 1.3 in place of 1.53 (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)) | Figures from the foundry, the steel supplier and the titanium supplier |
-| Oil viscosity and temperature | Bearing films | The oil's data sheet; the original's oil temperature after a steady run |
+| Oil temperature, and the viscosity of the oil that is chosen | Bearing films | The original's oil temperature after a steady run; the chosen oil's data sheet |
 | Positions of the bearings and gears along the gearbox shafts | Gearbox bearing lives and the load in the hardest pull | Measurements from an opened gearbox |
 | The adventure tuning: its ride, life, service interval, limiter, torque limit and 70 mph as the motorway speed | Section 15 | The owner's view; a log of a loaded trip |
 | Shell material and rating | Rod bearing margin | A shell maker's data for the chosen part |
@@ -520,7 +542,7 @@ The modified engine is within 0.2 kW and 7 MPa of these figures. Its gearbox bea
 1. **Engine speed.** The five-speed gearbox has no taller gear for the motorway. 15/42 lowers the engine speed by 12% from the standard 15/48. A 16-tooth front sprocket stays set aside, because of a report that it touches the swingarm (D-15).
 2. **Coolant.** The radiators have to pass about 155 W/K. With the 25% in hand of section 8 that becomes about 195 W/K, a little above the sport tuning's 185. The capacity of the original's radiators is not known.
 3. **Oil.** A cooler has to pass about 35 W/K (26 to 44), with the oil at 110 °C in 30 °C air (both assumed, `tools/budgets`). **Proposal:** size it for 45 W/K at 70 mph, with a thermostat so that the oil still warms up on the lanes.
-4. **Crank bearings.** The load on the rod bearing is about a third of the load at full throttle. No wear life can be given, because the rod bearing's oil film has not been calculated (section 6). Hours of hot, thin oil are the greater concern (inferred).
+4. **Crank bearings.** The load on the rod bearing is about a third of the load at full throttle. Hours of hot, thin oil are the greater concern. With oil arriving at 120 °C the least film is 1.4 µm in the custom engine and 1.1 µm in the modified one, against the 1.5 µm wanted (calculated, section 6). These figures do not give a wear life.
 5. **Pistons.** The mean piston speed is well below the 14.9 and 16.5 m/s that the engines reach at the sport limiters (section 3). No wear life has been calculated for the pistons or rings. Aprilia's 9,000 km on the standard sprockets has the same number of crank turns as 10,300 km at this speed on 15/42.
 6. **Gearbox bearings.** The input shaft's clutch-side bearing is the shortest-lived of the four. The shock factor is harsh for steady running (inferred), so the true life should lie nearer the longer figure. A taller final drive shortens these lives, because the gearbox has to carry more torque at the same speed.
 7. **130 km/h** is too close to the limiter to be used as a steady speed, because the engine runs at 96% of it. In the calculation, the modified engine needs help from inlet tuning to hold it.
