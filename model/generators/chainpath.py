@@ -13,14 +13,13 @@ sys.path.insert(0, str(paths.GENERATORS)); import camgeom
 P = str(paths.PROJECT) + '/'
 
 # ---- choices
-PITCH, LINKS, TEETH = 6.35, 84, (19, 25)
+PITCH, LINKS = 6.35, 84
 HALF = 2.8                         # half the height of a side plate, as the chain is drawn
 GUIDE_R, GUIDE_X, GUIDE_LOW = 330.0, 92.0, 12.0     # tight run: radius of the chain over the guide, where it bows most, and its distance from the centre line there
 BLADE_R, BLADE_X = 200.0, 98.0                      # slack run: radius of the chain over the blade, and the x of the blade's centre with a new chain
 PIVOT_X, PIVOT_IN = 62.5, 7.2                       # blade pivot: x, and distance behind the blade's face
 BLADE_T, BLADE_END = 6.0, 156.0
 GUIDE_BACK, GUIDE_FROM, GUIDE_TO, GUIDE_SCREWS = 27.6, 56.5, 155.0, (64.0, 88.0)
-TIP_R = 4.5                                         # radius of the plunger's tip
 TENS_Z = 52.0                                       # tensioner axis above the head's gasket face
 WEAR = 0.01                                         # chain growth that the tensioner has to take up, as a share of its length (assumed)
 
@@ -31,6 +30,9 @@ def num(src, pat): return float(re.search(pat, src).group(1))
 LAY = np.array([num(case, r'let lay_y = ([-\d.]+)'), num(case, r'let lay_z = ([-\d.]+)')])
 DECK = num(case, r'param deck: length = ([\d.]+)')
 HEAD_Z = num(text('barrel.part.txt'), r'param height: length = ([\d.]+)') + num(text('head_gasket.part.txt'), r'gasket = extrude\(plan, ([\d.]+)\)')   # the head's gasket face above the deck
+TEETH = tuple(int(num(text(part + '.part.txt'), r's = gear\((\d+), module')) for part in ('lay_shaft', 'cam_sprocket'))       # lay shaft's sprocket, camshaft's sprocket
+assert TEETH[0] == int(num(text('lay_sprocket_left.part.txt'), r's = gear\((\d+), module')), 'the two sprockets on the lay shaft differ, so the two camshafts would turn at different speeds'
+TIP_R = num(text('tensioner_plunger.part.txt'), r'\[0, -reach\], \[([\d.]+), -reach\]')       # radius of the plunger's round tip
 AF, AR = (math.radians(num(case, r'let %s = ([\d.]+) deg' % k)) for k in ('af', 'ar'))
 CAM = camgeom.head_geom()['cam'] + [0, HEAD_Z]     # the camshaft in the cylinder's own y, z
 AXES = {1: (np.array([-math.cos(AF), -math.sin(AF)]), np.array([-math.sin(AF), math.cos(AF)])),       # front: its y and z in the engine's y, z
