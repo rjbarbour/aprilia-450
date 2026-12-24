@@ -8,13 +8,13 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 56 | 115 |
-| Bodies counted in the model | no model | 229 |
+| Lines | 56 | 123 |
+| Bodies counted in the model | no model | 269 |
 | Standard XV part | 40 | 7 |
 | Aprilia parts bin | 0 | 0 |
-| Global parts bin | 0 | 25 |
-| Off the shelf | 11 | 45 |
-| Custom | 5 | 38 |
+| Global parts bin | 0 | 26 |
+| Off the shelf | 11 | 51 |
+| Custom | 5 | 39 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
@@ -61,7 +61,8 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cylinder barrel | 2 |  | A356-T6 | cast then heat_treat then machine then coat | Custom |  |  |
 | Cylinder head | 2 |  | A356-T6 | cast then heat_treat then machine | Custom |  |  |
-| Head stud | 8 | Stud M10 x 1.25 x 128, waisted, with flanged nut | 4340 steel | bought | Off the shelf |  |  |
+| Head stud | 8 | Stud M10 x 1.25 x {length}, waisted, with flanged nut | 4340 steel | bought | Off the shelf |  |  |
+| Head stud washer | 8 | Hardened and ground washer, 10.5 x 22 x 3 | 4340 steel | bought | Off the shelf |  |  |
 | Head gasket | 2 | Multi-layer steel head gasket, 76 bore, 0.75 thick | Stainless steel, multi-layer | bought | Custom |  |  |
 | Valve cover | 2 |  | AZ91 magnesium | cast then machine then coat | Custom |  |  |
 
@@ -71,6 +72,8 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Inlet valve | 4 | Poppet valve, head 29.5, stem 5, length 80 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
 | Exhaust valve | 4 | Poppet valve, head 25, stem 5, length 77.8 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
+| Inlet valve seat | 4 | Valve seat ring, 31 x 25 x {tall}, 45 degree seat | Sintered valve seat steel | bought | Off the shelf |  |  |
+| Exhaust valve seat | 4 | Valve seat ring, 27 x 21 x {tall}, 45 degree seat | Sintered valve seat steel | bought | Off the shelf |  |  |
 | Valve spring | 4 | Valve spring, 3 mm VDSiCrV wire, 17 mean diameter, 3.75 working coils, 28 installed height | Chrome-silicon-vanadium spring steel | bought | Global parts bin |  | Else custom |
 | Valve spring | 4 | Valve spring, 3.3 mm VDSiCrV wire, 18.5 mean diameter, 3.5 working coils, 28 installed height | Chrome-silicon-vanadium spring steel | bought | Global parts bin |  | Else custom |
 | Spring retainer and collets | 8 | Valve spring retainer with collets for a 5 mm stem | Titanium 6Al-4V | bought | Global parts bin |  |  |
@@ -79,6 +82,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Exhaust rocker | 2 |  | 8620 steel | cast then machine then heat_treat | Custom |  |  |
 | Rocker pin | 4 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Cam cap and rocker post | 4 |  | 6061-T6 | machine | Custom |  |  |
+| Cam cap screw | 8 | Socket head cap screw M6 x 35, 8.8 | Steel | bought | Off the shelf |  |  |
 | Decompressor shaft | 2 |  | Case-hardened steel | machine then heat_treat then grind | Custom |  |  |
 | Decompressor lift pin | 2 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Decompressor weight | 2 |  | Steel | machine | Custom |  | Release speed calculated in model/checks/decompressor.py, not tested |
@@ -123,7 +127,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Oil jet to the cylinder head | 2 | Screw-in jet M5 x 0.8, 1.1 mm hole, 7 long, with a screwdriver slot | Brass | bought | Off the shelf |  | M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen |
 | O-ring, head oil riser | 2 | O-ring 4 x 1.5 mm, FKM 75 | FKM rubber | bought | Off the shelf |  |  |
 | Oilway plug | 1 | Tapered screw plug M10 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
-| Oilway plug | 2 | Tapered screw plug M6 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
+| Oilway plug | 6 | Tapered screw plug M6 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
 | Oilway plug | 1 | Tapered screw plug M8 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
 | Water pump housing | 1 |  | A380 aluminium | cast then machine | Custom |  |  |
 | Water pump gear and shaft | 1 |  | Stainless steel | machine | Custom |  |  |
@@ -134,6 +138,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primary pinion | 1 | Primary pinion, 22 teeth, from the same engine as the clutch | 8620 steel | bought | Global parts bin |  | With the clutch, else custom |
 | Clutch basket with primary gear | 1 | Complete wet clutch from one production engine, donor not chosen: basket with 56-tooth primary gear, hub, plates, pressure plate and springs | A380 aluminium | bought | Global parts bin |  | Complete clutch from one engine. Leads, not chosen: docs/reference/donor-parts.md, section 5 |
+| Clutch basket bearing and thrust washer | 1 |  | Bearing steel | bought | Global parts bin |  | As the basket. Drawn as one plain sleeve that stands for a needle bearing |
 | Clutch hub | 1 |  | 7075-T6 | bought | Global parts bin |  | As the basket |
 | Clutch plates | 1 |  | Steel and friction plates | bought | Global parts bin |  | As the basket |
 | Clutch pressure plate | 1 |  | 7075-T6 | bought | Global parts bin |  | As the basket |
@@ -153,14 +158,17 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Throttle body | 2 | Throttle body, 38 mm, with butterfly, cable lever and position sensor | A380 aluminium | bought | Global parts bin |  |  |
-| Inlet sleeve | 2 |  | Nitrile rubber | mold | Custom |  | Only the part in the gap is drawn; spigots and clips and the rubber grade are not chosen |
+| Throttle body | 2 | Throttle body, 38 mm, with two-screw flange, butterfly, cable lever and position sensor | A380 aluminium | bought | Global parts bin |  |  |
+| Inlet spacer | 2 |  | Phenolic-cotton laminate | machine | Custom |  | 4 mm of cotton-phenolic laminate (assumed), to slow heat passing from the head to the throttle body |
+| Inlet O-ring, 42 x 2 | 4 | O-ring 42 x 2 mm, FKM 75, fuel resistant | FKM rubber | bought | Off the shelf |  | Fluorocarbon rubber for petrol (assumed). One each side of each spacer |
+| Throttle body screw, M6 x 25 | 4 | Socket head cap screw M6 x 25, class 8.8, zinc plated | Steel | bought | Off the shelf |  | Two for each throttle body |
 | Fuel injector | 2 | Fuel injector, compact top-feed pattern, 14 mm O-rings, with connector | Steel and plastic | bought | Off the shelf |  | Lead, not chosen: Bosch EV14; the maker publishes a model. See docs/reference/donor-parts.md, section 6 |
 | Injector fuel cap | 2 | Fuel rail cap for one top-feed injector, 14 mm bore, 8 mm hose tail, one M5 fixing | 6061-T6 | turn then mill then coat | Custom |  |  |
 | Fuel cap screw | 2 | Socket head cap screw M5 x 14, class 8.8, with a spring washer | Steel | bought | Off the shelf |  |  |
 | Spark plug | 2 | NGK CR8EB | Steel | bought | Off the shelf | NGK CR8EB |  |
 | Alternator rotor | 1 | Permanent-magnet flywheel rotor, 350 W class, taper bore | Steel with magnets | bought | Global parts bin |  |  |
 | Alternator stator | 1 | Stator, 12 V 350 W | Copper and iron | bought | Global parts bin |  |  |
+| Stator screw, M5 x 25 | 3 | Socket head cap screw M5 x 25, class 8.8 | Steel | bought | Off the shelf |  | The number and circle of the screws are assumed; they follow the alternator chosen |
 | Starter motor | 1 | Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion | Starter motor | bought | Global parts bin |  | Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5 |
 | Starter gear with one-way clutch | 1 | Starter driven gear, 53 teeth, module 1.5, with a 38.09 mm hub for a sprag clutch and a 30 mm bore for needles | 8620 steel | bought | Global parts bin |  | Complete starter drive from one engine |
 | Starter double idler | 1 | Starter double idler, 60 teeth module 1 with 11 teeth module 1.5 | Steel | bought | Global parts bin |  | Complete starter drive from one engine |
@@ -179,14 +187,14 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Group | Qty | Quantity is | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| Cover, cam cap and clutch spring screws | Cases | ? |  | Off the shelf |  |  |
+| Cover and clutch spring screws | Cases | ? |  | Off the shelf |  |  |
 | Gaskets, O-rings and seals | Cases | ? |  | Off the shelf |  | Includes the barrel spigot O-rings, the oil pump housing seal, the filter cap and the two gallery joints |
 | Engine mount bolts with nuts | Cases | 2 | documented | Standard XV part |  | Reuse the bike's. Sizes in the reference data, section 6 |
 | Valve guide | Valve gear | 8 | assumed | Off the shelf |  | One per valve |
-| Valve seat | Valve gear | 8 | assumed | Off the shelf |  | One per valve |
 | Selector forks, shafts and detent | Clutch, gearbox and final drive | 1 | assumed | Standard XV part |  | One set, carried over |
 | Clutch spring | Clutch, gearbox and final drive | 6 | assumed | Global parts bin |  | The number follows the clutch chosen |
 | Clutch release mechanism and hub nut | Clutch, gearbox and final drive | 1 | assumed | Standard XV part |  | One set, carried over. Would change with a clutch from another engine |
+| Exhaust pipe flange, seal ring and screws | Fuel, ignition and electrical | 2 | assumed | Custom |  | One set for each head; not drawn. The heads have the original's socket and two threads (measured on the scan; M6 assumed) |
 | Inlet rubber | Fuel, ignition and electrical | 2 | assumed | Off the shelf |  |  |
 | Fuel hose, pump and pressure regulator | Fuel, ignition and electrical | 1 | assumed | Off the shelf |  | One set |
 | Engine control unit | Fuel, ignition and electrical | 1 | assumed | Off the shelf |  | Must hold a rev limit |
@@ -297,8 +305,8 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | --- | --- | --- |
 | Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Stator screw M5; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
-| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Crankcase breather reed valve; Crankcase breather reed valve screw; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Oil seal, 25 x 40 x 7; Selector shaft oil seal, 15 x 21 x 3; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
-| Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |
+| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Head stud washer; Inlet valve; Exhaust valve; Inlet valve seat; Exhaust valve seat; Valve spring; Spring retainer and collets; Bucket tappet; Cam cap screw; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Crankcase breather reed valve; Crankcase breather reed valve screw; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch basket bearing and thrust washer; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Oil seal, 25 x 40 x 7; Selector shaft oil seal, 15 x 21 x 3; Retaining plate screw; Front sprocket; Throttle body; Inlet O-ring, 42 x 2; Throttle body screw, M6 x 25; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Stator screw, M5 x 25; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Cover and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
+| Custom engine | Quantity not known | Cover and clutch spring screws; Gaskets, O-rings and seals |
 | Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
 | Custom engine | Model says made, source says bought | Piston |
 | Custom engine | Model says bought, source says custom | Head gasket |
