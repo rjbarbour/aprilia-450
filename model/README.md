@@ -380,6 +380,29 @@ The contact check found a fifth: the two hoses touched where they cross in front
 4. The tank's oil hoses need a new route in the mock-up, about 10 mm further out.
 5. The core's weight, 889 g, comes from its drawn shape, not from the maker.
 
+## Barrel jacket (issue #182)
+
+The barrel's jacket was 5.5 mm wide and its bore wall 4.5 mm thick. The jacket is now 3.5 mm wide and the wall 6.5 mm. The outside of the barrel has not changed. Decision D-32 gives the reasons. [`barreljacket.py`](checks/barreljacket.py) makes the sums, and all its results below are calculated.
+
+| Quantity | Before | Now |
+|---|---|---|
+| Movement of the wall's free top edge, gas 8 / 15 mm down the bore | 45 / 56 µm | 30 / 39 µm |
+| Most stress in the bore wall, the same two cases | 77 / 96 MPa | 49 / 66 MPa |
+| Fatigue factor, target 1.5 (assumed) | 1.11 / 0.89 | 1.74 / 1.29 |
+
+The gas pressure is 9.2 MPa (assumed). It has fallen a good deal by the time the piston uncovers 15 mm of the bore, so the second case is harsher than the engine is expected to be (not calculated).
+
+| Coolant in one barrel | 70 mph | Rev limiter, full throttle |
+|---|---|---|
+| Bore wall above the coolant's temperature | 45 K (73 before) | 72 K (118 before) |
+| Pressure lost in the jacket | 0.43 kPa | 0.66 kPa |
+
+These rest on 40% of the cylinder's heat going to the barrel (assumed). Two other places cost more pressure than the jacket at 70 mph: the gasket's two metering slots, 2.0 kPa, and the barrel's 11 mm inlet, 5.1 kPa.
+
+**Gasket.** Its five round holes, 7.5 mm across, would have hung over the bore wall. Two curved slots as wide as the jacket replace them. `headwater.py` finds that the coolant still reaches the head's outlet and stays out of the bore, the cam chain tunnel, the cam box and the outside.
+
+**Not settled.** A foundry has to confirm that it can cast a 3.5 mm gap. The stress sum takes a plain ring in solid bricks. It leaves out the head's clamp and grip, the stud columns and the chain tunnel.
+
 ## Lighter small parts (issue #167)
 
 Draft choices by Claude. Nothing here has been built or tested. Together these changes take 0.40 kg off the engine as drawn. The sizes are set in the part files. The stresses are calculated by hand formulae in [`checks/light_parts.py`](checks/light_parts.py) from assumed loads, and its record is [`light_parts.txt`](checks/results-1798083675-4022/light_parts.txt). The masses are measured on the model.

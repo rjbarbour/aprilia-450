@@ -245,3 +245,15 @@ The owner requires oil cooling on this engine (2026-12-24). The type, size and p
 **Interface.** No frame mount, output shaft or port face changes. The tank's oil hoses would have to run about 10 mm further out than they are sketched in the bike mock-up.
 
 Reversal: a measured air speed behind the front wheel well under 5 m/s; an oil temperature on a running engine that shows the cooler is too small or not needed; no thermostat valve that fits, which would send the design back to a block in the hoses; or a frame scan that offers a safer place.
+
+## D-32 Narrower coolant jacket and thicker bore wall in the custom engine's barrels (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #182. Nothing has been built. The figures are calculated by [`barreljacket.py`](../model/checks/barreljacket.py) and set out in [`model/README.md`](../model/README.md#barrel-jacket-issue-182).
+
+- **A 3.5 mm jacket in place of 5.5 mm.** The coolant moves faster in the narrower gap, so the bore wall runs closer to the coolant's temperature.
+- **A 6.5 mm bore wall in place of 4.5 mm.** The 2 mm taken from the jacket goes to the wall, so the barrel's outside stays the same. The top of the wall still stands free, as in many open-deck barrels (recalled), and is calculated to move and strain less.
+- **No ties between the bore wall and the outer wall.** Eight ties would lower the movement, but not the stress in the bore wall. The bore wall runs hotter than the outer wall, and with ties that alone would put about 94 MPa into the ties and 123 MPa into the outer wall at a difference of 50 K (assumed).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stress that shows the free top edge moving enough to hurt the gasket.
