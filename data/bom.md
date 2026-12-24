@@ -120,7 +120,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Oil hose union | 1 | Straight hose union M18 x 1.5, 12 mm bore, neck 26, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
 | Crankcase breather reed valve | 1 | Reed valve, one petal, 12 mm port, on a 2 mm plate | Aluminium | bought | Off the shelf |  | One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out |
 | Crankcase breather reed valve screw | 2 | Low head screw M4 x 8, with thread-locker | Steel | bought | Off the shelf |  |  |
-| Oil jet to the cylinder head | 2 | Screw-in jet M5 x 0.8, 1.2 mm hole, 7 long, with a screwdriver slot | Brass | bought | Off the shelf |  | M5 x 0.8 with a 1.2 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen |
+| Oil jet to the cylinder head | 2 | Screw-in jet M5 x 0.8, 1.1 mm hole, 7 long, with a screwdriver slot | Brass | bought | Off the shelf |  | M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen |
 | O-ring, head oil riser | 2 | O-ring 4 x 1.5 mm, FKM 75 | FKM rubber | bought | Off the shelf |  |  |
 | Oilway plug | 1 | Tapered screw plug M10 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
 | Oilway plug | 2 | Tapered screw plug M6 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |

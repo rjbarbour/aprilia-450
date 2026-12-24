@@ -159,4 +159,4 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 **Interface.** No frame mount, output shaft or port face moves. The tank feed hose becomes 12 mm in bore.
 
-Reversal: a bearing wall that fails its target with the new drillings; a gasket maker who cannot seal the oil hole; a flow test that shows too little oil at the camshafts or too little pressure left at the main bearings; or a scavenge pump that cannot empty the chests. The 3D Builds version to go back to is `1798080941-3543`; the change was saved in `@V@`.
+Reversal: a bearing wall that fails its target with the new drillings; a gasket maker who cannot seal the oil hole; a flow test that shows too little oil at the camshafts or too little pressure left at the main bearings; or a scavenge pump that cannot empty the chests. The 3D Builds version to go back to is `1798080941-3543`; the change was saved in `1798081553-3c7a`.
