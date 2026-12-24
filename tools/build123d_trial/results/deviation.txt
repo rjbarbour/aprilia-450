@@ -1,0 +1,32 @@
+python deviation.py <3D Builds STEP> <build123d STEP> 3, run on 2026-12-24
+first against second: 356471 points, 3376 more than 0.01 mm away, on 11 faces
+  up to 0.870 mm, 3297 points, all within x 33.3..37.0 y -61.0..60.9 z -60.5..60.7
+  up to 0.798 mm, 8 points, all within x 35.0..36.8 y 50.4..51.6 z 29.3..31.6
+  up to 0.798 mm, 8 points, all within x 35.0..36.8 y -5.7..-4.5 z 58.0..60.3
+  up to 0.536 mm, 6 points, all within x 34.0..35.0 y -4.0..51.6 z 32.3..60.7
+  up to 0.536 mm, 35 points, all within x 35.0..35.0 y -14.0..30.0 z -60.6..-52.5
+  up to 0.536 mm, 3 points, all within x 34.0..35.0 y 30.0..30.0 z -53.0..-52.5
+  up to 0.536 mm, 3 points, all within x 34.0..35.0 y -14.0..-14.0 z -59.2..-58.8
+  up to 0.536 mm, 5 points, all within x 35.0..35.0 y 50.9..51.6 z 31.6..32.7
+  up to 0.536 mm, 5 points, all within x 35.0..35.0 y -4.5..-3.3 z 60.3..60.4
+  up to 0.201 mm, 3 points, all within x 36.8..36.9 y 50.0..50.4 z 28.7..29.3
+  up to 0.201 mm, 3 points, all within x 36.8..36.9 y -6.0..-5.7 z 57.3..58.0
+second against first: 360612 points, 6400 more than 0.01 mm away, on 18 faces
+  up to 3.000 mm, 14 points, all within x 36.0..41.1 y -56.3..-53.4 z -64.5..-61.4
+  up to 3.000 mm, 9 points, all within x 36.0..41.9 y -57.5..-53.4 z -65.7..-61.4
+  up to 2.231 mm, 22 points, all within x 36.5..40.2 y -57.8..-53.6 z -66.0..-61.6
+  up to 0.879 mm, 4 points, all within x 40.5..41.6 y -55.3..-53.4 z -65.6..-64.5
+  up to 0.872 mm, 3033 points, all within x 35.1..37.0 y -41.3..61.0 z -61.0..29.6
+  up to 0.872 mm, 9 points, all within x 35.0..37.0 y -41.3..-39.4 z -44.9..-43.2
+  up to 0.872 mm, 2690 points, all within x 35.1..37.0 y -61.0..-6.5 z -35.9..60.6
+  up to 0.872 mm, 9 points, all within x 35.0..37.0 y -49.3..-47.4 z -35.9..-34.3
+  up to 0.518 mm, 250 points, all within x 37.0..37.0 y -59.1..59.1 z -59.1..58.5
+  up to 0.518 mm, 331 points, all within x 33.5..35.1 y -61.0..61.0 z -61.0..60.6
+  up to 0.472 mm, 9 points, all within x 35.0..35.0 y -49.3..-41.3 z -44.9..-35.9
+  up to 0.143 mm, 5 points, all within x 37.0..37.0 y -24.3..-18.7 z 52.8..55.0
+  up to 0.143 mm, 2 points, all within x 37.0..37.0 y -24.3..-24.3 z 52.8..52.8
+  up to 0.143 mm, 2 points, all within x 37.0..37.0 y -18.7..-18.7 z 55.0..55.0
+  up to 0.142 mm, 2 points, all within x 37.0..37.0 y 57.0..57.0 z -11.3..-11.3
+  up to 0.142 mm, 5 points, all within x 37.0..37.0 y 57.0..57.8 z -11.3..-5.3
+  up to 0.142 mm, 2 points, all within x 37.0..37.0 y 57.8..57.8 z -5.3..-5.3
+  up to 0.112 mm, 2 points, all within x 37.0..37.0 y -56.1..-55.3 z -17.1..-14.3
