@@ -86,6 +86,51 @@ Oil account at 70 mph on the standard final drive. No oil cooler is drawn.
 
 Oil flow to carry the heat for a rise of 20 K: 8 l/min at 70 mph and 12 l/min at 9,000 rpm. A cooler for the middle figure must pass 42 W/K to the air.
 
+## Oil flow
+
+What the bearings and jets would take from the pump, with the oil hot. Litres a minute.
+
+| Where it goes | Idle, 1,900 rpm, 150 kPa | Middle, 5,000 rpm, 300 kPa | 70 mph, 7,629 rpm, 400 kPa | Rev limit, 9,000 rpm, 400 kPa |
+|---|---|---|---|---|
+| Two main bearings, groove in the upper half | 1.2 | 2.7 | 3.7 | 3.9 |
+| Two rod bearings | 0.2 | 0.4 | 0.6 | 0.7 |
+| Four camshaft journals | 0.3 | 0.7 | 0.9 | 0.9 |
+| Two head jets (not drawn) | 0.7 | 1.1 | 1.2 | 1.2 |
+| Two piston jets (not drawn) | 0.0 | 2.4 | 2.8 | 2.8 |
+| **Sum** | **2.5** | **7.2** | **9.1** | **9.5** |
+| Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.4 |
+
+The piston jets are taken to have a sprung ball that shuts them below 200 kPa, so they take nothing at idle.
+
+At the rev limit the sum is 11.4 l/min with thin oil (4.5 mPa s) and 8.4 with thick (10). With the groove all round, as first drawn, the main bearings would take 4.0 l/min instead of 3.9.
+
+**The main bearing clearance nearly doubles as the engine warms**, from 25 µm as drawn to about 46 µm on the radius, because the aluminium case grows more than the steel crank. That takes their oil from 1.2 to 3.9 l/min. The same growth loosens the shells in the case.
+
+If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 26 K on its way through instead of 20.
+
+Pump that covers both the heat and the bearings at every speed above:
+
+| Item | Idle | Middle | 70 mph | Rev limit |
+|---|---|---|---|---|
+| Feed pump delivery, l/min | 2.7 | 7.2 | 10.9 | 12.9 |
+| Taken by the bearings and jets | 2.5 | 7.2 | 9.1 | 9.5 |
+| Left to go over the relief valve or through a cooler | 0.3 | 0.0 | 1.8 | 3.4 |
+
+Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.3 cm³. The pump is drawn as a plain block, so neither is drawn.
+
+Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the two suction passages:
+
+| Passage | Bore, mm | Flow with any air, l/min | Speed, m/s | Loss hot, kPa | Loss at idle speed with the oil near 0 °C, kPa |
+|---|---|---|---|---|---|
+| Tank feed drilling to the pump (suction) | 7 | 13 | 5.6 | 26 | 104 |
+| Well to the scavenge pump (suction) | 9 | 32 | 8.4 | 20 | 19 |
+| Pump to filter (pressure) | 6 | 13 | 7.6 |  |  |
+| Clean gallery (pressure) | 8 | 13 | 4.3 |  |  |
+
+Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.
+
+The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm. Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.
+
 ## Fuel
 
 At 9,000 rpm and full throttle with the raised inlet each injector has to pass 85 g/min. Open for at most 80% of the time, it must be rated at **107 g/min or more** (143 cm³/min). The pump has to deliver 14 l/h.
