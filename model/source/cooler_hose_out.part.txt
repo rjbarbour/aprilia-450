@@ -1,0 +1,11 @@
+partdown 2
+part "Oil hose, cooler to filter" {
+  // why: from the cooler's right port, down outside the bracket and across below it to the union on the filter tower
+  // rough: a route, not a made hose. The bend radius, 30 mm, is about what a convoluted PTFE hose of this bore allows (recalled); the hose's ends are plain, with no ferrules
+  material "PTFE hose with steel braid" (density: 0.0021 g/mm3)
+  color "#5b5f66"
+  bought
+  designation "Oil hose, 11 mm bore, PTFE with steel braid, for 1 MPa and 150 C, made to length"
+  route = tube(along: [[-105.00, -172.27, -6.39], [-105.00, -129.37, -22.99], [-97.00, -104.00, -52.00], [-50.04, -92.93, -52.36], [-13.26, -85.97, -58.91]], d: 17, bend: 30, wall: 3)
+  frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

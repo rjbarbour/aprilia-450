@@ -48,8 +48,13 @@ part "Crankcase, right half" {
   lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 4)
   lug_corner_rear = fillet(edges(near: [-73, 9.4, 125.5]), 4)
   // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
-  pressure_boss = tube(along: [[-54, -54.83, -62.99], [-54, -71.50, -66.33]], d: 18)
+  pressure_boss = tube(along: [[-54, -54.83, -62.99], [-54, -73.46, -66.72]], d: 18)
   main_feed_boss = tube(along: [[-43, -62.0, -55.31], [-43, -72.15, -64.36]], d: 13)
+  // why: four bosses on the front face carry the oil cooler's bracket. They stand 9 mm out, so that their threads end in the wall and do not reach the pockets or the clutch chest behind it
+  cooler_boss_1 = tube(along: [[-46, -113.72, 10.89], [-46, -123.60, 4.09]], d: 14)
+  cooler_boss_2 = tube(along: [[-62, -95.58, -15.46], [-62, -105.46, -22.26]], d: 14)
+  cooler_boss_3 = tube(along: [[-88, -113.72, 10.89], [-88, -123.60, 4.09]], d: 14)
+  cooler_boss_4 = tube(along: [[-88, -95.58, -15.46], [-88, -105.46, -22.26]], d: 14)
 
   frame front_deck = place(origin: [-10.2, -deck * sin(af), deck * cos(af)], z: [0, -sin(af), cos(af)], x: [-1, 0, 0])
   frame rear_deck = place(origin: [10.2, deck * sin(ar), deck * cos(ar)], z: [0, sin(ar), cos(ar)], x: [1, 0, 0])
@@ -255,12 +260,22 @@ part "Crankcase, right half" {
   // rough: the 4 mm drilling is about 155 mm long and needs a gun drill
   gallery_end = cut(along: [[-46, -62.0, -55.31], [-53.5, -62.0, -55.31]], d: 5)
   front_head_feed = cut(along: [[-51.50, -62.00, -55.31], [-62.34, -68.20, 101.19]], d: 4)
+  // The boss for the cooler's oil stands close in front of the right main feed's plug, so a clearance is cut through it for the drill, the plug and its key. The plug is M6, not M8, so that this clearance stays outside the union's sealing washer
+  main_plug_room = cut(along: [[-43, -72.15, -64.36], [-43, -86.70, -77.35]], d: 6.5)
   frame main_plug_seat = place(origin: [-43, -72.15, -64.36], z: [0, -0.74622, -0.66570], x: [1, 0, 0])
-  main_plug_tap = hole(main_plug_seat, at: [0, 0], thread: "M8x1", depth: 7.5, thread_depth: 7)
-  // why: this drilling can only be made from the front face, so it is drawn right through a boss there and closed by a screwed plug with a seal. The plug is a flush taper plug, so that it stands clear of the right main feed's plug beside it. It is meant to keep the drilling shut with sealant on its thread; a plug that backs out would empty the pump's delivery onto the road (assumed, not tested)
-  pressure = cut(along: [[-54, 30, -46], [-54, -72.48, -66.52]], d: 6)
-  frame pressure_plug_seat = place(origin: [-54, -71.50, -66.33], z: [0, -0.98053, -0.19638], x: [1, 0, 0])
-  pressure_tap = hole(pressure_plug_seat, at: [0, 0], thread: "M10x1", depth: 9, thread_depth: 8)
+  main_plug_tap = hole(main_plug_seat, at: [0, 0], thread: "M6", depth: 7.5, thread_depth: 7)
+  // why: this drilling can only be made from the front face, so it is drawn right through a boss there. Its mouth used to be closed by a plug; it now takes the union for the oil cooler, after the relief valve
+  pressure = cut(along: [[-54, 30, -46], [-54, -74.44, -66.92]], d: 6)
+  frame cooler_feed_seat = place(origin: [-54, -73.46, -66.72], z: [0, -0.98053, -0.19638], x: [0, -0.19638, 0.98053])
+  pressure_tap = hole(cooler_feed_seat, at: [0, 0], thread: "M12x1.5", depth: 12, thread_depth: 11)
+  frame cooler_tap_1 = place(origin: [-46, -123.60, 4.09], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  cooler_thread_1 = hole(cooler_tap_1, at: [0, 0], thread: "M6", depth: 12, thread_depth: 11)
+  frame cooler_tap_2 = place(origin: [-62, -105.46, -22.26], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  cooler_thread_2 = hole(cooler_tap_2, at: [0, 0], thread: "M6", depth: 12, thread_depth: 11)
+  frame cooler_tap_3 = place(origin: [-88, -123.60, 4.09], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  cooler_thread_3 = hole(cooler_tap_3, at: [0, 0], thread: "M6", depth: 12, thread_depth: 11)
+  frame cooler_tap_4 = place(origin: [-88, -105.46, -22.26], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  cooler_thread_4 = hole(cooler_tap_4, at: [0, 0], thread: "M6", depth: 12, thread_depth: 11)
   // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and spills into the chest when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
   // rough: the opening pressure, 500 kPa, is assumed; the valve is a bought cartridge and its seat in the case is drawn as a plain tapped hole
   frame relief_seat = place(origin: [-65, -19.03, -55.82], z: [-1, 0, 0], x: [0, 1, 0])
