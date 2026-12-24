@@ -1,22 +1,21 @@
 partdown 2
 part "Exhaust rocker" {
-  material "8620 steel" (density: 0.00785 g/mm3)
+  material "8620 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 650 MPa)
   color "#6f757d"
   made by cast then machine then heat_treat as "Investment casting"
   // why: one camshaft works the inlet buckets directly; this forked rocker carries its lift across to both exhaust valves
   // Drawn in the head's own axes
   sketch arm_plan on yz(10.5) {
-    arm = circle(r: 9.5, center: [2, 111]) + slot(from: [2, 111], to: [33.5, 88], width: 11) + circle(r: 5, center: [36.9, 85.5]) + slot(from: [2, 111], to: [-15, 113], width: 9)
+    arm = circle(r: 9.5, center: [2, 111]) + slot(from: [2, 111], to: [33.5, 88], width: 11) + circle(r: 5, center: [36.9, 85.5]) + slot(from: [2, 111], to: [-15, 113.5], width: 11)
   }
   arm_a = extrude(arm_plan, 11)
   arm_b = mirror(arm_a, across: yz)
-  sketch bridge_plan on xy(108.5) { bridge = rect(43, 5.5, center: [0, -15.25]) }
-  bridge = extrude(bridge_plan, 9)
-  // why: a roller in the end of the arm rolls on the exhaust lobe. The solid pad slid on it, and the lobe is only 6 mm wide between the inlet buckets
-  // why: the roller is 1 mm larger in radius than the pad was. The exhaust lobe's base circle is 12.4 mm, not 14, so that the roller still clears the sloped valve cover at full lift
-  sketch spar_plan on yz(-7) { spar = slot(from: [-14, 117.3], to: [-42.23, 118.04], width: 7) + circle(r: 5, center: [-42.23, 118.04]) }
-  spar = extrude(spar_plan, 14)
-  sketch fork_plan on yz(3.8) { fork = circle(r: 8, center: [-42.23, 118.04]) + rect(20, 30, center: [-52.23, 118.04]) }
+  // why: the arm that reaches the lobe was 5 mm deep and its calculated fatigue factor was 0.5. It now joins both side arms across its whole width, is 12 mm deep, and ends in two cheeks that the lobe passes between. The corners in the outline keep the stress down. The yield strength above, for the core of the hardened casting, is assumed
+  sketch spar_plan on yz(-21.5) { spar = polygon([[-11.8, 106.3], [-20, 106.3], [-28, 107.8], [-41, 111.8], [-42.2, 124], [-30, 121.8], [-11.8, 119.2]], corner: 2) + circle(r: 6, center: [-42.23, 118.04]) }
+  spar = extrude(spar_plan, 43)
+  sketch side_plan on xy(130) { sides = polygon([[8.5, -60], [8.5, -23], [11.5, -19.5], [30, -19.5], [30, -60]], corner: [0, 3, 3, 0, 0]) + polygon([[-8.5, -60], [-8.5, -23], [-11.5, -19.5], [-30, -19.5], [-30, -60]], corner: [0, 3, 3, 0, 0]) }
+  sides = cut(side_plan, depth: 40)
+  sketch fork_plan on yz(3.8) { fork = circle(r: 8, center: [-42.23, 118.04]) + rect(20, 30, center: [-52.23, 118.04]) + circle(r: 21.2, center: [-42.24, 98.64]) }
   fork = cut(fork_plan, depth: 7.6)
   roller_bore = cut(along: [[-10, -42.23, 118.04], [10, -42.23, 118.04]], d: 6)
   pin_bore = cut(along: [[-23, 2, 111], [23, 2, 111]], d: 12.02)

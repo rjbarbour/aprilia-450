@@ -103,25 +103,31 @@ def rocker_inertia():
             a, b, c, d, w = map(float, (a, b, c, d, w))
             t = np.clip(((y - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2), 0, 1)
             inside |= np.hypot(y - a - t * (c - a), z - b - t * (d - b)) < w / 2
+        for corners in re.findall(r"polygon\(\[(\[.*?\])\]", line):                # its rounded corners are taken as sharp
+            points = [tuple(map(float, q)) for q in re.findall(num, corners)]
+            crossings = np.zeros_like(y, int)
+            for (a, b), (c, d) in zip(points, points[1:] + points[:1]):
+                if b != d:
+                    crossings += (z >= min(b, d)) & (z < max(b, d)) & (y < a + (z - b) * (c - a) / (d - b))
+            inside |= crossings % 2 == 1
+        for wide, tall, a, b in re.findall(rf"rect\(([\d.]+), ([\d.]+), center: {num}\)", line):
+            inside |= (np.abs(y - float(a)) < float(wide) / 2) & (np.abs(z - float(b)) < float(tall) / 2)
         return inside
 
     arm = shape(find(r"\{ ?\n?\s*(arm = .*)", "rocker").group(1))
-    spar = shape(find(r"(spar = slot.*)", "rocker").group(1))
-    r, a, b = map(float, find(rf"fork = circle\(r: ([\d.]+), center: {num}\)", "rocker").groups())
-    wide_x, wide_y, a2, b2 = map(float, find(rf"rect\(([\d.]+), ([\d.]+), center: {num}\) \}}\n  fork = cut", "rocker").groups())
-    slot = (np.hypot(y - a, z - b) < r) | ((np.abs(y - a2) < wide_x / 2) & (np.abs(z - b2) < wide_y / 2))
+    spar = shape(find(r"(spar = polygon.*)", "rocker").group(1))
+    slot = shape(find(r"(fork = circle.*)", "rocker").group(1))
+    # the spar's sides are cut away in plan, from its full width at the side arms to the fork: half its width at each y
+    sides = [tuple(map(float, q)) for q in re.findall(num, find(r"sides = polygon\(\[(.*?\])\]", "rocker").group(1))]
+    half = np.interp(y, [q[1] for q in sides if q[0] < 30], [q[0] for q in sides if q[0] < 30], right=np.inf)
     slot_width = float(find(r"fork = cut\(fork_plan, depth: ([\d.]+)\)", "rocker").group(1))
     pin_r = float(find(r"roller_bore = cut\(.*d: ([\d.]+)\)", "rocker").group(1)) / 2
     pad = geom["pad"]
     bore = float(find(r"pin_bore = .*d: ([\d.]+)\)", "rocker").group(1)) / 2
     arm &= np.hypot(y - pivot[0], z - pivot[1]) > bore
-    b = find(r"on xy\(([\d.]+)\) \{ bridge = rect\(([\d.]+), ([\d.]+), center: \[0, (-?[\d.]+)\]\)", "rocker")
-    z0, wide, deep, mid = map(float, b.groups())
-    tall = float(find(r"bridge = extrude\(bridge_plan, ([\d.]+)\)", "rocker").group(1))
-    bridge = (np.abs(y - mid) < deep / 2) & (z > z0) & (z < z0 + tall)
     thick = float(find(r"arm_a = extrude\(arm_plan, ([\d.]+)\)", "rocker").group(1))
     spar_width = float(find(r"spar = extrude\(spar_plan, ([\d.]+)\)", "rocker").group(1))
-    width = np.maximum(np.maximum(2 * thick * arm, (spar_width - slot_width * slot) * spar), wide * bridge)
+    width = np.maximum(2 * thick * arm, (np.minimum(spar_width, 2 * half) - slot_width * slot) * spar)
     width = np.where(np.hypot(y - pad[0], z - pad[1]) < pin_r, 0, width)
     element = density("rocker") * width * 0.01
     ring = density("rocker_roller") * math.pi * (geom["pad_r"] ** 2 - pin_r ** 2) * geom["pad_width"]
@@ -332,7 +338,7 @@ def roller_report(curve, line, sp, clearance, width, v, ceiling):
         _, force = exhaust_stress(curve, line, sp, cam_speed(rpm / 2), clearance, width, gas_force(curve, clearance, rpm, throttle))
         used += part * roller_damage(force, share, turns, rpm, rating)[0]
     slot = float(find(r"fork = cut\(fork_plan, depth: ([\d.]+)\)", "rocker").group(1))
-    across = float(find(r"spar = extrude\(spar_plan, ([\d.]+)\)", "rocker").group(1))
+    across = 2 * float(find(r"sides = polygon\(\[\[([\d.]+)", "rocker").group(1))
     pin_d = float(find(r"pin = circle\(d: ([\d.]+)\)", "roller_pin").group(1))
     bend = peak * (across + slot) / 2 / 4 / (math.pi * pin_d ** 3 / 32)
     L += ["", f"The lowest speed uses the cylinder model's pressures at its own lowest speed, 2,000 rpm.", "",
