@@ -99,18 +99,18 @@ Measured in the model unless marked. The printed output behind each figure taken
 | Overlaps | none at the drawn pose (exact check); none in the quick motion check | `collisions_static.txt`, `move.txt` |
 | Power shown in Try it | 31.4 kW at 7,000 rpm, calculated from an assumed brake mean effective pressure of 1.2 MPa; no engine simulation or test stands behind it | `try_it.txt` |
 | Relief valve setting | 500 kPa (assumed) | none: a parameter |
-| Valve to piston, least through overlap | inlet 2.17 mm (was 2.04), exhaust 2.54 mm (was 2.52), the same on both cylinders to 0.01 mm; targets 2.0 and 2.5 mm (assumed); rigid valve gear, clearance not modelled | `results-@VER@/gaps_after.txt` |
+| Valve to piston, least through overlap | inlet 2.17 mm (was 2.04), exhaust 2.54 mm (was 2.52), the same on both cylinders to 0.01 mm; targets 2.0 and 2.5 mm (assumed); rigid valve gear, clearance not modelled | `results-1798072148-e299/gaps_after.txt` |
 | Piston valve pockets | inlet floor 4.8 mm below the closed valve face (was 5.28), exhaust 4.2 mm (was 4.6); inlet pockets 36.5 mm across (was 34.5), which leaves 3.5 mm round the 29.5 mm valve head | `source/piston.part.txt` |
-| Metal over the top ring groove, under the pockets | inlet 3.26 mm (was 3.07), exhaust 4.75 mm (was 4.38), against 3.0 mm (assumed) | `results-@VER@/topland_front.txt`, `topland_rear.txt` |
+| Metal over the top ring groove, under the pockets | inlet 3.26 mm (was 3.07), exhaust 4.75 mm (was 4.38), against 3.0 mm (assumed) | `results-1798072148-e299/topland_front.txt`, `topland_rear.txt` |
 | Piston mass | 210.5 g, about 1 g less | `build_final.txt` |
-| Inlet lobe | lift 7.50 mm; open 114.0 cam degrees at 1 mm lift; centre 50.5 cam degrees after top dead centre (was 48); contact line travels 10.82 mm on a 12.98 mm bucket radius; least radius of curvature 5.23 mm (was 3.19) | `results-@VER@/cam_check.txt`, `tools/cam/results.md` |
+| Inlet lobe | lift 7.50 mm; open 114.0 cam degrees at 1 mm lift; centre 50.5 cam degrees after top dead centre (was 48); contact line travels 10.82 mm on a 12.98 mm bucket radius; least radius of curvature 5.23 mm (was 3.19) | `results-1798072148-e299/cam_check.txt`, `tools/cam/results.md` |
 | Exhaust lobe | valve lift 6.7 mm (assumed, as the old lobe gave); open 115.0 cam degrees at 1 mm (calculated from the documented RXV timing); centre 51.5 cam degrees before top dead centre (was 48); ramp 0.30 mm; no hollow flank; 6 mm wide on a 10 mm pad | `lobe_figures.txt` |
-| Lift in the built model against the curves | within @LIFT@ mm at 72 crank angles over two turns | `results-@VER@/lift_sweep.txt` |
+| Lift in the built model against the curves | within 0.02 mm at 72 crank angles over two turns | `results-1798072148-e299/lift_sweep.txt` |
 | Inlet port, smallest flow area | 938 mm² (was 647), against 1,015 mm² in the face bore | `port_area_after.txt`, `port_area_before.txt` |
 | Exhaust port, smallest flow area | 667 mm² (was 632), against 716 mm² in the face bore | same |
 | Metal under each inlet bucket bore | 1.31 mm above the fork | `bucket_floor_after.txt` |
 | Septum nose between the branches of each port fork | 1.5 mm radius (assumed); the noses stand 5.1 mm (inlet) and 4.6 mm (exhaust) nearer the valves than the sharp edges did | `septum_after.txt`, `septum_before.txt` |
-| Chamber volume, compression ratio | 20.84 cc on both cylinders (was 21.19), on a 0.5 mm grid, good to about 0.3 cc; 11.78:1 (calculated), so between 11.63:1 and 11.94:1 | `results-@VER@/chamber_after.txt` |
+| Chamber volume, compression ratio | 20.84 cc on both cylinders (was 21.19), on a 0.5 mm grid, good to about 0.3 cc; 11.78:1 (calculated), so between 11.63:1 and 11.94:1 | `results-1798072148-e299/chamber_after.txt` |
 | Valve springs | draft springs drawn at full-lift length: inlet 3.3 mm wire, 18.5 mm mean diameter; exhaust 3.0 and 17.0 | `tools/valvetrain/results.md` |
 
 The limits in the wall checks (2 mm for the rod, 3 mm for the cases) were chosen for the check and are not taken from a standard.

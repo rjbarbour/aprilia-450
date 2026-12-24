@@ -16,11 +16,11 @@ references:
   path: tools/cylinder/results.md
   type: file
 result: partial
-reviewed: vMtyMgUyCngbnECZ4VhdTeXNYXTNYJY36TK6rnrNj-8=
+reviewed: Ow77NPReffkQczei29klwVOvq9L8H0uUuh5LFIacV64=
 source: |
   tools/cylinder/results.md
   https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105
 status: calculated
 text: |
   Full throttle gives 33 to 47 hp at 7,600 rpm, against about 18 hp to hold 70 mph (calculated from an assumed drag area, rolling resistance, weight and drivetrain loss). The cylinder model is uncalibrated. Nothing here covers heat over tens of minutes.
-version: 1798067135-89fd
+version: 1798072148-e299

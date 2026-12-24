@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>V-twin engine viewer</title>
+<meta name="claude:search" content="A 3D viewer of a draft 77 degree V-twin engine model. Take sub-assemblies apart, cut sections, turn the crank through 720 degrees, pick parts and lay them out by source or assembly order.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="viewer.css">
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the engine"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<button id="menu" type="button" aria-expanded="true" aria-controls="panel">Controls</button>
+<aside id="panel">
+  <label for="group">Show</label>
+  <select id="group"></select>
+
+  <label for="explode">Take apart <output id="explodeText">together</output></label>
+  <input id="explode" type="range" min="0" max="1000" value="0">
+  <p id="explodeStep" class="note"></p>
+
+  <label for="layout">Lay out</label>
+  <select id="layout">
+    <option value="">As assembled</option>
+    <option value="source">Tray by source</option>
+    <option value="order">Tray by assembly order</option>
+  </select>
+
+  <label for="section">Section</label>
+  <select id="section"></select>
+  <div id="sectionControls" hidden>
+    <label for="offset">Cut position <output id="offsetText">0 mm</output></label>
+    <input id="offset" type="range" min="-200" max="200" value="0">
+    <label class="inline"><input id="flip" type="checkbox"> Keep the other side</label>
+  </div>
+
+  <div class="buttons">
+    <button id="hide" type="button" disabled>Hide part</button>
+    <button id="showAll" type="button">Show all</button>
+    <button id="fit" type="button">Reset view</button>
+  </div>
+</aside>
+
+<section id="info" hidden aria-live="polite"></section>
+
+<div id="crank">
+  <svg id="dial" viewBox="0 0 100 100" role="slider" tabindex="0" aria-label="Crank angle"
+       aria-valuemin="0" aria-valuemax="720" aria-valuenow="0">
+    <circle cx="50" cy="50" r="42"></circle>
+    <line id="hand" x1="50" y1="50" x2="50" y2="10"></line>
+    <text id="angle" x="50" y="68" text-anchor="middle">0°</text>
+  </svg>
+  <button id="play" type="button">Pause</button>
+  <div class="note">Crank angle, 0 to 720°</div>
+</div>
+
+<p id="status" role="status">Loading the model…</p>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

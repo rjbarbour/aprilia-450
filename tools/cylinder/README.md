@@ -45,4 +45,4 @@ A measured cylinder pressure trace, a dyno curve, a flow-bench test of the head,
 
 ## Lobe centres
 
-`lobe_centres.py` compares the custom engine's lobe centres as drawn with where they stood before they were moved apart (@DEC@ in [`docs/decisions.md`](../../docs/decisions.md)), and writes [`lobe-centres.md`](lobe-centres.md).
+`lobe_centres.py` compares the custom engine's lobe centres as drawn with where they stood before they were moved apart (D-21 in [`docs/decisions.md`](../../docs/decisions.md)), and writes [`lobe-centres.md`](lobe-centres.md).

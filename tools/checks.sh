@@ -28,6 +28,7 @@ run python3 -m unittest discover -s tools/bom
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
 run python3 -m unittest discover -s model/checks
+run python3 -m unittest discover -s tools/viewer
 run python3 tools/interface/check_interface.py
 run python3 tools/bom/bom.py --check
 run python3 tools/requirements/matrix.py --check
@@ -40,6 +41,7 @@ run python3 tools/valvetrain/valve_springs.py
 run python3 tools/cranktrain/bearing_loads.py
 run python3 tools/modified/modified.py --pressures
 run python3 tools/duty/duty.py
+run python3 tools/loadcases/loadcases.py
 run python3 tools/budgets/budgets.py
 
 echo
