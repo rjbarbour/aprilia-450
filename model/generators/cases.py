@@ -63,6 +63,46 @@ DOWEL_D, DOWEL_IN = 10, 6
 STOP_TURN = 80       # the main shells' stop pins, from the rear horizontal, over the top: clear of the oil channel and of the firing load
 CASE_PIN = (-35.5, -35.5)   # the pin that sets each barrel's angle, in the barrel's own axes
 STOP_PIN = '%.3f, %.3f' % (21 * math.cos(math.radians(STOP_TURN)), 21 * math.sin(math.radians(STOP_TURN)))
+# Screws of the two side covers: y, z, whether a ring dowel stands round the screw, and, for a boss outside the chest, the point in the chest's wall that its web runs to
+# why: placed where a 13 mm boss clears the chains, the gears, the starter, the oil valve and the barrels. The gaps between neighbouring screws are 40 to 85 mm
+LEFT_COVER = [(-98.4, 57, 0, None), (-61.8, 114.4, 0, (-55.3, 108.9)), (7.7, 119.1, 0, None), (52.9, 98.7, 1, None), (99, 67.3, 0, None), (83.2, -0.2, 0, None),
+              (51.8, -55.2, 0, None), (-20, -82, 0, None), (-84, -69.6, 0, None), (-133.7, -50.1, 1, None), (-139.7, 2.6, 0, None)]
+def round_clutch(deg, r): return tuple(round(c + r * f(math.radians(deg)), 2) for c, f in ((96.45, math.cos), (14.24, math.sin)))
+RIGHT_COVER = [(79, -72.2, 0, None), (22.2, -96.4, 0, None), (-40.2, -72, 0, None), (-87.5, -22.1, 0, None), (-121.1, 30.1, 1, None), (-76.5, 79.3, 0, None),
+               (-27.3, 136.8, 0, None), (31.4, 117.6, 0, (28.9, 112.7))]
+RIGHT_COVER += [round_clutch(d, 86) + (int(d == -50), round_clutch(d, 77.5)) for d in (-50, -5, 40, 85)]
+STARTER_SCREWS = [(round(-121.43 + 33 * math.cos(math.radians(d)), 2), round(-33.6 + 33 * math.sin(math.radians(d)), 2)) for d in (130, 340)]
+def spots(S, r): return ' + '.join('circle(r: %s, center: [%s, %s])' % (r, y, z) for y, z, *_ in S)
+def webs(S): return ' + '.join('slot(from: [%s, %s], to: [%s, %s], width: 13)' % (y, z, *w) for y, z, _, w in S if w)
+def at(S): return '[%s]' % ', '.join('[%s, %s]' % (y, z) for y, z, *_ in S)
+def cover_bosses(S, face, inward):
+    """The bosses inside the chest's wall that take a side cover's screws. inward: +1 if the engine's middle is toward +x."""
+    way = '' if inward > 0 else ', down: true'
+    L = ["  // why: bosses in the chest's wall take the side cover's M6 screws. The covers had no screws before. A boss that stands outside the wall is joined to it by a web",
+         '  // rough: the spacing and the clamp load are not calculated. The joint is sealed by a film of sealant, which is not drawn',
+         '  sketch cover_boss_plan on yz(%s) { bosses = %s + (%s - offset(chest_shape(1), -5)) }' % (face, spots([s for s in S if not s[3]], 6.5), webs(S)),
+         '  cover_bosses = extrude(cover_boss_plan, 22%s)' % way]
+    return '\n'.join(L) + '\n'
+def cover_taps(S, face, inward, depth, thread):
+    L = ['  frame cover_face = place(origin: [%s, 0, 0], z: [%s, 0, 0], x: [0, 1, 0])' % (face, -inward)]
+    flip = lambda T: [(y, z if inward < 0 else -z) for y, z, *_ in T]     # the frame's second axis is turned over where it looks toward -x
+    L.append('  cover_taps = hole(cover_face, at: %s, thread: "M6", depth: %s, thread_depth: %s)' % (at(flip(S)), depth, thread))
+    L.append('  cover_dowel_holes = hole(cover_face, at: %s, d: 9, depth: 5.25)' % at(flip([s for s in S if s[2]])))
+    return '\n'.join(L) + '\n'
+def cover_part(name, S, face, out, thick):
+    """Write a side cover's screw holes, dowel holes and frames between the marked lines of its part file."""
+    q = P + name + '.part.txt'; t = open(q).read(); flip = lambda T: [(y, z if out < 0 else -z) for y, z, *_ in T]
+    L = ['  frame screw_face = place(origin: [%s, 0, 0], z: [%s, 0, 0], x: [0, 1, 0])' % (face, -out),
+         '  screw_holes = hole(screw_face, at: %s, d: 6.6)' % at(flip(S)),
+         '  dowel_holes = hole(screw_face, at: %s, d: 9, depth: 5.25)' % at(flip([s for s in S if s[2]]))]
+    L += ['  frame screw_%d = place(origin: [%s, %s, %s], z: [%s, 0, 0], x: [0, 1, 0])' % (i, face + out * thick, y, z, out) for i, (y, z, *_) in enumerate(S, 1)]
+    L += ['  frame dowel_%d = place(origin: [%s, %s, %s], z: [1, 0, 0], x: [0, 1, 0])' % (i, face, y, z) for i, (y, z) in enumerate([s[:2] for s in S if s[2]], 1)]
+    solid = ['  sketch screw_boss_plan on yz(%s) { bosses = %s + (%s - offset(chest_shape(1), -5)) }' % (face, spots([s for s in S if not s[3]], 6.5), webs(S)),
+             '  screw_bosses = extrude(screw_boss_plan, %s%s)' % (thick, '' if out > 0 else ', down: true')]
+    for mark, body in (('screw bosses', '\n'.join(solid)), ('screw holes', '\n'.join(L))):
+        t, n = _re.subn(r'(  // %s, written by cases.py\n).*?(  // end of %s\n)' % (mark, mark), lambda m: m[1] + body + '\n' + m[2], t, flags=_re.S)
+        if n != 1: raise SystemExit('%s: the marked lines for its %s are missing' % (name, mark))
+    open(q, 'w').write(t)
 SCREW_ISLANDS = ''.join(' - circle(r: 7.5, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
 def left_screws():
     L = ['  // why: seventeen screws hold the halves together, seven M7 and ten M6 (the original has fifteen). Each passes through a full-depth boss in this half, with its head on the outer face or the alternator chest floor, and screws into the right half. The seats are to be spot-faced when the case is machined; the spot faces are not drawn. Positions are assumed, not taken from the original',
@@ -163,6 +203,9 @@ part "Crankcase, left half" {
   chest = extrude(chest_plan, chest_w - half_w)
   sketch chest_pocket_plan on yz(chest_w) { pocket = offset(chest_shape(1), -5) }
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
+'''+cover_bosses(LEFT_COVER, 95, -1)+'''  // why: two bosses on the chest's floor take the starter's screws, and stop 1 mm short of the second starter idler
+  sketch starter_boss_plan on yz(64) { bosses = '''+spots(STARTER_SCREWS, 6.5)+''' }
+  starter_bosses = extrude(starter_boss_plan, 7.5)
   // Upper frame mount D: a lug on the ridge between the decks
   sketch lug_plan on yz(68) {
     lug = polygon([[-21.78, 122], [-66, 98], [-60, 126], [top_y - 12.7, top_z - 2.9], [top_y + 12.8, top_z + 2.3]]) + circle(r: 13, center: [top_y, top_z])
@@ -330,7 +373,7 @@ part "Crankcase, left half" {
   shifter_bore = cut(along: [[37, 190.3, -33.4], [61, 190.3, -33.4]], d: 15.1)
   shifter_seal_bore = cut(along: [[57, 190.3, -33.4], [61, 190.3, -33.4]], d: 21)
   frame shifter_seal_seat = place(origin: [57, 190.3, -33.4], z: [1, 0, 0], x: [0, 1, 0])
-  starter_bore = cut(along: [[59, -121.43, -33.6], [66, -121.43, -33.6]], d: 27)
+  starter_bore = cut(along: [[59, -121.43, -33.6], [66, -121.43, -33.6]], d: 26.1)
 
   // Frame mounts
   sketch pivot_relief on yz(half_w) { r = rect(40, 80, center: [214, 35]) }
@@ -347,7 +390,8 @@ part "Crankcase, left half" {
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
-'''+left_screws()+'''
+'''+left_screws()+''''''+cover_taps(LEFT_COVER, 95, -1, 20, 18.5)+'''  frame starter_face = place(origin: [60, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  starter_taps = hole(starter_face, at: '''+at([(y, -z) for y, z in STARTER_SCREWS])+''', thread: "M6", depth: 10, thread_depth: 9.5)
   // why: the oil filter stands in a tower cast on the front lower face, closed by a screwed cap, with its top below the starter and its lowest point above the sump floor. Oil from the pump arrives in the dirty gallery and rises through the inlet port into the tower, round the outside of the element; filtered oil leaves down the middle, through the raised seat, into the clean gallery and on up the same drilling to the left main bearing. The clean gallery carries the rest across the joint to the right main bearing
   // rough: where the two galleries cross the joint they are sealed only by the joint sealant; hollow dowels or O-rings there are not drawn. The element's end seals, its spring and the cap's O-ring are not drawn. No bypass valve is drawn
   filter_tower = tube(along: [['''+str(TX)+''', '''+out_from_foot(-4)+'''], ['''+str(TX)+''', '''+out_from_foot(30)+''']], d: 40)
@@ -416,7 +460,7 @@ part "Crankcase, right half" {
   chest = extrude(chest_plan, chest_w - half_w, down: true)
   sketch chest_pocket_plan on yz(-half_w - 5) { pocket = offset(chest_shape(1), -5) }
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
-  sketch lug_plan on yz(-68) {
+'''+cover_bosses(RIGHT_COVER, -95, 1)+'''  sketch lug_plan on yz(-68) {
     lug = polygon([[-32.39, 114], [12, 114], [8, 131], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
   }
   top_lug = extrude(lug_plan, 10.6, down: true)
@@ -659,8 +703,7 @@ part "Crankcase, right half" {
   // why: the second half of the alternator chest's drain, from the joint face to the inner end of the pump's pocket
   chest_drain = cut(along: [['''+'%s, %s, %s' % DRAIN_J+'''], ['''+'%s, %s, %s' % DRAIN_R+''']], d: 7)
 
-'''+right_screws()+'''
-  frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+'''+right_screws()+''''''+cover_taps(RIGHT_COVER, -95, 1, 17, 15.5)+'''  frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame main_shell = place(origin: [-47, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame main_bearing = place(origin: [-47.5, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
   frame out_bearing = place(origin: [-46, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -676,3 +719,6 @@ json.dump(SCREWS, open(paths.GENERATORS / 'screws.json', 'w'))
 json.dump({'dowelled': list(DOWELLED), 'stop_turn': STOP_TURN, 'case_pin': list(CASE_PIN)}, open(paths.GENERATORS / 'fits.json', 'w'))
 json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open(paths.GENERATORS / 'oil.json', 'w'))
 print('ok')
+cover_part('left_cover', LEFT_COVER, 95, 1, 8)
+cover_part('right_cover', RIGHT_COVER, -95, -1, 16)
+json.dump({side: {'screws': len(S), 'dowels': sum(s[2] for s in S)} for side, S in (('left', LEFT_COVER), ('right', RIGHT_COVER))}, open(paths.GENERATORS / 'cover_screws.json', 'w'))

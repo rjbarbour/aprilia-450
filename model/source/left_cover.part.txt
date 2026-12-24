@@ -16,9 +16,13 @@ part "Alternator cover" {
   dome = extrude(dome_plan, 36)
   sketch well_plan on yz(face + 40) { well_shape = circle(r: 60) }
   rotor_well = cut(well_plan, depth: 40)
-  // why: the plate is pocketed from the inside to 4 mm, as on the clutch cover, with full thickness left at the joint, round the dome, behind the 58 mm water pump body for its screws and round the starter idler's pin
-  sketch pocket_plan on yz(face + 4) { pocket_shape = offset(offset(offset(chest_shape(1), -5) - circle(r: 67) - circle(r: 10, center: [-95.41, -26.40]) - circle(r: 31, center: [pump_y, pump_z]), -3), 3) }
+  // why: the plate is pocketed from the inside to 4 mm, as on the clutch cover, with full thickness left at the joint, round the dome, behind the 58 mm water pump body, under its three screws and round the starter idler's pin
+  sketch pocket_plan on yz(face + 4) { pocket_shape = offset(offset(offset(chest_shape(1), -5) - circle(r: 67) - circle(r: 10, center: [-95.41, -26.40]) - circle(r: 31, center: [pump_y, pump_z]) - circle(r: 7, center: [-56.06, 103.55]) - circle(r: 7, center: [-19.08, 75.18]) - circle(r: 7, center: [11.24, 100.62]), -3), 3) }
   pocket = cut(pocket_plan, depth: 5)
+  // screw bosses, written by cases.py
+  sketch screw_boss_plan on yz(95) { bosses = circle(r: 6.5, center: [-98.4, 57]) + circle(r: 6.5, center: [7.7, 119.1]) + circle(r: 6.5, center: [52.9, 98.7]) + circle(r: 6.5, center: [99, 67.3]) + circle(r: 6.5, center: [83.2, -0.2]) + circle(r: 6.5, center: [51.8, -55.2]) + circle(r: 6.5, center: [-20, -82]) + circle(r: 6.5, center: [-84, -69.6]) + circle(r: 6.5, center: [-133.7, -50.1]) + circle(r: 6.5, center: [-139.7, 2.6]) + (slot(from: [-61.8, 114.4], to: [-55.3, 108.9], width: 13) - offset(chest_shape(1), -5)) }
+  screw_bosses = extrude(screw_boss_plan, 8)
+  // end of screw bosses
   // why: three pads carry the stator, and a ring 9 mm long enters its bore to centre it in the rotor. The stator hung in space before
   // rough: the hole for the stator's wires is not drawn
   sketch stator_pad_plan on yz(face + 33) { pads = spin(circle(d: 14, center: [27, 0]), count: 3) }
@@ -28,6 +32,27 @@ part "Alternator cover" {
   frame stator_face = place(origin: [face + 33, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   stator_taps = hole(stator_face, at: ring(center: [0, 0], d: 54, count: 3), thread: "M5", depth: 9.5, thread_depth: 9)
   pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 12)
+  // screw holes, written by cases.py
+  frame screw_face = place(origin: [95, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(screw_face, at: [[-98.4, -57], [-61.8, -114.4], [7.7, -119.1], [52.9, -98.7], [99, -67.3], [83.2, 0.2], [51.8, 55.2], [-20, 82], [-84, 69.6], [-133.7, 50.1], [-139.7, -2.6]], d: 6.6)
+  dowel_holes = hole(screw_face, at: [[52.9, -98.7], [-133.7, 50.1]], d: 9, depth: 5.25)
+  frame screw_1 = place(origin: [103, -98.4, 57], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_2 = place(origin: [103, -61.8, 114.4], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_3 = place(origin: [103, 7.7, 119.1], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_4 = place(origin: [103, 52.9, 98.7], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_5 = place(origin: [103, 99, 67.3], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_6 = place(origin: [103, 83.2, -0.2], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_7 = place(origin: [103, 51.8, -55.2], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_8 = place(origin: [103, -20, -82], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_9 = place(origin: [103, -84, -69.6], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_10 = place(origin: [103, -133.7, -50.1], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_11 = place(origin: [103, -139.7, 2.6], z: [1, 0, 0], x: [0, 1, 0])
+  frame dowel_1 = place(origin: [95, 52.9, 98.7], z: [1, 0, 0], x: [0, 1, 0])
+  frame dowel_2 = place(origin: [95, -133.7, -50.1], z: [1, 0, 0], x: [0, 1, 0])
+  // end of screw holes
+  // why: three M5 x 12 screws hold the water pump. The holes are blind, so that no oil leaks past the threads
+  frame pump_face = place(origin: [face + 8, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  pump_taps = hole(pump_face, at: [[-56.06, 103.55], [-19.08, 75.18], [11.24, 100.62]], thread: "M5", depth: 7, thread_depth: 6.7)
   // why: holds the outer end of the second starter idler's pin
   idler_pin_hole = cut(along: [[face - 1, -95.41, -26.40], [face + 5, -95.41, -26.40]], d: 9.05)
   frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

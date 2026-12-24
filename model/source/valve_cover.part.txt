@@ -10,12 +10,31 @@ part "Valve cover" {
   }
   lid = extrude(plan, height)
   // why: the roof follows the exhaust rocker at full lift, so that it is meant to pass under the bottom of the oil tank, and the front slopes over the camshaft caps to keep off the front tyre. The camshaft end keeps its full height
-  // rough: the cover's screws, its gasket and the seal round the spark plug are not drawn
+  // rough: the joint is sealed by a film of sealant, which is not drawn. The seal round the spark plug is not drawn. The room between the frame and the lugs has not been measured
   sketch slope_plan on yz(90) { slope = polygon([[60, 101], [56, 101], [14.2, 127.4], [-12, 127.4], [-40, 136.65], [-40, 145], [60, 145]]) }
   slope = cut(slope_plan, depth: 160)
   crown = chamfer(edges(lid.end, lid.sides), 2)
   hollow = shell(open: lid.start, wall: 2.5)
+  // why: six M6 screws hold the cover: four in lugs outside it, one through a column at the front, and a low-headed one at the rear, where the roof is only 6 mm above the joint
+  sketch lug_plan on xy(top) { lugs = slot(from: [-64.5, -48], to: [-56, -48], width: 13) + slot(from: [-64.5, 30], to: [-56, 30], width: 13) + slot(from: [64.5, -3.5], to: [56, -3.5], width: 13) + slot(from: [64.5, 30], to: [56, 30], width: 13) - rect(111, 121, center: [0, -7], corner: 7.5) }
+  lugs = extrude(lug_plan, 10)
+  sketch column_plan on xy(top) { column = circle(r: 6, center: [48, -64]) }
+  column = extrude(column_plan, height - 1)
+  sketch rear_boss_plan on xy(top) { boss = circle(r: 6, center: [0, 50]) }
+  rear_boss = extrude(rear_boss_plan, 5)
+  frame lug_face = place(origin: [0, 0, top + 10], z: [0, 0, 1], x: [1, 0, 0])
+  lug_holes = hole(lug_face, at: [[-64.5, -48], [-64.5, 30], [64.5, -3.5], [64.5, 30]], d: 6.6)
+  column_hole = cut(along: [[48, -64, top - 1], [48, -64, top + height + 1]], d: 6.6)
+  column_seat = cut(along: [[48, -64, top + height - 2.5], [48, -64, top + height + 1]], d: 11)
+  rear_hole = cut(along: [[0, 50, top - 1], [0, 50, top + 20]], d: 6.6)
+  rear_seat = cut(along: [[0, 50, top + 3], [0, 50, top + 20]], d: 11)
   frame plug_top = place(origin: [0, 0, top + height], z: [0, 0, 1], x: [1, 0, 0])
   plug_hole = hole(plug_top, at: [0, 0], d: 24)
+  frame screw_1 = place(origin: [-64.5, -48, top + 10], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [-64.5, 30, top + 10], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_3 = place(origin: [64.5, -3.5, top + 10], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_4 = place(origin: [64.5, 30, top + 10], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_5 = place(origin: [48, -64, top + height - 2.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_6 = place(origin: [0, 50, top + 3], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
