@@ -4,14 +4,14 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798083675-4022. 229 bodies, **36.50 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798084603-bdfc. 257 bodies, **36.56 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
 | Cases | 8.89 | 24% | case right 4.51, case left 4.38 |
 | Clutch and gearbox | 6.78 | 19% | mainshaft 1.12, shift drum 0.80, clutch pack 0.71 |
-| Rear cylinder, head and valve gear | 4.82 | 13% | head 2.29, barrel 0.70, cam 0.34 |
-| Front cylinder, head and valve gear | 4.82 | 13% | head 2.29, barrel 0.70, cam 0.34 |
+| Rear cylinder, head and valve gear | 4.86 | 13% | head 2.22, barrel 0.70, cam 0.34 |
+| Front cylinder, head and valve gear | 4.85 | 13% | head 2.22, barrel 0.70, cam 0.34 |
 | Crank, rods and pistons | 4.44 | 12% | crank 2.82, rear piston 0.21, front piston 0.21 |
 | Starter and generator | 3.41 | 9% | rotor 0.92, stator 0.89, starter 0.88 |
 | Covers, guard and spacer | 1.22 | 3% | right cover 0.57, left cover 0.45, mount spacer 0.11 |
@@ -24,9 +24,9 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Part | Low, g | Middle, g | High, g |
 |---|---|---|---|
-| Cover, cam cap and clutch spring screws, about 40 | 250 | 320 | 450 |
+| Cover and clutch spring screws, about 32 | 180 | 240 | 360 |
 | Gaskets, O-rings and lip seals | 60 | 100 | 160 |
-| Valve guides and seats, less the metal they replace | 60 | 100 | 150 |
+| Valve guides, less the metal they replace; the seats are now drawn | 20 | 40 | 70 |
 | Clutch release mechanism, springs and hub nut | 200 | 300 | 450 |
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
 | Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
@@ -36,15 +36,15 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Water pump impeller and seals | 40 | 60 | 90 |
 | Sensors, switches, stator screws and leads | 80 | 130 | 200 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **1,260** | **2,180** | **3,570** |
+| **Sum** | **1,150** | **2,040** | **3,400** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 36.5 | +4.1 kg, +13% |
-| And with the parts not drawn | 38.7 (37.8 to 40.1) | +6.3 kg (+5.4 to +7.7), +19% |
-| The same, less parts the claim may leave out | 37.7 | +5.3 kg |
+| As drawn | 36.6 | +4.2 kg, +13% |
+| And with the parts not drawn | 38.6 (37.7 to 40.0) | +6.2 kg (+5.3 to +7.6), +19% |
+| The same, less parts the claim may leave out | 37.6 | +5.2 kg |
 
-The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 0.99 kg. Oil, coolant and hoses are in none of these figures.
+The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 1.00 kg. Oil, coolant and hoses are in none of these figures.
 
 ## Heat
 
@@ -52,23 +52,23 @@ What the engine hands to its two fluids, by the split assumed on issue #13. The 
 
 | Case | rpm | Power, kW | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|
-| Custom, 9,000 rpm, full throttle, raised inlet | 9,000 | 38.7 | 124 | 19.2 (15.9 to 23.3) | 7.4 (6.0 to 8.9) |
+| Custom, 9,000 rpm, full throttle, raised inlet | 9,000 | 38.3 | 124 | 19.2 (15.8 to 23.2) | 7.4 (5.9 to 8.8) |
 | Original, 11,500 rpm, full throttle, raised inlet | 11,500 | 40.8 | 142 | 23.5 (19.3 to 28.4) | 10.5 (8.5 to 12.5) |
 | Custom, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.4 (8.6 to 12.4) | 4.7 (3.8 to 5.6) |
 | Original, 70 mph, final drive 15/48 | 7,629 | 14.0 | 53 | 10.4 (8.7 to 12.4) | 4.8 (3.9 to 5.7) |
 | Modified original, 12:1, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.5 (8.7 to 12.5) | 4.8 (3.9 to 5.7) |
-| Custom, 70 mph, final drive 15/44 | 6,994 | 14.0 | 52 | 9.8 (8.2 to 11.7) | 4.3 (3.4 to 5.1) |
+| Custom, 70 mph, final drive 15/44 | 6,994 | 14.0 | 52 | 9.8 (8.2 to 11.7) | 4.2 (3.4 to 5.1) |
 | Original, 70 mph, final drive 15/44 | 6,994 | 14.0 | 51 | 9.9 (8.3 to 11.7) | 4.3 (3.5 to 5.2) |
 | Modified original, 12:1, 70 mph, final drive 15/44 | 6,994 | 14.0 | 51 | 9.9 (8.3 to 11.8) | 4.3 (3.5 to 5.1) |
 | Custom, slow running, 2,000 rpm | 2,000 | 2.5 | 10 | 2.7 (2.4 to 3.1) | 0.9 (0.7 to 1.1) |
 | Custom, slow running, 3,000 rpm | 3,000 | 3.5 | 14 | 3.5 (3.0 to 4.0) | 1.3 (1.0 to 1.6) |
-| Custom, slow running, 4,000 rpm | 4,000 | 4.0 | 17 | 4.1 (3.5 to 4.8) | 1.7 (1.4 to 2.1) |
+| Custom, slow running, 4,000 rpm | 4,000 | 4.0 | 18 | 4.1 (3.5 to 4.8) | 1.7 (1.4 to 2.1) |
 
 What that asks of the radiators, with coolant 60 K above the air, and of the water pump for a rise of 8 K:
 
 | Case | Heat carried per degree, W/K | Coolant flow, l/min |
 |---|---|---|
-| Custom, 9,000 rpm, full throttle, raised inlet | 321 | 40 |
+| Custom, 9,000 rpm, full throttle, raised inlet | 320 | 39 |
 | Original, 11,500 rpm, full throttle, raised inlet | 391 | 48 |
 | Custom, 70 mph, final drive 15/48 | 173 | 21 |
 | Custom, 70 mph, final drive 15/44 | 164 | 20 |
@@ -82,7 +82,7 @@ Oil account at 70 mph on the standard final drive. No oil cooler is drawn.
 | Shed by the cases, covers and tank to the air, oil 80 K hotter | 1.4 (0.7 to 2.1) |
 | **Left over**, to go into the coolant or a cooler | 3.3 (1.7 to 4.9) |
 
-Oil flow to carry the heat for a rise of 20 K: 8 l/min at 70 mph and 12 l/min at 9,000 rpm. A cooler for the middle figure must pass 42 W/K to the air.
+Oil flow to carry the heat for a rise of 20 K: 8 l/min at 70 mph and 12 l/min at 9,000 rpm. A cooler for the middle figure must pass 41 W/K to the air.
 
 ## Oil flow
 
@@ -95,7 +95,7 @@ What the bearings and jets would take from the pump, with the oil hot. Litres a 
 | Two cylinder heads, each through its jet | 1.3 | 1.8 | 2.1 | 2.1 |
 | Two piston jets (not drawn) | 0.0 | 2.4 | 2.8 | 2.8 |
 | **Sum** | **2.4** | **6.8** | **8.5** | **8.8** |
-| Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.4 |
+| Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.3 |
 
 In each head the oil passes a 1.1 mm jet, then feeds two camshaft bearings and 3 spray holes of 0.9 mm. The pressure left behind the jet is 26, 48, 62 and 60 kPa at the four speeds.
 
@@ -113,11 +113,11 @@ Pump that covers both the heat and the bearings at every speed above:
 
 | Item | Idle | Middle | 70 mph | Rev limit |
 |---|---|---|---|---|
-| Feed pump delivery, l/min | 2.6 | 6.9 | 10.5 | 12.4 |
+| Feed pump delivery, l/min | 2.6 | 6.8 | 10.4 | 12.3 |
 | Taken by the bearings and jets | 2.4 | 6.8 | 8.5 | 8.8 |
-| Left to go over the relief valve or through a cooler | 0.2 | 0.1 | 2.0 | 3.5 |
+| Left to go over the relief valve or through a cooler | 0.2 | 0.1 | 1.9 | 3.5 |
 
-Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.2 cm³. The pump is drawn as a plain block, so neither is drawn. With the bearing fit proposed on issue #59 the feed figure would be 1.7 cm³.
+Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The pump is drawn as a plain block, so neither is drawn. With the bearing fit proposed on issue #59 the feed figure would be 1.7 cm³.
 
 Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:
 
@@ -125,7 +125,7 @@ Speed of the oil in the drilled passages at the rev limit, and the pressure lost
 |---|---|---|---|---|---|
 | Tank feed union (suction) | 12 | 12 | 1.8 | 2 | 8 |
 | Tank feed slot to the pump (suction) | 17 x 7 | 12 | 1.7 | 2 | 16 |
-| Well to the scavenge pump (suction) | 9 | 31 | 8.1 | 19 | 18 |
+| Well to the scavenge pump (suction) | 9 | 31 | 8.1 | 18 | 18 |
 | Pump to filter (pressure) | 6 | 12 | 7.3 |  |  |
 | Clean gallery (pressure) | 8 | 12 | 4.1 |  |  |
 
@@ -141,10 +141,10 @@ Fuel at 70 mph, at the same power for each engine:
 
 | Engine | Final drive | rpm | Brake efficiency | l/100 km | mpg (UK) | Fuel against the original on 15/48 |
 |---|---|---|---|---|---|---|
-| Custom | 15/48 | 7,629 | 25.9% | 5.2 | 54 | +2.1% |
+| Custom | 15/48 | 7,629 | 25.7% | 5.3 | 54 | +2.9% |
 | Original | 15/48 | 7,629 | 26.5% | 5.1 | 55 | +0.0% |
 | Modified original, 12:1 | 15/48 | 7,629 | 26.1% | 5.2 | 54 | +1.5% |
-| Custom | 15/44 | 6,994 | 27.0% | 5.0 | 56 | -2.0% |
+| Custom | 15/44 | 6,994 | 26.8% | 5.1 | 56 | -1.2% |
 | Original | 15/44 | 6,994 | 27.6% | 4.9 | 57 | -4.0% |
 | Modified original, 12:1 | 15/44 | 6,994 | 27.2% | 5.0 | 57 | -2.6% |
 
