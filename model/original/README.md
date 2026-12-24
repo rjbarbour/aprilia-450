@@ -4,10 +4,10 @@ This folder holds the source of two 3D models: the RXV 450 engine as Aprilia mad
 
 Nothing should be made from these models. The outside faces and the shaft positions follow measurements, but most internal shapes are scaled from pictures or assumed. Someone qualified must check any part before it is made or run.
 
-- [Unmodified engine in 3D Builds](https://claude.ai/artifact/VGvzfbt4SAPFj24nrm6kY7) (private to the owner), saved version `1798090318-2b94`
-- [Modified engine in 3D Builds](https://claude.ai/artifact/99tH6KoMCTuw3SmbM281w2) (private to the owner), saved version `1798090321-8012`
+- [Unmodified engine in 3D Builds](https://claude.ai/artifact/VGvzfbt4SAPFj24nrm6kY7) (private to the owner)
+- [Modified engine in 3D Builds](https://claude.ai/artifact/99tH6KoMCTuw3SmbM281w2) (private to the owner)
 
-The live version number can be newer than these, because 3D Builds sometimes updates its own files in a saved design.
+Both are generated from the source here and saved after each change to it.
 
 ## Files
 
@@ -29,10 +29,10 @@ The two case halves are not here. They are traced from photographs and from the 
 | Status | Meaning | Dimensions in `dimensions.csv` |
 |---|---|---|
 | Measured | Read from the scan of an SXV 550 engine | 35 |
-| Documented | In the service manual, the parts catalogue or Aprilia's technical course | 55 |
+| Documented | In the service manual, the parts catalogue or Aprilia's technical course | 57 |
 | Calculated | Worked out from other dimensions, or inferred | 13 |
 | Scaled | Read from a section drawing or from photographs, to about 1 to 3 mm | 47 |
-| Assumed | No source. Chosen to fit the space and the other dimensions | 31 |
+| Assumed | No source. Chosen to fit the space and the other dimensions | 37 |
 
 "Scaled" is a narrower label for a figure that the repository's rules call calculated: a length in a picture multiplied by a scale worked out from a known dimension in it. Issue #175 asks for the separate label, because these figures are less certain than the other calculated ones.
 
@@ -56,7 +56,7 @@ To take out a proposal, or to draw the 250 g flywheel weight of D-15, change its
 
 ## Results
 
-Measured in the two saved versions:
+Measured in both engines as generated from this source:
 
 | Check | Unmodified | Modified |
 |---|---|---|
