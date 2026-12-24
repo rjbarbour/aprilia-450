@@ -4,7 +4,6 @@
     "bore": {"value": 76, "status": "documented", "about": "Cylinder bore (reference data, section 2)"},
     "offset": {"value": 10.2, "status": "assumed", "about": "Each cylinder's distance from the centre plane; between the 9.7 and 10.6 at which the original's two inlet faces stand (measured, reference data, section 6)"},
     "gudgeon": {"value": 17, "status": "assumed", "about": "Gudgeon pin, nominal diameter"},
-    "wp_1_y": {"value": 0.0, "status": "assumed", "about": "Water pump screw 1, behind the pump's axis"},
     "wp_1_z": {"value": 25.0, "status": "assumed", "about": "Water pump screw 1, above the pump's axis"},
     "wp_2_y": {"value": -23.78, "status": "assumed", "about": "Water pump screw 2, behind the pump's axis"},
     "wp_2_z": {"value": 7.73, "status": "assumed", "about": "Water pump screw 2, above the pump's axis"},
@@ -156,7 +155,12 @@
     "out_right_od": {"value": 47, "status": "documented", "about": "Output shaft bearing on the right, outside diameter"},
     "out_collar": {"value": 32, "status": "measured", "about": "Output shaft collar, outside diameter, which the oil seal runs on"},
     "out_collar_face": {"value": 98.9, "status": "measured", "about": "Output shaft collar, outer face, from the centre plane"},
-    "out_seal_od": {"value": 40, "status": "documented", "about": "Output shaft oil seal, outside diameter"}
+    "out_seal_od": {"value": 40, "status": "documented", "about": "Output shaft oil seal, outside diameter"},
+    "thermostat_depth": {"value": 18, "status": "assumed", "about": "Oil thermostat valve, depth of its bore in the case; the valve closes the gallery's mouth at the bottom"},
+    "thermostat_thread": {"value": 18, "status": "assumed", "about": "Oil thermostat valve, thread, M size at 1.5 pitch"},
+    "cooler_feed_thread": {"value": 12, "status": "assumed", "about": "Union from the pump to the oil cooler, thread, M size at 1.5 pitch"},
+    "cooler_return_thread": {"value": 14, "status": "assumed", "about": "Oil hose unions, thread, M size at 1.5 pitch"},
+    "cooler_port_thread": {"value": 22, "status": "documented", "about": "Oil cooler's ports, thread, M size at 1.5 pitch (seller's page, linked in model/README.md)"}
   },
   "copies": [
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
@@ -178,8 +182,8 @@
 
     {"in": ["piston.part.txt", "pin_circlip.part.txt"], "text": "param pin_d: length = {gudgeon} in"},
     {"in": ["rod.part.txt"], "text": "param small_d: length = {gudgeon} in"},
-    {"in": ["left_cover.part.txt"], "text": "pump_taps = hole(pump_face, at: [[{wp_1_y}, {wp_1_z}], [{wp_2_y}, {wp_2_z}], [{wp_3_y}, {wp_3_z}], [{wp_4_y}, {wp_4_z}], [{wp_5_y}, {wp_5_z}]]"},
-    {"in": ["water_pump.part.txt", "water_pump_front.part.txt"], "text": "screw_holes = hole(screw_top, at: [[{wp_1_y}, {wp_1_z}], [{wp_2_y}, {wp_2_z}], [{wp_3_y}, {wp_3_z}], [{wp_4_y}, {wp_4_z}], [{wp_5_y}, {wp_5_z}]]"},
+    {"in": ["left_cover.part.txt"], "text": "pump_taps = hole(pump_face, at: [[0.00, {wp_1_z}], [{wp_2_y}, {wp_2_z}], [{wp_3_y}, {wp_3_z}], [{wp_4_y}, {wp_4_z}], [{wp_5_y}, {wp_5_z}]]"},
+    {"in": ["water_pump.part.txt", "water_pump_front.part.txt"], "text": "screw_holes = hole(screw_top, at: [[0.00, {wp_1_z}], [{wp_2_y}, {wp_2_z}], [{wp_3_y}, {wp_3_z}], [{wp_4_y}, {wp_4_z}], [{wp_5_y}, {wp_5_z}]]"},
     {"in": ["wrist_pin.part.txt"], "text": "param d: length = {gudgeon} in"},
     {"in": ["small_end_bush.part.txt"], "text": "param inner: length = {gudgeon} in"},
     {"in": ["small_end_bush.part.txt"], "text": "param outer: length = {small_bush} in"},
@@ -430,6 +434,8 @@
     {"in": ["spigot_ring.part.txt"], "text": "polygon([[{bore / 2 + spigot_groove / 2}, 0.45], [{bore / 2 + 5.1}, 0.45], [{bore / 2 + 5.1}, 3.15], [{bore / 2 + spigot_groove / 2}, 3.15]]"},
     {"in": ["valve_guide.part.txt"], "text": "ring = circle(d: {guide_d}) - circle(d: {stem_d + 0.02})"},
     {"in": ["head.part.txt"], "times": 4, "text": "seat_z + 60 * cu]], d: {guide_d})"},
+    {"in": ["head.part.txt"], "times": 2, "text": "seat_z + 42 * cu]], d: {guide_d + 5}, wall: 2.5)", "why": "a sleeve 2.5 thick round each exhaust guide"},
+    {"in": ["valve_guide.part.txt"], "text": "Valve guide, {guide_d} outside, for a {stem_d} mm stem"},
     {"in": ["head.part.txt"], "text": "let in_guide = {in_guide}"},
     {"in": ["head.part.txt"], "text": "let ex_guide = {ex_guide}"},
     {"in": ["valve_guide.part.txt"], "text": "param foot: length = {in_guide} in"},
@@ -493,6 +499,20 @@
     {"in": ["cases.py"], "text": "output_bore = cut(along: [[-37, out_y, out_z], [-53, out_y, out_z]], d: {out_right_od})"},
     {"in": ["cases.py"], "text": "seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: {out_seal_od})"},
     {"in": ["asm.py"], "text": "g.use('out_bearing_right', 'bearing', bore={out_right_id}, outer={out_right_od}, width=14)"},
-    {"in": ["asm.py"], "text": "g.use('out_seal', 'oil_seal', inner={out_collar}, outer={out_seal_od}, width=5)"}
+    {"in": ["asm.py"], "text": "g.use('out_seal', 'oil_seal', inner={out_collar}, outer={out_seal_od}, width=5)"},
+    {"in": ["cases.py"], "text": "TVX, TVD = 65, {thermostat_depth} "},
+    {"in": ["oil_thermostat.part.txt"], "text": "param bore: length = {thermostat_depth} in"},
+    {"in": ["cases.py"], "text": "thermostat_tap = hole(thermostat_seat, at: [0, 0], thread: \"M{thermostat_thread}x1.5\""},
+    {"in": ["oil_thermostat.part.txt"], "text": "valve, M{thermostat_thread} x 1.5, wax"},
+    {"in": ["oil_thermostat.part.txt"], "text": "[{thermostat_thread / 2 - 0.9}, -9], [{thermostat_thread / 2 - 0.9}, 0], [11, 0]"},
+    {"in": ["cases.py"], "text": "pressure_tap = hole(cooler_feed_seat, at: [0, 0], thread: \"M{cooler_feed_thread}x1.5\""},
+    {"in": ["oil_elbow_45.part.txt"], "text": "hose fitting, M{cooler_feed_thread} x 1.5 with"},
+    {"in": ["oil_elbow_45.part.txt"], "text": "[{cooler_feed_thread / 2 - 0.9}, -9], [{cooler_feed_thread / 2 - 0.9}, 0], [7.5, 0]"},
+    {"in": ["cases.py"], "text": "cooler_return_tap = hole(cooler_return_seat, at: [0, 0], thread: \"M{cooler_return_thread}x1.5\""},
+    {"in": ["oil_spigot.part.txt"], "text": "param thread: length = {cooler_return_thread} in"},
+    {"in": ["oil_cooler.part.txt"], "times": 2, "text": "thread: \"M{cooler_port_thread}x1.5\", depth: 10.4"},
+    {"in": ["oil_cooler.part.txt"], "text": "overall, M{cooler_port_thread} x 1.5 ports"},
+    {"in": ["cooler_elbow.part.txt"], "text": "hose fitting, M{cooler_port_thread} x 1.5 with"},
+    {"in": ["cooler_elbow.part.txt"], "text": "[{cooler_port_thread / 2 - 0.1}, -11], [{cooler_port_thread / 2 - 0.1}, 0], [14.5, 0]"}
   ]
 }
