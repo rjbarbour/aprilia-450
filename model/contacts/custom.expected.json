@@ -21,6 +21,12 @@
   {"parts": ["cooling.water_pump_bearing_a", "cooling.water_pump_shaft"], "reason": "The bearing carries the pump shaft."},
   {"parts": ["cooling.water_pump_bearing_b", "cooling.water_pump"], "reason": "The pump body carries the bearing."},
   {"parts": ["cooling.water_pump_bearing_b", "cooling.water_pump_shaft"], "reason": "The bearing carries the pump shaft."},
+  {"parts": ["lube.cooler_bracket", "case_right"], "reason": "The case carries the oil cooler's bracket."},
+  {"parts": ["covers.left_cover", "case_left"], "reason": "The alternator cover seals on the left case half."},
+  {"parts": ["covers.right_cover", "case_right"], "reason": "The clutch cover seals on the right case half."},
+  {"parts": ["cooling.water_pump", "covers.left_cover"], "reason": "The alternator cover carries the water pump."},
+  {"parts": ["starting.starter_screw_a", "starting.starter"], "reason": "The screw clamps the starter motor."},
+  {"parts": ["starting.starter_screw_b", "starting.starter"], "reason": "The screw clamps the starter motor."},
   {"parts": ["gearbox.clutch_basket", "gearbox.clutch_bush"], "reason": "The clutch basket runs on a bearing on the input shaft."},
   {"parts": ["gearbox.clutch_bush", "gearbox.mainshaft"], "reason": "The input shaft carries the clutch basket's bearing."},
   {"parts": ["gearbox.clutch_pack", "gearbox.clutch_hub"], "reason": "The inner plates drive the hub."},
@@ -59,7 +65,6 @@
   {"parts": ["rear.stud_3", "rear.washer_3"], "reason": "The stud's nut clamps the washer."},
   {"parts": ["rear.washer_3", "rear.head"], "reason": "The washer clamps the head."},
   {"parts": ["rear.stud_4", "rear.washer_4"], "reason": "The stud's nut clamps the washer."},
-  {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."},
-  {"parts": ["lube.cooler_bracket", "case_right"], "reason": "The case carries the oil cooler's bracket."}
+  {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."}
  ]
 }

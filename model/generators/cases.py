@@ -81,7 +81,7 @@ def round_clutch(deg, r): return tuple(round(c + r * f(math.radians(deg)), 2) fo
 RIGHT_COVER = [(79, -72.2, 0, None), (22.2, -96.4, 0, None), (-40.2, -72, 0, None), (-87.5, -22.1, 0, None), (-121.1, 30.1, 1, None), (-76.5, 79.3, 0, None),
                (-27.3, 136.8, 0, None), (31.4, 117.6, 0, (28.9, 112.7))]
 RIGHT_COVER += [round_clutch(d, 86) + (int(d == -50), round_clutch(d, 77.5)) for d in (-50, -5, 40, 85)]
-STARTER_SCREWS = [(round(-121.43 + 33 * math.cos(math.radians(d)), 2), round(-33.6 + 33 * math.sin(math.radians(d)), 2)) for d in (130, 340)]
+STARTER_SCREWS = [(-142.64, -8.32), (-90.42, -44.89)]
 def spots(S, r): return ' + '.join('circle(r: %s, center: [%s, %s])' % (r, y, z) for y, z, *_ in S)
 def webs(S): return ' + '.join('slot(from: [%s, %s], to: [%s, %s], width: 13)' % (y, z, *w) for y, z, _, w in S if w)
 def at(S): return '[%s]' % ', '.join('[%s, %s]' % (y, z) for y, z, *_ in S)
@@ -454,7 +454,7 @@ part "Crankcase, left half" {
   idler_pin_b = cut(along: [[59, -95.41, -26.40], [66, -95.41, -26.40]], d: 9)
   frame idler_a = place(origin: [72.5, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
   frame idler_b = place(origin: [72.5, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
-  frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
+  frame starter_seat = place(origin: [0, -121.43, -33.6], z: [1, 0, 0], x: [0, 1, 0])
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
   frame filter_seat = place(origin: ['''+str(TX)+''', '''+out_from_foot(0)+'''], z: [0, '''+NO+'''], x: [1, 0, 0])
   frame top_mount = place(origin: [0, top_y, top_z], z: [1, 0, 0], x: [0, 1, 0])
