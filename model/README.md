@@ -374,7 +374,7 @@ The contact check found a fifth: the two hoses touched where they cross in front
 
 **Not settled**
 
-1. The way round the cooler is calculated to lose 12 kPa at a steady 70 mph and 82 kPa at 9,000 rpm, without the core itself ([`coolerflow.txt`](checks/results-1798087568-0cc2/coolerflow.txt)). The allowance was 50 kPa (assumed). Most of the loss is in the 6 mm drilling and the two 7 mm unions, so those should be made larger.
+1. The way round the cooler is calculated to lose 15 kPa at a steady 70 mph and 98 kPa at 9,000 rpm, without the core itself ([`coolerflow.txt`](checks/results-1798087568-0cc2/coolerflow.txt)). The allowance was 50 kPa (assumed). Most of the loss is in the 6 mm drilling, the two 7 mm unions and the 8 mm tails of the elbows, so those should be made larger.
 2. No thermostat valve of this size has been found.
 3. The stress in the bracket and its natural frequency on the rubber have not been worked out.
 4. The tank's oil hoses need a new route in the mock-up, about 10 mm further out.
