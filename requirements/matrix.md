@@ -66,7 +66,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
-| EVD014 | Custom | **Mass as drawn.** 38.9 kg from the model's volumes and assumed densities, 20% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 0.7 to 2.4 kg (assumed), which would make it about 40.3 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 39.7 kg from the model's volumes and assumed densities, 22% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 2 kg (assumed), which would make it about 40.9 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** The original engine's outline compared with the custom one, from the engine scan.
 
@@ -156,7 +156,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD025 | Modified original | **Added weight.** About 0.7 kg of oil and up to 0.25 kg of flywheel weight, plus a larger tank. No limit is set to judge it against. | Cannot be judged yet | Calculated | [#76](https://github.com/rjbarbour/aprilia-450/issues/76#issuecomment-8007873763), [#77](https://github.com/rjbarbour/aprilia-450/issues/77#issuecomment-8007874108) |
-| EVD014 | Custom | **Mass as drawn.** 38.9 kg from the model's volumes and assumed densities, 20% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 0.7 to 2.4 kg (assumed), which would make it about 40.3 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 39.7 kg from the model's volumes and assumed densities, 22% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 2 kg (assumed), which would make it about 40.9 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** A limit in kilograms, and the owner's engine weighed.
 
@@ -182,7 +182,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD024 | Modified original | **Expected peak power.** About 49 to 54 hp with a 10,000 rpm limiter, a loss of 1 to 6 hp from the claimed 55. The upper figures rest on that claim, not on a dyno curve. | Partly supports it | Calculated | [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385) |
-| EVD014 | Custom | **Mass as drawn.** 38.9 kg from the model's volumes and assumed densities, 20% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 0.7 to 2.4 kg (assumed), which would make it about 40.3 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 39.7 kg from the model's volumes and assumed densities, 22% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 2 kg (assumed), which would make it about 40.9 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 | EVD015 | Custom | **Peak power.** 37 to 51 hp at 9,000 rpm. The allowance is 45 to 50 hp, taking 5 to 10 hp from the claimed 55 (documented), so the range runs from below it to above it. The cylinder model is uncalibrated. Taken on model version `1798084603-bdfc`. | Cannot be judged yet | Calculated | [`tools/cylinder/results.md`](../tools/cylinder/results.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** A figure for response, and an acceleration calculation with the chosen flywheel.
@@ -222,7 +222,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD003 | Modified original | **Keeps the original cases, heads and gearbox.** By decision D-12 this option keeps the parts that carry the mounts, ports and gearbox, so its fit should not change. No part of the owner's engine has been inspected. | Partly supports it | Documented | [`docs/decisions.md`](../docs/decisions.md) |
-| EVD018 | Custom | **Gearbox shaft spacing.** The mainshaft is drawn 56.3 mm from the output shaft. The original's is 55.9 mm from it, measured on the engine scan as the centre of the clutch cover, and photographs give 55.2 and 56.4 mm. The two agree within about 1 mm. No gearbox or bare case has been measured, and the right output bearing is still drawn as 17 x 40 x 12 against the original's 17 x 47 x 14 (#116). | Partly supports it | Measured | [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483) |
+| EVD018 | Custom | **Gearbox shaft spacing.** The mainshaft is drawn 56.3 mm from the output shaft. The original's is 55.9 mm from it, measured on the engine scan as the centre of the clutch cover, and photographs give 55.2 and 56.4 mm. The two agree within about 1 mm. No gearbox or bare case has been measured. The right output bearing is drawn at the original's size, 17 x 47 x 14 (#116). | Partly supports it | Measured | [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483) |
 
 **Still needed:** The shaft spacing measured on an original gearbox or case (#17).
 
@@ -238,4 +238,4 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 **Still needed:** A casting review by a foundry, and quotations. Both are outside contact, so they need the owner.
 
-`model/README.md` gives the model as version `1798087568-0cc2`, with any exceptions. Evidence taken on another version says so, and may not describe what is there now.
+`model/README.md` gives the model as version `1798088478-64d1`, with any exceptions. Evidence taken on another version says so, and may not describe what is there now.

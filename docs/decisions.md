@@ -259,6 +259,32 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stress that shows the free top edge moving enough to hurt the gasket.
 
+## D-33 Output shaft bearings, collar and sprocket place in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #116. Nothing has been built.
+
+- **Bearing beside the sprocket.** A cylindrical roller bearing, SKF NUP 205 ECP, takes the place of the ball bearing of the same size (25 x 52 x 15). Its static rating is 27 kN (documented, [RS 2101450](https://uk.rs-online.com/web/p/roller-bearings/2101450)) against 11.3 kN in the hardest first-gear pull (calculated, `tools/duty`). The ball bearing's is 7.8 kN. The type with ribs on both sides (NUP) was chosen because this bearing also holds the shaft endways.
+- **Right output bearing.** It returns to the original's size, 17 x 47 x 14 (documented). The shaft's shoulder stands 0.5 mm from it (assumed), so that the shaft can grow with heat.
+- **Collar, seal and sprocket.** The sprocket seats against a collar 32 mm across whose outer face stands 98.9 mm from the centre plane (measured on the engine scan). The oil seal is the original's 32 x 40 x 5 (documented) and runs on the collar. That the collar is a separate sleeve is assumed.
+
+**Interface.** The output shaft does not move. The sprocket's middle moves from a placeholder at 97 mm to 102.4 mm, where the original shaft would carry it (calculated from the scan).
+
+Reversal: a measurement of the original shaft that shows a different collar or shoulder, or a roller bearing that the original shaft's journal does not fit.
+
+## D-34 Screws and seals of the side covers, valve covers, starter and water pump in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #173. Nothing has been built. Sizes are assumed unless marked.
+
+- **Side covers.** Eleven M6 screws hold the alternator cover and twelve hold the clutch cover. The gaps between neighbouring screws are 40 to 85 mm (calculated). Two hollow dowels centre each cover. The spacing has not been checked against the clamp load that the joint needs.
+- **Valve covers.** Six M6 screws hold each cover. Four pass through lugs outside the cover, and one passes through a column at the front. The one at the rear has a low head, because the roof there is only 6 mm above the joint.
+- **Sealing.** The covers are sealed by a film of liquid sealant, which is not drawn. A gasket or a rubber cord was not chosen, because a gasket changes the height of the side covers and a cord needs a wider joint face. The cost is that the joint faces must be cleaned and sealed again each time a cover comes off, and the valve covers come off for each valve check.
+- **Starter.** Two M6 screws and a flange face hold it to the left case half. Its nose centres it in the case, and an O-ring seals the nose. The starter is a stand-in until a motor is chosen, and the screws will follow that motor.
+- **Water pump.** Three M5 screws hold it to the alternator cover. The shaft now reaches 13 mm into the pump body, in a plain bore. The impeller, bearing and seal are issue #13.
+
+**Interface.** No frame mount, output shaft or port face changes. The room between the frame and the new lugs on the valve covers has not been measured.
+
+Reversal: a clamp load calculation that asks for more screws; a frame measurement that leaves no room for a lug; a starter or water pump with other fixings; or a choice of a reusable valve cover gasket, for shorter valve checks.
+
 ## D-37 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
 
 The owner requires oil cooling on this engine (2026-12-24). The type, size and place are drafting choices made by Claude under section 6 of `INTENT.md`, for issue #156. Nothing has been built. Figures and what is not settled are in [`model/README.md`](../model/README.md#oil-cooler-issue-156).

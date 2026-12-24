@@ -13,10 +13,10 @@ references:
   path: model/source/gearbox.asm.txt
   type: file
 result: partial
-reviewed: wdFQNKTNWOeM0Bx0mBXiGvPMSyIMk4kWBD76KEk-x1w=
+reviewed: rtK6zn_aP8WTaPrfUKPLwAroe2BUe665lyeKCPFh10I=
 source: |
   https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483
 status: measured
 text: |
-  The mainshaft is drawn 56.3 mm from the output shaft. The original's is 55.9 mm from it, measured on the engine scan as the centre of the clutch cover, and photographs give 55.2 and 56.4 mm. The two agree within about 1 mm. No gearbox or bare case has been measured, and the right output bearing is still drawn as 17 x 40 x 12 against the original's 17 x 47 x 14 (#116).
+  The mainshaft is drawn 56.3 mm from the output shaft. The original's is 55.9 mm from it, measured on the engine scan as the centre of the clutch cover, and photographs give 55.2 and 56.4 mm. The two agree within about 1 mm. No gearbox or bare case has been measured. The right output bearing is drawn at the original's size, 17 x 47 x 14 (#116).
 version: ''

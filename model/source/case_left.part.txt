@@ -33,6 +33,13 @@ part "Crankcase, left half" {
   chest = extrude(chest_plan, chest_w - half_w)
   sketch chest_pocket_plan on yz(chest_w) { pocket = offset(chest_shape(1), -5) }
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
+  // why: bosses in the chest's wall take the side cover's M6 screws. The covers had no screws before. A boss that stands outside the wall is joined to it by a web
+  // rough: the spacing and the clamp load are not calculated. The joint is sealed by a film of sealant, which is not drawn
+  sketch cover_boss_plan on yz(95) { bosses = circle(r: 6.5, center: [-98.4, 57]) + circle(r: 6.5, center: [7.7, 119.1]) + circle(r: 6.5, center: [52.9, 98.7]) + circle(r: 6.5, center: [99, 67.3]) + circle(r: 6.5, center: [83.2, -0.2]) + circle(r: 6.5, center: [51.8, -55.2]) + circle(r: 6.5, center: [-20, -82]) + circle(r: 6.5, center: [-84, -69.6]) + circle(r: 6.5, center: [-133.7, -50.1]) + circle(r: 6.5, center: [-139.7, 2.6]) + (slot(from: [-61.8, 114.4], to: [-55.3, 108.9], width: 13) - offset(chest_shape(1), -5)) }
+  cover_bosses = extrude(cover_boss_plan, 22, down: true)
+  // why: two bosses on the chest's floor take the starter's screws, and stop 1 mm short of the second starter idler
+  sketch starter_boss_plan on yz(64) { bosses = circle(r: 6.5, center: [-142.64, -8.32]) + circle(r: 6.5, center: [-90.42, -44.89]) }
+  starter_bosses = extrude(starter_boss_plan, 7.5)
   // Upper frame mount D: a lug on the ridge between the decks
   sketch lug_plan on yz(68) {
     lug = polygon([[-21.78, 122], [-66, 98], [-60, 126], [top_y - 12.7, top_z - 2.9], [top_y + 12.8, top_z + 2.3]]) + circle(r: 13, center: [top_y, top_z])
@@ -191,8 +198,8 @@ part "Crankcase, left half" {
   sketch out_boss_plan on yz(half_w) { boss = circle(d: 78, center: [out_y, out_z]) }
   output_boss = extrude(out_boss_plan, 20)
   output_bore = cut(along: [[54, out_y, out_z], [70, out_y, out_z]], d: 52)
-  output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 30)
-  seal_bore = cut(along: [[73, out_y, out_z], [81, out_y, out_z]], d: 40)
+  output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 34)
+  seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: 40)
   frame plate_seat = place(origin: [55, out_y, out_z], z: [-1, 0, 0], x: [0, 1, 0])
   plate_taps = hole(plate_seat, at: [[0, 33], [-28.58, -16.5], [28.58, -16.5]], thread: "M5", depth: 11, thread_depth: 9)
   // Two bosses for the sprocket guard screws, ahead of the sprocket and outside the chain
@@ -205,7 +212,7 @@ part "Crankcase, left half" {
   shifter_bore = cut(along: [[37, 190.3, -33.4], [61, 190.3, -33.4]], d: 15.1)
   shifter_seal_bore = cut(along: [[57, 190.3, -33.4], [61, 190.3, -33.4]], d: 21)
   frame shifter_seal_seat = place(origin: [57, 190.3, -33.4], z: [1, 0, 0], x: [0, 1, 0])
-  starter_bore = cut(along: [[59, -121.43, -33.6], [66, -121.43, -33.6]], d: 27)
+  starter_bore = cut(along: [[59, -121.43, -33.6], [66, -121.43, -33.6]], d: 26.1)
 
   // Frame mounts
   sketch pivot_relief on yz(half_w) { r = rect(40, 80, center: [214, 35]) }
@@ -254,7 +261,11 @@ part "Crankcase, left half" {
   frame joint_screw_15 = place(origin: [65, 60, -35], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_16 = place(origin: [65, -23, 112], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_17 = place(origin: [65, 67.1, -13.6], z: [1, 0, 0], x: [0, 1, 0])
-
+  frame cover_face = place(origin: [95, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  cover_taps = hole(cover_face, at: [[-98.4, 57], [-61.8, 114.4], [7.7, 119.1], [52.9, 98.7], [99, 67.3], [83.2, -0.2], [51.8, -55.2], [-20, -82], [-84, -69.6], [-133.7, -50.1], [-139.7, 2.6]], thread: "M6", depth: 20, thread_depth: 18.5)
+  cover_dowel_holes = hole(cover_face, at: [[52.9, 98.7], [-133.7, -50.1]], d: 9, depth: 5.25)
+  frame starter_face = place(origin: [60, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  starter_taps = hole(starter_face, at: [[-142.64, 8.32], [-90.42, 44.89]], thread: "M6", depth: 10, thread_depth: 9.5)
   // why: the oil filter stands in a tower cast on the front lower face, closed by a screwed cap, with its top below the starter and its lowest point above the sump floor. Oil from the pump arrives in the dirty gallery and rises through the inlet port into the tower, round the outside of the element; filtered oil leaves down the middle, through the raised seat, into the clean gallery and on up the same drilling to the left main bearing. The clean gallery carries the rest across the joint to the right main bearing
   // rough: where the two galleries cross the joint they are sealed only by the joint sealant; hollow dowels or O-rings there are not drawn. The element's end seals, its spring and the cap's O-ring are not drawn. No bypass valve is drawn
   // why: beyond the tower the thermostat valve's bore runs outside the case's front lower face, so it has a boss of its own there
@@ -301,13 +312,13 @@ part "Crankcase, left half" {
   frame plate_tap_1 = place(origin: [52, out_y, out_z - 33], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_2 = place(origin: [52, out_y - 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_3 = place(origin: [52, out_y + 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
-  frame out_seal_seat = place(origin: [73, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame out_seal_seat = place(origin: [76, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   // why: a pin pressed into each island carries a starter idler. The holes stop short of the crank chamber
   idler_pin_a = cut(along: [[45.5, -46.26, -12.80], [66, -46.26, -12.80]], d: 9)
   idler_pin_b = cut(along: [[59, -95.41, -26.40], [66, -95.41, -26.40]], d: 9)
   frame idler_a = place(origin: [72.5, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
   frame idler_b = place(origin: [72.5, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
-  frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
+  frame starter_seat = place(origin: [0, -121.43, -33.6], z: [1, 0, 0], x: [0, 1, 0])
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
   frame filter_seat = place(origin: [39, -67.30, -60.04], z: [0, -0.73105, -0.68232], x: [1, 0, 0])
   frame top_mount = place(origin: [0, top_y, top_z], z: [1, 0, 0], x: [0, 1, 0])

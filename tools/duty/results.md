@@ -111,7 +111,7 @@ Flow for a rise of 8 K across the engine. The radiators' conductance is the heat
 
 ## Gearbox bearings, both engines
 
-Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
+Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. The set life treats all four as ball bearings. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
 
 | Engine | Bearing | Rating, kN | Life, h | Most of the damage |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 | Modified original | Output shaft, right | 14.3 | 5,210 | Overtaking, full throttle, 56% |
 | Custom | Input shaft, left | 9.95 | 9,188 | Overtaking, full throttle, 53% |
 | Custom | Input shaft, clutch side | 14.8 | 934 | Overtaking, full throttle, 61% |
-| Custom | Output shaft, sprocket side | 14.8 | 740 | Overtaking, full throttle, 73% |
+| Custom | Output shaft, sprocket side | 32.5 | 13,063 | Overtaking, full throttle, 79% |
 | Custom | Output shaft, right | 14.3 | 5,424 | Overtaking, full throttle, 54% |
 
 The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:
@@ -129,7 +129,7 @@ The life of the four as a set is the time at which the chance that at least one 
 | Engine | Life of the set, h |
 |---|---|
 | Modified original | 387 |
-| Custom | 407 |
+| Custom | 751 |
 
 ## Gearbox bearings, hardest pull
 
@@ -137,5 +137,6 @@ First gear on 15/44, with all the weight of bike and rider on the rear wheel and
 
 | Bearing | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
 |---|---|---|---|---|
-| Output shaft, sprocket side | 11.3 | 17.0 | 7.8 | 0.69 and 0.46 |
-| Input shaft, clutch side | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |
+| Output shaft, sprocket side, modified engine | 11.3 | 17.0 | 7.8 | 0.69 and 0.46 |
+| Output shaft, sprocket side, custom engine | 11.3 | 17.0 | 27 | 2.38 and 1.59 |
+| Input shaft, clutch side, both engines | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |

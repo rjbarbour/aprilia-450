@@ -6,6 +6,12 @@ assembly "Cooling" {
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
   use water_pump = part("water_pump.part")
   joint water_pump_on = fixed(pump_axis, water_pump.axis, same_way: true)
+  use pump_screw_1 = part("plate_screw.part")
+  joint pump_screw_1_in = fixed(water_pump.screw_1, pump_screw_1.seat, same_way: true)
+  use pump_screw_2 = part("plate_screw.part")
+  joint pump_screw_2_in = fixed(water_pump.screw_2, pump_screw_2.seat, same_way: true)
+  use pump_screw_3 = part("plate_screw.part")
+  joint pump_screw_3_in = fixed(water_pump.screw_3, pump_screw_3.seat, same_way: true)
   use water_pump_shaft = part("water_pump_shaft.part")
   joint pump_turn = revolute(pump_axis, water_pump_shaft.axis, same_way: true, free: true, at: 0 deg)
 }
