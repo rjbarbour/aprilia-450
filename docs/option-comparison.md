@@ -169,7 +169,7 @@ In the original engine as first built, coolant could get into the oil at the joi
 ### K8. Original gearbox
 
 - **Options 1 and 2 (clear).** No evidence against either option was found.
-- **Option 3 (open).** The distance between the gearbox shafts agrees with the original within about 1 mm. It is 56.3 mm in the custom engine (as drawn) and 55.9 mm in the original (measured on the engine scan, [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483)). An earlier finding that the custom distance was wrong has been withdrawn. Two points keep the result open:
+- **Option 3 (open).** The distance between the gearbox shafts agrees with the original within about 1 mm. It is 56.2 mm in the custom engine (calculated from the shaft positions in [`gearbox.asm.txt`](../model/source/gearbox.asm.txt); issue #17 gives it as 56.3 mm) and 55.9 mm in the original (measured on the engine scan, [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483)). An earlier finding that the custom distance was wrong has been withdrawn. Two points keep the result open:
   - No gearbox or bare case has been measured.
   - The right output bearing is drawn as 17 x 40 x 12 mm, but the original is 17 x 47 x 14 mm (documented, [#116](https://github.com/rjbarbour/aprilia-450/issues/116)). The cases can be redrawn to suit.
 
