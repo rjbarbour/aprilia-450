@@ -3,6 +3,7 @@ front_lean,49.9,deg,measured,"Front cylinder lean, forward of vertical",engine s
 rear_lean,27.1,deg,measured,"Rear cylinder lean, behind vertical",engine scan
 cyl_offset,10.2,mm,scaled,Each cylinder axis from the centre plane,"technical course 2003, section drawing p. 13"
 deck,135,mm,scaled,"Case deck above the crank, along each cylinder",photographs of a bare RXV 450 case; the course drawing gives 133
+deck_scan,142.4,mm,calculated,Case deck above the crank on the scanned SXV 550,"inferred: a lug on both scanned heads ends 142.4 to 142.8 mm above the crank and is taken to be the head's lower face; the course section drawing and the catalogue's different barrels, chains and chain guide lengths agree (issue #176)"
 main_y,96.6,mm,measured,Mainshaft behind the crank,"engine scan, clutch cover centre"
 main_z,15.1,mm,measured,Mainshaft above the crank,"engine scan, clutch cover centre"
 out_y,150.2,mm,measured,Output shaft behind the crank,engine scan
@@ -63,21 +64,21 @@ bolt_y,40,mm,scaled,"Head bolts from the cylinder axis, across the crank",case p
 bolt_len,58.5,mm,documented,"Head bolt length, M10x1.25",parts catalogue 2006-07
 ex_x,15.5,mm,measured,"Exhaust port centre, sideways","engine scan, mean of the two heads"
 ex_y,61.2,mm,measured,"Exhaust port centre, outward from the cylinder axis","engine scan, mean of the two heads"
-ex_z,42.5,mm,measured,Exhaust port centre above the deck,"engine scan, mean of the two heads"
+ex_z,177.5,mm,measured,"Exhaust port centre above the crank, on the 550","engine scan, mean of the two heads"
 ex_d,30.2,mm,measured,Exhaust port diameter,engine scan
 in_y,91.77,mm,measured,"Inlet port centre, inward from the cylinder axis","engine scan, mean of the two heads"
-in_z,87.47,mm,measured,Inlet port centre above the deck,"engine scan, mean of the two heads"
+in_z,222.47,mm,measured,"Inlet port centre above the crank, on the 550","engine scan, mean of the two heads"
 in_d,36,mm,measured,Inlet port diameter,engine scan
 cam_y,-34.9,mm,measured,"Camshaft axis, across the head","engine scan, centre of the round boss on both covers"
-cam_z,116.0,mm,measured,Camshaft axis above the deck,"engine scan, centre of the round boss on both covers"
-joint_z,86,mm,measured,Head and cover joint above the deck,"engine scan, between 83 and 90"
-top_z,151,mm,measured,Head cover top above the deck,engine scan
+cam_z,251,mm,measured,"Camshaft axis above the crank, on the 550","engine scan, centre of the round boss on both covers"
+joint_z,221,mm,measured,"Head and cover joint above the crank, on the 550","engine scan, between 218 and 225"
+top_z,286,mm,measured,"Head cover top above the crank, on the 550",engine scan
 chain_off,67.2,mm,scaled,Cam chain centre from the cylinder axis,"technical course 2003, section drawing p. 13 gives 66; moved 1.2 mm out to clear the crank chamber wall"
 plug_x,66,mm,measured,"Spark plug boss, sideways",engine scan; that this boss is the spark plug is inferred
 plug_y,20,mm,measured,"Spark plug boss, across",engine scan; that this boss is the spark plug is inferred
-plug_z,28,mm,measured,Spark plug boss above the deck,engine scan; that this boss is the spark plug is inferred
+plug_z,163,mm,measured,"Spark plug boss above the crank, on the 550",engine scan; that this boss is the spark plug is inferred
 chamber_r,31.6,mm,calculated,Combustion chamber radius at the deck,set so that the model measures 13:1 (measure.py)
-chamber_h,5.4,mm,calculated,Combustion chamber roof above the deck,set so that the model measures 13:1 (measure.py)
+chamber_h,4.9,mm,calculated,Combustion chamber roof above the deck,set so that the model measures 13:1 (measure.py)
 in_head_d,30,mm,scaled,Inlet valve head diameter,"technical course 2003, section drawing p. 13"
 ex_head_d,25,mm,assumed,Exhaust valve head diameter,
 stem_d,5,mm,documented,Valve stem diameter,parts catalogue 2006-07
@@ -87,7 +88,7 @@ ex_x_v,14,mm,assumed,"Exhaust valves from the cylinder axis, sideways",
 ex_seat_y,15.5,mm,assumed,"Exhaust valve seats from the cylinder axis, outward",
 seat_z,4.5,mm,assumed,Valve faces above the deck,
 ex_angle,14.5,deg,assumed,Exhaust valve angle,
-ex_valve_len,90,mm,calculated,Exhaust valve length,rocker position under the measured cover
+ex_valve_len,82.4,mm,calculated,Exhaust valve length,rocker position under the measured cover
 bucket_d,26,mm,documented,Bucket tappet diameter,parts catalogue 2006-07
 bucket_finish,plain,,assumed,Bucket surface,
 in_lift,7.0,mm,assumed,Inlet valve lift,
@@ -102,7 +103,7 @@ in_lobe_w,8,mm,scaled,Inlet lobe width,"technical course 2003, section drawing p
 ex_lobe_w,8,mm,scaled,Exhaust lobe width,"technical course 2003, section drawing p. 13 gives about 12; reduced to pass between the buckets"
 rocker_pin_d,12,mm,documented,Exhaust rocker shaft diameter,parts catalogue 2006-07
 rocker_y,3,mm,assumed,"Exhaust rocker shaft, across the head",fits under the measured cover
-rocker_z,118,mm,assumed,Exhaust rocker shaft above the deck,fits under the measured cover
+rocker_z,110.6,mm,assumed,Exhaust rocker shaft above the deck,fits under the measured cover
 pad_r,6,mm,assumed,Rocker pad radius,
 cam_brg_a,25x42x9,mm,documented,"Camshaft bearing, chain side",parts catalogue 2006-07
 cam_brg_b,25x37x7,mm,documented,"Camshaft bearing, far side",parts catalogue 2006-07
@@ -114,7 +115,7 @@ lay_gear_teeth,40,,documented,Lay shaft gear teeth,service manual
 pinion_teeth,22,,documented,Primary pinion teeth,service manual
 clutch_teeth,56,,documented,Clutch gear teeth,service manual
 primary_m,2.5,mm,calculated,Primary and timing gear module,fits both the 97.5 mm and the 77.5 mm shaft distances
-chain_pitch,6.35,mm,assumed,Cam chain pitch,the usual size; 82 links then fit with 2.7 mm of slack
+chain_pitch,6.35,mm,assumed,Cam chain pitch,the usual size; the number of links is not known
 primary_x,-79.5,mm,scaled,"Primary gears, centre plane","technical course 2003, section drawing p. 13, moved 1.3 mm out to clear the case's seal boss"
 primary_w,9.4,mm,scaled,Primary pinion tooth width,"technical course 2003, section drawing p. 13 gives 11.6; narrowed to clear the case's seal boss"
 g1,12:31,,documented,First gear teeth,service manual
@@ -128,9 +129,9 @@ x5,-18.6,mm,assumed,Fifth gear plane,order of the gears from the parts catalogue
 x3,0,mm,assumed,Third gear plane,order of the gears from the parts catalogue
 x4,18,mm,assumed,Fourth gear plane,order of the gears from the parts catalogue
 x2,31.8,mm,assumed,Second gear plane,order of the gears from the parts catalogue
-out_end,115.4,mm,measured,Output shaft end from the centre plane,engine scan
-collar_end,98.9,mm,measured,Output shaft collar end,engine scan
-front_teeth,15,,documented,"Front sprocket teeth, RXV",service manual
+out_end,107.4,mm,calculated,Output shaft end from the centre plane,"115.4 on the scanned SXV, less the 8 mm between its 22 mm spacer and the RXV's 14 mm one (parts catalogue); that the shaft end moves by the same amount is assumed"
+collar_end,90.9,mm,calculated,Output shaft collar end,"98.9 on the scanned SXV, less the 8 mm between its 22 mm spacer and the RXV's 14 mm one (parts catalogue)"
+front_teeth,15,,documented,"Front sprocket teeth, RXV","service manual data table, 15/48; its p. 4-4 prints 16 for the RXV"
 fork_len_a,93,mm,documented,Longer fork shaft,parts catalogue 2006-07
 fork_len_b,72.5,mm,documented,Shorter fork shaft,parts catalogue 2006-07
 drum_r,22,mm,assumed,Selector drum radius,
@@ -144,7 +145,8 @@ fly_x,87,mm,scaled,Flywheel inner face,"technical course 2003, section drawing p
 fly_r,55,mm,scaled,Flywheel radius,"technical course 2003, section drawing p. 13"
 fly_len,42,mm,scaled,Flywheel length,"technical course 2003, section drawing p. 13"
 fly_added,0,g,calculated,Weight added to the flywheel rim,none in the original
-start_teeth,9:55:10:22:53,,documented,"Starter teeth: motor, double gear large and small, intermediate, crank",parts catalogue 2006-07
+start_motor_teeth,9,,assumed,Starter motor teeth,not in the parts catalogue
+start_teeth,55:10:21:53,,documented,"Starter teeth: double gear large and small, intermediate, crank","parts catalogue 2006-07, group 29.55; the early set, up to RXV 450 engine 2438"
 start_x,70.5,mm,scaled,Starter gear plane on the crank,"technical course 2003, section drawing p. 13"
 stator_len,30.7,mm,scaled,Stator length,"technical course 2003, section drawing p. 13"
 oil_drive_teeth,18,,assumed,"Oil pump drive gear teeth, on the clutch housing",fits the photographed post with the documented 22 and 12 teeth

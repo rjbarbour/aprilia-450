@@ -196,6 +196,19 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a heat test or a better heat estimate that shows the metal between the exhaust valves too hot for A356; a gasket maker who cannot hold the holes; or a foundry that cannot cast the coolant space.
 
+## D-28 Joints that hold the throttle bodies, exhaust pipes, stator and clutch basket in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #173. Nothing has been built. The scan figures come from [`tools/scan/port_faces.py`](../tools/scan/port_faces.py) and are listed in [section 6 of the reference data](reference/engine-reference-data.md#6-interface-measured-from-the-engine-scan-sxv-550).
+
+- **Throttle body joint.** Each throttle body is held to its head by two M6 screws through a flat spacer, with an O-ring on each side. The spacer is 4 mm of cotton-phenolic laminate (assumed), which is meant to slow the heat passing from the head to the throttle body. The rubber ring drawn before had nothing to hold it, and neither did the throttle body. A rubber boot with two clips was not chosen, because it needs a spigot on each side and a longer inlet tract.
+- **Exhaust outlet.** Each exhaust face gains the original's socket (about 38 mm across and 6.4 mm deep) and two threaded lugs 49.5 mm apart, all measured on the scan. The M6 thread is assumed from the size of the holes. The outlet was a bare hole before, so a pipe could not be fixed to it.
+- **Alternator stator.** Three M5 screws hold the stator to three pads inside the alternator cover, and a ring on the cover centres it. The number and circle of the screws are assumed and follow the alternator chosen.
+- **Clutch basket.** A bearing and a thrust washer carry the basket on the input shaft. The bearing is drawn as a plain sleeve that stands for a needle bearing.
+
+**Interface.** The position, angle and bore of all four port faces stay the same. The outline of the exhaust faces changes from a plain ring to a socket with two lugs, whose faces stand 11 mm above the port face. The inlet outline is the one in D-27. No frame mount or output shaft changes.
+
+Reversal: a throttle body chosen with a different flange, an original exhaust pipe that does not fit the socket when it is tried, or a heat calculation that shows the spacer is not needed.
+
 ## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, a roller output bearing and an oil cooler (2026-12-24)
 Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. D-28 and D-29 are used by open pull requests. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
 
@@ -204,3 +217,11 @@ Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #17
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
 No mount, output shaft or port face moves.
+
+## D-31 The RXV 450 models place the ports lower and the sprocket further in than the scanned SXV 550 (2026-12-24)
+Drafting choices made by Claude, not by the owner, for issues #175 and #177. They change only the unmodified and modified RXV 450 models in [`model/original/`](../model/original/README.md). The custom engine's model and the table in reference data section 6 keep the scanned positions. Nothing has been measured on an RXV 450, and nothing has been built.
+
+- **The heads and ports stand 7.4 mm closer to the crank along each cylinder than in the scan.** The scan is of an SXV 550. Its case deck is taken to be 142.4 mm above the crank (inferred from a lug on both scanned heads), against 135 mm on the 450 (scaled from photographs of an RXV 450 case). Three other sources agree that the 550 is taller: the parts catalogue lists different barrels and cam chains and a chain guide plate of 177 mm for the 450 against 186 mm for the 550 (documented), and the technical course's section drawing puts the camshaft 110.5 mm above a 135 mm deck, against 108.6 mm drawn here and 116 mm before (calculated). Reversal: a measurement from the case deck to the head cover joint on an RXV 450. The model has 78.6 mm.
+- **The sprocket seat stands 90.9 mm from the centre plane, not 98.9 mm.** The parts catalogue gives a spacer of 25 x 32 x 14 mm for the RXV and 25 x 32 x 22 mm for the SXV (documented), so the seat moves 8 mm inwards (calculated, if the bearing and seal stand in the same place on both). The end of the shaft is moved by the same 8 mm, to 107.4 mm (assumed). Reversal: a measurement of either on an RXV 450.
+
+The custom engine has to fit an RXV frame, so its output shaft and ports need the same check before they are fixed. This entry does not change them.

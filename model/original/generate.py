@@ -46,6 +46,10 @@ def names(rows):
     d = {k: value(r['value']) for k, r in rows.items()}
     sin, cos = lambda a: math.sin(math.radians(a)), lambda a: math.cos(math.radians(a))
     d.update(sin=sin, cos=cos, wall=d['wall'])
+    # Heights scanned on the 550 count from its own, higher deck; from here on they count from the 450's
+    d['drop'] = round(d['deck_scan'] - d['deck'], 3)
+    for k in ('ex_z', 'in_z', 'cam_z', 'joint_z', 'top_z', 'plug_z'):
+        d[k] = round(d[k] - d['deck_scan'], 3)
     d['front_lean_dir'], d['rear_lean_dir'] = -d['front_lean'], d['rear_lean']
 
     # Valve gear, in the head's own axes
@@ -53,8 +57,8 @@ def names(rows):
     d['in_angle'] = round(math.degrees(math.atan2(-y, z)), 3)
     d['in_top'] = round(math.hypot(y, z) - d['cam_base'], 3)
     d['in_valve_len'] = round(d['in_top'] - 4.6, 3)
-    d['in_spring'], d['in_installed'] = 57, 32
-    d['ex_spring'], d['ex_installed'] = 53, 31
+    d['in_spring'], d['in_installed'] = 49.6, 32
+    d['ex_spring'], d['ex_installed'] = 45.4, 31
     d['ex_tip_y'] = d['ex_seat_y'] + d['ex_valve_len'] * sin(d['ex_angle'])
     d['ex_tip_z'] = d['seat_z'] + d['ex_valve_len'] * cos(d['ex_angle'])
     d['ex_base'] = 14
@@ -129,7 +133,7 @@ def names(rows):
                                      for i in range(d['clutch_springs']))
 
     # Starter train: motor, double gear, intermediate gear, crank gear
-    st = d['st'] = [int(t) for t in d['start_teeth'].split(':')]
+    st = d['st'] = [d['start_motor_teeth']] + [int(t) for t in d['start_teeth'].split(':')]
     motor = (d['nose_y'], d['nose_z'])
     posts = [(d[f'start_post_{k}_y'], d[f'start_post_{k}_z']) for k in 'ab']
     r1, r2, r3 = (st[0] + st[1]) / 2, st[2] + st[3], st[3] + st[4]
@@ -140,7 +144,9 @@ def names(rows):
     t1 = g.mesh(g.direction(idler, double), st[3], t2, st[2])
     d['st_turn'] = [g.mesh(g.direction(double, motor), st[1], t1, st[0]), t1, t1, t2, 0]
     d['added'], r, x = ring_height(d), d['fly_r'], d['fly_x']
-    rim = [[x + d['fly_len'], r], [RIM_END, r], [RIM_END, round(r + d['added'], 3)], [x, round(r + d['added'], 3)]] if d['added'] else [[x + d['fly_len'], r], [x, r]]
+    # A 3 mm bevel (assumed) keeps the rim's outer corner clear of the generator cover
+    end = [[x + d['fly_len'], r - 3], [x + d['fly_len'] - 3, r]]
+    rim = end + [[RIM_END, r], [RIM_END, round(r + d['added'], 3)], [x, round(r + d['added'], 3)]] if d['added'] else end + [[x, r]]
     d['rim'] = ', '.join(map(str, rim))
 
     # Oil pump gears: from the clutch housing to the idler on its post, then to the pump
@@ -247,6 +253,7 @@ def write_parts(out, d, rows):
         body, used = fill(body.strip('\n'), d)
         (name, _), (color, _), (material, more) = fill(name, d), fill(color, d), fill(material, d)
         used |= more | ({'ratio'} if 'dish_cut' in used else set()) | ({'fly_added', 'fly_r', 'fly_len'} if 'rim' in used else set())
+        used |= {'start_teeth', 'start_motor_teeth'} if 'st' in used else set()
         lines = [f"  // {rows[k]['what']}: {rows[k]['value']}{' ' + rows[k]['unit'] if rows[k]['unit'] else ''}, {rows[k]['status']}"
                  + (f" ({rows[k]['source']})" if rows[k]['source'] else '') for k in rows if k in used]
         head = [f'partdown 2', f'part "{name}" {{', f'  {material}', f'  color "{color}"', f'  {made}']
@@ -394,8 +401,8 @@ def assembly(d, title):
     a.shaft('crank_axis', 0, (0, 0))
     a.use('crank', 'crank')
     a.add('joint spin = revolute(crank_axis, crank.axis, same_way: true, at: 0 deg)')
-    a.fixed('main_shell_left', 'shell', a.shaft('main_seat_left', 53.5, (0, 0)), inner=38, outer=41, width=20)
-    a.fixed('main_shell_right', 'shell', a.shaft('main_seat_right', -53.5, (0, 0)), inner=38, outer=41, width=20)
+    a.fixed('main_shell_left', 'shell', a.shaft('main_seat_left', 53.5, (0, 0)), inner=d['main_d'], outer=41, width=20)
+    a.fixed('main_shell_right', 'shell', a.shaft('main_seat_right', -53.5, (0, 0)), inner=d['main_d'], outer=41, width=20)
     for i in range(1, 15):
         m7 = i in (1, 4, 6, 9, 11, 13, 14)
         a.fixed(f'case_screw_{i}', 'case_screw', f'case_left.joint_screw_{i}', size=7 if m7 else 6, length=42 if m7 else {2: 75, 7: 55}.get(i, 65))
@@ -412,16 +419,16 @@ def assembly(d, title):
     a.fixed('lay_gear', 'lay_gear', 'lay_shaft.gear_seat', own='axis')
     a.fixed('impeller', 'impeller', 'lay_shaft.axis', own='axis')
     a.fixed('lay_bearing_right', 'bearing', a.shaft('lay_seat_right', -50, lay), bore=12, outer=28, width=8)
-    a.fixed('lay_bearing_left', 'bearing', a.shaft('lay_seat_left', 36, lay), bore=17, outer=22, width=14)
+    a.fixed('lay_bearing_left', 'bearing', a.shaft('lay_seat_left', 36, lay), bore=14, outer=22, width=13)
 
     a.add('// Clutch and gearbox. First gear is shown engaged; the other secondary gears turn at their own speeds')
     main_ratio = -d['pinion_teeth'] / d['clutch_teeth']
     a.turning('mainshaft', 'mainshaft', a.shaft('main_axis', 0, main), main_ratio)
     for n in ('clutch_basket', 'clutch_hub', 'pressure_plate', 'push_rod'):
         a.fixed(n, n, 'mainshaft.axis', own='axis')
-    a.fixed('clutch_nut', 'hex_nut', 'mainshaft.clutch_nut_seat', own='axis', across=30, thread=25, height=5)
+    a.fixed('clutch_nut', 'hex_nut', 'mainshaft.clutch_nut_seat', own='axis', across=30, thread=18, height=5)
     x = -125.9
-    steels = [2, 2, 2, 2, 2, 1.5, 1.5]
+    steels = [1.5, 2, 2, 2, 2, 2, 1.5]  # the thin plates first and last (documented, course p. 34)
     for i in range(d['friction_n']):
         a.frame(f'friction_seat_{i + 1}', (x, *main), (1, 0, 0), (0, 1, 0))
         a.fixed(f'friction_plate_{i + 1}', 'friction_plate', f'friction_seat_{i + 1}', own='axis')
@@ -487,8 +494,8 @@ def assembly(d, title):
     a.fixed('filter_cap', 'filter_cap', a.shaft('filter_cap_axis', 0, (d['filter_y'], d['filter_z'])), own='axis')
     a.fixed('pump_cover', 'pump_cover', a.shaft('pump_cover_axis', 0, (d['pump_y'], d['pump_z'])), own='axis')
     if d['oil_cooler'] != 'none':
-        # Ahead of the front cylinder, where the bike's place for it is not chosen
-        a.frame('cooler_place', (0, -330, 60), (0, 0, 1), (1, 0, 0))
+        # Beside the engine, out of the front tyre's path. Its place on the bike is not chosen
+        a.frame('cooler_place', (-190, -120, 90), (0, 0, 1), (0, 1, 0))
         a.fixed('oil_cooler', 'oil_cooler', 'cooler_place')
     a.add(f"pose front_top = [spin: {d['front_lean']:g} deg]")
     a.add(f"pose rear_top = [spin: {360 - d['rear_lean']:g} deg]")
@@ -525,27 +532,35 @@ def accuracy_tab(a, d, rows):
             'look': 'home', 'rows': out}
 
 
+D18 = 'Not yet accepted (D-18, proposed by Claude).'
+D30 = 'Not yet accepted (D-30, proposed by Claude).'
+
+
 def changes_tab(d):
     """What the modified engine changes. Drawn changes colour their parts; the rest change no drawn shape."""
     drawn = [
-        ('Pistons', ['front_piston', 'rear_piston'], f"{d['ratio']}:1", f"Compression {d['ratio']}:1 in place of 13:1, from a dish {d['dish']:.2f} mm deep in the crown. New forged pistons (D-15)."),
-        ('Inlet buckets', [f'{c}_inlet_bucket_{k}' for c in ('front', 'rear') for k in 'ab'], 'DLC coated', 'Same shape, with a hard carbon coating. Ask the rebuilder which buckets are fitted before buying any (D-18, proposed by Claude).')]
+        ('Pistons', ['front_piston', 'rear_piston'], f"{d['ratio']}:1", f"Compression {d['ratio']}:1 in place of 13:1, from a dish {d['dish']:.2f} mm deep in the crown. New forged pistons (D-15). The original pistons stay in for a first build only if they are sound and not the early flat-top type (D-18)."),
+        ('Proposal: inlet buckets', [f'{c}_inlet_bucket_{k}' for c in ('front', 'rear') for k in 'ab'], 'DLC coated', f'Same shape, with a hard carbon coating. Ask the rebuilder which buckets are fitted before buying any, and clean the oil jet in each head. {D18}'),
+        ('Proposal: later starter gears', ['starter_double', 'starter_idler', 'starter_ring'], '9/55, 22 and 52 teeth', f"Aprilia's later set, from engine 2439, in place of 10/55, 21 and 53 teeth. Fit it only if the early set is there. {D18}")]
     if d['fly_added']:
         drawn.append(('Flywheel', ['flywheel'], f"+{d['fly_added']} g", 'Metal added to the rim. Only after the crank taper has been measured (D-15). It clears the drawn cover by about 1.5 mm, but the inside of the cover is assumed.'))
     if d['out_bearing'] == 'roller':
-        drawn.append(('Proposal: roller bearing', ['out_bearing_left'], 'NUP 205 ECP', 'In place of the ball bearing of the same size beside the sprocket. The ball bearing is calculated to be overloaded. Not yet accepted (D-30, proposed by Claude).'))
+        drawn.append(('Proposal: roller bearing', ['out_bearing_left'], 'NUP 205 ECP', f'In place of the ball bearing of the same size beside the sprocket. The ball bearing is calculated to be overloaded. What holds the shaft endways is not settled. {D30}'))
     if d['oil_cooler'] != 'none':
-        drawn.append(('Proposal: oil cooler', ['oil_cooler'], 'About 45 W/K', 'A stand-in: its size, shape and place on the bike are assumed, and the thermostat and hoses are not drawn. Not yet accepted (D-30, proposed by Claude).'))
-    rest = [] if d['fly_added'] else [
-        ('Proposal: flywheel weight', 'None', 'No added weight on the first build, in place of up to 250 g under D-15. Not yet accepted (D-30, proposed by Claude).')]
-    rest += [
+        drawn.append(('Proposal: oil cooler', ['oil_cooler'], 'About 45 W/K', f"A stand-in for size only. It is drawn beside the engine to keep it out of the front tyre's path. Its place is not chosen, and it has not been checked against the frame, the radiator or the rider's leg. The thermostat and hoses are not drawn. {D30}"))
+    rest = [
         ('Rev limit', '10,000 rpm', 'In place of 11,500, set in the engine computer (D-15).'),
         ('Rear sprocket', '44 teeth', 'In place of 48. The front sprocket stays at 15 teeth. The rear sprocket is not part of the engine, so it is not drawn (D-15).'),
-        ('Engine oil', '2.1 litres', 'In place of 1.25 at each change, to start with every 25 hours, or every 12 hours off road until an oil sample supports more (D-15).'),
+        ('Engine oil', '2.1 litres', 'In place of 1.25 at each change. Change it every 25 hours to start with, and take an oil sample by 12 hours (D-15). This may need a larger oil tank. That has not been checked, and no tank is drawn.'),
         ('Valve springs', 'Original', 'Kept for a first build if they measure within limits (D-15).'),
-        ('Pump seals', 'New', 'Oil pump and water pump shaft seals, unless the rebuild renewed them (D-18, proposed by Claude).'),
-        ('Rod screws', 'New', 'New screws whenever a rod is opened (D-18, proposed by Claude).')]
-    rows = [{'name': n, 'parts': p, 'color': c, 'value': v, 'note': t} for (n, p, v, t), c in zip(drawn, ('yellow', 'blue', 'orange', 'red', 'purple'))]
+        ('Proposal: barrel height', 'Measure', f'If the rebuilder has no record, measure each barrel above the case at four points when the heads are next off. {D18}'),
+        ('Proposal: pump seals', 'New', f'Oil pump and water pump shaft seals, unless the rebuild renewed them. {D18}'),
+        ('Proposal: rod screws', 'New', f'New screws whenever a rod is opened, tightened by measured stretch. {D18}'),
+        ('Proposal: generator fixings', 'Check', f'Refit the stator screws with fresh thread lock, and check the flywheel nut. {D18}'),
+        ('Proposal: starting', 'Free the valves', f'Free the decompression valves, and crank for no more than 6 seconds. {D18}')]
+    if not d['fly_added']:
+        rest.insert(0, ('Proposal: flywheel weight', 'None', f'No added weight on the first build, in place of up to 250 g under D-15. {D30}'))
+    rows = [{'name': n, 'parts': p, 'color': c, 'value': v, 'note': t} for (n, p, v, t), c in zip(drawn, ('yellow', 'blue', 'green', 'orange', 'red', 'purple'))]
     rows += [{'name': n, 'value': v, 'note': t} for n, v, t in rest]
     return {'title': 'Changes', 'about': 'Shows what differs from the unmodified engine', 'show': 'model', 'format': '3.148',
             'headline': 'Changes from the original', 'look': 'home', 'rows': rows,

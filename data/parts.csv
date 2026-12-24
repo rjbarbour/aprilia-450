@@ -128,6 +128,7 @@ water-pump,custom,Water pump housing,Lubrication and cooling,,custom,,,,,,,,wate
 water-pump-shaft,custom,Water pump gear and shaft,Lubrication and cooling,,custom,,,,,,,,water_pump_shaft.part,,,,
 primary-pinion,custom,Primary pinion,"Clutch, gearbox and final drive",,global-bin,,,,,,,,primary_pinion.part,,,,"With the clutch, else custom"
 clutch-basket,custom,Clutch basket with primary gear,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_basket.part,,,,"Complete clutch from one engine. Leads, not chosen: docs/reference/donor-parts.md, section 5"
+clutch-bush,custom,Clutch basket bearing and thrust washer,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_bush.part,,,,As the basket. Drawn as one plain sleeve that stands for a needle bearing
 clutch-hub,custom,Clutch hub,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_hub.part,,,,As the basket
 clutch-pack,custom,Clutch plates,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_pack.part,,,,As the basket
 clutch-pressure-plate,custom,Clutch pressure plate,"Clutch, gearbox and final drive",,global-bin,,,,,,,,pressure_plate.part,,,,As the basket
@@ -143,13 +144,16 @@ bearing-plate,custom,Output bearing retaining plate,"Clutch, gearbox and final d
 plate-screw,custom,Retaining plate screw,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,plate_screw.part,,,,
 front-sprocket,custom,Front sprocket,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,output_sprocket.part,,,,
 throttle-body,custom,Throttle body,"Fuel, ignition and electrical",,global-bin,,,,,,,,throttle_body.part,,,,
-inlet-sleeve,custom,Inlet sleeve,"Fuel, ignition and electrical",,custom,,,,,,,,inlet_sleeve.part,,,,Only the part in the gap is drawn; spigots and clips and the rubber grade are not chosen
+inlet-spacer,custom,Inlet spacer,"Fuel, ignition and electrical",,custom,,,,,,,,inlet_spacer.part,,,,"4 mm of cotton-phenolic laminate (assumed), to slow heat passing from the head to the throttle body"
+inlet-o-ring,custom,"Inlet O-ring, 42 x 2","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,inlet_o_ring.part,,,,Fluorocarbon rubber for petrol (assumed). One each side of each spacer
+inlet-screw,custom,"Throttle body screw, M6 x 25","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,inlet_screw.part,,,,Two for each throttle body
 injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,injector.part,,,,"Lead, not chosen: Bosch EV14; the maker publishes a model. See docs/reference/donor-parts.md, section 6"
 fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,,fuel_cap.part,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
 spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK CR8EB,,,,,,,spark_plug.part,,,,
 alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,global-bin,,,,,,,,rotor.part,,,,
 alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,
+stator-screw-custom,custom,"Stator screw, M5 x 25","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_screw.part,,,,The number and circle of the screws are assumed; they follow the alternator chosen
 starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5"
 starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
 starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_a.part,,,,Complete starter drive from one engine
@@ -170,6 +174,7 @@ valve-guide,custom,Valve guide,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One 
 selector-forks,custom,"Selector forks, shafts and detent","Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over"
 clutch-spring,custom,Clutch spring,"Clutch, gearbox and final drive",,global-bin,,,,,,,,,,6,assumed,The number follows the clutch chosen
 clutch-release,custom,Clutch release mechanism and hub nut,"Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over. Would change with a clutch from another engine"
+exhaust-pipe-fixing,custom,"Exhaust pipe flange, seal ring and screws","Fuel, ignition and electrical",,custom,,,,,,,,,,2,assumed,One set for each head; not drawn. The heads have the original's socket and two threads (measured on the scan; M6 assumed)
 inlet-rubber,custom,Inlet rubber,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,,,2,assumed,
 fuel-supply,custom,"Fuel hose, pump and pressure regulator","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,,,1,assumed,One set
 ecu,custom,Engine control unit,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,,,1,assumed,Must hold a rev limit

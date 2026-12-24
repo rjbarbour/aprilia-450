@@ -100,9 +100,26 @@ Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative i
 | Exhaust, front cylinder | −25.4 | −387.0 | +31.8 | 30.2 | |
 | Exhaust, rear cylinder | +26.0 | −76.5 | +94.7 | 30.3 | |
 
+**An RXV 450 probably differs in two places** (decision D-31). Its inlet and exhaust ports stand about 7.4 mm closer to the crank along each cylinder, because its case is lower than the 550's (inferred). Its sprocket seat stands about 8 mm further in, because its spacer is 14 mm long and the SXV's is 22 mm (calculated from the parts catalogue). The table keeps the scanned positions.
+
 Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 Nm; swingarm shaft nut M14, 100 Nm. Mount bolts in the parts catalogue: M10 × 1.25, lengths 202 mm and 102 mm.
 
 The rest of this section is a draft. It rests on an SXV 550 engine scan and an SXV 450 frame scan, and nothing in it has been checked on an RXV 450. The tape checks on [issue #2](https://github.com/rjbarbour/aprilia-450/issues/2) are still to be done.
+
+### Fixing points on the port faces
+
+Measured on the engine scan's point cloud with [`tools/scan/port_faces.py`](../../tools/scan/port_faces.py), on an SXV 550 engine. Distances are across the port face, from the centre of the port.
+
+| Feature | Position or size, mm | Status |
+|---|---|---|
+| Inlet: two screw lugs | (27.9, 16.25) and (−27.9, −16.25), so about 64.5 apart | measured |
+| Inlet: lug radius | 8.5 | measured |
+| Inlet: lug faces | level with the port face, within about 1 | measured |
+| Exhaust: socket round the port | about 38 across, 6.4 deep, about 46 outside | measured |
+| Exhaust: two screw lugs | (17.7, −17.3) and (−17.7, 17.3), so about 49.5 apart | measured |
+| Exhaust: lug radius | 8.5 | measured |
+| Exhaust: lug faces | 11.0 above the port face | measured |
+| Thread in the exhaust lugs | M6 | assumed from the size of the holes |
 
 ### End of the output shaft
 

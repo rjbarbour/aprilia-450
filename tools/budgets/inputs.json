@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798084603-bdfc", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
+    "model_version": {"value": "1798085895-1e16", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Cover and clutch spring screws, about 32", 180, 240, 360],
@@ -14,10 +14,10 @@
       ["Oil cooler with its bracket and guard, without hoses", 400, 600, 900],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
       ["Water pump impeller and seals", 40, 60, 90],
-      ["Sensors, switches, stator screws and leads", 80, 130, 200],
+      ["Sensors, switches and leads", 80, 130, 200],
       ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
     ]},
-    "perhaps_excluded": {"value": ["throttle", "sleeve", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"}
+    "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"}
   },
   "heat": {
     "split_low": {"value": [0.15, 0.05, 0.50], "status": "assumed, issue #13: share of wall heat that goes through the piston to the oil, share of the remaining fuel energy that enters the coolant round the exhaust port, share of friction that heats the oil"},
@@ -81,6 +81,19 @@
     "scavenge_bore": {"from": "model/source/case_right.part.txt", "match": "scavenge = cut\\(.*d: ([\\d.]+)\\)"},
     "filter_bore": {"from": "model/source/case_right.part.txt", "match": "dirty_gallery = cut\\(.*d: ([\\d.]+)\\)"},
     "gallery_bore": {"from": "model/source/case_right.part.txt", "match": " gallery = cut\\(.*d: ([\\d.]+)\\)"},
+    "relief_opens": {"from": "model/source/relief_valve.part.txt", "match": "opening at (\\d+) kPa", "note": "kPa, between the pump and the filter; the setting is assumed"},
+    "relief_rise": {"value": 1.1, "unit": "ratio: pressure at which the valve passes its full flow, over its opening pressure", "status": "assumed"},
+    "element_out": {"from": "model/source/filter_element.part.txt", "match": "circle\\(d: ([\\d.]+)\\) - circle"},
+    "element_in": {"from": "model/source/filter_element.part.txt", "match": "circle\\(d: [\\d.]+\\) - circle\\(d: ([\\d.]+)\\)"},
+    "element_long": {"from": "model/source/filter_element.part.txt", "match": "extrude\\(plan, ([\\d.]+)\\)"},
+    "element_pleat": {"value": 2.0, "unit": "mm between folds at the inside of the element", "status": "assumed"},
+    "element_ends": {"value": 2, "unit": "mm of the length, in all, lost to the two end caps", "status": "assumed"},
+    "element_paper": {"value": [0.6, 1.1e-11], "unit": "mm thick; m2, how easily oil passes through it", "status": "calculated from an assumed paper that passes 200 litres of air a second for each m2 at 200 Pa; a new, clean element"},
+    "element_usual": {"value": [0.06, 0.1], "unit": "l/min for each cm2 of paper", "status": "recalled: usual car engine filters; to be checked against a maker's figures"},
+    "bypass_opens": {"value": 100, "unit": "kPa across the filter", "status": "proposed; makers' usual figures are about 70 to 170, recalled"},
+    "spill_share": {"value": 0.5, "unit": "share of a main bearing's oil that leaves on its outer side, into the side chest", "status": "assumed: the groove is close to the middle"},
+    "rotor": {"value": [30, 21, 2.5], "unit": "mm: across the tips and the roots of the inner rotor, and thickness of each plate between the sets", "status": "assumed: about the largest that leaves a 4 mm wall in the drawn body"},
+    "pump_body": {"from": "model/source/oil_pump.part.txt", "match": "housing = extrude\\(body, ([\\d.]+)\\)"},
     "passages": {"unit": "name of the bore above, mm length, then which pump it serves", "status": "lengths measured in the model, rounded", "value": [
       ["Tank feed union (suction)", "tank_union_bore", 66, "feed"],
       ["Tank feed slot to the pump (suction)", ["tank_slot_width", "tank_slot_height"], 90, "feed"],
