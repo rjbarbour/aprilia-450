@@ -1,0 +1,53 @@
+Wall thickness of the case halves of model version 1798116223-cf5a, 2026-12-24, by tools/strength/case/wall_thickness.py. Measured on the model.
+Drilled and threaded holes are included. A very small figure can be the sharp edge where two cuts meet, and not a wall.
+
+Left half
+Wall area thinner than each limit, cm2, counting one of its two faces: 2 mm 0.7, 2.5 mm 6.8, 3 mm 25.3, 3.5 mm 47.3, 4 mm 132.9, 5 mm 271.0
+Places thinner than 3 mm, thinnest first, each 25 mm2 or more
+  0.18 mm at [26, -83, -62], 61 mm2
+  0.43 mm at [50, -14, 15], 36 mm2
+  0.62 mm at [73, 99, 74], 29 mm2
+  1.50 mm at [72, -141, -7], 41 mm2
+  1.50 mm at [72, -91, -44], 34 mm2
+  1.87 mm at [94, -138, -55], 102 mm2
+  1.95 mm at [94, 57, 104], 102 mm2
+  2.00 mm at [75, 6, 121], 71 mm2
+  2.00 mm at [94, -130, -45], 35 mm2
+  2.00 mm at [11, 62, 9], 127 mm2
+  2.01 mm at [93, 50, 93], 36 mm2
+  2.10 mm at [9, 58, -84], 28 mm2
+  2.16 mm at [61, 17, -74], 41 mm2
+  2.48 mm at [59, 7, 72], 146 mm2
+  2.48 mm at [32, -75, -93], 192 mm2
+  2.49 mm at [59, 16, 91], 169 mm2
+  2.49 mm at [52, -1, 53], 155 mm2
+  2.49 mm at [62, 20, 102], 39 mm2
+  2.50 mm at [51, -6, 29], 57 mm2
+  2.50 mm at [24, -97, -70], 123 mm2
+  2.52 mm at [19, -89, -79], 85 mm2
+  2.53 mm at [36, -102, -65], 117 mm2
+  2.55 mm at [58, -93, -74], 191 mm2
+  2.62 mm at [51, -77, -91], 160 mm2
+  2.70 mm at [49, -92, -64], 45 mm2
+  2.70 mm at [58, -84, -84], 35 mm2
+  2.70 mm at [16, 61, -12], 30 mm2
+
+Right half
+Wall area thinner than each limit, cm2, counting one of its two faces: 2 mm 0.4, 2.5 mm 6.5, 3 mm 18.8, 3.5 mm 32.0, 4 mm 52.9, 5 mm 146.9
+Places thinner than 3 mm, thinnest first, each 25 mm2 or more
+  0.64 mm at [-17, -17, 106], 45 mm2
+  2.00 mm at [-94, -115, 29], 96 mm2
+  2.00 mm at [-93, 154, -56], 113 mm2
+  2.00 mm at [-12, 62, 9], 151 mm2
+  2.01 mm at [-93, -127, 33], 30 mm2
+  2.37 mm at [-52, 200, 64], 66 mm2
+  2.47 mm at [-59, -70, 46], 223 mm2
+  2.47 mm at [-22, 61, -73], 47 mm2
+  2.48 mm at [-62, -69, 75], 259 mm2
+  2.48 mm at [-60, -68, 58], 82 mm2
+  2.48 mm at [-54, -65, -13], 135 mm2
+  2.48 mm at [-52, -63, -26], 96 mm2
+  2.48 mm at [-59, -69, 24], 136 mm2
+  2.49 mm at [-64, -67, 93], 25 mm2
+  2.51 mm at [-57, -35, -86], 64 mm2
+  2.59 mm at [-89, -115, 13], 26 mm2
