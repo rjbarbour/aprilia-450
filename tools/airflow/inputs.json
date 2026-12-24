@@ -1,0 +1,254 @@
+{
+ "_note": "Inputs to airflow.py. Engine dimensions, compression ratios, cam timing, burn shape, wall temperatures, wall heat and friction formula are read from tools/cylinder/inputs.json and are not repeated. Valve flow comes from cfd/port_flow.csv. Ranges are [low, high]; every value between them is taken as equally likely.",
+ "sampled": {
+  "flow": {
+   "range": [
+    0.9,
+    1.15
+   ],
+   "status": "assumed",
+   "note": "Multiplies the calculated valve flow of every engine"
+  },
+  "original_head": {
+   "range": [
+    0.85,
+    1.15
+   ],
+   "status": "assumed",
+   "note": "Multiplies it again for the original's head, whose ports are not held. The original starts from the drawn port with its valve pockets opened out, which is closer to published stock four-valve heads; see README.md"
+  },
+  "burn": {
+   "range": [
+    45,
+    70
+   ],
+   "unit": "crank deg, start to 99.9% burned",
+   "status": "assumed; 70 is the 31 degrees from 10 to 90% burned used in the KTM thesis"
+  },
+  "friction": {
+   "range": [
+    0.7,
+    1.05
+   ],
+   "unit": "ratio to the formula in tools/cylinder",
+   "status": "assumed; about 0.7 gives the constants used in the KTM thesis"
+  },
+  "inlet_outside_head": {
+   "range": [
+    130,
+    300
+   ],
+   "unit": "mm, throttle body and trumpet, from the head's inlet face to the airbox",
+   "status": "assumed"
+  },
+  "airbox": {
+   "range": [
+    3,
+    8
+   ],
+   "unit": "litres",
+   "status": "assumed"
+  },
+  "snorkel_d": {
+   "range": [
+    38,
+    50
+   ],
+   "unit": "mm, airbox mouth",
+   "status": "assumed"
+  },
+  "front_pipe": {
+   "range": [
+    500,
+    1000
+   ],
+   "unit": "mm, front exhaust port to the join",
+   "status": "assumed"
+  },
+  "rear_pipe": {
+   "range": [
+    300,
+    700
+   ],
+   "unit": "mm, rear exhaust port to the join",
+   "status": "assumed"
+  },
+  "pipe_d": {
+   "range": [
+    31,
+    38
+   ],
+   "unit": "mm, bore of both",
+   "status": "assumed; the port face is 30.2 mm (measured, engine scan)"
+  },
+  "silencer": {
+   "range": [
+    2.5,
+    7
+   ],
+   "unit": "litres",
+   "status": "assumed"
+  },
+  "tail_d": {
+   "range": [
+    32,
+    45
+   ],
+   "unit": "mm, silencer outlet",
+   "status": "assumed"
+  },
+  "charge_wall": {
+   "range": [
+    305,
+    345
+   ],
+   "unit": "K, inlet pipe wall",
+   "status": "assumed"
+  }
+ },
+ "fixed": {
+  "ambient": {
+   "value": [
+    101325,
+    298
+   ],
+   "unit": "Pa, K",
+   "status": "assumed"
+  },
+  "exhaust_wall": {
+   "value": 700,
+   "unit": "K",
+   "status": "assumed"
+  },
+  "exhaust_heat": {
+   "value": 1.5,
+   "unit": "ratio to steady pipe flow",
+   "status": "assumed"
+  },
+  "gamma": {
+   "value": [
+    1.38,
+    1.31
+   ],
+   "unit": "inlet, exhaust",
+   "status": "assumed"
+  },
+  "join": {
+   "value": [
+    0.3,
+    400,
+    42
+   ],
+   "unit": "litres at the join; mm of pipe from it to the silencer; mm bore",
+   "status": "assumed"
+  },
+  "throttle_loss": {
+   "value": 0.15,
+   "unit": "share of the speed head",
+   "status": "assumed; the butterfly and its spindle at full throttle. See cfd/port_flow.csv for the calculated effect"
+  },
+  "cell": {
+   "value": 12,
+   "unit": "mm, length of a pipe cell",
+   "status": "chosen; checked against 6 mm"
+  },
+  "firing": {
+   "value": 283,
+   "unit": "crank degrees, rear cylinder after front",
+   "status": "documented, reference data section 4"
+  }
+ },
+ "engines": {
+  "original": {
+   "label": "Original RXV 450, 13:1",
+   "like": "original_rxv",
+   "compression_ratio": 13.0,
+   "original_head": true,
+   "pocket": "relieved"
+  },
+  "modified": {
+   "label": "Modified original, 12:1",
+   "like": "original_rxv",
+   "compression_ratio": 12.0,
+   "original_head": true,
+   "pocket": "relieved"
+  },
+  "custom": {
+   "label": "Custom engine as drawn, 11.78:1",
+   "like": "custom",
+   "compression_ratio": 11.78,
+   "original_head": false,
+   "pocket": "as drawn"
+  },
+  "custom_relieved": {
+   "label": "Custom engine, valve pockets opened out",
+   "like": "custom",
+   "compression_ratio": null,
+   "original_head": false,
+   "pocket": "relieved"
+  }
+ },
+ "speeds": [
+  2000,
+  3000,
+  4000,
+  5000,
+  6000,
+  7000,
+  8000,
+  8500,
+  9000,
+  10000,
+  11000
+ ],
+ "samples": 96,
+ "published": {
+  "torque": [
+   42,
+   8500,
+   3
+  ],
+  "power_hp": [
+   51.3,
+   10000,
+   3
+  ],
+  "status": "documented as a claim, reference data section 2 (MOTORRAD, November 2005); the third figure is the tolerance used here (assumed)"
+ },
+ "relief_volume_cc": {
+  "value": [
+   1.54,
+   0.87
+  ],
+  "status": "calculated from cfd/shapes.py: chamber volume added by opening the two inlet and the two exhaust pockets at 45 degrees. It lowers the custom engine's compression ratio"
+ },
+ "length_trial": {
+  "value": [
+   130,
+   200,
+   300,
+   400
+  ],
+  "unit": "mm, inlet length outside the head",
+  "status": "chosen, to show what a longer or shorter inlet does to the curve"
+ },
+ "tunings": {
+  "torque_limit": 42,
+  "limiter": {
+   "modified": [
+    10000,
+    8000
+   ],
+   "custom": [
+    9000,
+    8000
+   ]
+  },
+  "status": "sport and adventure: docs/design-basis.md section 15; adventure is a proposal the owner has not confirmed"
+ },
+ "model_error": {
+  "value": 0.08,
+  "unit": "share of torque, one standard deviation",
+  "status": "calculated: root mean square difference from the measured KTM 510, see results.md. One engine only"
+ }
+}

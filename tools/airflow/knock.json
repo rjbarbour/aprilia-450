@@ -1,0 +1,186 @@
+{
+ "_note": "Inputs to knock.py, each with its evidence status.",
+ "burned_at_end": {
+  "value": 0.9,
+  "unit": "share burned when the sum stops",
+  "status": "assumed; the last gas burns against cool walls"
+ },
+ "test_engine": {
+  "note": "The CFR octane-rating engine. Iso-octane case: Development of a Virtual CFR Engine Model for Knocking Combustion Analysis (https://scispace.com/pdf/development-of-a-virtual-cfr-engine-model-for-knocking-22a2a4nsp7.pdf), tables 1 to 3. Gasoline cases: Pipitone and Beccari, Combustion Science and Technology, 2014, table 3, light knock (http://emilianopipitone.altervista.org/files/pubblicazioni/GCST-2014-0034%20-%20Knock%20Prediction%20Model%20for%20Gasoline-LPG%20Mixtures.pdf). Its fuel's motor octane number comes to about 84 from the paper's own formula; research octane 95 is inferred from that.",
+  "bore": 82.55,
+  "stroke": 114.3,
+  "rod": 254,
+  "inlet_closes_abdc": 34,
+  "heating_K": {
+   "value": 65,
+   "status": "assumed: rise from the inlet to the gas at inlet closing. The iso-octane source gives 410 K at closing with air entering at 325 K"
+  },
+  "residual": {
+   "value": 0.06,
+   "status": "documented, iso-octane source, table 3"
+  },
+  "flame_delay_deg": {
+   "value": 4,
+   "status": "assumed, spark to the start of the burn curve"
+  },
+  "burn_deg": {
+   "value": 55,
+   "status": "assumed, start to 99.9% burned"
+  },
+  "cases": [
+   {
+    "name": "Iso-octane, research octane test",
+    "compression_ratio": 7.55,
+    "rpm": 600,
+    "spark_btdc": 13,
+    "inlet_K": 345,
+    "phi": 1.12,
+    "octane": 100,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 10, inlet 50 C",
+    "compression_ratio": 7.47,
+    "rpm": 900,
+    "spark_btdc": 10,
+    "inlet_K": 323,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 10, inlet 80 C",
+    "compression_ratio": 7.12,
+    "rpm": 900,
+    "spark_btdc": 10,
+    "inlet_K": 353,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 10, inlet 110 C",
+    "compression_ratio": 6.92,
+    "rpm": 900,
+    "spark_btdc": 10,
+    "inlet_K": 383,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 10, inlet 140 C",
+    "compression_ratio": 6.7,
+    "rpm": 900,
+    "spark_btdc": 10,
+    "inlet_K": 413,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 30, inlet 50 C",
+    "compression_ratio": 6.11,
+    "rpm": 900,
+    "spark_btdc": 30,
+    "inlet_K": 323,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 30, inlet 80 C",
+    "compression_ratio": 5.86,
+    "rpm": 900,
+    "spark_btdc": 30,
+    "inlet_K": 353,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 30, inlet 110 C",
+    "compression_ratio": 5.5,
+    "rpm": 900,
+    "spark_btdc": 30,
+    "inlet_K": 383,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   },
+   {
+    "name": "Gasoline, spark 30, inlet 140 C",
+    "compression_ratio": 5.41,
+    "rpm": 900,
+    "spark_btdc": 30,
+    "inlet_K": 413,
+    "phi": 1.0,
+    "octane": 95,
+    "pressure_closing": 101325
+   }
+  ]
+ },
+ "engine_cases": {
+  "sets": {
+   "value": 6,
+   "unit": "sets of inputs, the ones that match the published torque and power best",
+   "status": "chosen"
+  },
+  "engines": {
+   "value": [
+    "original",
+    "modified",
+    "custom"
+   ],
+   "unit": "the original at 13:1 is a check: it is sold for pump petrol",
+   "status": "chosen"
+  },
+  "speeds": {
+   "value": [
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000,
+    10000
+   ],
+   "unit": "rpm",
+   "status": "chosen"
+  },
+  "burn_centres": {
+   "value": [
+    8,
+    14,
+    20,
+    26,
+    34
+   ],
+   "unit": "crank degrees after top dead centre at which half the fuel has burned",
+   "status": "chosen; 8 is about best torque (recalled)"
+  },
+  "hotter": {
+   "value": 20,
+   "unit": "K added to the 25 C air and to the inlet walls in the hot case",
+   "status": "assumed: hot day and heat from the engine at low road speed"
+  },
+  "steady": {
+   "value": [
+    6676,
+    15.9
+   ],
+   "unit": "rpm and kW at the crank, 70 mph on 15/42",
+   "status": "calculated, docs/design-basis.md section 15"
+  },
+  "fuels": {
+   "value": [
+    95,
+    98
+   ],
+   "unit": "research octane number",
+   "status": "premium and super unleaded in the UK (recalled)"
+  }
+ }
+}
