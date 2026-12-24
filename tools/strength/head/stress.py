@@ -33,8 +33,9 @@ PUMP = {"full": 9000, "cruise": 6994}          # rpm; the coolant's film follows
 STUD, STUD_X, STUD_Y = 26500., SIZE["stud_x"], SIZE["stud_y"]         # N a stud (model/checks/studwall.py)
 NUTS = [(-STUD_Y, parameter("head", "in_nut_seat")), (STUD_Y, parameter("head", "ex_nut_seat"))]         # y and seat height
 SEAL, PRESSURE = SIZE["bore"]/2, 7.3           # the radius over which the gas pushes, mm; peak of the average cycle, MPa
-# The exhaust port's middle line, for telling its wall from the rest: x, y, z in mm. The other port mirrors it
-LINE = np.array([[14.5, 15.78, 6.36], [14.12, 17.63, 10.54], [13.3, 20.54, 13.79], [12.52, 24.48, 16.03], [12.24, 29.42, 17.16], [12.95, 35.36, 17.09], [7.6, 47.6, 17.35], [16.5, 63, 20.05]])
+# The exhaust port's middle lines, for telling its wall from the rest: x, y, z in mm, as model/generators/ports.py wrote them
+PORT_LINES = json.loads((HERE.parents[2]/"model/generators/ports.json").read_text())["exhaust"]
+LINES = [np.array(PORT_LINES[k])[::step] for k, step in (("a", 20), ("b", 20), ("fork", 20), ("bore", 1))]
 START = time.time()
 
 
@@ -62,10 +63,10 @@ class Head:
         _, some = near.query(c, k=8)
         weight = film["area"][some]
         self.film = (film["h"][some]*weight).sum(1)/weight.sum(1)
-        groove = (r > 42.8) & (r < 48.3) & (c[:, 1] > 30) & (c[:, 2] > .05) & (c[:, 2] < 1.55) & ~wet
-        self.film[groove] = 2000.                   # open to the barrel's jacket through the gasket: film assumed
-        self.wet = wet | groove
-        self.port = (self.beside(LINE) | self.beside(LINE*[-1, 1, 1])) & ~self.wet & (c[:, 1] < 62)
+        face = (r > 43) & (r < 48) & (c[:, 1] > abs(c[:, 0])*1.28) & (abs(c[:, 2]) < .05)
+        self.film[face] = 2000.                     # the gasket is open here to the barrel's jacket: film assumed
+        self.wet = wet | face
+        self.port = np.any([self.beside(line) for line in LINES], 0) & ~self.wet & (c[:, 1] < 62)
         other = ~self.wet & ~self.port
         roof = (r < 38.4) & (c[:, 2] < 14) & (n[:, 2] < -.05) & (c[:, 2] > .05)
         rim = (r < 37.9) & (c[:, 2] < 8) & ((abs(n[:, 2]) <= .05) | (c[:, 2] < .05))

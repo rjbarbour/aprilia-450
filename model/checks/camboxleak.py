@@ -19,7 +19,7 @@ def engine(cy, p):
     x, y, z = np.moveaxis(np.asarray(p, float), -1, 0); h = -1 if cy == 'front' else 1; t = math.radians(B[cy]['lean']) * h; z = z + BASE
     return np.stack([B[cy]['x'] + h * x, h * y * math.cos(t) + z * math.sin(t), -h * y * math.sin(t) + z * math.cos(t)], -1)
 
-axes = [np.arange(a, b, PITCH) for a, b in ((-76, 88), (-76, 66), (0.3, 142))]
+axes = [np.arange(a, b, PITCH) for a, b in ((-76, 86), (-103, 64), (0.3, 142))]
 grid = np.stack(np.meshgrid(*axes, indexing='ij'), -1); shape = grid.shape[:3]; index = np.arange(np.prod(shape)).reshape(shape)
 faults = 0
 for cy in B:

@@ -18,16 +18,18 @@ def bore(name):
 # Choices made here (all assumed; nothing is flow-tested):
 IN_D, EX_D = 25, 21            # branch bores, as before
 IN_C, EX_C = 11.0, 9.5             # half the distance between the two branch centres where they end at the fork
-IN_L, EX_L = 16.0, 11.0            # length of each fork, from its first outline to the start of the face bore
+IN_L, EX_L = 25.0, 22.0            # length of each fork, from its first outline to the start of the face bore
 RINGS = {'in': 7, 'ex': 6}         # circles in each branch
 NOSE_R = 1.5                       # radius of the rounded nose on the wall between the two branches, and of the ridges that wall leaves on the roof and floor
 # Direction of flow at the first outline of each fork, as (heading from +y toward +x, elevation), degrees.
-# Inlet: None, the fork is straight and in line with the face bore.
+# Inlet: None, the fork is straight and in line with the face bore. It ends 9 mm further out than it did, to leave more metal under the inlet buckets' bores (#240).
 # Exhaust: the valves stand at 16 degrees and the face bore rises at only 8.6 degrees and points 30 degrees to one side, so one
 # bend in a 21 mm branch from the valve straight into the bore line would have a centre-line radius under 10 mm, less than the
-# branch's own radius. The branches therefore rise a little over the bore line and the fork makes the last 23 degrees of the turn.
-# A search over this direction and the fork length (scripts kept in the job log) gave the gentlest bends at heading 12, elevation -6.
-IN_DIR, EX_DIR = None, (12.0, -6.0)
+# branch's own radius. The branches therefore rise a little over the bore line and the fork makes the last 18 degrees of the turn.
+# The fork ends on the face bore's line where the bore's floor is 4 mm above the gasket face (#240); it used to end 10.6 mm further in, where the floor
+# was 2.4 mm up. Of the directions and lengths tried from there, heading 16, elevation -3 and 22 mm gave bends as gentle as before without
+# bringing the roof nearer to the coolant.
+IN_DIR, EX_DIR = None, (16.0, -3.0)
 
 def bezier(p0, t0, p3, t3, a, b, n=241):
     p1 = p0 + a * t0; p2 = p3 - b * t3; u = np.linspace(0, 1, n)[:, None]
@@ -89,7 +91,7 @@ def port(key, tag, vx, vy, axis, d, c, L, way, bname, face):
     rounded = lambda points: (np.round(points, 6) + 0.0).tolist()
     out[key] = dict(a=rounded(dense['a']), b=rounded(dense['b']), fork=rounded(mid), bore=rounded([b0, b1]), face=face, d=d)
 
-head = '''  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
+head = '''  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 18 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
   // why: the wall between the two branches used to start as a sharp edge. Its nose now has a 1.5 mm radius, and so have the two ridges it leaves along the roof and floor as far as the fork, where the fork's first outline is rounded to match. A rounded nose is meant to split the inlet flow, and join the exhaust flow, with less disturbance than a knife edge (not tested). The radius is assumed
   // rough: the shapes are chosen by eye and area, and nothing here is flow-tested
