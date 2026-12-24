@@ -10,7 +10,7 @@ part "Oil cooler stone guard" {
   param ear_x: length = 94 in 88..98 "Mounting holes from the middle, across"
   param ear_z: length = 45 in 30..52 "Mounting holes from the middle, up and down"
   let front = -deep / 2 - 9
-  let foot = deep / 2 - 4.5
+  let foot = deep / 2 - 3
   sketch plan on xy(-59) { bend = polygon([[-85, front], [85, front], [85, foot - 1.5], [102, foot - 1.5], [102, foot], [83.5, foot], [83.5, front + 1.5], [-83.5, front + 1.5], [-83.5, foot], [-102, foot], [-102, foot - 1.5], [-85, foot - 1.5]]) }
   sheet = extrude(plan, 118)
   frame ahead = place(origin: [0, front - 1, 0], z: [0, -1, 0], x: [1, 0, 0])
