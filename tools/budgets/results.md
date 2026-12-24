@@ -42,6 +42,60 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
+### Both engines on the same list of parts
+
+The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, generator, pumps, throttle bodies, injectors, plugs, output sprocket and its guard. It leaves out oil, coolant, hoses, the oil tank, the radiators and the custom engine's oil cooler with its bracket, guard, shield, hoses and valve. The original's range covers a claim that already includes every part and one that leaves out all the parts named above.
+
+| Engine | kg | Basis |
+|---|---|---|
+| Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.10 kg it may leave out (assumed) |
+| Custom, as drawn and with the parts not drawn | 39.4 (38.9 to 40.1) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
+| **Difference** | **+6.4 (+5.4 to +7.7)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+
+One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
+
+### Where mass could come off
+
+Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.
+
+| No. | Step | Change | Saving, g | Check it needs | Cost | Risk |
+|---|---|---|---|---|---|---|
+| 1 | 1 | Case halves: pocket or core the thick, lightly stressed metal away from the main bearing walls, the swingarm pivot and the mounts | 640 (430 to 850) | All the case loads on issue #14, on the new shape; the engine's natural frequencies on its mounts (tools/resonance); then a foundry's view of the cores | Low if drawn before the first pattern is made | Medium: both main bearing walls are below their fatigue target and must not be thinned |
+| 2 | 1 | Both cylinder heads: core the solid metal down to walls of about 5 mm | 450 (300 to 600) | Head temperature and fatigue on the new shape, by the method of model/checks/results-1798103462-e7ac/head_strength.txt | Low if drawn before the first pattern is made | High near the chamber and the exhaust ports: the head's fatigue factor there is calculated at 1.23 against a target of 1.5, and thinner metal carries less heat away |
+| 3 | 1 | Oil hose unions in aluminium instead of steel | 215 | Tightening torque of the neck and a knock on the hose tail | Low: stock motorsport parts | Low |
+| 4 | 1 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in | 176 (102 to 222) | Cranking torque against compression with one decompressor stuck; the motor's own power figure | None: a starter is bought either way | Low |
+| 5 | 1 | Camshafts bored 13 mm instead of 9 | 110 (77 to 110) | Camshaft bending and twist at 9,000 rpm, the decompressor's pins, and the speed at which oil fills the larger bore after a cold start | Low | Low to medium: the 20 mm shaft keeps 86% of its bending stiffness |
+| 6 | 1 | Alternator rotor with 300 kg mm2 less inertia, which decision D-35 already asks for | 107 (90 to 125) | None beyond D-35, because the crank's balance plugs make up the inertia | None: a rotor is bought either way | Low, if a rotor with the right taper can be found |
+| 7 | 2 | Head studs in Ti-6Al-4V | 269 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
+| 8 | 2 | Case joint screws in Ti-6Al-4V | 187 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
+| 9 | 2 | Clutch cover walls 3 mm instead of 4 | 152 (73 to 182) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
+| 10 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 158 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
+| 11 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
+
+Basis of each saving, by its number:
+
+1. Assumed, from model/checks/results-1798083675-4022/light_metal.txt: cutting that metal down to 6 mm would remove 0.85 kg if all the loads acted at once. The high figure is all of that and the low figure is half, because bearing seats and oilways have to stay.
+2. Assumed, from the same file: 0.83 kg of the two heads lies more than 5 mm below any surface. The high figure is about three quarters of that and the low figure about a third, because the metal near the chamber and the exhaust ports has to stay.
+3. Calculated from the densities, 2.70 and 7.85 g/cm3, for the same shape.
+4. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Its power and pinion are not stated. The outer figures are assumed.
+5. Calculated for a bore 105 mm long; the low figure is for 12 mm.
+6. Calculated: the inertia divided by the square of the rim radius, 53 mm in the model. The outer figures are for 58 and 49 mm.
+7. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+8. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+9. Assumed, from the wall thickness measured in the model.
+10. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+11. Assumed: the same shape would save 32%, and thicker walls would take back about half.
+
+| Account, complete and dry with the oil cooler | kg |
+|---|---|
+| Working target, not confirmed by the owner (decision D-43) | 39.0 |
+| Today | 41.1 |
+| After step 1 | 39.4 (38.9 to 39.8) |
+| After steps 1 and 2 | 38.6 (38.1 to 39.1) |
+| After step 1, with half as much crank inertia again | 40.4 (39.8 to 41.1) |
+
+The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor beyond the one that decision D-35 asks for.
+
 ## Heat
 
 What the engine hands to its two fluids, by the split assumed on issue #13. The range is from the split alone.

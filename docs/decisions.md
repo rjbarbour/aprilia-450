@@ -376,3 +376,17 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** The mounts do not move. The bolt holes, their diameters and the outer faces of the lugs are unchanged. No port face changes.
 
 Reversal: a frame measurement that needs a stronger right lug, which would need a different mount and the owner's decision; a barrel that needs the 1.4 mm gap; or a flow test that shows too little coolant between the exhaust valves.
+
+## D-43 Working mass target of 39 kg for the custom engine (2026-12-24)
+
+Chosen by Claude as a working figure, for issue #185. **The owner has not confirmed it.** `INTENT.md` lets the custom engine be heavier than the original, "but not by much", and gives no figure. It also asks for a recorded decision when mass grows beyond the original, and this entry records that growth.
+
+- **Target.** The custom engine should weigh no more than 39 kg, complete and dry with its oil cooler. The figure leaves out oil, coolant, the oil tank and the radiators.
+- **Where it stands.** The forecast is 41.1 kg, of which 1.7 kg is the oil cooler and its parts. On the same list of parts, without the cooler, the custom engine is 39.4 kg (38.9 to 40.1) and the original about 32.9 kg (32.4 to 33.5). All are calculated in [`tools/budgets/results.md`](../tools/budgets/results.md) with assumed allowances. The 32.4 kg is Aprilia's claim (documented), and what it includes is not known.
+- **Why not 37 kg.** Claude first proposed 37 kg on issue #185, when the forecast was 38.6 kg. Parts that had only been estimated were then drawn, and the crank's balance plugs were added, so the forecast rose by 2.5 kg. Every saving in the list except magnesium case halves now reaches about 38.6 kg.
+- **How to meet it.** The six proposed changes would bring the forecast to about 39.4 kg (38.9 to 39.8), and some of the reserve would have to make up the rest. The proposed changes are thick metal in the case halves (#207), solid metal in the heads (#208), the starter (#209), the oil hose unions (#210), the camshaft bore (#211) and the lighter alternator rotor that D-35 asks for. None has been drawn. Titanium studs and screws and a thinner clutch cover are the reserve.
+- **Strength comes first.** The target does not justify thinner metal in the main bearing walls. Their lowest fatigue factor is 1.35 at 42 N m with the case 100 K warmer, against a target of 1.5 (calculated, [record](../model/checks/results-1798103462-e7ac/wall_crank_upper_torque.txt)). No strength target is lowered to save mass. The stress work on issue #14 has to check every thinner case section before it is adopted.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: the owner sets another figure; a weighed original engine that differs much from 32.9 kg; loads that need the metal; or half as much crank inertia again, which would add about 1.1 kg (calculated).

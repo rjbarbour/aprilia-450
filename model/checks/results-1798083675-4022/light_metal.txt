@@ -1,0 +1,52 @@
+Thick and lightly stressed metal in the custom engine's castings, model version 1798083675-4022 unless a line says otherwise, 24 December 2026 (issue #185)
+
+The thicknesses are measured in the model. The stresses and masses are calculated from assumed and calculated loads, whose status is given beside each. Nothing has been built. This is a search for places to look at, not a strength check.
+
+METHOD
+Wall thickness: each part was turned into a grid of 1 mm cubes (0.8 mm for the heads, barrel and covers). The thickness at a point is the diameter of the largest ball that fits inside the metal and covers that point.
+Stress: both case halves as one bonded body, 515,394 nodes, solved to a residual of 0.1%. The body's own mass balances each load.
+The stiffness of the casting, 72 GPa with a Poisson's ratio of 0.33, is recalled for A356 aluminium. The bonded joint is assumed.
+Load cases, each on its own, with the status and source of the load:
+  firing        8 MPa peak pressure, assumed (D-14 in docs/decisions.md), on the bore in model/shared.json: 36.3 kN (calculated) on either cylinder, through the studs and main bearings
+  drive         8.3 kN of chain pull with the gear and bearing reactions, calculated (issue #14, issuecomment-8016376765)
+  shaking       8.5 kN at the main bearings at 9,000 rpm, calculated (docs/design-basis.md, section 4); the fore-and-aft and vertical stresses are added
+  mounts        4.15 kN in each direction on each side of the swingarm pivot and the lower rear mount, assumed: half the chain pull on each side; stresses added
+  upper lugs    1.0 kN fore and aft on each, 2.8 kN vertical on the left and 1.5 kN on the right, calculated (D-23): the load each lug carries at its fatigue target
+The 10 MPa limit for "lightly stressed" is assumed. It is about a fifth of the 52.5 MPa fatigue strength assumed for the casting (issue #14, issuecomment-8018352772).
+"Largest of any case" takes the highest of these at each point. "All at once" adds them, which is an upper limit, because the sum of von Mises stresses is never less than the stress of the sum.
+Metal within 9 mm of a joint screw axis or 11 mm of a stud axis is left out of the case figures below.
+
+NOT INCLUDED
+The wider feet of the upper mount lugs in version 1798103462-e7ac (D-42); the case halves here are those of the version named above.
+Landing loads, loads from the swingarm, press fits, screw and stud preload, heat, vibration and handling. The metal round the swingarm pivot therefore looks more lightly stressed than it is.
+
+SHARE OF THE CASE HALVES BELOW A STRESS LIMIT, by volume
+                          2 MPa   5 MPa   10 MPa   20 MPa   30 MPa
+  largest of any case      11%     50%      83%      97%      99%
+  all at once               1%     11%      48%      86%      97%
+
+CASE METAL BELOW 10 MPa, grams                     left   right   both
+  largest of any case, 10 mm thick or more         1708    1958   3666
+  all at once,         10 mm thick or more          892    1154   2046
+  largest of any case, removed by cutting to 6 mm   977    1153   2130
+  all at once,         removed by cutting to 6 mm   519     689   1208
+"Removed by cutting to 6 mm" counts metal 8 mm thick or more.
+
+THE SAME, away from places that must keep their metal, grams              left   right   both
+  largest of any case, removed by cutting to 6 mm   636     784   1420
+  all at once,         removed by cutting to 6 mm   374     479    853
+Left out here: the main bearing walls (more than 28 mm from the centre plane and within 75 mm of the crank axis), 40 mm round the swingarm pivot, 22 mm round the lower rear mount and 35 mm round the upper mount. The bearing walls are below their fatigue target of 1.5 (model/checks/results-1798103462-e7ac/wall_crank_upper_torque.txt), so they are not to be thinned.
+
+WHERE THE THICK, LIGHTLY STRESSED METAL IS (largest of any case, 10 mm or more), grams and centre in mm
+  left    827 round the crank chamber (37, -38, 39); 278 at the swingarm pivot (30, 207, 29); 135 at (72, 152, 32); 122 at (49, 63, -12)
+  right  1250 round the crank chamber (-36, -9, 10); 274 at the swingarm pivot (-30, 207, 28); 101 at (-59, 132, 25); 65 at (-33, 113, 69)
+
+WALL THICKNESS OF THE OTHER CASTINGS
+                 volume cm3   20 mm or more, cm3   further than 5 mm from any surface, g
+  head                838          230                    415 (each head; version 1798103462-e7ac)
+  barrel              263           26                     35 (each barrel)
+  clutch cover        313            0                      0; almost all of it is 4 to 5 mm
+  alternator cover    251            0                      0
+
+The case thickness figures come out 1% heavier than the model's own masses, because of the grid.
+The scripts are not in this repository; they are kept in the project's shared folder, analysis/light-metal-2026-12-24.
