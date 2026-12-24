@@ -268,7 +268,7 @@ These are proposals. The choice is still open.
    1. Find out why the engine does not start, and cure the fault, before any design change.
    2. Ask the specialist for the record of the rebuild: the crank and bearing sizes, the type of pistons and buckets, the height of the barrels, and which seals and rod screws were fitted. The owner would make this request. It could replace several measurements that need the engine opened.
    3. Set the rev limit to 10,000 rpm, and fit the 15/44 sprockets and the larger oil fill described in D-15.
-   4. At the next time the engine is opened, fit any of these that the rebuild did not include: DLC-coated buckets, new rod screws and the later type of seals.
+   4. At the next time the engine is opened, fit any of these that the rebuild did not include: DLC-coated buckets and the later type of seals. Fit new rod screws every time a rod is opened, whatever the rebuild included ([D-18](decisions.md)).
    5. Keep the original pistons if they are sound and of the later type.
 2. **Second stage: fit new internal parts (option 2).** Fit the 12:1 pistons. Fit other new internal parts only where a measurement shows that they are needed.
 3. **Custom engine (option 3).** Carry on with the design without spending money outside the project. Do not ask for castings or quotations until the first stage has shown what the original engine can do, or has shown that it cannot be saved.
