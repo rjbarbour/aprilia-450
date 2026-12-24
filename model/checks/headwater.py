@@ -37,13 +37,14 @@ jobs = [('whole', root, whole, '%s.head,%s.gasket,%s.barrel%s' % (CY, CY, CY, pl
 with ThreadPoolExecutor(2) as pool: d = dict(zip((j[0] for j in jobs), pool.map(lambda j: probe(*j), jobs)))
 
 # ---- 1 and 2
+TW, TL, TX, TY = map(float, re.search(r'tunnel = rect\(([\d.]+), ([\d.]+), center: \[(-?[\d.]+), (-?[\d.]+)\]', head).groups())          # the chain tunnel in the head
 free = d['whole'] > 0; X, Y, Z = np.moveaxis(whole, -1, 0)
 label, _ = ndimage.label(free)
 barrel = (root / 'barrel.part.txt').read_text(); sx, sy, sz = (float(v) for v in re.search(r'inlet_bore = cut\(along: \[\[(-?[\d.]+), (-?[\d.]+), (-?[\d.]+)\]', barrel).groups())
 out = re.search(r'coolant_bore = cut\(along: \[\[(-?[\d.]+), (-?[\d.]+), (-?[\d.]+)\]', head).groups(); ox, oy, oz = map(float, out)
 cell = lambda x, y, z: label[tuple(np.unravel_index(((X - x) ** 2 + (Y - y) ** 2 + (Z - z) ** 2).argmin(), X.shape))]
 start, end = cell(sx, sy - 5, sz - FACE), cell(ox - 15, oy, oz); wet = label == start
-sealed = start not in (cell(0, 0, -20), cell(71.8, -44.5, 10), cell(-50, 0, 49.5), cell(58, 58, -20))
+sealed = start not in (cell(0, 0, -20), cell(TX, TY, 10), cell(-50, 0, 49.5), cell(58, 58, -20))
 print('coolant reaches the outlet: %s; it stays out of the bore, the chain tunnel, the cam box and the air outside: %s' % tuple('yes' if v else 'NO' for v in (start and start == end, sealed)))
 layer = wet[:, :, np.argmin(abs(whole[0, 0, :, 2] + S['gasket'] / 2))]; x2, y2 = whole[:, :, 0, 0], whole[:, :, 0, 1]
 print('gasket openings: %.0f mm2 on the chain side, %.0f mm2 on the other side, %.0f mm2 over the exhaust side of the barrel jacket' % tuple((layer & k).sum() * h1 ** 2 for k in ((x2 > 0) & (y2 < 32), (x2 < 0) & (y2 < 32), y2 >= 32)))

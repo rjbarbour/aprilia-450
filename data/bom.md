@@ -73,7 +73,8 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cylinder barrel | 2 |  | A356-T6 | cast then heat_treat then machine then coat | Custom |  |  |
 | Cylinder head | 2 |  | A356-T6 | cast then heat_treat then machine | Custom |  |  |
-| Head stud | 8 | Stud M10 x 1.25 x {length}, waisted, with flanged nut | 4340 steel | bought | Off the shelf |  |  |
+| Head stud | 4 | Stud M10 x 1.25 x 124, waisted, with flanged nut | 4340 steel | bought | Off the shelf |  |  |
+| Head stud | 4 | Stud M10 x 1.25 x 128, waisted, with flanged nut | 4340 steel | bought | Off the shelf |  |  |
 | Head stud washer | 8 | Hardened and ground washer, 10.5 x 22 x 3 | 4340 steel | bought | Off the shelf |  |  |
 | Head gasket | 2 | Multi-layer steel head gasket, 76 bore, 0.75 thick | Stainless steel, multi-layer | bought | Custom |  |  |
 | Valve cover | 2 |  | AZ91 magnesium | cast then machine then coat | Custom |  |  |
@@ -84,8 +85,8 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Inlet valve | 4 | Poppet valve, head 29.5, stem 5, length 77.7 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
 | Exhaust valve | 4 | Poppet valve, head 25, stem 5, length 75.7 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
-| Inlet valve seat | 4 | Valve seat ring, 31 x 25 x {tall}, 45 degree seat | Sintered valve seat steel | bought | Off the shelf |  |  |
-| Exhaust valve seat | 4 | Valve seat ring, 27 x 21 x {tall}, 45 degree seat | Sintered valve seat steel | bought | Off the shelf |  |  |
+| Inlet valve seat | 4 | Valve seat ring, 31 x 25 x 5.5, 45 degree seat | Sintered valve seat steel | bought | Off the shelf |  |  |
+| Exhaust valve seat | 4 | Valve seat ring, 27 x 21 x 5.5, 45 degree seat | Sintered valve seat steel | bought | Off the shelf |  |  |
 | Valve spring | 4 | Valve spring, 3 mm VDSiCrV wire, 17 mean diameter, 3.75 working coils, 28 installed height | Chrome-silicon-vanadium spring steel | bought | Global parts bin |  | Else custom |
 | Valve spring | 4 | Valve spring, 3.3 mm VDSiCrV wire, 18.5 mean diameter, 3.5 working coils, 28 installed height | Chrome-silicon-vanadium spring steel | bought | Global parts bin |  | Else custom |
 | Spring retainer | 8 | Valve spring retainer, tapered bore for the collets of a 5 mm stem, recess for a 9 mm shim | Titanium 6Al-4V | bought | Global parts bin |  |  |
@@ -131,7 +132,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Lay shaft bearing, right | 1 | Deep-groove ball bearing 15 x 32 x 9 | Bearing steel | bought | Off the shelf |  |  |
 | Lay shaft circlip | 1 | Internal circlip DIN 472, 21 x 1 | Spring steel | bought | Off the shelf |  |  |
 | Key, lay shaft gear | 1 | Parallel key 4 x 4 x 8 | Steel | bought | Off the shelf |  |  |
-| Thrust washer, lay shaft | 1 | Bronze thrust washer 12.2 x 26 x 1.3 | Phosphor bronze | bought | Off the shelf |  |  |
+| Thrust washer, lay shaft | 1 | Bronze thrust washer 12.2 x 26 x 1.9 | Phosphor bronze | bought | Off the shelf |  |  |
 | Spacer, lay shaft bearing to left sprocket | 1 | Thrust washer 12.1 x 16 x 4.5 | Hardened steel | bought | Custom |  |  |
 | Screw, lay shaft left sprocket | 1 | Low-head socket screw M6 x 1 x 16 | Alloy steel 10.9 | bought | Off the shelf |  |  |
 | Screw, cam sprocket | 2 | Low-head socket screw M10 x 1 x 20 | Alloy steel 10.9 | bought | Off the shelf |  |  |
@@ -146,9 +147,9 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Oil filter element | 1 | Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside | Filter paper and steel | bought | Global parts bin |  |  |
 | Oil filter cap | 1 |  | 6061-T6 | turn then mill | Custom |  |  |
 | Oil pressure relief valve | 1 | Screw-in oil pressure relief valve cartridge, M12 x 1, opening at 500 kPa, with sealing washer | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 2 | Straight hose union M14 x 1.5, 8 mm bore, neck 16, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 1 | Straight hose union M14 x 1.5, 8 mm bore, neck 36, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 1 | Straight hose union M18 x 1.5, 12 mm bore, neck 26, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 2 | Straight hose union M14 x 1.5, 8 mm bore, neck 16, tail for a 12 mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 1 | Straight hose union M14 x 1.5, 8 mm bore, neck 36, tail for a 12 mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 1 | Straight hose union M18 x 1.5, 12 mm bore, neck 26, tail for a 16 mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
 | Crankcase breather reed valve | 1 | Reed valve, one petal, 12 mm port, on a 2 mm plate | Aluminium | bought | Off the shelf |  | One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out |
 | Crankcase breather reed valve screw | 2 | Low head screw M4 x 8, with thread-locker | Steel | bought | Off the shelf |  |  |
 | Oil jet to the cylinder head | 2 | Screw-in jet M5 x 0.8, 1.1 mm hole, 7 long, with a screwdriver slot | Brass | bought | Off the shelf |  | M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen |
