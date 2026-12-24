@@ -1,6 +1,6 @@
 body,grams
 case_left,4385
-case_right,4545
+case_right,4579
 case_screw_1,22.5
 case_screw_2,30.5
 case_screw_3,30.5
@@ -17,9 +17,9 @@ case_screw_13,21.4
 case_screw_14,30.5
 case_screw_15,30.5
 case_screw_16,30.5
-crank_train.crank,2815
-crank_train.main_shell_left,31.5
-crank_train.main_shell_right,31.5
+crank_train.crank,2820
+crank_train.main_shell_left,33.1
+crank_train.main_shell_right,33.1
 crank_train.timing_gear,180.8
 crank_train.primary_pinion,152.1
 crank_train.front_rod,195.5
@@ -156,6 +156,10 @@ lube.pressure_plug,4.2
 lube.main_feed_plug,2.7
 lube.relief_valve,34.5
 lube.breather_union,46.7
+lube.crank_breather_union,46.7
+lube.reed_valve,3.3
+lube.reed_screw_a,1.6
+lube.reed_screw_b,1.6
 cooling.water_pump,182.6
 cooling.water_pump_shaft,20.2
 starting.rotor,879
