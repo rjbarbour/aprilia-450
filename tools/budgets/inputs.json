@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798084603-bdfc", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
+    "model_version": {"value": "1798085895-1e16", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Cover and clutch spring screws, about 32", 180, 240, 360],
@@ -14,10 +14,10 @@
       ["Oil cooler with its bracket and guard, without hoses", 400, 600, 900],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
       ["Water pump impeller and seals", 40, 60, 90],
-      ["Sensors, switches, stator screws and leads", 80, 130, 200],
+      ["Sensors, switches and leads", 80, 130, 200],
       ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
     ]},
-    "perhaps_excluded": {"value": ["throttle", "sleeve", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"}
+    "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"}
   },
   "heat": {
     "split_low": {"value": [0.15, 0.05, 0.50], "status": "assumed, issue #13: share of wall heat that goes through the piston to the oil, share of the remaining fuel energy that enters the coolant round the exhaust port, share of friction that heats the oil"},
@@ -49,7 +49,7 @@
     "groove_width": {"from": "model/source/main_shell.part.txt", "match": "groove(?:_plan on xz \\{ g = rect\\([\\d.]+, | = cut\\(groove_plan, depth: )([\\d.]+)"},
     "main_play": {"from": "model/source/main_shell.part.txt", "match": "circle\\(d: inner \\+ ([\\d.]+)\\)", "note": "mm on the diameter"},
     "main_housing": {"from": "model/source/main_shell.part.txt", "param": "outer"},
-    "proposed": {"value": 0.015, "unit": "mm: main bearing clearance on the radius, cold, after the shell is pressed in", "status": "proposed on issue #59, with an interference of 0.070 mm on the diameter; not in the model"},
+    "main_press": {"from": "model/source/main_shell.part.txt", "param": "press", "note": "mm on the diameter"},
     "crankpin": {"from": "model/source/crank.part.txt", "param": "pin_d"},
     "rod_width": {"from": "model/source/crank_train.asm.txt", "match": "use front_rod_shell = .*width: ([\\d.]+)\\)"},
     "rod_play": {"from": "model/source/shell.part.txt", "match": "circle\\(d: inner \\+ ([\\d.]+)\\)", "note": "mm on the diameter"},

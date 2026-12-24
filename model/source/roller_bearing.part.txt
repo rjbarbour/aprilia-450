@@ -1,0 +1,15 @@
+partdown 2
+part "Cylindrical roller bearing" {
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#c8ccd1"
+  bought
+  designation "Cylindrical roller bearing NUP 205 ECP, 25 x 52 x 15"
+  // why: a ball bearing of this size has a static rating of 7.8 kN and the hardest pull in first gear puts about 11.3 kN on it (calculated). This type carries 27 kN static (documented) in the same space, and its ribs locate the shaft in both directions
+  // rough: drawn as one solid ring
+  param bore: length = 25 in 10..40 "Bore"
+  param outer: length = 52 in 20..80 "Outside diameter"
+  param width: length = 15 in 4..20 "Width"
+  sketch plan on xy { ring = circle(d: outer) - circle(d: bore + 0.02) }
+  bearing = extrude(plan, width, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

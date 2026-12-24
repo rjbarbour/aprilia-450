@@ -10,14 +10,18 @@ GR = np.linalg.norm(G); rad = G / GR; FR = np.linalg.norm(foot)
 P3 = lambda x, yz: np.array([x, yz[0], yz[1]])
 up = np.array([-42, 45]) / 61.5549
 dfoot = np.array([-30, -100]) + 44 * up                      # where the inlet port leaves the tower floor
+CO = O['cooler']; inlet = [np.array(p) for p in CO['inlet']]; mouth = CO['valve'][0] - CO['valve'][1]      # x of the gallery's mouth, which the valve closes
 import re
 _c = open(root + '/crank.part.txt').read(); rise = float(re.search(r'param feed_rise: length = ([\d.]+)', _c).group(1))
 def _par(name): return float(re.search(r'param %s: length = ([\d.]+)' % name, _c).group(1))
 throw, mainr, pinr = _par('stroke') / 2, _par('main_d') / 2, _par('pin_d') / 2     # read from the crank, not repeated here
 segs = [
  ('pump to dirty gallery, right case', P3(px, (30, -46)), P3(px, D)),
- ('dirty gallery, across the joint', P3(px, D), P3(TX, D)),
- ('inlet port up into the filter tower', P3(TX, D), P3(TX, dfoot + 2 * out)),
+ ('dirty gallery, across the joint, to the cold thermostat valve', P3(px, D), P3(mouth + 1.5, D)),
+ ('round the open valve to the inlet port', P3(mouth + 1.5, D), inlet[1] + 0.8 * (inlet[0] - inlet[1])),
+ ('inlet port up into the filter tower', inlet[1] + 0.8 * (inlet[0] - inlet[1]), inlet[0] + 2 * P3(0, out)),
+ ('out to the oil cooler, past the main feed plug', P3(px, D), np.array(CO['feed'][0])),
+ ('back from the oil cooler into the filter tower', np.array(CO['return'][0]), np.array(CO['return'][0]) - 13 * np.array(CO['return'][1])),
  ('tower, round the seat to the middle', P3(TX, dfoot + 8 * out), P3(TX, foot + 8 * out)),
  ('down the middle of the seat to the clean gallery', P3(TX, foot + 8 * out), P3(TX + (fx - TX) * (FR + 5 - GR) / (FR + 5 - 20.5), G)),
  ('left main feed, clean gallery to the bearing bore', P3(TX + (fx - TX) * (FR + 5 - GR) / (FR + 5 - 20.5), G), P3(fx, 22 * rad)),
@@ -47,11 +51,11 @@ for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
 f = paths.scratch('oilpath.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
-paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b')
+paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b')
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):
-    m = tag == i; print('%-52s %5.1f mm long, %3d points, least %6.2f' % (n, np.linalg.norm(b - a), m.sum(), d[m].min()))
+    m = tag == i; print('%-62s %5.1f mm long, %3d points, least %6.2f' % (n, np.linalg.norm(b - a), m.sum(), d[m].min()))
 for i, (n, pts) in enumerate(routes):
-    m = tag == len(segs) + i; print('%-52s %5.1f mm long, %3d points, least %6.2f' % (n, sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:])), m.sum(), d[m].min()))
+    m = tag == len(segs) + i; print('%-62s %5.1f mm long, %3d points, least %6.2f' % (n, sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:])), m.sum(), d[m].min()))
 print('blocked points:', int((d < 0).sum()), 'of', len(d))

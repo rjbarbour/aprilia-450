@@ -33,10 +33,18 @@ part "Piston" {
   ring_grooves = cut(grooves, axis: y)
   // Pin bosses hang from the crown, 20.6 apart for the rod
   sketch boss_plan on yz(10.3) {
-    boss = circle(r: pin_d / 2 + 4.5) + rect(pin_d + 9, comp_h - 7, center: [0, (comp_h - 7) / 2])
+    boss = circle(r: pin_d / 2 + 5.5) + rect(pin_d + 9, comp_h - 7, center: [0, (comp_h - 7) / 2])
   }
   boss_right = extrude(boss_plan, 22)
+  // why: the bosses met the crown in a sharp corner, and the calculated stress there was about 720 MPa at full load, several times what the alloy can take. The boss now widens where it meets the crown, a rounded corner joins the two, and a 5 mm panel carries part of the load out to the ring belt (calculated, model/checks/piston_stress.py)
+  sketch flare_plan on yz(10.3) { flare = polygon([[-13, 0], [13, 0], [13, 8], [20, 21.5], [-20, 21.5], [-13, 8]], corner: [0, 0, 8, 0, 0, 8]) }
+  flare_right = extrude(flare_plan, 5.7)
+  sketch panel_plan on yz(11) { panel = polygon([[-11, 0], [11, 0], [17, 10], [30, 14.7], [30, 21.5], [-30, 21.5], [-30, 14.7], [-17, 10]], corner: [0, 0, 14, 0, 0, 0, 0, 14]) }
+  panel_right = extrude(panel_plan, 5)
+  boss_root = fillet(edges(near: [10.3, 0, comp_h - 7]), 4.5)
   boss_left = mirror(boss_right, across: yz)
+  flare_left = mirror(flare_right, across: yz)
+  panel_left = mirror(panel_right, across: yz)
   // why: slipper skirt, to clear the crank webs and save weight
   sketch slipper on xz {
     side_a = rect(17, 30, center: [34, -5.5])

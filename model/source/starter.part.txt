@@ -6,10 +6,18 @@ part "Starter motor" {
   designation "Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion"
   // why: a little more power than the original 480 W unit, and 24 to 1 reduction. The camshafts carry decompressors, so this leaves something in hand if one sticks
   sketch body on yz(-30) { b = circle(d: 54) }
-  motor = extrude(body, 88)
-  sketch nose_plan on yz(58) { n = circle(d: 26) }
-  nose = extrude(nose_plan, 14.5)
+  motor = extrude(body, 90)
+  // why: two lugs carry the M6 screws that hold the motor to the case. Before, the motor stopped 2 mm short of the case and only its pinion touched anything
+  sketch lug_plan on yz(52) { lugs = slot(from: [0, 0], to: [-21.21, 25.28], width: 13) + slot(from: [0, 0], to: [31.01, -11.29], width: 13) - circle(d: 6.6, center: [-21.21, 25.28]) - circle(d: 6.6, center: [31.01, -11.29]) }
+  lugs = extrude(lug_plan, 8)
+  sketch nose_plan on yz(60) { n = circle(d: 26) }
+  nose = extrude(nose_plan, 12.5)
+  sketch groove_plan on yz(63.8) { groove = circle(d: 28) - circle(d: 22.8) }
+  o_ring_groove = cut(groove_plan, depth: 2.6)
   sketch pinion_plan on yz(72.5) { g = gear(12, module: 1, turn: 28.118 deg) }
   pinion = extrude(pinion_plan, 5.5)
+  frame screw_a = place(origin: [52, -21.21, 25.28], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_b = place(origin: [52, 31.01, -11.29], z: [-1, 0, 0], x: [0, 1, 0])
+  frame o_ring_seat = place(origin: [61.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

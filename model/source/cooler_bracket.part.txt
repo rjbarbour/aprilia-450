@@ -1,0 +1,24 @@
+partdown 2
+part "Oil cooler bracket" {
+  // Written by model/generators/cooler.py. Engine axes
+  // why: the cooler hangs on the engine, because the frame has no tube near it. The bracket stands on four bosses on the right case half, and the cooler sits on rubber mounts, which are meant to keep the engine's shaking from cracking its core
+  // rough: the stress in the arms and the welds is a hand sum only, and the natural frequency on the rubber is not worked out
+  material "5083 aluminium" (density: 0.00266 g/mm3)
+  color "#9aa1a8"
+  made by cut then weld then drill
+  frame face = place(origin: [-65.0, -114.53, -9.09], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  sketch base_plan on face { plate = rect(64, 48, corner: 5) - repeat(circle(d: 6.6), at: [[19, 16], [3, -16], [-23, 16], [-23, -16]]) - rect(12, 14, center: [4, 0], corner: 5) }
+  base = extrude(base_plan, 4)
+  sketch arm_right_plan on yz(-80) { arm = polygon([[-128.96, 10.11], [-109.69, -17.89], [-167.21, -59.82], [-159.27, -39.30]]) }
+  arm_right = extrude(arm_right_plan, 4)
+  sketch arm_left_plan on yz(-38) { arm = polygon([[-128.96, 10.11], [-109.69, -17.89], [-167.21, -59.82], [-159.27, -39.30]]) }
+  arm_left = extrude(arm_left_plan, 4)
+  frame behind = place(origin: [-44.00, -181.19, -87.65], z: [0.00000, 0.93264, -0.36081], x: [1, 0, 0])
+  sketch frame_plan on behind { ring = rect(206, 108, corner: 9) - rect(170, 72, corner: 12) - repeat(circle(d: 6.6), at: [[-94, -45], [-94, 45], [94, -45], [94, 45]]) }
+  ring = extrude(frame_plan, 4)
+  frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_1 = place(origin: [-46, -126.89, 1.82], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  frame seat_2 = place(origin: [-62, -108.75, -24.53], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  frame seat_3 = place(origin: [-88, -126.89, 1.82], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+  frame seat_4 = place(origin: [-88, -108.75, -24.53], z: [0, -0.82333, -0.56683], x: [1, 0, 0])
+}

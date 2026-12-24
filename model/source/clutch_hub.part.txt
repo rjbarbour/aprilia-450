@@ -5,9 +5,31 @@ part "Clutch hub" {
   // why: comes with the complete clutch, which the basket lists
   bought
   designation ""
-  sketch plan on yz(-131) { hub = circle(d: 96) - circle(d: 25) }
-  hub = extrude(plan, 36)
-  sketch relief on yz(-95) { r = circle(d: 82) - circle(d: 44) }
-  lighten = cut(relief, depth: 28)
+  // rough: a stand-in for a clutch that is released from the cover's side, as the Honda CRF300L's is thought to be (recalled). The splines on the input shaft are not drawn
+  sketch plan on yz(-137.5) { hub = circle(d: 96) - circle(d: 25) }
+  drum = extrude(plan, 36)
+  // why: the outer flange backs the plates. The springs pull the pressure plate towards it from the other side
+  sketch flange_plan on yz(-137.5) { flange = circle(d: 122) - circle(d: 90) }
+  flange = extrude(flange_plan, 3)
+  sketch spline_plan on yz(-137.5) { splines = spin(rect(6, 8, center: [47.4, 0]), count: 12) - circle(d: 90) }
+  splines = extrude(spline_plan, 36)
+  // Room for the springs, the hub nut and the lifter plate
+  sketch well_plan on yz(-119) { well = circle(d: 82) }
+  well = cut(well_plan, depth: 18.5)
+  sketch ring_plan on yz(-106.5) { ring = circle(d: 82) - circle(d: 40) }
+  spring_floor = cut(ring_plan, depth: 12.5)
+  sketch boss_plan on yz(-101.5) { boss = circle(d: 40) - circle(d: 25) }
+  boss = extrude(boss_plan, 6.5)
+  // Distance of the posts from the clutch's axis
+  let post_r = 31.5
+  // why: the pressure plate's six posts pass through the floor, and a spring stands round each
+  sketch post_plan on yz(-101.5) { holes = spin(circle(d: 11, center: [post_r, 0]), count: 6) }
+  post_holes = cut(post_plan, depth: 5)
+  frame spring_1 = place(origin: [-106.5, post_r, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame spring_2 = place(origin: [-106.5, post_r / 2, post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame spring_3 = place(origin: [-106.5, -post_r / 2, post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame spring_4 = place(origin: [-106.5, -post_r, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame spring_5 = place(origin: [-106.5, -post_r / 2, -post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame spring_6 = place(origin: [-106.5, post_r / 2, -post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

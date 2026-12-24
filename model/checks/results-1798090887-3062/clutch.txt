@@ -1,0 +1,11 @@
+Clutch of the custom engine. Calculated from the drawn stand-in clutch, whose sizes are assumed
+
+Springs, 6 of them: 30.7 N/mm each, 332 N new, 301 N on plates worn by 1 mm, 378 N released
+  shear stress released 826 MPa; solid at 23.8 mm against 26.0 mm released
+Lining 52.0 to 61.0 mm radius, 16 faces, mean friction radius 56.6 mm, pressure on the lining 0.83 MPa
+
+Torque, N m              static    sliding   new, holds  worn, holds worn, slipping
+low-friction oil          0.106      0.094          191          174            154
+high-friction oil         0.152      0.132          274          249            216
+Needed: 122 N m to carry the engine, 180 with the margin asked for
+

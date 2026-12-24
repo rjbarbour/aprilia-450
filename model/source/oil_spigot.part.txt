@@ -6,9 +6,9 @@ part "Oil hose union, straight" {
   designation "Straight hose union M{thread} x 1.5, {bore} mm bore, neck {reach}, tail for a {hose} mm hose, with bonded seal"
   param reach: length = 22 in 16..40 "Seat to hexagon"
   param thread: length = 14 in 14..18 "Thread"
-  param bore: length = 8 in 8..12 "Bore"
+  param bore: length = 8 in 7..12 "Bore"
   // why: long neck, so that the hexagon stands outside the recessed seat where a spanner is meant to reach it. The feed and return unions sit 21 mm apart, so the return has a longer neck and the two hexagons do not stand side by side
-  // why: the tank feed has a 12 mm bore on an M18 thread, because the pump has to draw oil through it. The others have an 8 mm bore on an M14 thread
+  // why: the tank feed has a 12 mm bore on an M18 thread, because the pump has to draw oil through it. The others have an 8 mm bore on an M14 thread, and the oil cooler's return a 7 mm bore for its smaller hose
   let t = thread / 2
   let b = bore / 2
   let hose = bore + 4

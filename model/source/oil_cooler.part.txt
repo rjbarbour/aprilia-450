@@ -1,0 +1,41 @@
+partdown 2
+part "Oil cooler" {
+  // why: an air cooler keeps the oil's heat out of the coolant, which the radiators could not carry as well at a steady 70 mph (issue #156, decision D-31)
+  material "3003 aluminium" (density: 0.00273 g/mm3)
+  color "#3c4148"
+  bought
+  designation "Oil cooler, plate and fin, 16 rows, 122 mm between ports, 210 x 122 x 50 overall, M22 x 1.5 ports, such as Setrab ProLine STD series 1"
+  // rough: a stand-in for a bought cooler. Overall size, height, thickness and port spacing are documented (makers' and sellers' pages, in model/README.md); the fins, wall thicknesses and mounting holes are assumed. Own axes: X across, Y back, Z up through the ports
+  param wide: length = 163 in 150..180 "Width without its mounting ears"
+  param tall: length = 122 in 90..150 "Height"
+  param deep: length = 50 in 40..55 "Thickness"
+  param port_x: length = 61 in 50..70 "Each port from the middle"
+  param ear_x: length = 94 in 88..98 "Mounting holes from the middle, across"
+  param ear_z: length = 45 in 30..52 "Mounting holes from the middle, up and down"
+  sketch tank_plan on xy(-tall / 2) { tanks = rect(24, deep, center: [wide / 2 - 12, 0], corner: 6) + rect(24, deep, center: [12 - wide / 2, 0], corner: 6) }
+  tanks = extrude(tank_plan, tall)
+  sketch hollow_plan on xy(tall / 2 - 2) { hollows = rect(20, deep - 4, center: [wide / 2 - 12, 0], corner: 4) + rect(20, deep - 4, center: [12 - wide / 2, 0], corner: 4) }
+  hollows = cut(hollow_plan, depth: tall - 4)
+  frame rear_face = place(origin: [0, deep / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch row_plan on rear_face { rows = repeat(rect(wide - 46, 2.2), at: [[0, -56], [0, -48.5], [0, -41], [0, -33.6], [0, -26.1], [0, -18.7], [0, -11.2], [0, -3.7], [0, 3.7], [0, 11.2], [0, 18.7], [0, 26.1], [0, 33.6], [0, 41], [0, 48.5], [0, 56]]) }
+  rows = extrude(row_plan, deep)
+  sketch fin_plan on xy(-56) { fins = repeat(rect(0.8, deep - 4), at: [[-50, 0], [-37.5, 0], [-25, 0], [-12.5, 0], [0, 0], [12.5, 0], [25, 0], [37.5, 0], [50, 0]]) }
+  fins = extrude(fin_plan, 112)
+  port_a = tube(along: [[port_x, 0, tall / 2 - 3], [port_x, 0, tall / 2 + 8]], d: 30)
+  port_b = tube(along: [[-port_x, 0, tall / 2 - 3], [-port_x, 0, tall / 2 + 8]], d: 30)
+  sketch ear_plan on rear_face { ears = rect(28, tall, center: [ear_x - 3, 0], corner: 4) + rect(28, tall, center: [3 - ear_x, 0], corner: 4) }
+  ears = extrude(ear_plan, 3)
+  frame ear_1 = place(origin: [ear_x, deep / 2, ear_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame ear_2 = place(origin: [-ear_x, deep / 2, ear_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame ear_3 = place(origin: [ear_x, deep / 2, -ear_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame ear_4 = place(origin: [-ear_x, deep / 2, -ear_z], z: [0, 1, 0], x: [1, 0, 0])
+  ear_holes = cut(along: [[ear_x, 10, ear_z], [ear_x, 40, ear_z]], d: 6.6)
+  ear_holes_b = cut(along: [[-ear_x, 10, ear_z], [-ear_x, 40, ear_z]], d: 6.6)
+  ear_holes_c = cut(along: [[ear_x, 10, -ear_z], [ear_x, 40, -ear_z]], d: 6.6)
+  ear_holes_d = cut(along: [[-ear_x, 10, -ear_z], [-ear_x, 40, -ear_z]], d: 6.6)
+  frame left_port = place(origin: [port_x, 0, tall / 2 + 8], z: [0, 0, 1], x: [-1, 0, 0])
+  frame right_port = place(origin: [-port_x, 0, tall / 2 + 8], z: [0, 0, 1], x: [0, 1, 0])
+  left_thread = hole(left_port, at: [0, 0], thread: "M22x1.5", depth: 10.4, thread_depth: 10)
+  right_thread = hole(right_port, at: [0, 0], thread: "M22x1.5", depth: 10.4, thread_depth: 10)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

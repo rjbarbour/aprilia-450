@@ -9,8 +9,11 @@ part "Gearbox mainshaft" {
   // rough: gears are drawn fixed to the shaft, with no dogs, bushes or selector grooves
   sketch core on yz(-38) { c = circle(d: 20) }
   shaft = extrude(core, 76)
-  sketch right on yz(-140) { c = circle(d: 25) }
-  right_end = extrude(right, 102)
+  // rough: the shaft's end beyond the hub, with the thread for the hub nut, is assumed. It was not measured on an original
+  sketch thread_plan on yz(-127.5) { c = circle(d: 20) }
+  hub_thread = extrude(thread_plan, 9)
+  sketch right on yz(-118.5) { c = circle(d: 25) }
+  right_end = extrude(right, 80.5)
   sketch left on yz(38) { c = circle(d: 17) }
   left_end = extrude(left, 14)
   sketch g1_plan on yz(24.5) { g = gear(12, module: 2.6160, arcs: true) }

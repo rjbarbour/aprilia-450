@@ -1,0 +1,19 @@
+partdown 2
+part "Small-end bush" {
+  material "Copper alloy bush" (density: 0.0088 g/mm3)
+  color "#b5793c"
+  bought
+  designation "Bush {inner} x {outer} x {width}, copper-nickel-tin alloy, pressed in and finished to size in the rod"
+  // why: the pin runs in copper alloy and not in titanium, which would pick up on the steel pin. The pressure is about 98 MPa on the average full-throttle cycle and 118 on the strongest (calculated); a piston maker rates such bushes at about 300 MPa (documented, CP-Carrillo)
+  param inner: length = 17 in 15..20 "Pin"
+  param outer: length = 19 in 17..23 "Bore in the rod"
+  param width: length = 18.6 in 15..20 "Width"
+  // why: the bore is larger than the pin by a running clearance of 0.02 mm (assumed). The pin is drawn 0.01 under its nominal size
+  param clear: length = 0.02 in 0.01..0.04 "Running clearance on diameter"
+  sketch plan on yz { wall = circle(d: outer) - circle(d: inner - 0.01 + clear) }
+  bush = extrude(plan, width, both: true)
+  // why: two oil holes line up with those in the rod
+  oil_a = cut(along: [[0, 5.14, 6.13], [0, 7.71, 9.19]], d: 2.5)
+  oil_b = cut(along: [[0, -5.14, 6.13], [0, -7.71, 9.19]], d: 2.5)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

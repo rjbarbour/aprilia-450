@@ -1,0 +1,26 @@
+partdown 2
+part "Clutch release shaft and arm" {
+  material "4140 steel, hardened" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  made by turn then mill then weld then grind
+  // why: turning the shaft makes the edge of its flat push the release piece inward
+  // Own axes: Z along the shaft, away from its inner end; the clutch's axis crosses it at the origin along X; X points into the engine. The flat faces the engine at 0 degrees
+  param arm: length = 44 in 25..60 "Arm, shaft to cable"
+  // why: the arm is welded on at 31 degrees to the flat, so that it stands square to the cable while it lifts the plates
+  let arm_x = arm * cos(31 deg)
+  let arm_y = arm * sin(31 deg)
+  // The journals suit the original's two release bearings, 8 x 12 x 10 and 12 x 16 x 10, and its seal, 12 x 19 x 5 (documented sizes)
+  sketch inner_plan on xy(-24.5) { inner = circle(d: 8) }
+  inner = extrude(inner_plan, 11)
+  sketch body_plan on xy(-13.5) { body = circle(d: 12) }
+  body = extrude(body_plan, 109.5)
+  // The notch, where the release piece's blade stands. why: its flat stands 1 mm past the axis, which leaves the shaft stronger there than a cut to the middle
+  param flat: length = 1 in 0..2 "Axis to the flat"
+  sketch notch_plan on xy(6.2) { notch = rect(8, 16, center: [4 + flat, 0]) }
+  notch = cut(notch_plan, depth: 12.4)
+  sketch arm_plan on xy(88) { arm_shape = circle(d: 20) + slot(from: [0, 0], to: [arm_x, arm_y], width: 12) }
+  arm_plate = extrude(arm_plan, 5)
+  sketch eye_plan on xy(93) { eye = circle(d: 6.2, center: [arm_x, arm_y]) }
+  cable_eye = cut(eye_plan, depth: 5)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
