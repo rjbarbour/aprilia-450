@@ -160,3 +160,15 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** No frame mount, output shaft or port face moves. The tank feed hose becomes 12 mm in bore.
 
 Reversal: a bearing wall that fails its target with the new drillings; a gasket maker who cannot seal the oil hole; a flow test that shows too little oil at the camshafts or too little pressure left at the main bearings; or a scavenge pump that cannot empty the chests. The 3D Builds version to go back to is `1798080941-3543`; the change was saved in `1798081553-3c7a`.
+
+## D-25 Aluminium spacer at the upper frame mount of the custom engine (2026-12-24)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #167. Nothing has been built. The figures are in [`model/checks/results-1798083675-4022/`](../model/checks/results-1798083675-4022/).
+
+- **Fault.** The spacer between the two upper mount lugs was a steel tube of 18 mm outside diameter. Under an assumed bolt clamp load of 26.6 kN its ends would press on the cast lugs at 160 MPa (calculated).
+- **Change.** The spacer is 7075-T6 aluminium and 22 mm outside. Its length and its 10.6 mm bore stay the same.
+- **Result.** The same clamp load gives 91 MPa in the tube and on the lugs (calculated). The spacer weighs 112 g instead of 178 g, and it clears the nearest part, the rear barrel, by 18.0 mm (both measured on the model).
+
+**Interface.** The mount does not move. The bolt, its holes and the outer faces of the lugs are unchanged. The clamp load still passes from lug to lug through the spacer, over a larger area.
+
+Reversal: a clamp load above about 44 kN, which would bring the pressure on the lugs back near 150 MPa (calculated); corrosion between the aluminium and the steel bolt that a coating or grease does not prevent; or a barrel or throttle that needs the space.

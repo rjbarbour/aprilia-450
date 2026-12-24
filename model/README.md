@@ -234,7 +234,7 @@ Draft choices by Claude. Nothing here has been built or tested. Together these c
 | Alternator cover | The 8 mm plate is pocketed from the inside to 4 mm, except at the joint, round the dome, behind the water pump and round the starter idler's pin | 592 to 455 |
 | Upper mount spacer | 7075-T6 aluminium, 22 mm outside, in place of an 18 mm steel tube | 178 to 112 |
 
-The mount spacer's wider ends spread the bolt's clamp load, so the pressure on the cast lugs falls from 160 to 91 MPa for an assumed clamp load of 26.6 kN. The spacer clears the nearest part, the rear barrel, by 18.0 mm (measured, [`spacer_gaps.txt`](checks/results-1798083675-4022/spacer_gaps.txt)).
+The mount spacer's wider ends spread the bolt's clamp load, so the pressure on the cast lugs falls from 160 to 91 MPa for an assumed clamp load of 26.6 kN (decision D-25). The spacer clears the nearest part, the rear barrel, by 18.0 mm (measured, [`spacer_gaps.txt`](checks/results-1798083675-4022/spacer_gaps.txt)).
 
 **Not checked.** Vibration of the thinner gear webs and cover plate, noise, distortion of the gears in heat treatment, and corrosion between the aluminium spacer and the steel bolt.
 
