@@ -313,17 +313,19 @@ def pressure_side(speeds, deliver, use):
             left, flow = opens, halve(taken(opens - 0.01), taken(opens + 0.01), lambda q: opens + sum(losses(q)) < relief)
         return flow, *losses(flow), left
 
-    states = [(f"Hot, {speeds[end]:,.0f} rpm", hot, speeds[end], False), (f"Near 0 °C, {idle:,.0f} rpm", freezing, idle, False),
-              (f"Near 0 °C, {middle:,.0f} rpm", freezing, middle, False), (f"Near 0 °C, {middle:,.0f} rpm, with a bypass", freezing, middle, True)]
+    states = [(f"Hot, {speeds[end]:,.0f} rpm, no bypass", hot, speeds[end], False), (f"Near 0 °C, {idle:,.0f} rpm, no bypass", freezing, idle, False),
+              (f"Near 0 °C, {middle:,.0f} rpm, no bypass", freezing, middle, False), (f"Near 0 °C, {middle:,.0f} rpm, with a bypass", freezing, middle, True)]
     rows = [[name, f"{q:.2f}", *(f"{x:.0f}" for x in rest)] for name, *state in states for q, *rest in [settle(*state)]]
     lines = [f"**Between the pump and the bearings.** Pressures in kPa. The relief valve sits before the filter: it holds {relief:.0f} kPa at the pump and spills what the engine does not take. The filter element is new.", ""]
     lines += table(["State", "Flow to the bearings, heads and piston jets, l/min", "Lost, pump to filter", "Lost in the filter element", "Lost in the clean gallery", "Left for the bearings"], rows)
     hole = lambda flow, pressure: math.sqrt(4 / math.pi * flow / 60000 / coef / math.sqrt(2 * pressure * 1000 / rho) * 1e6)
     low, high = get("oil", "element_usual")
     most_hot, cold = settle(*states[0][1:])[-1], [settle(*x[1:])[-1] for x in states[1:]]
+    through_cold = settle(*states[2][1:])[2]
     lines += [f"With hot oil at the rev limit the bearings get about {most_hot:.0f} kPa, so the {get('oil', 'pressure')[end]} kPa used above can be had. "
               f"With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least {min(cold):.0f} kPa through the {get('oil', 'filter_bore'):g} mm drilling. The piston jets open at {get('oil', 'jet_opens'):g} kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.", "",
-              f"**The filter needs a bypass because it can block.** The element drawn has about {paper:.0f} cm² of paper, and a blocked element would stop the oil to every bearing. A new element does not need the bypass, even with cold oil. "
+              f"**The filter needs a bypass because it can block.** The element drawn has about {paper:.0f} cm² of paper, and a blocked element would stop the oil to every bearing. With oil near 0 °C a new element loses {through_cold:.0f} kPa, so "
+              f"{'the bypass opens then too, and part of the oil passes unfiltered until it warms' if through_cold > bypass else 'the bypass stays shut'}. The bearings would keep at least {min(cold):.0f} kPa without it. "
               f"A valve that opens at {bypass} kPa across the element needs a port of at least {hole(deliver[end], bypass):.1f} mm to pass the pump's whole delivery when hot.", "",
               f"**The filter works hard for its size.** At the rev limit each cm² of paper passes {total[end] / paper:.2f} l/min, against {low} to {high} in usual car filters. A longer element would last longer; this one should be changed at every oil change.", ""]
     spare = deliver[end] - total[end]

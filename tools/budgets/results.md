@@ -135,14 +135,14 @@ Outside air can push with about 100 kPa at most, and a pump stops filling well b
 
 | State | Flow to the bearings, heads and piston jets, l/min | Lost, pump to filter | Lost in the filter element | Lost in the clean gallery | Left for the bearings |
 |---|---|---|---|---|---|
-| Hot, 9,000 rpm | 7.99 | 22 | 7 | 6 | 465 |
-| Near 0 °C, 1,900 rpm | 0.95 | 97 | 182 | 21 | 200 |
-| Near 0 °C, 5,000 rpm | 0.95 | 97 | 182 | 21 | 200 |
+| Hot, 9,000 rpm, no bypass | 7.99 | 22 | 7 | 6 | 465 |
+| Near 0 °C, 1,900 rpm, no bypass | 0.95 | 97 | 182 | 21 | 200 |
+| Near 0 °C, 5,000 rpm, no bypass | 0.95 | 97 | 182 | 21 | 200 |
 | Near 0 °C, 5,000 rpm, with a bypass | 1.60 | 164 | 100 | 36 | 200 |
 
 With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa used above can be had. With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least 200 kPa through the 6 mm drilling. The piston jets open at 200 kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.
 
-**The filter needs a bypass because it can block.** The element drawn has about 71 cm² of paper, and a blocked element would stop the oil to every bearing. A new element does not need the bypass, even with cold oil. A valve that opens at 100 kPa across the element needs a port of at least 5.1 mm to pass the pump's whole delivery when hot.
+**The filter needs a bypass because it can block.** The element drawn has about 71 cm² of paper, and a blocked element would stop the oil to every bearing. With oil near 0 °C a new element loses 182 kPa, so the bypass opens then too, and part of the oil passes unfiltered until it warms. The bearings would keep at least 200 kPa without it. A valve that opens at 100 kPa across the element needs a port of at least 5.1 mm to pass the pump's whole delivery when hot.
 
 **The filter works hard for its size.** At the rev limit each cm² of paper passes 0.10 l/min, against 0.06 to 0.1 in usual car filters. A longer element would last longer; this one should be changed at every oil change.
 
