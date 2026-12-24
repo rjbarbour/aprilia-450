@@ -121,4 +121,4 @@ The mixture is held 10% rich, as in the cylinder model, so real figures at a ste
 
 ## Chain pull on the output shaft
 
-First gear at 49 N m, the highest average torque of the raised inlet set, would pull the chain with 8.4 kN. With the whole weight of bike and rider on the rear wheel the tyre lets go at 5.5 kN on 15/48. So the load that the output bearing, the case and the mounts must take steadily is about **5.5 kN**, before shocks from landing with the throttle open.
+First gear at 49 N m, the highest average torque of the raised inlet set, would pull the chain with 8.4 kN. With the whole weight of bike and rider on the rear wheel the tyre lets go at 6.0 kN on 15/44, the final drive chosen for the modified engine and assumed for the custom one. So the load that the output bearing, the case and the mounts must take steadily is about **6.0 kN**, before shocks from landing with the throttle open.
