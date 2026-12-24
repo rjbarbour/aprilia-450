@@ -1,10 +1,10 @@
 partdown 2
 part "Upper mount spacer" {
-  material "4130 steel" (density: 0.00785 g/mm3)
+  material "7075-T6" (density: 0.00281 g/mm3)
   color "#565b62"
   made by saw then turn
-  // why: carries the clamp load of the 202 mm frame bolt between the two lugs
-  sketch plan on yz { t = circle(d: 18) - circle(d: 10.6) }
+  // why: carries the clamp load of the 202 mm frame bolt between the two lugs. It was an 18 mm steel tube, which would press on the cast lugs at about 160 MPa, close to where the casting yields (calculated from an assumed clamp load); 22 mm brings that to about 90 MPa, and aluminium keeps the tube light
+  sketch plan on yz { t = circle(d: 22) - circle(d: 10.6) }
   tube_body = extrude(plan, 136, both: true)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

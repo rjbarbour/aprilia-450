@@ -6,5 +6,10 @@ part "Lay gear, 38 teeth" {
   // why: 25 to 38 here and 19 to 25 on the chains gives the camshafts half crank speed
   sketch plan on yz { g = gear(38, module: 2.5, arcs: true, turn: 2.321 deg) - circle(d: 20) - spin(circle(d: 22, center: [30, 0]), count: 6) }
   gear_body = extrude(plan, 10)
+  // why: the web between the hub and the rim carries only the camshaft drive, so 3 mm comes off each side and leaves 4 mm
+  sketch web_near_plan on yz(3) { near_ring = circle(r: 40) - circle(r: 14) }
+  web_near = cut(web_near_plan, depth: 4)
+  sketch web_far_plan on yz(11) { far_ring = circle(r: 40) - circle(r: 14) }
+  web_far = cut(web_far_plan, depth: 4)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

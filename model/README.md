@@ -1,6 +1,6 @@
 # Model source
 
-Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-24 from the claude.ai 3D Builds design at version `1798081553-3c7a`. Every design file here is from that version. Version `1798075416-7866` added the chain guides, decompressor, starter clutch and gearbox seals and cleared the frame (issues #15 and #138, decision D-22). Two small corrections followed. Version `1798076302-4671` moves the drain hole of the crankcase breather valve by about 0.06 mm, to the place set in `cases.py` (issue #13). Version `1798076913-7245` makes the rocker follow the decompressor's pin when the starting state is chosen; no solid changes. The build was repeated for both, with the same bodies and mass. The other checks on `1798075416-7866` were not repeated. Version `1798080941-3543` strengthens the two upper frame mount lugs (issue #14, decision D-23). The build, the thinnest wall and the gaps from the new metal to the barrels were measured again on it. Version `1798081553-3c7a` adds the oil feeds to the cylinder heads, the chest drains and the larger tank feed (issue #160, decision D-24). It also makes the live design set the height of the decompressor lift pin as `main` does. The build, the oil passages, the gearbox flood check and six crank angles were checked again on it.
+Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-24 from the claude.ai 3D Builds design at version `1798083675-4022`. Every design file here is from that version. Version `1798075416-7866` added the chain guides, decompressor, starter clutch and gearbox seals and cleared the frame (issues #15 and #138, decision D-22). Two small corrections followed. Version `1798076302-4671` moves the drain hole of the crankcase breather valve by about 0.06 mm, to the place set in `cases.py` (issue #13). Version `1798076913-7245` makes the rocker follow the decompressor's pin when the starting state is chosen; no solid changes. The build was repeated for both, with the same bodies and mass. The other checks on `1798075416-7866` were not repeated. Version `1798080941-3543` strengthens the two upper frame mount lugs (issue #14, decision D-23). The build, the thinnest wall and the gaps from the new metal to the barrels were measured again on it. Version `1798081553-3c7a` adds the oil feeds to the cylinder heads, the chest drains and the larger tank feed (issue #160, decision D-24). It also makes the live design set the height of the decompressor lift pin as `main` does. The build, the oil passages, the gearbox flood check and six crank angles were checked again on it.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
@@ -10,7 +10,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 |---|---|---|
 | `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 97 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 118 files |
 | `generators/` | Python scripts that write some of the source files, a test of them, and the five data files they pass between them: `screws.json` and `oil.json` (written by `cases.py`), `chainpath.json` (by `chainpath.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 14 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps | 34 scripts and two tests, with their recorded outputs for each version |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps | 35 scripts and two tests, with their recorded outputs for each version |
 | `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 37 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
@@ -92,7 +92,7 @@ Measured in the model unless marked. The printed output behind each figure taken
 
 | Quantity | Value | Output file |
 |---|---|---|
-| Bodies and mass as drawn | 229 bodies, 36.90 kg (was 223 bodies and 36.82 kg) | `results-1798081553-3c7a/build.txt`; before: `results-1798080941-3543/build.txt`, `results-1798075416-7866/build.txt`; before: `results-1798072148-e299/build.txt`, `results-1798071962-5505/build.txt`, `results-1798066010-f93a/build.txt`, `results-1798065286-629b/build.txt`, `results-1798043944-db66/build_after_merge.txt` |
+| Bodies and mass as drawn | 229 bodies, 36.50 kg (was 36.90 kg) | `results-1798083675-4022/build.txt`; before: `results-1798081553-3c7a/build.txt`, `results-1798080941-3543/build.txt`, `results-1798075416-7866/build.txt`; before: `results-1798072148-e299/build.txt`, `results-1798071962-5505/build.txt`, `results-1798066010-f93a/build.txt`, `results-1798065286-629b/build.txt`, `results-1798043944-db66/build_after_merge.txt` |
 | Crank mass and unbalance | 2,820 g; 14,182 g mm away from the crankpin (was 2,815 g; 14,254 g mm) | `results-1798071962-5505/crank_mass.txt`; before: `results-1798065286-629b/crank_mass.txt` |
 | Shaking force at 9,000 rpm | 8.5 kN (was 8.4 kN, and 21.3 kN before the heavier webs and titanium rods); 3.6 kN with the best counterweight for these rods; calculated | `tools/cranktrain/results.md` |
 | Crank webs, least gap | to the case 1.50 mm; to a piston 6.75 mm | `results-1798065286-629b/clearances.txt`; again in `results-1798071962-5505/measurements.json` |
@@ -223,6 +223,22 @@ The same save corrects three faults from the assembly review ([issue #59](https:
 - **F3.** The Build it tab fits the front piston's circlips from the correct sides.
 
 **Not checked.** The strength of the bearing walls with the new drillings. The flow with a worn pump or worn bearings. The return of oil at a steep lean, uphill or downhill.
+
+## Lighter small parts (issue #167)
+
+Draft choices by Claude. Nothing here has been built or tested. Together these changes take 0.40 kg off the engine as drawn. The sizes are set in the part files. The stresses are calculated by hand formulae in [`checks/light_parts.py`](checks/light_parts.py) from assumed loads, and its record is [`light_parts.txt`](checks/results-1798083675-4022/light_parts.txt). The masses are measured on the model.
+
+| Part | Change | Mass, g |
+|---|---|---|
+| Lay gear | The web between the hub and the rim is 4 mm thick instead of 10 | 347 to 245 |
+| Oil pump drive gear and shaft | The web is 4 mm thick instead of 12 | 191 to 140 |
+| Timing lay shaft | A 6 mm bore runs right through it | 246 to 202 |
+| Alternator cover | The 8 mm plate is pocketed from the inside to 4 mm, except at the joint, round the dome, behind the water pump and round the starter idler's pin | 592 to 455 |
+| Upper mount spacer | 7075-T6 aluminium, 22 mm outside, in place of an 18 mm steel tube | 178 to 112 |
+
+The mount spacer's wider ends spread the bolt's clamp load, so the pressure on the cast lugs falls from 160 to 91 MPa for an assumed clamp load of 26.6 kN (decision D-25). The spacer clears the nearest part, the rear barrel, by 18.0 mm (measured, [`spacer_gaps.txt`](checks/results-1798083675-4022/spacer_gaps.txt)).
+
+**Not checked.** Vibration of the thinner gear webs and cover plate, noise, distortion of the gears in heat treatment, and corrosion between the aluminium spacer and the steel bolt.
 
 ## Changed in this version (issue #67)
 

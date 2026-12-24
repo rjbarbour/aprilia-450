@@ -16,5 +16,7 @@ part "Timing lay shaft" {
   hub_front = extrude(hub_r, 8)
   sketch sp_r on yz(-83.4) { s = gear(19, module: 2.0305) }
   sprocket_front = extrude(sp_r, 2.8)
+  // why: a 6 mm bore right through takes out metal that carries little of the twist
+  bore = cut(along: [[-107, 0, 0], [94, 0, 0]], d: 6)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
