@@ -6,7 +6,7 @@ A page of its own for looking at the engine model (issue #18). It reads meshes e
 
 1. **Takes the engine apart**, whole or one sub-assembly at a time, one move after another in the reverse of the Build it tab's assembly order.
 2. **Cuts sections** on named planes (bore centre, across the bore, valve planes, cam lobes, crank centre, the three global planes) or across the current view. The position slides and either side can be kept.
-3. **Turns the crank** slowly by default. Drag the dial to scrub through 720°.
+3. **Turns the crank** slowly by default. Drag the dial to scrub through 720°. The crank is held at 0° while anything is taken apart, because the ways out were checked there.
 4. **Picks parts.** A click selects and flashes a part; a second click on the same spot goes to the part behind it.
 5. **Lays parts out** in a tray by where the custom engine's part comes from (`data/parts.csv`) or by assembly step.
 

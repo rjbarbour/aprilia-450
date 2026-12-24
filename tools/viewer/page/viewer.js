@@ -129,7 +129,7 @@ function explodeOffsets() {
   const k = Math.min(Math.floor(at), units.length - 1);
   $('explodeText').textContent = state.explode === 0 ? 'together' : `${Math.min(Math.ceil(at), units.length)} of ${units.length}`;
   $('explodeStep').textContent = state.explode === 0 ? ''
-    : `Off: ${units[k].parts.slice(0, 3).map((n) => byName.get(n).body.label).join(', ')}${units[k].parts.length > 3 ? ' and more' : ''}`;
+    : `Crank held at 0°. Off: ${units[k].parts.slice(0, 3).map((n) => byName.get(n).body.label).join(', ')}${units[k].parts.length > 3 ? ' and more' : ''}`;
 }
 
 function shown(part) {
@@ -388,6 +388,8 @@ const moved = new THREE.Matrix4(), shift = new THREE.Matrix4();
 function frame(now, seconds) {
   if (state.playing) state.angle += SPIN * seconds;
   state.trayMix = state.layout ? Math.min(state.trayMix + seconds * 2, 1) : 0;
+  // The ways out were only checked at 0 degrees, so the crank is held there while parts are off.
+  const angle = state.explode ? 0 : state.angle;
   for (const p of parts) {
     p.mesh.visible = shown(p);
     if (!p.mesh.visible) continue;
@@ -396,7 +398,7 @@ function frame(now, seconds) {
       pa.copy(p.slot).multiplyScalar(state.trayMix);
       p.mesh.matrix.makeTranslation(pa.x, pa.y, pa.z).multiply(p.home);
     } else {
-      movement(p.body.motion, state.angle, moved);
+      movement(p.body.motion, angle, moved);
       p.mesh.matrix.makeTranslation(p.offset.x, p.offset.y, p.offset.z).multiply(moved).multiply(p.home);
     }
     p.mesh.matrixWorldNeedsUpdate = true;
@@ -406,7 +408,7 @@ function frame(now, seconds) {
     const glow = since < 1.2 ? 0.25 + 0.55 * Math.abs(Math.sin(since * Math.PI * 2.5)) : 0.3;
     state.selected.mesh.material.emissive.setRGB(glow, glow * 0.6, 0);
   }
-  const turn = ((state.angle % 720) + 720) % 720;
+  const turn = ((angle % 720) + 720) % 720;
   $('angle').textContent = `${Math.round(turn) % 720}°`;
   $('hand').setAttribute('transform', `rotate(${turn % 360} 50 50)`);
   dial.setAttribute('aria-valuenow', Math.round(turn));

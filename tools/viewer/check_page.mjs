@@ -90,6 +90,10 @@ const [at0, at90, at720] = [await places(0), await places(90), await places(720)
 const apart = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
 must(at0.filter((p, i) => apart(p[1], at90[i][1]) > 0.1).length > 30, 'the parts move with the crank');
 must(at0.every((p, i) => !p[2] || apart(p[1], at720[i][1]) < 0.02), '720 degrees returns the reciprocating parts');
+await set('explode', '500', 'input');
+const [held0, held90] = [await places(0), await places(90)];
+must(held0.every((p, i) => apart(p[1], held90[i][1]) === 0), 'the crank is held while parts are off');
+await set('explode', '0', 'input');
 await set('section', String(names.indexOf('Front inlet valve plane')));
 await places(200);
 await shot('10-valve-plane-200');
