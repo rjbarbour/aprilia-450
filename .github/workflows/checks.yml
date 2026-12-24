@@ -25,5 +25,6 @@ jobs:
           cache-dependency-path: |
             .github/requirements-ci.txt
             tools/requirements/requirements.txt
+            tools/cam/requirements.txt
       - run: pip install -r .github/requirements-ci.txt
       - run: bash tools/checks.sh

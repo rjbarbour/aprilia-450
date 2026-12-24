@@ -21,4 +21,4 @@ Every figure is calculated. The inputs' evidence status is in `inputs.json` and 
 
 The greatest difference in lift is 0.16 mm.
 
-The contact stress away from the nose is not worked out, because it depends on a spring that has not been designed. For the same force it goes as 1 / √radius. The effect on the engine's breathing has not been worked out either.
+Contact stress along the lobe, and the spring each lobe needs, are in `tools/valvetrain/results.md`. The spring force above uses the assumed moving mass; that file weighs the drawn parts, which are heavier. The effect on breathing is recorded on issue #98.

@@ -1,0 +1,124 @@
+# Whole-engine budgets: results
+
+Written by `budgets.py`; do not edit by hand. Every figure is calculated from the inputs in `inputs.json` and in the tools it reads, whose evidence status is given there. The cylinder pressures are uncalibrated. Nothing has been built or tested.
+
+## Mass
+
+Model version 1798066010-f93a. 171 bodies, **36.36 kg as drawn**, against 32.4 kg claimed for the original.
+
+| Group | kg | Share | Heaviest bodies, kg |
+|---|---|---|---|
+| Cases | 8.93 | 25% | case right 4.54, case left 4.38 |
+| Clutch and gearbox | 6.75 | 19% | mainshaft 1.12, shift drum 0.79, clutch pack 0.71 |
+| Front cylinder, head and valve gear | 4.71 | 13% | head 2.27, barrel 0.70, cam 0.32 |
+| Rear cylinder, head and valve gear | 4.71 | 13% | head 2.27, barrel 0.70, cam 0.32 |
+| Crank, rods and pistons | 4.42 | 12% | crank 2.81, rear piston 0.21, front piston 0.21 |
+| Starter and generator | 3.27 | 9% | starter 0.90, stator 0.89, rotor 0.88 |
+| Covers, guard and spacer | 1.43 | 4% | left cover 0.59, right cover 0.57, mount spacer 0.18 |
+| Timing drive | 0.95 | 3% | lay gear 0.35, lay shaft 0.25, lay sprocket left 0.11 |
+| Oil pump, filter and unions | 0.58 | 2% | oil pump gear 0.19, oil pump 0.13, return union 0.07 |
+| Case screws | 0.40 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
+| Water pump | 0.20 | 1% | water pump 0.18, water pump shaft 0.02 |
+
+Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.
+
+| Part | Low, g | Middle, g | High, g |
+|---|---|---|---|
+| Cover, cam cap and clutch spring screws, about 40 | 250 | 320 | 450 |
+| Gaskets, O-rings and lip seals | 60 | 100 | 160 |
+| Valve guides and seats, less the metal they replace | 60 | 100 | 150 |
+| Chain guides and tensioners | 200 | 300 | 450 |
+| Decompressors | 20 | 40 | 60 |
+| Clutch release mechanism, springs and hub nut | 200 | 300 | 450 |
+| Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
+| Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
+| Crank thrust washers, nuts and keys, cam sprocket screws | 100 | 150 | 220 |
+| Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
+| Water pump impeller and seals | 40 | 60 | 90 |
+| Sensors, switches, stator screws and leads | 80 | 130 | 200 |
+| One-way crankcase valve and oil separator | 30 | 60 | 120 |
+| **Sum** | **1,140** | **2,010** | **3,300** |
+
+| Account | kg | Against the claim |
+|---|---|---|
+| As drawn | 36.4 | +4.0 kg, +12% |
+| With the two proposed savings on issue #60 | 36.1 | +3.7 kg, +11% |
+| And with the parts not drawn | 38.1 (37.2 to 39.4) | +5.7 kg (+4.8 to +7.0), +18% |
+| The same, less parts the claim may leave out | 37.1 | +4.7 kg |
+
+The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 1.06 kg. Oil, coolant and hoses are in none of these figures.
+
+## Heat
+
+What the engine hands to its two fluids, by the split assumed on issue #13. The range is from the split alone.
+
+| Case | rpm | Power, kW | Fuel, kW | To coolant, kW | To oil, kW |
+|---|---|---|---|---|---|
+| Custom, 9,000 rpm, full throttle, raised inlet | 9,000 | 39.0 | 126 | 19.5 (16.1 to 23.6) | 7.5 (6.0 to 8.9) |
+| Original, 11,500 rpm, full throttle, raised inlet | 11,500 | 40.9 | 142 | 23.5 (19.3 to 28.4) | 10.5 (8.5 to 12.5) |
+| Custom, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.4 (8.7 to 12.4) | 4.7 (3.8 to 5.7) |
+| Original, 70 mph, final drive 15/48 | 7,629 | 14.0 | 53 | 10.4 (8.7 to 12.4) | 4.8 (3.9 to 5.7) |
+| Modified original, 12:1, 70 mph, final drive 15/48 | 7,629 | 14.0 | 54 | 10.5 (8.7 to 12.5) | 4.8 (3.9 to 5.7) |
+| Custom, 70 mph, final drive 15/44 | 6,994 | 14.0 | 52 | 9.8 (8.2 to 11.7) | 4.3 (3.4 to 5.1) |
+| Original, 70 mph, final drive 15/44 | 6,994 | 14.0 | 51 | 9.9 (8.3 to 11.7) | 4.3 (3.5 to 5.2) |
+| Modified original, 12:1, 70 mph, final drive 15/44 | 6,994 | 14.0 | 51 | 9.9 (8.3 to 11.8) | 4.3 (3.5 to 5.1) |
+| Custom, slow running, 2,000 rpm | 2,000 | 2.5 | 10 | 2.7 (2.4 to 3.1) | 0.9 (0.7 to 1.1) |
+| Custom, slow running, 3,000 rpm | 3,000 | 3.5 | 14 | 3.5 (3.0 to 4.0) | 1.3 (1.0 to 1.6) |
+| Custom, slow running, 4,000 rpm | 4,000 | 4.0 | 17 | 4.1 (3.5 to 4.8) | 1.7 (1.4 to 2.1) |
+
+What that asks of the radiators, with coolant 60 K above the air, and of the water pump for a rise of 8 K:
+
+| Case | Heat carried per degree, W/K | Coolant flow, l/min |
+|---|---|---|
+| Custom, 9,000 rpm, full throttle, raised inlet | 325 | 40 |
+| Original, 11,500 rpm, full throttle, raised inlet | 392 | 48 |
+| Custom, 70 mph, final drive 15/48 | 173 | 21 |
+| Custom, 70 mph, final drive 15/44 | 164 | 20 |
+| Custom, slow running, 3,000 rpm | 58 | 7 |
+
+Oil account at 70 mph on the standard final drive. No oil cooler is drawn.
+
+| Item | kW |
+|---|---|
+| Heat into the oil | 4.7 (3.8 to 5.7) |
+| Shed by the cases, covers and tank to the air, oil 80 K hotter | 1.4 (0.7 to 2.1) |
+| **Left over**, to go into the coolant or a cooler | 3.3 (1.7 to 4.9) |
+
+Oil flow to carry the heat for a rise of 20 K: 8 l/min at 70 mph and 12 l/min at 9,000 rpm. A cooler for the middle figure must pass 42 W/K to the air.
+
+## Fuel
+
+At 9,000 rpm and full throttle with the raised inlet each injector has to pass 85 g/min. Open for at most 80% of the time, it must be rated at **107 g/min or more** (143 cm³/min). The pump has to deliver 14 l/h.
+
+Fuel at 70 mph, at the same power for each engine:
+
+| Engine | Final drive | rpm | Brake efficiency | l/100 km | mpg (UK) | Fuel against the original on 15/48 |
+|---|---|---|---|---|---|---|
+| Custom | 15/48 | 7,629 | 26.0% | 5.2 | 54 | +2.0% |
+| Original | 15/48 | 7,629 | 26.5% | 5.1 | 55 | +0.0% |
+| Modified original, 12:1 | 15/48 | 7,629 | 26.1% | 5.2 | 54 | +1.5% |
+| Custom | 15/44 | 6,994 | 27.1% | 5.0 | 56 | -2.1% |
+| Original | 15/44 | 6,994 | 27.6% | 4.9 | 57 | -4.0% |
+| Modified original, 12:1 | 15/44 | 6,994 | 27.2% | 5.0 | 57 | -2.6% |
+
+The mixture is held 10% rich, as in the cylinder model, so real figures at a steady cruise should be lower. The comparison is steadier than the level.
+
+## Electrical charge
+
+| Load | At 9,000 rpm, W | At idle, 1,900 rpm, W |
+|---|---|---|
+| Injectors | 26 (26 to 26) | 2 (2 to 2) |
+| Ignition coils | 18 (12 to 24) | 4 (3 to 5) |
+| Fuel pump | 50 (40 to 70) | 50 (40 to 70) |
+| Engine computer, sensors and oxygen sensor | 15 (10 to 25) | 15 (10 to 25) |
+| Headlamp | 55 (35 to 60) | 55 (35 to 60) |
+| Tail lamp, instruments and indicators | 10 (5 to 15) | 10 (5 to 15) |
+| Radiator fan | 60 (40 to 90) | 60 (40 to 90) |
+| Battery charging | 25 (10 to 50) | left out |
+| **All together** | **259 (178 to 360)** | **195 (134 to 267)** |
+| Without the fan | 199 (138 to 270) | 135 (94 to 177) |
+| Generator | 350 | 122 (88 to 175) |
+
+## Chain pull on the output shaft
+
+First gear at 49 N m, the highest average torque of the raised inlet set, would pull the chain with 8.4 kN. With the whole weight of bike and rider on the rear wheel the tyre lets go at 6.0 kN on 15/44, the final drive chosen for the modified engine and assumed for the custom one. So the load that the output bearing, the case and the mounts must take steadily is about **6.0 kN**, before shocks from landing with the throttle open.
