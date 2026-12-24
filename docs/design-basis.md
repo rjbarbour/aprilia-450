@@ -248,7 +248,7 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 6. **Leave space for an oil-to-coolant heat exchanger** (#138). Section 8 gives the reason.
 7. **Set a design oil temperature.** None has been set, so nothing yet shows that 7 mPa·s is the right viscosity. **Proposal:** design for 120 °C in the tank at a steady 70 mph (assumed), take the viscosity of the chosen 10W-60 from its data sheet at the temperature in the bearing, which will be higher, and repeat the film calculations with it.
 
-**Basis, modified engine.** Keep Aprilia's circuit. Renew the pump shaft seals, clean the head jets, reseal the case joint if it fails a pressure test (draft, D-18), and fit the larger oil volume. Start from 25 hours between changes, with an oil sample at about 12 (D-15).
+**Basis, modified engine.** Keep Aprilia's circuit. Renew the pump shaft seals if the rebuild did not, clean the head jets (draft, D-18), and fit the larger oil volume. Start from 25 hours between changes, with an oil sample at about 12 (D-15).
 
 ## 8. Cooling
 
@@ -281,7 +281,7 @@ All are calculated in [`tools/duty`](../tools/duty/results.md). The whole-engine
 1. **Full power is treated as a burst.** If the radiators shed only half of the overtaking heat, the coolant warms by about 32 °C a minute (calculated, with 12 kg of metal warming alongside, assumed). An overtake of ten seconds is covered. Minutes at the limiter are not, and would need 300 to 325 W/K.
 2. **The lanes may run the engine too cold.** The lane state gives the coolant only 2.1 kW. Radiators that pass the steady point, taken at half their conductance at lane speed (assumed), would shed that with the coolant about 23 °C above the air (calculated). Cold running lets fuel and water collect in the oil (recalled), which works against a longer oil interval. A search of the service manual's text and the SXV handbook found no thermostat (documented as absent from the text; drawings not checked). **Proposal:** fit a thermostat to the custom engine, and look for one on the owner's.
 3. **Oil heat.** At 70 mph 4.3 kW has to leave through the tank and cases. No oil cooler is drawn. [`tools/budgets`](../tools/budgets/results.md) estimates that the cases, covers and tank shed only 0.7 to 2.1 kW (calculated from assumed air cooling), which would leave half of the heat or more for the coolant or a cooler. The original faces the same sum with slightly more heat, so either it runs hot or the assumed split is too high (inferred). **Proposal:** leave room for an oil cooler on both engines (#138 does this for the custom one), and decide on it once the original's oil temperature after a steady 70 mph run is known.
-4. **Keep coolant away from the case joint.** This is the original's commonest reported failure. The custom engine has no coolant passage in its cases (checked in the model, failure record), and that is to be kept. The modified engine depends on how well the joint is resealed.
+4. **Keep coolant away from the case joint.** This is the original's commonest reported failure. The custom engine has no coolant passage in its cases (checked in the model, failure record), and that is to be kept. The modified engine keeps the original joint. The owner regards sealing it as a solved problem (recalled by the owner, D-18).
 
 ## 9. Cases, barrels and heads as structures
 
