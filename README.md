@@ -83,6 +83,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Least oil film in the rod bearings of both engines | [`tools/rodfilm/`](tools/rodfilm/) | Script | Supporting; quoted in section 6 of the design basis |
 | Library and command line for designing a cam lobe, for any engine | [camshaft-profile-designer](https://github.com/rjbarbour/camshaft-profile-designer), its own repository | Library | Supporting; pinned in `tools/cam/requirements.txt`; this engine's cam inputs are in `tools/cam/` |
 | Draft valve springs and contact stress on the cam lobes | [`tools/valvetrain/`](tools/valvetrain/) | Calculation | Supporting; draft |
+| Natural frequencies of the custom engine's cases and covers on the frame mounts, and the force on each lug | [`tools/resonance/`](tools/resonance/) | Script | Supporting; the design basis quotes it; needs the 3D Builds command, so the checks do not run it |
 | Scan extraction scripts | [`tools/scan/`](tools/scan/) | Method record | Supporting; paths not yet portable |
 
 ## Boundaries

@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs to modified.py, the sums behind the draft specification of the modified original engine (issues #73 to #77). Each entry carries its evidence status. The script stops if one is missing. Bore, stroke, compression ratio, valve diameters and the strongest-cycle allowance are read from tools/cylinder/inputs.json, masses from tools/cranktrain/inputs.json and the standard limiter from tools/cam/inputs.json, and are not repeated here.",
+  "_note": "Inputs to modified.py, the sums behind the draft specification of the modified original engine (issues #73 to #77). Each entry carries its evidence status. The script stops if one is missing. Bore, stroke, compression ratio, valve diameters and the strongest-cycle allowance are read from tools/cylinder/inputs.json, masses from tools/cranktrain/inputs.json and the standard limiter from tools/cam/inputs.json, and are not repeated here. The crank taper is read from the model of the original engine, model/original/parts.py, where it is assumed.",
   "speed": {
     "limiter_race": {"value": 13000, "unit": "rpm", "status": "documented: Aprilia race-map note, handoff/2026-12-22-aprilia-45-2-documents-and-known-faults.md; Aprilia flags the race maps as able to damage a standard engine"},
     "limiter_new": {"value": 10000, "unit": "rpm", "status": "chosen here"},
@@ -31,8 +31,6 @@
     "nut_torque": {"value": 98, "unit": "N m", "status": "documented, reference data section 4"},
     "nut_thread": {"value": 14, "unit": "mm", "status": "documented, M14 x 1"},
     "nut_factor": {"value": [0.16, 0.20], "unit": "ratio", "status": "assumed range, lightly oiled to dry"},
-    "taper_radius": {"value": 9.0, "unit": "mm", "status": "assumed mean radius; the taper is not measured"},
-    "taper_half_angle": {"value": 5.71, "unit": "deg", "status": "assumed: a 1 in 5 taper; not measured"},
     "taper_friction": {"value": [0.10, 0.15], "unit": "ratio", "status": "assumed range, clean dry steel"}
   },
   "oil": {

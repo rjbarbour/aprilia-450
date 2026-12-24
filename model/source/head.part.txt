@@ -45,6 +45,10 @@ part "Cylinder head" {
 
   trim = cut(below: xy(0))
 
+  // why: lugs outside the cam box take the valve cover's screws, because the camshaft and the decompressor fill the inside. The cover had no screws before
+  sketch cover_lug_plan on xy(top) { lugs = slot(from: [-64.5, -48], to: [-56, -48], width: 13) + slot(from: [-64.5, 30], to: [-56, 30], width: 13) + slot(from: [64.5, -3.5], to: [56, -3.5], width: 13) + slot(from: [64.5, 30], to: [56, 30], width: 13) }
+  cover_lugs = extrude(cover_lug_plan, 16, down: true)
+
   // Cam box: deep on the exhaust side for springs and stud nuts, shallow over the inlet runner
   sketch deep_plan on xy(top) { pocket = rect(108, 66, center: [0, 18], corner: 6) }
   deep_box = cut(deep_plan, depth: top - 46)
@@ -84,7 +88,7 @@ part "Cylinder head" {
   // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
   // why: the wall between the two branches used to start as a sharp edge. Its nose now has a 1.5 mm radius, and so have the two ridges it leaves along the roof and floor as far as the fork, where the fork's first outline is rounded to match. A rounded nose is meant to split the inlet flow, and join the exhaust flow, with less disturbance than a knife edge (not tested). The radius is assumed
-  // rough: the valve guides are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
+  // rough: the shapes are chosen by eye and area, and nothing here is flow-tested
   // These lines are written by gen/ports.py. Change the choices there, not the numbers here
   frame in_a_at0 = place(origin: [16.50, -15.78, 6.36], z: [0.0000, -0.2756, 0.9613], x: [1.0000, -0.0000, -0.0000])
   sketch in_a_ring0 on in_a_at0 { ring = circle(d: 25) }
@@ -158,10 +162,17 @@ part "Cylinder head" {
   ex_bore = cut(along: [[7.6, 47.6, 17.35], [16.5, 63.0, 20.05]], d: exhaust_d)
 
   // Valve stems and bucket bores
-  in_stem_a = cut(along: [[in_x, in_y, seat_z], [in_x, in_y - 60 * su, seat_z + 60 * cu]], d: 5.02)
-  in_stem_b = cut(along: [[-in_x, in_y, seat_z], [-in_x, in_y - 60 * su, seat_z + 60 * cu]], d: 5.02)
-  ex_stem_a = cut(along: [[ex_x, ex_y, seat_z], [ex_x, ex_y + 60 * su, seat_z + 60 * cu]], d: 5.02)
-  ex_stem_b = cut(along: [[-ex_x, ex_y, seat_z], [-ex_x, ex_y + 60 * su, seat_z + 60 * cu]], d: 5.02)
+  // why: the stems ran in the head's own aluminium. Each now has a pressed-in guide 10 mm across, from the port's roof to above the spring's seat
+  let in_guide = 28
+  let ex_guide = 22
+  in_stem_a = cut(along: [[in_x, in_y, seat_z], [in_x, in_y - in_guide * su, seat_z + in_guide * cu]], d: 6)
+  in_stem_b = cut(along: [[-in_x, in_y, seat_z], [-in_x, in_y - in_guide * su, seat_z + in_guide * cu]], d: 6)
+  ex_stem_a = cut(along: [[ex_x, ex_y, seat_z], [ex_x, ex_y + ex_guide * su, seat_z + ex_guide * cu]], d: 6)
+  ex_stem_b = cut(along: [[-ex_x, ex_y, seat_z], [-ex_x, ex_y + ex_guide * su, seat_z + ex_guide * cu]], d: 6)
+  in_guide_a = cut(along: [[in_x, in_y - in_guide * su, seat_z + in_guide * cu], [in_x, in_y - 60 * su, seat_z + 60 * cu]], d: 10)
+  in_guide_b = cut(along: [[-in_x, in_y - in_guide * su, seat_z + in_guide * cu], [-in_x, in_y - 60 * su, seat_z + 60 * cu]], d: 10)
+  ex_guide_a = cut(along: [[ex_x, ex_y + ex_guide * su, seat_z + ex_guide * cu], [ex_x, ex_y + 60 * su, seat_z + 60 * cu]], d: 10)
+  ex_guide_b = cut(along: [[-ex_x, ex_y + ex_guide * su, seat_z + ex_guide * cu], [-ex_x, ex_y + 60 * su, seat_z + 60 * cu]], d: 10)
   bucket_bore_a = cut(along: [[in_x, in_y - 47 * su, seat_z + 47 * cu], [in_x, in_y - 100 * su, seat_z + 100 * cu]], d: 26.02)
   bucket_bore_b = cut(along: [[-in_x, in_y - 47 * su, seat_z + 47 * cu], [-in_x, in_y - 100 * su, seat_z + 100 * cu]], d: 26.02)
 
@@ -208,6 +219,10 @@ part "Cylinder head" {
   frame floor = place(origin: [0, 0, in_nut_seat], z: [0, 0, 1], x: [1, 0, 0])
   studs = hole(floor, at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]], d: 10.5)
 
+  // why: ring dowels in the gasket face, round the two studs at opposite corners, line the head up with the barrel
+  frame dowel_face = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  head_dowels = hole(dowel_face, at: [[44, -40.5], [-44, 40.5]], d: 14, depth: 6.3)
+
   // Coolant. It enters from the barrel's open jacket on the +x side only, through holes in the gasket that measure it, crosses to the -x side over the exhaust ports, and leaves at the valley end of the -x side, which is the highest point of the jacket when the engine stands in the frame
   // why: coolant used to touch only two side passages and a low ring over the exhaust ports. None passed over the chamber, round the plug or between the exhaust valves, and the outlet stood on the same side as one of the two passages from the barrel, so most of the flow missed the exhaust ports
   // rough: the cores have square edges and no draft; the prints that hold them, and the holes for clearing the sand, are not drawn except the two slots in the gasket face
@@ -228,9 +243,12 @@ part "Cylinder head" {
   side_b = cut(side_b_plan, depth: core_top - 10)
   // Over the exhaust ports, round the plug's boss and the exhaust valves' guides. The narrow place on the centre line makes the coolant take the drilled way between the exhaust valves as well
   sketch deck_plan on xy(core_top) {
-    deck = polygon([[-40, -6], [40, -6], [40, 28], [18, 34], [4, 30], [-4, 30], [-18, 34], [-40, 28]], corner: [0, 0, 0, 3, 3, 3, 3, 0]) - circle(r: 14.3) - circle(r: 7, center: [ex_x, 24.3]) - circle(r: 7, center: [-ex_x, 24.3])
+    deck = polygon([[-40, -6], [40, -6], [40, 28], [19, 37], [4, 32], [-4, 32], [-19, 37], [-40, 28]], corner: [0, 0, 0, 3, 3, 3, 3, 0]) - circle(r: 14.3) - circle(r: 7, center: [ex_x, 24.3]) - circle(r: 7, center: [-ex_x, 24.3])
   }
   deck = cut(deck_plan, depth: core_top - 31.5)
+  // why: the guides lean, and a round post under each left only 0.6 mm of metal at the top of this space. A sleeve that follows the guide keeps 2.5 mm all round it
+  ex_sleeve_a = tube(along: [[ex_x, ex_y + 24 * su, seat_z + 24 * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
+  ex_sleeve_b = tube(along: [[-ex_x, ex_y + 24 * su, seat_z + 24 * cu], [-ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
   // Down beside the plug, between the inlet and exhaust ports
   sketch saddle_plan on xy(core_top) { saddles = polygon([[17.5, -3.5], [38, -5], [38, 9], [18.5, 7.5]], corner: 2) + polygon([[-17.5, -3.5], [-38, -5], [-38, 9], [-18.5, 7.5]], corner: 2) }
   saddles = cut(saddle_plan, depth: core_top - 21)
@@ -280,6 +298,11 @@ part "Cylinder head" {
   cam_box_drain = cut(along: [[55.2, 50.5, 46.6], [71.5, -22.193, -0.049]], d: 7)
 
   // Cam cap screws, one on each side of the camshaft in each wall
+  // why: two more of the valve cover's screws enter bosses in the cam box's walls, where a lug outside would meet the throttle body or stand up toward the oil tank
+  sketch cover_boss_plan on xy(top) { bosses = circle(r: 6, center: [48, -64]) + circle(r: 6, center: [0, 50]) }
+  cover_bosses = extrude(cover_boss_plan, 17, down: true)
+  frame cover_face = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  cover_taps = hole(cover_face, at: [[-64.5, -48], [-64.5, 30], [64.5, -3.5], [64.5, 30], [48, -64], [0, 50]], thread: "M6", depth: 15, thread_depth: 14)
   frame cap_joint = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
   cap_taps = hole(cap_joint, at: [[28, -60.5], [28, -16], [-28, -60.5], [-28, -16]], thread: "M6", depth: 20, thread_depth: 17.5)
 

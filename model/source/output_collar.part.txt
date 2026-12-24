@@ -1,0 +1,13 @@
+partdown 2
+part "Output shaft collar" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#9aa0a6"
+  // why: comes with the original gear set. The sprocket seats against it and the oil seal runs on it. It is separate from the shaft, because the left case half and its bearing go on over the shaft's end
+  bought
+  designation ""
+  // The diameter and the outer face, 98.9 from the centre plane, are measured on the scan. That the original's collar is a separate sleeve, and where its inner end stands, are assumed
+  // rough: the O-ring that seals the collar's bore to the shaft is not drawn
+  sketch plan on yz(70) { ring = circle(d: 32) - circle(d: 25.02) }
+  collar = extrude(plan, 28.9)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

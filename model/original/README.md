@@ -49,7 +49,7 @@ The scan is of an SXV 550, and the engine modelled is an RXV 450. Decision D-31 
 | Later starter gears, 9/55, 22 and 52 teeth, in place of 10/55, 21 and 53 | Three gears drawn with the later tooth counts | D-18, proposed by Claude and not yet accepted by the owner |
 | No added flywheel weight on the first build | Same flywheel as the original | D-30, proposed by Claude and not yet accepted by the owner |
 | Roller bearing NUP 205 ECP beside the sprocket | Replaces the ball bearing of the same size | D-30, proposed by Claude and not yet accepted by the owner |
-| Roller bearing NUP 205 ECP at the clutch end of the input shaft | Replaces the ball bearing of the same size | Issue #178, proposed by Claude and not yet accepted by the owner |
+| Roller bearing NUP 205 ECP at the clutch end of the input shaft | Replaces the ball bearing of the same size | D-30, proposed by Claude and not yet accepted by the owner |
 | Oil cooler | A stand-in. It is drawn beside the engine, because the front tyre would reach it ahead of the engine. Its size, shape and place are assumed; the thermostat and hoses are not drawn | D-30, proposed by Claude and not yet accepted by the owner |
 
 To take out a proposal, or to draw the 250 g flywheel weight of D-15, change its row in `modified.csv`; the row says what to write. A test fails if any other part differs between the engines. The Changes tab also lists the changes that alter no drawn shape, such as the rev limit, the rear sprocket and the oil quantity.

@@ -23,18 +23,18 @@ Unbalance is mass times distance from the crank's axis, on the side away from th
 | Needed for the rotating ends of both rods | 11,648 |
 | Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,213 |
 | Best value found, smallest peak shaking force | 19,700 |
-| Crank as drawn | 14,182 (72% of the best value) |
+| Crank as drawn | 14,204 (72% of the best value) |
 
 One rod with cap, shells and bolts is 324 g, mass centre 28.4 mm from the big end; 88 g counts as reciprocating and 235 g as rotating. One piston with pin, rings and clips is 284 g.
 
 | Speed | Shaking force as drawn, N | With the best counterweight, N | Rocking couple as drawn, N m |
 |---|---|---|---|
-| 3,000 | 945 | 402 | 11.8 |
-| 5,000 | 2,626 | 1,118 | 32.6 |
-| 7,600 | 6,068 | 2,583 | 75.4 |
-| 9,000 | 8,509 | 3,622 | 105.8 |
+| 3,000 | 943 | 402 | 11.8 |
+| 5,000 | 2,620 | 1,118 | 32.6 |
+| 7,600 | 6,054 | 2,583 | 75.4 |
+| 9,000 | 8,490 | 3,622 | 105.8 |
 
-The crank is short by 5,518 g mm. Heavy-metal plugs centred 45 mm from the axis would need 12.7 cm³ in all, replacing steel, and would add 123 g (calculated from a recalled density).
+The crank is short by 5,496 g mm. Heavy-metal plugs centred 45 mm from the axis would need 12.7 cm³ in all, replacing steel, and would add 122 g (calculated from a recalled density).
 
 ## Custom engine, as drawn
 
@@ -53,12 +53,12 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 5,000 | strongest cycle, raised inlet | 36.3 (61) | 23.4 (26) | 23.4 (26) | 4.2 | 3.2 |
 | 5,000 | no gas load | 4.7 (8) | 1.5 (2) | 1.5 (2) | 1.1 | 0.3 |
 | 7,600 | full throttle, untuned | 15.7 (26) | 12.5 (14) | 12.5 (14) | 3.6 | 1.6 |
-| 7,600 | full throttle, raised inlet | 23.1 (39) | 17.0 (19) | 17.0 (19) | 4.3 | 2.2 |
+| 7,600 | full throttle, raised inlet | 23.1 (39) | 17.0 (19) | 17.0 (19) | 4.2 | 2.2 |
 | 7,600 | full throttle, raised inlet, fast early burn | 30.0 (50) | 21.3 (23) | 21.3 (23) | 4.5 | 2.3 |
 | 7,600 | strongest cycle, raised inlet | 29.9 (50) | 21.1 (23) | 21.1 (23) | 4.8 | 2.8 |
 | 7,600 | no gas load | 10.9 (18) | 3.6 (4) | 3.6 (4) | 2.5 | 0.8 |
 | 9,000 | full throttle, untuned | 15.3 (26) | 11.1 (12) | 11.1 (12) | 4.2 | 1.4 |
-| 9,000 | full throttle, raised inlet | 18.2 (31) | 15.2 (17) | 15.1 (17) | 4.7 | 1.9 |
+| 9,000 | full throttle, raised inlet | 18.2 (31) | 15.2 (17) | 15.2 (17) | 4.7 | 1.9 |
 | 9,000 | full throttle, raised inlet, fast early burn | 24.8 (42) | 19.3 (21) | 19.3 (21) | 4.9 | 1.9 |
 | 9,000 | strongest cycle, raised inlet | 24.8 (42) | 19.2 (21) | 19.2 (21) | 5.3 | 2.4 |
 | 9,000 | no gas load | 15.3 (26) | 5.0 (6) | 5.0 (6) | 3.6 | 1.1 |

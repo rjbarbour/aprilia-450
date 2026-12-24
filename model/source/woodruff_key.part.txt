@@ -1,0 +1,14 @@
+partdown 2
+part "Woodruff key" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#c0843a"
+  bought
+  designation "Woodruff key {width} x {height}, from a {disc} mm disc"
+  param width: length = 4 in 2..6 "Width"
+  param height: length = 6.5 in 3..10 "Height"
+  param disc: length = 16 in 10..28 "Disc diameter"
+  // Origin on the flat top, Y pointing into the shaft, X along it
+  sketch plan on xy(-width / 2) { half_disc = circle(d: disc, center: [0, height - disc / 2]) & rect(disc, height, center: [0, height / 2]) }
+  key = extrude(plan, width)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

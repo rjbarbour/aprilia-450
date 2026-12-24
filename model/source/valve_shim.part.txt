@@ -1,0 +1,13 @@
+partdown 2
+part "Valve clearance shim" {
+  material "Hardened steel" (density: 0.00785 g/mm3)
+  color "#c2c7cc"
+  bought
+  designation "Valve shim 9 mm, {thick} thick as drawn, from a set in steps of 0.05"
+  param foot: length = 77.7 in 60..95 "Underside above the valve face, which is the valve's length"
+  param thick: length = 2.7 in 1.2..3.5 "Thickness"
+  // why: nothing set the valve clearance. The original adjusts all its valves with shims (documented, docs/reference/engine-reference-data.md, valve clearances). The shim is changed with the camshaft out. It is drawn with no clearance above it
+  sketch plan on xy(foot) { disc = circle(d: 9) }
+  shim = extrude(plan, thick)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

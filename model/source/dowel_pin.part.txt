@@ -1,0 +1,13 @@
+partdown 2
+part "Dowel pin" {
+  material "Hardened steel" (density: 0.00785 g/mm3)
+  color "#4a4e54"
+  bought
+  designation "Dowel pin {d} x {length}, m6"
+  param d: length = 5 in 2..8 "Diameter"
+  param length: length = 10 in 4..24 "Length"
+  // Half its length stands each side of the joint, which is at the origin
+  sketch plan on xy(-length / 2) { r = circle(d: d) }
+  dowel = extrude(plan, length)
+  frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

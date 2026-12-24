@@ -209,11 +209,32 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a throttle body chosen with a different flange, an original exhaust pipe that does not fit the socket when it is tried, or a heat calculation that shows the spacer is not needed.
 
-## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, a roller output bearing and an oil cooler (2026-12-24)
-Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. D-28 and D-29 are used by open pull requests. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+## D-29 Press-fitted main shells, dowels, end location and shims in the custom engine (2026-12-24)
 
-- **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the rotor and the crank to 15% to 21% above the original's, while the modified engine without it carries 6% to 24% less than the original (calculated). With the weight, friction in the taper holds 0.67 of the peak torque in the middle case, against a target of 1.5 (calculated; target assumed). The original's own joint also misses the target in this sum, at 0.78 (calculated), so the levels are doubtful and the comparison carries more weight. Reversal: a measured taper and rotor that show a factor of 1.5 with the weight.
-- **A cylindrical roller bearing, SKF NUP 205 ECP, beside the sprocket**, in place of the ball bearing of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open. The hardest first-gear pull on 15/44 puts 11.3 kN on this bearing, or 17.0 kN with the shock factor, against 10.4 and 15.6 kN on the original 15/48 (calculated). The ball bearing's static rating of 7.8 kN is 0.46 of the load with shock, against a target of 1. The roller bearing's 27 kN is 1.59 times it, against a target of 1.5 (calculated from documented ratings and targets). It does not reach the maker's figure of 3 for impact loads (documented). The original bearing is overloaded in the same sum, so the change of sprockets makes an existing shortfall about 9% worse and does not cause it. Reversal: a measured bearing position that lowers the load, a shaft or housing that the roller bearing does not fit, or a shaft that needs a different bearing to hold it endways.
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #181 and #115. Nothing has been built. Sizes, fits and gear backlash are in [`model/README.md`](../model/README.md#shells-dowels-keys-and-end-location-issues-181-and-115).
+
+- **Main shells.** They are pressed in with 0.070 mm of interference, and a pin is a second stop against turning. A tab on the shell alone was not chosen, because it holds nothing once the case is warm.
+- **Crank end location.** Two washers in the original's sizes stand on each side of the right main bearing. The left bearing was not used, because its inner face is close to the most highly stressed corner of the bearing wall.
+- **One key for the primary pinion and the timing gear.** The original has a 4 x 6.5 mm Woodruff key at its pinion (documented). That key is about 16 mm long (calculated) and does not fit within this pinion's 12 mm width.
+- **Dowels.** Hollow dowels round existing screws and studs need no extra room in the castings.
+- **Valve adjustment.** A shim sits on the end of each valve stem, under the tappet or the rocker, as in the original (documented).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
+
+## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, two roller gearbox bearings and an oil cooler (2026-12-24)
+Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+
+**Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
+
+- **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
+- **Two cylindrical roller bearings, SKF NUP 205 ECP**, in place of the two ball bearings of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open. The loads are those of the hardest first-gear pull on 15/44, against a ball bearing's static rating of 7.8 kN and a roller bearing's 27 kN (documented). The targets are 1 for a ball bearing and 1.5 for a roller bearing (documented).
+  - *Output shaft, beside the sprocket:* 9.2 kN, or 13.8 kN with the shock factor. The factor with shock is 0.57 for the ball bearing and 1.96 for the roller bearing (calculated). This takes the bearing at 52.5 mm from the centre plane, where the case model has its seat (assumed). The spacer's length would put it at about 69 mm, where the load is 7.9 kN and the factors are 0.66 and 2.28 (calculated).
+  - *Input shaft, clutch end:* 6.2 kN, or 9.3 kN with the shock factor. The factor with shock is 0.84 for the ball bearing and 2.90 for the roller bearing (calculated).
+  - The original on 15/48 also misses the target at both places, at 0.62 and 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
+  - Without the shock factor, the bearing beside the sprocket reaches 2.94 against the maker's figure of 3 for impact loads (documented).
+  - What holds each shaft endways has to be settled before a roller bearing is bought. Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
 No mount, output shaft or port face moves.
@@ -225,3 +246,55 @@ Drafting choices made by Claude, not by the owner, for issues #175 and #177. The
 - **The sprocket seat stands 90.9 mm from the centre plane, not 98.9 mm.** The parts catalogue gives a spacer of 25 x 32 x 14 mm for the RXV and 25 x 32 x 22 mm for the SXV (documented), so the seat moves 8 mm inwards (calculated, if the bearing and seal stand in the same place on both). The end of the shaft is moved by the same 8 mm, to 107.4 mm (assumed). Reversal: a measurement of either on an RXV 450.
 
 The custom engine has to fit an RXV frame, so its output shaft and ports need the same check before they are fixed. This entry does not change them.
+
+## D-32 Narrower coolant jacket and thicker bore wall in the custom engine's barrels (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #182. Nothing has been built. The figures are calculated by [`barreljacket.py`](../model/checks/barreljacket.py) and set out in [`model/README.md`](../model/README.md#barrel-jacket-issue-182).
+
+- **A 3.5 mm jacket in place of 5.5 mm.** The coolant moves faster in the narrower gap, so the bore wall runs closer to the coolant's temperature.
+- **A 6.5 mm bore wall in place of 4.5 mm.** The 2 mm taken from the jacket goes to the wall, so the barrel's outside stays the same. The top of the wall still stands free, as in many open-deck barrels (recalled), and is calculated to move and strain less.
+- **No ties between the bore wall and the outer wall.** Eight ties would lower the movement, but not the stress in the bore wall. The bore wall runs hotter than the outer wall, and with ties that alone would put about 94 MPa into the ties and 123 MPa into the outer wall at a difference of 50 K (assumed).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stress that shows the free top edge moving enough to hurt the gasket.
+
+## D-33 Output shaft bearings, collar and sprocket place in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #116. Nothing has been built.
+
+- **Bearing beside the sprocket.** A cylindrical roller bearing, SKF NUP 205 ECP, takes the place of the ball bearing of the same size (25 x 52 x 15). Its static rating is 27 kN (documented, [RS 2101450](https://uk.rs-online.com/web/p/roller-bearings/2101450)) against 11.3 kN in the hardest first-gear pull (calculated, `tools/duty`). The ball bearing's is 7.8 kN. The type with ribs on both sides (NUP) was chosen because this bearing also holds the shaft endways.
+- **Right output bearing.** It returns to the original's size, 17 x 47 x 14 (documented). The shaft's shoulder stands 0.5 mm from it (assumed), so that the shaft can grow with heat.
+- **Collar, seal and sprocket.** The sprocket seats against a collar 32 mm across whose outer face stands 98.9 mm from the centre plane (measured on the engine scan). The oil seal is the original's 32 x 40 x 5 (documented) and runs on the collar. That the collar is a separate sleeve is assumed.
+
+**Interface.** The output shaft does not move. The sprocket's middle moves from a placeholder at 97 mm to 102.4 mm, where the original shaft would carry it (calculated from the scan).
+
+Reversal: a measurement of the original shaft that shows a different collar or shoulder, or a roller bearing that the original shaft's journal does not fit.
+
+## D-34 Screws and seals of the side covers, valve covers, starter and water pump in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #173. Nothing has been built. Sizes are assumed unless marked.
+
+- **Side covers.** Eleven M6 screws hold the alternator cover and twelve hold the clutch cover. The gaps between neighbouring screws are 40 to 85 mm (calculated). Two hollow dowels centre each cover. The spacing has not been checked against the clamp load that the joint needs.
+- **Valve covers.** Six M6 screws hold each cover. Four pass through lugs outside the cover, and one passes through a column at the front. The one at the rear has a low head, because the roof there is only 6 mm above the joint.
+- **Sealing.** The covers are sealed by a film of liquid sealant, which is not drawn. A gasket or a rubber cord was not chosen, because a gasket changes the height of the side covers and a cord needs a wider joint face. The cost is that the joint faces must be cleaned and sealed again each time a cover comes off, and the valve covers come off for each valve check.
+- **Starter.** Two M6 screws and a flange face hold it to the left case half. Its nose centres it in the case, and an O-ring seals the nose. The starter is a stand-in until a motor is chosen, and the screws will follow that motor.
+- **Water pump.** Three M5 screws hold it to the alternator cover. The shaft now reaches 13 mm into the pump body, in a plain bore. The impeller, bearing and seal are issue #13.
+
+**Interface.** No frame mount, output shaft or port face changes. The room between the frame and the new lugs on the valve covers has not been measured.
+
+Reversal: a clamp load calculation that asks for more screws; a frame measurement that leaves no room for a lug; a starter or water pump with other fixings; or a choice of a reusable valve cover gasket, for shorter valve checks.
+
+## D-37 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
+
+The owner requires oil cooling on this engine (2026-12-24). The type, size and place are drafting choices made by Claude under section 6 of `INTENT.md`, for issue #156. Nothing has been built. Figures and what is not settled are in [`model/README.md`](../model/README.md#oil-cooler-issue-156).
+
+- **Air, not coolant.** A coolant exchanger would add about 3.3 kW to the radiators at a steady 70 mph and take them past their 12 kW design point (calculated on [issue #13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8016115575)). It would also need 110 to 165 W/K, against about 41 W/K for an air cooler. The cost is that the core stands in the open, behind the front wheel.
+- **Sixteen rows, lying across the engine ahead of the case.** It lies within the width of the radiators. The same core upright on the right stood further out than the radiators, where a fall would reach it first. A 19-row core was not chosen, because it needs more room and 16 rows are calculated to be enough if air reaches the core at 5 m/s. That speed is assumed.
+- **Hung on the engine, on rubber.** The frame has no tube near this place. The rubber mounts are meant to keep the engine's shaking from cracking the core.
+- **A thermostat valve in the case, not a block in the hoses.** The blocks that were found are too large for the space. One valve in the case also saves four hose joints. The cost is that no bought valve of this size has been found.
+- **Return ahead of the filter.** The filter element is meant to catch anything the cooler sheds.
+
+**Interface.** No frame mount, output shaft or port face changes. The tank's oil hoses would have to run about 10 mm further out than they are sketched in the bike mock-up.
+
+Reversal: a measured air speed behind the front wheel well under 5 m/s; an oil temperature on a running engine that shows the cooler is too small or not needed; no thermostat valve that fits, which would send the design back to a block in the hoses; or a frame scan that offers a safer place.
