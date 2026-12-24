@@ -1,14 +1,9 @@
 {
- "_note": "Cases for port_flow.py. Lifts in mm; 7.4 and 6.5 are the drawn full lifts after the valve clearance. 'body' adds the 38 mm throttle body: joint 'taper' is the 4 mm sleeve as drawn, 'open' an unfilled 4 mm gap, 'none' the body hard against the 36 mm head bore, leaving a 1 mm step all round. 'relief' opens the pocket in the chamber roof out from the valve seat at that angle, to show what the straight pocket as drawn costs. 'fine' repeats a case with smaller cells. At 1.5 mm lift the 0.35 mm gap between the valve head and its straight pocket is smaller than a 0.5 mm cell, so that case reads low; see README.md.",
+ "_note": "Cases for port_flow.py. Lifts in mm; 7.4 and 6.5 are the drawn full lifts after the valve clearance. 'body' adds the 38 mm throttle body: joint 'taper' is the 4 mm spacer as drawn, 'open' an unfilled 4 mm gap, 'none' the body hard against the 36 mm head bore, leaving a 1 mm step all round. 'relief' opens the pocket in the chamber roof out from the valve seat at that angle, to show what the straight pocket as drawn costs. 'fine' repeats a case with smaller cells. At 1.5 mm lift the gap between the valve head and its straight pocket (0.75 mm inlet, 0.5 mm exhaust) is one or two cells wide, so that case reads low; see README.md.",
  "cases": {
   "inlet-7.4": {
    "side": "inlet",
    "lift": 7.4
-  },
-  "inlet-7.4-relieved": {
-   "side": "inlet",
-   "lift": 7.4,
-   "relief": 45
   },
   "inlet-3.0": {
    "side": "inlet",
@@ -25,6 +20,58 @@
   "inlet-1.5": {
    "side": "inlet",
    "lift": 1.5
+  },
+  "exhaust-6.5": {
+   "side": "exhaust",
+   "lift": 6.5
+  },
+  "exhaust-4.2": {
+   "side": "exhaust",
+   "lift": 4.2
+  },
+  "exhaust-2.0": {
+   "side": "exhaust",
+   "lift": 2.0
+  },
+  "inlet-7.4-relieved": {
+   "side": "inlet",
+   "lift": 7.4,
+   "relief": 45
+  },
+  "inlet-3.0-relieved": {
+   "side": "inlet",
+   "lift": 3.0,
+   "relief": 45
+  },
+  "inlet-4.5-relieved": {
+   "side": "inlet",
+   "lift": 4.5,
+   "relief": 45
+  },
+  "inlet-6.0-relieved": {
+   "side": "inlet",
+   "lift": 6.0,
+   "relief": 45
+  },
+  "inlet-1.5-relieved": {
+   "side": "inlet",
+   "lift": 1.5,
+   "relief": 45
+  },
+  "exhaust-6.5-relieved": {
+   "side": "exhaust",
+   "lift": 6.5,
+   "relief": 45
+  },
+  "exhaust-4.2-relieved": {
+   "side": "exhaust",
+   "lift": 4.2,
+   "relief": 45
+  },
+  "exhaust-2.0-relieved": {
+   "side": "exhaust",
+   "lift": 2.0,
+   "relief": 45
   },
   "body-taper": {
    "side": "inlet",
@@ -62,53 +109,6 @@
     "joint": "taper",
     "butterfly": false
    }
-  },
-  "exhaust-6.5": {
-   "side": "exhaust",
-   "lift": 6.5
-  },
-  "exhaust-4.2": {
-   "side": "exhaust",
-   "lift": 4.2
-  },
-  "exhaust-2.0": {
-   "side": "exhaust",
-   "lift": 2.0
-  },
-  "inlet-3.0-relieved": {
-   "side": "inlet",
-   "lift": 3.0,
-   "relief": 45
-  },
-  "inlet-4.5-relieved": {
-   "side": "inlet",
-   "lift": 4.5,
-   "relief": 45
-  },
-  "inlet-6.0-relieved": {
-   "side": "inlet",
-   "lift": 6.0,
-   "relief": 45
-  },
-  "inlet-1.5-relieved": {
-   "side": "inlet",
-   "lift": 1.5,
-   "relief": 45
-  },
-  "exhaust-6.5-relieved": {
-   "side": "exhaust",
-   "lift": 6.5,
-   "relief": 45
-  },
-  "exhaust-4.2-relieved": {
-   "side": "exhaust",
-   "lift": 4.2,
-   "relief": 45
-  },
-  "exhaust-2.0-relieved": {
-   "side": "exhaust",
-   "lift": 2.0,
-   "relief": 45
   },
   "inlet-7.4-fine": {
    "side": "inlet",

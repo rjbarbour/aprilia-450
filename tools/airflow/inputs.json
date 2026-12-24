@@ -145,7 +145,7 @@
   "throttle_loss": {
    "value": 0.4,
    "unit": "share of the speed head in the throttle bore",
-   "status": "calculated from cfd/port_flow.csv: the butterfly and its 8 mm spindle at full throttle lower the flow from 58.8 to 56.3 l/s at 6,974 Pa"
+   "status": "calculated from cfd/port_flow.csv: the drop in flow that the butterfly and its 8 mm spindle cause at full throttle"
   },
   "cell": {
    "value": 12,
@@ -156,35 +156,27 @@
    "value": 283,
    "unit": "crank degrees, rear cylinder after front",
    "status": "documented, reference data section 4"
-  },
-  "pocket_gap": {
-   "value": [
-    0.35,
-    0.7
-   ],
-   "unit": "mm between the valve head and its straight pocket; discharge coefficient of that gap",
-   "status": "gap as drawn in model/source/head.part.txt (pocket 0.7 mm larger in diameter); coefficient assumed"
   }
  },
  "engines": {
   "original": {
-   "label": "Original RXV 450, 13:1",
+   "label": "Original RXV 450",
    "like": "original_rxv",
-   "compression_ratio": 13.0,
+   "compression_ratio": null,
    "original_head": true,
    "pocket": "relieved"
   },
   "modified": {
-   "label": "Modified original, 12:1",
+   "label": "Modified original",
    "like": "original_rxv",
    "compression_ratio": 12.0,
    "original_head": true,
    "pocket": "relieved"
   },
   "custom": {
-   "label": "Custom engine as drawn, 11.78:1",
+   "label": "Custom engine as drawn",
    "like": "custom",
-   "compression_ratio": 11.78,
+   "compression_ratio": null,
    "original_head": false,
    "pocket": "as drawn"
   },
@@ -225,8 +217,8 @@
  },
  "relief_volume_cc": {
   "value": [
-   1.54,
-   0.87
+   1.59,
+   0.98
   ],
   "status": "calculated from cfd/shapes.py: chamber volume added by opening the two inlet and the two exhaust pockets at 45 degrees. It lowers the custom engine's compression ratio"
  },
@@ -258,5 +250,6 @@
   "value": 0.08,
   "unit": "share of torque, one standard deviation",
   "status": "calculated: root mean square difference from the measured KTM 510, see results.md. One engine only"
- }
+ },
+ "compression_note": "Compression ratios left empty come from tools/cylinder/inputs.json. 12:1 for the modified engine is documented in D-15."
 }

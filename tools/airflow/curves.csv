@@ -1,78 +1,78 @@
 tune,rpm,throttle_area,torque_Nm
-Original 13:1,2000,1.0,34.7
-Original 13:1,2500,1.0,36.4
-Original 13:1,3000,1.0,38.1
-Original 13:1,3500,1.0,39.0
-Original 13:1,4000,1.0,39.8
-Original 13:1,4500,1.0,41.2
-Original 13:1,5000,1.0,42.7
-Original 13:1,5500,1.0,43.7
-Original 13:1,6000,1.0,44.8
-Original 13:1,6500,1.0,44.6
-Original 13:1,7000,1.0,44.4
-Original 13:1,7500,1.0,43.8
-Original 13:1,8000,1.0,43.1
-Original 13:1,8500,1.0,41.5
-Original 13:1,9000,1.0,40.7
-Original 13:1,9500,1.0,39.1
-Original 13:1,10000,1.0,37.5
-Original 13:1,10500,1.0,35.6
-Original 13:1,11000,1.0,33.6
-Modified sport,2000,1.0,34.4
-Modified sport,2500,1.0,36.0
-Modified sport,3000,1.0,37.6
-Modified sport,3500,1.0,38.5
-Modified sport,4000,1.0,39.3
-Modified sport,4500,1.0,40.6
-Modified sport,5000,1.0,42.0
-Modified sport,5500,1.0,43.0
-Modified sport,6000,1.0,44.0
-Modified sport,6500,1.0,43.8
-Modified sport,7000,1.0,43.5
-Modified sport,7500,1.0,42.9
-Modified sport,8000,1.0,42.3
+Original,2000,1.0,33.7
+Original,2500,1.0,35.6
+Original,3000,1.0,37.4
+Original,3500,1.0,38.3
+Original,4000,1.0,39.2
+Original,4500,1.0,40.6
+Original,5000,1.0,42.1
+Original,5500,1.0,43.0
+Original,6000,1.0,43.8
+Original,6500,1.0,43.9
+Original,7000,1.0,44.0
+Original,7500,1.0,43.4
+Original,8000,1.0,42.8
+Original,8500,1.0,41.4
+Original,9000,1.0,41.0
+Original,9500,1.0,39.4
+Original,10000,1.0,37.9
+Original,10500,1.0,35.9
+Original,11000,1.0,33.8
+Modified sport,2000,1.0,33.5
+Modified sport,2500,1.0,35.2
+Modified sport,3000,1.0,36.8
+Modified sport,3500,1.0,37.8
+Modified sport,4000,1.0,38.7
+Modified sport,4500,1.0,40.1
+Modified sport,5000,1.0,41.5
+Modified sport,5500,1.0,42.3
+Modified sport,6000,1.0,43.1
+Modified sport,6500,1.0,43.1
+Modified sport,7000,1.0,43.1
+Modified sport,7500,1.0,42.6
+Modified sport,8000,1.0,42.0
 Modified sport,8500,1.0,40.5
-Modified sport,9000,1.0,39.8
-Modified sport,9500,1.0,38.2
-Modified sport,10000,1.0,36.5
-Modified adventure,2000,1.0,34.4
-Modified adventure,2500,1.0,36.0
-Modified adventure,3000,1.0,37.6
-Modified adventure,3500,1.0,38.5
-Modified adventure,4000,1.0,39.3
-Modified adventure,4500,1.0,40.6
-Modified adventure,5000,1.0,42.0
+Modified sport,9000,1.0,40.0
+Modified sport,9500,1.0,38.5
+Modified sport,10000,1.0,37.0
+Modified adventure,2000,1.0,33.5
+Modified adventure,2500,1.0,35.2
+Modified adventure,3000,1.0,36.8
+Modified adventure,3500,1.0,37.8
+Modified adventure,4000,1.0,38.7
+Modified adventure,4500,1.0,40.1
+Modified adventure,5000,1.0,41.5
 Modified adventure,5500,1.0,42
 Modified adventure,6000,1.0,42
 Modified adventure,6500,1.0,42
 Modified adventure,7000,1.0,42
 Modified adventure,7500,1.0,42
 Modified adventure,8000,1.0,42
-Custom sport,2000,1.0,37.5
-Custom sport,2500,1.0,38.9
-Custom sport,3000,1.0,40.3
-Custom sport,3500,1.0,40.9
-Custom sport,4000,1.0,41.5
-Custom sport,4500,1.0,41.4
-Custom sport,5000,1.0,41.4
-Custom sport,5500,1.0,41.2
-Custom sport,6000,1.0,41.1
-Custom sport,6500,1.0,40.0
-Custom sport,7000,1.0,39.0
-Custom sport,7500,1.0,37.0
-Custom sport,8000,1.0,35.0
-Custom sport,8500,1.0,32.3
-Custom sport,9000,1.0,29.3
-Custom adventure,2000,1.0,37.5
-Custom adventure,2500,1.0,38.9
-Custom adventure,3000,1.0,40.3
-Custom adventure,3500,1.0,40.9
-Custom adventure,4000,1.0,41.5
-Custom adventure,4500,1.0,41.4
-Custom adventure,5000,1.0,41.4
-Custom adventure,5500,1.0,41.2
-Custom adventure,6000,1.0,41.1
-Custom adventure,6500,1.0,40.0
-Custom adventure,7000,1.0,39.0
-Custom adventure,7500,1.0,37.0
-Custom adventure,8000,1.0,35.0
+Custom sport,2000,1.0,34.6
+Custom sport,2500,1.0,36.4
+Custom sport,3000,1.0,38.1
+Custom sport,3500,1.0,38.7
+Custom sport,4000,1.0,39.2
+Custom sport,4500,1.0,40.2
+Custom sport,5000,1.0,41.1
+Custom sport,5500,1.0,42.0
+Custom sport,6000,1.0,42.9
+Custom sport,6500,1.0,42.7
+Custom sport,7000,1.0,42.4
+Custom sport,7500,1.0,41.0
+Custom sport,8000,1.0,39.6
+Custom sport,8500,1.0,38.8
+Custom sport,9000,1.0,37.2
+Custom adventure,2000,1.0,34.6
+Custom adventure,2500,1.0,36.4
+Custom adventure,3000,1.0,38.1
+Custom adventure,3500,1.0,38.7
+Custom adventure,4000,1.0,39.2
+Custom adventure,4500,1.0,40.2
+Custom adventure,5000,1.0,41.1
+Custom adventure,5500,1.0,42.0
+Custom adventure,6000,1.0,42
+Custom adventure,6500,1.0,42
+Custom adventure,7000,1.0,42
+Custom adventure,7500,1.0,41.0
+Custom adventure,8000,1.0,39.6

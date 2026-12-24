@@ -38,11 +38,8 @@ def flow_curve(port, pocket="as drawn"):
     end = "-relieved" if pocket == "relieved" else ""
     rows = [r for r in csv.DictReader(open(HERE / "cfd/port_flow.csv")) if r["case"] == f"{port}-{float(r['lift_mm'])}{end}"]
     head = cyl.value(BASE["engines"]["custom"][f"{port}_valve"], port)
-    fine = {r["case"][:-5]: r for r in csv.DictReader(open(HERE / "cfd/port_flow.csv")) if r["case"].endswith("-fine")}      # use the finer mesh where there is one
-    p = sorted((float(r["lift_mm"]) / head, float(fine.get(r["case"], r)["valve_area_coefficient"])) for r in rows)
+    p = sorted((float(r["lift_mm"]) / head, float(r["valve_area_coefficient"])) for r in rows)
     x, c = np.array([(0, 0)] + p).T
-    if pocket != "relieved":        # the mesh is too coarse for the gap round the head at low lift, so the gap is taken as an orifice there
-        gap, cd = FIXED["pocket_gap"]; c[1:] = np.maximum(c[1:], cd * 4 * gap / head)
     return np.r_[x, 1.0], np.r_[c, c[-1]]
 
 
@@ -54,10 +51,11 @@ def areas(lift, head, port, scale, pocket="relieved"):
 
 def ratio(name):
     """Compression ratio. Opening the custom head's valve pockets adds volume to its chamber."""
-    given = SPEC["engines"][name]["compression_ratio"]
-    if given: return given
-    vd = cyl.Engine("custom", BASE, SHARED).vd
-    return 1 + vd / (vd / (SPEC["engines"]["custom"]["compression_ratio"] - 1) + sum(SPEC["relief_volume_cc"]["value"]) * 1e-6)
+    spec = SPEC["engines"][name]; like = BASE["engines"][spec["like"]]
+    given = spec["compression_ratio"] or cyl.value(like["compression_ratio"], name)
+    if name != "custom_relieved": return given
+    vd = cyl.Engine(spec["like"], BASE, SHARED).vd
+    return 1 + vd / (vd / (given - 1) + sum(SPEC["relief_volume_cc"]["value"]) * 1e-6)
 
 
 def engine(name, flow=1.0, original_head=1.0):
@@ -182,6 +180,9 @@ def bands(T, w):
     return out
 
 
+def title(n): return f"{SPEC['engines'][n]['label']}, {ratio(n):.3g}:1"
+
+
 def hp(rpm, torque): return torque * rpm * math.pi / 30 / HP
 
 
@@ -192,7 +193,7 @@ def write_curves(B):
         def put(tune, b, top, most=1e9):
             rpm = np.arange(2000, top + 1, 500)
             for r, t in zip(rpm, np.interp(rpm, b[:, 0], b[:, 2])): w.writerow([tune, r, 1.0, round(min(t, most), 1)])
-        put("Original 13:1", B["original"], 11000)
+        put("Original", B["original"], 11000)
         for n, name in (("modified", "Modified"), ("custom", "Custom")):
             put(f"{name} sport", B[n], L[n][0]); put(f"{name} adventure", B[n], L[n][1], cap)
 
@@ -224,7 +225,7 @@ def chart(B):
                     if row == 0: ax.text(lim - 90, 1.5, f"{what} limiter", rotation=90, ha="right", va="bottom", color=soft, fontsize=9)
             if k == 0: ax.set_ylabel(unit)
             if row == 1: ax.set_xlabel("Engine speed, rpm")
-            if row == 0: ax.set_title(SPEC["engines"][n]["label"], loc="left", color=ink, fontsize=11)
+            if row == 0: ax.set_title(title(n), loc="left", color=ink, fontsize=11)
             ax.set_ylim(0); ax.tick_params(length=0)
     fig.suptitle("Full-throttle torque and power, calculated. The line is the middle estimate and the band runs from 10 to 90%. No engine has been measured.", x=0.01, ha="left", fontsize=11)
     fig.tight_layout(); fig.savefig(HERE / "torque-power.png", dpi=110); plt.close(fig)
@@ -254,7 +255,7 @@ def report():
     add(f"Before any weighting, the {len(w)} sets of inputs give the original {np.min(t[:, j]):.0f} to {np.max(t[:, j]):.0f} N m at {P['torque'][1]:,} rpm (middle {np.median(t[:, j]):.1f}) against a published {P['torque'][0]}, and {np.min(pw):.0f} to {np.max(pw):.0f} hp at {P['power_hp'][1]:,} rpm (middle {np.median(pw):.1f}) against a published {P['power_hp'][0]}. "
         f"Sets that come closer to both figures then count for more. The weighting leaves the equivalent of {1 / np.sum(w ** 2):.0f} equal sets. {int(np.sum((abs(a) <= 1) & (abs(b) <= 1)))} sets are within {P['torque'][2]} N m and {P['power_hp'][2]} hp of both.\n")
     add("## Full-throttle torque, N m\n\nMiddle estimate, with the 10 to 90% range in brackets. The range includes the input ranges and the model's own error of " + f"{100 * SPEC['model_error']['value']:.0f}%.\n")
-    names = list(SPEC["engines"]); add("| rpm | " + " | ".join(SPEC["engines"][n]["label"] + ("" if SPEC["engines"][n]["compression_ratio"] else f", {ratio(n):.1f}:1") for n in names) + " |\n|---|" + "---|" * len(names))
+    names = list(SPEC["engines"]); add("| rpm | " + " | ".join(title(n) for n in names) + " |\n|---|" + "---|" * len(names))
     for table, f in ((B, lambda r, x: x), (B, hp)):
         if f is hp: add("\n## Full-throttle power, hp\n\n| rpm | " + " | ".join(SPEC["engines"][n]["label"] for n in names) + " |\n|---|" + "---|" * len(names))
         for rpm in SPEC["speeds"]:

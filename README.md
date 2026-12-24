@@ -78,6 +78,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Load cases: full-throttle curve, bearing loads on it, low-speed running | [`tools/loadcases/`](tools/loadcases/) | Script | Supporting; the design basis quotes it |
 | Reference ride: engine speed, heat and gearbox bearing life | [`tools/duty/`](tools/duty/) | Script | Supporting; the design basis quotes it |
 | Sport and adventure tunings compared, with 70 mph held for hours | [`tools/tunings/`](tools/tunings/) | Script | Supporting; the design basis quotes it |
+| Torque, power and valve flow of the three engines, with pressure waves in the pipes | [`tools/airflow/`](tools/airflow/) | Scripts | Supporting; supplies the dyno curves |
 | Whole-engine budgets for the custom engine: mass, heat, fuel, electrical charge, chain pull | [`tools/budgets/`](tools/budgets/) | Script | Supporting; the review that uses them is on issue #60 |
 | Least oil film in the rod bearings of both engines | [`tools/rodfilm/`](tools/rodfilm/) | Script | Supporting; quoted in section 6 of the design basis |
 | Library and command line for designing a cam lobe, for any engine | [camshaft-profile-designer](https://github.com/rjbarbour/camshaft-profile-designer), its own repository | Library | Supporting; pinned in `tools/cam/requirements.txt`; this engine's cam inputs are in `tools/cam/` |

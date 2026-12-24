@@ -2,7 +2,7 @@
 
 The shapes are rebuilt from the figures in the model source and from model/generators/ports.json, as distance fields on a grid,
 because the solver needs the gas space and the model holds the metal. Three things differ from the model:
-  - a 45 degree valve seat and the throat above it, which the model does not draw (its head has a square step there)
+  - the seat ring of model/source/valve_seat.part.txt is a plain 45 degree cone here, within 0.1 mm of the ring drawn
   - the wall between the two branches ends in the edge the shapes give, without the 1.5 mm rounded nose
   - the cylinder is a plain bore 1.75 diameters long, as on a flow bench
 Lengths are millimetres in the head's own frame: gasket face at z = 0, bore axis on z.
@@ -33,8 +33,8 @@ SEAT_Z = param("head", "seat_z")
 BORE = param("head", "bore")
 STEM = 2.5
 PORTS = json.loads((ROOT / "model/generators/ports.json").read_text())
-SIDE = {"inlet": dict(x=param("head", "in_x"), y=param("head", "in_y"), axis=np.array([0, -SU, CU]), head=param("head", "in_valve"), face_d=param("head", "inlet_d"), pair=11.0, grow=-0.3),
-        "exhaust": dict(x=param("head", "ex_x"), y=param("head", "ex_y"), axis=np.array([0, SU, CU]), head=param("head", "ex_valve"), face_d=param("head", "exhaust_d"), pair=9.5, grow=0.3)}
+SIDE = {"inlet": dict(x=param("head", "in_x"), y=param("head", "in_y"), axis=np.array([0, -SU, CU]), head=param("head", "in_valve"), pocket=param("head", "in_seat_d"), face_d=param("head", "inlet_d"), pair=11.0, grow=-0.3),
+        "exhaust": dict(x=param("head", "ex_x"), y=param("head", "ex_y"), axis=np.array([0, SU, CU]), head=param("head", "ex_valve"), pocket=param("head", "ex_seat_d"), face_d=param("head", "exhaust_d"), pair=9.5, grow=0.3)}
 
 
 def polyline(P, line):
@@ -90,9 +90,9 @@ def gas(P, side, lift, inlet=None, relief=0.0):
     for other, T in SIDE.items():
         for sx in (1, -1):
             seat = np.array([sx * T["x"], T["y"], SEAT_Z]); ax = T["axis"]
-            fields.append(cylinder(P, seat - 9 * ax, seat + 0.25 * ax, T["head"] / 2 + 0.35))
+            fields.append(cylinder(P, seat - 9 * ax, seat + 0.5 * ax, T["pocket"] / 2))
             if other == side and relief:
-                fields.append(np.maximum(cylinder(P, seat + 0.25 * ax, seat - 12 * ax, T["head"] / 2 + 0.35, T["head"] / 2 + 0.35 + 12 * math.tan(math.radians(relief))),
+                fields.append(np.maximum(cylinder(P, seat + 0.25 * ax, seat - 12 * ax, T["pocket"] / 2, T["pocket"] / 2 + 12 * math.tan(math.radians(relief))),
                                          np.hypot(P[:, 0], P[:, 1]) - BORE / 2))
             if other == side:
                 fields.append(cylinder(P, seat + 0.2 * ax, seat + (T["head"] / 2 + 0.6 - PORTS[side]["d"] / 2) * ax, T["head"] / 2 + 0.35, PORTS[side]["d"] / 2))
@@ -126,8 +126,8 @@ def gas(P, side, lift, inlet=None, relief=0.0):
         g0, g1 = face, face + gap * n
         if joint == "taper":
             fields.append(cylinder(P, g0 - 0.2 * n, g1 + 0.2 * n, S["face_d"] / 2, bore / 2))
-        elif joint == "open":            # an unfilled gap, closed only at the sleeve's outside diameter
-            fields.append(cylinder(P, g0 - 0.01 * n, g1 + 0.01 * n, param("inlet_sleeve", "outside") / 2))
+        elif joint == "open":            # an unfilled gap, closed only at 48 mm, the outside of the rubber ring drawn before D-28
+            fields.append(cylinder(P, g0 - 0.01 * n, g1 + 0.01 * n, 24.0))
         end = g1 + 86 * n                # the 66 mm body and 20 mm of trumpet
         fields.append(cylinder(P, g1 - 0.2 * n, end, bore / 2))
         if inlet.get("butterfly", True):
