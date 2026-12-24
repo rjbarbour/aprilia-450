@@ -40,7 +40,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD003 | Modified original | **Keeps the original cases, heads and gearbox.** By decision D-12 this option keeps the parts that carry the mounts, ports and gearbox, so its fit should not change. No part of the owner's engine has been inspected. | Partly supports it | Documented | [`docs/decisions.md`](../docs/decisions.md) |
-| EVD001 | Custom | **Mounts, shafts and port faces against the engine scan.** All 50 figures agree with the agreed interface within 0.5 mm. That interface was measured on an SXV 550 scan and is not confirmed on an RXV 450. Coolant and oil unions are not compared. | Partly supports it | Calculated | [`tools/interface/README.md`](../tools/interface/README.md) |
+| EVD001 | Custom | **Mounts, shafts and port faces against the engine scan.** All 50 figures agree with the agreed interface within 0.5 mm. That interface was measured on an SXV 550 scan and is not confirmed on an RXV 450. Coolant and oil unions are not compared. Taken on model version `1798042194-40a8`. | Partly supports it | Calculated | [`tools/interface/README.md`](../tools/interface/README.md) |
 | EVD002 | Custom | **Clearance to the frame and front tyre.** The cases overlap the lower frame beam by up to 8 mm (measured on scans). The front tyre reaches the front valve cover at about 265 mm of 298 mm fork travel (calculated). Smaller gaps are inside the 4 mm line-up error. Taken on model version `1798038305-8256`. | Counts against it | Measured | [#60](https://github.com/rjbarbour/aprilia-450/issues/60#issuecomment-7995344104) |
 
 **Still needed:** Tape checks of the mounts on the RXV 450 (#2), and the custom engine reshaped where it overlaps the frame and tyre (#60).
@@ -54,7 +54,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD003 | Modified original | **Keeps the original cases, heads and gearbox.** By decision D-12 this option keeps the parts that carry the mounts, ports and gearbox, so its fit should not change. No part of the owner's engine has been inspected. | Partly supports it | Documented | [`docs/decisions.md`](../docs/decisions.md) |
-| EVD001 | Custom | **Mounts, shafts and port faces against the engine scan.** All 50 figures agree with the agreed interface within 0.5 mm. That interface was measured on an SXV 550 scan and is not confirmed on an RXV 450. Coolant and oil unions are not compared. | Partly supports it | Calculated | [`tools/interface/README.md`](../tools/interface/README.md) |
+| EVD001 | Custom | **Mounts, shafts and port faces against the engine scan.** All 50 figures agree with the agreed interface within 0.5 mm. That interface was measured on an SXV 550 scan and is not confirmed on an RXV 450. Coolant and oil unions are not compared. Taken on model version `1798042194-40a8`. | Partly supports it | Calculated | [`tools/interface/README.md`](../tools/interface/README.md) |
 
 **Still needed:** Positions of the coolant and oil unions on the original, which are not in the reference data, and the chain line (#2).
 
@@ -66,7 +66,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
-| EVD014 | Custom | **Mass as drawn.** 36.5 kg from the model's volumes and assumed densities, 12.5% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 3 kg (assumed), which would make it about 38 kg. The outline has not been compared. Taken on model version `1798072148-e299`. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 36.7 kg from the model's volumes and assumed densities, 13% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 4 kg (assumed), including an oil cooler, which would make it about 39 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** The original engine's outline compared with the custom one, from the engine scan.
 
@@ -152,7 +152,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD025 | Modified original | **Added weight.** About 0.7 kg of oil and up to 0.25 kg of flywheel weight, plus a larger tank. No limit is set to judge it against. | Cannot be judged yet | Calculated | [#76](https://github.com/rjbarbour/aprilia-450/issues/76#issuecomment-8007873763), [#77](https://github.com/rjbarbour/aprilia-450/issues/77#issuecomment-8007874108) |
-| EVD014 | Custom | **Mass as drawn.** 36.5 kg from the model's volumes and assumed densities, 12.5% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 3 kg (assumed), which would make it about 38 kg. The outline has not been compared. Taken on model version `1798072148-e299`. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 36.7 kg from the model's volumes and assumed densities, 13% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 4 kg (assumed), including an oil cooler, which would make it about 39 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** A limit in kilograms, and the owner's engine weighed.
 
@@ -178,7 +178,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD024 | Modified original | **Expected peak power.** About 49 to 54 hp with a 10,000 rpm limiter, a loss of 1 to 6 hp from the claimed 55. The upper figures rest on that claim, not on a dyno curve. | Partly supports it | Calculated | [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385) |
-| EVD014 | Custom | **Mass as drawn.** 36.5 kg from the model's volumes and assumed densities, 12.5% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 3 kg (assumed), which would make it about 38 kg. The outline has not been compared. Taken on model version `1798072148-e299`. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
+| EVD014 | Custom | **Mass as drawn.** 36.7 kg from the model's volumes and assumed densities, 13% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 4 kg (assumed), including an oil cooler, which would make it about 39 kg. The outline has not been compared. | Cannot be judged yet | Calculated | [`tools/budgets/results.md`](../tools/budgets/results.md), [`model/README.md`](../model/README.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 | EVD015 | Custom | **Peak power.** 38 to 52 hp at 9,000 rpm. The allowance is 45 to 50 hp, taking 5 to 10 hp from the claimed 55 (documented), so the range runs from below it to above it. The cylinder model is uncalibrated. Taken on model version `1798072148-e299`. | Cannot be judged yet | Calculated | [`tools/cylinder/results.md`](../tools/cylinder/results.md), [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105) |
 
 **Still needed:** A figure for response, and an acceleration calculation with the chosen flywheel.
@@ -205,7 +205,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD017 | Modified original | **Sources in the parts file.** 50 of 55 lines are standard or off the shelf. Some of the parts it needs, such as the cam chain, are listed as no longer available. | Partly supports it | Documented | [`data/bom.md`](../data/bom.md) |
-| EVD016 | Custom | **Sources in the parts file.** 62 of 91 lines are proposed as bought or carried over and 29 as custom. Many bought parts still have no maker's number, and none is confirmed to fit. | Partly supports it | Assumed | [`data/bom.md`](../data/bom.md) |
+| EVD016 | Custom | **Sources in the parts file.** 62 of 91 lines are proposed as bought or carried over and 29 as custom. Many bought parts still have no maker's number, and none is confirmed to fit. Taken on model version `1798042194-40a8`. | Partly supports it | Assumed | [`data/bom.md`](../data/bom.md) |
 
 **Still needed:** Makers' numbers and sizes for the parts still listed as missing in data/bom.md.
 
@@ -230,8 +230,8 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
-| EVD019 | Custom | **Case wall thickness.** The thinnest case walls are 2.0 mm, below the 3 mm chosen for the check. No foundry or machinist has seen the design. | Counts against it | Measured | [`model/README.md`](../model/README.md) |
+| EVD019 | Custom | **Case wall thickness.** The thinnest case walls are 2.0 mm, below the 3 mm chosen for the check. No foundry or machinist has seen the design. Taken on model version `1798042194-40a8`. | Counts against it | Measured | [`model/README.md`](../model/README.md) |
 
 **Still needed:** A casting review by a foundry, and quotations. Both are outside contact, so they need the owner.
 
-`model/README.md` gives the model as version `1798042194-40a8`, with any exceptions. Evidence taken on another version says so, and may not describe what is there now.
+`model/README.md` gives the model as version `1798075416-7866`, with any exceptions. Evidence taken on another version says so, and may not describe what is there now.
