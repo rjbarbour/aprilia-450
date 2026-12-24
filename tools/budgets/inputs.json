@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798100390-4726", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
+    "model_version": {"value": "1798100622-72be", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],

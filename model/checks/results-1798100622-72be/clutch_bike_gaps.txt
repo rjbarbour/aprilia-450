@@ -1,0 +1,8 @@
+Gaps from the clutch cover and its release shaft to the frame, mm. Measured with the 3D Builds --gap command in the whole-bike mock-up, version 1798095391-62f8, with this folder's engine placed in it.
+The frame is a scanned SXV 450 frame, lined up with the engine's mounts to within 1 to 4 mm. Curved faces may be off by a few tenths.
+
+                                             release shaft and arm        clutch cover
+release_turn  clutch_lift                    castings      tubes       castings      tubes
+7.3           0     engaged, new plates          24.0       66.1            9.8       34.6
+-17.6         1.5   released, new plates         24.0       57.1            9.8       34.6
+24.3          -1    engaged, worn by 1 mm        24.0       66.1            9.8       34.6

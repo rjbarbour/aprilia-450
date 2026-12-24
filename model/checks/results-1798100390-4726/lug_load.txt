@@ -1,17 +1,25 @@
 Upper frame mount lugs, load that each carries at a fatigue factor of 1.5. Calculated 2026-12-24.
-Method: linear elastic solve of the part of each case half round its lug, cut out and held where it was cut, quadratic tetrahedra,
-0.21 million nodes for the left lug, 1.3 mm elements at the lug. The load of 1 kN is on the bolt hole. Each figure is for a load
-that reverses fully, with an assumed fatigue strength of 52.5 MPa for cast A356-T6. The largest direct stress is used, but not at the
-edge of the hole. The peaks are at corners, so they depend on the mesh.
-Both shapes were solved in the same way. The figures for the earlier shape therefore differ from those in
-results-1798080941-3543/lug_load.txt (left 1.0 and 2.8, right 1.0 and 1.5), which come from a solve of the whole case.
+Method: linear elastic solve of the part of each case half round its lug, cut out and held where it was cut, quadratic tetrahedra. The
+load of 1 kN is on the bolt hole. Each figure is for a load that reverses fully, with an assumed fatigue strength of 52.5 MPa for cast
+A356-T6. The largest direct stress is used, but not within 11 mm of the hole's centre. Every shape was solved on three mesh sizes,
+because the peaks are at corners and depend on the mesh. The earlier figures in results-1798080941-3543/lug_load.txt come from another
+solve, of the whole case.
 
-shape                                                   left y   left z   right y   right z   (kN; y is fore and aft, z is vertical)
-before (version 1798080941-3543 and later)               1.0      2.7      1.2       1.7
-this version                                             1.3      2.8      1.7       2.2
+Load in kN; y is fore and aft, z is vertical
+element at the lug       left y   left z   right y   right z
+before
+  2.0 mm                  1.0      2.9      1.3       1.6
+  1.6 mm                  1.1      2.5      1.2       1.6
+  1.3 mm                  1.1      2.5      1.0       1.6
+this version
+  2.0 mm                  1.4      3.1      1.7       2.4
+  1.6 mm                  1.4      2.9      1.6       2.1
+  1.3 mm                  1.3      2.8      1.5       2.0
 
-Across the engine the left lug carries 0.6 kN.
+The right lug's figures fall as the mesh gets finer and have not settled. A second 1.3 mm mesh of the same shape gave 1.4 and 1.8 kN.
+Use 1.4 to 1.7 and 1.8 to 2.4 kN. Its lowest place vertically is on the wedge at (-70, -37, 136), beside the front barrel.
+The left lug's lowest place vertically is the outer corner of its foot, at (79, -30, 144).
+Across the engine the left lug carries 0.6 to 0.7 kN and the right lug 0.4 to 0.5 kN. Both figures are about the same as before.
+
 Load to carry, from tools/resonance: 2.4 to 2.5 kN, nearly all of it vertical, on a frame of 200 to 300 kN/mm at each lug; 4.1 kN at
 100 kN/mm; 8.7 kN at 50 kN/mm. The frame's stiffness is not known.
-Weakest places vertically: left, the outer corner of the foot at (79, -30, 144). Right, where the lug meets the deck beside the front
-barrel, at about (-68, -40, 128).

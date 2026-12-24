@@ -11,11 +11,11 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 448 bodies, 40.25 kg
+- keyword: 448 bodies, 40.24 kg
   path: model/README.md
   type: file
 result: unclear
-reviewed: KigJ-Vg9kigESZfFpiat_CnC9Px83Uiey7Q6OI99UdA=
+reviewed: gkMy3vq82KjRMUvDsNEXciiWgEgU7EDHwkj-B2i38Ho=
 source: |
   tools/budgets/results.md
   model/README.md
@@ -23,4 +23,4 @@ source: |
 status: calculated
 text: |
   40.2 kg from the model's volumes and assumed densities, 24% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 0.3 to 1.6 kg (assumed), which would make it about 41.1 kg. The outline has not been compared.
-version: 1798100390-4726
+version: 1798100622-72be

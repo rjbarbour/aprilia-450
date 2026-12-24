@@ -279,7 +279,7 @@ g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.
 for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
     g.use(n, n); g.fix(n + '_on', 'mainshaft.axis', n + '.axis')
 g.use('pressure_plate', 'pressure_plate')
-g.a('  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: -23.1 deg where it meets new plates, -38.5 deg released')
+g.a('  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: 7.3 deg where it meets new plates, -17.6 deg released')
 g.a('  joint clutch_lift = prismatic(mainshaft.axis, pressure_plate.axis, same_way: true, limit: -1..1.6, at: 0)')
 g.use('lifter_plate', 'lifter_plate'); g.fix('lifter_plate_on', 'pressure_plate.axis', 'lifter_plate.axis')
 for i in range(1, 7):
@@ -390,7 +390,7 @@ for s in 'ab': e.use('starter_screw_' + s, 'cover_screw', length=16); e.fix('sta
 k = sub('covers', 'covers_guards', 'Covers and guards', None, ('guard_screw_a_seat', 'guard_screw_b_seat', 'top_mount'))
 k.use('right_cover', 'right_cover'); k.fix('right_cover_on', 'world', 'right_cover.joint_face')
 k.use('release_shaft', 'release_shaft')
-k.a('  joint release_turn = revolute(right_cover.release_axis, release_shaft.axis, same_way: true, limit: -52 deg..0 deg, at: -23.1 deg)')
+k.a('  joint release_turn = revolute(right_cover.release_axis, release_shaft.axis, same_way: true, limit: -40 deg..30 deg, at: 7.3 deg)')
 k.use('release_bearing_foot', 'bearing', bore=8, outer=12, width=10); k.fix('release_bearing_foot_in', 'right_cover.release_foot_seat', 'release_bearing_foot.base')
 k.use('release_bush', 'bearing', bore=12, outer=14, width=10); k.fix('release_bush_in', 'right_cover.release_bush_seat', 'release_bush.base')
 k.use('release_bearing_top', 'bearing', bore=12, outer=16, width=10); k.fix('release_bearing_top_in', 'right_cover.release_top_seat', 'release_bearing_top.base')
