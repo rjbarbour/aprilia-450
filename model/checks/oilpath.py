@@ -19,25 +19,38 @@ segs = [
  ('inlet port up into the filter tower', P3(TX, D), P3(TX, dfoot + 2 * out)),
  ('tower, round the seat to the middle', P3(TX, dfoot + 8 * out), P3(TX, foot + 8 * out)),
  ('down the middle of the seat to the clean gallery', P3(TX, foot + 8 * out), P3(TX + (fx - TX) * (FR + 5 - GR) / (FR + 5 - 20.5), G)),
- ('left main feed, clean gallery to the journal', P3(TX + (fx - TX) * (FR + 5 - GR) / (FR + 5 - 20.5), G), P3(fx, 19.6 * rad)),
+ ('left main feed, clean gallery to the bearing bore', P3(TX + (fx - TX) * (FR + 5 - GR) / (FR + 5 - 20.5), G), P3(fx, 22 * rad)),
  ('clean gallery, across the joint', P3(TX, G), P3(-fx, G)),
- ('right main feed, clean gallery to the journal', P3(-fx, G), P3(-fx, 19.6 * rad)),
- ('right journal to the front rod bearing', np.array([-fx, 0, -mainr - 0.5]), np.array([-10.2, 0, throw + rise])),
+ ('right main feed, clean gallery to the bearing bore', P3(-fx, G), P3(-fx, 22 * rad)),
+ ('right journal to the front rod bearing', np.array([-fx, 0, -mainr + 0.5]), np.array([-10.2, 0, throw + rise])),
  ('front rod bearing cross hole', np.array([-10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([-10.2, (pinr ** 2 - rise ** 2) ** 0.5 - 0.2, throw + rise])),
- ('left journal to the rear rod bearing', np.array([fx, 0, -mainr - 0.5]), np.array([10.2, 0, throw + rise])),
+ ('left journal to the rear rod bearing', np.array([fx, 0, -mainr + 0.5]), np.array([10.2, 0, throw + rise])),
  ('rear rod bearing cross hole', np.array([10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([10.2, (pinr ** 2 - rise ** 2) ** 0.5 - 0.2, throw + rise])),
  ('relief valve seat to the pressure drilling', np.array([-64, O['relief'][0], O['relief'][1]]), np.array([px, O['relief'][0], O['relief'][1]])),
  ('breather, outside to the gearbox', np.array(O['breather']) + 1 * np.array([0] + O['bn']), np.array(O['breather']) - 33 * np.array([0] + O['bn'])),
- ('vent, crank chamber to gearbox', np.array([3, 55, 20]), np.array([3, 67, 20])),
+ ('breather passage, crank chamber to the valve port', P3(O['vent'][0][0], O['vent'][0][1:]), P3(O['vent'][1][0], O['vent'][1][1:])),
+ ('breather valve port, as far as the petal', P3(O['vent'][1][0], O['reed'][1:]), P3(O['reed'][0] + 1.9, O['reed'][1:])),
+ ('breather union, hollow to outside', np.array(O['roof']) - 15 * np.array([0] + O['rn']), np.array(O['roof']) + 1 * np.array([0] + O['rn'])),
 ]
 rows = []; tag = []
+# round the channel behind each main shell, through the shell's hole, and once round the groove in its upper half
+a0, a1 = O['feed_turn'] + 360, O['shell_turn']
+arc = lambda x, rr, u, v: [np.array([x, rr * math.cos(math.radians(t)), rr * math.sin(math.radians(t))]) for t in np.linspace(u, v, 60)]
+paths = []
+for side, x in (('left', fx), ('right', -fx)):
+    paths += [('%s channel behind the shell' % side, arc(x, 22, a0, a1)), ('%s shell hole' % side, [P3(x, np.array([math.cos(math.radians(a1)), math.sin(math.radians(a1))]) * q) for q in np.linspace(22, 19.45, 12)]), ('%s groove, upper half' % side, arc(x, 19.4, 4, 176))]
+    paths += [('%s journal, straight across' % side, [np.array([x, 0, z]) for z in np.linspace(-mainr + .5, mainr - .5, 40)])]
+for i, (n, pts) in enumerate(paths):
+    for q in pts: rows.append(q); tag.append(len(segs) + i)
 for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
 f = '/home/claude/gen/q/oilpath.txt'; np.savetxt(f, np.array(rows), fmt='%.3f')
-subprocess.run(['/home/claude/gen/cad', root, '--probe', 'case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right:' + f], capture_output=True)
+subprocess.run(['/home/claude/gen/cad', root, '--probe', 'case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b:' + f], capture_output=True)
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):
     m = tag == i; print('%-52s %5.1f mm long, %3d points, least %6.2f' % (n, np.linalg.norm(b - a), m.sum(), d[m].min()))
+for i, (n, pts) in enumerate(paths):
+    m = tag == len(segs) + i; print('%-52s %5.1f mm long, %3d points, least %6.2f' % (n, sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:])), m.sum(), d[m].min()))
 print('blocked points:', int((d < 0).sum()), 'of', len(d))

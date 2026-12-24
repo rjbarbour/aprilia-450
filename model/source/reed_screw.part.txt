@@ -1,0 +1,11 @@
+partdown 2
+part "Reed valve screw M4 x 8" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Low head screw M4 x 8, with thread-locker"
+  // why: a screw that came loose here could fall into the engine, so it is meant to be thread-locked (not tested)
+  sketch half on xz { profile = polygon([[0, -8], [2, -8], [2, 0], [3.5, 0], [3.5, 2.8], [0, 2.8]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
