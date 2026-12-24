@@ -119,7 +119,7 @@ class Engine(unittest.TestCase):
         self.assertEqual(d['dish'], 0)
 
     def test_only_the_changed_parts_differ(self):
-        proposed = {'roller_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30
+        proposed = {'roller_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30 and issue #178
         self.assertEqual(set(self.modified) - set(self.files), proposed)
         self.assertEqual(set(self.files) - set(self.modified), set())
         def drawn(text):
@@ -129,7 +129,25 @@ class Engine(unittest.TestCase):
                                    'starter_double.part.txt', 'starter_idler.part.txt', 'starter_ring.part.txt'})
         a, b = (f['main.asm.txt'].splitlines()[2:] for f in (self.files, self.modified))
         differ = {line for line in set(a) ^ set(b)}
-        self.assertTrue(all(any(n in line for n in ('out_bearing_left', 'oil_cooler', 'cooler_place')) for line in differ), differ)
+        self.assertTrue(all(any(n in line for n in ('main_bearing_right', 'out_bearing_left', 'oil_cooler', 'cooler_place')) for line in differ), differ)
+
+    def test_a_bearing_row_moves_both_sides(self):
+        """Changing one camshaft bearing row changes the bearing, its seat in the head and its journal."""
+        rows = gen.register('unmodified')
+        rows['cam_brg_a'] = {**rows['cam_brg_a'], 'value': '26x44x9'}
+        d = gen.names(rows)
+        with tempfile.TemporaryDirectory() as folder:
+            gen.write_parts(pathlib.Path(folder), d, rows)
+            head, cam = ((pathlib.Path(folder) / f'{n}.part.txt').read_text() for n in ('head', 'cam_front'))
+        self.assertRegex(head, r'cam_seat_a = .*d: 44\)')
+        self.assertIn('seat = circle(d: 26)', cam)
+        self.assertRegex('\n'.join(gen.assembly(d, 'x').lines), r'front_cam_bearing_a = part\("bearing.part", bore: 26, outer: 44, width: 9\)')
+
+    def test_changes_tab_follows_the_choices(self):
+        """A proposal taken out of modified.csv leaves the Changes tab."""
+        listed = lambda d: {n for r in gen.changes_tab(d, self.d)['rows'] for n in r.get('parts', [])}
+        self.assertEqual(listed(self.d), set())
+        self.assertTrue({'front_piston', 'front_inlet_bucket_a', 'starter_ring', 'main_bearing_right', 'out_bearing_left', 'oil_cooler'} <= listed(self.md))
 
 
 if __name__ == '__main__':

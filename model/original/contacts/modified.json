@@ -563,10 +563,10 @@
   "oil_cooler": ["clutch_cover", 26.41]
  },
  "sources": {
-  "dimensions.csv": "cd378a802313689d",
-  "modified.csv": "2b0c13dd9807fc1e",
+  "dimensions.csv": "773063dd017c4472",
+  "modified.csv": "37dd66ade991054e",
   "geometry.py": "e078f6e860ea081d",
-  "parts.py": "92c4916cbb278526",
-  "generate.py": "fd41568f65881bdf"
+  "parts.py": "d1d5643e5cf67951",
+  "generate.py": "9940b1e7a720441d"
  }
 }
