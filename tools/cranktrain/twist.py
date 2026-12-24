@@ -71,9 +71,9 @@ def model(left=1.0, mesh=1.0, basket=1.0, rotor=0.0, webs=0.0, clutch=0.0):
     pinion = T["pinion_x"] - T["face_width"] / 2
     k_right = 1 / (root + flex(RIGHT, WEB_OUT, T["timing_gear_x"]))
     k_nose = 1 / flex(RIGHT, T["timing_gear_x"], pinion)
-    base = T["pinion_pitch_radius"] / 1e3 * math.cos(math.radians(20))
+    base = T["gear_module"] * T["pinion_teeth"] / 2e3 * math.cos(math.radians(20))
     k_mesh = T["mesh_stiffness"] * 1e6 * T["face_width"] * mesh * base ** 2
-    small, large = T["primary_teeth"]
+    small, large = T["pinion_teeth"], T["basket_teeth"]
     up = TRAIN.mr * TRAIN.c / TRAIN.l * 1e3
     rods = 2 * (TRAIN.mr * 1e3 - up + (up + M["piston_group"]) / 2) * (G["stroke"] / 2) ** 2 / 1e3
     web = (M["crank_inertia"] + rods + webs) / 2
