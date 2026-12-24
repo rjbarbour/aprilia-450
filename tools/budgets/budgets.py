@@ -332,22 +332,28 @@ def pressure_side(speeds, deliver, use):
     most = deliver[end] / efficiency
     lines += [f"**Relief valve.** At the rev limit it has to spill {spare:.1f} l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, {most:.0f} l/min, which needs a port of at least "
               f"{hole(most, relief * get('oil', 'relief_rise')):.1f} mm. An M12 cartridge has room for that.", ""]
-    each, share, scav = {k: v / 2 for k, v in use[end].items()}, get("oil", "spill_share"), get("oil", "scavenge")
-    side = each["mains"] * share + each["heads"]
-    wells = [("Crank chamber", 2 * each["mains"] * (1 - share) + use[end]["rods"] + use[end]["pistons"], "half of the main bearings' oil, the rod bearings, the piston jets"),
-             ("Alternator chest", side, "a quarter of the main bearings' oil, the rear head"),
-             ("Clutch chest", side + spare, "a quarter of the main bearings' oil, the front head, the relief valve's spill")]
-    turns = speeds[end] * get("oil", "pump_ratio")
-    sweep = lambda flow: 1000 * flow / turns / efficiency
+    share, scav = get("oil", "spill_share"), get("oil", "scavenge")
     tip, root, plate = get("oil", "rotor")
     per_mm = math.pi / 4 * (tip ** 2 - root ** 2) / 1000
-    sets = [("Feed", deliver[end], "from the tank", sweep(deliver[end]))] + [(n, q, w, scav * sweep(q)) for n, q, w in wells]
-    lines += [f"**The pump's four rotor sets** at the rev limit. Each scavenge set is taken to sweep {scav} times its oil, because it also draws air.", ""]
-    lines += table(["Set", "Oil, l/min", "Where the oil comes from", "Sweep, cm³ a turn", "Rotor width, mm"], [[n, f"{q:.1f}", w, f"{v:.2f}", f"{v / per_mm:.1f}"] for n, q, w, v in sets])
-    width = sum(v for *_, v in sets) / per_mm
+
+    def entering(i):
+        """Oil that each rotor set has to move at speed number i, l/min."""
+        mains, heads = use[i]["mains"] / 2, use[i]["heads"] / 2
+        side = mains * share + heads
+        return {"Feed": deliver[i], "Crank chamber": 2 * mains * (1 - share) + use[i]["rods"] + use[i]["pistons"], "Alternator chest": side, "Clutch chest": side + deliver[i] - total[i]}
+
+    origin = {"Feed": "from the tank", "Crank chamber": "half of the main bearings' oil, the rod bearings, the piston jets", "Alternator chest": "a quarter of the main bearings' oil, the rear head",
+              "Clutch chest": "a quarter of the main bearings' oil, the front head, the relief valve's spill"}
+    sets = []
+    for name in origin:
+        sweeps = [(1000 * entering(i)[name] * (1 if name == "Feed" else scav) / (n * get("oil", "pump_ratio")) / efficiency, n, entering(i)[name]) for i, n in enumerate(speeds)]
+        sets.append((name, *max(sweeps)))
+    lines += [f"**The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep {scav} times its oil, because it also draws air.", ""]
+    lines += table(["Set", "Where the oil comes from", "Speed that sets the size, rpm", "Oil at that speed, l/min", "Sweep, cm³ a turn", "Rotor width, mm"], [[n, origin[n], f"{rpm:,.0f}", f"{q:.1f}", f"{v:.2f}", f"{v / per_mm:.1f}"] for n, v, rpm, q in sets])
+    width = sum(v for _, v, *_ in sets) / per_mm
     need, body = width + 5 * plate, get("oil", "pump_body")
     lines += [f"The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots. With five plates of {plate} mm the four sets need {need:.0f} mm. The drawn pump body is {body:g} mm long without its snout, which is too narrow for these rotors. "
-              + (f"**The body is therefore {need - body:.0f} mm too short.** " if need > body else "") + "A set much narrower than 3 mm is hard to make (recalled), so the narrowest would be made wider, which adds to the length.", ""]
+              + (f"**The body is therefore {need - body:.0f} mm too short.** " if need > body else "").rstrip(), ""]
     return lines
 
 

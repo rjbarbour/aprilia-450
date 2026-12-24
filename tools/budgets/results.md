@@ -148,16 +148,16 @@ With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa use
 
 **Relief valve.** At the rev limit it has to spill 4.9 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.8 mm. An M12 cartridge has room for that.
 
-**The pump's four rotor sets** at the rev limit. Each scavenge set is taken to sweep 2.5 times its oil, because it also draws air.
+**The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep 2.5 times its oil, because it also draws air.
 
-| Set | Oil, l/min | Where the oil comes from | Sweep, cm³ a turn | Rotor width, mm |
-|---|---|---|---|---|
-| Feed | 12.3 | from the tank | 1.66 | 4.6 |
-| Crank chamber | 4.5 | half of the main bearings' oil, the rod bearings, the piston jets | 1.53 | 4.2 |
-| Alternator chest | 1.5 | a quarter of the main bearings' oil, the rear head | 0.49 | 1.4 |
-| Clutch chest | 6.3 | a quarter of the main bearings' oil, the front head, the relief valve's spill | 2.13 | 5.9 |
+| Set | Where the oil comes from | Speed that sets the size, rpm | Oil at that speed, l/min | Sweep, cm³ a turn | Rotor width, mm |
+|---|---|---|---|---|---|
+| Feed | from the tank | 9,000 | 12.3 | 1.66 | 4.6 |
+| Crank chamber | half of the main bearings' oil, the rod bearings, the piston jets | 5,000 | 3.4 | 2.08 | 5.8 |
+| Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.8 | 1.20 | 3.3 |
+| Clutch chest | a quarter of the main bearings' oil, the front head, the relief valve's spill | 1,900 | 1.4 | 2.24 | 6.2 |
 
-The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots. With five plates of 2.5 mm the four sets need 29 mm. The drawn pump body is 26 mm long without its snout, which is too narrow for these rotors. **The body is therefore 3 mm too short.** A set much narrower than 3 mm is hard to make (recalled), so the narrowest would be made wider, which adds to the length.
+The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots. With five plates of 2.5 mm the four sets need 32 mm. The drawn pump body is 26 mm long without its snout, which is too narrow for these rotors. **The body is therefore 6 mm too short.**
 
 The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm. Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.
 
