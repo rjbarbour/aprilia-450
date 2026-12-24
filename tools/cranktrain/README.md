@@ -23,6 +23,8 @@ It takes a few seconds. `--check` runs the numerical checks only. The script sto
 | `load-histories.npz` | Written only with `--histories`, about 6 MB and not committed: load in newtons every crank degree. Names are engine, build, rpm and case, separated by bars. Six rows: front rod, rear rod, left main, right main, front and rear piston thrust. Complex numbers: real part rearward, imaginary part up |
 | `bearing-loads.png` | Written by the script |
 
+| `twist.py`, `twist.md` | The twisting vibration of the custom crank with its rotor, primary gears and clutch basket, and its results. Run `python3 tools/cranktrain/twist.py`; it takes about a second. Its inputs are under `twist` in `inputs.json`, and the nut and taper friction come from `tools/modified/inputs.json` |
+
 ## Method
 
 - Pistons and rods are rigid bodies. The crank turns at a steady speed.
