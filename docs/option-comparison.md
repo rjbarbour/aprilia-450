@@ -1,6 +1,6 @@
 # Comparison of the three engine options
 
-This document compares three ways to rework or replace the engine of the owner's Aprilia RXV 450, and recommends which one to work on first. It is a provisional comparison for issue #7, dated 2026-12-23 and updated on 2026-12-24 with the owner's account of the existing engine. The owner makes the choice ([`INTENT.md`](../INTENT.md), section 6), and the choice is recorded under issue #30.
+This document compares three ways to rework or replace the engine of the owner's Aprilia RXV 450, and recommends which one to work on first. It is a provisional comparison for issue #7, dated 2026-12-23 and updated on 2026-12-24 with the owner's account of the existing engine and a corrected gearbox measurement. The owner makes the choice ([`INTENT.md`](../INTENT.md), section 6), and the choice is recorded under issue #30.
 
 **Recommendation:** start by reworking the original engine (option 1). Treat fitting new internal parts (option 2) as the second stage of the same work. Keep the custom engine (option 3) as a design study, and as the fallback if the original engine cannot be saved. Nothing found so far rules out any of the three options.
 
@@ -169,7 +169,9 @@ In the original engine as first built, coolant could get into the oil at the joi
 ### K8. Original gearbox
 
 - **Options 1 and 2 (clear).** No evidence against either option was found.
-- **Option 3 (open).** The gearbox shafts are drawn 56.3 mm apart, but the original gears need 53.75 mm (calculated from an inferred tooth size, [#17](https://github.com/rjbarbour/aprilia-450/issues/17)). The cases can be redrawn.
+- **Option 3 (open).** The distance between the gearbox shafts agrees with the original within about 1 mm. It is 56.3 mm in the custom engine (as drawn) and 55.9 mm in the original (measured on the engine scan, [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483)). An earlier finding that the custom distance was wrong has been withdrawn. Two points keep the result open:
+  - No gearbox or bare case has been measured.
+  - The right output bearing is drawn as 17 x 40 x 12 mm, but the original is 17 x 47 x 14 mm (documented, [#116](https://github.com/rjbarbour/aprilia-450/issues/116)). The cases can be redrawn to suit.
 
 ### K9. Quotation
 
@@ -178,15 +180,15 @@ In the original engine as first built, coolant could get into the oil at the joi
 
 ## 5. Scores
 
-Options 1 and 2 score 69% and 64%, and the custom engine scores 29%. Before the owner's account, option 1 scored 67%, and the other two were the same.
+Options 1 and 2 score 69% and 64%, and the custom engine scores 31%. Before the changes of 2026-12-24, they scored 67%, 64% and 29%. The owner's account raised option 1. The corrected gearbox measurement raised the custom engine.
 
 | Share of the highest total possible | 1. Reworked original | 2. New internals in the original cases | 3. Custom engine |
 |---|---|---|---|
-| With the weights in section 3 | 69% | 64% | 29% |
-| With all outcomes weighted equally | 72% | 67% | 31% |
-| With cost and risk left out | 67% | 63% | 35% |
+| With the weights in section 3 | 69% | 64% | 31% |
+| With all outcomes weighted equally | 72% | 67% | 33% |
+| With cost and risk left out | 67% | 63% | 37% |
 | With dependability and service interval only | 33% | 33% | 33% |
-| With the weights in section 3, and every score at the low end of its range | 36% | 31% | 1% |
+| With the weights in section 3, and every score at the low end of its range | 36% | 31% | 3% |
 | With the weights in section 3, and every score at the high end of its range | 94% | 92% | 81% |
 
 ### Score for each outcome
@@ -207,7 +209,7 @@ Each cell gives the score, followed by its range in brackets.
 | Power-to-weight and response | 1 | 2 (1–3) | 2 (1–3) | 1 (0–3) |
 | Cruising efficiency | 1 | 1 (0–3) | 1 (0–3) | 1 (0–3) |
 | Bought parts | 1 | 2 (1–2) | 2 (1–2) | 2 (1–3) |
-| Gearbox carried over | 1 | 3 (2–3) | 3 (2–3) | 1 (0–3) |
+| Gearbox carried over | 1 | 3 (2–3) | 3 (2–3) | 2 (1–3) |
 
 ### Reasons for the scores
 
@@ -254,7 +256,7 @@ The comparison shows which engine would cost less to try and would carry less ri
 
 - **Options 1 and 2 are not separated.** The difference of five percentage points is well inside the uncertainty. The two options are also two stages of the same engine.
 - **The lead of options 1 and 2 over option 3 does not depend on the weights that were tried.** They still lead when all the weights are equal, and when cost and risk are left out.
-- **Their lead does depend on the missing evidence.** If everything unknown went against options 1 and 2, they would fall to 36% and 31%. That is only a little above the 29% that the custom engine scores today. If everything unknown also went in favour of the custom engine, the custom engine would lead by a wide margin.
+- **Their lead does depend on the missing evidence.** If everything unknown went against options 1 and 2, they would fall to 36% and 31%. The custom engine scores 31% today, so option 1 would be a little above it and option 2 level with it. If everything unknown also went in favour of the custom engine, the custom engine would lead by a wide margin.
 - **Dependability and service interval do not separate the options.** Both are among the four outcomes with the highest weight.
 - **The comparison may be biased.** Claude recommended starting with the modified original engine earlier the same day (D-12), then wrote these rules and gave the scores. The evidence on the custom engine is also harsher, because more has been calculated for it.
 - **An independent review has checked the comparison.** The evidence review ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)) recalculated the totals. It lowered the best case for options 1 and 2 on dependability, and the owner's account has since raised it again. The order of the options did not change. The changes made on 2026-12-24 have not had an independent review.
@@ -285,5 +287,5 @@ Agreeing to this decides which engine the design work puts first. Building an en
 | The gearbox is worn beyond use and no replacement can be found | This counts against all three options |
 | Oil analysis does not support an interval longer than that of the original engine | Options 1 and 2 are excluded under rule K5, unless the oil system can be changed further |
 | The owner decides that a product with long-term production matters more than the existing motorcycle | The outcomes and weights change, and the comparison has to be done again. Options 1 and 2 cannot be produced in number, because one dealer lists their main parts as no longer available |
-| A foundry and a machinist quote well below the owner's estimate | The scores of option 3 rise for cost and for being realistic to manufacture. Option 3 would still trail, because full marks on both would raise its total only to 43% |
+| A foundry and a machinist quote well below the owner's estimate | The scores of option 3 rise for cost and for being realistic to manufacture. Option 3 would still trail, because full marks on both would raise its total only to 44% |
 | A measurement or a later correction changes a figure used here | The score concerned is revised, and the change is recorded on issue #7 |
