@@ -1,0 +1,22 @@
+coolant reaches the outlet: yes; it stays out of the bore, the chain tunnel, the cam box and the air outside: yes
+gasket openings: 222 mm2 on the chain side, 20 mm2 on the other side, 218 mm2 over the exhaust side of the barrel jacket
+way across the head on the centre line: 259 mm2
+coolant in the head: 76 cm3
+least metal between the coolant and another space, to about 0.5 mm:
+   2.7 mm at (-8, 8, 18)
+   3.1 mm at (-14, 32, 41)
+   3.3 mm at (-2, 18, 23)
+   0.2 mm at (-2, 36, 46)
+   3.1 mm at (14, 32, 41)
+   2.9 mm at (14, 4, 18)
+head surface wetted by coolant: 180 cm2
+temperatures, C. Coolant at 95 C
+                                                           heat W between exhaust valves   between inlet valves          hottest alloy   round the plug, mean
+70 mph, 2.9 kW                                     film  5   2900                    368                    309                    392                    185
+70 mph, 2.9 kW                                     film 15   2900                    323                    285                    345                    153
+70 mph, heat falls as the metal warms              film  5   2798                    327                    287                    344                    179
+70 mph, heat falls as the metal warms              film 15   2942                    296                    269                    313                    151
+70 mph, half the heat, falling likewise            film  5   1541                    230                    203                    240                    142
+70 mph, half the heat, falling likewise            film 15   1584                    209                    192                    220                    126
+9,000 rpm full throttle, 6 kW, falling likewise    film  5   5056                    496                    437                    525                    247
+9,000 rpm full throttle, 6 kW, falling likewise    film 15   5403                    448                    409                    478                    198

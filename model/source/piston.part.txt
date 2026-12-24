@@ -16,10 +16,12 @@ part "Piston" {
   let cu = cos(valve_angle)
   let r = bore / 2 - 0.03
   let skirt = 17
+  // why: the crown runs hotter than the bore and would grow 0.06 to 0.10 mm past it on the radius (calculated in the part review, issue #32). The land above the top ring is smaller, so that it should stay clear
+  param land: length = 0.25 in 0..0.5 "Relief of the land above the top ring, on the radius"
   let clip_x = 22.85
 
   sketch half on xz {
-    profile = polygon([[0, comp_h + dome_h], [dome_r, comp_h + dome_h], [dome_r + 4, comp_h], [r, comp_h], [r, -skirt], [r - 3.2, -skirt], [r - 3.2, 7], [r - 6.5, 10.5], [r - 6.5, comp_h - 7], [0, comp_h - 7]])
+    profile = polygon([[0, comp_h + dome_h], [dome_r, comp_h + dome_h], [dome_r + 4, comp_h], [r - land, comp_h], [r - land, comp_h - 6.5], [r, comp_h - 6.5], [r, -skirt], [r - 3.2, -skirt], [r - 3.2, 7], [r - 6.5, 10.5], [r - 6.5, comp_h - 7], [0, comp_h - 7]])
   }
   body = revolve(half, axis: y)
   // why: three rings for oil control and ring life; the original has two. The ring pack sits 2.5 mm lower than first drawn, to keep about 3 mm of metal between the inlet valve pockets and the top groove

@@ -182,3 +182,16 @@ Set by the owner on 2026-12-24: "Let's set a goal to do those three models: unmo
 - **Milestones.** Each model has its own milestone, and each ends with a review by someone who did not draw the model.
 
 This does not choose an engine: that stays with the owner on issue #30. It does not extend the project to drawings or a prototype, which `INTENT.md`, section 7, leaves to the owner (issue #187). Reversal: the owner drops a model or chooses one engine to finish first.
+
+## D-27 Corrected cylinder head: coolant path, valve seats, nut, plug and spring seats, cap screws and inlet flange in the custom engine (2026-12-24)
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #162. They answer findings from the part review on issue #32. Nothing has been built. The figures and their basis are in [`model/README.md`](../model/README.md).
+
+- **Coolant path.** Coolant now enters each head through five holes in the gasket on the cam chain side, crosses over the exhaust ports and leaves on the other side at the highest point. Before, most of it would have missed the exhaust ports. Two small drillings lead coolant between the exhaust valves.
+- **Outlet.** The coolant outlet of each head moves 21 mm towards the valley between the cylinders.
+- **Valve seats.** Pressed-in seat rings are drawn for all valves. A ring 3 mm wide at the throat is the widest that leaves 2 mm of the head between two rings.
+- **Compression ratio.** The seat pockets and a relief above the top piston ring lower it from 11.78:1 to 11.32:1 (calculated). The ratio is kept for now. A higher piston crown could restore it.
+- **Inlet flange.** Each inlet port face gains a flange with two M6 holes, 64 mm apart on a diagonal, as the original has (measured on the engine scan). It is meant to hold the throttle body, which nothing held before.
+
+**Interface.** The inlet port face keeps its position, angle and 36 mm bore. Its outline changes from a 46 mm ring to a 52 mm ring with two lugs. No frame mount, output shaft or exhaust port face changes.
+
+Reversal: a heat test or a better heat estimate that shows the metal between the exhaust valves too hot for A356; a gasket maker who cannot hold the holes; or a foundry that cannot cast the coolant space.

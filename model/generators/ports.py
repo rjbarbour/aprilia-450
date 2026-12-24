@@ -16,7 +16,7 @@ def bore(name):
     m = re.search(r'%s = cut\(along: \[\[(.*?)\], \[(.*?)\]\], d: (\w+)\)' % name, src); return [np.array(eval('[' + g + ']'), float) for g in m.groups()[:2]]
 
 # Choices made here (all assumed; nothing is flow-tested):
-IN_D, EX_D = 25.0, 21.0            # branch bores, as before
+IN_D, EX_D = 25, 21            # branch bores, as before
 IN_C, EX_C = 11.0, 9.5             # half the distance between the two branch centres where they end at the fork
 IN_L, EX_L = 16.0, 11.0            # length of each fork, from its first outline to the start of the face bore
 RINGS = {'in': 7, 'ex': 6}         # circles in each branch
@@ -92,7 +92,7 @@ def port(key, tag, vx, vy, axis, d, c, L, way, bname, face):
 head = '''  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
   // why: the wall between the two branches used to start as a sharp edge. Its nose now has a 1.5 mm radius, and so have the two ridges it leaves along the roof and floor as far as the fork, where the fork's first outline is rounded to match. A rounded nose is meant to split the inlet flow, and join the exhaust flow, with less disturbance than a knife edge (not tested). The radius is assumed
-  // rough: the valve guides and seat inserts are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
+  // rough: the valve guides are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
   // These lines are written by gen/ports.py. Change the choices there, not the numbers here'''
 port('inlet', 'in', in_x, in_y, np.array([0, -su, cu]), IN_D, IN_C, IN_L, IN_DIR, 'in_bore', face_origin('inlet_face'))
 k = len(lines)
