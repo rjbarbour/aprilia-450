@@ -66,7 +66,7 @@ All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned s
 **Basis**
 
 1. **Use 42 N m as the full-throttle torque at 3,000 rpm.** The highest published torque for an RXV 450 that agrees with its published power is 42 N m at 8,500 rpm (documented as a claim, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)). The raised set gives 48 N m at 3,000 rpm, which is more than the engine is claimed to reach at any speed. Reading between the two sets at 42 N m gives a peak of about 7.0 MPa in the custom engine (calculated by straight-line interpolation). Keep the raised set as the upper bound until a dyno curve or a pressure trace replaces both.
-2. **Power.** At its limiter the custom engine gives 36 to 52 hp, and the modified one 37 to 55 hp (calculated). INTENT accepts 5 to 10 hp less than the original. The low end of either range would miss that and the high end would meet it.
+2. **Power.** At its limiter the custom engine gives 36 to 52 hp, and the modified one 37 to 55 hp (calculated, `tools/cylinder` and `tools/modified`). INTENT accepts 5 to 10 hp less than the original. The low end of either range would miss that and the high end would meet it.
 3. **Mean piston speed** is 14.9 m/s at 9,000 rpm and 16.5 m/s at 10,000, against 19.0 at the original's 11,500 (calculated from D-02; `tools/modified`).
 
 ## 4. Configuration, crank and balance
@@ -85,7 +85,7 @@ Calculated ([`tools/cranktrain`](../tools/cranktrain/results.md), [crank and rod
 
 **Basis**
 
-1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the rod loads by 21%. The factors would then be about 1.54 and 1.61 (calculated), only just above the target.
+1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the inertia loads on the rods by 21% (calculated, load rising with the square of speed). The factors would then be about 1.54 and 1.61 (calculated), only just above the target.
 2. **The crank's oil drilling is not final.** A finer check on #13 reads below 1.5 at the present oil drilling (reported on [#60](https://github.com/rjbarbour/aprilia-450/issues/60#issuecomment-8013058137), in progress). Take 1.55 as provisional until the drilling has been moved and the check repeated.
 3. **Twisting vibration has not been calculated for either engine.** Added rotor mass steadies the idle and lowers the crank's twisting frequency, so the rotor mass and the twisting frequency should be settled together (#12). Until then the modified engine's flywheel weight stays at no more than 250 g (D-15).
 4. **A new piston changes the modified engine's balance.** D-15 allows a new piston to be up to 15% heavier than the original. That adds about 42 g to each cylinder and about 1.2 kN of extra unbalanced force at 10,000 rpm (calculated, using the custom piston's 283 g assembly in place of the unweighed original). Ask the piston maker for the original's weight first. If the maker cannot match it, have the crank rebalanced.
@@ -113,7 +113,7 @@ The chamber, port and gap figures were read from model version 1798042194-40a8.
 **Basis**
 
 1. **Inlet lobe: use the gentler one proposed on #98.** The new lobe has about 1% less area under its lift curve, and a spring in the search meets both targets with it. No spring meets both with the present lobe.
-2. **Exhaust lobe: put a roller on the rocker.** The 6 mm lobe reaches about 1,100 MPa of contact stress. A teaching source gives 600 to 750 MPa as the limit, and a 10 mm lobe would still reach 855 MPa (calculated). A roller should be drawn and calculated next (#11).
+2. **Exhaust lobe: put a roller on the rocker.** The 6 mm lobe reaches about 1,100 MPa of contact stress. A teaching source gives 600 to 750 MPa as the limit, and a 10 mm lobe would still reach 855 MPa (calculated; both the figures and the teaching source are in `tools/valvetrain`). A roller should be drawn and calculated next (#11).
 3. **At 10% over the limiter the spring margin falls to about 1.08** (calculated). The valves should still follow the cam. The remaining margin for spring vibration, which has not been calculated, is small.
 4. **Moving the lobe centres apart is recommended on #11 and not adopted.** The calculation gives more torque at part throttle, by 2 to 4%, and less leftover exhaust gas at small throttle openings ([`lobe-centres.md`](../tools/cylinder/lobe-centres.md)).
 5. **Modified engine:** the original springs stay for a first build if they measure within limits (D-15). The inlet buckets are to be DLC-coated and the oil jets cleaned (draft, D-18).
@@ -183,7 +183,7 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 
 **Basis, custom engine.** The oil route is being redrawn on #13. These are the requirements that the new route has to meet.
 
-1. **Feed the main bearings on the unloaded side, with the groove in that half only.** This doubles the least film at 3,000 rpm from 1.0 to between 2.0 and 2.2 µm (calculated). Housing tilt of 5.3 µm over the bearing is not in that figure, so the bearing should be recalculated with it.
+1. **Feed the main bearings on the unloaded side, with the groove in that half only.** This doubles the least film at 3,000 rpm from 1.0 to between 2.0 and 2.2 µm (calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075)). Housing tilt of 5.3 µm over the bearing is not in that figure, so the bearing should be recalculated with it.
 2. **Keep the rod bearings fed all the way round.** With a half groove, a single drilling supplies the rod bearing for only half of each turn. Either the crank is cross-drilled, or the rods are fed through the crank's nose as on the original (documented, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8012578868)). Compare both before choosing.
 3. **Close the vent between crank chamber and gearbox** and fit a one-way valve to the breather. The vent as drawn chokes, wastes 60 to 110 W and pushes engine oil into the gearbox (calculated, #13). Drains from the side covers must not let air back into the crank chamber ([#60](https://github.com/rjbarbour/aprilia-450/issues/60#issuecomment-8013058137), 2.3).
 4. **Keep the engine and gearbox oils apart** with seals on the input and selector shafts, and give each space its own breather (#138).
@@ -271,11 +271,11 @@ A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect th
 
 | Item | Modified original | Custom engine | Status |
 |---|---|---|---|
-| Starter | original, 480 W | about 600 W, a complete drive from one donor engine | documented; proposal in `data/bom.md` |
+| Starter | original, 480 W | about 600 W, a complete drive from one donor engine | original documented, reference data section 2; custom a proposal in [`data/bom.md`](../data/bom.md) |
 | Decompressor | original, kept free | needed, being drawn (#15) | failure record, failure 8; proposal |
-| Generator | 350 W | 350 W | documented; assumed to be matched |
+| Generator | 350 W | 350 W | original documented, reference data section 2; custom assumed to match it |
 | Electrical load at speed | not worked out | 259 W (178 to 360) | calculated from assumed loads, `tools/budgets` |
-| Electrical load at idle, against what the generator gives there | not worked out | 195 W against 122 W | calculated from an assumed share of rated output |
+| Electrical load at idle, against what the generator gives there | not worked out | 195 W against 122 W | calculated from an assumed share of rated output, `tools/budgets` |
 | Injector size | original | 107 g/min or more each | calculated, `tools/budgets` |
 | Fuel pressure | about 3.6 bar | the same (proposal) | documented, reference data section 15 |
 | Engine computer | original, with a new map and the 10,000 rpm limiter | programmable, with knock and mixture control | D-15; proposal, [improvements survey](reference/improvements-since-2006.md) |
@@ -304,7 +304,7 @@ The custom engine's materials are as drawn in the model and listed with their pr
 | Piston | 2618 (custom); 12:1 forging not chosen (modified) | Life against strength. 4032 has about 12% silicon, wears less and needs less cold clearance, because 2618 expands about 15% more. 2618 is stronger and more tolerant of knock (documented, [JE Pistons](https://info.jepistons.com/2618-vs.-4032-material-differences)) | **Proposal:** ask for 4032 first on both engines, as the ride is lightly loaded. Keep 2618 if the pin bosses do not pass in 4032: broken bosses are a known fault |
 | Crank | 32CrMoV13, nitrided (custom); original forging kept (modified) | Fatigue factor 1.55 against 1.5 (calculated on assumed strengths, D-16; provisional, section 4). Strong tri-metal shells also call for a hard journal (recalled) | A supplier's fatigue figure is needed. Do not regrind a nitrided journal without renewing the case (recalled) |
 | Rods | Titanium 6Al-4V (custom); original kept (modified) | Titanium wears against steel | Coated side faces and a small-end bush are required, D-16 |
-| Valves | 21-4N steel (custom); titanium, not to be ground (original, documented, Aprilia's 2003 course) | Mass against wear | The inlet valve and bucket are the heaviest moving parts at the valve (34.5 and 31.1 g, calculated), so lighter ones would ease the spring. Steel stays until a spring maker has answered |
+| Valves | 21-4N steel (custom); titanium, not to be ground (original, documented, Aprilia's 2003 course) | Mass against wear | The inlet valve and bucket are the heaviest moving parts at the valve (34.5 and 31.1 g, calculated in `tools/valvetrain`), so lighter ones would ease the spring. Steel stays until a spring maker has answered |
 | Covers | AZ91 magnesium (custom); magnesium on the original's head, clutch and flywheel covers (documented, same course) | AZ alloys lose strength and creep above about 120 °C (documented, [review](https://www.hereon.de/imperia/md/content/gkss/zentrale_einrichtungen/bibliothek/journals/2018/mo_36063.pdf)), so bolted joints relax. Hot oil can come near that (recalled) | **Proposal:** magnesium only for covers that seal splash. Use aluminium where a cover carries a bearing, an oil feed or coolant |
 | Buckets | Case-hardened steel with DLC (custom); chrome plated on the inlet side (original, reported) | Flaking chrome is a repeated fault (failure record, failure 3) | DLC on both engines |
 
