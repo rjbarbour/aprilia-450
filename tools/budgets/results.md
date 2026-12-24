@@ -92,40 +92,40 @@ What the bearings and jets would take from the pump, with the oil hot. Litres a 
 
 | Where it goes | Idle, 1,900 rpm, 150 kPa | Middle, 5,000 rpm, 300 kPa | 70 mph, 7,629 rpm, 400 kPa | Rev limit, 9,000 rpm, 400 kPa |
 |---|---|---|---|---|
-| Two main bearings, groove in the upper half | 1.2 | 2.7 | 3.7 | 3.9 |
+| Two main bearings, groove in the upper half | 1.4 | 3.0 | 4.2 | 4.4 |
 | Two rod bearings | 0.2 | 0.4 | 0.6 | 0.7 |
 | Four camshaft journals | 0.3 | 0.7 | 0.9 | 0.9 |
 | Two head jets (not drawn) | 0.7 | 1.1 | 1.2 | 1.2 |
 | Two piston jets (not drawn) | 0.0 | 2.4 | 2.8 | 2.8 |
-| **Sum** | **2.5** | **7.2** | **9.1** | **9.5** |
+| **Sum** | **2.6** | **7.5** | **9.6** | **9.9** |
 | Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.4 |
 
 The piston jets are taken to have a sprung ball that shuts them below 200 kPa, so they take nothing at idle.
 
-At the rev limit the sum is 11.4 l/min with thin oil (4.5 mPa s) and 8.4 with thick (10). With the groove all round, as first drawn, the main bearings would take 4.0 l/min instead of 3.9.
+At the rev limit the sum is 12.2 l/min with thin oil (4.5 mPa s) and 8.7 with thick (10). With the groove all round, as first drawn, the main bearings would take 4.5 l/min instead of 4.4.
 
-**The main bearing clearance nearly doubles as the engine warms**, from 25 µm as drawn to about 46 µm on the radius, because the aluminium case grows more than the steel crank. That takes their oil from 1.2 to 3.9 l/min. The same growth loosens the shells in the case. The tighter cold fit proposed on issue #13, 10 µm, would bring it back to 1.7 l/min.
+**The main bearing clearance nearly doubles as the engine warms**, from 25 µm as drawn to about 46 µm on the radius, because the aluminium case grows more than the steel crank. That takes their oil from 1.2 to 4.4 l/min. The same growth loosens the shells in the case. The tighter cold fit proposed on issue #13, 10 µm, would bring it back to 1.8 l/min.
 
-If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 26 K on its way through instead of 20.
+If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 25 K on its way through instead of 20.
 
 Pump that covers both the heat and the bearings at every speed above:
 
 | Item | Idle | Middle | 70 mph | Rev limit |
 |---|---|---|---|---|
-| Feed pump delivery, l/min | 2.7 | 7.2 | 10.9 | 12.9 |
-| Taken by the bearings and jets | 2.5 | 7.2 | 9.1 | 9.5 |
-| Left to go over the relief valve or through a cooler | 0.3 | 0.0 | 1.8 | 3.4 |
+| Feed pump delivery, l/min | 2.9 | 7.5 | 11.5 | 13.5 |
+| Taken by the bearings and jets | 2.6 | 7.5 | 9.6 | 9.9 |
+| Left to go over the relief valve or through a cooler | 0.2 | 0.0 | 1.8 | 3.6 |
 
-Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.3 cm³. The pump is drawn as a plain block, so neither is drawn.
+Feed displacement **1.8 cm³ a turn** of the pump, and scavenge displacement about 4.6 cm³. The pump is drawn as a plain block, so neither is drawn.
 
 Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the two suction passages:
 
 | Passage | Bore, mm | Flow with any air, l/min | Speed, m/s | Loss hot, kPa | Loss at idle speed with the oil near 0 °C, kPa |
 |---|---|---|---|---|---|
-| Tank feed drilling to the pump (suction) | 7 | 13 | 5.6 | 26 | 104 |
-| Well to the scavenge pump (suction) | 9 | 32 | 8.4 | 20 | 19 |
-| Pump to filter (pressure) | 6 | 13 | 7.6 |  |  |
-| Clean gallery (pressure) | 8 | 13 | 4.3 |  |  |
+| Tank feed drilling to the pump (suction) | 7 | 14 | 5.9 | 29 | 109 |
+| Well to the scavenge pump (suction) | 9 | 34 | 8.9 | 22 | 20 |
+| Pump to filter (pressure) | 6 | 14 | 8.0 |  |  |
+| Clean gallery (pressure) | 8 | 14 | 4.5 |  |  |
 
 Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.
 
