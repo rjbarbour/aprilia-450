@@ -11,6 +11,8 @@ assembly "Lubrication" {
   frame pressure_plug_seat = place(origin: [-54, -71.50, -66.33], z: [0, -0.98053, -0.19638], x: [1, 0, 0])
   frame main_plug_seat = place(origin: [-43, -72.15, -64.36], z: [0, -0.74622, -0.66570], x: [1, 0, 0])
   frame relief_seat = place(origin: [-65, -19.03, -55.82], z: [-1, 0, 0], x: [0, 1, 0])
+  frame crank_breather_seat = place(origin: [-22, -39.03, 136.89], z: [0, -0.766, 0.6428], x: [1, 0, 0])
+  frame reed_seat = place(origin: [-17, -7.6, 105.9], z: [1, 0, 0], x: [0, 0.5488, 0.836])
   use oil_pump = part("oil_pump.part")
   joint oil_pump_in = fixed(oil_pump_axis, oil_pump.axis, same_way: true)
   use oil_pump_gear = part("oil_pump_gear.part")
@@ -31,4 +33,13 @@ assembly "Lubrication" {
   joint relief_valve_in = fixed(relief_seat, relief_valve.seat, same_way: true)
   use breather_union = part("oil_spigot.part", reach: 16)
   joint breather_union_in = fixed(breather_seat, breather_union.base, same_way: true)
+  // The crank chamber breathes through its own valve into the hollow between the cylinders, and out of the roof of that hollow
+  use crank_breather_union = part("oil_spigot.part", reach: 16)
+  joint crank_breather_union_in = fixed(crank_breather_seat, crank_breather_union.base, same_way: true)
+  use reed_valve = part("reed_valve.part", port: 12, screw_at: 13.5, drain_x: -8.35, drain_y: -3.54, drain: 2)
+  joint reed_valve_on = fixed(reed_seat, reed_valve.base, same_way: true)
+  use reed_screw_a = part("reed_screw.part")
+  joint reed_screw_a_in = fixed(reed_valve.screw_a, reed_screw_a.seat, same_way: true)
+  use reed_screw_b = part("reed_screw.part")
+  joint reed_screw_b_in = fixed(reed_valve.screw_b, reed_screw_b.seat, same_way: true)
 }
