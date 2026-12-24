@@ -1,0 +1,40 @@
+Temperature and fatigue of one cylinder head by finite elements. Calculated 2026-12-24. Nothing here has been tested.
+Head: this version, with the coolant space over the exhaust ports reshaped. Before: version 1798093518-bb37 and earlier.
+
+How it was worked out
+- Mesh: quadratic tetrahedra, 0.24 million nodes, 1.5 mm at the finest. This is coarse, so the peaks at corners depend on the mesh.
+- Coolant: a flow simulation of the earlier coolant space (OpenFOAM, k-omega SST turbulence model) at 19.5 l/min. The pressure loss is about 18 kPa through
+  the gasket's openings and the head, and the mean film is about 6,300 W/m2K. The film was carried over to the new shape. The new shape
+  was not simulated.
+  Its narrow place is wider (21.2 mm for 17.7), so the drilling between the exhaust valves should get about 15% less flow (estimate).
+- Gas side: Woschni's film averaged over the cycle, scaled to the heat of the cylinder model. The exhaust port's film is assumed.
+- Clamp: 26.5 kN at each of four studs (from the stud check). 60% of it on the bore's sealing bead and the rest on the pads round the studs (assumed). 40% and 100% were tried.
+- Cylinder pressure: 7.3 MPa, the peak of the average cycle at 9,000 rpm on the 42 N m case, scaled to push on the whole bore.
+- Heat stress was cut to the yield strength where it was above it.
+- Material: A356-T6. Tensile strength 234 MPa (documented); yield 165 MPa and fatigue strength 52.5 MPa when cold, falling with temperature
+  (assumed from published hot tests). Goodman's line. Target 1.5 (assumed).
+- The valves, seats and guides are not in the calculation.
+
+Temperature                                  9,000 rpm, full throttle     steady 70 mph
+between the exhaust valves, highest           256 C                        200 C
+combustion chamber, mean                      188 C                        158 C
+coolant wall, highest                         157 C                        150 C
+heat from the chamber                         2.15 kW                      1.21 kW   per head
+heat from the exhaust port                    1.46 kW                      0.60 kW   per head
+
+Lowest fatigue factor, counting only places whose cycle reaches tension. A crack should not open where the metal stays in compression.
+clamp on the bead   all metal at 100 C                   9,000 rpm, full throttle
+ 60%                1.08 at the ends of the chamber      1.23 at the chamber's edge beside the inlet seats, (-30, -21, 0)
+                    roof, (25, -1, 7)                    1.23 in the coolant space over the exhaust ports, (2, 33, 41); 0.98 before
+ 40%                1.11 at the same place               1.25 in the coolant space
+100%                0.81 on the exhaust port's floor,    0.96 on the gasket face, (25, 23, 0)
+                    (6, 45, 4)
+Positions are in the head's own axes, in mm: z is height above the gasket face, and the exhaust is towards +y.
+
+Places left out because they stay in compression through the whole cycle. The lowest factor there, by Goodman's line, is 0.81, on the
+wall between the exhaust ports at (2, 24, 18), with a gas stress of 60 MPa. If the metal yields when hot, it can be left in tension when it cools,
+and this argument then fails.
+
+Heat alone: the stress that heat causes between the exhaust valves is 2.1 times the yield strength at that temperature at 9,000 rpm and full
+throttle, and about equal to it at 70 mph. The metal there should yield each time the engine is warmed fully. How many such cycles it
+survives is not calculated.

@@ -1,0 +1,6 @@
+Least gaps from the new lug metal to the barrels, measured between points of the built parts' surface meshes on 2026-12-24.
+The barrels were placed by the engine's own angles and deck height; the placed barrels agree with the built ones to 0.1 mm or better
+in their outside limits.
+left   2.8 mm to the rear barrel
+right  1.4 mm to the front barrel, at the wedge in the front corner of the foot
+Before, in version 1798080941-3543: left 4.7 mm, right 2.4 mm.

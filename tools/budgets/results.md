@@ -4,11 +4,11 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798093518-bb37. 448 bodies, **40.22 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798100390-4726. 448 bodies, **40.25 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 9.04 | 22% | case right 4.59, case left 4.44, case dowel 11 0.00 |
+| Cases | 9.07 | 23% | case right 4.62, case left 4.44, case dowel 11 0.00 |
 | Clutch and gearbox | 7.20 | 18% | mainshaft 1.06, shift drum 0.80, clutch pack 0.79 |
 | Rear cylinder, head and valve gear | 5.21 | 13% | head 2.25, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.21 | 13% | head 2.25, barrel 0.75, cam 0.32 |
@@ -37,8 +37,8 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Account | kg | Against the claim |
 |---|---|---|
 | As drawn | 40.2 | +7.8 kg, +24% |
-| And with the parts not drawn | 41.0 (40.5 to 41.8) | +8.6 kg (+8.1 to +9.4), +27% |
-| The same, less parts the claim may leave out | 39.9 | +7.5 kg |
+| And with the parts not drawn | 41.1 (40.5 to 41.8) | +8.7 kg (+8.1 to +9.4), +27% |
+| The same, less parts the claim may leave out | 40.0 | +7.6 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
