@@ -1,10 +1,11 @@
-Build of model version 1798093518-bb37 (model/README.md).
+Build of model version 1798093518-bb37 (model/README.md), with the water pump spacer corrected as in the repository.
 448 bodies, 40.22 kg. No overlaps at the drawn pose. Warnings and the kernel's notes:
 
 WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
 WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
 WARNING camshaft.part:43 It removes nothing: there is no material where it cuts.
 WARNING camshaft.part:43 It removes nothing: there is no material where it cuts.
+WARNING water_pump_spacer.part:8 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
 WARNING oil_cooler.part The part has a closed cavity.
 
 "case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1655858 mm3, 4.438 kg
@@ -379,13 +380,13 @@ WARNING oil_cooler.part The part has a closed cavity.
 "cooling.water_pump_impeller": about x 127.5..134.5, y -36.08..-8.09, z 95.55..123.54 mm, 1428 mm3, 11.3 g
 "cooling.water_pump_bearing_a": about x 95.5..101.5, y -33.08..-11.09, z 98.55..120.54 mm, 1808 mm3, 14.1 g
 "cooling.water_pump_bearing_b": about x 105.5..111.5, y -33.08..-11.09, z 98.55..120.54 mm, 1808 mm3, 14.1 g
-"cooling.water_pump_spacer": about x 101.5..105.5, y -33.04..-11.14, z 98.61..120.49 mm, 373 mm3, 1 g
+"cooling.water_pump_spacer": about x 101.5..105.5, y -33.04..-11.14, z 98.61..120.49 mm, 583 mm3, 1.6 g
 "cooling.water_pump_bore_clip": about x 94.47..95.47, y -33.57..-10.61, z 98.07..120.93 mm, 125 mm3, 0.98 g
 "cooling.water_pump_shaft_clip": about x 111.57..112.53, y -29.08..-15.09, z 102.55..116.38 mm, 71 mm3, 0.56 g
 "cooling.water_pump_oil_seal": about x 113..116, y -30.58..-13.59, z 101.05..118.04 mm, 445 mm3, 1.1 g
 "cooling.water_pump_seal": about x 119..126.8, y -35.08..-9.09, z 96.55..122.54 mm, 2488 mm3, 7.5 g
 "cooling.water_pump_screw_1": about x 95..144, y -26.34..-17.84, z 130.3..138.8 mm, 1116 mm3, 8.8 g
-"cooling.water_pump_screw_2": about x 95..144, y -50.11..-41.61, z 113.02..121.52 mm, 1116 mm3, 8.8 g
+"cooling.water_pump_screw_2": about x 95..144, y -50.12..-41.62, z 113.03..121.53 mm, 1116 mm3, 8.8 g
 "cooling.water_pump_screw_3": about x 95..144, y -41.03..-32.53, z 85.07..93.57 mm, 1116 mm3, 8.8 g
 "cooling.water_pump_screw_4": about x 95..144, y -18.61..-10.11, z 81.52..90.02 mm, 1116 mm3, 8.8 g
 "cooling.water_pump_screw_5": about x 95..144, y -2.56..5.94, z 97.57..106.07 mm, 1116 mm3, 8.8 g
