@@ -231,3 +231,15 @@ Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #17
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
 No mount, output shaft or port face moves.
+
+## D-32 Narrower coolant jacket and thicker bore wall in the custom engine's barrels (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #182. Nothing has been built. D-31 is left for an open pull request. The figures are calculated by [`barreljacket.py`](../model/checks/barreljacket.py) and set out in [`model/README.md`](../model/README.md#barrel-jacket-issue-182).
+
+- **A 3.5 mm jacket in place of 5.5 mm.** The coolant moves faster in the narrower gap, so the bore wall runs closer to the coolant's temperature.
+- **A 6.5 mm bore wall in place of 4.5 mm.** The 2 mm taken from the jacket goes to the wall, so the barrel's outside stays the same. The top of the wall still stands free, as in many open-deck barrels (recalled), and is calculated to move and strain less.
+- **No ties between the bore wall and the outer wall.** Eight ties would lower the movement, but not the stress in the bore wall. The bore wall runs hotter than the outer wall, and with ties that alone would put about 94 MPa into the ties and 123 MPa into the outer wall at a difference of 50 K (assumed).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stress that shows the free top edge moving enough to hurt the gasket.

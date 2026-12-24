@@ -10,7 +10,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 |---|---|---|
 | `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 117 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 138 files |
 | `generators/` | Python scripts that write some of the source files, a test of them, and the six data files they pass between them: `screws.json`, `oil.json` and `fits.json` (written by `cases.py`), `chainpath.json` (by `chainpath.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 16 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 41 scripts and three tests, with their recorded outputs for each version |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 42 scripts and three tests, with their recorded outputs for each version |
 | `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
 | `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 87 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
@@ -341,6 +341,29 @@ Backlash is the free movement between the teeth, measured along the pitch circle
 An error of 0.03 mm in the centres changes the backlash by 0.022 mm. The least backlash at -20 °C is then about 0.045 mm for the module 2.5 pairs and 0.02 mm for the starter train (calculated). The gearbox gears are bought, so their maker sets theirs.
 
 **Not checked.** The bearing walls with the press fit's steady stress, which issue #14 is to solve. The heads and barrels with the new counterbores. The camshaft's screw and the lay shaft's screw against vibration. The taper of the rotor (issue #12). Dowels in the two side covers, which come with the cover screws (issue #173). The crank position sensor is not drawn.
+
+## Barrel jacket (issue #182)
+
+The barrel's jacket was 5.5 mm wide and its bore wall 4.5 mm thick. The jacket is now 3.5 mm wide and the wall 6.5 mm. The outside of the barrel has not changed. Decision D-32 gives the reasons. [`barreljacket.py`](checks/barreljacket.py) makes the sums, and all its results below are calculated.
+
+| Quantity | Before | Now |
+|---|---|---|
+| Movement of the wall's free top edge, gas 8 / 15 mm down the bore | 45 / 56 µm | 30 / 39 µm |
+| Most stress in the bore wall, the same two cases | 77 / 96 MPa | 49 / 66 MPa |
+| Fatigue factor, target 1.5 (assumed) | 1.11 / 0.89 | 1.74 / 1.29 |
+
+The gas pressure is 9.2 MPa (assumed). It has fallen a good deal by the time the piston uncovers 15 mm of the bore, so the second case is harsher than the engine is expected to be (not calculated).
+
+| Coolant in one barrel | 70 mph | Rev limiter, full throttle |
+|---|---|---|
+| Bore wall above the coolant's temperature | 45 K (73 before) | 72 K (118 before) |
+| Pressure lost in the jacket | 0.43 kPa | 0.66 kPa |
+
+These rest on 40% of the cylinder's heat going to the barrel (assumed). Two other places cost more pressure than the jacket at 70 mph: the gasket's two metering slots, 2.0 kPa, and the barrel's 11 mm inlet, 5.1 kPa.
+
+**Gasket.** Its five round holes, 7.5 mm across, would have hung over the bore wall. Two curved slots as wide as the jacket replace them. `headwater.py` finds that the coolant still reaches the head's outlet and stays out of the bore, the cam chain tunnel, the cam box and the outside.
+
+**Not settled.** A foundry has to confirm that it can cast a 3.5 mm gap. The stress sum takes a plain ring in solid bricks. It leaves out the head's clamp and grip, the stud columns and the chain tunnel.
 
 ## Lighter small parts (issue #167)
 
