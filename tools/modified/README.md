@@ -2,7 +2,7 @@
 
 `modified.py` works out the figures behind the draft specification of the modified original engine: rev limit, piston, valve springs, final drive, flywheel and oil (issues #73 to #77, decision D-15 in [`docs/decisions.md`](../../docs/decisions.md)).
 
-`loads.py` sets three loads on that engine against their limits: the torque through the crank taper with a flywheel weight, the load on the gearbox output bearing with 15/44 sprockets, and the oil temperature with no cooler (issue #178). Its proposals are in decision D-30.
+`loads.py` sets four loads on that engine against their limits: the torque through the crank taper with a flywheel weight, the loads on the gearbox bearings beside the sprocket and at the clutch with 15/44 sprockets, and the oil temperature with no cooler (issue #178). Its proposals are in decision D-30.
 
 Every result is calculated from inputs that are mostly assumed. The original's piston, rod, crank, rotor, springs and crank taper have not been measured. Nothing has been built or tested.
 
@@ -22,6 +22,7 @@ python3 tools/modified/loads.py
 |---|---|
 | `inputs.json` | Choices, documented figures and assumptions, each with its evidence status |
 | `results.md` | Written by the script |
+| `original.py` | Reads the original engine's flywheel, crank shaft, taper and gearbox positions from [`model/original`](../../model/original/README.md) |
 | `loads-inputs.json`, `loads.md` | The limits and assumptions of `loads.py`, and its results |
 | `pressures.npz`, `performance.csv` | Written by `--pressures` |
 

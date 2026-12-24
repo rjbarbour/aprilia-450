@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798088478-64d1. 404 bodies, **39.68 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798088478-64d1. 404 bodies, **39.69 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Part | Low, g | Middle, g | High, g |
 |---|---|---|---|
 | Clutch spring screws, about 6 | 25 | 40 | 60 |
-| Gaskets, O-rings and lip seals | 60 | 100 | 160 |
+| Gaskets, O-rings and lip seals, less the stem seals, spigot rings and starter ring now drawn | 40 | 80 | 140 |
 | Clutch release mechanism, springs and hub nut | 200 | 300 | 450 |
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
 | Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
@@ -34,12 +34,12 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Water pump impeller and seals | 40 | 60 | 90 |
 | Sensors, switches and leads | 80 | 130 | 200 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **575** | **1,210** | **2,150** |
+| **Sum** | **555** | **1,190** | **2,130** |
 
 | Account | kg | Against the claim |
 |---|---|---|
 | As drawn | 39.7 | +7.3 kg, +22% |
-| And with the parts not drawn | 40.9 (40.3 to 41.8) | +8.5 kg (+7.9 to +9.4), +26% |
+| And with the parts not drawn | 40.9 (40.2 to 41.8) | +8.5 kg (+7.8 to +9.4), +26% |
 | The same, less parts the claim may leave out | 39.8 | +7.4 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
