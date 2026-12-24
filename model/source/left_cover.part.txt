@@ -16,6 +16,14 @@ part "Alternator cover" {
   dome = extrude(dome_plan, 36)
   sketch well_plan on yz(face + 40) { well_shape = circle(r: 60) }
   rotor_well = cut(well_plan, depth: 40)
+  // why: three pads carry the stator, and a ring 9 mm long enters its bore to centre it in the rotor. The stator hung in space before
+  // rough: the hole for the stator's wires is not drawn
+  sketch stator_pad_plan on yz(face + 33) { pads = spin(circle(d: 14, center: [27, 0]), count: 3) }
+  stator_pads = extrude(stator_pad_plan, 8)
+  sketch stator_ring_plan on yz(face + 31) { ring = circle(r: 19.9) - circle(r: 17) }
+  stator_ring = extrude(stator_ring_plan, 10)
+  frame stator_face = place(origin: [face + 33, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  stator_taps = hole(stator_face, at: ring(center: [0, 0], d: 54, count: 3), thread: "M5", depth: 9.5, thread_depth: 9)
   pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 12)
   // why: holds the outer end of the second starter idler's pin
   idler_pin_hole = cut(along: [[face - 1, -95.41, -26.40], [face + 5, -95.41, -26.40]], d: 9.05)

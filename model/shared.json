@@ -104,7 +104,7 @@
     {"in": ["valve.part.txt"], "text": "param head_d: length = {in_valve} in"},
     {"in": ["asm.py"], "text": "'valve', head_d={ex_valve}, "},
     {"in": ["throttle_body.part.txt"], "text": "param bore: length = {throttle} in"},
-    {"in": ["inlet_sleeve.part.txt"], "text": "param throttle_bore: length = {throttle} in"},
+    {"in": ["inlet_spacer.part.txt"], "text": "param throttle_bore: length = {throttle} in"},
 
     {"in": ["barrel.part.txt", "head.part.txt"], "text": "tunnel = rect(13, 63, center: [{tunnel_x}, "},
     {"in": ["head_gasket.part.txt"], "text": " - rect(13, 63, center: [{tunnel_x}, "},
