@@ -289,23 +289,43 @@ def pressure_side(speeds, deliver, use):
     drills = lambda flow, viscosity: [pipe_loss(name, lengths[name], flow, viscosity) for name in ("filter_bore", "gallery_bore")]
     total = [sum(u.values()) for u in use]
     relief, bypass, efficiency = get("oil", "relief_opens"), get("oil", "bypass_opens"), get("oil", "pump_efficiency")
-    cold_flow = deliver[0] / efficiency          # thick oil hardly slips back through the pump
-    rows = [[name, f"{flow:.1f}", *(f"{x:.0f}" for x in (drills(flow, v)[0], through(flow, v), drills(flow, v)[1]))]
-            for name, flow, v in ((f"Hot, {speeds[end]:,.0f} rpm", total[end], hot), (f"Near 0 °C, {speeds[0]:,.0f} rpm", cold_flow, freezing))]
-    lines = ["**Between the pump and the bearings.** Pressure lost on the way, in kPa, with the relief valve taking what the bearings do not:", ""]
-    lines += table(["State", "Flow, l/min", "Pump to filter", "New filter element", "Clean gallery"], rows)
-    lost = sum(drills(total[end], hot)) + through(total[end], hot)
+    idle, middle = speeds[0], speeds[1]
+
+    def settle(viscosity, rpm, bypassed):
+        """Oil reaching the bearings, heads and piston jets, l/min, the three losses on the way and the pressure left, kPa, with the relief valve holding its setting at the pump."""
+        def losses(flow):
+            first, last = drills(flow, viscosity)
+            element = through(flow, viscosity)
+            return first, min(element, bypass) if bypassed else element, last
+
+        def taken(left):
+            return sum(demand(left, 1000 * viscosity, True, rpm, hot=viscosity == hot, main_clearance=get("oil", "proposed")).values())
+
+        def halve(low, high, short):
+            for _ in range(40):
+                at = (low + high) / 2
+                low, high = (at, high) if short(at) else (low, at)
+            return low
+
+        left = halve(0.0, relief, lambda x: x + sum(losses(taken(x))) < relief)
+        flow, opens = taken(left), get("oil", "jet_opens")
+        if abs(left - opens) < 0.01:          # the piston jets' valves are part open, and hold their opening pressure
+            left, flow = opens, halve(taken(opens - 0.01), taken(opens + 0.01), lambda q: opens + sum(losses(q)) < relief)
+        return flow, *losses(flow), left
+
+    states = [(f"Hot, {speeds[end]:,.0f} rpm", hot, speeds[end], False), (f"Near 0 °C, {idle:,.0f} rpm", freezing, idle, False),
+              (f"Near 0 °C, {middle:,.0f} rpm", freezing, middle, False), (f"Near 0 °C, {middle:,.0f} rpm, with a bypass", freezing, middle, True)]
+    rows = [[name, f"{q:.2f}", *(f"{x:.0f}" for x in rest)] for name, *state in states for q, *rest in [settle(*state)]]
+    lines = [f"**Between the pump and the bearings.** Pressures in kPa. The relief valve sits before the filter: it holds {relief:.0f} kPa at the pump and spills what the engine does not take. The filter element is new.", ""]
+    lines += table(["State", "Flow to the bearings, heads and piston jets, l/min", "Lost, pump to filter", "Lost in the filter element", "Lost in the clean gallery", "Left for the bearings"], rows)
     hole = lambda flow, pressure: math.sqrt(4 / math.pi * flow / 60000 / coef / math.sqrt(2 * pressure * 1000 / rho) * 1e6)
     low, high = get("oil", "element_usual")
-    lines += [f"With hot oil the bearings get about {relief - lost:.0f} kPa when the relief valve opens at {relief:.0f} kPa, so the {get('oil', 'pressure')[end]} kPa used above can be had.", "",
-              f"**The filter needs a bypass.** The element drawn has about {paper:.0f} cm² of paper. With oil near 0 °C it would need {through(cold_flow, freezing):.0f} kPa to pass the flow at idle, "
-              f"which is more than the relief valve allows, so the bearings would be short of oil on a cold start. A blocked element would do the same with hot oil. "
+    most_hot, cold = settle(*states[0][1:])[-1], [settle(*x[1:])[-1] for x in states[1:]]
+    lines += [f"With hot oil at the rev limit the bearings get about {most_hot:.0f} kPa, so the {get('oil', 'pressure')[end]} kPa used above can be had. "
+              f"With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least {min(cold):.0f} kPa through the {get('oil', 'filter_bore'):g} mm drilling. The piston jets open at {get('oil', 'jet_opens'):g} kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.", "",
+              f"**The filter needs a bypass because it can block.** The element drawn has about {paper:.0f} cm² of paper, and a blocked element would stop the oil to every bearing. A new element does not need the bypass, even with cold oil. "
               f"A valve that opens at {bypass} kPa across the element needs a port of at least {hole(deliver[end], bypass):.1f} mm to pass the pump's whole delivery when hot.", "",
               f"**The filter works hard for its size.** At the rev limit each cm² of paper passes {total[end] / paper:.2f} l/min, against {low} to {high} in usual car filters. A longer element would last longer; this one should be changed at every oil change.", ""]
-    first, last = drills(cold_flow, freezing)
-    wide = first * (get("oil", "filter_bore") / 8) ** 4
-    lines += [f"**The drilling from the pump to the filter is too narrow for cold oil.** With the bypass open, the oil near 0 °C loses about {first + bypass + last:.0f} kPa before it reaches the bearings at idle, against {relief:.0f} kPa at the relief valve. "
-              f"An 8 mm drilling in place of the {get('oil', 'filter_bore'):g} mm one would bring that to {wide + bypass + last:.0f} kPa.", ""]
     spare = deliver[end] - total[end]
     most = deliver[end] / efficiency
     lines += [f"**Relief valve.** At the rev limit it has to spill {spare:.1f} l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, {most:.0f} l/min, which needs a port of at least "
@@ -323,7 +343,9 @@ def pressure_side(speeds, deliver, use):
     lines += [f"**The pump's four rotor sets** at the rev limit. Each scavenge set is taken to sweep {scav} times its oil, because it also draws air.", ""]
     lines += table(["Set", "Oil, l/min", "Where the oil comes from", "Sweep, cm³ a turn", "Rotor width, mm"], [[n, f"{q:.1f}", w, f"{v:.2f}", f"{v / per_mm:.1f}"] for n, q, w, v in sets])
     width = sum(v for *_, v in sets) / per_mm
-    lines += [f"The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots. With five plates of {plate} mm the four sets need {width + 5 * plate:.0f} mm, and the drawn body is {get('oil', 'pump_long')} mm long. A set much narrower than 3 mm is hard to make (recalled), so the narrowest would be made wider.", ""]
+    need, body = width + 5 * plate, get("oil", "pump_body")
+    lines += [f"The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots. With five plates of {plate} mm the four sets need {need:.0f} mm. The drawn pump body is {body:g} mm long without its snout, which is too narrow for these rotors. "
+              + (f"**The body is therefore {need - body:.0f} mm too short.** " if need > body else "") + "A set much narrower than 3 mm is hard to make (recalled), so the narrowest would be made wider, which adds to the length.", ""]
     return lines
 
 
