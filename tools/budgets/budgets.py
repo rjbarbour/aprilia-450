@@ -163,7 +163,7 @@ def heat():
     c70 = cases[2][1]
     gap = (c70["oil"][0] - shed[2], c70["oil"][1] - shed[1], c70["oil"][2] - shed[0])
     oil_cp, oil_rise = get("heat", "oil_heat"), get("heat", "oil_rise")
-    lines += ["Oil account at 70 mph on the standard final drive. No oil cooler is drawn.", ""]
+    lines += ["Oil account at 70 mph on the standard final drive, before the oil cooler. The cooler drawn gives its heat to the air, so it adds nothing to the coolant.", ""]
     lines += table(["Item", "kW"], [["Heat into the oil", spread(c70["oil"])], [f"Shed by the cases, covers and tank to the air, oil {d_oil} K hotter", spread(shed)],
                                     ["**Left over**, to go into the coolant or a cooler", spread(gap)]])
     lines += [f"Oil flow to carry the heat for a rise of {oil_rise} K: {60 * c70['oil'][1] / (oil_cp * oil_rise):.0f} l/min at 70 mph and "
