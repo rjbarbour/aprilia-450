@@ -6,7 +6,7 @@ part "Clutch release piece" {
   // why: the release shaft pushes on its blade, and it pushes the lifter plate through the bearing. The blade stands in the shaft's notch, which keeps this piece from turning and the shaft from coming out
   // Own axes: Z out of the engine from the bearing's outer face, X along the release shaft
   param blade_w: length = 10 in 6..11 "Blade, across the shaft"
-  param end: length = 6.95 in 6..13 "Bearing to the end of the blade"
+  param end: length = 8.95 in 6..13 "Bearing to the end of the blade"
   // why: the blade's end is flat and square to the clutch's axis, so the shaft's round nose pushes it straight in. It stops 1.2 mm short of where the nose stands with the arm at rest, when the plates are new. They can wear by 1 mm before it reaches that place
   sketch flange_plan on xy { flange = circle(d: 25) }
   flange = extrude(flange_plan, 2.5)

@@ -235,6 +235,7 @@ def cylinder(cy):
     for sd, nm in ((1, 'a'), (-1, 'b')):
         s.use('rocker_pin_' + nm, 'rocker_pin', side=sd); s.fix('rocker_pin_%s_in' % nm, 'head.base', 'rocker_pin_%s.base' % nm)
         s.use('cam_cap_' + nm, 'cam_cap', side=sd); s.fix('cam_cap_%s_on' % nm, 'head.base', 'cam_cap_%s.base' % nm)
+        for k in 'ab': s.use('cap_dowel_%s_%s' % (nm, k), 'dowel_pin', d=4); s.fix('cap_dowel_%s_%s_in' % (nm, k), 'cam_cap_%s.dowel_%s' % (nm, k), 'cap_dowel_%s_%s.joint_face' % (nm, k))
         for end in ('front', 'rear'):
             s.use('cap_screw_%s_%s' % (nm, end), 'cam_cap_screw'); s.fix('cap_screw_%s_%s_in' % (nm, end), 'cam_cap_%s.screw_%s' % (nm, end), 'cap_screw_%s_%s.seat' % (nm, end))
     s.use('cover', 'valve_cover'); s.fix('cover_on', 'head.base', 'cover.base')
@@ -399,9 +400,9 @@ k.use('release_bearing_top', 'bearing', bore=12, outer=16, width=10); k.fix('rel
 k.use('release_seal', 'oil_seal', inner=12, outer=19, width=5); k.fix('release_seal_in', 'right_cover.release_seal_seat', 'release_seal.base')
 k.use('left_cover', 'left_cover'); k.fix('left_cover_on', 'world', 'left_cover.joint_face')
 COVERS = json.load(open(paths.GENERATORS / 'cover_screws.json'))     # how many screws and ring dowels each side cover has, written by cases.py
-for side, length in (('right', 30), ('left', 25)):
+for side, length in (('right', 30), ('left', 25)):     # the left cover's screw 3 has 6 mm of metal behind it, then the way for the front cam chain
     for i in range(1, COVERS[side]['screws'] + 1):
-        k.use('%s_screw_%d' % (side, i), 'cover_screw', length=length); k.fix('%s_screw_%d_in' % (side, i), '%s_cover.screw_%d' % (side, i), '%s_screw_%d.seat' % (side, i))
+        k.use('%s_screw_%d' % (side, i), 'cover_screw', length=16 if (side, i) == ('left', 3) else length); k.fix('%s_screw_%d_in' % (side, i), '%s_cover.screw_%d' % (side, i), '%s_screw_%d.seat' % (side, i))
     for i in range(1, COVERS[side]['dowels'] + 1):
         k.use('%s_dowel_%d' % (side, i), 'ring_dowel', outer=9, inner=7, length=10); k.fix('%s_dowel_%d_in' % (side, i), '%s_cover.dowel_%d' % (side, i), '%s_dowel_%d.joint_face' % (side, i))
 k.use('sprocket_guard', 'sprocket_guard'); k.fix('guard_on', 'world', 'sprocket_guard.joint_face')

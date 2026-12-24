@@ -327,6 +327,8 @@ part "Cylinder head" {
   frame cap_joint = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
   cap_taps = hole(cap_joint, at: [[28, -60.5], [28, -16], [-28, -60.5], [-28, -16]], thread: "M6", depth: 20, thread_depth: 17.5)
 
+  cap_dowels = hole(cap_joint, at: [[28, -25], [28, 8], [-28, -25], [-28, 8]], d: 4, depth: 5.2)
+
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame cam_axis = place(origin: [0, cam_y, cam_z], z: [1, 0, 0], x: [0, 1, 0])
   frame top_face = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
