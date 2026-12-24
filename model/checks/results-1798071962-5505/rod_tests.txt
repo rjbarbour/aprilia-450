@@ -1,0 +1,18 @@
+TEST "Cap pull 10,500 rpm" (cap_pull_10500.test.txt)
+  FAIL against a target of 1.5. Safety factor 1.43 in "Titanium 6Al-4V", which yields at 161.6 MPa with allowances for ["repeated every revolution","rod and cap flex as one ring"].
+  If a FAIL is yours to fix, first save the design with the test and its result, so that the person sees the weak spot. Skip that for a trial on a copy, a test that you set up wrong, or if you aren't allowed to save.
+TEST "Cap pull 9,000 rpm" (cap_pull_9000.test.txt)
+  PASS against a target of 1.5. Safety factor 1.95 in "Titanium 6Al-4V", which yields at 161.6 MPa with allowances for ["repeated every revolution","rod and cap flex as one ring"].
+TEST "Rod firing load" (rod_firing.test.txt)
+  PASS against a target of 1.5. Safety factor 1.59, Buckling factor 8.4 in "Titanium 6Al-4V", which yields at 415 MPa with allowances for ["repeated, compression"].
+TEST "Rod pull 10,500 rpm" (rod_pull_10500.test.txt)
+  FAIL against a target of 1.5. Safety factor 1.36 in "Titanium 6Al-4V", which yields at 273.9 MPa with allowances for ["repeated every revolution"].
+  If a FAIL is yours to fix, first save the design with the test and its result, so that the person sees the weak spot. Skip that for a trial on a copy, a test that you set up wrong, or if you aren't allowed to save.
+TEST "Rod pull 9,000 rpm" (rod_pull_9000.test.txt)
+  PASS against a target of 1.5. Safety factor 1.86 in "Titanium 6Al-4V", which yields at 273.9 MPa with allowances for ["repeated every revolution"].
+RESULT ["cap_pull_10500.test"] FAIL, at a factor of 1.43 against 1.5. Its tab says Too weak. Read its limits, under TEST.
+RESULT ["cap_pull_9000.test"] PASS, at a factor of 1.95 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.
+RESULT ["rod_firing.test"] PASS, at a factor of 1.59 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.
+RESULT ["rod_pull_10500.test"] FAIL, at a factor of 1.36 against 1.5. Its tab says Too weak. Read its limits, under TEST.
+RESULT ["rod_pull_9000.test"] PASS, at a factor of 1.86 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.
+WARNING ["cap_pull_10500.test","rod_pull_10500.test"] If a FAIL is yours to fix, first save the design with the test and its result, so that the person sees the weak spot. Skip that for a trial on a copy, a test that you set up wrong, or if you aren't allowed 

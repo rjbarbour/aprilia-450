@@ -3,9 +3,15 @@ part "Oil pump, feed and scavenge" {
   material "Aluminium and steel" (density: 0.004 g/mm3)
   color "#8f6f3a"
   bought
-  designation "Twin gerotor pump: feed and scavenge rotors on one shaft"
+  designation "Gerotor pump with four rotor sets on one shaft: feed, crank scavenge and one scavenge set for each side chest"
   // why: dry sump kept; the pump sits in the right case wall and is driven from the clutch gear
-  sketch body on yz(-60) { b = circle(d: 46) }
-  housing = extrude(body, 20)
+  // why: the two side chests had no way out for the oil that falls into them. A set of rotors for each draws it out: one through a snout that reaches down to the floor of the clutch chest, the other through a drilling from the floor of the alternator chest. Joining the chests to the crank chamber instead would let gas past the crankcase breather valve
+  // rough: the rotors are not drawn, and the widths of the four sets are not worked out; a pump like this may have to be made. The strainers over the two pickups are not drawn
+  sketch body on yz(-66) { b = circle(d: 46) }
+  housing = extrude(body, 26)
+  sketch snout_plan on yz(-74) { snout_shape = circle(d: 24) + slot(from: [0, 0], to: [0, -21], width: 16) }
+  snout = extrude(snout_plan, 8)
+  pickup = cut(along: [[-69.8, 0, -30], [-69.8, 0, -8.5]], d: 6)
+  shaft_bore = cut(along: [[-75, 0, 0], [-59.9, 0, 0]], d: 10.1)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

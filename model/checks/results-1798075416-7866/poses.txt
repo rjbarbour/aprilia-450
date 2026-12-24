@@ -1,0 +1,17 @@
+Overlapping bodies with the crank turned, from the build tool's quick mesh check on a copy with the same shapes. None at any angle.
+== 90
+223 bodies, 36.728 kg
+== 180
+223 bodies, 36.728 kg
+== 270
+223 bodies, 36.728 kg
+== 360
+223 bodies, 36.728 kg
+== 450
+223 bodies, 36.728 kg
+== 540
+223 bodies, 36.728 kg
+== 630
+223 bodies, 36.728 kg
+== 60
+223 bodies, 36.728 kg

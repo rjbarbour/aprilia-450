@@ -1,0 +1,3 @@
+Least gaps from the new lug metal to the barrels, measured on the built meshes (the 3D Builds command, --gap), good to 0.23 mm.
+left   4.7 mm at (75.3, -20.8, 143.1), at the foot of the rib
+right  2.4 mm at (-72.9, -37.8, 138.2), at the front corner of the foot

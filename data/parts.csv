@@ -2,9 +2,8 @@ id,option,name,group,action,source,maker_number,supplier,price,currency,checked,
 crankcase,modified,"Crankcase, pair",Cases,keep,xv,CM155401,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i,,,1,documented,"The Enduro 450 number in the 2009-2011 RXV catalogue. CM155402 is Motard 450. Two dealers price the Enduro 550 pair, AP9150239 (read 2026-12-23): EUR 1399.29 with 3-6 days at oemmotorparts.com, and USD 1653.80 at motorcyclespareparts.eu. Stock is not confirmed, and whether 450 parts fit those cases is not known"
 gasket-kit,modified,Engine gasket kit,Cases,renew,off-the-shelf,Athena P400010850027,brixiamoto.com,240.00,EUR,2026-12-23,shipped within 5 days,https://www.brixiamoto.com/en/athena-complete-engine-gasket-kit-p400010850027-294735.html,,,1,assumed,"Listed for the RXV 450. Contents not itemised, so it may repeat the head and cover gaskets listed below. No oil seals. P400010850028 is the 550 kit"
 seal-kit,modified,Engine oil seal kit,Cases,renew,off-the-shelf,Athena P400010400027,brixiamoto.com,130.30,EUR,2026-12-23,shipped within 5 days,https://www.brixiamoto.com/en/athena-engine-oil-seal-kit-p400010400027-278304.html,,,1,assumed,"Listed for the RXV 450. Contents not itemised, so whether it includes the pump seals is not known"
-case-sealant,modified,Crankcase joint sealant,Cases,renew,off-the-shelf,Loctite 5188,,,,,,,,,1,assumed,"Draft choice, decision D-18. Used only if the cases are split. No supplier or price read"
 main-shell,modified,Main bearing half-shells,Cases,keep,xv,,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i,,,4,documented,"Selected by class mark: AP9150457 yellow, AP9150456 blue, AP9150324 green. A second dealer, oemmotorparts.com, prices the blue one at EUR 54.45, with no stock shown; motorcyclespareparts.eu lists all three as no longer available (read 2026-12-23). Custom if worn. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12"
-crank,modified,Crankshaft,Crank train,keep,xv,8910375,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,1,assumed,"Measure before anything else. The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550"
+crank,modified,Crankshaft,Crank train,keep,xv,8910375,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,1,assumed,"The owner's crank was sprayed with new metal and reground to size in a rebuild (recalled by the owner, decision D-18). The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550"
 rod,modified,Connecting rod,Crank train,keep,xv,855530,aprilia-parts.nl,480.70,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,2,documented,"Renew if out of limits. Length estimated for the 450 and documented for the 550: docs/reference/donor-parts.md, section 1"
 rod-bolt,modified,Rod bolt,Crank train,renew,off-the-shelf,,,,,,,,,,4,documented,"Genuine AP9150127 is no longer available at aprilia-parts.nl (read 2026-12-23). Match a bought bolt to the rod. Thread: reference data section 4. Owners report cutting down Volkswagen bolts, with no strength check (reference data section 12). Tightening: decision D-18"
 rod-shell,modified,Big-end half-shells,Crank train,renew,xv,,aprilia-parts.nl,,,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,4,documented,"Selected by class mark: AP9150323 green EUR 36.86, AP9150455 yellow EUR 26.31, AP9150454 blue no longer available. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12"
@@ -26,7 +25,7 @@ valve-spring,modified,"Valve spring, wound for a lower rev limit",Valve gear,rep
 spring-seat,modified,Lower spring seat,Valve gear,keep,xv,AP9150028,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,8,documented,
 retainer,modified,Upper spring retainer,Valve gear,keep,xv,891170,aprilia-parts.nl,24.27,EUR,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,8,documented,
 collet,modified,"Valve collet, half",Valve gear,keep,xv,AP9150106,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,16,documented,
-bucket,modified,"Inlet bucket, DLC-coated",Valve gear,renew,xv,855632,aprilia-parts.nl,69.41,EUR,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,4,documented,"Draft choice, decision D-18. 855632 replaces AP9150107; whether it is the DLC-coated part was not confirmed, so ask before ordering. If not, have new ones coated"
+bucket,modified,"Inlet bucket, DLC-coated",Valve gear,renew,xv,855632,aprilia-parts.nl,69.41,EUR,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves,,,4,documented,"Draft choice, decision D-18: only if the rebuild did not fit coated ones. 855632 replaces AP9150107; whether it is the DLC-coated part was not confirmed, so ask before ordering. If not, have new ones coated"
 camshaft-front,modified,Front camshaft,Valve gear,keep,xv,8510025,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system,,,1,documented,The page marks this number 450 Enduro and 550 Motard. 8510005 is offered instead at EUR 587.26; its cam timing was not read
 camshaft-rear,modified,Rear camshaft,Valve gear,keep,xv,8510035,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/rear-cylinder-timing-system,,,1,documented,The page marks this number 450 Enduro. 8510015 (550 Motard) is offered at EUR 524.79
 rocker,modified,Exhaust rocker,Valve gear,keep,xv,AP9150096,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system,,,2,documented,One per head
@@ -89,21 +88,37 @@ camshaft,custom,Camshaft,Valve gear,,custom,,,,,,,,camshaft.part,,,,
 rocker,custom,Exhaust rocker,Valve gear,,custom,,,,,,,,rocker.part,,,,
 rocker-pin,custom,Rocker pin,Valve gear,,custom,,,,,,,,rocker_pin.part,,,,
 cam-cap,custom,Cam cap and rocker post,Valve gear,,custom,,,,,,,,cam_cap.part,,,,
+decompressor-shaft,custom,Decompressor shaft,Valve gear,,custom,,,,,,,,decomp_shaft.part,,,,
+decompressor-lift-pin,custom,Decompressor lift pin,Valve gear,,custom,,,,,,,,decomp_lift_pin.part,,,,
+decompressor-weight,custom,Decompressor weight,Valve gear,,custom,,,,,,,,decomp_weight.part,,,,"Release speed calculated in model/checks/decompressor.py, not tested"
+decompressor-pin,custom,Decompressor pivot and stop pin,Valve gear,,custom,,,,,,,,decomp_pin.part,,,,
+decompressor-spring,custom,Decompressor spring,Valve gear,,off-the-shelf,,,,,,,,decomp_spring.part,,,,Or wound to order. The preload is a draft value
 timing-gear-crank,custom,Timing gear on the crank,Timing drive,,custom,,,,,,,,timing_gear.part,,,,Could be dropped if the original gear train is confirmed as starting at the primary pinion
 lay-gear,custom,Lay gear,Timing drive,,custom,,,,,,,,lay_gear.part,,,,
 lay-shaft,custom,Timing lay shaft,Timing drive,,custom,,,,,,,,lay_shaft.part,,,,
 lay-sprocket,custom,Lay shaft left sprocket and pump drive gear,Timing drive,,custom,,,,,,,,lay_sprocket_left.part,,,,
 cam-sprocket,custom,Cam sprocket,Timing drive,,custom,,,,,,,,cam_sprocket.part,,,,
 cam-chain,custom,Cam chain,Timing drive,,off-the-shelf,,,,,,,,cam_chain.part,,,,"Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5"
+chain-guide,custom,Cam chain guide,Timing drive,,custom,,,,,,,,chain_guide.part,,,,One on each chain's tight run. A trimmed guide from another engine might serve; none has been checked
+chain-blade,custom,Cam chain tensioner blade,Timing drive,,custom,,,,,,,,chain_blade.part,,,,One on each chain's slack run. A blade from another engine might serve; none has been checked
+chain-screw,custom,Shoulder screw for the chain guide and blade,Timing drive,,off-the-shelf,,,,,,,,chain_screw.part,,,,
+chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,chain_tensioner.part,,,,"Needs 16.9 mm of reach at the front and 18.7 mm at the rear with a new chain, and 12.7 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen"
+tensioner-plunger-front,custom,"Tensioner plunger, front",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=16.92,,,Part of the tensioner. Drawn on its own so that it can stand at two lengths
+tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=18.74,,,As the front
+tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensioner_screw.part,,,,
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
 lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,,,,
-oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.part,,,,Bought rotors in a custom housing
+oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.part,,,,"Bought rotors in a custom housing. Four rotor sets: feed, crank scavenge and one for each side chest. No source has been looked for, and the widths are not worked out"
 oil-pump-gear,custom,Oil pump drive gear and shaft,Lubrication and cooling,,custom,,,,,,,,oil_pump_gear.part,,,,
 oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,filter_element.part,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
 relief-valve,custom,Oil pressure relief valve,Lubrication and cooling,,off-the-shelf,,,,,,,,relief_valve.part,,,,
 oil-union,custom,Oil hose union,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_spigot.part,,,,
+breather-valve,custom,Crankcase breather reed valve,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_valve.part,,,,"One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out"
+breather-valve-screw,custom,Crankcase breather reed valve screw,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_screw.part,,,,
+head-oil-jet,custom,Oil jet to the cylinder head,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_jet.part,,,,"M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen"
+head-oil-ring,custom,"O-ring, head oil riser",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_ring.part,,,,
 oil-plug,custom,Oilway plug,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_plug_flush.part,,,,
 water-pump,custom,Water pump housing,Lubrication and cooling,,custom,,,,,,,,water_pump.part,,,,
 water-pump-shaft,custom,Water pump gear and shaft,Lubrication and cooling,,custom,,,,,,,,water_pump_shaft.part,,,,
@@ -118,7 +133,8 @@ gearbox-gear,custom,Gearbox output gear,"Clutch, gearbox and final drive",,xv,,,
 selector,custom,Selector drum and shaft,"Clutch, gearbox and final drive",,xv,,,,,,,,shift_drum.part,,,,Carried over for a prototype. A product would need its own gearbox
 gearbox-bearing-25,custom,"Gearbox bearing, 25 mm bore","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=25,,,
 gearbox-bearing-17,custom,"Gearbox bearing, 17 mm bore","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=17,,,
-output-seal,custom,Output shaft oil seal,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,,,,
+output-seal,custom,"Oil seal, 25 x 40 x 7","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=25,,,One on the output shaft and one on the input shaft
+selector-seal,custom,"Selector shaft oil seal, 15 x 21 x 3","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=15,,,The size of the original's AP9150393 (documented)
 bearing-plate,custom,Output bearing retaining plate,"Clutch, gearbox and final drive",,custom,,,,,,,,bearing_plate.part,,,,
 plate-screw,custom,Retaining plate screw,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,plate_screw.part,,,,
 front-sprocket,custom,Front sprocket,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,output_sprocket.part,,,,
@@ -134,13 +150,20 @@ starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,
 starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
 starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_a.part,,,,Complete starter drive from one engine
 starter-idler-b,custom,Starter idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_b.part,,,,Complete starter drive from one engine
+sprag-cage,custom,One-way clutch sprag cage,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_cage.part,,,,"Track sizes recalled, not checked against a maker's table. Its torque rating has to be read there"
+sprag-ring,custom,One-way clutch ring,"Fuel, ignition and electrical",,custom,,,,,,,,sprag_ring.part,,,,From the donor if a complete starter drive is used
+sprag-screw,custom,One-way clutch screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_screw.part,,,,
+starter-gear-needles,custom,Needle cage for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,needle_cage.part,,,,
+starter-gear-washer,custom,Thrust washer for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,thrust_washer.part,,,,
+rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,rotor_nut.part,,,,The original's thread and size (documented)
+starter-idler-pin-a,custom,Starter double idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=16,,,
+starter-idler-pin-b,custom,Starter idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=5.5,,,
+starter-idler-clip,custom,Starter idler circlip,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,idler_clip.part,,,,
 cover-screws,custom,"Cover, cam cap and clutch spring screws",Cases,,off-the-shelf,,,,,,,,,,,,
 seal-set,custom,"Gaskets, O-rings and seals",Cases,,off-the-shelf,,,,,,,,,,,,"Includes the barrel spigot O-rings, the oil pump housing seal, the filter cap and the two gallery joints"
 mount-bolt,custom,Engine mount bolts with nuts,Cases,,xv,,,,,,,,,,2,documented,"Reuse the bike's. Sizes in the reference data, section 6"
 valve-guide,custom,Valve guide,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One per valve
 valve-seat,custom,Valve seat,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One per valve
-chain-guide,custom,Cam chain guides,Timing drive,,global-bin,,,,,,,,,,2,assumed,"Sets, one per chain"
-chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,,,2,assumed,One per chain
 selector-forks,custom,"Selector forks, shafts and detent","Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over"
 clutch-spring,custom,Clutch spring,"Clutch, gearbox and final drive",,global-bin,,,,,,,,,,6,assumed,The number follows the clutch chosen
 clutch-release,custom,Clutch release mechanism and hub nut,"Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over. Would change with a clutch from another engine"

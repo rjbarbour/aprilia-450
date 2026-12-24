@@ -1,0 +1,11 @@
+partdown 2
+part "Decompressor spring" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#5d6ea8"
+  bought
+  designation "Torsion spring, 0.5 mm wire, 6 mm mean diameter, 5 turns"
+  // why: 3.5 Nmm holds the weight in against gravity at rest (2.5 Nmm, calculated) and lets it go before idling speed
+  // rough: the legs that hook on the flange and the weight are not drawn
+  spring = tube(along: helix(d: 6, pitch: 0.53, turns: 4.6, about: place(origin: [-40.95, 0, 0], z: [1, 0, 0], x: [0, 1, 0])), d: 0.5)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

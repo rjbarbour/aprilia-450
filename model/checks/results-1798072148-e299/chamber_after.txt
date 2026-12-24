@@ -1,0 +1,8 @@
+front cylinder, spin 409.9, grid 0.50 mm: gas space 20.83 cc
+filled area by height (mm2): 147:1 149:1 151:2 153:2 155:180 157:2432 159:3134 161:2579 163:1718 165:556 167:30 169:0 171:0 173:0 175:0 177:0 179:0 181:0
+touches box side: False top: False bottom: True
+rear cylinder, spin 692.9, grid 0.50 mm: gas space 20.84 cc
+filled area by height (mm2): 147:1 149:1 151:2 153:2 155:180 157:2433 159:3134 161:2579 163:1718 165:556 167:29 169:0 171:0 173:0 175:0 177:0 179:0 181:0
+touches box side: False top: False bottom: True
+
+Swept volume of one cylinder 224.55 cc (calculated), so the compression ratio is 11.78:1 front and rear; with the grid's 0.3 cc either way, 11.63 to 11.94:1.

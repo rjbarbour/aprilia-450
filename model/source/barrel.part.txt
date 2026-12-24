@@ -5,6 +5,7 @@ part "Cylinder barrel" {
   made by cast then heat_treat then machine then coat as "Low-pressure die casting"
   or made by machine, material "6061-T6"
 
+  param hand: count = 1 in -1..1 "1 front, -1 rear: which side of the chain tunnel the guide and blade are drilled for"
   param bore: length = 76 in 74..82 "Bore"
   param height: length = 41 in 35..50 "Height above the case deck"
   param spigot: length = 46 in 30..50 "Spigot depth into the case"
@@ -16,7 +17,7 @@ part "Cylinder barrel" {
 
   // why: a separate barrel on a low case deck, so the piston and pin go on in the open and the barrel then slides over the rings
   sketch plan on xy {
-    outline = circle(r: outer_r) + repeat(circle(r: 9.5), at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]]) + rect(37.3, 64, center: [62.65, -47], corner: 4)
+    outline = circle(r: outer_r) + repeat(circle(r: 9.5), at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]]) + rect(37.3, 69, center: [62.65, -44.5], corner: 4)
   }
   body = extrude(plan, height)
   sketch spigot_plan on xy { ring = circle(d: bore + 10) }
@@ -27,13 +28,39 @@ part "Cylinder barrel" {
   sketch jacket_plan on xy(height) { jacket = circle(r: jacket_r) - circle(r: wall_r) }
   jacket = cut(jacket_plan, depth: height - 8)
   // Cam chain tunnel on the +X side, toward the valley
-  sketch tunnel_plan on xy(height) { tunnel = rect(13, 57, center: [71.8, -46.5], corner: 2) }
+  // why: the same opening as in the head above. It was 6 mm narrower on the bore side, which left no room for a guide or a tensioner blade
+  sketch tunnel_plan on xy(height) { tunnel = rect(13, 63, center: [71.8, -44.5], corner: 2) }
   tunnel = cut(tunnel_plan)
   frame deck = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
   studs = hole(deck, at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]], d: 10.5)
+  // Screws for the chain guide and the pivot of the tensioner blade. Both cylinders use one casting; each is drilled on the sides its chain needs, because the slack run is on the exhaust side at the front and on the valley side at the rear
+  // The lines from here to the end of this block are written by model/generators/chainpath.py
+  let blade_pivot_y = -46.847 + 21.303 * hand
+  let blade_pivot_z = 8.093 - 0.742 * hand
+  let guide_screw_a_y = -46.794 - 21.787 * hand
+  let guide_screw_a_z = 9.592 + 0.759 * hand
+  let guide_screw_b_y = -45.959 - 21.197 * hand
+  let guide_screw_b_z = 33.577 + 0.739 * hand
+  // End of the block written by chainpath.py
+  blade_pivot_pass = cut(along: [[82, blade_pivot_y, blade_pivot_z], [65, blade_pivot_y, blade_pivot_z]], d: 8.05)
+  guide_pass_a = cut(along: [[82, guide_screw_a_y, guide_screw_a_z], [65, guide_screw_a_y, guide_screw_a_z]], d: 8.05)
+  guide_pass_b = cut(along: [[82, guide_screw_b_y, guide_screw_b_z], [65, guide_screw_b_y, guide_screw_b_z]], d: 8.05)
+  frame blade_pivot = place(origin: [81.3, blade_pivot_y, blade_pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame guide_screw_a = place(origin: [81.3, guide_screw_a_y, guide_screw_a_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame guide_screw_b = place(origin: [81.3, guide_screw_b_y, guide_screw_b_z], z: [1, 0, 0], x: [0, 1, 0])
+  blade_pivot_tap = hole(blade_pivot, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
+  guide_tap_a = hole(guide_screw_a, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
+  guide_tap_b = hole(guide_screw_b, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
   // Coolant inlet from the pump, in the valley
   inlet_spigot = tube(along: [[-22, -44, 17], [-22, -70, 17]], d: 16)
   inlet_bore = cut(along: [[-22, -40, 17], [-22, -71, 17]], d: 11)
+
+  // why: oil for the head rises through the barrel outside its water jacket. An O-ring in a recess in the lower face seals it at the case; the head gasket seals it at the top
+  let oil_x = 52
+  let oil_y = -32
+  oil_riser = cut(along: [[oil_x, oil_y, -1], [oil_x, oil_y, height + 1]], d: 4)
+  oil_ring_recess = cut(along: [[oil_x, oil_y, -1], [oil_x, oil_y, 1.1]], d: 7.4)
+  frame oil_ring_seat = place(origin: [oil_x, oil_y, 0], z: [0, 0, 1], x: [1, 0, 0])
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame top = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])

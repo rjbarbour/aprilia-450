@@ -1,0 +1,23 @@
+partdown 2
+part "Cam chain tensioner" {
+  material "6061-T6"
+  color "#aeb2b7"
+  bought
+  designation "Cam chain tensioner, spring and one-way catch, two M6 screws 30 apart, 14 mm spigot"
+  // why: as the original's: a flange with two screws, a plunger that can only move out, and a spring behind a plug that goes in last. The plug lets the spring be fitted after the tensioner, so the plunger can be set by hand
+  // rough: the outside shape only. The catch and the spring's rate are the maker's; a donor with this reach and travel is still to be found
+  sketch flange_plan on xy { flange = slot(from: [0, -15], to: [0, 15], width: 13, end_width: 13) + circle(d: 21) }
+  flange = extrude(flange_plan, 6)
+  sketch barrel_plan on xy(6) { b = circle(d: 18) }
+  barrel_body = extrude(barrel_plan, 12)
+  sketch spigot_plan on xy { s = circle(d: 14) }
+  spigot = extrude(spigot_plan, 9.5, down: true)
+  sketch plug_plan on xy(18) { hexagon = ngon(6, across: 14) }
+  plug = extrude(plug_plan, 5)
+  bore = cut(along: [[0, 0, -10], [0, 0, 15]], d: 9.05)
+  frame top = place(origin: [0, 0, 6], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(top, at: [[0, 15], [0, -15]], d: 6.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [0, 15, 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [0, -15, 6], z: [0, 0, 1], x: [1, 0, 0])
+}

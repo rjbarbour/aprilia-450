@@ -1,18 +1,19 @@
 # Cam lobes. Rewrites the two lobe outlines in camshaft.part.txt:
 #   inlet: from the lift curve in the repository, tools/cam/candidate-lift.csv (cam angle from the nose, lift on a flat bucket);
 #   exhaust: from a valve lift curve of the same construction (tools/cam/cam_lift.py), carried through the rocker to its round pad.
-# Also writes gen/camlobes.json (the curves and figures, for gen/camcheck.py) and prints the figures.
-# Run:  python3 gen/camlobes.py        then a plain build
-import sys, re, json, math, numpy as np
-sys.path.insert(0, '/home/claude/gen'); sys.path.insert(0, '/home/claude/aprilia-450/tools/cam')
+# Also writes model/generators/camlobes.json (the curves and figures, for model/checks/camcheck.py) and prints the figures.
+# Run:  python3 model/generators/camlobes.py        then a plain build
+import pathlib, sys, re, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+sys.path.insert(0, str(paths.REPO / 'tools/cam'))
 import camgeom as G, cam_lift as CL
-CSV = '/home/claude/aprilia-450/tools/cam/candidate-lift.csv'
+CSV = paths.REPO / 'tools/cam/candidate-lift.csv'
 deg = math.pi / 180
 path = G.P + 'camshaft.part.txt'; src = open(path).read()
 H = G.head_geom(); R = G.rocker_geom(); bucket_r = float(re.search(r'polygon\(\[\[0, top\], \[([\d.]+), top\]', G.read('bucket')).group(1))
 
 # ---- inlet: the candidate curve, as given
-v = json.load(open('/home/claude/aprilia-450/tools/cam/inputs.json'))      # the cam tool's inputs: the base circle, and the shares and ramp velocity of the inlet candidate
+v = json.load(open(paths.REPO / 'tools/cam/inputs.json'))      # the cam tool's inputs: the base circle, and the shares and ramp velocity of the inlet candidate
 val = lambda k: v[k]['value']
 d = np.loadtxt(CSV, delimiter=',', skiprows=1); th_i = d[:, 0] * deg; s_i = d[:, 1]; RB = val('base_radius_mm')     # base circle radius, defined once in tools/cam/inputs.json
 ds_i = np.gradient(s_i, th_i); dds_i = np.gradient(ds_i, th_i)
@@ -24,7 +25,7 @@ fig_in = dict(lift=float(s_i.max()), ramp_off_base_deg=float((th_i[a1] - th_i[a0
               contact_travel=float(np.abs(ds_i).max()), bucket_radius=bucket_r, least_radius=float((RB + s_i + dds_i)[a0 + 4:a1 - 3].min()), base_radius=RB)
 
 # ---- exhaust: valve lift curve (all assumed unless marked), then the rocker
-EX_LIFT = 6.7          # mm at the valve. Assumed: the three-arc lobe gave 6.67 mm through the rocker (calculated, gen/camcheck.py), kept so that the piston pockets still suit it
+EX_LIFT = 6.7          # mm at the valve. Assumed: the three-arc lobe gave 6.67 mm through the rocker (calculated, model/checks/camcheck.py), kept so that the piston pockets still suit it
 EX_PERIOD = 115.0      # cam degrees at 1 mm valve lift. Calculated from a documented figure: RXV exhaust opens 31 before BDC, closes 19 after TDC, 230 crank degrees (docs/reference/engine-reference-data.md section 2); applying it at 1 mm lift is assumed
 EX_RAMP_HOLD = 20.0    # cam degrees at ramp velocity. Assumed: with the 10 degree blend this gives a ramp 0.30 mm high at the valve, above the documented exhaust clearance of 0.17 to 0.22 mm
 EX_SHARES = (0.25, 0.15, 0.35)   # shares of the main half-period in which the opening acceleration builds, holds and falls. Assumed: the inlet's shares (0.12, 0.04, 0.16)
@@ -66,7 +67,7 @@ i0 = src.index('  // why: three-arc lobes') if '  // why: three-arc lobes' in sr
 i1 = src.index('  let exhaust_shape = '); i1 = src.index('\n', i1) + 1
 open(path, 'w').write(src[:i0] + new + src[i1:])
 json.dump(dict(inlet=dict(theta_deg=(th_i / deg).tolist(), lift_curve=s_i.tolist(), outline=G.flat_profile(th_i, s_i, ds_i, RB).tolist(), **fig_in),
-               exhaust=dict(alpha_deg=(al / deg).tolist(), valve_lift_curve=Lv.tolist(), outline=prof.tolist(), **fig_ex)), open('/home/claude/gen/camlobes.json', 'w'))
+               exhaust=dict(alpha_deg=(al / deg).tolist(), valve_lift_curve=Lv.tolist(), outline=prof.tolist(), **fig_ex)), open(paths.GENERATORS / 'camlobes.json', 'w'))
 print('INLET lobe, from tools/cam/candidate-lift.csv'); [print('  %-28s %s' % (k, ('%.3f' % x) if isinstance(x, float) else x)) for k, x in fig_in.items()]
 print('EXHAUST lobe, for the rocker pad'); [print('  %-28s %s' % (k, ('%.3f' % x) if isinstance(x, float) else x)) for k, x in fig_ex.items()]
 print('outline points: inlet %d, exhaust %d' % (len(inlet), len(exhaust)))

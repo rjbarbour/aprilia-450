@@ -2,15 +2,16 @@
 # At each station a flat grid of points, square to the flow, is probed against the head's metal. The open cells joined to the
 # port's centre line are counted. The two valve stems (5 mm, taken as 5.1 mm with their clearance) are counted as metal, so the
 # figures are the area left round a stem where one crosses the port. The valve guides and seat inserts are not drawn.
-# Run after a plain build:  python3 gen/portarea.py old|new [project folder]
+# Run after a plain build:  python3 model/checks/portarea.py old|new [project folder]
 #   old: centre lines read from the spline points in head.part.txt (the head before the forks were blended)
-#   new: centre lines read from gen/ports.json, which gen/ports.py writes
-import sys, re, json, math, subprocess, numpy as np
-sys.path.insert(0, '/home/claude/gen'); import dims
+#   new: centre lines read from model/generators/ports.json, which model/generators/ports.py writes
+import pathlib, sys, re, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+import dims
 from scipy import ndimage
 from scipy.interpolate import CubicSpline
 mode = sys.argv[1]
-root = sys.argv[2] if len(sys.argv) > 2 else '/home/claude/cad-54f0/project'
+root = sys.argv[2] if len(sys.argv) > 2 else str(paths.PROJECT)
 STEP, HALF = 0.25, 30.0
 src = open(root + '/head.part.txt').read()
 def par(name): return float(re.search(r'param %s: \w+ = ([\d.]+)' % name, src).group(1))
@@ -31,13 +32,13 @@ def ports():
     if mode == 'old':
         def sp(name):
             m = re.search(r'%s = cut\(along: spline\(\[(.*?)\]\), d: ([\d.]+)\)' % name, src); txt = m.group(1)
-            txt = txt.replace('in_x', '16.5').replace('ex_x', '14.5').replace('in_y', '-15.5').replace('ex_y', '15.5').replace('seat_z', '5.4').replace('su', repr(su)).replace('cu', repr(cu))
+            txt = re.sub(r'\b(in_x|ex_x|in_y|ex_y|seat_z)\b', lambda k: repr(let(k[1])), txt).replace('su', repr(su)).replace('cu', repr(cu))
             return dense(eval('[' + txt + ']'))
         def bore(name):
             m = re.search(r'%s = cut\(along: \[\[(.*?)\], \[(.*?)\]\]' % name, src); return [np.array(eval('[' + g + ']'), float) for g in m.groups()]
         return {'inlet': dict(a=sp('in_port_a'), b=sp('in_port_b'), fork=None, bore=bore('in_bore'), face=np.array([0, -92, 64.75])),
                 'exhaust': dict(a=sp('ex_port_a'), b=sp('ex_port_b'), fork=None, bore=bore('ex_bore'), face=np.array([15.5, 61.3, 19.75]))}
-    J = json.load(open('/home/claude/gen/ports.json')); out = {}
+    J = json.load(open(paths.GENERATORS / 'ports.json')); out = {}
     for k in ('inlet', 'exhaust'):
         out[k] = dict(a=np.array(J[k]['a']), b=np.array(J[k]['b']), fork=np.array(J[k]['fork']),
                       bore=[np.array(J[k]['bore'][0]), np.array(J[k]['bore'][1])], face=np.array(J[k]['face']))
@@ -69,10 +70,10 @@ frames = []
 for (_, _, _, o, n, _) in stations:
     e1 = unit(np.cross(n, [0, 0, 1]) if abs(n[2]) < 0.95 else np.cross(n, [1, 0, 0])); e2 = np.cross(n, e1); frames.append((e1, e2))
     allp.append(o + G1[..., None] * e1 + G2[..., None] * e2)
-pts = np.concatenate([p.reshape(-1, 3) for p in allp]); f = '/tmp/portarea.txt'; cols = []
+pts = np.concatenate([p.reshape(-1, 3) for p in allp]); f = paths.scratch('portarea.txt'); cols = []
 for c0 in range(0, len(pts), 240000):      # in batches: one large probe file ran the session out of memory
     np.savetxt(f, pts[c0:c0 + 240000], fmt='%.4f')
-    res = np.loadtxt(dims.probe([root, '--only', 'head.part', '--probe', f], f)); cols.append(res[:, 0])     # stops if the probe fails
+    res = np.loadtxt(paths.probe(f, root, '--only', 'head.part')); cols.append(res[:, 0])     # stops if the probe fails
 dcol = np.concatenate(cols)
 N = len(g); k = 0
 print('Port flow areas, head %s the fork change. Grid %.2f mm; each figure is good to about 1%%. Stems counted as metal.' % ('BEFORE' if mode == 'old' else 'AFTER', STEP))

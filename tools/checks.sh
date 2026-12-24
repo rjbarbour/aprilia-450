@@ -24,21 +24,27 @@ mkdir "$work/before" "$work/after"
 snapshot "$work/before"
 
 run python3 -m unittest discover -s tools -p 'test_compare_results.py'
-run python3 -m unittest discover -s tools/camlobe/tests
 run python3 -m unittest discover -s tools/bom
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
 run python3 -m unittest discover -s model/checks
+run python3 -m unittest discover -s model/generators
+run python3 -m unittest discover -s tools/viewer
 run python3 tools/interface/check_interface.py
+run python3 model/generators/shared.py --check
 run python3 tools/bom/bom.py --check
 run python3 tools/requirements/matrix.py --check
 
 # In this order: each tool reads what the ones before it write.
 run python3 tools/cam/cam_lift.py
-run python3 tools/cam/inlet_proposal.py
 run python3 tools/cylinder/cylinder.py
+run python3 tools/cylinder/lobe_centres.py
+run python3 tools/valvetrain/valve_springs.py
 run python3 tools/cranktrain/bearing_loads.py
+run python3 tools/cranktrain/twist.py
 run python3 tools/modified/modified.py --pressures
+run python3 tools/duty/duty.py
+run python3 tools/loadcases/loadcases.py
 run python3 tools/budgets/budgets.py
 
 echo

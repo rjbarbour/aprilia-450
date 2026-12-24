@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Whole-engine budgets for the custom engine: mass, heat, fuel, electrical charge and chain pull (issue #60).
+"""Whole-engine budgets for the custom engine: mass, heat, oil flow, fuel, electrical charge and chain pull (issue #60).
 
-It adds up what the parts and the other tools give, and shows where an account does not close. The oil flow account
-waits for the oil route on issue #13; only the heat the oil must carry is worked out here.
+It adds up what the parts and the other tools give, and shows where an account does not close.
 
 Run from the repository root:
     python3 tools/budgets/budgets.py     writes results.md beside this script
@@ -12,6 +11,7 @@ Nothing has been built or measured.
 import csv
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -28,7 +28,13 @@ MPH = 0.44704
 
 
 def get(group, name, source=SPEC):
-    return cy.value(source[group].get(name), f"{group}.{name}")
+    entry = source[group].get(name)
+    if isinstance(entry, dict) and "match" in entry:       # a size given where the assembly uses the part
+        found = re.search(entry["match"], (ROOT / entry["from"]).read_text())
+        if not found:
+            raise SystemExit(f"inputs.json: '{group}.{name}' not found in {entry['from']}")
+        return float(found[1])
+    return cy.value(entry, f"{group}.{name}")
 
 
 def table(head, rows):
@@ -56,7 +62,6 @@ def mass():
     out_of_claim = sum(g for b, g in rows if b.split(".")[-1].startswith(maybe))
     missing = get("mass", "not_drawn")
     extra = [sum(r[i] for r in missing) for i in (1, 2, 3)]
-    saved = sum(g for _, g in get("mass", "proposed_savings"))
     claim = get("mass", "original") * 1000
     lines = ["## Mass", "", f"Model version {get('mass', 'model_version')}. {len(rows)} bodies, **{drawn / 1000:.2f} kg as drawn**, against "
              f"{claim / 1000:.1f} kg claimed for the original.", ""]
@@ -68,11 +73,10 @@ def mass():
     lines += table(["Group", "kg", "Share", "Heaviest bodies, kg"], body)
     lines += ["Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.", ""]
     lines += table(["Part", "Low, g", "Middle, g", "High, g"], [[r[0], *(f"{x:,}" for x in r[1:])] for r in missing] + [["**Sum**", *(f"**{x:,}**" for x in extra)]])
-    est = [(drawn + saved + x) / 1000 for x in extra]
+    est = [(drawn + x) / 1000 for x in extra]
     c = claim / 1000
     lines += table(["Account", "kg", "Against the claim"], [
         ["As drawn", f"{drawn / 1000:.1f}", f"{drawn / 1000 - c:+.1f} kg, {100 * (drawn / claim - 1):+.0f}%"],
-        ["With the two proposed savings on issue #60", f"{(drawn + saved) / 1000:.1f}", f"{(drawn + saved) / 1000 - c:+.1f} kg, {100 * ((drawn + saved) / claim - 1):+.0f}%"],
         ["And with the parts not drawn", f"{est[1]:.1f} ({est[0]:.1f} to {est[2]:.1f})", f"{est[1] - c:+.1f} kg ({est[0] - c:+.1f} to {est[2] - c:+.1f}), {100 * (est[1] / c - 1):+.0f}%"],
         ["The same, less parts the claim may leave out", f"{est[1] - out_of_claim / 1000:.1f}", f"{est[1] - out_of_claim / 1000 - c:+.1f} kg"]])
     lines += [f"The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to {out_of_claim / 1000:.2f} kg. "
@@ -165,6 +169,8 @@ def heat():
     lines += [f"Oil flow to carry the heat for a rise of {oil_rise} K: {60 * c70['oil'][1] / (oil_cp * oil_rise):.0f} l/min at 70 mph and "
               f"{60 * cases[0][1]['oil'][1] / (oil_cp * oil_rise):.0f} l/min at {limit:,.0f} rpm. A cooler for the middle figure must pass {1000 * gap[1] / d_oil:.0f} W/K to the air.", ""]
 
+    lines += oil(c70, cases[0][1])
+
     # fuel
     lhv, rho = cy.LHV, get("fuel", "density")
     top = cases[0][1]
@@ -180,6 +186,151 @@ def heat():
                      f"{100 * litres / km:.1f}", f"{km / 1.609344 / litres * 4.54609:.0f}", f"{100 * (c['fuel'] / base - 1):+.1f}%"])
     lines += table(["Engine", "Final drive", "rpm", "Brake efficiency", "l/100 km", "mpg (UK)", "Fuel against the original on 15/48"], rows)
     lines += ["The mixture is held 10% rich, as in the cylinder model, so real figures at a steady cruise should be lower. The comparison is steadier than the level.", ""]
+    return lines
+
+
+# ---------------------------------------------------------------- oil flow
+def bearing_flow(diameter, lands, clearance, pressure, viscosity, eccentricity, half=False):
+    """Steady flow out of the sides of a grooved plain bearing, litres a minute. The groove runs all round, or round the unloaded half only.
+
+    `lands` holds the width of the plain surface on each side of the oil supply. Slot flow over each, with the clearance c (1 + e cos a) that a shaft pushed off centre leaves. mm, kPa and mPa s in.
+    """
+    e = eccentricity
+    shape = math.pi + 6 * e + 1.5 * math.pi * e ** 2 + 4 / 3 * e ** 3 if half else 2 * math.pi + 3 * math.pi * e ** 2
+    c = clearance / 1000
+    return 60000 * sum(1 / x for x in lands) * diameter / 2 * c ** 3 * pressure * 1000 / (12 * viscosity / 1000) * shape
+
+
+def jet_flow(bore, pressure):
+    return 60000 * get("oil", "jet_flow") * math.pi / 4 * (bore / 1000) ** 2 * math.sqrt(2 * pressure * 1000 / get("oil", "density"))
+
+
+def bore_growth(which):
+    """How much more the bearing's bore grows on the radius than its journal, mm, from cold to hot.
+
+    A camshaft runs directly in the head. A crank or rod bearing is a steel shell pressed into its housing. As the housing outgrows the shell the
+    press fit slackens and the shell springs back, so its bore grows less than the housing's. Thick-ring formulas; the shell is taken to stay pressed in.
+    """
+    warming, housing = 1e-6 * get("oil", "warming"), get("oil", f"{which}_housing") / 2
+    steel, metal = get("oil", "journal_growth"), get("oil", "housing_growth")[which]
+    if which == "cam":
+        return (metal - steel) * warming * housing
+    journal = get("oil", {"main": "main_journal", "rod": "crankpin"}[which]) / 2
+    ring = get("oil", "housing_ring")[which] / 2
+    (e_shell, v_shell), (e_ring, v_ring) = get("oil", "shell"), get("oil", "housing_stiffness")[which]
+    hoop = housing ** 2 - journal ** 2
+    give = housing / e_shell * ((housing ** 2 + journal ** 2) / hoop - v_shell) + housing / e_ring * ((ring ** 2 + housing ** 2) / (ring ** 2 - housing ** 2) + v_ring)
+    return (metal - steel) * warming * housing / give * 2 * housing ** 2 * journal / e_shell / hoop
+
+
+def head_flow(pressure, viscosity, rpm, hot=True):
+    """Oil to one cylinder head, litres a minute, and the pressure left behind its jet, kPa.
+
+    The feed drilling, the jet, and then the two camshaft journals and the spray holes side by side, all at the same pressure. Found by halving.
+    """
+    d, width, c = get("oil", "cam_journal"), get("oil", "cam_width"), clearance("cam", hot)
+    bore, length = get("oil", "head_feed_bore"), get("oil", "head_feed_length")
+    drop = lambda litres: 128 * viscosity / 1000 * length / 1000 * litres / 60000 / (math.pi * (bore / 1000) ** 4) / 1000
+    low, high = 0.0, pressure
+    for _ in range(40):
+        behind = (low + high) / 2
+        out = 2 * (bearing_flow(d, [width / 2] * 2, c, behind, viscosity, get("oil", "eccentricity"), True)
+                   + 60000 * get("oil", "pumped") * d / 2 * c * width * 1e-9 * rpm / 120)
+        out += get("oil", "spray_holes") * jet_flow(get("oil", "spray_hole"), behind)
+        through = jet_flow(get("oil", "head_jet"), max(pressure - drop(out) - behind, 0))
+        low, high = (behind, high) if through > out else (low, behind)
+    return out, behind
+
+
+def clearance(which, hot, cold=None):
+    """Clearance on the radius, mm: as drawn, or `cold` in its place."""
+    drawn = cold or (get("oil", "cam_housing") - get("oil", "cam_journal") if which == "cam" else get("oil", f"{which}_play")) / 2
+    return drawn + bore_growth(which) if hot else drawn
+
+
+def demand(pressure, viscosity, half, rpm, hot=True, main_clearance=None):
+    e, rho, w = get("oil", "eccentricity"), get("oil", "density"), rpm * math.pi / 30
+    pumped = lambda d, width, c, turns: 60000 * get("oil", "pumped") * d / 2 * c * width * 1e-9 * turns
+    d, width, offset, groove = (get("oil", k) for k in ("main_journal", "main_width", "groove_offset", "groove_width"))
+    lands = [(width - groove) / 2 - offset, (width - groove) / 2 + offset]
+    c = clearance("main", hot, main_clearance)
+    mains = 2 * (bearing_flow(d, lands, c, pressure, viscosity, e, half) + pumped(d, width - groove, c, rpm / 60))
+    spin = rho * w ** 2 / 2 / 1000 * 1e-6       # kPa for each mm2 of radius squared
+    journal = d / 2
+    d, width = get("oil", "crankpin"), get("oil", "rod_width")
+    out, rise = get("oil", "stroke") / 2, get("oil", "feed_rise")
+    outlet = (out + rise) ** 2 + (d / 2) ** 2 - rise ** 2      # square of the distance from the crank's axis to where the cross drilling leaves the pin
+    at_pin = pressure + spin * (outlet - journal ** 2)
+    c = clearance("rod", hot)
+    rods = 2 * (bearing_flow(d, [width / 2] * 2, c, at_pin, viscosity, e, True) + pumped(d, width, c, rpm / 60))
+    return dict(mains=mains, rods=rods, heads=2 * head_flow(pressure, viscosity, rpm, hot)[0],
+                pistons=2 * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
+
+
+def oil(cruise, full):
+    """The oil account at idle, a middle speed, the 70 mph running point and the rev limit; the last two are cases of the heat table."""
+    speeds = [get("electrical", "idle_speed"), get("oil", "middle_speed"), cruise["rpm"], full["rpm"]]
+    pressures, visc = get("oil", "pressure"), get("oil", "film_viscosity")
+    rise, cp, rho = get("heat", "oil_rise"), get("heat", "oil_heat"), get("oil", "density")
+    carry = lambda c: 60 * c["oil"][1] / (cp * rise)
+    heat_flow = [carry(cruise), carry(full)]
+    use = [demand(p, visc[1], True, n) for n, p in zip(speeds, pressures)]
+    total = [sum(u.values()) for u in use]
+    names = {"mains": "Two main bearings, groove in the upper half", "rods": "Two rod bearings", "heads": "Two cylinder heads, each through its jet", "pistons": "Two piston jets (not drawn)"}
+    lines = ["## Oil flow", "", "What the bearings and jets would take from the pump, with the oil hot. Litres a minute.", ""]
+    heads = ["Idle", "Middle", "70 mph", "Rev limit"]
+    rows = [[label] + [f"{u[k]:.1f}" for u in use] for k, label in names.items()]
+    rows += [["**Sum**"] + [f"**{t:.1f}**" for t in total], ["Flow to carry the heat for a rise of " f"{rise} K", "", "", f"{heat_flow[0]:.1f}", f"{heat_flow[1]:.1f}"]]
+    lines += table(["Where it goes"] + [f"{h}, {n:,.0f} rpm, {p} kPa" for h, n, p in zip(heads, speeds, pressures)], rows)
+    end = len(speeds) - 1
+    behind = [head_flow(p, visc[1], n)[1] for n, p in zip(speeds, pressures)]
+    lines += [f"In each head the oil passes a {get('oil', 'head_jet'):g} mm jet, then feeds two camshaft bearings and {get('oil', 'spray_holes')} spray holes of {get('oil', 'spray_hole'):g} mm. The pressure left behind the jet is {', '.join(f'{b:.0f}' for b in behind[:-1])} and {behind[-1]:.0f} kPa at the four speeds.", ""]
+    thin, thick = (sum(demand(pressures[end], v, True, speeds[end]).values()) for v in (visc[0], visc[2]))
+    ring = demand(pressures[end], visc[1], False, speeds[end])["mains"]
+    cold_c, hot_c = (1000 * clearance("main", h) for h in (False, True))
+    tight = [demand(p, visc[1], True, n, main_clearance=get("oil", "proposed")) for n, p in zip(speeds, pressures)]
+    loose = 1000 * (get("oil", "housing_growth")["main"] - get("oil", "journal_growth")) * 1e-6 * get("oil", "warming") * get("oil", "main_housing") / 2
+    drawn = demand(pressures[end], visc[1], True, speeds[end], hot=False)["mains"]
+    lines += [f"The piston jets are taken to have a sprung ball that shuts them below {get('oil', 'jet_opens')} kPa, so they take nothing at idle.", ""]
+    lines += [f"At the rev limit the sum is {thin:.1f} l/min with thin oil ({visc[0]} mPa s) and {thick:.1f} with thick ({visc[2]}). With the groove all round, as first drawn, the main bearings would take {ring:.1f} l/min instead of {use[end]["mains"]:.1f}.", "",
+              f"**The main bearing clearance grows as the engine warms**, from {cold_c:.0f} µm as drawn to about {hot_c:.0f} µm on the radius, because the aluminium case grows more than the steel shells and crank. That takes their oil from {drawn:.1f} to {use[end]['mains']:.1f} l/min. "
+              f"These sums take the shells to be pressed in tightly enough to stay held. As drawn they are not: they have no interference, and would be loose in the case by {loose:.0f} µm on the radius when warm.", "",
+              f"With the fit proposed on issue #59, {1000 * get('oil', 'proposed'):.0f} µm cold, the clearance would be about {1000 * clearance('main', True, get('oil', 'proposed')):.0f} µm warm. The main bearings would take {tight[end]['mains']:.1f} l/min at the rev limit, "
+              f"and the sums in the table would be {', '.join(f'{sum(u.values()):.1f}' for u in tight[:-1])} and {sum(tight[end].values()):.1f} l/min.", "",
+              f"If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by {rise * heat_flow[1] / total[end]:.0f} K on its way through instead of {rise}.", ""]
+    ratio, eff = get("oil", "pump_ratio"), get("oil", "pump_efficiency")
+    need = max(heat_flow[1] / speeds[end], heat_flow[0] / speeds[2], *(t / n for t, n in zip(total, speeds)))
+    size = 1000 * need / ratio / eff
+    by_speed = lambda n: size * n * ratio * eff / 1000
+    deliver = [by_speed(n) for n in speeds]
+    tight_need = max(heat_flow[1] / speeds[end], heat_flow[0] / speeds[2], *(sum(u.values()) / n for u, n in zip(tight, speeds)))
+    lines += ["Pump that covers both the heat and the bearings at every speed above:", ""]
+    lines += table(["Item", *heads], [["Feed pump delivery, l/min"] + [f"{d:.1f}" for d in deliver], ["Taken by the bearings and jets"] + [f"{t:.1f}" for t in total],
+                                      ["Left to go over the relief valve or through a cooler"] + [f"{abs(d - t):.1f}" for d, t in zip(deliver, total)]])
+    scav = get("oil", "scavenge")
+    lines += [f"Feed displacement **{size:.1f} cm³ a turn** of the pump, and scavenge displacement about {scav * size:.1f} cm³. The pump is drawn as a plain block, so neither is drawn. With the bearing fit proposed on issue #59 the feed figure would be {1000 * tight_need / ratio / eff:.1f} cm³.", ""]
+    lines += ["Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:", ""]
+    rows, cold = [], get("oil", "cold_viscosity")
+    for name, bore, length, side in get("oil", "passages"):
+        width, height = [get("oil", name) for name in bore] if isinstance(bore, list) else [get("oil", bore)] * 2
+        area = width * height * (1 if width != height else math.pi / 4)
+        bore = 2 * width * height / (width + height)        # of a slot, the round bore that has the same share of wall
+        extra = 1 if side == "feed" else scav     # the scavenge side carries the same oil, mixed with air
+        q, mixed = deliver[end] * extra, rho / extra
+        v = q / 60000 / (area * 1e-6)
+        re = mixed * v * bore / 1000 / (visc[2] / 1000)
+        f = 64 / re if re < 2300 else 0.316 / re ** 0.25
+        hot = (1.5 + f * length / bore) * mixed * v ** 2 / 2 / 1000
+        q_cold = deliver[0] / 60000       # oil alone
+        freezing = 32 * cold * length / 1000 * q_cold / (area * 1e-6) / (bore / 1000) ** 2 / 1000
+        suction = "suction" in name
+        rows.append([name, f"{bore:g}" if width == height else f"{width:g} x {height:g}", f"{q:.0f}", f"{v:.1f}", f"{hot:.0f}" if suction else "", f"{freezing:.0f}" if suction else ""])
+    lines += table(["Passage", "Bore or slot, mm", "Flow with any air, l/min", "Speed, m/s", "Loss hot, kPa", "Loss at idle speed with the oil near 0 °C, kPa"], rows)
+    lines += ["Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.", ""]
+    d = get("oil", "main_journal")
+    lift = rho * (speeds[end] * math.pi / 30) ** 2 / 2 / 1000 * 1e-6 * (d / 2) ** 2
+    lines += [f"The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes {lift:.0f} kPa at {speeds[end]:,.0f} rpm. "
+              "Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.", ""]
     return lines
 
 
@@ -206,7 +357,7 @@ def electrical():
 # ---------------------------------------------------------------- forces across the interface
 def chain():
     radius = lambda teeth: get("bike", "pitch") / 2 / math.sin(math.pi / teeth)
-    front, rear = 15, 48
+    front, rear = get("gearing", "chosen", MOD)
     primary, first = get("gearing", "primary", MOD), get("gearing", "first", MOD)
     rows = list(csv.DictReader((ROOT / "tools/cylinder/cases.csv").open()))
     torque = max(float(r["torque_Nm"]) for r in rows if r["engine"] == "custom" and float(r["throttle_area"]) == 1.0 and r["burn_deg"] == str(int(cy.value(CYL["shared"]["burn_family"], "burn_family")[1])))
@@ -214,7 +365,7 @@ def chain():
     wheel = get("gearing", "circumference", MOD) / 2 / math.pi
     grip = get("bike", "mass") * 9.81 * get("bike", "grip") * wheel / radius(rear)
     return ["## Chain pull on the output shaft", "", f"First gear at {torque:.0f} N m, the highest average torque of the raised inlet set, would pull the chain with {pull:.1f} kN. With the "
-            f"whole weight of bike and rider on the rear wheel the tyre lets go at {grip:.1f} kN on 15/48. So the load that the output bearing, the case and the mounts must take steadily is about "
+            f"whole weight of bike and rider on the rear wheel the tyre lets go at {grip:.1f} kN on {front}/{rear}, the final drive chosen for the modified engine and assumed for the custom one. So the load that the output bearing, the case and the mounts must take steadily is about "
             f"**{min(pull, grip):.1f} kN**, before shocks from landing with the throttle open.", ""]
 
 

@@ -1,0 +1,38 @@
+3D Builds command line tool, build123d-step, 2026-12-23. Lines kept: part size and mass, notes on the case, errors, test, overlaps, Try it.
+--- build
+NOTE case_left.part: this body may have been read wrongly
+NOTE case_left.part: faces cross or overlap in this body of the file
+NOTE case_left.part: some faces or outlines of the file ran the wrong way and were turned
+NOTE case_left.part: it couldn't be shown that this body of the file is sound
+171 bodies, 36.353 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1635374 mm3, 4.383 kg
+ERROR ["build_it.tab"] "Drill the oilways and tap the threads" has no animation. No tapped hole in the model matches, or a tap can’t reach it. For a thread that is drawn plain, give "d". If fixing that would change the real work, leave out "by" instead.
+ERROR ["try_it.tab","build_it.tab"] If the person asked for a redesign (a different object, mechanism or construction) and you haven't saved its model yet, add "outdated": true to the tab, unless it's closed, and save them first.
+ERROR ["build_it.tab"] If you changed the design, other than on a trial copy, put right what that broke and save it before you finish, whoever wrote the tab.
+--- stress test
+TEST "Main bearing pull" (case.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,1,0], [0,0,1]. Its origin is at [0,0,0] in the assembly.
+  Clamp "Upper mount": hole face of body at [73.3,-32.3,173.8], 352 mm2
+  Clamp "Rear mount": hole face of body at [15.7,185.4,-78.7], 1050 mm2
+  Clamp "Pivot": hole face of body at [27.3,211.5,35.5], 2940 mm2
+  Force "Main bearing": [0,0,20000] N ([0,0,20000] in the assembly's axes) spread out, through [50.04,0.07,0.07], on hole face of body at [50,0.1,0.1], 3840 mm2
+  FAIL against a target of 1.5. Safety factor 0.856 in "A356-T6", which yields at 185 MPa. This is ROUGH: the solver doubts the shape. More time won't help.
+  If a FAIL is yours to fix, first save the design with the test and its result, so that the person sees the weak spot. Skip that for a trial on a copy, a test that you set up wrong, or if you aren't allowed to save.
+  Peak 216 MPa at [69.6,-36.2,137.1], at a sharp inside corner, where the real stress is higher. Give it a fillet to learn how much. It moves at most 0.805 mm, at [95,-147.8,-44.7].
+  The factor is no lower with its own weight.
+  A hole is held as if its pin fills it. If it's really on a loose pin, this can read far too safe.
+  Local peaks, roughly: 181 MPa at [64,-31,86], 160 MPa at [64,-27,111], 158 MPa at [75,-14,137], 134 MPa at [1,170,-95], 120 MPa at [1,141,-95], 113 MPa at [64,-5,91]
+  The fixed clamps bear [-1433.6,215.8,-13952] N and [-25720,5480,8606] N mm about [73,-32,174], [1298.3,3996.1,-2487.7] N and [22106,70659,263520] N mm about [16,185,-79], [135.3,-4211.8,-3560.3] N and [340835,111405,79728] N mm about [27,211,36]
+WARNING Still open, as earlier runs said: whether parts collide as joints move; whether parts collide between the positions that --move tries; what cutters can reach; what friction costs the drive; whether the parts can go in
+NOTE design.json lacks "up". If the design starts from an imported file, set it as --help import says, before any test or tab.
+NOTE These figures are for this part and load only. A variant may be weakest somewhere else, and can be solved on a copy of the folder.
+RESULT ["case.test"] FAIL, at a factor of 0.856 against 1.5. It's ROUGH. Its tab says Too weak. Read its limits, under TEST.
+--- quick overlap check
+No overlaps were found in a quick look at the meshes.
+--move can miss a clash between steps, or with two joints moved. --check 'no_collisions()' is exact.
+--- Try it
+0.5 s: marks say "Power, calculated from an assumed 1.2 MP: 0 kW"
+3.5 s: marks say "Power, calculated from an assumed 1.2 MP: 30.6 kW", "Front piston inertia: 5.02 kN", "Rear piston inertia: 5.02 kN"
+6.5 s: marks say "Power, calculated from an assumed 1.2 MP: 31.4 kW", "Front piston inertia: 5.38 kN", "Rear piston inertia: 5.38 kN"
+10.0 s: marks say "Power, calculated from an assumed 1.2 MP: 5.32 kW", "Front piston inertia: 331 N", "Rear piston inertia: 331 N"
+The main result, "power", is 31400000, from "front.barrel.bore" "crank_train.crank.stroke". Tell the person that it's an estimate.

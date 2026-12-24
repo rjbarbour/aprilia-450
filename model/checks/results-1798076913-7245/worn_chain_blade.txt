@@ -1,0 +1,13 @@
+Tensioner blades swung in by 8.28 degrees about their pivots, as for a chain 1% longer, on a copy of version 1798076913-7245.
+Gaps from the build tool's --gap command, mm, points in the engine's axes. The chain itself is left as drawn new, so its overlap with the blade is expected.
+
+Front blade
+GAP to front.barrel: 1 mm at [-76.5, -85.74, 120.41] mm
+GAP to front.head: 1 mm at [-76.5, -138.77, 159.73] mm
+GAP to case_right: 1.908 mm at [-76.5, -72.78, 95.49] mm
+GAP to timing.front_guide: 15.518 mm at [-87.5, -103.98, 143.74] mm
+Rear blade
+GAP to rear.barrel: 0.879 mm at [76.5, -9.1, 145.4] mm
+GAP to rear.head: 1 mm at [76.5, 22.21, 165.91] mm
+GAP to case_left: 3.034 mm at [87.5, -6.46, 136.57] mm
+GAP to timing.rear_guide: 15.518 mm at [78.2, 36.31, 174.94] mm
