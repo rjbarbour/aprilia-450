@@ -6,7 +6,7 @@ part "Valve guide" {
   designation "Valve guide, 10 outside, for a 5 mm stem, {tall} long"
   param foot: length = 28 in 15..40 "Lower end above the valve's face"
   param tall: length = 28 in 20..40 "Length"
-  // why: a bronze guide pressed in, so that the stem does not run in aluminium. It is 5.6 to 6 stem diameters long; the valve's stem should be ground to leave 0.02 to 0.05 mm of clearance (assumed)
+  // why: a bronze guide pressed in, so that the stem does not run in aluminium. It is 5.6 to 6 stem diameters long; the valve's stem should be ground to leave 0.02 to 0.05 mm of clearance (assumed; the original's wear limit is 0.08, documented)
   // rough: the press fit is not drawn. 0.03 to 0.05 mm on the diameter is assumed
   sketch plan on xy(foot) { ring = circle(d: 10) - circle(d: 5.02) }
   guide = extrude(plan, tall)

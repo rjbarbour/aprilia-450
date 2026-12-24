@@ -59,6 +59,10 @@ crankcase-left,custom,"Crankcase, left half",Cases,,custom,,,,,,,,case_left.part
 crankcase-right,custom,"Crankcase, right half",Cases,,custom,,,,,,,,case_right.part,,,,
 case-screw-m6,custom,Case joint screw M6,Cases,,off-the-shelf,,,,,,,,case_screw_m6.part,,,,
 case-screw-m7,custom,Case joint screw M7,Cases,,off-the-shelf,,,,,,,,case_screw_m7.part,,,,
+case-dowel,custom,"Ring dowel, case joint",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=10,,,
+head-dowel,custom,"Ring dowel, cylinder head",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=14,,,
+barrel-pin,custom,"Dowel pin, barrel to case",Cases,,off-the-shelf,,,,,,,,dowel_pin.part,d=5,,,
+spigot-o-ring,custom,"O-ring, barrel spigot",Cases,,off-the-shelf,,,,,,,,spigot_ring.part,,,,"AS568 size 152, 82.22 x 2.62 (recalled)"
 main-shell,custom,"Main bearing half-shells, pair",Cases,,off-the-shelf,,,,,,,,main_shell.part,,,,Size the crank to suit a bought shell
 mount-spacer,custom,Upper mount spacer,Cases,,custom,,,,,,,,mount_spacer.part,,,,
 left-cover,custom,Alternator cover,Cases,,custom,,,,,,,,left_cover.part,,,,
@@ -73,6 +77,13 @@ rod-shell,custom,"Big-end half-shells, pair",Crank train,,off-the-shelf,,,,,,,,s
 piston,custom,Piston,Crank train,,global-bin,,,,,2026-12-23,,https://powersports.jepistons.com/pistons-284718,piston.part,,,,"Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. More leads: docs/reference/donor-parts.md, section 2"
 gudgeon-pin,custom,Gudgeon pin,Crank train,,global-bin,,,,,,,,wrist_pin.part,,,,Follows the piston
 gudgeon-clip,custom,Gudgeon pin circlip,Crank train,,off-the-shelf,,,,,,,,pin_circlip.part,,,,
+shell-pin,custom,"Stop pin, main shell",Crank train,,off-the-shelf,,,,,,,,shell_pin.part,,,,
+crank-thrust-inner,custom,"Crank thrust washer, inner",Crank train,,xv,,,,,,,,thrust_washer.part,inner=44,,,"The original's size, 44 x 53 x 2 (documented). Its use as a thrust washer is inferred"
+crank-thrust-outer,custom,"Crank thrust washer, outer",Crank train,,xv,,,,,,,,thrust_washer.part,inner=36,,,"The original's size, 36 x 50 x 1.4 (documented). Its use as a thrust washer is inferred"
+primary-shim,custom,Shim between the primary pinion and the timing gear,Crank train,,off-the-shelf,,,,,,,,thrust_washer.part,inner=33.4,,,
+primary-key,custom,"Key, primary pinion and timing gear",Crank train,,off-the-shelf,,,,,,,,parallel_key.part,length=21,,,
+primary-nut,custom,Primary nut and washer,Crank train,,off-the-shelf,,,,,,,,primary_nut.part,,,,The original's thread and torque (documented). The nut's outside sizes are assumed
+rotor-key,custom,"Key, alternator rotor",Crank train,,off-the-shelf,,,,,,,,woodruff_key.part,,,,"The original is 3 x 4.8 (documented); drawn 3 x 5, the standard size"
 piston-ring,custom,Piston ring,Crank train,,off-the-shelf,,,,,,,,piston_ring.part,,,,
 barrel,custom,Cylinder barrel,Cylinders and heads,,custom,,,,,,,,barrel.part,,,,
 head,custom,Cylinder head,Cylinders and heads,,custom,,,,,,,,head.part,,,,
@@ -85,7 +96,16 @@ valve-exhaust,custom,Exhaust valve,Valve gear,,global-bin,,,,,,,,valve.part,head
 valve-seat-inlet,custom,Inlet valve seat,Valve gear,,off-the-shelf,,,,,,,,valve_seat.part,head_d=29.5,,,
 valve-seat-exhaust,custom,Exhaust valve seat,Valve gear,,off-the-shelf,,,,,,,,valve_seat.part,head_d=25,,,
 valve-spring,custom,Valve spring,Valve gear,,global-bin,,,,,,,,valve_spring.part,,,,Else custom
-retainer,custom,Spring retainer and collets,Valve gear,,global-bin,,,,,,,,retainer.part,,,,
+retainer,custom,Spring retainer,Valve gear,,global-bin,,,,,,,,retainer.part,,,,
+valve-collets-inlet,custom,"Collets, inlet valve",Valve gear,,off-the-shelf,,,,,,,,valve_collets.part,seat=47,,,
+valve-collets-exhaust,custom,"Collets, exhaust valve",Valve gear,,off-the-shelf,,,,,,,,valve_collets.part,seat=45,,,The same collets as the inlet; the part file places them by height
+valve-shim-inlet,custom,"Shim, inlet valve",Valve gear,,off-the-shelf,,,,,,,,valve_shim.part,thick=2.7,,,
+valve-shim-exhaust,custom,"Shim, exhaust valve",Valve gear,,off-the-shelf,,,,,,,,valve_shim.part,thick=2.1,,,
+valve-guide-inlet,custom,"Guide, inlet valve",Valve gear,,off-the-shelf,,,,,,,,valve_guide.part,tall=28,,,
+valve-guide-exhaust,custom,"Guide, exhaust valve",Valve gear,,off-the-shelf,,,,,,,,valve_guide.part,tall=30,,,
+stem-seal-inlet,custom,"Stem seal, inlet valve",Valve gear,,off-the-shelf,,,,,,,,stem_seal.part,top=56,,,
+stem-seal-exhaust,custom,"Stem seal, exhaust valve",Valve gear,,off-the-shelf,,,,,,,,stem_seal.part,top=52,,,The same seal as the inlet; the part file places it by height
+rocker-washer,custom,"Thrust washer, exhaust rocker",Valve gear,,off-the-shelf,,,,,,,,thrust_washer.part,inner=12.1 outer=18,,,
 bucket,custom,Bucket tappet,Valve gear,,global-bin,,,,,,,,bucket.part,,,,
 camshaft,custom,Camshaft,Valve gear,,custom,,,,,,,,camshaft.part,,,,
 rocker,custom,Exhaust rocker,Valve gear,,custom,,,,,,,,rocker.part,,,,
@@ -113,15 +133,21 @@ tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensio
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
 lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,,,,
+lay-gear-key,custom,"Key, lay shaft gear",Timing drive,,off-the-shelf,,,,,,,,parallel_key.part,length=8,,,
+lay-washer,custom,"Thrust washer, lay shaft",Timing drive,,off-the-shelf,,,,,,,,bronze_washer.part,,,,
+lay-spacer,custom,"Spacer, lay shaft bearing to left sprocket",Timing drive,,custom,,,,,,,,thrust_washer.part,inner=12.1 outer=16,,,
+lay-screw,custom,"Screw, lay shaft left sprocket",Timing drive,,off-the-shelf,,,,,,,,low_head_screw.part,d=6,,,
+cam-sprocket-screw,custom,"Screw, cam sprocket",Timing drive,,off-the-shelf,,,,,,,,low_head_screw.part,d=10,,,
+cam-timing-pin,custom,"Timing pin, cam sprocket",Timing drive,,off-the-shelf,,,,,,,,dowel_pin.part,d=3,,,
 oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.part,,,,"Bought rotors in a custom housing. Four rotor sets: feed, crank scavenge and one for each side chest. No source has been looked for, and the widths are not worked out"
 oil-pump-gear,custom,Oil pump drive gear and shaft,Lubrication and cooling,,custom,,,,,,,,oil_pump_gear.part,,,,
 oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,filter_element.part,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
 relief-valve,custom,Oil pressure relief valve,Lubrication and cooling,,off-the-shelf,,,,,,,,relief_valve.part,,,,
 oil-union,custom,Oil hose union,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_spigot.part,,,,
-breather-valve,custom,Crankcase breather reed valve,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_valve.part,,,,"One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out"
+breather-valve,custom,Crankcase breather reed valve,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_valve.part,,,,One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out
 breather-valve-screw,custom,Crankcase breather reed valve screw,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_screw.part,,,,
-head-oil-jet,custom,Oil jet to the cylinder head,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_jet.part,,,,"M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen"
+head-oil-jet,custom,Oil jet to the cylinder head,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_jet.part,,,,M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen
 head-oil-ring,custom,"O-ring, head oil riser",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_ring.part,,,,
 oil-plug,custom,Oilway plug,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_plug_flush.part,,,,
 water-pump,custom,Water pump housing,Lubrication and cooling,,custom,,,,,,,,water_pump.part,,,,
@@ -162,15 +188,14 @@ sprag-cage,custom,One-way clutch sprag cage,"Fuel, ignition and electrical",,off
 sprag-ring,custom,One-way clutch ring,"Fuel, ignition and electrical",,custom,,,,,,,,sprag_ring.part,,,,From the donor if a complete starter drive is used
 sprag-screw,custom,One-way clutch screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_screw.part,,,,
 starter-gear-needles,custom,Needle cage for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,needle_cage.part,,,,
-starter-gear-washer,custom,Thrust washer for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,thrust_washer.part,,,,
+starter-gear-washer,custom,Thrust washer for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,thrust_washer.part,inner=28.2 outer=35.6,,,
 rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,rotor_nut.part,,,,The original's thread and size (documented)
 starter-idler-pin-a,custom,Starter double idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=16,,,
 starter-idler-pin-b,custom,Starter idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=5.5,,,
 starter-idler-clip,custom,Starter idler circlip,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,idler_clip.part,,,,
 cover-screws,custom,Cover and clutch spring screws,Cases,,off-the-shelf,,,,,,,,,,,,
-seal-set,custom,"Gaskets, O-rings and seals",Cases,,off-the-shelf,,,,,,,,,,,,"Includes the barrel spigot O-rings, the oil pump housing seal, the filter cap and the two gallery joints"
+seal-set,custom,"Gaskets, O-rings and seals",Cases,,off-the-shelf,,,,,,,,,,,,"Includes the oil pump housing seal, the filter cap and the two gallery joints"
 mount-bolt,custom,Engine mount bolts with nuts,Cases,,xv,,,,,,,,,,2,documented,"Reuse the bike's. Sizes in the reference data, section 6"
-valve-guide,custom,Valve guide,Valve gear,,off-the-shelf,,,,,,,,,,8,assumed,One per valve
 selector-forks,custom,"Selector forks, shafts and detent","Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over"
 clutch-spring,custom,Clutch spring,"Clutch, gearbox and final drive",,global-bin,,,,,,,,,,6,assumed,The number follows the clutch chosen
 clutch-release,custom,Clutch release mechanism and hub nut,"Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over. Would change with a clutch from another engine"
