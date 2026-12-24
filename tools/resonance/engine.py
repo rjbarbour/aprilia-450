@@ -5,7 +5,8 @@
     python3 tools/resonance/engine.py WORK --screws joints held only near their screws
 
 Needs ENGINE_CAD (see model/README.md), 16 GB of memory and about 8 minutes. Reads model/source and never changes it.
-WORK is a folder outside the repository for the geometry, meshes and full shapes. Writes engine-modes.npz (or
+WORK is a folder outside the repository for the geometry, meshes and full shapes. Use a new, empty one when the model
+or inputs.json has changed; the script stops if the folder was filled from others. Writes engine-modes.npz (or
 engine-modes-screws.npz) beside this script: a small model that report.py uses.
 """
 import gc
@@ -333,6 +334,9 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     if ROOT in work.parents:
         raise SystemExit("Give a folder outside the repository: these files are large")
+    if not any(work.iterdir()):
+        (work / "inputs.sha256").write_text(fem.inputs_mark() + "\n")
+    fem.same_inputs(work)       # never mix files of an older model with this one
     if not (work / "engine.step").exists():
         geometry(work)
     for k, v in PARTS.items():

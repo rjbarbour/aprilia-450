@@ -19,6 +19,7 @@ import fem
 import report
 
 work = pathlib.Path(sys.argv[1]).resolve()
+fem.same_inputs(work)
 gmsh.initialize()
 gmsh.option.setNumber("General.Terminal", 0)
 gmsh.model.occ.addBox(0, 0, 0, 300, 40, 10)
@@ -39,6 +40,24 @@ for want in known:      # slender-bar formula, which leaves out shear and so rea
     got = f[np.argmin(abs(f - want))]
     print(f"bar: formula {want:.0f} Hz, this method {got:.0f} Hz, {100 * (got / want - 1):+.1f}%")
     assert abs(got / want - 1) < 0.02
+
+# the repeated stress, on 40 stress histories whose signs and timing differ, against trying every pair of moments
+rng, turn = np.random.default_rng(1), np.exp(1j * np.outer(np.arange(1, 6), np.linspace(0, 2 * math.pi, 96, False)))
+six = ((rng.normal(size=(40, 6, 5)) + 1j * rng.normal(size=(40, 6, 5))) @ turn).real
+
+
+def von_mises(s):
+    return math.sqrt(((s[0] - s[1]) ** 2 + (s[1] - s[2]) ** 2 + (s[0] - s[2]) ** 2) / 2 + 3 * (s[3:] ** 2).sum())
+
+
+slow = [max(von_mises(s[:, i] - s[:, j]) for i in range(96) for j in range(i)) / 2 for s in six]
+quick, _ = report.half_range(report.five(six), np.ones(40), leave=0.5)
+print(f"repeated stress: every pair {max(slow):.3f}, this method {quick:.3f}")
+assert abs(quick / max(slow) - 1) < 1e-6
+push_pull = np.zeros((1, 6, 96))       # equal and opposite stresses in two directions: the answer is the square root of 3
+push_pull[0, 0], push_pull[0, 1] = np.cos(np.linspace(0, 2 * math.pi, 96, False)), -np.cos(np.linspace(0, 2 * math.pi, 96, False))
+quick, _ = report.half_range(report.five(push_pull), np.ones(1), leave=0.5)
+assert abs(quick / math.sqrt(3) - 1) < 1e-6
 
 text = (work / "bodies.txt").read_text(encoding="utf-8")
 bodies, sides = en.body_list(text), en.body_list(text, sizes=True)

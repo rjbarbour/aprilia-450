@@ -94,9 +94,39 @@ class Mounted:
         return np.ptp(f, axis=2) / 2
 
 
+def five(s):
+    """Turn six stresses (three direct, three shear) into five numbers whose length is the von Mises stress."""
+    a, b, c = s[:, 0], s[:, 1], s[:, 2]
+    return np.stack([(a - b) * math.sqrt(0.75), (a + b) / 2 - c, *(math.sqrt(3) * s[:, i] for i in (3, 4, 5))], 1)
+
+
+def half_range(y, volume, leave=50):
+    """Half the largest von Mises stress of the change between any two moments, y[element, 5, moment], where signs and
+    timing count. Returns the level that all but the last `leave` mm3 stay below, and the element that sits there."""
+    def far(e, m):
+        return np.linalg.norm(y - y[e, :, m][:, :, None], axis=1)
+
+    every, m, low = np.arange(len(y)), np.zeros(len(y), int), np.zeros(len(y))
+    for _ in range(3):                                      # a quick lower limit: step to the farthest moment, three times
+        d = far(every, m)
+        m, low = d.argmax(1), np.maximum(low, d.max(1) / 2)
+    order = np.argsort(low)
+    level = low[order[np.searchsorted(np.cumsum(volume[order]), volume.sum() - leave)]]
+    high = np.linalg.norm(y - y.mean(2)[:, :, None], axis=1).max(1)      # an upper limit
+    pick = np.flatnonzero(high >= level)                    # only these can sit at or above the level, so try every pair on them
+    for i in range(0, len(pick), 2000):
+        v = y[pick[i:i + 2000]].astype(float)
+        dot, size = np.einsum("eam,ean->emn", v, v), (v ** 2).sum(1)
+        low[pick[i:i + 2000]] = np.sqrt(np.maximum(size[:, :, None] + size[:, None] - 2 * dot, 0).max((1, 2))) / 2
+    order = np.argsort(low)
+    at = order[np.searchsorted(np.cumsum(volume[order]), volume.sum() - leave)]
+    return low[at], at
+
+
 def stresses(work, small, forces, picks):
-    """Repeated stress in each part: half the range of every stress through the cycle, joined as a von Mises stress."""
+    """Repeated stress in each part: half the largest change of stress between any two moments of the cycle, as a von Mises stress."""
     import fem
+    fem.same_inputs(work)
     z = np.load(work / "engine-modes-full.npz")
     x, parts, rows = z["x"], list(z["parts"]), []
     materials = json.loads((HERE / "inputs.json").read_text())["materials"]
@@ -114,18 +144,13 @@ def stresses(work, small, forces, picks):
         lam, mu = e * nu / ((1 + nu) * (1 - 2 * nu)), e / 2 / (1 + nu)
         trace = np.einsum("eaam->em", h)
         s = np.stack([2 * mu * h[:, i, i] + lam * trace for i in range(3)] + [mu * (h[:, a, b] + h[:, b, a]) for a, b in ((0, 1), (1, 2), (0, 2))], 1)
-        middle = x[t[:, :4]].mean(1)
+        s, middle = five(s).astype("f4"), x[t[:, :4]].mean(1)
         for k, damping, rpm in picks:
             m, found = Mounted(small, k), []
             for slowly in (False, True):
                 q = (m.answer(forces(rpm), rpm, damping, slowly) @ turn).real.astype("f4")
-                a = np.empty(len(t))
-                for i in range(0, len(t), 20000):
-                    r = np.ptp(s[i:i + 20000] @ q, axis=2) / 2
-                    a[i:i + 20000] = np.sqrt(((r[:, 0] - r[:, 1]) ** 2 + (r[:, 1] - r[:, 2]) ** 2 + (r[:, 0] - r[:, 2]) ** 2) / 2 + 3 * (r[:, 3:] ** 2).sum(1))
-                order = np.argsort(a)
-                at = order[np.searchsorted(np.cumsum(volume[order]), volume.sum() - 50)]
-                found += [a[at], middle[at]]
+                level, at = half_range(s @ q, volume)
+                found += [level, middle[at]]
             rows.append({"part": title, "lug_stiffness_N_mm": k, "damping": damping, "rpm": rpm, "stress_MPa": round(float(found[0]), 1),
                          "same_forces_slowly_MPa": round(float(found[2]), 1), "place_mm": " ".join(f"{v:.0f}" for v in found[1])})
     with open(HERE / "stress.csv", "w", newline="") as f:
@@ -215,7 +240,7 @@ def main():
         out.append(f"| {k / 1e3:g} | " + " | ".join(row) + " |")
     if (HERE / "stress.csv").exists():
         rows = list(csv.DictReader(open(HERE / "stress.csv")))
-        out += ["", "## Stress", "", "Repeated stress in MPa under the gas and inertia forces, the level that all but 50 mm³ of the part stays below. The second figure is for the same forces applied so slowly that nothing vibrates. The difference is what vibration adds. The shafts' gear and chain forces are not included.", "",
+        out += ["", "## Stress", "", "Repeated stress in MPa (half the largest change of stress between any two moments of the cycle, as a von Mises stress) under the gas and inertia forces, the level that all but 50 mm³ of the part stays below. The second figure is for the same forces applied so slowly that nothing vibrates. The difference is what vibration adds. The shafts' gear and chain forces are not included.", "",
                 "| Lugs, kN/mm | Damping | rpm | " + " | ".join(dict.fromkeys(r["part"] for r in rows)) + " |", "|---|---|---|" + "---|" * len({r["part"] for r in rows})]
         for key in dict.fromkeys((r["lug_stiffness_N_mm"], r["damping"], r["rpm"]) for r in rows):
             c = [f"{float(r['stress_MPa']):.0f} / {float(r['same_forces_slowly_MPa']):.0f}" for r in rows if (r["lug_stiffness_N_mm"], r["damping"], r["rpm"]) == key]

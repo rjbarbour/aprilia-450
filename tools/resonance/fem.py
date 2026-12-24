@@ -1,5 +1,18 @@
 """Ten-node tetrahedra: stiffness, mass, ties between parts, and a check on a bar with known frequencies."""
+import hashlib, json, pathlib
 import numpy as np, scipy.sparse as sp, meshio
+HERE=pathlib.Path(__file__).resolve().parent
+def inputs_mark():
+    """A fingerprint of everything the geometry, meshes and shapes depend on: the model, its shared sizes and inputs.json, less what only report.py uses."""
+    model=HERE.parents[1]/'model'; h=hashlib.sha256()
+    for f in sorted((model/'source').rglob('*.txt'))+[model/'shared.json']:
+        if not f.name.endswith(('.mesh.txt','.stress.txt')): h.update(str(f.relative_to(model)).encode()+f.read_bytes())
+    own={k:v for k,v in json.loads((HERE/'inputs.json').read_text()).items() if k not in('_note','lug_stiffness','damping','speeds','thrust_height')}
+    h.update(json.dumps(own,sort_keys=True).encode()); return h.hexdigest()
+def same_inputs(work):
+    """Stop if the files in the work folder were made from another model or other inputs."""
+    f=pathlib.Path(work)/'inputs.sha256'
+    if not f.exists() or f.read_text().strip()!=inputs_mark(): raise SystemExit(f'{work} was filled from a different model or inputs. Give engine.py a new, empty folder.')
 EDG=[(0,1),(1,2),(2,0),(0,3),(2,3),(1,3)]
 a_,b_=.5854101966249685,.1381966011250105
 GP=[(b_,b_,b_),(a_,b_,b_),(b_,a_,b_),(b_,b_,a_)]

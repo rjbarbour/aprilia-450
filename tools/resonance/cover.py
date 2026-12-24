@@ -88,6 +88,7 @@ def frequencies(work, name, grams, near_screws, bodies):
 
 def main():
     work = pathlib.Path(sys.argv[1]).resolve()
+    fem.same_inputs(work)
     bodies, rows = en.body_list((work / "bodies.txt").read_text(encoding="utf-8")), []
     wall = drawn_wall()
     for name, title, settings in (("cover-as-drawn", "as drawn", {}), ("cover-plain", "8 mm all over, as before #167", {"plain": True}), ("cover-6", "as drawn", {"wall": 6}), ("cover-8", "as drawn", {"wall": 8})):
