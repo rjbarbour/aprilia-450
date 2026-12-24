@@ -31,7 +31,8 @@ ANGLE = math.radians(param("head", "valve_angle"))
 SU, CU = math.sin(ANGLE), math.cos(ANGLE)
 SEAT_Z = param("head", "seat_z")
 BORE = param("head", "bore")
-STEM = 2.5
+SHARED = json.loads((ROOT / "model/shared.json").read_text())["dimensions"]
+STEM = SHARED["stem_d"]["value"] / 2
 PORTS = json.loads((ROOT / "model/generators/ports.json").read_text())
 SIDE = {"inlet": dict(x=param("head", "in_x"), y=param("head", "in_y"), axis=np.array([0, -SU, CU]), head=param("head", "in_valve"), pocket=param("head", "in_seat_d"), face_d=param("head", "inlet_d"), pair=11.0, grow=-0.3),
         "exhaust": dict(x=param("head", "ex_x"), y=param("head", "ex_y"), axis=np.array([0, SU, CU]), head=param("head", "ex_valve"), pocket=param("head", "ex_seat_d"), face_d=param("head", "exhaust_d"), pair=9.5, grow=0.3)}
@@ -122,7 +123,7 @@ def gas(P, side, lift, inlet=None, relief=0.0):
         fields.append(cylinder(P, face - 1 * n, face + 45 * n, S["face_d"] / 2))
         end = face + 45 * n
     else:
-        gap, bore, joint = inlet["gap"], inlet["bore"], inlet["joint"]
+        gap, bore, joint = inlet.get("gap", param("inlet_spacer", "gap")), param("inlet_spacer", "throttle_bore"), inlet["joint"]
         g0, g1 = face, face + gap * n
         if joint == "taper":
             fields.append(cylinder(P, g0 - 0.2 * n, g1 + 0.2 * n, S["face_d"] / 2, bore / 2))

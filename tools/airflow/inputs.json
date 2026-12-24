@@ -152,11 +152,6 @@
    "unit": "mm, length of a pipe cell",
    "status": "chosen; checked against 6 mm"
   },
-  "firing": {
-   "value": 283,
-   "unit": "crank degrees, rear cylinder after front",
-   "status": "documented, reference data section 4"
-  },
   "inlet_face": {
    "from": "model/source/head.part.txt",
    "param": "inlet_d"
@@ -177,7 +172,13 @@
   "modified": {
    "label": "Modified original",
    "like": "original_rxv",
-   "compression_ratio": 12.0,
+   "compression_ratio": {
+    "file": "tools/modified/inputs.json",
+    "keys": [
+     "piston",
+     "new_ratio"
+    ]
+   },
    "original_head": true,
    "pocket": "relieved"
   },
@@ -241,23 +242,44 @@
   "status": "chosen, to show what a longer or shorter inlet does to the curve"
  },
  "tunings": {
-  "torque_limit": 42,
-  "limiter": {
-   "modified": [
-    10000,
-    8000
-   ],
-   "custom": [
-    9000,
-    8000
+  "_note": "Read from the tools that define them. The adventure figures are proposals that the owner has not confirmed (docs/design-basis.md, section 15).",
+  "torque_limit": {
+   "file": "tools/tunings/inputs.json",
+   "keys": [
+    "adventure",
+    "torque_cap"
    ]
   },
-  "status": "sport and adventure: docs/design-basis.md section 15; adventure is a proposal the owner has not confirmed"
+  "adventure_limiter": {
+   "file": "tools/tunings/inputs.json",
+   "keys": [
+    "adventure",
+    "limiter"
+   ]
+  },
+  "modified_limiter": {
+   "file": "tools/modified/inputs.json",
+   "keys": [
+    "speed",
+    "limiter_new"
+   ]
+  },
+  "custom_limiter": {
+   "from": "model/source/crank.part.txt",
+   "param": "rev_limit"
+  },
+  "firing": {
+   "file": "tools/cranktrain/inputs.json",
+   "keys": [
+    "geometry",
+    "firing_interval"
+   ]
+  }
  },
  "model_error": {
   "value": 0.08,
   "unit": "share of torque, one standard deviation",
   "status": "calculated: root mean square difference from the measured KTM 510, see results.md. One engine only"
  },
- "compression_note": "Compression ratios left empty come from tools/cylinder/inputs.json. 12:1 for the modified engine is documented in D-15."
+ "compression_note": "Compression ratios left empty come from tools/cylinder/inputs.json."
 }
