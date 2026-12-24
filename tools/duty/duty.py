@@ -23,6 +23,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tools/cylinder"))
 import cylinder as cy  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/interface"))
+from check_interface import REFERENCE, agreed  # noqa: E402
 
 SPEC = json.loads((HERE / "inputs.json").read_text())
 CYL = json.loads((ROOT / "tools/cylinder/inputs.json").read_text())
@@ -54,10 +56,9 @@ def shaft_planes():
     start, = drawn("clutch_basket.part", rf"sketch gear_plan on yz\({num}\)")
     width, = drawn("clutch_basket.part", rf"primary_gear = extrude\(gear_plan, {num}\)")
     thick, = drawn("output_sprocket.part", rf"sprocket = extrude\(plan, {num}\)")
-    shoulder = BOX["sprocket_seat"][0]
     return dict(gears=[drawn(box, rf"joint output_gear_{i}_turn = .*offset_a: place\(origin: \[0, 0, {num}\]")[0] for i in range(1, 6)],
                 main=(at("left_main_bearing"), at("right_main_bearing")), out=(at("left_out_bearing"), at("right_out_bearing")),
-                sprocket=shoulder + thick / 2, primary=start + width / 2)
+                sprocket=BOX["sprocket_shoulder"] + thick / 2, primary=start + width / 2)
 
 
 ROAD = {k: get("road", k) for k in SPEC["road"]} | {"mass": get("bike", "mass", src=BUD)}
@@ -65,6 +66,10 @@ HEAT = dict(zip(("piston_to_oil", "exhaust_port", "friction_to_oil"), get("heat"
 COOL = {k: get("coolant", k) for k in SPEC["coolant"]} | {"rise": get("heat", "coolant_rise", src=BUD)}
 BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]} | {"chain_pitch": get("bike", "pitch", src=BUD)}
 PLANES = shaft_planes()
+SHAFT_END, *OUTPUT, _ = agreed((ROOT / REFERENCE).read_text(encoding="utf-8"))["output"]   # across, then aft and up from the swingarm pivot
+CRANK = [-drawn("case_left.part", rf"param {k}: length = ([\d.]+)")[0] for k in ("pivot_y", "pivot_z")]
+MAIN_FROM_CRANK = np.subtract(BOX["mainshaft"], CRANK)
+OUTPUT_FROM_MAIN = np.subtract(OUTPUT, BOX["mainshaft"])
 TEETH = [get("gearing", "first", src=MOD), *BOX["teeth_second_to_fourth"], get("gearing", "fifth", src=MOD)]
 FINAL_DRIVES = {"standard": get("gearing", "pairs", src=MOD)[0], "chosen": get("gearing", "chosen", src=MOD)}
 STATES = [s | {"kmh": get("gearing", s["speed_from"], src=MOD) * 1.609344} if "speed_from" in s else s for s in get("states")]   # mph to km/h
@@ -149,11 +154,11 @@ def shaft_loads(gear, torque, sprocket, planes=PLANES):
     a, b = TEETH[gear - 1]
     main = torque * PRIMARY[1] / PRIMARY[0]
     tan = math.tan(math.radians(BOX["pressure_angle"]))
-    along = np.array(BOX["output_from_mainshaft"]); centres = np.hypot(*along); along = along / centres
+    centres = np.hypot(*OUTPUT_FROM_MAIN); along = OUTPUT_FROM_MAIN / centres
     down = np.array([along[1], -along[0]])
     f = main / (centres / 1000 * a / (a + b))
     on_output = f * (down + tan * along)
-    crank = np.array(BOX["mainshaft_from_crank"]); primary_centres = np.hypot(*crank); crank = crank / primary_centres
+    primary_centres = np.hypot(*MAIN_FROM_CRANK); crank = MAIN_FROM_CRANK / primary_centres
     fp = main / (primary_centres / 1000 * PRIMARY[1] / sum(PRIMARY))
     primary = fp * (np.array([-crank[1], crank[0]]) + tan * crank)
     chain = np.array([main * b / a / (BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)), 0.0])
@@ -302,8 +307,7 @@ def main():
     pull, torque, loads = hardest_pull(FINAL_DRIVES["chosen"])
     standard = hardest_pull(FINAL_DRIVES["standard"])
     # The two limits: the sprocket level with the end of the shaft, and the bearing directly behind the seal
-    shoulder, end = BOX["sprocket_seat"]
-    furthest = end - (PLANES["sprocket"] - shoulder)
+    furthest = SHAFT_END - (PLANES["sprocket"] - BOX["sprocket_shoulder"])
     seal_face, seal, bearing = BOX["seal_and_bearing"]
     closest = seal_face - seal - bearing / 2
     outer, near = (hardest_pull(FINAL_DRIVES["chosen"], PLANES | change)[2]["Output shaft, sprocket side"] / 1000

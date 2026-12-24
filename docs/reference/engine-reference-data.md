@@ -111,7 +111,7 @@ Distances are from the centre plane, on the generator side. They were measured o
 | Feature | Position or size, mm | Status |
 |---|---|---|
 | Case face round the oil seal | 81.1 | measured |
-| Collar, diameter | 32.0 | measured; it matches the 32 x 40 x 5 seal in the parts catalogue (documented, issue #17) |
+| Collar, diameter | about 32 | measured; it matches the 32 x 40 x 5 seal in the parts catalogue (documented, issue #17) |
 | Collar, outer face | 98.9 | measured |
 | Splines, outside diameter | about 25 | measured |
 | End of the shaft | 115.4 | measured |

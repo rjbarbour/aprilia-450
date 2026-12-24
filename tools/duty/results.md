@@ -28,45 +28,45 @@ Average speed 42 km/h.
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 7,629 | 66% | 13.7 | 15.8% | 4.3 | 47.1 | 10.1 | 4.8 |
-| Overtaking, full throttle | 8,166 | 71% | 37.9 | 100.0% | 8.4 | 117.5 | 18.2 | 6.7 |
+| Dual carriageway, 70 mph | 7,629 | 66% | 13.7 | 15.9% | 4.3 | 47.1 | 10.1 | 4.8 |
+| Overtaking, full throttle | 8,166 | 71% | 37.9 | 100.0% | 8.4 | 117.3 | 18.2 | 6.7 |
 | Lane, firm and level | 3,108 | 27% | 0.9 | 0.6% | 1.7 | 6.2 | 2.3 | 1.1 |
 | Lane, soft climb | 2,839 | 25% | 1.9 | 0.9% | 2.3 | 8.5 | 2.7 | 1.1 |
 | Standing at idle | 1,900 | 17% | 0.0 | 0.2% | 1.3 | 2.1 | 1.1 | 0.5 |
-| Limiter, full throttle, held | 11,500 | 100% | 40.9 | 100.0% | 7.6 | 141.8 | 23.5 | 10.5 |
+| Limiter, full throttle, held | 11,500 | 100% | 40.8 | 100.0% | 7.6 | 141.6 | 23.5 | 10.5 |
 
 ## Modified original, final drive 15/44, 12:1
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 6,994 | 70% | 13.7 | 16.3% | 4.3 | 45.9 | 9.6 | 4.3 |
-| Overtaking, full throttle | 7,485 | 75% | 35.3 | 100.0% | 7.9 | 110.6 | 16.9 | 6.0 |
+| Dual carriageway, 70 mph | 6,994 | 70% | 13.7 | 16.4% | 4.3 | 45.8 | 9.6 | 4.3 |
+| Overtaking, full throttle | 7,485 | 75% | 35.3 | 100.0% | 7.9 | 110.5 | 16.9 | 6.0 |
 | Lane, firm and level | 2,849 | 28% | 0.9 | 0.6% | 1.6 | 5.9 | 2.1 | 1.0 |
 | Lane, soft climb | 2,602 | 26% | 1.9 | 0.9% | 2.2 | 8.3 | 2.6 | 1.0 |
 | Standing at idle | 1,900 | 19% | 0.0 | 0.2% | 1.2 | 2.1 | 1.1 | 0.5 |
-| Limiter, full throttle, held | 10,000 | 100% | 40.2 | 100.0% | 7.5 | 133.2 | 21.1 | 8.6 |
+| Limiter, full throttle, held | 10,000 | 100% | 40.1 | 100.0% | 7.5 | 132.9 | 21.1 | 8.6 |
 
-## Custom, final drive 15/44, 11.6:1
+## Custom, final drive 15/44, 11.78:1
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 6,994 | 78% | 13.7 | 15.6% | 4.1 | 46.1 | 9.5 | 4.3 |
-| Overtaking, full throttle | 7,485 | 83% | 35.3 | 100.0% | 7.8 | 110.8 | 16.9 | 5.9 |
-| Lane, firm and level | 2,849 | 32% | 0.9 | 0.6% | 1.6 | 5.9 | 2.1 | 1.0 |
+| Dual carriageway, 70 mph | 6,994 | 78% | 13.7 | 14.4% | 4.1 | 46.1 | 9.5 | 4.3 |
+| Overtaking, full throttle | 7,485 | 83% | 34.8 | 100.0% | 7.7 | 108.0 | 16.6 | 5.9 |
+| Lane, firm and level | 2,849 | 32% | 0.9 | 0.5% | 1.6 | 5.9 | 2.1 | 1.0 |
 | Lane, soft climb | 2,602 | 29% | 1.9 | 0.9% | 2.1 | 8.3 | 2.5 | 1.0 |
-| Standing at idle | 1,900 | 21% | 0.0 | 0.2% | 1.2 | 2.1 | 1.1 | 0.5 |
-| Limiter, full throttle, held | 9,000 | 100% | 39.0 | 100.0% | 7.5 | 126.1 | 19.5 | 7.5 |
+| Standing at idle | 1,900 | 21% | 0.0 | 0.2% | 1.1 | 2.1 | 1.1 | 0.5 |
+| Limiter, full throttle, held | 9,000 | 100% | 38.7 | 100.0% | 7.5 | 124.2 | 19.2 | 7.4 |
 
-## Custom, standard gearing, final drive 15/48, 11.6:1
+## Custom, standard gearing, final drive 15/48, 11.78:1
 
 | State | rpm | Share of limiter | Power, kW | Throttle area open | Peak pressure, MPa | Fuel, kW | To coolant, kW | To oil, kW |
 |---|---|---|---|---|---|---|---|---|
-| Dual carriageway, 70 mph | 7,629 | 85% | 13.7 | 15.8% | 3.9 | 48.1 | 10.1 | 4.8 |
-| Overtaking, full throttle | 8,166 | 91% | 37.2 | 100.0% | 7.7 | 118.1 | 18.1 | 6.6 |
-| Lane, firm and level | 3,108 | 35% | 0.9 | 0.6% | 1.5 | 6.3 | 2.3 | 1.1 |
+| Dual carriageway, 70 mph | 7,629 | 85% | 13.7 | 14.5% | 4.0 | 48.1 | 10.0 | 4.8 |
+| Overtaking, full throttle | 8,166 | 91% | 36.7 | 100.0% | 7.6 | 115.4 | 17.8 | 6.6 |
+| Lane, firm and level | 3,108 | 35% | 0.9 | 0.6% | 1.5 | 6.4 | 2.3 | 1.1 |
 | Lane, soft climb | 2,839 | 32% | 1.9 | 0.9% | 2.0 | 8.6 | 2.6 | 1.1 |
-| Standing at idle | 1,900 | 21% | 0.0 | 0.2% | 1.2 | 2.1 | 1.1 | 0.5 |
-| Limiter, full throttle, held | 9,000 | 100% | 39.0 | 100.0% | 7.5 | 126.1 | 19.5 | 7.5 |
+| Standing at idle | 1,900 | 21% | 0.0 | 0.2% | 1.1 | 2.1 | 1.1 | 0.5 |
+| Limiter, full throttle, held | 9,000 | 100% | 38.7 | 100.0% | 7.5 | 124.2 | 19.2 | 7.4 |
 
 ## What the ride asks of each engine
 
@@ -87,8 +87,8 @@ Full throttle in fifth: the low figure has no pipe tuning, the high one matches 
 |---|---|---|---|---|
 | Original | 15/48 | 13.7 | 23 to 36 | 1.4 to 3.2 |
 | Modified original | 15/44 | 13.7 | 21 to 34 | 1.1 to 2.8 |
-| Custom | 15/44 | 13.7 | 22 to 34 | 1.2 to 2.8 |
-| Custom, standard gearing | 15/48 | 13.7 | 24 to 36 | 1.4 to 3.1 |
+| Custom | 15/44 | 13.7 | 23 to 33 | 1.4 to 2.7 |
+| Custom, standard gearing | 15/48 | 13.7 | 25 to 35 | 1.6 to 3.0 |
 
 ## Cooling
 
@@ -101,13 +101,13 @@ Flow for a rise of 8 K across the engine. The radiators' conductance is the heat
 | Modified original | Lane, firm and level | 2.1 | 4 | 1.5 | 33 | 4 |
 | Modified original | Lane, soft climb | 2.6 | 5 | 1.9 | 39 | 5 |
 | Modified original | Standing at idle | 1.1 | 2 | 1.1 | 16 | 2 |
-| Modified original | Limiter, full throttle, held | 21.1 | 41 | 4.1 | 325 | 40 |
+| Modified original | Limiter, full throttle, held | 21.1 | 41 | 4.1 | 324 | 40 |
 | Custom | Dual carriageway, 70 mph | 9.5 | 19 | 2.7 | 146 | 18 |
-| Custom | Overtaking, full throttle | 16.9 | 33 | 4.4 | 259 | 32 |
+| Custom | Overtaking, full throttle | 16.6 | 33 | 4.3 | 255 | 32 |
 | Custom | Lane, firm and level | 2.1 | 4 | 1.5 | 33 | 4 |
 | Custom | Lane, soft climb | 2.5 | 5 | 1.9 | 39 | 5 |
 | Custom | Standing at idle | 1.1 | 2 | 1.1 | 16 | 2 |
-| Custom | Limiter, full throttle, held | 19.5 | 38 | 4.3 | 300 | 37 |
+| Custom | Limiter, full throttle, held | 19.2 | 38 | 4.2 | 296 | 37 |
 
 ## Gearbox bearings, both engines
 
@@ -115,21 +115,21 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 
 | Engine | Bearing | Rating, kN | Life, h | Most of the damage |
 |---|---|---|---|---|
-| Modified original | Input shaft, left | 9.95 | 8,815 | Overtaking, full throttle, 54% |
-| Modified original | Input shaft, clutch side | 14.8 | 888 | Overtaking, full throttle, 63% |
-| Modified original | Output shaft, sprocket side | 14.8 | 700 | Overtaking, full throttle, 74% |
-| Modified original | Output shaft, right | 14.3 | 5,203 | Overtaking, full throttle, 56% |
-| Custom | Input shaft, left | 9.95 | 8,826 | Overtaking, full throttle, 54% |
-| Custom | Input shaft, clutch side | 14.8 | 891 | Overtaking, full throttle, 62% |
-| Custom | Output shaft, sprocket side | 14.8 | 702 | Overtaking, full throttle, 74% |
-| Custom | Output shaft, right | 14.3 | 5,216 | Overtaking, full throttle, 55% |
+| Modified original | Input shaft, left | 9.95 | 8,806 | Overtaking, full throttle, 54% |
+| Modified original | Input shaft, clutch side | 14.8 | 892 | Overtaking, full throttle, 62% |
+| Modified original | Output shaft, sprocket side | 14.8 | 701 | Overtaking, full throttle, 74% |
+| Modified original | Output shaft, right | 14.3 | 5,210 | Overtaking, full throttle, 56% |
+| Custom | Input shaft, left | 9.95 | 9,052 | Overtaking, full throttle, 53% |
+| Custom | Input shaft, clutch side | 14.8 | 918 | Overtaking, full throttle, 61% |
+| Custom | Output shaft, sprocket side | 14.8 | 725 | Overtaking, full throttle, 73% |
+| Custom | Output shaft, right | 14.3 | 5,343 | Overtaking, full throttle, 54% |
 
 The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:
 
 | Engine | Life of the set, h |
 |---|---|
-| Modified original | 386 |
-| Custom | 388 |
+| Modified original | 387 |
+| Custom | 400 |
 
 ## Gearbox bearings, hardest pull
 
@@ -138,4 +138,4 @@ First gear on 15/44, with all the weight of bike and rider on the rear wheel and
 | Bearing | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
 |---|---|---|---|---|
 | Output shaft, sprocket side | 11.3 | 17.0 | 7.8 | 0.69 and 0.46 |
-| Input shaft, clutch side | 2.7 | 4.1 | 7.8 | 2.89 and 1.92 |
+| Input shaft, clutch side | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |

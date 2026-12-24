@@ -118,7 +118,7 @@ def _rocker_at(cy):
     # The lift curve is the one gen/camlobes.py drew the lobe from; full lift comes when the lobe points straight up the head.
     import json, re, numpy as np
     c = json.load(open('/home/claude/gen/camlobes.json'))['exhaust']
-    centre = float(re.search(r'param centre: angle = ([\d.]+)', open(P + 'camshaft.part.txt').read()).group(1))
+    centre = float(re.search(r'param exhaust_centre: angle = ([\d.]+)', open(P + 'camshaft.part.txt').read()).group(1))
     hand, ratio, cam_at = CAM[cy]; a = (cam_at + hand * centre + 180) % 360 - 180          # cam angle from full exhaust lift
     lift = float(np.interp(abs(a), c['alpha_deg'], c['valve_lift_curve'], right=0))
     return round(-lift * 360 / PER_TURN, 3) + 0.0                                          # the + 0.0 turns a minus zero into zero
@@ -148,7 +148,7 @@ def cylinder(cy):
         s.use(v + '_valve', 'valve', head_d=25, length=77.8)
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
-        s.use(v + '_spring', 'valve_spring', seat=45); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
+        s.use(v + '_spring', 'valve_spring', seat=45, wire=3, coil_d=17, coils=3.75, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
     s.use('cam', 'camshaft', hand=hand)
     s.a('  joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: %s deg)' % cam_at)
     for v in ('in_a', 'in_b'): s.a('  close %s_ride = rides(%s_bucket.axle, cam.rim_%s, radius: 3000)' % (v, v, v))

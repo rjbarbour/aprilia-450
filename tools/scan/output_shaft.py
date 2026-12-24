@@ -2,11 +2,16 @@
 
 The sprocket is not on the scanned shaft, so the shoulder it seats against and the end of the shaft limit where it can be.
 Distances are from the centre plane, mm, left positive."""
+import sys
+
 import numpy as np
-from paths import OUT, need
+from paths import HERE, OUT, need
+
+sys.path.insert(0, str(HERE.parent / 'interface'))
+from check_interface import REFERENCE, ROOT, agreed  # noqa: E402
 
 Q = np.load(need(OUT / 'cloud.npy'))
-AXIS = (-61.31, -4.72)                                               # aft and up: the circle at the shaft's end, from an.py
+_, *AXIS, _ = agreed((ROOT / REFERENCE).read_text(encoding='utf-8'))['output']   # aft and up of the shaft's end
 r = np.hypot(Q[:, 1] - AXIS[0], Q[:, 2] - AXIS[1])
 
 

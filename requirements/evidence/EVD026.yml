@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 6 mm wide as drawn | exhaust | 1104
+- keyword: 6 mm wide as drawn | 1096
   path: tools/valvetrain/results.md
   type: file
 result: against
-reviewed: S8iYutJm1UpOXPtbkyc7DypBnGvy1Ec2QCJb-u_-g9M=
+reviewed: mkcCRDjY63BrIV7OHLMA3-BVrsuK8KSWqCsbNjADriM=
 source: tools/valvetrain/results.md
 status: calculated
 text: |
-  At 9,000 rpm no draft inlet spring meets every target with the lobe in the model, though one does with the proposed lobe. The exhaust lobe reaches 1,104 MPa on its 6 mm width, against 600 to 750 MPa from a teaching source. Valve gear taken as rigid; gas force left out.
-version: 1798066010-f93a
+  At 9,000 rpm the draft inlet and exhaust springs now drawn meet every target set for them (targets partly assumed). The exhaust lobe reaches 1,096 MPa on its 6 mm width, against 600 to 750 MPa from a teaching source. Valve gear taken as rigid; gas force left out.
+version: 1798072148-e299
