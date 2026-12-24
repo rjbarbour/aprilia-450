@@ -132,6 +132,24 @@ def spread(three, digits=1):
     return f"{three[1]:.{digits}f} ({three[0]:.{digits}f} to {three[2]:.{digits}f})"
 
 
+def water_pump(rpm, flow):
+    """Pressure that the drawn water pump can raise at a crank speed, against the coolant flow it is asked for, l/min."""
+    def drawn(part, pattern):
+        return float(re.search(pattern, (ROOT / "model/source" / f"{part}.part.txt").read_text(encoding="utf-8")).group(1))
+    across, vanes = drawn("water_pump_impeller", r"disc = circle\(d: ([\d.]+)\)"), drawn("water_pump_impeller", r"count: (\d+)")
+    pipe, small = drawn("water_pump_front", r"inlet_bore = cut\(.*d: ([\d.]+), bend"), drawn("water_pump_gear", r"g = gear\((\d+)")
+    ratio = drawn("timing_gear", r"g = gear\((\d+)") / drawn("lay_gear", r"g = gear\((\d+)") * drawn("lay_sprocket_left", r"w = gear\((\d+), module: 1\)") / small
+    rim = math.pi * across / 1000 * rpm * ratio / 60
+    slip = 1 - 0.63 * math.pi / vanes
+    ideal = get("heat", "coolant_density") * rim ** 2 * slip / 1000          # kPa, straight vanes
+    low, high = get("heat", "pump_efficiency")
+    power = flow / 60000 * ideal * 1000
+    return [f"**Water pump.** It turns at {rpm * ratio:,.0f} rpm when the crank turns at {rpm:,.0f} rpm. The rim of its {across:g} mm impeller then moves at {rim:.1f} m/s. "
+            f"With {vanes:.0f} straight vanes it could raise {ideal:.0f} kPa without losses, and between {low * ideal:.0f} and {high * ideal:.0f} kPa at a hydraulic efficiency of {low:.0%} to {high:.0%} (assumed). "
+            f"The circuit is assumed to need {get('heat', 'circuit_loss')} kPa to pass {flow:.0f} l/min. The coolant enters through the {pipe:g} mm inlet at {flow / 60000 / (math.pi / 4 * (pipe / 1000) ** 2):.1f} m/s. "
+            f"The impeller gives the coolant {power:.0f} W, which takes {power / (rpm * ratio * math.pi / 30):.2f} N m, before friction. The circuit's loss has to be calculated or measured with the real radiators and hoses.", ""]
+
+
 def heat():
     shared, tables, engines = model()
     if f"ratio {BOOST}**" not in (ROOT / "tools/cylinder/results.md").read_text():
@@ -158,6 +176,7 @@ def heat():
     pick = [cases[0], cases[1], cases[2], cases[5], (f"Custom, slow running, {slow[1]['rpm']:,.0f} rpm", slow[1])]
     lines += table(["Case", "Heat carried per degree, W/K", "Coolant flow, l/min"],
                    [[n, f"{1000 * c['coolant'][1] / d_air:.0f}", f"{60 * c['coolant'][1] / (cp * rise):.0f}"] for n, c in pick])
+    lines += water_pump(limit, 60 * cases[0][1]["coolant"][1] / (cp * rise))
     film, area, d_oil = get("heat", "air_film"), get("heat", "case_area") + get("heat", "tank_area"), get("heat", "oil_to_air")
     shed = [h * area * d_oil / 1000 for h in film]
     c70 = cases[2][1]
@@ -277,7 +296,7 @@ def pipe_loss(name, length, flow, viscosity, entry=1.5):
 
 
 def pressure_side(speeds, deliver):
-    """What the filter, its bypass, the relief valve and the scavenge sets must do. The main shells are taken as pressed in."""
+    """What the filter, its bypass, the relief valve and the scavenge sets must do."""
     end, rho, coef = len(speeds) - 1, get("oil", "density"), get("oil", "jet_flow")
     hot, freezing = get("oil", "film_viscosity")[1] / 1000, get("oil", "cold_viscosity")
     outer, inner, long = get("oil", "element_out"), get("oil", "element_in"), get("oil", "element_long") - get("oil", "element_ends")
@@ -309,7 +328,7 @@ def pressure_side(speeds, deliver):
             return first, min(element, bypass) if bypassed else element, last
 
         def taken(left):
-            return demand(left, 1000 * viscosity, True, speeds[i], hot=viscosity == hot, main_clearance=get("oil", "proposed"))
+            return demand(left, 1000 * viscosity, True, speeds[i], hot=viscosity == hot)
 
         def at_pump(pressure):
             left = halve(0.0, pressure, lambda x: x + sum(losses(sum(taken(x).values()))) < pressure)
