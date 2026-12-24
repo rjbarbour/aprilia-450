@@ -9,6 +9,7 @@ Written by `duty.py`; do not edit by hand. Every figure is calculated from `inpu
 | Shares of running time add up to one | 1.000 | pass |
 | Power at 70 mph, against the figure of about 14 kW on issue #8 | 13.7 kW | pass |
 | Engine speed at 70 mph, 15/48, against 7,629 rpm in tools/modified | 7,629 rpm | pass |
+| Set life of two equal bearings, against 2^(-0.9) of one | 536 h | pass |
 | Chain pull times chain speed equals the crank power, every gear | agrees | pass |
 
 ## The ride
@@ -122,3 +123,19 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 | Custom | Input shaft, clutch side | 14.8 | 780 | Overtaking, full throttle, 62% |
 | Custom | Output shaft, sprocket side | 14.8 | 787 | Overtaking, full throttle, 74% |
 | Custom | Output shaft, right | 14.3 | 4,001 | Overtaking, full throttle, 56% |
+
+The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:
+
+| Engine | Life of the set, h |
+|---|---|
+| Modified original | 379 |
+| Custom | 380 |
+
+## Gearbox bearings, hardest pull
+
+First gear on 15/48, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 5.5 kN, which takes 32 N m at the crank. The sprocket's position is a placeholder in the model, and the load on the bearing beside it depends on that position.
+
+| Bearing | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
+|---|---|---|---|---|
+| Output shaft, sprocket side | 10.0 | 15.1 | 7.8 | 0.78 and 0.52 |
+| Input shaft, clutch side | 2.6 | 3.8 | 7.8 | 3.05 and 2.03 |
