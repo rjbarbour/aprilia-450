@@ -51,12 +51,12 @@ Clearance 21 µm on the radius when warm: 25 µm as drawn, less what the titaniu
 
 | rpm | Highest load, average cycle, MPa | Oil in the film, °C | Viscosity, mPa·s | Least film, average cycle, µm | At, degrees after firing top dead centre | Least film, strongest cycles, µm | Least film, no gas load, µm | Strongest cycles, oil arriving at 140 °C, µm |
 |---|---|---|---|---|---|---|---|---|
-| 2,000 | 53 | 130 | 7.8 | 0.6 | 46 | 0.5 | 5.7 | 0.3 |
-| 3,000 | 51 | 133 | 7.3 | 0.9 | 50 | 0.7 | 4.1 | 0.5 |
-| 5,000 | 46 | 139 | 6.6 | 1.5 | 279 | 1.2 | 2.5 | 1.0 |
-| 7,000 | 41 | 144 | 6.1 | 1.2 | 277 | 1.1 | 1.7 | 0.9 |
-| 8,000 | 37 | 146 | 5.8 | 1.0 | 275 | 1.0 | 1.5 | 0.8 |
-| 9,000 | 33 | 149 | 5.6 | 0.9 | 274 | 0.9 | 1.3 | 0.7 |
+| 2,000 | 52 | 130 | 7.8 | 0.6 | 47 | 0.5 | 5.7 | 0.4 |
+| 3,000 | 49 | 133 | 7.3 | 0.9 | 51 | 0.7 | 4.1 | 0.6 |
+| 5,000 | 45 | 139 | 6.6 | 1.5 | 279 | 1.3 | 2.5 | 1.0 |
+| 7,000 | 39 | 144 | 6.1 | 1.2 | 277 | 1.1 | 1.7 | 0.9 |
+| 8,000 | 36 | 146 | 5.8 | 1.0 | 275 | 1.0 | 1.5 | 0.8 |
+| 9,000 | 31 | 149 | 5.6 | 0.9 | 274 | 0.9 | 1.3 | 0.7 |
 
 ### Modified original
 
@@ -89,8 +89,8 @@ In fifth gear on level road. The last column is the hottest oil that may reach t
 
 | Engine and tuning | rpm | Highest load, MPa | Oil in the film, arriving at 120 °C, °C | Least film, µm | Heat made in one bearing, W | Oil in the film, arriving at 140 °C, °C | Least film, µm | Share of the cycle under 1.5 µm, oil arriving at 120 °C | Hottest oil that may arrive for a least film of 1.5 µm, °C |
 |---|---|---|---|---|---|---|---|---|---|
-| Custom, sport | 6,994 | 16 | 142 | 1.4 | 209 | 157 | 1.1 | 4% | 115 |
-| Custom, adventure | 6,676 | 22 | 142 | 1.4 | 195 | 157 | 1.1 | 5% | 115 |
+| Custom, sport | 6,994 | 15 | 142 | 1.4 | 208 | 157 | 1.1 | 4% | 115 |
+| Custom, adventure | 6,676 | 21 | 142 | 1.4 | 195 | 157 | 1.1 | 5% | 115 |
 | Modified original, sport | 6,994 | 21 | 158 | 1.1 | 209 | 171 | 0.9 | 23% | 85 |
 | Modified original, adventure | 6,676 | 19 | 157 | 1.1 | 194 | 171 | 0.9 | 19% | 85 |
 
@@ -100,8 +100,8 @@ Least film in µm, by clearance on the radius when warm, with oil arriving at 12
 
 | Engine | Clearance, µm | 2,000 rpm, strongest cycles | Limiter, full throttle, average cycle | 70 mph, adventure |
 |---|---|---|---|---|
-| Custom | 10 | 0.6 (154 °C) | 1.0 (194 °C) | 1.5 (180 °C) |
-| Custom | 15 | 0.6 (139 °C) | 1.0 (166 °C) | 1.5 (156 °C) |
+| Custom | 10 | 0.6 (154 °C) | 1.0 (193 °C) | 1.5 (180 °C) |
+| Custom | 15 | 0.6 (139 °C) | 1.0 (165 °C) | 1.5 (156 °C) |
 | Custom | 20 | 0.5 (131 °C) | 1.0 (151 °C) | 1.4 (143 °C) |
 | Custom | 25 | 0.4 (127 °C) | 0.9 (142 °C) | 1.3 (136 °C) |
 | Custom | 30 | 0.4 (125 °C) | 0.8 (136 °C) | 1.2 (131 °C) |
@@ -113,7 +113,7 @@ Least film in µm, by clearance on the radius when warm, with oil arriving at 12
 
 | Change | Case | Least film before, µm | After, µm |
 |---|---|---|---|
-| Torque limit of 36 N m in place of 42 | Custom, 2,000 rpm, strongest cycles | 0.47 | 0.54 |
+| Torque limit of 36 N m in place of 42 | Custom, 2,000 rpm, strongest cycles | 0.49 | 0.56 |
 | Piston and rod 75% of the assumed mass | Modified, 2,000 rpm, strongest cycles | 0.54 | 0.53 |
 | The same | Modified, 10,000 rpm, average cycle | 0.64 | 0.82 |
 
@@ -132,15 +132,15 @@ The cross drilling leaves the crankpin at two places, 61° either side of the ou
 
 | Part of the pin | 2,000 rpm, strongest cycles | 5,000 rpm, strongest cycles | 9,000 rpm, average cycle | 70 mph, adventure |
 |---|---|---|---|---|
-| -180° to -150° | 1.6 | 1.6 | 1.3 | 1.9 |
+| -180° to -150° | 1.5 | 1.6 | 1.3 | 1.9 |
 | -150° to -120° | 1.2 | 1.8 | 2.2 | 2.8 |
 | -120° to -90° | 0.8 | 1.7 | 3.7 | 4.1 |
-| -90° to -60° (oil hole) | 0.5 | 1.3 | 4.1 | 4.5 |
-| -60° to -30° | 0.5 | 1.2 | 4.0 | 4.4 |
-| -30° to 0° | 0.5 | 1.4 | 4.7 | 4.9 |
-| 0° to 30° | 1.2 | 2.8 | 11.2 | 9.3 |
-| 30° to 60° | 2.6 | 4.9 | 15.3 | 13.1 |
-| 60° to 90° (oil hole) | 3.6 | 4.2 | 16.3 | 13.8 |
-| 90° to 120° | 3.5 | 2.5 | 15.5 | 11.9 |
+| -90° to -60° (oil hole) | 0.6 | 1.3 | 4.2 | 4.7 |
+| -60° to -30° | 0.5 | 1.3 | 4.2 | 4.6 |
+| -30° to 0° | 0.5 | 1.4 | 5.1 | 5.2 |
+| 0° to 30° | 1.2 | 2.9 | 12.1 | 9.9 |
+| 30° to 60° | 2.6 | 4.9 | 16.3 | 13.8 |
+| 60° to 90° (oil hole) | 3.6 | 4.1 | 16.8 | 14.3 |
+| 90° to 120° | 3.5 | 2.6 | 16.2 | 11.1 |
 | 120° to 150° | 3.4 | 1.4 | 0.9 | 1.4 |
-| 150° to 180° | 1.7 | 1.4 | 1.0 | 1.4 |
+| 150° to 180° | 1.6 | 1.4 | 1.0 | 1.4 |
