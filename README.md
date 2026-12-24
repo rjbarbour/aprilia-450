@@ -77,6 +77,7 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | Sums for the modified original engine: rev limit, piston, springs, gearing, flywheel, oil | [`tools/modified/`](tools/modified/) | Script | Supporting; decision D-15 holds the choices |
 | Load cases: full-throttle curve, bearing loads on it, low-speed running | [`tools/loadcases/`](tools/loadcases/) | Script | Supporting; the design basis quotes it |
 | Reference ride: engine speed, heat and gearbox bearing life | [`tools/duty/`](tools/duty/) | Script | Supporting; the design basis quotes it |
+| Sport and adventure tunings compared, with 70 mph held for hours | [`tools/tunings/`](tools/tunings/) | Script | Supporting; the design basis quotes it |
 | Whole-engine budgets for the custom engine: mass, heat, fuel, electrical charge, chain pull | [`tools/budgets/`](tools/budgets/) | Script | Supporting; the review that uses them is on issue #60 |
 | Library and command line for designing a cam lobe, for any engine | [camshaft-profile-designer](https://github.com/rjbarbour/camshaft-profile-designer), its own repository | Library | Supporting; pinned in `tools/cam/requirements.txt`; this engine's cam inputs are in `tools/cam/` |
 | Draft valve springs and contact stress on the cam lobes | [`tools/valvetrain/`](tools/valvetrain/) | Calculation | Supporting; draft |

@@ -34,7 +34,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Case joint screw M7 | 1 | Flanged hexagon screw M7 x 1 x 75, class 10.9 | Steel | bought | Off the shelf |  |  |
 | Case joint screw M7 | 6 | Flanged hexagon screw M7 x 1 x 80, class 10.9 | Steel | bought | Off the shelf |  |  |
 | Main bearing half-shells, pair | 2 | Plain main half-shells, pair, 38 x 41 x 24, with an oil groove in the upper half only and a feed hole | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
-| Upper mount spacer | 1 |  | 4130 steel | saw then turn | Custom |  |  |
+| Upper mount spacer | 1 |  | 7075-T6 | saw then turn | Custom |  |  |
 | Alternator cover | 1 |  | AZ91 magnesium | cast then machine then coat | Custom |  |  |
 | Clutch cover | 1 |  | AZ91 magnesium | cast then machine then coat | Custom |  |  |
 | Sprocket guard | 1 |  | PA66 GF30 | injection moulding | Custom |  |  |

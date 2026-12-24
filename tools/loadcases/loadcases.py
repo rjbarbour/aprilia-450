@@ -45,25 +45,25 @@ def strongest(p, factor):
     return np.where((np.arange(N) < 120) | (np.arange(N) > 700), p * factor, p)
 
 
-def capped(build, rpm):
+def capped(build, rpm, cap=CAP):
     """Full throttle with the inlet pressure lowered, where needed, until the torque is no more than the cap."""
     run = lambda ratio: build.e.cycle(rpm, 1.0, build.burn, build.centre, build.tables, ratio)  # noqa: E731
     r, ratio = run(build.raised), build.raised
-    if r["torque"] > CAP:
-        lo, hi = 0.8, build.raised
+    if r["torque"] > cap:
+        lo, hi = 0.6, build.raised
         for _ in range(20):
             ratio = (lo + hi) / 2
             r = run(ratio)
-            lo, hi = (ratio, hi) if r["torque"] < CAP else (lo, ratio)
-        if abs(r["torque"] - CAP) > 0.05:
-            raise SystemExit(f"no inlet pressure gives {CAP} N m at {rpm} rpm")
+            lo, hi = (ratio, hi) if r["torque"] < cap else (lo, ratio)
+        if abs(r["torque"] - cap) > 0.05:
+            raise SystemExit(f"no inlet pressure gives {cap} N m at {rpm} rpm")
     return r, ratio
 
 
-def curve(build, train, rod_area, main_area, speeds, strong):
+def curve(build, train, rod_area, main_area, speeds, strong, cap=CAP):
     rows = []
     for rpm in speeds:
-        r, ratio = capped(build, rpm)
+        r, ratio = capped(build, rpm, cap)
         a, b = (train.loads(p, rpm) for p in (history(r), strongest(history(r), strong)))
         big = lambda f: max(np.abs(x).max() for x in f)  # noqa: E731
         rows.append(dict(rpm=rpm, ratio=ratio, torque=r["torque"], hp=r["power"] / 745.7, peak=r["pmax"] / 1e6, rod=big(a["rod"]) / 1e3, rod_strong=big(b["rod"]) / 1e3,
