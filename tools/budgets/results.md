@@ -4,11 +4,11 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798076913-7245. 223 bodies, **36.73 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798080941-3543. 223 bodies, **36.82 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.81 | 24% | case right 4.50, case left 4.31 |
+| Cases | 8.89 | 24% | case right 4.53, case left 4.36 |
 | Clutch and gearbox | 6.78 | 18% | mainshaft 1.12, shift drum 0.80, clutch pack 0.71 |
 | Rear cylinder, head and valve gear | 4.82 | 13% | head 2.28, barrel 0.71, cam 0.34 |
 | Front cylinder, head and valve gear | 4.82 | 13% | head 2.28, barrel 0.71, cam 0.34 |
@@ -40,8 +40,8 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 36.7 | +4.3 kg, +13% |
-| And with the parts not drawn | 38.9 (38.0 to 40.3) | +6.5 kg (+5.6 to +7.9), +20% |
+| As drawn | 36.8 | +4.4 kg, +14% |
+| And with the parts not drawn | 39.0 (38.1 to 40.4) | +6.6 kg (+5.7 to +8.0), +20% |
 | The same, less parts the claim may leave out | 37.9 | +5.5 kg |
 
 The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 1.06 kg. Oil, coolant and hoses are in none of these figures.

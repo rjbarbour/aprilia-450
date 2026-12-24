@@ -133,9 +133,15 @@ part "Crankcase, left half" {
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
   // Upper frame mount D: a lug on the ridge between the decks
   sketch lug_plan on yz(68) {
-    lug = polygon([[-21.78, 139.5], [-52.0, 134.4], [top_y - 12.7, top_z - 2.9], [top_y + 12.8, top_z + 2.3]]) + circle(r: 13, center: [top_y, top_z])
+    lug = polygon([[-21.78, 122], [-66, 98], [-60, 126], [top_y - 12.7, top_z - 2.9], [top_y + 12.8, top_z + 2.3]]) + circle(r: 13, center: [top_y, top_z])
   }
   top_lug = extrude(lug_plan, 10.6)
+  // why: the lug met the case only along part of its foot and had a sharp corner there, so the calculated stress was too high (#14). Its foot now passes through the roof and spreads forward, a rib ties its inner side to the ridge below the spacer, and the corners at the foot are rounded. The bolt hole and the outer face have not moved
+  // rough: the loads that reach this mount from the frame are not known
+  sketch lug_rib_plan on xz(37.8) { rib = polygon([[50, 125], [74, 123], [74, 160], [68, 160], [50, 144]]) }
+  lug_rib = extrude(lug_rib_plan, 32.4, both: true)
+  lug_corner_rear = fillet(edges(near: [73, -21.6, 141.3]), 4)
+  lug_corner_front = fillet(edges(near: [73, -64.6, 104.5]), 4)
 
 '''+frames()+'''
   // Crank chamber and gearbox, kept apart so the gearbox runs in its own oil
@@ -351,9 +357,14 @@ part "Crankcase, right half" {
   sketch chest_pocket_plan on yz(-half_w - 5) { pocket = offset(chest_shape(1), -5) }
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
   sketch lug_plan on yz(-68) {
-    lug = polygon([[-32.39, 137.9], [-4.94, 143.4], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
+    lug = polygon([[-32.39, 114], [12, 114], [8, 131], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
   }
   top_lug = extrude(lug_plan, 10.6, down: true)
+  // why: as in the left half, the lug's foot passes through the roof and is wider, here to the rear, with a rib on its inner side and rounded corners
+  sketch lug_rib_plan on xz(20) { rib = polygon([[-50, 128], [-74, 122], [-74, 160], [-68, 160], [-50, 146]]) }
+  lug_rib = extrude(lug_rib_plan, 26, both: true)
+  lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 4)
+  lug_corner_rear = fillet(edges(near: [-73, 9.4, 125.5]), 4)
   // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
   pressure_boss = tube(along: [['''+on_pressure(0)+'''], ['''+on_pressure(17)+''']], d: 18)
   main_feed_boss = tube(along: [[-'''+str(FEED_X)+''', '''+str(GY)+''', '''+str(GZ)+'''], [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+''']], d: 13)
@@ -486,7 +497,8 @@ part "Crankcase, right half" {
   chain_way = cut(chain_plan, depth: 15)
 
   // Room for the lay gear tips next to the front deck wall
-  lay_gear_room = cut(along: [[-78, lay_y, lay_z], [-64.9, lay_y, lay_z]], d: 102)
+  // The room runs 1 mm past the lug's outer face, so that no thin skin is left under the lug
+  lay_gear_room = cut(along: [[-79.6, lay_y, lay_z], [-64.9, lay_y, lay_z]], d: 102)
   main_bore = cut(along: [[-30, 0, 0], [-66, 0, 0]], d: 41)
   lay_bore = cut(along: [[1, lay_y, lay_z], [-66, lay_y, lay_z]], d: 13)
   breather_passage = cut(along: [['''+'%s, %s, %s' % (VX, *VA)+'''], ['''+'%s, %s, %s' % (VX2, *VB)+''']], d: 12)
