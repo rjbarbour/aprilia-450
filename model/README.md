@@ -345,7 +345,7 @@ An error of 0.03 mm in the centres changes the backlash by 0.022 mm. The least b
 
 ## Oil cooler (issue #156)
 
-Draft choices by Claude, recorded as decision D-31. Nothing here has been built or tested. First saved in live version `1798087568-0cc2`. Sizes are chosen in drafting (assumed) and set in `generators/cases.py`, `generators/cooler.py` and the part files, unless marked otherwise.
+Draft choices by Claude, recorded as decision D-37. Nothing here has been built or tested. First saved in live version `1798087568-0cc2`. Sizes are chosen in drafting (assumed) and set in `generators/cases.py`, `generators/cooler.py` and the part files, unless marked otherwise.
 
 1. **Core.** Sixteen rows, 210 x 122 x 50 mm overall, with M22 x 1.5 ports 122 mm apart (documented, [seller's page](https://dcprestige.co.uk/products/setrab-proline-16-row-oil-cooler-210mm-length-series-1-with-m22-ports-1)). It is calculated to pass about 49 W/K with air at 5 m/s, from the [maker's performance graphs](https://www.s-v-c.co.uk/m/help_and_instructions/Setrab-ProLine-STD-performance-graphs.pdf) (documented). The need is about 41 W/K at a steady 70 mph (calculated on issue #13), and the design basis proposes 45. The air speed behind the front wheel is not known.
 2. **Place.** It lies across the engine below the front exhaust pipe, leaning back 21 degrees. `generators/cooler.py` holds its position.

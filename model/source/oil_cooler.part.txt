@@ -1,6 +1,6 @@
 partdown 2
 part "Oil cooler" {
-  // why: an air cooler keeps the oil's heat out of the coolant, which the radiators could not carry as well at a steady 70 mph (issue #156, decision D-31)
+  // why: an air cooler keeps the oil's heat out of the coolant, which the radiators could not carry as well at a steady 70 mph (issue #156, decision D-37)
   material "3003 aluminium" (density: 0.00273 g/mm3)
   color "#3c4148"
   bought

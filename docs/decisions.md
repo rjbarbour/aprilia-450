@@ -232,7 +232,7 @@ Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #17
 
 No mount, output shaft or port face moves.
 
-## D-31 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
+## D-37 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
 
 The owner requires oil cooling on this engine (2026-12-24). The type, size and place are drafting choices made by Claude under section 6 of `INTENT.md`, for issue #156. Nothing has been built. Figures and what is not settled are in [`model/README.md`](../model/README.md#oil-cooler-issue-156).
 
