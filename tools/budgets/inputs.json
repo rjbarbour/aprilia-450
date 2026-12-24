@@ -40,8 +40,8 @@
     "air_film": {"value": [20, 40, 60], "unit": "W per m2 and K", "status": "assumed: outer surfaces behind the front wheel and radiators at 70 mph"}
   },
   "oil": {
-    "pressure": {"value": [150, 300, 400, 400], "unit": "kPa at the bearings, for the four speeds below", "status": "assumed; the relief valve is drawn to open at 500 kPa"},
-    "speeds": {"value": [1900, 5000, 7629, 9000], "unit": "rpm: idle, middle, 70 mph on 15/48, rev limit", "status": "the idle is documented, the rest follow from the heat table; 5,000 is chosen"},
+    "pressure": {"value": [150, 300, 400, 400], "unit": "kPa at the bearings, at idle, the middle speed, 70 mph and the rev limit", "status": "assumed; the relief valve is drawn to open at 500 kPa"},
+    "middle_speed": {"value": 5000, "unit": "rpm", "status": "chosen"},
     "film_viscosity": {"value": [4.5, 7, 10], "unit": "mPa s: thin, middle, thick", "status": "assumed, issue #13"},
     "cold_viscosity": {"value": 1.5, "unit": "Pa s", "status": "assumed: 10W-60 near 0 C"},
     "density": {"value": 820, "unit": "kg/m3", "status": "recalled: engine oil near 100 C"},
@@ -69,7 +69,7 @@
     "piston_jet": {"value": 1.2, "unit": "mm; one for each piston", "status": "assumed. Not drawn. The original has one in the case (documented, 2003 technical course)"},
     "jet_opens": {"value": 200, "unit": "kPa: a sprung ball keeps each piston jet shut below this", "status": "assumed: usual practice, recalled"},
     "jet_flow": {"value": 0.65, "unit": "ratio of flow to that of a perfect jet", "status": "recalled: sharp-edged hole"},
-    "pump_ratio": {"value": 1.1, "unit": "pump turns for each crank turn", "status": "calculated: 22 to 56 to 20 teeth, as drawn"},
+    "pump_ratio": {"from": "model/source/main.asm.txt", "match": "joint oil_pump_drive = .*ratio: ([\\d.]+)", "note": "pump turns for each crank turn"},
     "pump_efficiency": {"value": 0.75, "unit": "ratio of oil delivered to oil swept, hot", "status": "assumed"},
     "scavenge": {"value": 2.5, "unit": "ratio of scavenge to feed displacement", "status": "recalled: dry sumps use about 2 to 3, because the scavenge side also draws air, taken here as evenly mixed with the oil"},
     "tank_feed_bore": {"from": "model/source/case_right.part.txt", "match": "feed_gallery = cut\\(.*d: ([\\d.]+)\\)"},

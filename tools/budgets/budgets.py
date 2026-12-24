@@ -171,7 +171,7 @@ def heat():
     lines += [f"Oil flow to carry the heat for a rise of {oil_rise} K: {60 * c70['oil'][1] / (oil_cp * oil_rise):.0f} l/min at 70 mph and "
               f"{60 * cases[0][1]['oil'][1] / (oil_cp * oil_rise):.0f} l/min at {limit:,.0f} rpm. A cooler for the middle figure must pass {1000 * gap[1] / d_oil:.0f} W/K to the air.", ""]
 
-    lines += oil(engines["custom"], shared, tables, cases[0][1])
+    lines += oil(c70, cases[0][1])
 
     # fuel
     lhv, rho = cy.LHV, get("fuel", "density")
@@ -233,11 +233,13 @@ def demand(pressure, viscosity, half, rpm, hot=True, main_clearance=None):
                 pistons=2 * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
 
 
-def oil(engine, shared, tables, full):
-    speeds, pressures, visc = get("oil", "speeds"), get("oil", "pressure"), get("oil", "film_viscosity")
+def oil(cruise, full):
+    """The oil account at idle, a middle speed, the 70 mph running point and the rev limit; the last two are cases of the heat table."""
+    speeds = [get("electrical", "idle_speed"), get("oil", "middle_speed"), cruise["rpm"], full["rpm"]]
+    pressures, visc = get("oil", "pressure"), get("oil", "film_viscosity")
     rise, cp, rho = get("heat", "oil_rise"), get("heat", "oil_heat"), get("oil", "density")
     carry = lambda c: 60 * c["oil"][1] / (cp * rise)
-    heat_flow = [carry(at_power(engine, shared, tables, float(speeds[2]), get("gearing", "cruise_power", MOD))), carry(full)]
+    heat_flow = [carry(cruise), carry(full)]
     use = [demand(p, visc[1], True, n) for n, p in zip(speeds, pressures)]
     total = [sum(u.values()) for u in use]
     names = {"mains": "Two main bearings, groove in the upper half", "rods": "Two rod bearings", "cams": "Four camshaft journals", "heads": "Two head jets (not drawn)", "pistons": "Two piston jets (not drawn)"}
@@ -245,7 +247,7 @@ def oil(engine, shared, tables, full):
     heads = ["Idle", "Middle", "70 mph", "Rev limit"]
     rows = [[label] + [f"{u[k]:.1f}" for u in use] for k, label in names.items()]
     rows += [["**Sum**"] + [f"**{t:.1f}**" for t in total], ["Flow to carry the heat for a rise of " f"{rise} K", "", "", f"{heat_flow[0]:.1f}", f"{heat_flow[1]:.1f}"]]
-    lines += table(["Where it goes"] + [f"{h}, {n:,} rpm, {p} kPa" for h, n, p in zip(heads, speeds, pressures)], rows)
+    lines += table(["Where it goes"] + [f"{h}, {n:,.0f} rpm, {p} kPa" for h, n, p in zip(heads, speeds, pressures)], rows)
     end = len(speeds) - 1
     thin, thick = (sum(demand(pressures[end], v, True, speeds[end]).values()) for v in (visc[0], visc[2]))
     ring = demand(pressures[end], visc[1], False, speeds[end])["mains"]
@@ -284,7 +286,7 @@ def oil(engine, shared, tables, full):
     lines += ["Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.", ""]
     d = get("oil", "main_journal")
     lift = rho * (speeds[end] * math.pi / 30) ** 2 / 2 / 1000 * 1e-6 * (d / 2) ** 2
-    lines += [f"The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes {lift:.0f} kPa at {speeds[end]:,} rpm. "
+    lines += [f"The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes {lift:.0f} kPa at {speeds[end]:,.0f} rpm. "
               "Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.", ""]
     return lines
 
