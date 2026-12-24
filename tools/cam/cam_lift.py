@@ -60,7 +60,7 @@ def design_choices(v):
     deg = math.pi / 180
     return dict(lift=v["lift"], ramp_blend=v["ramp_blend_deg"] * deg, ramp_hold=v["ramp_hold_deg"] * deg,
                 ramp_velocity=v["ramp_velocity_mm_per_deg"] / deg, rise_share=v["rise_share"], hold_share=v["hold_share"],
-                fall_share=v["fall_share"], nose_build_share=v["nose_build_share"], reference_lift=v["reference_lift"], target_duration=v["target_duration_cam_deg"] * deg)
+                fall_share=v["fall_share"], nose_build_share=v.get("nose_build_share"), reference_lift=v["reference_lift"], target_duration=v["target_duration_cam_deg"] * deg)
 
 
 def solve_candidate(p):
@@ -163,7 +163,7 @@ def main():
     L.append("## Candidate's construction\n")
     L.append(f"A constant-velocity ramp of {v['ramp_velocity_mm_per_deg']:g} mm/deg, blended in over {v['ramp_blend_deg']:g}° and held for {v['ramp_hold_deg']:g}°, "
              f"then one positive acceleration pulse and a deceleration that builds up to a constant value over the nose. "
-             f"The pulse rises over {v['rise_share']:.0%} of the main half-period, holds for {v['hold_share']:.0%} and falls over {v['fall_share']:.0%}. The deceleration builds over {v['nose_build_share']:.0%}. "
+             f"The pulse rises over {v['rise_share']:.0%} of the main half-period, holds for {v['hold_share']:.0%} and falls over {v['fall_share']:.0%}. The deceleration builds over {v.get('nose_build_share', v['fall_share']):.0%}. "
              f"Each change of acceleration follows a ninth-order smooth step, which has four zero derivatives at each end; the ramp's velocity follows an eleventh-order one. "
              f"So the acceleration's first four derivatives (jerk, snap, crackle, pop) are continuous everywhere. The two amplitudes are solved so that velocity is zero and lift is {v['lift']:.2f} mm at the nose; "
              f"the main half-period ({math.degrees(main_half):.2f}°) is solved so that the period at {v['reference_lift']:g} mm lift is {v['target_duration_cam_deg']:g}°. "

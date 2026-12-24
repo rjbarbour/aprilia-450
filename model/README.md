@@ -8,7 +8,7 @@ Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-23 from t
 - From `1798071962-5505`: the five rod and cap stress set-ups, which the build tool wrote again because parts were added. Their loads and results are the same as before. The rod itself is from version `1798065286-629b`.
 - From `1798072148-e299`: `camshaft`, `piston`, `retainer`, `valve_spring`, `front_cylinder.asm`, `rear_cylinder.asm`, `build_it.tab` and `change.json`. `build_it.tab` also holds the changes made for issue #13.
 
-Every other design file here is the same in all of these versions.
+Every other design file here is the same in all of these versions. `lubrication.asm.txt` differs from that version in one line: it hands the reed valve the case's own screw spacing, which is the same 13.5 mm, so the shape is unchanged.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
