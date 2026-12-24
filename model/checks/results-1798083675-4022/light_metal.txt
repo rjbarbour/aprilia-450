@@ -35,7 +35,7 @@ WHERE THE THICK, LIGHTLY STRESSED METAL IS (largest of any case, 10 mm or more),
 
 WALL THICKNESS OF THE OTHER CASTINGS
                  volume cm3   20 mm or more, cm3   further than 5 mm from any surface, g
-  head                855          312                    553 (each head)
+  head                826          243                    426 (each head; version 1798084603-bdfc, after the corrections of D-27)
   barrel              263           26                     35 (each barrel)
   clutch cover        313            0                      0; almost all of it is 4 to 5 mm
   alternator cover    251            0                      0

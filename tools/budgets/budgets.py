@@ -127,6 +127,7 @@ def savings(rows, est):
     after = [est[1] - total[1][i] / 1000 for i in (2, 1, 0)]
     kg = lambda x: f"{x[1]:.1f} ({x[0]:.1f} to {x[2]:.1f})"  # noqa: E731
     lines += table(["Account, complete and dry with the oil cooler", "kg"], [
+        ["Working target, not confirmed by the owner (decision D-28)", f"{get('mass', 'target'):.1f}"],
         ["Today", f"{est[1]:.1f}"],
         ["After step 1", kg(after)],
         ["After steps 1 and 2", kg([a - total[2][i] / 1000 for a, i in zip(after, (2, 1, 0))])],

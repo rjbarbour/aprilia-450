@@ -172,3 +172,38 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** The mount does not move. The bolt, its holes and the outer faces of the lugs are unchanged. The clamp load still passes from lug to lug through the spacer, over a larger area.
 
 Reversal: a clamp load above about 44 kN, which would bring the pressure on the lugs back near 150 MPa (calculated); corrosion between the aluminium and the steel bolt that a coating or grease does not prevent; or a barrel or throttle that needs the space.
+
+## D-26 The goal is three complete engine models: unmodified, modified and custom (2026-12-24)
+Set by the owner on 2026-12-24: "Let's set a goal to do those three models: unmodified, modified, and custom." It extends D-12, which covered the last two. The rest of this entry is Claude's arrangement of the work, not the owner's.
+
+- **Unmodified:** Aprilia's RXV 450 engine as built, with the evidence status of each main dimension (issue #175).
+- **Modified:** the unmodified model with only the parts of D-15 and D-18 changed, so that a correction to an original part reaches both (issue #177).
+- **Custom:** the existing custom engine model, corrected until a repeat review finds no fault that blocks the design (issue #186).
+- **Milestones.** Each model has its own milestone, and each ends with a review by someone who did not draw the model.
+
+This does not choose an engine: that stays with the owner on issue #30. It does not extend the project to drawings or a prototype, which `INTENT.md`, section 7, leaves to the owner (issue #187). Reversal: the owner drops a model or chooses one engine to finish first.
+
+## D-27 Corrected cylinder head: coolant path, valve seats, nut, plug and spring seats, cap screws and inlet flange in the custom engine (2026-12-24)
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #162. They answer findings from the part review on issue #32. Nothing has been built. The figures and their basis are in [`model/README.md`](../model/README.md).
+
+- **Coolant path.** Coolant now enters each head through five holes in the gasket on the cam chain side, crosses over the exhaust ports and leaves on the other side at the highest point. Before, most of it would have missed the exhaust ports. Two small drillings lead coolant between the exhaust valves.
+- **Outlet.** The coolant outlet of each head moves 21 mm towards the valley between the cylinders.
+- **Valve seats.** Pressed-in seat rings are drawn for all valves. A ring 3 mm wide at the throat is the widest that leaves 2 mm of the head between two rings.
+- **Compression ratio.** The seat pockets and a relief above the top piston ring lower it from 11.78:1 to 11.32:1 (calculated). The ratio is kept for now. A higher piston crown could restore it.
+- **Inlet flange.** Each inlet port face gains a flange with two M6 holes, 64 mm apart on a diagonal, as the original has (measured on the engine scan). It is meant to hold the throttle body, which nothing held before.
+
+**Interface.** The inlet port face keeps its position, angle and 36 mm bore. Its outline changes from a 46 mm ring to a 52 mm ring with two lugs. No frame mount, output shaft or exhaust port face changes.
+
+Reversal: a heat test or a better heat estimate that shows the metal between the exhaust valves too hot for A356; a gasket maker who cannot hold the holes; or a foundry that cannot cast the coolant space.
+
+## D-28 Working mass target of 37 kg for the custom engine (2026-12-24)
+Chosen by Claude as a working figure, for issue #185. **The owner has not confirmed it.** `INTENT.md` lets the custom engine be heavier than the original, "but not by much", and gives no figure. It also asks for a recorded decision when mass grows beyond the original, and this entry records that growth.
+
+- **Target.** The custom engine should weigh no more than 37 kg, complete and dry with its oil cooler. The figure leaves out oil, coolant, hoses, the oil tank and the radiators.
+- **Where it stands.** The forecast is 38.6 kg, and the original is about 32.9 kg without an oil cooler (32.4 to 33.4). Both are calculated in [`tools/budgets/results.md`](../tools/budgets/results.md) with assumed allowances. The 32.4 kg is Aprilia's claim (documented), and what it includes is not known.
+- **How to meet it.** Changes 1 to 5 in that file would bring the forecast to 36.6 kg. Each has its own issue: thick metal in the case halves (#207), solid metal in the heads (#208), the starter (#209), the oil hose unions (#210) and the camshaft bore (#211). None has been drawn. Titanium studs and screws and a thinner clutch cover are held in reserve.
+- **Strength comes first.** The target does not justify thinner metal in the main bearing walls, which are below their fatigue target of 1.5 (issue #14). No strength target is lowered to save mass. The stress work on issue #14 has to check every thinner case section before it is adopted.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: the owner sets another figure; a weighed original engine that differs much from 32.9 kg; loads that need the metal; or half as much crank inertia again, which would add about 1.0 kg (calculated).
