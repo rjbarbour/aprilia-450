@@ -86,7 +86,10 @@ This folder on `main` is the record (decision D-19). The 3D Builds design is the
 
 ## What does not work from a fresh clone
 
-The measurements need the 3D Builds command, which is set up as above from an open 3D Builds design. Everything else, `tools/checks.sh` included, runs without it.
+1. **Measurements.** They need the 3D Builds command, which is set up as above from an open 3D Builds design.
+2. **Scan scripts.** The scripts in `tools/scan/` read the engine scan and the frame scan, which are third-party files and are not in this repository. `output_shaft.py` also needs the output of `an.py` and `cloud.py`, run in that order. [`tools/scan/README.md`](../tools/scan/README.md) gives the inputs and the commands, and [`MANIFEST.md`](../MANIFEST.md) says where to get the scans.
+
+Everything else, `tools/checks.sh` included, runs without either.
 
 ## Figures for this snapshot
 
