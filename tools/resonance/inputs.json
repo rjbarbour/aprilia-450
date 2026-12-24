@@ -15,7 +15,6 @@
   "damping": {"value": [0.01, 0.02, 0.04], "unit": "share of critical damping", "status": "assumed. Not measured on any engine of this kind"},
   "screw_spacing": {"value": 60, "unit": "mm", "status": "assumed: the covers' screws are not drawn"},
   "held_radius": {"value": 14, "unit": "mm round each screw", "status": "assumed, for the case where joints hold only near their screws"},
-  "stator_ring": {"value": [22, 38], "unit": "mm, radii between which the stator is bolted to the inside of the cover's end wall", "status": "assumed: its screws are not drawn"},
   "thrust_height": {"value": 130, "unit": "mm from the crank's axis, where the piston's side thrust is put on the bore; the mains take the balance so that the turning moment is right", "status": "assumed"},
   "speeds": {"value": [2000, 9000, 50], "unit": "rpm: first, last, step", "status": "assumed: from the lowest full-throttle speed of the design basis, section 3, to the limiter of section 4; the step is chosen"}
 }

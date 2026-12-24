@@ -35,8 +35,8 @@ Give a new, empty folder each time the model or `inputs.json` changes. The scrip
 
 ## Method
 
-1. The two case halves, barrels, heads, covers, valve covers and the upper mount spacer are meshed. These carry about 16 of the engine's 36.6 kg.
-2. Every other body in the model is a mass. A shaft and what is on it share their mass between that shaft's two bearings. Other bodies hang on the nearest metal. The stator is bolted to the end wall of the alternator cover on an assumed ring, because its screws are not drawn.
+1. The two case halves, barrels, heads, covers, valve covers and the upper mount spacer are meshed. These carry about 16 of the engine's 36.9 kg.
+2. Every other body in the model is a mass. A shaft and what is on it share their mass between that shaft's two bearings. Other bodies hang on the nearest metal. The stator is held at the three pads inside the alternator cover's end wall where its screws go.
 3. Each joint face moves with the face it sits on. A second run holds the case joint and the covers only within 14 mm of a screw.
 4. Each frame lug sits on a spring that has the same stiffness in every direction. The frame's stiffness is not known, so a range is used. The frame's own mass is left out.
 5. The forces are the gas force on each head, the pistons' side thrust and the main bearing loads from `tools/cranktrain`, at full throttle with the raised inlet. They add up to the shaking force that `tools/cranktrain` gives, to within rounding.
@@ -46,7 +46,7 @@ Give a new, empty folder each time the model or `inputs.json` changes. The scrip
 - **A plain bar.** The first three bending frequencies are within 2% of the formula.
 - **One rigid body on six springs.** With soft mounts the engine should move almost as one body. `check.py` prints both sets of six frequencies.
 - **Repeated stress.** This is half the largest change of stress between any two moments of the cycle, as a von Mises stress. It agrees with trying every pair of moments on 40 made-up stress histories. Forces and stresses are read at 240 moments in each cycle. At 480 moments, the stresses tried change by 0.1 MPa or less and the lug forces by less than 0.01 kN.
-- **Mesh.** On the alternator cover alone, elements of 14, 8 and 5 mm give 589, 551 and 545 Hz. The 8 mm mesh is used. The case halves were not solved on a finer mesh, because the solution would not fit in 16 GB, so their higher frequencies may read a few per cent high.
+- **Mesh.** On the alternator cover alone, elements of 14, 8 and 5 mm give 578, 546 and 539 Hz. The 8 mm mesh is used. The case halves were not solved on a finer mesh, because the solution would not fit in 16 GB, so their higher frequencies may read a few per cent high.
 
 ## Limits
 

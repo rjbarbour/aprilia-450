@@ -46,6 +46,7 @@ def shared(name):
     return SHARED[name]["value"]
 
 
+FINE = 2        # mm, the elements where two faces meet that the mesher finds overlapping
 FACE = number("left_cover.part", r"let face = ([\d.]+)")
 ANGLES = {"f": -number("crank_train.asm", r"let af = ([\d.]+) deg"), "r": number("crank_train.asm", r"let ar = ([\d.]+) deg")}
 MOUNTS = {k: [number("case_left.part", rf"param {k}_{a}: \w+ = (-?[\d.]+)") for a in "yz"] for k in ("top", "rear", "pivot")}
@@ -108,13 +109,42 @@ def mesh(work, part, setting):
     """Mesh one part in a process of its own, because gmsh keeps its memory."""
     big, small, circle = setting
     code = f"""
-import gmsh
-gmsh.initialize(); s = gmsh.option.setNumber
-s('General.Terminal', 0); gmsh.model.occ.importShapes(r'{work / (part + ".brep")}'); gmsh.model.occ.synchronize()
-s('Mesh.MeshSizeMax', {big}); s('Mesh.MeshSizeMin', {small}); s('Mesh.MeshSizeFromCurvature', {circle}); s('Mesh.Algorithm', 6); s('Mesh.Algorithm3D', 1)
-gmsh.model.mesh.generate(3); gmsh.model.mesh.setOrder(2); s('Mesh.MshFileVersion', 2.2); s('Mesh.Binary', 1); gmsh.write(r'{work / (part + ".msh")}')
+import re, gmsh
+boxes = []        # places where two faces meet at so shallow an angle that they need smaller elements
+def size(dim, tag, x, y, z, given):
+    return {FINE} if any(a <= x <= d and b <= y <= e and c <= z <= f for a, b, c, d, e, f in boxes) else max(given, {small})
+for attempt in range(4):
+    gmsh.initialize(); s = gmsh.option.setNumber
+    s('General.Terminal', 0); gmsh.model.occ.importShapes(r'{work / (part + ".brep")}'); gmsh.model.occ.synchronize()
+    s('Mesh.MeshSizeMax', {big}); s('Mesh.MeshSizeMin', {min(FINE, small)}); s('Mesh.MeshSizeFromCurvature', {circle}); s('Mesh.Algorithm', 6); s('Mesh.Algorithm3D', 1)
+    gmsh.model.mesh.setSizeCallback(size)
+    try:
+        gmsh.model.mesh.generate(3)
+        break
+    except Exception as fault:
+        faces = [int(f) for f in re.findall(r'surface ([0-9]+)', str(fault))]
+        if not faces or attempt == 3:
+            raise
+        edges = [set(abs(t) for _, t in gmsh.model.getBoundary([(2, f)], oriented=False)) for f in faces]
+        found = [gmsh.model.getBoundingBox(1, t) for t in set.intersection(*edges)] or [gmsh.model.getBoundingBox(2, f) for f in faces]
+        boxes += [[v - 1 for v in b[:3]] + [v + 1 for v in b[3:]] for b in found]        # round the edges they share
+        print('{part}: smaller elements where faces meet:', *faces, flush=True)
+        gmsh.finalize()
+assert gmsh.model.mesh.getElements(3)[0].size, 'no solid elements in {part}'
+gmsh.model.mesh.setOrder(2); s('Mesh.MshFileVersion', 2.2); s('Mesh.Binary', 1); gmsh.write(r'{work / (part + ".msh")}')
 """
     subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def stator_seats(x):
+    """Points on the alternator cover's pads that carry the stator."""
+    face = FACE + number("left_cover.part", r"sketch stator_pad_plan on yz\(face \+ ([\d.]+)\)")
+    wide, out, count = (number("left_cover.part", rf"sketch stator_pad_plan .*{p}") for p in (r"circle\(d: ([\d.]+)", r"center: \[([\d.]+), 0\]", r"count: (\d+)"))
+    turn = 2 * math.pi * np.arange(int(count)) / count
+    away = np.hypot(x[:, 1:2] - out * np.cos(turn), x[:, 2:3] - out * np.sin(turn)).min(1)
+    found = np.where((np.abs(x[:, 0] - face) < 0.05) & (away < wide / 2 + 0.05))[0]
+    assert len(found) >= 3 * count, "the stator's pads were not found on the cover"
+    return found
 
 
 def screws():
@@ -201,7 +231,13 @@ class Engine:
         assert np.allclose(np.asarray(c.sum(1)).ravel(), 1), "a joint leads to a point that is itself tied"
         self.free = sp.kron(c, sp.eye(3), format="csr")
 
-    def bore(self, part, y, z, radius, near, far):
+    def bore(self, part, y, z, hole, near=None, far=None):
+        """Points on the wall of a bore: its name in the case half's file, or its radius and reach."""
+        if isinstance(hole, str):
+            file, cut = "case_left.part" if part == "L" else "case_right.part", rf"(?m)^  {hole} = cut\(along: \[\["
+            near, far = 0, number(file, cut + r".*?\], \[-?([\d.]+)")
+            hole = number(file, cut + r".*d: ([\d.]+)\)") / 2
+        radius = hole
         p, u = self.x[part], np.unique(self.f[part])
         side = 1 if part == "L" else -1
         s = u[(np.abs(np.hypot(p[u, 1] - y, p[u, 2] - z) - radius) < 0.3) & (side * p[u, 0] > near) & (side * p[u, 0] < far)]
@@ -221,11 +257,11 @@ class Engine:
         shaft = [shared("main_y"), shared("main_z")]
         self.sets = {
             "mainL": self.bore("L", 0, 0, main, 34, 60), "mainR": self.bore("R", 0, 0, main, 34, 60),
-            "shaftL": self.bore("L", *shaft, 20, 37, 53), "shaftR": self.bore("R", *shaft, 26, 37, 56),
-            "outL": self.bore("L", *out, 26, 54, 71), "outR": self.bore("R", *out, 20, 37, 53)}
-        for k, hole, far in (("top", 5.3, 80), ("rear", 5.3, 61), ("pivot", 8.6, 61)):
+            "shaftL": self.bore("L", *shaft, "mainshaft_bore"), "shaftR": self.bore("R", *shaft, "mainshaft_bore"),
+            "outL": self.bore("L", *out, "output_bore"), "outR": self.bore("R", *out, "output_bore")}
+        for k in ("top", "rear", "pivot"):
             for s in "LR":
-                self.sets[k + s] = self.bore(s, *MOUNTS[k], hole, 0, far)
+                self.sets[k + s] = self.bore(s, *MOUNTS[k], k + "_bore")
         bore = shared("bore") / 2
         for c in "fr":
             for name, part, reach, pick in (("roof", "H" + c, bore - 2, lambda h: h < h.min() + 14), ("bore", "B" + c, bore + 2, lambda h: (h > 110) & (h < 150))):
@@ -259,10 +295,7 @@ class Engine:
             elif name.startswith("gearbox.output"):
                 r = between(p, "outR", "outL")
             elif name == "starting.stator":
-                inner, outer = INPUTS["stator_ring"]["value"]
-                wall = FACE + number("left_cover.part", r"sketch well_plan on yz\(face \+ ([\d.]+)\)")
-                radius = np.hypot(self.all[:, 1], self.all[:, 2])
-                q = np.where((self.part == parts.index("CL")) & (radius > inner) & (radius < outer) & (np.abs(self.all[:, 0] - wall) < 0.5))[0]
+                q = stator_seats(self.x["CL"]) + self.first["CL"]
                 rows.append(self.rows(q, p, turns=True))
                 big, small, deep = (number("stator.part", s) for s in (r"circle\(d: ([\d.]+)\) -", r"- circle\(d: ([\d.]+)\)", r"extrude\(plan, ([\d.]+)\)"))
                 round_, tilt = ((big ** 2 + small ** 2) / 8, (3 * (big ** 2 + small ** 2) / 4 + deep ** 2) / 12)
@@ -346,7 +379,7 @@ def main():
     names, small, full, residual = solve(engine, work, tag)
     print("points", len(engine.all), "; largest leftover in the first 20 shapes that are not rigid", residual[:20].max().round(3))
     opening = (ROOT / "model/README.md").read_text(encoding="utf-8").split(" Version `")[0]       # names the version, and any file from another
-    version = " and ".join(dict.fromkeys(re.findall(r"`(\d{10}-\w{4})`", opening)))
+    version = " and ".join(dict.fromkeys(re.findall(r"`(\d{10}-\w{4})`", opening))) if ", except " in opening else re.search(r"at version `(\d{10}-\w{4})`", opening)[1]
     np.savez_compressed(HERE / f"{tag}.npz", names=names, places=np.array([engine.places[k] for k in names]), model=version, size=len(engine.all), **small)
     elements = np.vstack([engine.t[k] + engine.first[k] for k in PARTS])
     np.savez(work / f"{tag}-full.npz", x=engine.all, elements=elements, full=full, parts=list(PARTS), part=engine.part,

@@ -1,9 +1,9 @@
 wall_mm,plate,held,mass_g,first_Hz,second_Hz,third_Hz
-4,as drawn,all over,455,551,645,648
-4,as drawn,near assumed screws,455,549,644,647
-4,"8 mm all over, as before #167",all over,592,551,646,648
-4,"8 mm all over, as before #167",near assumed screws,592,550,645,648
-6,as drawn,all over,501,825,1010,1013
-6,as drawn,near assumed screws,501,817,1004,1009
-8,as drawn,all over,548,1085,1367,1370
-8,as drawn,near assumed screws,548,1067,1349,1360
+4,as drawn,all over,465,546,588,590
+4,as drawn,near assumed screws,465,544,587,589
+4,"8 mm all over, as before #167",all over,603,546,588,590
+4,"8 mm all over, as before #167",near assumed screws,603,545,588,589
+6,as drawn,all over,512,794,891,892
+6,as drawn,near assumed screws,512,787,887,889
+8,as drawn,all over,559,1032,1174,1176
+8,as drawn,near assumed screws,559,1017,1163,1169

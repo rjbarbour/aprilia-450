@@ -71,12 +71,10 @@ def frequencies(work, name, grams, near_screws, bodies):
         r = sp.csr_matrix((a.ravel(), (np.repeat(np.arange(6), len(ix)), np.tile(ix, 6))), shape=(6, 3 * n))
         return r.T @ sp.diags(np.array([1, 1, 1, *turning]) * grams * 1e-6) @ r
 
-    inner, outer = en.INPUTS["stator_ring"]["value"]
-    radius, wall = np.hypot(x[:, 1], x[:, 2]), en.FACE + en.number("left_cover.part", r"sketch well_plan on yz\(face \+ ([\d.]+)\)")
     big, small, deep = (en.number("stator.part", s) for s in (r"circle\(d: ([\d.]+)\) -", r"- circle\(d: ([\d.]+)\)", r"extrude\(plan, ([\d.]+)\)"))
     tilt = (3 * (big ** 2 + small ** 2) / 4 + deep ** 2) / 12
     place, g = bodies["starting.stator"]
-    m = m + carry(np.where((radius > inner) & (radius < outer) & (np.abs(x[:, 0] - wall) < 0.5))[0], place, g, ((big ** 2 + small ** 2) / 8, tilt, tilt))
+    m = m + carry(en.stator_seats(x), place, g, ((big ** 2 + small ** 2) / 8, tilt, tilt))
     place, g = bodies["cooling.water_pump"]
     outside = en.FACE + en.number("left_cover.part", r"plate = extrude\(plate_plan, ([\d.]+)\)")
     m = m + carry(np.where((np.hypot(x[:, 1] - place[1], x[:, 2] - place[2]) < 29) & (np.abs(x[:, 0] - outside) < 0.5))[0], place, g, (0, 0, 0))
