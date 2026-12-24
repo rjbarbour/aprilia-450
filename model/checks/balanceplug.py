@@ -1,5 +1,6 @@
 # The press fit that holds the crank's balance plugs: how much interference is left hot, and how hard a plug is to push out endways.
-# A ring sum (Lame), with the ring as thick as the thinnest metal beside a plug, so the pressure is a low estimate and the stress a high one.
+# A ring sum (Lame), with the ring as thick as the thinnest metal beside a plug, so the pressure is a low estimate. The ring leaves out the second
+# plug, so its hoop stress is low between the two plugs of a web: tools/strength/crank/crank.py --press gives the stress there.
 # Run:  python3 model/checks/balanceplug.py [project folder]
 import math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
@@ -9,7 +10,7 @@ par = lambda s, n: float(re.search(r'param %s: \w+ = ([\d.]+)' % n, s).group(1))
 d, long, y, z = par(plug, 'd'), par(plug, 'long'), par(crank, 'plug_y'), par(crank, 'plug_z')
 density = float(re.search(r'density: ([\d.]+)', plug).group(1))
 STEEL, TUNGSTEN = (205000, 0.30, 11.8e-6), (330000, 0.28, 5.2e-6)          # modulus MPa, Poisson's ratio, expansion per K (recalled)
-FIT = (0.030, 0.045)         # interference on the diameter when cold, mm (chosen here)
+FIT = (0.020, 0.035)         # interference on the diameter when cold, mm (chosen, D-50)
 HOT = 130 - 20               # K over the temperature it is measured at (assumed)
 GRIP = 0.12                  # friction, oily steel (assumed, a low value)
 SHAKE = 100                  # endways shaking to resist, in g (assumed: no measurement of this engine exists)

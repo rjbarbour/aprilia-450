@@ -43,6 +43,8 @@ python3 $S/case/wall_thickness.py $W/left.step
 sh $ENGINE_CAD $M --only crank.part --step $W/crank.step
 python3 $S/crank/crank_mesh.py $W/crank.step $W/crank.msh
 python3 $S/crank/crank.py $W/crank.msh $W/pressures.npz
+python3 $S/crank/crank_mesh.py $W/crank.step $W/plugs.msh 0.5 1.2          # fine round the balance plugs, 4 GB
+python3 $S/crank/crank.py $W/plugs.msh $W/pressures.npz --press 0.020 0.035
 sh $ENGINE_CAD $M --only rod.part --body crank_train.front_rod --step $W/rod.step
 sh $ENGINE_CAD $M --only rod.part --body crank_train.front_cap --step $W/cap.step
 python3 $S/crank/rod_mesh.py $W/rod.msh 4 0.7 16 $W/rod.step $W/cap.step
@@ -85,6 +87,7 @@ python3 $S/rocker/rocker.py $W/rocker.step
 - **Bearing walls.** The two halves are one solid body: the joint and its screws are left out. The case is not held by its mounts, so each load is balanced by the case's own mass. The main shells are pressed in by 0.070 mm (assumed). The mesh of the whole case is too coarse at a sharp inside corner: it once gave 1.21 at a corner where a finer mesh gave 0.78. `wall_detail.py` therefore meshes the block round each wall again, more finely, and its result is the one to quote.
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp and the friction are assumed.
+- **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
 - **Head's mesh.** On a coarse mesh the head's lowest factor was 1.55, and it missed the weakest place, which read 1.29 on a mesh of 0.8 mm. Mesh the places with the lowest factors finely with `--fine`, and look again at what is then the lowest.
 - **Head's warm-ups.** `warmups.py` compares the strain between the exhaust valves with published tests that heat and strain a specimen together. The tests are on A356 and not on the head's own alloy.
