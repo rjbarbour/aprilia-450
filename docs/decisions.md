@@ -512,3 +512,20 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a maker who cannot hold the ring's clearance; a casting with less strength than assumed; or a head test that shows wear on the lobe or cracks in the rocker.
+
+## D-50 A lighter press fit for the custom crank's balance plugs (2026-12-24)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #255. It replaces the press fit of 0.030 to 0.045 mm in D-46. Nothing has been built or tested. Figures are calculated unless marked.
+
+- **Choice.** Each tungsten alloy plug is 0.020 to 0.035 mm larger than its hole when both are cold. The hole is measured and the plug is ground to suit it.
+- **Reason.** Only 3.6 mm of web is left between the two plugs of a web, and both plugs stretch it. The earlier crank calculation left the press fit out. With it, the lowest fatigue factor there is 1.63 at 0.045 mm and 2.04 at 0.035 mm, against a target of 1.5. The highest von Mises stress falls from 1,012 to 802 MPa. The fatigue strength at the holes is taken as half of the nitrided crank's, because a press fit rubs (assumed) ([record](../model/checks/results-1798138598-88ef/crank_plug_fit.txt)).
+- **Grip.** The steel grows more than the plug, so a crank 110 K hotter loses 0.013 mm of the fit (the temperature is assumed). The loosest plug should then still need a push of 1.9 kN to move endways. Shaking at 100 g (assumed) would push it with 60 N.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep 0.030 to 0.045 mm | It reaches the fatigue target, but leaves less room for a steel weaker than assumed, and the plugs do not need that much grip |
+| Move the plugs apart | The web would need more metal at its edges, and the counterweight is already at 99% of its best value |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a trial plug that moves with less force than calculated; or a crank that runs so hot that the loosest fit is lost, which happens at about 165 K above the temperature at which the parts are measured.

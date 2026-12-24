@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Mesh the crank for crank.py, fine at the corners where the crankpin's grooves meet the webs.
 
-    python3 tools/strength/crank/crank_mesh.py CRANK.step OUT.msh [size at the corners, mm: 0.35]
+    python3 tools/strength/crank/crank_mesh.py CRANK.step OUT.msh [size at the corners, mm: 0.35] [size round the balance plugs' holes, mm]
+
+Give the last size for crank.py --press, which looks at the metal round those holes. Without it they are meshed coarsely.
 
 The shaft beyond 72 mm from the centre plane is cut off. Needs gmsh.
 """
@@ -33,6 +35,12 @@ if __name__ == "__main__":
             (mesh.field.setNumbers if isinstance(value, list) else mesh.field.setNumber)(f, name, value)
         return f
     sizes = [field("Ball", Radius=4, Thickness=14, VIn=fine, VOut=11, XCenter=x, YCenter=y, ZCenter=z) for x, y, z in CORNERS]
+    if sys.argv[4:]:
+        holes = [t for _, t in gmsh.model.getEntities(2) if gmsh.model.getType(2, t) == "Cylinder" and gmsh.model.getBoundingBox(2, t)[5] < -30
+                 and gmsh.model.getBoundingBox(2, t)[5]-gmsh.model.getBoundingBox(2, t)[2] > 10]
+        assert holes, "no plug holes found"
+        near = field("Distance", SurfacesList=holes, Sampling=60)
+        sizes.append(field("Threshold", InField=near, SizeMin=float(sys.argv[4]), SizeMax=9, DistMin=1.5, DistMax=20))
     away = field("Distance", CurvesList=edges, Sampling=60)
     sizes.append(field("Threshold", InField=away, SizeMin=1.8, SizeMax=8, DistMin=1, DistMax=22))
     mesh.field.setAsBackgroundMesh(field("Min", FieldsList=sizes))
