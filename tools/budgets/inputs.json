@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798066010-f93a", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-23"},
+    "model_version": {"value": "1798072148-e299", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Cover, cam cap and clutch spring screws, about 40", 250, 320, 450],
@@ -16,7 +16,7 @@
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
       ["Water pump impeller and seals", 40, 60, 90],
       ["Sensors, switches, stator screws and leads", 80, 130, 200],
-      ["One-way crankcase valve and oil separator", 30, 60, 120]
+      ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
     ]},
     "proposed_savings": {"unit": "g", "status": "calculated from the model on issue #60; proposals, not in the model", "value": [
       ["Case rear edge cut back for the frame beam", -148],

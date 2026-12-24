@@ -17,7 +17,7 @@ CLEARANCE = 0.20                   # mm at the exhaust valve, middle of the 0.17
 CD, N_POLY = 0.6, 1.3              # discharge coefficient of a valve barely open; exponent of compression while cranking
 CRANKING = (300, 450, 600)         # crank rpm
 P0, T0, R_GAS, GAMMA = 101325.0, 293.0, 287.0, 1.4
-RATIO = 11.6                       # compression ratio, measured on the model (model/README.md)
+RATIO = 11.78                      # compression ratio, measured on the model (model/README.md)
 
 def text(part): return (paths.PROJECT / (part + '.part.txt')).read_text(encoding='utf-8')
 def num(src, pattern): return float(re.search(pattern, src).group(1))

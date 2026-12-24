@@ -55,9 +55,17 @@ def model_values():
     return dict(lobe_width=width, bucket_diameter=2 * bucket_r, speed_model_ceiling_rpm=ceiling)
 
 
+def design_choices(v):
+    """The inputs as solve_candidate takes them, with angles in radians."""
+    deg = math.pi / 180
+    return dict(lift=v["lift"], ramp_blend=v["ramp_blend_deg"] * deg, ramp_hold=v["ramp_hold_deg"] * deg,
+                ramp_velocity=v["ramp_velocity_mm_per_deg"] / deg, rise_share=v["rise_share"], hold_share=v["hold_share"],
+                fall_share=v["fall_share"], nose_build_share=v["nose_build_share"], reference_lift=v["reference_lift"], target_duration=v["target_duration_cam_deg"] * deg)
+
+
 def solve_candidate(p):
     """A symmetrical lift curve from the library. Angles in p are radians. model/generators/camlobes.py uses this for the exhaust too."""
-    side = Side(*(p[k] for k in ("ramp_blend", "ramp_hold", "ramp_velocity", "rise_share", "hold_share", "fall_share")))
+    side = Side(*(p[k] for k in ("ramp_blend", "ramp_hold", "ramp_velocity", "rise_share", "hold_share", "fall_share")), p.get("nose_build_share"))
     try:
         c = solve(p["lift"], p["reference_lift"], p["target_duration"], side)
     except CamError as e:
@@ -75,9 +83,7 @@ def limits(theta, f, rb):
 def main():
     v, raw = load_inputs()
     deg = math.pi / 180
-    p = dict(lift=v["lift"], ramp_blend=v["ramp_blend_deg"] * deg, ramp_hold=v["ramp_hold_deg"] * deg,
-             ramp_velocity=v["ramp_velocity_mm_per_deg"] / deg, rise_share=v["rise_share"], hold_share=v["hold_share"],
-             fall_share=v["fall_share"], reference_lift=v["reference_lift"], target_duration=v["target_duration_cam_deg"] * deg)
+    p = design_choices(v)
     (th_c, f_c, Ap, An), main_half = solve_candidate(p)
     th_a = np.linspace(th_c[0], th_c[-1], 40001)
     f_a, half_a, gamma_a = three_arc(th_a, v["base_radius"], v["flank_radius"], v["nose_radius"], v["lift"])
@@ -130,7 +136,7 @@ def main():
               (int(v["speed_discussed_rpm"]), "assumed: a limit under discussion on issue #8"),
               (int(v["speed_standard_limiter_rpm"]), "documented: the standard RXV 450 limiter")]
     L.append("Speeds: " + "; ".join(f"{r:,} rpm ({why})" for r, why in speeds) + ".\n")
-    L.append(f"Moving mass {m * 1000:.0f} g and spring margin {v['spring_margin']:.2f} are assumed. "
+    L.append(f"Moving mass {m * 1000:.0f} g is calculated from the drawn parts and spring margin {v['spring_margin']:.2f} is assumed. "
              "The spring force is what holds the bucket on the cam over the nose at that speed: mass times the peak deceleration, times the margin. "
              f"Contact stress is for a steel lobe {v['lobe_width']:g} mm wide on a steel bucket, on the nose's radius of curvature. "
              "At speed the contact force over the nose is the spring force less the inertia force, so it is small; "
@@ -153,11 +159,11 @@ def main():
         w = rpm / 2 * 2 * math.pi / 60
         for r in rows:
             L.append(f"| {rpm:,} | {r['name']} | {m * r['a_pos'] / 1000 * w * w:,.0f} N |")
-    L.append("\nThe spring's own force adds to that on the opening flank. A spring is not chosen here, so the flank's contact stress is not worked out.\n")
+    L.append("\nThe spring's own force adds to that on the opening flank. A draft spring, and the contact stress along the lobe with it, are in `tools/valvetrain/results.md`.\n")
     L.append("## Candidate's construction\n")
     L.append(f"A constant-velocity ramp of {v['ramp_velocity_mm_per_deg']:g} mm/deg, blended in over {v['ramp_blend_deg']:g}° and held for {v['ramp_hold_deg']:g}°, "
-             f"then one positive acceleration pulse and a constant deceleration over the nose. "
-             f"The pulse rises over {v['rise_share']:.0%} of the main half-period, holds for {v['hold_share']:.0%} and falls over {v['fall_share']:.0%}. "
+             f"then one positive acceleration pulse and a deceleration that builds up to a constant value over the nose. "
+             f"The pulse rises over {v['rise_share']:.0%} of the main half-period, holds for {v['hold_share']:.0%} and falls over {v['fall_share']:.0%}. The deceleration builds over {v['nose_build_share']:.0%}. "
              f"Each change of acceleration follows a ninth-order smooth step, which has four zero derivatives at each end; the ramp's velocity follows an eleventh-order one. "
              f"So the acceleration's first four derivatives (jerk, snap, crackle, pop) are continuous everywhere. The two amplitudes are solved so that velocity is zero and lift is {v['lift']:.2f} mm at the nose; "
              f"the main half-period ({math.degrees(main_half):.2f}°) is solved so that the period at {v['reference_lift']:g} mm lift is {v['target_duration_cam_deg']:g}°. "

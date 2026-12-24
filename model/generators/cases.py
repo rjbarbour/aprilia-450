@@ -17,6 +17,20 @@ ISLAND = 'circle(r: 9, center: [%s, %s])' % (GY, GZ)
 STRIP = 'rect(44, 12, center: [%s], turn: %.1f deg)' % (on_feed(72.56), GA)
 RIB = 'rect(31, 12, center: [%s], turn: %.3f deg)' % (on_feed(42.5), GA)
 GAP_RIB = 'rect(37, 12, center: [%s], turn: %.3f deg)' % (on_feed(45.5), GA)   # the same rib carried out to the chamber wall, so that the gap in front of the bearing wall stays clear of the feed drilling
+# Each main bearing takes its oil at the front of its upper half, away from the firing load. The drilling still arrives low at the front, at GA, so a short channel in the bearing bore, behind the shell, carries the oil up to the shell's hole
+SHELL_TURN = 172     # the hole in each main bearing shell, from the rear horizontal, over the top
+def _arc(r, a): return '[%.2f, %.2f]' % (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
+CHANNEL = 'round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], %s, %s, %s]), 1)' % (_arc(30, SHELL_TURN - 8), _arc(36, 195), _arc(30, GA + 360 + 6))
+# The crank chamber's one-way breather, in the right half: a cored passage from the top of the chamber, beside the lay shaft, up to a reed valve in the hollow between the cylinders, and a hose union in the roof of that hollow
+VX, VX2 = -33, -25.5  # the passage's foot and its top, which leans toward the joint to clear a head stud's hole
+VF = -17             # the face that the valve sits on, looking at the joint
+VA, VB = (8, 57), (-7.6, 105.9)          # the passage's foot in the chamber, and the valve port
+VL = math.hypot(VB[0] - VA[0], VB[1] - VA[1]); VT = math.degrees(math.atan2(VB[1] - VA[1], VB[0] - VA[0]))
+VW = (0.5488, 0.8360); VS = 13.5          # along the hollow's rear wall, and the valve's two screws either side of the port
+def on_valve(t): return '%.2f, %.2f' % (VB[0] + t * VW[0], VB[1] + t * VW[1])
+PASSAGE = ' - rect(%.1f, 17, center: [%.2f, %.2f], turn: %.2f deg)' % (VL + 24, (VA[0] + VB[0]) / 2, (VA[1] + VB[1]) / 2, VT)
+RN = (-0.7660, 0.6428); RY, RZ, RX = -37.5, 135.6, -22    # on the front slope of the roof, below the ridge: it points forward and up, under the upper mount
+def on_roof(h): return '%s, %.2f, %.2f' % (RX, RY + h * RN[0], RZ + h * RN[1])
 DISLAND = 'circle(r: 8, center: [%s, %s])' % (DY, DZ)
 FACE_R = GR + 7.1 / (-(GY * NI[0] + GZ * NI[1]) / GR)       # where the feed line through G meets the lower face
 FY, FZ = FACE_R * GY / GR, FACE_R * GZ / GR                    # foot of the filter tower, and of the right main feed's boss
@@ -283,10 +297,10 @@ part "Crankcase, left half" {
   dirty_gallery = cut(along: [[-1, '''+str(DY)+''', '''+str(DZ)+'''], ['''+str(TX + 3)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)
   // why: one drilling, made down the middle of the open tower, is the filter's outlet and the left main bearing's feed, so it needs no plug. It slants 4 mm outward on its way, to reach the bearing at its oil groove
   main_feed = cut(along: [['''+str(TX)+''', '''+on_feed(FACE_R + 5)+'''], ['''+'%.2f' % (TX + (FEED_X - TX) * (FACE_R + 5) / (FACE_R + 5 - 20.5))+''', 0, 0]], d: 5)
+  // why: a channel behind the shell, 5 mm wide and 3 mm deep, carries the oil from the drilling up to the shell's hole at the front of its upper half. The film there is under little pressure, and the lower half of the shell, which takes the firing load, stays plain (film calculated; not tested)
+  sketch feed_channel_plan on yz('''+str(FEED_X + 2.5)+''') { channel = '''+CHANNEL+''' }
+  feed_channel = cut(feed_channel_plan, depth: 5)
   filter_inlet = cut(along: [['''+str(TX)+''', '''+'%.2f, %.2f' % (DFY - NI[0], DFZ - NI[1])+'''], ['''+str(TX)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)
-  // why: a passage across the joint face, above the gearbox oil level (assumed), lets the crank chamber breathe into the gearbox, whose top carries the breather outlet. Without it the crank chamber had no vent
-  sketch vent_plan on yz(8) { v = rect(14, 8, center: [61, 20], corner: 2) }
-  crank_vent = cut(vent_plan, depth: 8)
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -409,7 +423,7 @@ part "Crankcase, right half" {
   }
   feed_block_core = cut(feed_block_plan, depth: 25.5)
   // why: the rear bore stops 33 mm into this half, so the metal behind it is cored from the clutch chest, leaving 5 mm round the bore, the deck flange and the stud bosses
-  sketch blind_plan on yz(-38) { pocket = rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6) }
+  sketch blind_plan on yz(-38) { pocket = rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6)'''+PASSAGE+''' }
   blind_core = cut(blind_plan, depth: 27)
   // why: pockets beside each bore, as in the left half, take out the thick columns that the square bore blocks left below the head stud bosses. Here the rear bore is the one that ends 33 mm into the half, so its pockets go deeper
   sketch front_side_plan on yz(-58.5) {
@@ -430,7 +444,7 @@ part "Crankcase, right half" {
   sketch rear_side_plan on yz(-38) {
     inside = offset(chest_shape(1), -5)
     joined = offset(offset(rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6) + '''+_bore_rect(REAR_T, 75, 87, -47, -30)+''' + '''+_bore_rect(REAR_T, 62, 87, 30, 47)+''', 3), -3)
-    strips = joined'''+KEEP+'''
+    strips = joined'''+KEEP+PASSAGE+'''
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
   }
@@ -438,11 +452,16 @@ part "Crankcase, right half" {
   // The side pockets go 13 mm deeper than the middle, where the bore's wall falls away
   sketch rear_deep_plan on yz(-25) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(REAR_T, 75, 87, -47, -32)+''' + '''+_bore_rect(REAR_T, 62, 87, 32, 47)+KEEP+'''
+    strips = '''+_bore_rect(REAR_T, 75, 87, -47, -32)+''' + '''+_bore_rect(REAR_T, 62, 87, 32, 47)+KEEP+PASSAGE+'''
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
   rear_deep_core = cut(rear_deep_plan, depth: 13.5)
+  // why: the crank chamber breathes out through a one-way valve, so that it runs below the pressure of the air and the pistons waste less work pumping. It used to breathe into the gearbox, which pushed engine oil mist into the gearbox oil on every stroke. The hollow between the cylinders, which was already there, is the breather chamber: the gas slows down in it and the oil is meant to drop out and run back through a small hole in the valve's plate
+  // rough: the valve's area and the drain are sized by a simple pressure model, not tested; the passage is cast with a core
+  sketch valve_seat_plan on yz('''+str(VF)+''') { seat = slot(from: ['''+on_valve(-VS - 5)+'''], to: ['''+on_valve(VS + 10)+'''], width: 17) & core_shape(1) }
+  valve_seat = extrude(valve_seat_plan, 26, down: true)
+  roof_boss = tube(along: [['''+on_roof(2)+'''], ['''+on_roof(-14)+''']], d: 21)
 
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
   front_mouth = cut(f_mouth_plan, depth: 48)
@@ -467,6 +486,15 @@ part "Crankcase, right half" {
   lay_gear_room = cut(along: [[-78, lay_y, lay_z], [-64.9, lay_y, lay_z]], d: 102)
   main_bore = cut(along: [[-30, 0, 0], [-66, 0, 0]], d: 41)
   lay_bore = cut(along: [[1, lay_y, lay_z], [-66, lay_y, lay_z]], d: 13)
+  breather_passage = cut(along: [['''+'%s, %s, %s' % (VX, *VA)+'''], ['''+'%s, %s, %s' % (VX2, *VB)+''']], d: 12)
+  breather_port = cut(along: [['''+'%s, %s, %s' % (VF + 1, *VB)+'''], ['''+'%s, %s, %s' % (VX2 - 1, *VB)+''']], d: 12)
+  breather_drain = cut(along: [['''+str(VF + 1)+''', -9.22, 96.98], ['''+str(VX2 - 2)+''', -9.22, 96.98]], d: 2)
+  sketch reed_room_plan on yz(1) { room = slot(from: ['''+on_valve(-VS)+'''], to: ['''+on_valve(VS)+'''], width: 16) }
+  reed_room = cut(reed_room_plan, depth: '''+str(1 - VF)+''')
+  frame reed_seat = place(origin: ['''+'%s, %s, %s' % (VF, *VB)+'''], z: [1, 0, 0], x: [0, '''+'%s, %s' % VW+'''])
+  reed_taps = hole(reed_seat, at: [['''+str(-VS)+''', 0], ['''+str(VS)+''', 0]], thread: "M4", depth: 9, thread_depth: 7.5)
+  crank_breather_thread = cut(along: [['''+on_roof(3)+'''], ['''+on_roof(-15)+''']], d: 12.5)
+  frame crank_breather_seat = place(origin: ['''+on_roof(2)+'''], z: [0, '''+'%s, %s' % RN+'''], x: [1, 0, 0])
   mainshaft_bore = cut(along: [[-37, main_y, main_z], [-55, main_y, main_z]], d: 52)
   mainshaft_pass = cut(along: [[-54, main_y, main_z], [-66, main_y, main_z]], d: 30)
   // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. The first drafts had an open 30 mm hole here
@@ -497,6 +525,9 @@ part "Crankcase, right half" {
   dirty_gallery = cut(along: [[1, '''+str(DY)+''', '''+str(DZ)+'''], ['''+str(PX - 2.5)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)
   // why: the right main bearing's feed is drilled from a boss on the front lower face, through the clean gallery to the bearing, and its outer end is closed by a screwed plug, as the pressure drilling's is. The plug is meant to keep the gallery shut; it should be thread-locked (assumed, not tested)
   main_feed = cut(along: [[-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 7.5)+'''], [-'''+str(FEED_X)+''', 0, 0]], d: 5)
+  // why: as in the left half, a channel behind the shell, 5 mm wide and 3 mm deep, carries the oil from the drilling up to the shell's hole at the front of its upper half. The film there is under little pressure, and the lower half of the shell, which takes the firing load, stays plain (film calculated; not tested)
+  sketch feed_channel_plan on yz(-'''+str(FEED_X - 2.5)+''') { channel = '''+CHANNEL+''' }
+  feed_channel = cut(feed_channel_plan, depth: 5)
   frame main_plug_seat = place(origin: [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+'''], z: [0, '''+'%.5f, %.5f' % (GY / GR, GZ / GR)+'''], x: [1, 0, 0])
   main_plug_tap = hole(main_plug_seat, at: [0, 0], thread: "M8x1", depth: 7.5, thread_depth: 7)
   // why: this drilling can only be made from the front face, so it is drawn right through a boss there and closed by a screwed plug with a seal. The plug is a flush taper plug, so that it stands clear of the right main feed's plug beside it. It is meant to keep the drilling shut with sealant on its thread; a plug that backs out would empty the pump's delivery onto the road (assumed, not tested)
@@ -508,12 +539,11 @@ part "Crankcase, right half" {
   frame relief_seat = place(origin: [-65, '''+'%.2f, %.2f' % (RVY, RVZ)+'''], z: [-1, 0, 0], x: [0, 1, 0])
   relief_tap = hole(relief_seat, at: [0, 0], thread: "M12x1", depth: 10, thread_depth: 8)
   // why: the breather outlet stands on the sloping face behind the gearbox, in this half, more than 80 mm from the rear exhaust port, with its hose tail pointing up and back, away from the pipe. The first outlet stood on the flat top under that port
-  // rough: an oil separator is not drawn, and the room for the hose under the frame is unchecked
+  // why: this is now the gearbox's own breather. The crank chamber has one of its own, and the two hoses are meant to join on the engine, so that one hose still goes to the bike
+  // rough: the hoses are not drawn and their room under the frame is unchecked
   breather_thread = cut(along: [['''+on_breather(1)+'''], ['''+on_breather(-13)+''']], d: 12.5)
   breather = cut(along: [['''+on_breather(-12)+'''], ['''+on_breather(-33)+''']], d: 9)
   frame breather_seat = place(origin: ['''+on_breather(0)+'''], z: [0, '''+'%.5f, %.5f' % BN+'''], x: [1, 0, 0])
-  sketch vent_plan on yz { v = rect(14, 8, center: [61, 20], corner: 2) }
-  crank_vent = cut(vent_plan, depth: 8)
   // why: the feed from the tank enters at a recessed seat on the front face beside the return union, above the sump floor, which is meant to keep it clear of a strike from below (not tested); a 7 mm drilling runs back under the pump, 3 mm below its pocket and 3 mm above the floor, and a short riser feeds the pump. A straight union is used so that the hose leaves forward, clear of the clutch chest
   feed_seat = cut(along: [[-47, -80, -86], [-47, -32, -86]], d: 22)
   feed_thread = cut(along: [[-47, -33, -86], [-47, -20, -86]], d: 12.5)
@@ -539,5 +569,5 @@ part "Crankcase, right half" {
 open(P+'case_right.part.txt','w').write(right)
 import json
 json.dump(SCREWS, open('/home/claude/gen/screws.json', 'w'))
-json.dump({'feed_turn': round(GA, 3), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open('/home/claude/gen/oil.json', 'w'))
+json.dump({'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open('/home/claude/gen/oil.json', 'w'))
 print('ok')
