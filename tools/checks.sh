@@ -47,6 +47,7 @@ run python3 tools/duty/duty.py
 run python3 tools/loadcases/loadcases.py
 run python3 tools/tunings/tunings.py
 run python3 tools/budgets/budgets.py
+run python3 tools/rodfilm/rodfilm.py
 
 echo
 echo "=== generated results against the committed ones"

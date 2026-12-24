@@ -1,6 +1,7 @@
 """Screw lugs and socket at the inlet and exhaust faces of both cylinder heads, read from the engine scan's point cloud.
 Run an.py and cloud.py first. Positions are in the model's own frames for those faces (inlet_face and exhaust_face in
 head.part), so they can be drawn there: x and y across the face, z out of it, mm."""
+import json
 import re
 import sys
 
@@ -33,7 +34,9 @@ def on_face(port, cylinder):
 
 # The screw centres and the lug radius the model uses. They were read by eye from the points; this checks them against the points.
 LUG = 8.5
-for port, low, high, inner, screw in (('inlet', -8, -0.5, 29, (27.9, 16.25)), ('exhaust', 1, 10, 25, (17.7, -17.3))):
+SHARED = json.loads((ROOT / 'model/shared.json').read_text(encoding='utf-8'))['dimensions']
+SCREWS = {port: (SHARED[port + '_screw_x']['value'], SHARED[port + '_screw_y']['value']) for port in ('in', 'ex')}
+for port, low, high, inner, screw in (('inlet', -8, -0.5, 29, SCREWS['in']), ('exhaust', 1, 10, 25, SCREWS['ex'])):
     for cylinder in LEAN:
         p = on_face(port, cylinder)
         r = np.hypot(p[:, 0], p[:, 1])
