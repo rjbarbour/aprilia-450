@@ -8,5 +8,10 @@ part "Oil pump drive gear and shaft" {
   shaft = extrude(shaft_plan, 31)
   sketch drive on yz(-90) { g = gear(20, module: 2.5, turn: 14.253 deg) }
   drive_gear = extrude(drive, 12)
+  // why: the pump takes little torque, so the web is thinned from both sides to 4 mm
+  sketch web_near_plan on yz(-86) { near_ring = circle(r: 18.5) - circle(r: 9) }
+  web_near = cut(web_near_plan, depth: 5)
+  sketch web_far_plan on yz(-77) { far_ring = circle(r: 18.5) - circle(r: 9) }
+  web_far = cut(web_far_plan, depth: 5)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

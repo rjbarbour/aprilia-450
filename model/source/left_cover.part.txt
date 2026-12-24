@@ -16,6 +16,9 @@ part "Alternator cover" {
   dome = extrude(dome_plan, 36)
   sketch well_plan on yz(face + 40) { well_shape = circle(r: 60) }
   rotor_well = cut(well_plan, depth: 40)
+  // why: the plate is pocketed from the inside to 4 mm, as on the clutch cover, with full thickness left at the joint, round the dome, behind the 58 mm water pump body for its screws and round the starter idler's pin
+  sketch pocket_plan on yz(face + 4) { pocket_shape = offset(offset(offset(chest_shape(1), -5) - circle(r: 67) - circle(r: 10, center: [-95.41, -26.40]) - circle(r: 31, center: [pump_y, pump_z]), -3), 3) }
+  pocket = cut(pocket_plan, depth: 5)
   pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 12)
   // why: holds the outer end of the second starter idler's pin
   idler_pin_hole = cut(along: [[face - 1, -95.41, -26.40], [face + 5, -95.41, -26.40]], d: 9.05)

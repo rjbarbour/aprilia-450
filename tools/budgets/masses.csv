@@ -46,8 +46,8 @@ crank_train.rear_ring_second,5
 crank_train.rear_ring_oil,10.2
 crank_train.rear_clip_a,0.47
 crank_train.rear_clip_b,0.47
-timing.lay_shaft,245.7
-timing.lay_gear,347
+timing.lay_shaft,201.5
+timing.lay_gear,244.7
 timing.lay_sprocket_left,110.7
 timing.lay_bearing_left,9.1
 timing.lay_circlip,0.93
@@ -185,7 +185,7 @@ gearbox.input_seal,13.4
 gearbox.shifter_seal,1.3
 gearbox.shift_drum,801.2
 lube.oil_pump,188.8
-lube.oil_pump_gear,191.4
+lube.oil_pump_gear,139.9
 lube.filter_element,17.1
 lube.oil_filter,29.4
 lube.feed_union,76.1
@@ -223,8 +223,8 @@ starting.starter_idler_a,130
 starting.starter_idler_b,56.5
 starting.starter,881.3
 covers.right_cover,568.4
-covers.left_cover,592.1
+covers.left_cover,454.8
 covers.sprocket_guard,71
 covers.guard_screw_a,8.8
 covers.guard_screw_b,8.8
-covers.mount_spacer,177.5
+covers.mount_spacer,111.5
