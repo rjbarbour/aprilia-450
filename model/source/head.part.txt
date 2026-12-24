@@ -1,6 +1,6 @@
 partdown 2
 part "Cylinder head" {
-  // why: A356-T6 gave a lowest fatigue factor of 1.24 against a target of 1.5. This alloy gives 1.55 on the strengths measured on specimens cut from sand-cast cylinder heads (calculated, #249, D-48)
+  // why: A356-T6 gave a lowest fatigue factor of 1.24 against a target of 1.5. This alloy, with the pocket in the coolant space, gives 1.56 on the bending strengths measured on specimens cut from sand-cast cylinder heads (calculated, #249, D-48)
   material "AlSi7Cu0.5Mg0.3-T7" (density: 0.00268 g/mm3)
   color "#b9bcc0"
   made by cast then heat_treat then machine as "Low-pressure sand casting"
