@@ -132,6 +132,7 @@ def cylinder(cy):
     s = sub(cy, cy + '_cylinder', cy.capitalize() + ' cylinder',
             'Own axes: origin on the crankcase deck at the bore centre, Z up the bore, so sections on X and Y are on the cylinder axis. cam_turn is tied to the crank in main.asm')
     s.a('  param held: count = 0 in 0..1 "Decompressor: 1 as when starting, 0 as when running"')
+    s.a('  param proud: length = 0.9 in 0.4..1.2 "Decompressor lift pin, height above the 14 mm base circle when starting"')     # one figure for the pin and for the outline that the rocker follows
     s.use('barrel', 'barrel', hand=hand); s.fix('barrel_on', 'world', 'barrel.base')
     s.use('gasket', 'head_gasket'); s.fix('gasket_on', 'barrel.top', 'gasket.base')
     s.use('head', 'head', hand=hand); s.fix('head_on', 'barrel.top', 'head.base', off='0, 0, 0.75')
@@ -153,7 +154,7 @@ def cylinder(cy):
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
         s.use(v + '_spring', 'valve_spring', seat=45, wire=3, coil_d=17, coils=3.75, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
-    s.use('cam', 'camshaft', hand=hand, held='held')
+    s.use('cam', 'camshaft', hand=hand, held='held', proud='proud')
     s.a('  joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: %s deg)' % cam_at)
     for v in ('in_a', 'in_b'): s.a('  close %s_ride = rides(%s_bucket.axle, cam.rim_%s, radius: 3000)' % (v, v, v))
     s.a('  close rocker_ride = rides(rocker.pad, cam.rim_ex, radius: 6)')
@@ -169,7 +170,7 @@ def cylinder(cy):
     s.a('  let weight_turn = held * -28.2 deg')
     s.a('  let pin_in = (1 - held) * -1.38')
     s.use('decomp_shaft', 'decomp_shaft'); s.a('  joint decomp_shaft_in = fixed(cam.decomp, decomp_shaft.axis, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(shaft_turn), sin(shaft_turn), 0]))')
-    s.use('decomp_lift_pin', 'decomp_lift_pin'); s.a('  joint decomp_lift_pin_in = fixed(cam.decomp, decomp_lift_pin.axis, same_way: true, offset_a: place(origin: [pin_in, 0, 0], z: [0, 0, 1]))')
+    s.use('decomp_lift_pin', 'decomp_lift_pin', proud='proud'); s.a('  joint decomp_lift_pin_in = fixed(cam.decomp, decomp_lift_pin.axis, same_way: true, offset_a: place(origin: [pin_in, 0, 0], z: [0, 0, 1]))')
     s.use('decomp_weight', 'decomp_weight'); s.a('  joint decomp_weight_on = fixed(cam.decomp_pivot, decomp_weight.pivot, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(weight_turn), sin(weight_turn), 0]))')
     s.use('decomp_pivot_pin', 'decomp_pin'); s.fix('decomp_pivot_pin_in', 'cam.decomp_pivot', 'decomp_pivot_pin.axis')
     s.use('decomp_stop_pin', 'decomp_pin'); s.fix('decomp_stop_pin_in', 'cam.decomp_stop', 'decomp_stop_pin.axis')

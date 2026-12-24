@@ -52,8 +52,8 @@ part "Camshaft" {
   frame rim_in_b = track(in_b_plan)
   // why: while starting, the rocker rides on the lift pin as well as on the lobe, so the outline that it follows has the pin's tip added. When running the pin is below the base circle, and the outline is the lobe alone
   param held: count = 0 in 0..1 "Decompressor: 1 as when starting, 0 as when running"
-  param pin_reach: length = 14.9 in 14.4..15.2 "Lift pin's tip from the shaft's axis when starting"
-  let pin_tip = 10 + held * (pin_reach - 10)
+  param proud: length = 0.9 in 0.4..1.2 "Lift pin's height above the 14 mm base circle when starting"
+  let pin_tip = 10 + held * (4 + proud)
   sketch ex_ride_plan on yz(-3) { ride = turn(exhaust_shape(1), exhaust_at) + rect(pin_tip, 4, center: [pin_tip / 2 * cos(pin_at), pin_tip / 2 * sin(pin_at)], corner: 0.6, turn: pin_at) }
   frame rim_ex = track(ex_ride_plan)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

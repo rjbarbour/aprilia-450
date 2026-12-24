@@ -5,10 +5,12 @@
 # Axes of the chain plane: origin on the lay shaft, x toward the camshaft, y toward the slack run. Both chains read the same in these axes:
 # the slack run lies on the front cylinder's exhaust side and on the rear cylinder's valley side, because the lay shaft turns against the crank.
 import json, math, os, pathlib, re, sys
+if len(sys.argv) > 1: os.environ['ENGINE_PROJECT'] = sys.argv[1]    # before paths is read, so that camgeom reads the same folder
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
+sys.path.insert(0, str(paths.GENERATORS)); import camgeom
+P = str(paths.PROJECT) + '/'
 
 # ---- choices
 PITCH, LINKS, TEETH = 6.35, 84, (19, 25)
@@ -30,8 +32,7 @@ LAY = np.array([num(case, r'let lay_y = ([-\d.]+)'), num(case, r'let lay_z = ([-
 DECK = num(case, r'param deck: length = ([\d.]+)')
 HEAD_Z = num(text('barrel.part.txt'), r'param height: length = ([\d.]+)') + num(text('head_gasket.part.txt'), r'gasket = extrude\(plan, ([\d.]+)\)')   # the head's gasket face above the deck
 AF, AR = (math.radians(num(case, r'let %s = ([\d.]+) deg' % k)) for k in ('af', 'ar'))
-VA = math.radians(num(head, r'param valve_angle: angle = ([\d.]+)'))
-CAM = np.array([num(head, r'let in_y = ([-\d.]+)') - 97 * math.sin(VA), HEAD_Z + num(head, r'let seat_z = ([-\d.]+)') + 97 * math.cos(VA)])   # in the cylinder's own y, z
+CAM = camgeom.head_geom()['cam'] + [0, HEAD_Z]     # the camshaft in the cylinder's own y, z
 AXES = {1: (np.array([-math.cos(AF), -math.sin(AF)]), np.array([-math.sin(AF), math.cos(AF)])),       # front: its y and z in the engine's y, z
         -1: (np.array([math.cos(AR), -math.sin(AR)]), np.array([math.sin(AR), math.cos(AR)]))}
 def lay_local(hand):
