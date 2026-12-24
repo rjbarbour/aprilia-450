@@ -209,7 +209,21 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a throttle body chosen with a different flange, an original exhaust pipe that does not fit the socket when it is tried, or a heat calculation that shows the spacer is not needed.
 
-## D-29 Output shaft bearings, collar and sprocket place in the custom engine (2026-12-24)
+## D-29 Press-fitted main shells, dowels, end location and shims in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #181 and #115. Nothing has been built. Sizes, fits and gear backlash are in [`model/README.md`](../model/README.md#shells-dowels-keys-and-end-location-issues-181-and-115).
+
+- **Main shells.** They are pressed in with 0.070 mm of interference, and a pin is a second stop against turning. A tab on the shell alone was not chosen, because it holds nothing once the case is warm.
+- **Crank end location.** Two washers in the original's sizes stand on each side of the right main bearing. The left bearing was not used, because its inner face is close to the most highly stressed corner of the bearing wall.
+- **One key for the primary pinion and the timing gear.** The original has a 4 x 6.5 mm Woodruff key at its pinion (documented). That key is about 16 mm long (calculated) and does not fit within this pinion's 12 mm width.
+- **Dowels.** Hollow dowels round existing screws and studs need no extra room in the castings.
+- **Valve adjustment.** A shim sits on the end of each valve stem, under the tappet or the rocker, as in the original (documented).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
+
+## D-30 Output shaft bearings, collar and sprocket place in the custom engine (2026-12-24)
 
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #116. Nothing has been built.
 

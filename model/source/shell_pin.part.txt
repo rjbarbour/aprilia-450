@@ -1,0 +1,11 @@
+partdown 2
+part "Stop pin, main bearing shell" {
+  material "Hardened steel" (density: 0.00785 g/mm3)
+  color "#4a4e54"
+  bought
+  designation "Dowel pin 2.5 x 5, m6"
+  // why: stands half in the bore's wall and half in a notch in the upper shell's outer end, so that the shell cannot turn and close its own oil hole. The press fit carries the shell; the pin is the second line (not tested)
+  sketch plan on xy { pin = circle(d: 2.5) }
+  pin = extrude(plan, 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
