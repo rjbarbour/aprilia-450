@@ -281,7 +281,6 @@ Agreeing to this decides which engine the design work puts first. Building an en
 |---|---|
 | The starting fault is traced to the wiring, a sensor or another electrical part, and is cured | The dependability score of options 1 and 2 rises to 2 once the engine has kept running |
 | The starting fault is inside the original engine and cannot be cured | This counts heavily against options 1 and 2 |
-| The specialist's record, or a later inspection, contradicts the owner's account of the crank or the cases | Rules K2 and K7 are open again for options 1 and 2 |
 | The specialist stops working on these engines | Options 1 and 2 lose their main source of repair, and rule K9 becomes the most serious one for them |
 | The gearbox is worn beyond use and no replacement can be found | This counts against all three options |
 | Oil analysis does not support an interval longer than that of the original engine | Options 1 and 2 are excluded under rule K5, unless the oil system can be changed further |
