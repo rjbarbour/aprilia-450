@@ -93,6 +93,18 @@ class Planner(unittest.TestCase):
         self.assertEqual(first["parts"], ["cap"])
         self.assertGreaterEqual(first["by"][0], 0)
 
+    def test_no_part_passes_through_one_already_set_down(self):
+        meshes = {"a": box((0, -52, 0), (10, -47, 10)), "b": box((20, 20, 0), (30, 30, 10)),
+                  "c": box((100, -500, 0), (110, -490, 10))}
+        out = plan(meshes, [("c", ["c"], X), ("b", ["b"], np.array([0.8, -0.6, 0])), ("a", ["a"], X)])
+        first, second = out["units"][:2]
+        self.assertEqual((first["parts"], second["parts"]), (["a"], ["b"]))
+        low, high = meshes["b"][0].min(0), meshes["b"][0].max(0)
+        parked = meshes["a"][0] + first["by"]
+        for s in np.linspace(0, 1, 2000):
+            off = s * np.array(second["by"])
+            self.assertFalse(disassembly.boxes_meet(low + off + 0.5, high + off - 0.5, parked.min(0), parked.max(0)))
+
 
 if __name__ == "__main__":
     unittest.main()

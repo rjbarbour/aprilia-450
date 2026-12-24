@@ -18,6 +18,7 @@ SWEEP = 1.5  # mm between tested positions
 NEAR = 0.3  # mm within which two faces count as meeting
 GAP = 25.0  # mm a part travels past the point where it is clear
 STACK = 8.0  # mm added each time a resting place is already taken
+ROUNDS = 24  # tries at moving parked parts out of the way of later moves
 
 
 class Solid:
@@ -237,6 +238,61 @@ def resting_distances(solids, order, riders, taken):
     return out
 
 
+def crossings(solids, order, riders, distances, at, parked, soft):
+    """[(unit number, part moving, parked part)] where a move passes through a part
+    that an earlier move has already set down. Units move one at a time, in order.
+
+    `at` is each part's offset before these moves and `parked` the parts already
+    out; neither is changed.
+    """
+    at, parked, found = dict(at), set(parked), []
+    for k, ((unit, d, _, _), distance) in enumerate(zip(order, distances)):
+        parts = with_riders(unit, riders)
+        others = sorted(parked - set(parts))
+        steps = np.append(np.arange(SWEEP, distance, SWEEP), distance)
+        for name in parts:
+            solid, start = solids[name], at[name]
+            end = start + d * distance
+            low = np.minimum(solid.low + start, solid.low + end)
+            high = np.maximum(solid.high + start, solid.high + end)
+            for other in others:
+                target, where = solids[other], at[other]
+                if frozenset((name, other)) in soft:
+                    continue
+                if not boxes_meet(low, high, target.low + where, target.high + where):
+                    continue
+                for s in steps:
+                    off = start + d * s
+                    if boxes_meet(solid.low + off, solid.high + off, target.low + where,
+                                  target.high + where) and hit(solid.moving, off, target.fixed, where):
+                        found.append((k, name, other))
+                        break
+        for name in parts:
+            at[name] = at[name] + d * distance
+        parked.update(parts)
+    return found
+
+
+def make_way(solids, order, riders, distances, at, parked, soft):
+    """Set a part down further out when a later move would pass through it.
+
+    Returns the new distances and what still crosses.
+    """
+    distances = list(distances)
+    best = None
+    for attempt in range(ROUNDS):
+        found = crossings(solids, order, riders, distances, at, parked, soft)
+        if best is None or len(found) < len(best[1]):
+            best = (list(distances), found)
+        owner = {n: k for k, (unit, *_) in enumerate(order) for n in with_riders(unit, riders)}
+        push = {owner[other] for k, _, other in found if owner.get(other, k) < k}
+        if not push:
+            break
+        for k in push:
+            distances[k] += STACK * (1 + attempt // 4)
+    return best
+
+
 def riding(moves, members, on):
     """carrier -> parts built on to it before it went on to the engine."""
     added = {n: k for k, (_, names, _) in enumerate(moves) for n in names}
@@ -261,13 +317,20 @@ def plan(meshes, moves, members, on, flexible, label=""):
     log = (lambda m: print(f"[{label}] {m}", flush=True)) if label else None
 
     units, blocked, taken = [], [], []
+    at = {n: np.zeros(3) for n in members}
+    parked = set()
 
     def level(group, base, inner):
         order = removal_order(solids, moves, group, fits | soft, base, inner, log)
         distances = resting_distances(solids, order, inner, taken)
-        for (unit, d, _, found), distance in zip(order, distances):
+        distances, crossed = make_way(solids, order, inner, distances, at, parked, fits | soft)
+        for k, ((unit, d, _, found), distance) in enumerate(zip(order, distances)):
+            found = found + sorted({other for n, _, other in crossed if n == k} - set(found))
             parts = with_riders(unit, inner)
             units.append({"parts": parts, "by": [round(float(v), 3) for v in d * distance]})
+            for name in parts:
+                at[name] = at[name] + d * distance
+            parked.update(parts)
             if found:
                 blocked.append({"parts": unit, "meets": found})
 
