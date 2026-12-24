@@ -45,7 +45,7 @@ Give a new, empty folder each time the model or `inputs.json` changes. The scrip
 
 - **A plain bar.** The first three bending frequencies are within 2% of the formula.
 - **One rigid body on six springs.** With soft mounts the engine should move almost as one body. `check.py` prints both sets of six frequencies.
-- **Repeated stress.** This is half the largest change of stress between any two moments of the cycle, as a von Mises stress. It agrees with trying every pair of moments on 40 made-up stress histories.
+- **Repeated stress.** This is half the largest change of stress between any two moments of the cycle, as a von Mises stress. It agrees with trying every pair of moments on 40 made-up stress histories. Forces and stresses are read at 240 moments in each cycle. At 480 moments, the stresses tried change by 0.1 MPa or less and the lug forces by less than 0.01 kN.
 - **Mesh.** On the alternator cover alone, elements of 14, 8 and 5 mm give 589, 551 and 545 Hz. The 8 mm mesh is used. The case halves were not solved on a finer mesh, because the solution would not fit in 16 GB, so their higher frequencies may read a few per cent high.
 
 ## Limits

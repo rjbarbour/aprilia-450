@@ -22,6 +22,7 @@ import bearing_loads as bl  # noqa: E402
 
 INPUTS = {k: v.get("value", v) for k, v in json.loads((HERE / "inputs.json").read_text()).items() if k != "_note"}
 HALF_ORDERS = 60        # forces are kept up to the 30th multiple of crank speed
+MOMENTS = 240           # moments in a cycle at which forces and stresses are read: four for the quickest force kept
 LUGS = [m + s for m in ("top", "rear", "pivot") for s in "LR"]
 
 
@@ -89,7 +90,7 @@ class Mounted:
 
     def lug_forces(self, forces, rpm, damping):
         """Half the range of the force on each lug through the cycle: across, fore and aft, up. In kN."""
-        turn = np.exp(1j * np.outer(np.arange(1, HALF_ORDERS + 1), np.linspace(0, 2 * math.pi, 240, False)))
+        turn = np.exp(1j * np.outer(np.arange(1, HALF_ORDERS + 1), np.linspace(0, 2 * math.pi, MOMENTS, False)))
         f = self.k * (self.lugs @ self.answer(forces, rpm, damping) @ turn).real.reshape(6, 3, -1) / 1e3
         return np.ptp(f, axis=2) / 2
 
@@ -114,10 +115,10 @@ def half_range(y, volume, leave=50):
     level = low[order[np.searchsorted(np.cumsum(volume[order]), volume.sum() - leave)]]
     high = np.linalg.norm(y - y.mean(2)[:, :, None], axis=1).max(1)      # an upper limit
     pick = np.flatnonzero(high >= level)                    # only these can sit at or above the level, so try every pair on them
-    for i in range(0, len(pick), 2000):
-        v = y[pick[i:i + 2000]].astype(float)
+    for i in range(0, len(pick), 500):
+        v = y[pick[i:i + 500]].astype(float)
         dot, size = np.einsum("eam,ean->emn", v, v), (v ** 2).sum(1)
-        low[pick[i:i + 2000]] = np.sqrt(np.maximum(size[:, :, None] + size[:, None] - 2 * dot, 0).max((1, 2))) / 2
+        low[pick[i:i + 500]] = np.sqrt(np.maximum(size[:, :, None] + size[:, None] - 2 * dot, 0).max((1, 2))) / 2
     order = np.argsort(low)
     at = order[np.searchsorted(np.cumsum(volume[order]), volume.sum() - leave)]
     return low[at], at
@@ -131,7 +132,7 @@ def stresses(work, small, forces, picks):
     x, parts, rows = z["x"], list(z["parts"]), []
     materials = json.loads((HERE / "inputs.json").read_text())["materials"]
     corner = fem.shp(0.25, 0.25, 0.25)
-    turn = np.exp(1j * np.outer(np.arange(1, HALF_ORDERS + 1), np.linspace(0, 2 * math.pi, 96, False)))
+    turn = np.exp(1j * np.outer(np.arange(1, HALF_ORDERS + 1), np.linspace(0, 2 * math.pi, MOMENTS, False)))
     for name, title in (("L", "Left case"), ("R", "Right case"), ("Bf", "Front barrel"), ("Hf", "Front head"), ("Hr", "Rear head"), ("CR", "Clutch cover"), ("CL", "Alternator cover")):
         t = z["elements"][z["element_part"] == parts.index(name)]
         j, c = np.einsum("eia,ib->eab", x[t], corner), x[t[:, :4]]
