@@ -4,7 +4,7 @@ part "Starter idler, 42 teeth" {
   color "#8a9098"
   bought
   designation "Starter idler, 42 teeth module 1"
-  sketch plan on yz(12) { g = gear(42, module: 1, turn: 7.571 deg) }
-  gear_body = extrude(plan, 6)
+  sketch plan on yz { g = gear(42, module: 1, turn: 7.571 deg) - circle(d: 9.02) }
+  gear_body = extrude(plan, 5.5)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

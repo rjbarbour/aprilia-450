@@ -62,7 +62,6 @@ def mass():
     out_of_claim = sum(g for b, g in rows if b.split(".")[-1].startswith(maybe))
     missing = get("mass", "not_drawn")
     extra = [sum(r[i] for r in missing) for i in (1, 2, 3)]
-    saved = sum(g for _, g in get("mass", "proposed_savings"))
     claim = get("mass", "original") * 1000
     lines = ["## Mass", "", f"Model version {get('mass', 'model_version')}. {len(rows)} bodies, **{drawn / 1000:.2f} kg as drawn**, against "
              f"{claim / 1000:.1f} kg claimed for the original.", ""]
@@ -74,11 +73,10 @@ def mass():
     lines += table(["Group", "kg", "Share", "Heaviest bodies, kg"], body)
     lines += ["Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.", ""]
     lines += table(["Part", "Low, g", "Middle, g", "High, g"], [[r[0], *(f"{x:,}" for x in r[1:])] for r in missing] + [["**Sum**", *(f"**{x:,}**" for x in extra)]])
-    est = [(drawn + saved + x) / 1000 for x in extra]
+    est = [(drawn + x) / 1000 for x in extra]
     c = claim / 1000
     lines += table(["Account", "kg", "Against the claim"], [
         ["As drawn", f"{drawn / 1000:.1f}", f"{drawn / 1000 - c:+.1f} kg, {100 * (drawn / claim - 1):+.0f}%"],
-        ["With the two proposed savings on issue #60", f"{(drawn + saved) / 1000:.1f}", f"{(drawn + saved) / 1000 - c:+.1f} kg, {100 * ((drawn + saved) / claim - 1):+.0f}%"],
         ["And with the parts not drawn", f"{est[1]:.1f} ({est[0]:.1f} to {est[2]:.1f})", f"{est[1] - c:+.1f} kg ({est[0] - c:+.1f} to {est[2] - c:+.1f}), {100 * (est[1] / c - 1):+.0f}%"],
         ["The same, less parts the claim may leave out", f"{est[1] - out_of_claim / 1000:.1f}", f"{est[1] - out_of_claim / 1000 - c:+.1f} kg"]])
     lines += [f"The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to {out_of_claim / 1000:.2f} kg. "

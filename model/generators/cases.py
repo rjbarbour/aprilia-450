@@ -55,7 +55,7 @@ def on_breather(h): return '%s, %.2f, %.2f' % (BX, BY + h * BN[0], BZ + h * BN[1
 # why: the third screw stands at (-66, -40), moved from (-62, -44), to leave metal beside the main bearing feed, which now passes there
 # Placed where a 7 mm column of metal runs through both halves clear of every chamber, bore and drilling (model/checks/landmap.py, model/checks/landpick.py). The original engine has fifteen: seven M7 and eight M6
 SCREWS = [(-108, 20, 6, 65), (-84, -12, 7, 65), (-66, -40, 7, 65), (-33, -66, 7, 65), (8, -93, 6, 60), (58, -88, 7, 60), (106, -88, 6, 60), (148, -85, 6, 60),
-          (201, -50, 6, 60), (212, 12, 6, 54.6), (204, 60, 6, 54.6), (180, 76, 6, 60), (131, 81.3, 6, 60), (87, 55, 7, 65), (60, -35, 7, 65), (-23, 112, 7, 65)]
+          (207, -28, 6, 60), (212, 12, 6, 54.6), (204, 60, 6, 54.6), (180, 76, 6, 60), (131, 81.3, 6, 60), (87, 55, 7, 65), (60, -35, 7, 65), (-23, 112, 7, 65)]
 SCREW_ISLANDS = ''.join(' - circle(r: 7.5, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
 def left_screws():
     L = ['  // why: sixteen screws hold the halves together, seven M7 and nine M6 (the original has fifteen). Each passes through a full-depth boss in this half, with its head on the outer face or the alternator chest floor, and screws into the right half. The seats are to be spot-faced when the case is machined; the spot faces are not drawn. Positions are assumed, not taken from the original',
@@ -93,7 +93,8 @@ COMMON='''  param deck: length = 116 in 105..119 "Deck height up each cylinder a
   param rear_z: length = -78.7 in -90..-70 "Lower rear mount B, above the crank"
   param top_y: length = -32.3 in -40..-25 "Upper mount D, behind the crank"
   param top_z: length = 173.8 in 165..182 "Upper mount D, above the crank"
-  let core_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [126, 88], [178, 88], [228, 56], [228, 18], [203, -92], [170, -100], [-30, -100], [-72, -55]], corner: [5, 6, 5, 10, 14, 14, 12, 12, 12, 16, 14]))
+  // why: the rear edge below the swingarm pivot follows the original engine's outline, so that the case is meant to clear the frame's lower beam. It stood up to 8 mm inside the beam before
+  let core_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [126, 88], [178, 88], [228, 56], [228, 18], [215, -30], [206, -42], [200.5, -52], [194.7, -66], [194.7, -81.5], [183, -97], [170, -100], [-30, -100], [-72, -55]], corner: [5, 6, 5, 10, 14, 14, 12, 8, 8, 8, 6, 6, 6, 8, 16, 14]))
   let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + circle(r: 23, center: [128, -36]) + circle(r: 8, center: [190.3, -33.4]) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
 '''
 def frames():
@@ -114,7 +115,7 @@ import re as _re
 _AF, _AR = (float(_re.search(r'let %s = ([\d.]+) deg' % k, COMMON).group(1)) for k in ('af', 'ar'))
 FRONT_T, REAR_T = float('%g' % (90 + _AF)), float('%g' % (90 - _AR))   # bore axes in the yz plane, from the one definition of the cylinder angles in COMMON
 KEEP = ' - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61)' + ''.join(' - circle(r: 10, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
-PIVOT_POCKET = 'offset(offset(offset(core_shape(1), -5) & rect(26, 30, center: [216.5, -25]), -3), 3)'
+PIVOT_POCKET = 'offset(offset((offset(core_shape(1), -5) & rect(26, 27, center: [216.5, -23.5])) - circle(r: 8.3, center: [%s, %s]) - circle(r: 8, center: [212, 12]), -2.5), 2.5)' % SCREWS[8][:2]
 LUG_POCKET = 'offset(offset(offset(core_shape(1), -5) & rect(14, 33, center: [165, -80.5]), -3), 3)'
 left='''partdown 2
 part "Crankcase, left half" {
@@ -267,15 +268,24 @@ part "Crankcase, left half" {
   frame guard_face = place(origin: [66, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   // why: 15.5 deep, so that the 20 mm guard screws do not bottom in their holes
   guard_taps = hole(guard_face, at: [[116.23, 78.42], [108.83, -10.57]], thread: "M6", depth: 15.5, thread_depth: 14)
-  shifter_bore = cut(along: [[37, 190.3, -33.4], [61, 190.3, -33.4]], d: 13)
+  // why: the selector shaft leaves the case through a lip seal of the original's size, pressed in from outside. The first drafts had no seal here
+  shifter_bore = cut(along: [[37, 190.3, -33.4], [61, 190.3, -33.4]], d: 15.1)
+  shifter_seal_bore = cut(along: [[57, 190.3, -33.4], [61, 190.3, -33.4]], d: 21)
+  frame shifter_seal_seat = place(origin: [57, 190.3, -33.4], z: [1, 0, 0], x: [0, 1, 0])
   starter_bore = cut(along: [[59, -121.43, -33.6], [66, -121.43, -33.6]], d: 27)
 
   // Frame mounts
   sketch pivot_relief on yz(half_w) { r = rect(40, 80, center: [214, 35]) }
   pivot_faces = cut(pivot_relief, depth: 5.4)
   pivot_bore = cut(along: [[-1, pivot_y, pivot_z], [61, pivot_y, pivot_z]], d: 17.2)
-  sketch rear_lug_plan on yz(half_w) { r = rect(56, 42, center: [186, -85]) }
+  // why: the frame's two mount lugs rise beside the case as they run back to the beam, so the recess for them climbs with them. A web across the empty lower corner of the gearbox keeps 5 mm of wall above the recess
+  sketch lug_web_plan on yz(26.5) { web = polygon([[172, -62], [172, -60.2], [198, -49.4], [198, -62]]) }
+  lug_web = extrude(lug_web_plan, 30.5)
+  sketch rear_lug_plan on yz(half_w) { r = polygon([[158, -106], [158, -64], [176, -64], [200, -54], [214, -54], [214, -106]]) }
   rear_lug_faces = cut(rear_lug_plan, depth: 28.5)
+  // why: on the scan the right frame lug joins the beam through a rounded corner, so the rear corners of this lug are taken off by 2 mm, which leaves 2 mm to the bolt hole. The corner is not checked on a real frame
+  sketch rear_lug_corner_plan on xy(-65) { corner = polygon([[31.5, 192.7], [29.5, 194.7], [29.5, 200], [33, 200], [33, 192.7]]) }
+  rear_lug_corner = cut(rear_lug_corner_plan, depth: 36)
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
@@ -309,8 +319,11 @@ part "Crankcase, left half" {
   frame plate_tap_2 = place(origin: [52, out_y - 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_3 = place(origin: [52, out_y + 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame out_seal_seat = place(origin: [73, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame idler_a = place(origin: [67, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
-  frame idler_b = place(origin: [67, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
+  // why: a pin pressed into each island carries a starter idler. The holes stop short of the crank chamber
+  idler_pin_a = cut(along: [[45.5, -46.26, -12.80], [66, -46.26, -12.80]], d: 9)
+  idler_pin_b = cut(along: [[59, -95.41, -26.40], [66, -95.41, -26.40]], d: 9)
+  frame idler_a = place(origin: [72.5, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
+  frame idler_b = place(origin: [72.5, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
   frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
   frame filter_seat = place(origin: ['''+str(TX)+''', '''+out_from_foot(0)+'''], z: [0, '''+NO+'''], x: [1, 0, 0])
@@ -487,13 +500,22 @@ part "Crankcase, right half" {
   frame crank_breather_seat = place(origin: ['''+on_roof(2)+'''], z: [0, '''+'%s, %s' % RN+'''], x: [1, 0, 0])
   mainshaft_bore = cut(along: [[-37, main_y, main_z], [-55, main_y, main_z]], d: 52)
   mainshaft_pass = cut(along: [[-54, main_y, main_z], [-66, main_y, main_z]], d: 30)
+  // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. The first drafts had an open 30 mm hole here
+  input_seal_bore = cut(along: [[-58, main_y, main_z], [-66, main_y, main_z]], d: 40)
+  frame input_seal_seat = place(origin: [-65, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
   output_bore = cut(along: [[-37, out_y, out_z], [-52, out_y, out_z]], d: 40)
 
   sketch pivot_relief on yz(-54.6) { r = rect(40, 80, center: [214, 35]) }
   pivot_faces = cut(pivot_relief, depth: 5.4)
   pivot_bore = cut(along: [[1, pivot_y, pivot_z], [-61, pivot_y, pivot_z]], d: 17.2)
-  sketch rear_lug_plan on yz(-31.5) { r = rect(56, 42, center: [186, -85]) }
+  // why: the frame's two mount lugs rise beside the case as they run back to the beam, so the recess for them climbs with them. A web across the empty lower corner of the gearbox keeps 5 mm of wall above the recess
+  sketch lug_web_plan on yz(-57) { web = polygon([[172, -62], [172, -60.2], [198, -49.4], [198, -62]]) }
+  lug_web = extrude(lug_web_plan, 30.5)
+  sketch rear_lug_plan on yz(-31.5) { r = polygon([[158, -106], [158, -64], [176, -64], [200, -54], [214, -54], [214, -106]]) }
   rear_lug_faces = cut(rear_lug_plan, depth: 28.5)
+  // why: on the scan the right frame lug joins the beam through a rounded corner, so the rear corners of this lug are taken off by 2 mm, which leaves 2 mm to the bolt hole. The corner is not checked on a real frame
+  sketch rear_lug_corner_plan on xy(-65) { corner = polygon([[-31.5, 192.7], [-29.5, 194.7], [-29.5, 200], [-33, 200], [-33, 192.7]]) }
+  rear_lug_corner = cut(rear_lug_corner_plan, depth: 36)
   rear_bore = cut(along: [[1, rear_y, rear_z], [-61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[-67, top_y, top_z], [-80, top_y, top_z]], d: 10.6)
 

@@ -17,6 +17,8 @@ part "Alternator cover" {
   sketch well_plan on yz(face + 40) { well_shape = circle(r: 60) }
   rotor_well = cut(well_plan, depth: 40)
   pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 12)
+  // why: holds the outer end of the second starter idler's pin
+  idler_pin_hole = cut(along: [[face - 1, -95.41, -26.40], [face + 5, -95.41, -26.40]], d: 9.05)
   frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame stator_seat = place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -1,0 +1,15 @@
+Lift pin, starting: 0.90 mm proud of the 14 mm base circle. Running: 0.48 mm below it
+Lift at the exhaust valve, before clearance 0.89 mm, after 0.20 mm of clearance (assumed) 0.69 mm
+Valves held open from 136 to 74 crank degrees before top dead centre on the compression stroke
+
+Highest pressure while cranking, bar absolute (throttle open, no leakage, bore 76 mm, stroke 49.5 mm, ratio 11.8):
+  without the decompressor 25.0
+  with it, at 300 rpm 10.3
+  with it, at 450 rpm 10.7
+  with it, at 600 rpm 11.2
+
+Weight: 16.6 g, swings 28.2 degrees; pull 539 g mm2 swung in, 1895 swung out (less 35 for the lift pin)
+Gravity 2.5 N mm at most; spring 3.5 N mm swung in (assumed), rate 0.11 N mm per degree, 6.6 N mm swung out
+Lets go at 1539 crank rpm without gravity; gravity can start it moving from 824
+Lets go at any camshaft angle above 2014; comes back at 1139, between 898 and 1336 with gravity
+Idle is 1,800 to 2,000 rpm (documented for the original)

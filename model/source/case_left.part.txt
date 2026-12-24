@@ -21,7 +21,8 @@ part "Crankcase, left half" {
   param rear_z: length = -78.7 in -90..-70 "Lower rear mount B, above the crank"
   param top_y: length = -32.3 in -40..-25 "Upper mount D, behind the crank"
   param top_z: length = 173.8 in 165..182 "Upper mount D, above the crank"
-  let core_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [126, 88], [178, 88], [228, 56], [228, 18], [203, -92], [170, -100], [-30, -100], [-72, -55]], corner: [5, 6, 5, 10, 14, 14, 12, 12, 12, 16, 14]))
+  // why: the rear edge below the swingarm pivot follows the original engine's outline, so that the case is meant to clear the frame's lower beam. It stood up to 8 mm inside the beam before
+  let core_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [126, 88], [178, 88], [228, 56], [228, 18], [215, -30], [206, -42], [200.5, -52], [194.7, -66], [194.7, -81.5], [183, -97], [170, -100], [-30, -100], [-72, -55]], corner: [5, 6, 5, 10, 14, 14, 12, 8, 8, 8, 6, 6, 6, 8, 16, 14]))
   let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + circle(r: 23, center: [128, -36]) + circle(r: 8, center: [190.3, -33.4]) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
   let chest_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [96, 24], [72, -44], [20, -86], [-40, -86], [-112, -66], [-150, -46], [-150, -6]], corner: [5, 6, 8, 12, 14, 16, 16, 14, 12, 12]))
 
@@ -73,14 +74,14 @@ part "Crankcase, left half" {
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil gallery and the main bearing feed, the lay shaft, the starter, the idler, the oil filter seat, the guard screws and the rear mount
-  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 21, center: [-67.30, -60.04]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [201, -50]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 7.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 7.5, center: [-23, 112]), -3), 3) }
+  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 21, center: [-67.30, -60.04]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [207, -28]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 7.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 7.5, center: [-23, 112]), -3), 3) }
   face_core = cut(face_core_plan, depth: 55)
   // why: inside the alternator chest the pockets stopped 10 mm short of the chest floor, twice the wall used elsewhere. They now run on to 5 mm from the floor. The same islands stay under the screws, the starter, the idler, the lay shaft and the oil filter
-  sketch floor_core_plan on yz(60) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 21, center: [-67.30, -60.04]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [201, -50]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 7.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 7.5, center: [-23, 112]), -3), 3) }
+  sketch floor_core_plan on yz(60) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 21, center: [-67.30, -60.04]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [207, -28]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 7.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 7.5, center: [-23, 112]), -3), 3) }
   floor_core = cut(floor_core_plan, depth: 5.5)
   // why: the wall behind the gearbox, below the swingarm pivot, was solid for 30 mm. A pocket from the joint face leaves 5 mm walls, and stops 5 mm short of the pivot's faced area and of the joint screw below it. The metal round the pivot bore is not touched
   // rough: the pivot carries chain pull and suspension loads; the boxed wall that is left has not been stress-tested
-  sketch pivot_core_plan on yz(55) { pocket = offset(offset(offset(core_shape(1), -5) & rect(26, 30, center: [216.5, -25]), -3), 3) }
+  sketch pivot_core_plan on yz(55) { pocket = offset(offset((offset(core_shape(1), -5) & rect(26, 27, center: [216.5, -23.5])) - circle(r: 8.3, center: [207, -28]) - circle(r: 8, center: [212, 12]), -2.5), 2.5) }
   pivot_core = cut(pivot_core_plan, depth: 55)
   // why: the lug for the lower rear mount was a solid block. A pocket ahead of the mount bore leaves 8 mm of metal round the bore and 5 mm walls elsewhere
   // rough: the lug carries the engine's weight and drive reaction; it has not been stress-tested with the pocket
@@ -93,7 +94,7 @@ part "Crankcase, left half" {
   sketch front_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
     joined = offset(offset(rect(42, 64, center: [-63.49, 53.46], turn: 139.9 deg, corner: 6) + rect(25, 17, center: [-81.79, 18.54], turn: 139.9 deg, corner: 4) + rect(12, 17, center: [-37.16, 81.62], turn: 139.9 deg, corner: 4), 3), -3)
-    strips = joined - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [201, -50]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
+    strips = joined - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [207, -28]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
   }
@@ -101,7 +102,7 @@ part "Crankcase, left half" {
   // The side pockets go 13 mm deeper than the middle, where the bore's wall falls away
   sketch front_deep_plan on yz(38.5) {
     inside = offset(chest_shape(1), -5)
-    strips = rect(25, 15, center: [-82.43, 17.77], turn: 139.9 deg, corner: 4) + rect(12, 15, center: [-36.52, 82.39], turn: 139.9 deg, corner: 4) - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [201, -50]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
+    strips = rect(25, 15, center: [-82.43, 17.77], turn: 139.9 deg, corner: 4) + rect(12, 15, center: [-36.52, 82.39], turn: 139.9 deg, corner: 4) - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [207, -28]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -110,14 +111,14 @@ part "Crankcase, left half" {
   sketch rear_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
     joined = offset(offset(rect(25, 67.0, center: [33.94, 66.32], turn: 62.9 deg, corner: 4) + rect(24, 60, center: [41.91, 81.90], turn: 62.9 deg, corner: 4) + rect(12, 19, center: [3.52, 89.19], turn: 62.9 deg, corner: 4) + rect(27, 19, center: [62.31, 39.45], turn: 62.9 deg, corner: 4), 3), -3)
-    strips = joined - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [201, -50]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
+    strips = joined - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [207, -28]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   rear_side_core = cut(rear_side_plan, depth: 6.5)
   sketch rear_deep_plan on yz(58.6) {
     inside = offset(chest_shape(1), -5)
-    strips = rect(12, 14, center: [1.29, 90.33], turn: 62.9 deg, corner: 4) + rect(27, 14, center: [64.54, 38.31], turn: 62.9 deg, corner: 4) - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [201, -50]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
+    strips = rect(12, 14, center: [1.29, 90.33], turn: 62.9 deg, corner: 4) + rect(27, 14, center: [64.54, 38.31], turn: 62.9 deg, corner: 4) - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [207, -28]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112])
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -174,15 +175,24 @@ part "Crankcase, left half" {
   frame guard_face = place(origin: [66, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   // why: 15.5 deep, so that the 20 mm guard screws do not bottom in their holes
   guard_taps = hole(guard_face, at: [[116.23, 78.42], [108.83, -10.57]], thread: "M6", depth: 15.5, thread_depth: 14)
-  shifter_bore = cut(along: [[37, 190.3, -33.4], [61, 190.3, -33.4]], d: 13)
+  // why: the selector shaft leaves the case through a lip seal of the original's size, pressed in from outside. The first drafts had no seal here
+  shifter_bore = cut(along: [[37, 190.3, -33.4], [61, 190.3, -33.4]], d: 15.1)
+  shifter_seal_bore = cut(along: [[57, 190.3, -33.4], [61, 190.3, -33.4]], d: 21)
+  frame shifter_seal_seat = place(origin: [57, 190.3, -33.4], z: [1, 0, 0], x: [0, 1, 0])
   starter_bore = cut(along: [[59, -121.43, -33.6], [66, -121.43, -33.6]], d: 27)
 
   // Frame mounts
   sketch pivot_relief on yz(half_w) { r = rect(40, 80, center: [214, 35]) }
   pivot_faces = cut(pivot_relief, depth: 5.4)
   pivot_bore = cut(along: [[-1, pivot_y, pivot_z], [61, pivot_y, pivot_z]], d: 17.2)
-  sketch rear_lug_plan on yz(half_w) { r = rect(56, 42, center: [186, -85]) }
+  // why: the frame's two mount lugs rise beside the case as they run back to the beam, so the recess for them climbs with them. A web across the empty lower corner of the gearbox keeps 5 mm of wall above the recess
+  sketch lug_web_plan on yz(26.5) { web = polygon([[172, -62], [172, -60.2], [198, -49.4], [198, -62]]) }
+  lug_web = extrude(lug_web_plan, 30.5)
+  sketch rear_lug_plan on yz(half_w) { r = polygon([[158, -106], [158, -64], [176, -64], [200, -54], [214, -54], [214, -106]]) }
   rear_lug_faces = cut(rear_lug_plan, depth: 28.5)
+  // why: on the scan the right frame lug joins the beam through a rounded corner, so the rear corners of this lug are taken off by 2 mm, which leaves 2 mm to the bolt hole. The corner is not checked on a real frame
+  sketch rear_lug_corner_plan on xy(-65) { corner = polygon([[31.5, 192.7], [29.5, 194.7], [29.5, 200], [33, 200], [33, 192.7]]) }
+  rear_lug_corner = cut(rear_lug_corner_plan, depth: 36)
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
@@ -193,7 +203,7 @@ part "Crankcase, left half" {
   joint_holes_chest_m6 = hole(joint_seat_chest, at: [[-108, 20]], d: 6.6)
   frame joint_seat_side = place(origin: [60, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   joint_holes_side_m7 = hole(joint_seat_side, at: [[58, -88]], d: 7.6)
-  joint_holes_side_m6 = hole(joint_seat_side, at: [[8, -93], [106, -88], [148, -85], [201, -50], [180, 76], [131, 81.3]], d: 6.6)
+  joint_holes_side_m6 = hole(joint_seat_side, at: [[8, -93], [106, -88], [148, -85], [207, -28], [180, 76], [131, 81.3]], d: 6.6)
   frame joint_seat_pivot = place(origin: [54.6, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   joint_holes_pivot_m6 = hole(joint_seat_pivot, at: [[212, 12], [204, 60]], d: 6.6)
   frame joint_screw_1 = place(origin: [65, -108, 20], z: [1, 0, 0], x: [0, 1, 0])
@@ -204,7 +214,7 @@ part "Crankcase, left half" {
   frame joint_screw_6 = place(origin: [60, 58, -88], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_7 = place(origin: [60, 106, -88], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_8 = place(origin: [60, 148, -85], z: [1, 0, 0], x: [0, 1, 0])
-  frame joint_screw_9 = place(origin: [60, 201, -50], z: [1, 0, 0], x: [0, 1, 0])
+  frame joint_screw_9 = place(origin: [60, 207, -28], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_10 = place(origin: [54.6, 212, 12], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_11 = place(origin: [54.6, 204, 60], z: [1, 0, 0], x: [0, 1, 0])
   frame joint_screw_12 = place(origin: [60, 180, 76], z: [1, 0, 0], x: [0, 1, 0])
@@ -242,8 +252,11 @@ part "Crankcase, left half" {
   frame plate_tap_2 = place(origin: [52, out_y - 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_3 = place(origin: [52, out_y + 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame out_seal_seat = place(origin: [73, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame idler_a = place(origin: [67, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
-  frame idler_b = place(origin: [67, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
+  // why: a pin pressed into each island carries a starter idler. The holes stop short of the crank chamber
+  idler_pin_a = cut(along: [[45.5, -46.26, -12.80], [66, -46.26, -12.80]], d: 9)
+  idler_pin_b = cut(along: [[59, -95.41, -26.40], [66, -95.41, -26.40]], d: 9)
+  frame idler_a = place(origin: [72.5, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
+  frame idler_b = place(origin: [72.5, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
   frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
   frame filter_seat = place(origin: [39, -67.30, -60.04], z: [0, -0.73105, -0.68232], x: [1, 0, 0])

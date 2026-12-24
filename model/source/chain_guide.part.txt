@@ -1,0 +1,33 @@
+partdown 2
+part "Cam chain guide" {
+  material "PA66 nylon, molybdenum filled" (density: 0.00115 g/mm3)
+  color "#8a5a2b"
+  made by mold as "Injection moulding"
+  or made by machine
+  // This file is written by model/generators/chainpath.py. Change the choices there, not the numbers here
+  // why: the fixed guide for the tight run, as the original's guide plate. The original's is 177 mm long for the 450 (documented); this one stops at the bottom of the barrel, so that nothing has to be fitted inside the crankcase
+  // why: its face bows the chain in a little, which takes up part of the spare length and makes the guide thick enough for its screws
+  // rough: the grade of plastic is a common choice for chain guides, not from Aprilia. Wear and the load on it are not calculated
+  param width: length = 11 in 9..12 "Width"
+  sketch plan on xy {
+    blank = rect(98.5, 27.6, center: [105.75, -13.80])
+    face = circle(r: 327.20, center: [92.00, -342.000])
+    outline = round(blank & face, 1.5)
+  }
+  body = extrude(plan, width, both: true)
+  // Two lips keep the chain on the guide
+  sketch lip_plan on xy {
+    lip_blank = rect(98.5, 20, center: [105.75, -17.60])
+    lip_face = circle(r: 329.20, center: [92.00, -342.000])
+    lip = round(lip_blank & lip_face, 1.5)
+  }
+  lips = extrude(lip_plan, width, both: true)
+  sketch channel_plan on xy {
+    channel_blank = rect(108.5, 30, center: [105.75, -19.80])
+    channel = channel_blank - circle(r: 327.20, center: [92.00, -342.000])
+  }
+  channel = cut(channel_plan, depth: 7.6, both: true)
+  screw_a = cut(along: [[64.00, -21.80, -10], [64.00, -21.80, 10]], d: 8.1)
+  screw_b = cut(along: [[88.00, -21.21, -10], [88.00, -21.21, 10]], d: 8.1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

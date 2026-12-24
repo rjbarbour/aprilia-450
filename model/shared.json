@@ -34,7 +34,8 @@
     "guard_a_y": {"value": 116.23, "status": "assumed", "about": "Upper sprocket guard screw, behind the crank"},
     "guard_a_z": {"value": 78.42, "status": "assumed", "about": "Upper sprocket guard screw, above the crank"},
     "guard_b_y": {"value": 108.83, "status": "assumed", "about": "Lower sprocket guard screw, behind the crank"},
-    "guard_b_z": {"value": -10.57, "status": "assumed", "about": "Lower sprocket guard screw, above the crank"}
+    "guard_b_z": {"value": -10.57, "status": "assumed", "about": "Lower sprocket guard screw, above the crank"},
+    "pin_proud": {"value": 0.9, "status": "calculated", "about": "Decompressor lift pin, height above the exhaust lobe's base circle when starting (model/checks/decompressor.py)"}
   },
   "copies": [
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
@@ -103,8 +104,9 @@
     {"in": ["throttle_body.part.txt"], "text": "param bore: length = {throttle} in"},
     {"in": ["inlet_sleeve.part.txt"], "text": "param throttle_bore: length = {throttle} in"},
 
-    {"in": ["barrel.part.txt"], "text": "tunnel = rect(13, 57, center: [{tunnel_x}, "},
-    {"in": ["head.part.txt"], "text": "tunnel = rect(13, 63, center: [{tunnel_x}, "},
+    {"in": ["barrel.part.txt", "head.part.txt"], "text": "tunnel = rect(13, 63, center: [{tunnel_x}, "},
+    {"in": ["head_gasket.part.txt"], "text": " - rect(13, 63, center: [{tunnel_x}, "},
+    {"in": ["head.part.txt"], "text": "tensioner_seat = place(origin: [{tunnel_x}, "},
     {"in": ["cases.py"], "times": 2, "text": "slot_cut = rect(14, 56, center: [{tunnel_x}, "},
 
     {"in": ["cases.py", "left_cover.part.txt", "right_cover.part.txt"], "text": "let lay_y = {lay_y}"},
@@ -125,6 +127,7 @@
     {"in": ["sprocket_guard.part.txt"], "text": "screw_holes = hole(ear_face, at: [[{guard_a_y}, {guard_a_z}], [{guard_b_y}, {guard_b_z}]]"},
     {"in": ["cases.py"], "text": "frame guard_screw_a = place(origin: [72, {guard_a_y}, {guard_a_z}]"},
     {"in": ["cases.py"], "text": "frame guard_screw_b = place(origin: [72, {guard_b_y}, {guard_b_z}]"},
-    {"in": ["sprocket_guard.part.txt"], "text": "circle(r: 10, center: [{guard_a_y}, {guard_a_z}]) + circle(r: 10, center: [{guard_b_y}, {guard_b_z}])"}
+    {"in": ["sprocket_guard.part.txt"], "text": "circle(r: 10, center: [{guard_a_y}, {guard_a_z}]) + circle(r: 10, center: [{guard_b_y}, {guard_b_z}])"},
+    {"in": ["camshaft.part.txt", "decomp_lift_pin.part.txt", "asm.py"], "text": "param proud: length = {pin_proud} in 0.4..1.2"}
   ]
 }

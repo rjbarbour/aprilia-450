@@ -49,7 +49,7 @@ class Generators(Copy):
     def test_the_generators_reproduce_the_committed_files(self):
         before = self.files()
         environment = {name: value for name, value in os.environ.items() if not name.startswith("ENGINE_")}
-        for script in ("cases.py", "ports.py", "asm.py"):
+        for script in ("cases.py", "chainpath.py", "ports.py", "asm.py"):
             # -I: the copy's own paths.py is found from the script's place, never from this repository's
             subprocess.run([sys.executable, "-I", self.folders["generators"] / script], check=True, capture_output=True, cwd=self.model,
                            env=environment)
@@ -96,7 +96,7 @@ class Shared(Copy):
         barrel.write_text(barrel.read_text(encoding="utf-8").replace("param bore: length = 76 in", "param bore: length = 80 in"), encoding="utf-8")
         code, printed = self.run_shared(["--check"])
         self.assertEqual(code, 1)
-        self.assertIn("barrel.part.txt, line 8: 80 where shared.json gives 76", printed)
+        self.assertIn("barrel.part.txt, line 9: 80 where shared.json gives 76", printed)
 
     def test_a_copy_that_has_gone_is_reported(self):
         rod = self.folders["source"] / "rod.part.txt"
