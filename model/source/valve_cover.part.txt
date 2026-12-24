@@ -20,8 +20,9 @@ part "Valve cover" {
   lugs = extrude(lug_plan, 10)
   sketch column_plan on xy(top) { column = circle(r: 6, center: [48, -64]) }
   column = extrude(column_plan, height - 1)
-  sketch rear_boss_plan on xy(top) { boss = circle(r: 6, center: [0, 50]) }
-  rear_boss = extrude(rear_boss_plan, 5)
+  // why: the recess for the rear screw's head cut into the sloping roof and left a slot above the boss (#238). The boss now rises to the roof on every side of the recess
+  sketch rear_boss_plan on yz(-8) { boss = polygon([[42, top], [55, top], [55, 101.4], [42, 109.6]]) }
+  rear_boss = extrude(rear_boss_plan, 16)
   frame lug_face = place(origin: [0, 0, top + 10], z: [0, 0, 1], x: [1, 0, 0])
   lug_holes = hole(lug_face, at: [[-64.5, -48], [-64.5, 30], [64.5, -3.5], [64.5, 30]], d: 6.6)
   column_hole = cut(along: [[48, -64, top - 1], [48, -64, top + height + 1]], d: 6.6)

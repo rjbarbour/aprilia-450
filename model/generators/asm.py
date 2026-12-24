@@ -172,6 +172,7 @@ def cylinder(cy):
     s.use('oil_jet', 'oil_jet'); s.fix('oil_jet_in', 'head.oil_jet_seat', 'oil_jet.seat')
     s.use('oil_plug', 'oil_plug_flush', d=6); s.fix('oil_plug_in', 'head.oil_plug_seat', 'oil_plug.seat'); s.a('  fit oil_plug_thread = threaded(oil_plug, head, pitch: 1)')
     for k in 'ab': s.use('bridge_plug_' + k, 'oil_plug_flush', d=6); s.fix('bridge_plug_%s_in' % k, 'head.bridge_plug_' + k, 'bridge_plug_%s.seat' % k); s.a('  fit bridge_plug_%s_thread = threaded(bridge_plug_%s, head, pitch: 1)' % (k, k))
+    s.use('wall_plug', 'oil_plug_flush', d=6); s.fix('wall_plug_in', 'head.wall_plug', 'wall_plug.seat'); s.a('  fit wall_plug_thread = threaded(wall_plug, head, pitch: 1)')
     i = 0
     for sx in (44, -44):
         for sy in (40.5, -40.5):

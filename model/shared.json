@@ -411,7 +411,7 @@
     {"in": ["valve_cover.part.txt"], "text": "lug_holes = hole(lug_face, at: [[{-vc_side}, {vc_left_y}], [{-vc_side}, {vc_rear_y}], [{vc_side}, {vc_notch_y}], [{vc_side}, {vc_rear_y}]]"},
     {"in": ["head.part.txt"], "text": "bosses = circle(r: 6, center: [{vc_col_x}, {vc_col_y}]) + circle(r: 6, center: [0, {vc_back_y}])"},
     {"in": ["valve_cover.part.txt"], "text": "column = circle(r: 6, center: [{vc_col_x}, {vc_col_y}])"},
-    {"in": ["valve_cover.part.txt"], "text": "boss = circle(r: 6, center: [0, {vc_back_y}])"},
+    {"in": ["valve_cover.part.txt"], "text": "boss = polygon([[{vc_back_y - 8}, top], [{vc_back_y + 5}, top], [{vc_back_y + 5}, 101.4], [{vc_back_y - 8}, 109.6]])"},
     {"in": ["valve_cover.part.txt"], "text": "column_hole = cut(along: [[{vc_col_x}, {vc_col_y}, top - 1], [{vc_col_x}, {vc_col_y}, "},
     {"in": ["valve_cover.part.txt"], "text": "column_seat = cut(along: [[{vc_col_x}, {vc_col_y}, top + height - 2.5], [{vc_col_x}, {vc_col_y}, "},
     {"in": ["valve_cover.part.txt"], "text": "rear_hole = cut(along: [[0, {vc_back_y}, top - 1], [0, {vc_back_y}, "},

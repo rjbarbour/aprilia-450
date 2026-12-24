@@ -186,7 +186,8 @@ part "Cylinder head" {
   cam_bore = cut(along: [[-34, cam_y, cam_z], [34, cam_y, cam_z]], d: 24.02)
   // Room for the lobes to turn between the two cam bearings
   lobe_room = cut(along: [[-23, cam_y, cam_z], [23, cam_y, cam_z]], d: 46)
-  cam_pass = cut(along: [[33, cam_y, cam_z], [85, cam_y, cam_z]], d: 20)
+  // why: this cut used to run on through the tunnel's outer wall and leave a half-round opening to the outside (#238). It now ends inside the tunnel. The camshaft goes in from above, with its sprocket already on it
+  cam_pass = cut(along: [[33, cam_y, cam_z], [77, cam_y, cam_z]], d: 20)
   // Cam chain tunnel
   sketch tunnel_plan on xy(top) { tunnel = rect(13, 63, center: [71.8, -44.5], corner: 2) }
   tunnel = cut(tunnel_plan)
@@ -269,6 +270,11 @@ part "Cylinder head" {
   frame bridge_plug_b = place(origin: [-57.571, -22.583, 25.196], z: [-0.859, -0.501, 0.107], x: [0.504, -0.864, 0.000])
   bridge_tap_a = hole(bridge_plug_a, at: [0, 0], thread: "M6x1", depth: 8, thread_depth: 7.5)
   bridge_tap_b = hole(bridge_plug_b, at: [0, 0], thread: "M6x1", depth: 8, thread_depth: 7.5)
+  // why: the drill for bridge_down comes in from outside, through the cam box's exhaust-side wall. That hole was open and would have let oil out (#238). A screw plug closes it, in a boss inside the wall that gives its thread 8 mm of metal
+  wall_plug_boss = tube(along: [[0.000, 47.410, 59.250], [0.000, 51.382, 63.750]], d: 13)
+  frame wall_plug = place(origin: [0.000, 53.700, 66.375], z: [0.000, 0.662, 0.750], x: [1, 0, 0])
+  wall_plug_tap = hole(wall_plug, at: [0, 0], thread: "M6x1", depth: 11, thread_depth: 8)
+  wall_plug_way = cut(along: [[0.000, 53.700, 66.375], [0.000, 62.960, 76.875]], d: 7)
   // Over the exhaust side of the barrel's jacket the gasket is open, so that the barrel's coolant wets the head's face under the ports. The groove is shallow because the port floor is close above it
   sketch groove_plan on xy(1.5) { groove = (circle(r: slot_out) - circle(r: slot_in)) & polygon([[0, 0], [54.69, 70], [-54.69, 70]]) }
   groove = cut(groove_plan, depth: 1.5)
