@@ -234,3 +234,15 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** The output shaft does not move. The sprocket's middle moves from a placeholder at 97 mm to 102.4 mm, where the original shaft would carry it (calculated from the scan).
 
 Reversal: a measurement of the original shaft that shows a different collar or shoulder, or a roller bearing that the original shaft's journal does not fit.
+
+## D-40 A cable-worked release in the clutch cover, and draft clutch springs, in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #183. Nothing has been built. The clutch itself is still to be bought, and the one drawn stands in for it. Figures are in [`model/README.md`](../model/README.md#clutch-release-and-springs-issue-183).
+
+- **The pressure plate stands on the inner side of the plates.** Its six posts pass out through the hub, and the springs pull it against the plates. Pushing the posts inward releases the clutch, so the push can come from the cover. This completes the choice in D-22 of no pushrod through the input shaft.
+- **A turning shaft with a flat, worked by a cable.** A shaft across the cover turns and its flat pushes the release piece in. The original also has a release shaft, and the bearings and the seal here are its sizes (documented, reference data section 11). A hydraulic cylinder on the clutch's axis would take up plate wear by itself, but needs a new master cylinder on the handlebar and more parts.
+- **Springs for a low-friction oil.** The six springs are sized so that new plates hold 180 N m, the figure in section 10 of the design basis, even in an engine oil of low friction. Worn plates are calculated to hold 174 N m in that oil. The cost is a heavy lever.
+
+**Interface.** No frame mount, output shaft or port face changes. The cover stands out 159.5 mm from the engine's centre plane at the release shaft, where it was 150.
+
+Reversal: a bought clutch that is released another way or brings its own release; an engine oil fixed at a high-friction grade, which would allow springs about a quarter weaker; a lever that proves too heavy; or a Rekluse automatic clutch, whose maker would have to confirm that it accepts this release.

@@ -130,7 +130,7 @@ chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,chain
 tensioner-plunger-front,custom,"Tensioner plunger, front",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=16.92,,,Part of the tensioner. Drawn on its own so that it can stand at two lengths
 tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=18.74,,,As the front
 tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensioner_screw.part,,,,
-lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12,,,
+lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12 outer=21,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
 lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,,,,
 lay-gear-key,custom,"Key, lay shaft gear",Timing drive,,off-the-shelf,,,,,,,,parallel_key.part,length=8,,,
@@ -201,8 +201,18 @@ cover-screws,custom,Cover and clutch spring screws,Cases,,off-the-shelf,,,,,,,,,
 seal-set,custom,"Gaskets, O-rings and seals",Cases,,off-the-shelf,,,,,,,,,,,,"Includes the oil pump housing seal, the filter cap and the two gallery joints"
 mount-bolt,custom,Engine mount bolts with nuts,Cases,,xv,,,,,,,,,,2,documented,"Reuse the bike's. Sizes in the reference data, section 6"
 selector-forks,custom,"Selector forks, shafts and detent","Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over"
-clutch-spring,custom,Clutch spring,"Clutch, gearbox and final drive",,global-bin,,,,,,,,,,6,assumed,The number follows the clutch chosen
-clutch-release,custom,Clutch release mechanism and hub nut,"Clutch, gearbox and final drive",,xv,,,,,,,,,,1,assumed,"One set, carried over. Would change with a clutch from another engine"
+clutch-spring,custom,Clutch spring,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_spring.part,,,,With the clutch chosen. Draft size from model/checks/clutch.py
+clutch-lifter-plate,custom,Clutch lifter plate,"Clutch, gearbox and final drive",,global-bin,,,,,,,,lifter_plate.part,,,,As the basket
+clutch-nut,custom,Clutch hub nut with lock washer,"Clutch, gearbox and final drive",,xv,,,,,,,,clutch_nut.part,,,,Carried over with the input shaft. The thread is assumed
+clutch-screw,custom,Clutch lifter plate screw,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,countersunk_screw.part,,,,
+clutch-release-bearing,custom,Clutch release bearing,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,release_bearing.part,,,,"The size of the original's (documented, reference data section 11)"
+clutch-release-piece,custom,Clutch release piece,"Clutch, gearbox and final drive",,custom,,,,,,,,release_piece.part,,,,
+clutch-release-shaft,custom,Clutch release shaft and arm,"Clutch, gearbox and final drive",,custom,,,,,,,,release_shaft.part,,,,
+clutch-release-needle-12,custom,"Release shaft needle bearing, 12 mm","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=12 outer=16,,,The size of the original's (documented). Drawn as a plain ring
+clutch-release-needle-8,custom,"Release shaft needle bearing, 8 mm","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=8,,,The size of the original's (documented). Drawn as a plain ring
+clutch-release-bush,custom,Release shaft bush,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=12 outer=14,,,Plain bush 12 x 14 x 10. Drawn with the ball bearing part
+clutch-release-seal,custom,"Release shaft oil seal, 12 x 19 x 5","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=12,,,The size of the original's AP9150384 (documented)
+clutch-cable,custom,Clutch cable,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,,,1,assumed,Not drawn. To suit a 44 mm arm
 exhaust-pipe-fixing,custom,"Exhaust pipe flange, seal ring and screws","Fuel, ignition and electrical",,custom,,,,,,,,,,2,assumed,One set for each head; not drawn. The heads have the original's socket and two threads (measured on the scan; M6 assumed)
 inlet-rubber,custom,Inlet rubber,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,,,2,assumed,
 fuel-supply,custom,"Fuel hose, pump and pressure regulator","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,,,1,assumed,One set

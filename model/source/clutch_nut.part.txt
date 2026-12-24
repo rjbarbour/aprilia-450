@@ -1,0 +1,13 @@
+partdown 2
+part "Clutch hub nut" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8a9098"
+  bought
+  designation "Nut M20 x 1.5, thin, 30 across flats, with a lock washer"
+  // why: clamps the hub to the input shaft. Its thread is assumed, because the end of the original's shaft was not measured
+  sketch washer_plan on yz(-120) { washer = circle(d: 34) - circle(d: 20.2) }
+  washer = extrude(washer_plan, 1)
+  sketch nut_plan on yz(-127) { nut = ngon(6, across: 30) - circle(d: 20) }
+  nut = extrude(nut_plan, 7)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -354,6 +354,38 @@ An error of 0.03 mm in the centres changes the backlash by 0.022 mm. The least b
 
 **Not checked.** The bearing walls with the press fit's steady stress, which issue #14 is to solve. The heads and barrels with the new counterbores. The camshaft's screw and the lay shaft's screw against vibration. The taper of the rotor (issue #12). Dowels in the two side covers, which come with the cover screws (issue #173). The crank position sensor is not drawn.
 
+## Clutch release and springs (issue #183)
+
+Draft choices by Claude, recorded as decision D-40. Nothing here has been built or tested. First saved in live version `1798090887-3062`. The clutch drawn stands in for a bought one, whose sizes are not known, so every size below is assumed unless marked otherwise. [`checks/clutch.py`](checks/clutch.py) makes the sums ([record](checks/results-1798090887-3062/clutch.txt)).
+
+1. **Clutch.** The pressure plate now stands on the inner side of the plates. Its six posts pass through the floor of the hub, with a spring round each, and a lifter plate holds the springs' outer ends. The hub's outer flange backs the plates. A nut with a lock washer holds the hub on the input shaft. The end of the shaft was not measured on an original.
+2. **Release.** A shaft crosses the clutch's axis inside the cover and leaves it at the top, leaning back 30 degrees. It turns in two needle bearings and a bush. Its flat pushes a hardened piece inward, which pushes the lifter plate through a thrust bearing. The bearings and the seal have the original's sizes (documented, `docs/reference/engine-reference-data.md` section 11).
+3. **Cable.** A 44 mm arm on the shaft faces a stop for the cable's adjuster, cast on the cover. The cable, the lever and the arm's return spring are not drawn.
+4. **Travel.** The plates are released at 1.5 mm. The release still works on plates worn by 1 mm, which is the wear the original's limits allow (calculated), and the cable's adjuster takes that up.
+
+| Torque the clutch holds, N m (calculated) | New plates | Worn by 1 mm |
+|---|---|---|
+| Low-friction oil, static friction 0.106 | 191 | 174 |
+| High-friction oil, static friction 0.152 | 274 | 249 |
+
+The engine needs 122 N m at the clutch, and the design basis asks for 180. The two friction figures are for the JASO reference oils after 1,000 engagements (documented, [patent US 12,448,583](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12448583), tables 2 and 3). Real plates and oil will differ. Once the clutch slips on worn plates in the low-friction oil, it is calculated to hold 154 N m.
+
+| Release (calculated) | New plates | Worn by 1 mm |
+|---|---|---|
+| Cable travel | 12 mm | 18 mm |
+| Most pull in the cable | 378 N | 246 N |
+| Most pull at the lever, for a 5.5 to 1 lever and a cable that passes on 80% (both assumed) | 86 N | 56 N |
+
+**Checks.** Nothing overlaps with the clutch engaged, released, or engaged on worn plates, apart from the plates themselves, which are drawn at full thickness. The lifter plate stays at least 0.5 mm from the cover, and the released pressure plate 0.5 mm from the basket. In the bike mock-up the arm stands 24 mm from the frame's casting.
+
+**Not settled**
+
+1. The lever is heavy with new plates. If the engine oil is fixed at a high-friction grade, springs a quarter weaker would still hold 180 N m, even on worn plates (calculated).
+2. In cold oil the released clutch is calculated to drag with up to 41 N m at idle, as an upper bound with every gap full of oil. In hot oil the figure is 2.3 N m.
+3. The release piece and the shaft press on each other at about 1,500 MPa along a line. Both are hardened, but no limit for this contact was sourced.
+4. A Rekluse automatic clutch is still possible in principle. Whether one accepts this release has to be asked of the maker.
+5. The brake pedal and the rider's boot are not in the mock-up, and the cover now stands out 9.5 mm further at the release shaft.
+
 ## Lighter small parts (issue #167)
 
 Draft choices by Claude. Nothing here has been built or tested. Together these changes take 0.40 kg off the engine as drawn. The sizes are set in the part files. The stresses are calculated by hand formulae in [`checks/light_parts.py`](checks/light_parts.py) from assumed loads, and its record is [`light_parts.txt`](checks/results-1798083675-4022/light_parts.txt). The masses are measured on the model.
@@ -428,7 +460,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 6. Breathers: no oil separator. The gearbox union stands 4.75 mm behind the case's rear face; the frame scan comes no nearer than about 59 mm to the seat's centre (calculated from the scan match in reference data section 6). The swingarm, shock and hoses are not in that scan. The crankcase union's room is unchecked. The crankcase valve's petal has no worked-out natural frequency or life. Oil that collects in the side chests has no drawn way back to the crank chamber, because a plain drain hole there would let gas past the one-way valve.
 7. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
-9. Cover and clutch-spring screws are not drawn; nor are most seals, the clutch release mechanism and selector internals.
+9. Most seals and the selector internals are not drawn.
 10. Piston: the gap targets (2.0 mm inlet, 2.5 mm exhaust) and the 3 mm of metal over the top ring groove are rules of thumb (assumed). Crown heat and ring land strength are not worked out.
 11. Head: 1.31 mm of metal under each inlet bucket bore; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
 12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). With the draft springs it reaches 1,096 MPa against 600 to 750 MPa from a teaching source, so it needs a roller or a wider contact (issue #11). The model gears the valve to the rocker at a fixed ratio.
