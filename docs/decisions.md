@@ -172,3 +172,29 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** The mount does not move. The bolt, its holes and the outer faces of the lugs are unchanged. The clamp load still passes from lug to lug through the spacer, over a larger area.
 
 Reversal: a clamp load above about 44 kN, which would bring the pressure on the lugs back near 150 MPa (calculated); corrosion between the aluminium and the steel bolt that a coating or grease does not prevent; or a barrel or throttle that needs the space.
+
+## D-26 Corrected cylinder head: coolant path, valve seats, nut, plug and spring seats, cap screws and inlet flange in the custom engine (2026-12-24)
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #162. They answer findings from the part review on issue #32. Nothing has been built. The figures and their basis are in [`model/README.md`](../model/README.md).
+
+- **Coolant path.** Coolant now enters each head through five holes in the gasket on the cam chain side, crosses over the exhaust ports and leaves on the other side at the highest point. Before, most of it would have missed the exhaust ports. Two small drillings lead coolant between the exhaust valves.
+- **Outlet.** The coolant outlet of each head moves 21 mm towards the valley between the cylinders.
+- **Valve seats.** Pressed-in seat rings are drawn for all valves. A ring 3 mm wide at the throat is the widest that leaves 2 mm of the head between two rings.
+- **Compression ratio.** The seat pockets and a relief above the top piston ring lower it from 11.78:1 to 11.32:1 (calculated). The ratio is kept for now. A higher piston crown could restore it.
+- **Inlet flange.** Each inlet port face gains a flange with two M6 holes, 64 mm apart on a diagonal, as the original has (measured on the engine scan). It is meant to hold the throttle body, which nothing held before.
+
+**Interface.** The inlet port face keeps its position, angle and 36 mm bore. Its outline changes from a 46 mm ring to a 52 mm ring with two lugs. No frame mount, output shaft or exhaust port face changes.
+
+Reversal: a heat test or a better heat estimate that shows the metal between the exhaust valves too hot for A356; a gasket maker who cannot hold the holes; or a foundry that cannot cast the coolant space.
+
+## D-27 Joints that hold the throttle bodies, exhaust pipes, stator and clutch basket in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #173. Nothing has been built. The scan figures come from [`tools/scan/port_faces.py`](../tools/scan/port_faces.py) and are listed in [section 6 of the reference data](reference/engine-reference-data.md#6-interface-measured-from-the-engine-scan-sxv-550).
+
+- **Throttle body joint.** Each throttle body is held to its head by two M6 screws through a flat spacer, with an O-ring on each side. The spacer is 4 mm of cotton-phenolic laminate (assumed), which is meant to slow the heat passing from the head to the throttle body. The rubber ring drawn before had nothing to hold it, and neither did the throttle body. A rubber boot with two clips was not chosen, because it needs a spigot on each side and a longer inlet tract.
+- **Exhaust outlet.** Each exhaust face gains the original's socket (about 38 mm across and 6.4 mm deep) and two threaded lugs 49.5 mm apart, all measured on the scan. The M6 thread is assumed from the size of the holes. The outlet was a bare hole before, so a pipe could not be fixed to it.
+- **Alternator stator.** Three M5 screws hold the stator to three pads inside the alternator cover, and a ring on the cover centres it. The number and circle of the screws are assumed and follow the alternator chosen.
+- **Clutch basket.** A bearing and a thrust washer carry the basket on the input shaft. The bearing is drawn as a plain sleeve that stands for a needle bearing.
+
+**Interface.** The position, angle and bore of all four port faces stay the same. The outline of the exhaust faces changes from a plain ring to a socket with two lugs, whose faces stand 11 mm above the port face. The inlet outline is the one in D-26. No frame mount or output shaft changes.
+
+Reversal: a throttle body chosen with a different flange, an original exhaust pipe that does not fit the socket when it is tried, or a heat calculation that shows the spacer is not needed.

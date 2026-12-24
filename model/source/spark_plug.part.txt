@@ -4,7 +4,8 @@ part "Spark plug" {
   color "#d8d8d4"
   bought
   designation "NGK CR8EB"
-  sketch half on xz { profile = polygon([[0, -17], [4.9, -17], [4.9, 0], [8, 0], [8, 12], [5, 14], [5, 40], [3, 44], [0, 44]]) }
+  // why: the thread is 19 mm long, as NGK lists for this plug. The electrode is taken to stand 3.5 mm beyond it (assumed)
+  sketch half on xz { profile = polygon([[0, -22.5], [2.5, -22.5], [2.5, -19], [4.9, -19], [4.9, 0], [8, 0], [8, 12], [5, 14], [5, 40], [3, 44], [0, 44]]) }
   plug = revolve(half, axis: y)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

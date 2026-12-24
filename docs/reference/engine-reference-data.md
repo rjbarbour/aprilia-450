@@ -104,6 +104,21 @@ Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 
 
 The rest of this section is a draft. It rests on an SXV 550 engine scan and an SXV 450 frame scan, and nothing in it has been checked on an RXV 450. The tape checks on [issue #2](https://github.com/rjbarbour/aprilia-450/issues/2) are still to be done.
 
+### Fixing points on the port faces
+
+Measured on the engine scan's point cloud with [`tools/scan/port_faces.py`](../../tools/scan/port_faces.py), on an SXV 550 engine. Distances are across the port face, from the centre of the port.
+
+| Feature | Position or size, mm | Status |
+|---|---|---|
+| Inlet: two screw lugs | (27.9, 16.25) and (−27.9, −16.25), so about 64.5 apart | measured |
+| Inlet: lug radius | 8.5 | measured |
+| Inlet: lug faces | level with the port face, within about 1 | measured |
+| Exhaust: socket round the port | about 38 across, 6.4 deep, about 46 outside | measured |
+| Exhaust: two screw lugs | (17.7, −17.3) and (−17.7, 17.3), so about 49.5 apart | measured |
+| Exhaust: lug radius | 8.5 | measured |
+| Exhaust: lug faces | 11.0 above the port face | measured |
+| Thread in the exhaust lugs | M6 | assumed from the size of the holes |
+
 ### End of the output shaft
 
 Distances are from the centre plane, on the generator side. They were measured on the engine scan's point cloud with [`tools/scan/output_shaft.py`](../../tools/scan/output_shaft.py). That an RXV 450 has the same shaft end is inferred.
