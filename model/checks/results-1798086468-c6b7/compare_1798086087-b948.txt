@@ -1,0 +1,171 @@
+before: 269 bodies, 36.896 kg, 543 gaps, 0 overlaps
+after:  332 bodies, 37.235 kg, 543 gaps, 0 overlaps
+source files that differ: barrel.part.txt, bronze_washer.part.txt, cam_sprocket.part.txt, camshaft.part.txt, case_left.part.txt, case_right.part.txt, crank.part.txt, crank_train.asm.txt, dowel_pin.part.txt, front_cylinder.asm.txt, head.part.txt, head_gasket.part.txt, lay_gear.part.txt, lay_shaft.part.txt, lay_sprocket_left.part.txt, low_head_screw.part.txt, main.asm.txt, main_shell.part.txt, parallel_key.part.txt, primary_nut.part.txt, primary_pinion.part.txt, rear_cylinder.asm.txt, retainer.part.txt, ring_dowel.part.txt, rotor.part.txt, shell_pin.part.txt, spigot_ring.part.txt, stem_seal.part.txt, thrust_washer.part.txt, timing_drive.asm.txt, timing_gear.part.txt, valve.part.txt, valve_collets.part.txt, valve_guide.part.txt, valve_shim.part.txt, woodruff_key.part.txt
+only after: body case_screw_17
+only after: body case_dowel_1
+only after: body case_dowel_11
+only after: body crank_train.shell_pin_left
+only after: body crank_train.shell_pin_right
+only after: body crank_train.thrust_washer_inner
+only after: body crank_train.thrust_washer_outer
+only after: body crank_train.primary_shim
+only after: body crank_train.primary_key
+only after: body crank_train.rotor_key
+only after: body crank_train.primary_nut
+only after: body timing.lay_gear_key
+only after: body timing.lay_washer
+only after: body timing.lay_spacer
+only after: body timing.lay_screw
+only after: body front.spigot_ring
+only after: body front.case_pin
+only after: body front.head_dowel_a
+only after: body front.head_dowel_b
+only after: body front.in_a_collets
+only after: body front.in_a_shim
+only after: body front.in_a_guide
+only after: body front.in_a_seal
+only after: body front.in_b_collets
+only after: body front.in_b_shim
+only after: body front.in_b_guide
+only after: body front.in_b_seal
+only after: body front.ex_a_collets
+only after: body front.ex_a_shim
+only after: body front.ex_a_guide
+only after: body front.ex_a_seal
+only after: body front.ex_b_collets
+only after: body front.ex_b_shim
+only after: body front.ex_b_guide
+only after: body front.ex_b_seal
+only after: body front.cam_screw
+only after: body front.cam_pin
+only after: body front.rocker_washer_a
+only after: body front.rocker_washer_b
+only after: body rear.spigot_ring
+only after: body rear.case_pin
+only after: body rear.head_dowel_a
+only after: body rear.head_dowel_b
+only after: body rear.in_a_collets
+only after: body rear.in_a_shim
+only after: body rear.in_a_guide
+only after: body rear.in_a_seal
+only after: body rear.in_b_collets
+only after: body rear.in_b_shim
+only after: body rear.in_b_guide
+only after: body rear.in_b_seal
+only after: body rear.ex_a_collets
+only after: body rear.ex_a_shim
+only after: body rear.ex_a_guide
+only after: body rear.ex_a_seal
+only after: body rear.ex_b_collets
+only after: body rear.ex_b_shim
+only after: body rear.ex_b_guide
+only after: body rear.ex_b_seal
+only after: body rear.cam_screw
+only after: body rear.cam_pin
+only after: body rear.rocker_washer_a
+only after: body rear.rocker_washer_b
+case_left: volume 1.63398e+06 before, 1.63551e+06 mm3 after
+case_right: volume 1.68402e+06 before, 1.68581e+06 mm3 after
+case_right: mass 4513 before, 4518 g after
+case_screw_1: extents differ by up to 5.00 mm
+case_screw_1: volume 2869 before, 3010 mm3 after
+case_screw_1: mass 22.5 before, 23.6 g after
+case_screw_11: extents differ by up to 5.00 mm
+case_screw_11: volume 2586 before, 2728 mm3 after
+case_screw_11: mass 20.3 before, 21.4 g after
+crank_train.crank: extents differ by up to 1.00 mm
+crank_train.crank: volume 359588 before, 360327 mm3 after
+crank_train.crank: mass 2823 before, 2829 g after
+crank_train.main_shell_left: extents differ by up to 0.03 mm
+crank_train.main_shell_left: volume 4185 before, 4311 mm3 after
+crank_train.main_shell_left: mass 33.1 before, 34.1 g after
+crank_train.main_shell_right: extents differ by up to 0.03 mm
+crank_train.main_shell_right: volume 4185 before, 4311 mm3 after
+crank_train.main_shell_right: mass 33.1 before, 34.1 g after
+crank_train.timing_gear: volume 23028 before, 22954 mm3 after
+crank_train.timing_gear: mass 180.8 before, 180.2 g after
+crank_train.primary_pinion: volume 19380 before, 19291 mm3 after
+crank_train.primary_pinion: mass 152.1 before, 151.4 g after
+timing.lay_shaft: extents differ by up to 5.00 mm
+timing.lay_shaft: volume 25673 before, 25816 mm3 after
+timing.lay_shaft: mass 201.5 before, 202.7 g after
+timing.lay_gear: volume 31172 before, 31095 mm3 after
+timing.lay_gear: mass 244.7 before, 244.1 g after
+timing.lay_sprocket_left: volume 14100 before, 14383 mm3 after
+timing.lay_sprocket_left: mass 110.7 before, 112.9 g after
+front.barrel: volume 262717 before, 260168 mm3 after
+front.barrel: mass 704.1 before, 697.2 g after
+front.gasket: volume 4221 before, 4110 mm3 after
+front.gasket: mass 33.3 before, 32.5 g after
+front.head: volume 836764 before, 831239 mm3 after
+front.head: mass 2243 before, 2228 g after
+front.in_a_valve: extents differ by up to 1.91 mm
+front.in_a_valve: volume 4254 before, 4209 mm3 after
+front.in_a_valve: mass 32.8 before, 32.4 g after
+front.in_a_retainer: extents differ by up to 0.16 mm
+front.in_a_retainer: volume 1217 before, 1059 mm3 after
+front.in_a_retainer: mass 5.4 before, 4.7 g after
+front.in_b_valve: extents differ by up to 1.91 mm
+front.in_b_valve: volume 4254 before, 4209 mm3 after
+front.in_b_valve: mass 32.8 before, 32.4 g after
+front.in_b_retainer: extents differ by up to 0.16 mm
+front.in_b_retainer: volume 1217 before, 1059 mm3 after
+front.in_b_retainer: mass 5.4 before, 4.7 g after
+front.ex_a_valve: extents differ by up to 1.91 mm
+front.ex_a_valve: volume 3424 before, 3383 mm3 after
+front.ex_a_valve: mass 26.4 before, 26 g after
+front.ex_a_retainer: extents differ by up to 0.18 mm
+front.ex_a_retainer: volume 1217 before, 1059 mm3 after
+front.ex_a_retainer: mass 5.4 before, 4.7 g after
+front.ex_b_valve: extents differ by up to 1.91 mm
+front.ex_b_valve: volume 3424 before, 3383 mm3 after
+front.ex_b_valve: mass 26.4 before, 26 g after
+front.ex_b_retainer: extents differ by up to 0.18 mm
+front.ex_b_retainer: volume 1217 before, 1059 mm3 after
+front.ex_b_retainer: mass 5.4 before, 4.7 g after
+front.cam: extents differ by up to 8.70 mm
+front.cam: volume 42803 before, 41947 mm3 after
+front.cam: mass 336 before, 329.3 g after
+front.cam_sprocket: extents differ by up to 2.00 mm
+front.cam_sprocket: volume 10027 before, 13760 mm3 after
+front.cam_sprocket: mass 78.7 before, 108 g after
+rear.barrel: volume 262717 before, 260168 mm3 after
+rear.barrel: mass 704.1 before, 697.2 g after
+rear.gasket: volume 4221 before, 4110 mm3 after
+rear.gasket: mass 33.3 before, 32.5 g after
+rear.head: volume 836764 before, 831239 mm3 after
+rear.head: mass 2243 before, 2228 g after
+rear.in_a_valve: extents differ by up to 2.25 mm
+rear.in_a_valve: volume 4254 before, 4209 mm3 after
+rear.in_a_valve: mass 32.8 before, 32.4 g after
+rear.in_a_retainer: extents differ by up to 0.11 mm
+rear.in_a_retainer: volume 1217 before, 1059 mm3 after
+rear.in_a_retainer: mass 5.4 before, 4.7 g after
+rear.in_b_valve: extents differ by up to 2.25 mm
+rear.in_b_valve: volume 4254 before, 4209 mm3 after
+rear.in_b_valve: mass 32.8 before, 32.4 g after
+rear.in_b_retainer: extents differ by up to 0.11 mm
+rear.in_b_retainer: volume 1217 before, 1059 mm3 after
+rear.in_b_retainer: mass 5.4 before, 4.7 g after
+rear.ex_a_valve: extents differ by up to 1.54 mm
+rear.ex_a_valve: volume 3424 before, 3383 mm3 after
+rear.ex_a_valve: mass 26.4 before, 26 g after
+rear.ex_a_retainer: extents differ by up to 0.15 mm
+rear.ex_a_retainer: volume 1217 before, 1059 mm3 after
+rear.ex_a_retainer: mass 5.4 before, 4.7 g after
+rear.ex_b_valve: extents differ by up to 1.54 mm
+rear.ex_b_valve: volume 3424 before, 3383 mm3 after
+rear.ex_b_valve: mass 26.4 before, 26 g after
+rear.ex_b_retainer: extents differ by up to 0.15 mm
+rear.ex_b_retainer: volume 1217 before, 1059 mm3 after
+rear.ex_b_retainer: mass 5.4 before, 4.7 g after
+rear.cam: extents differ by up to 8.70 mm
+rear.cam: volume 42803 before, 41947 mm3 after
+rear.cam: mass 336 before, 329.3 g after
+rear.cam_sprocket: extents differ by up to 2.00 mm
+rear.cam_sprocket: volume 10027 before, 13760 mm3 after
+rear.cam_sprocket: mass 78.7 before, 108 g after
+starting.rotor: volume 125631 before, 125509 mm3 after
+gap crank_train.front_bolt_b to case_right, crank at 30: 19.004 before, 19.249 mm after
+gap crank_train.front_bolt_a to case_right, crank at 120: 19.72 before, 21.252 mm after
+gap crank_train.front_bolt_b to case_right, crank at 330: 18.869 before, 20.306 mm after

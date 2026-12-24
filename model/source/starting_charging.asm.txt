@@ -5,7 +5,7 @@ assembly "Starting and charging" {
   frame sprag_seat = place(origin: [79.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame idler_a = place(origin: [72.5, -46.26, -12.80], z: [1, 0, 0], x: [0, 1, 0])
   frame idler_b = place(origin: [72.5, -95.41, -26.40], z: [1, 0, 0], x: [0, 1, 0])
-  frame starter_seat = place(origin: [0, -121.43, -33.60], z: [1, 0, 0], x: [0, 1, 0])
+  frame starter_seat = place(origin: [0, -121.43, -33.6], z: [1, 0, 0], x: [0, 1, 0])
   use rotor = part("rotor.part")
   joint rotor_turn = revolute(rotor_seat, rotor.axis, same_way: true, free: true, at: 0 deg)
   use stator = part("stator.part")
