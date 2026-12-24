@@ -1,0 +1,21 @@
+{
+  "_note": "Inputs to engine.py, cover.py and report.py. Positions and sizes that the model defines are read from model/source and model/shared.json and are not repeated here. Each entry carries its evidence status.",
+  "materials": {
+    "cast aluminium": {"value": [72000, 0.33], "unit": "stiffness in MPa, Poisson's ratio", "status": "recalled, A356; the same figures as the stress sums on issue #14"},
+    "AZ91": {"value": [45000, 0.35], "unit": "stiffness in MPa, Poisson's ratio", "status": "recalled, cast magnesium"},
+    "7075": {"value": [71700, 0.33], "unit": "stiffness in MPa, Poisson's ratio", "status": "recalled"}
+  },
+  "mesh": {
+    "cases": {"value": [14, 4, 4], "status": "assumed: largest and smallest element in mm, elements round a full circle"},
+    "heads": {"value": [16, 7, 2], "status": "assumed, as above"},
+    "alternator cover": {"value": [8, 2.5, 8], "status": "assumed, as above"},
+    "others": {"value": [14, 3.5, 5], "status": "assumed, as above"}
+  },
+  "lug_stiffness": {"value": [5000, 10000, 20000, 30000, 50000, 70000, 100000, 200000, 300000], "unit": "N/mm at each of the six frame lugs, the same in every direction", "status": "assumed range. The frame has not been measured"},
+  "damping": {"value": [0.01, 0.02, 0.04], "unit": "share of critical damping", "status": "assumed. Not measured on any engine of this kind"},
+  "screw_spacing": {"value": 60, "unit": "mm", "status": "assumed: the covers' screws are not drawn"},
+  "held_radius": {"value": 14, "unit": "mm round each screw", "status": "assumed, for the case where joints hold only near their screws"},
+  "stator_ring": {"value": [22, 38], "unit": "mm, radii between which the stator is bolted to the inside of the cover's end wall", "status": "assumed: its screws are not drawn"},
+  "thrust_height": {"value": 130, "unit": "mm from the crank's axis, where the piston's side thrust is put on the bore; the mains take the balance so that the turning moment is right", "status": "assumed"},
+  "speeds": {"value": [2000, 9000, 50], "unit": "rpm: first, last, step", "status": "assumed: from the lowest full-throttle speed of the design basis, section 3, to the limiter of section 4; the step is chosen"}
+}
