@@ -1,13 +1,14 @@
 # Least gap from each valve to its piston through the overlap, from the build tool's gap between the two bodies.
 # Both cylinders are swept at 10 degree steps of crank angle, then at 1 degree steps round each least gap.
-# Run: python3 gen/valvegap.py [project folder]
-import re, subprocess, sys
+# Run: python3 model/checks/valvegap.py. ENGINE_CAD and ENGINE_PROJECT are set as in model/README.md.
+import pathlib, re, sys
 from concurrent.futures import ThreadPoolExecutor
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import paths
 VALVES = ('in_a', 'in_b', 'ex_a', 'ex_b')
 def gap(job):
     cyl, spin, v = job
-    o = subprocess.run(['/home/claude/gen/cad', root, '--pose', 'crank_train.spin=%g' % spin, '--gap', '%s.%s_valve:crank_train.%s_piston' % (cyl, v, cyl)], capture_output=True, text=True).stdout
+    o = paths.cad(paths.PROJECT, '--pose', 'crank_train.spin=%g' % spin, '--gap', '%s.%s_valve:crank_train.%s_piston' % (cyl, v, cyl))
     m = re.search(r'^GAP to .*?: (-?[\d.]+) mm', o, re.M)
     if not m: sys.exit('no gap found for %s %s at %g:\n%s' % (cyl, v, spin, o[-1500:]))
     return float(m.group(1))

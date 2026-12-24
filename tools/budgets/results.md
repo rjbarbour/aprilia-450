@@ -4,19 +4,19 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798066010-f93a. 171 bodies, **36.36 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798072148-e299. 175 bodies, **36.46 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.93 | 25% | case right 4.54, case left 4.38 |
+| Cases | 8.96 | 25% | case right 4.58, case left 4.38 |
 | Clutch and gearbox | 6.75 | 19% | mainshaft 1.12, shift drum 0.79, clutch pack 0.71 |
 | Front cylinder, head and valve gear | 4.71 | 13% | head 2.27, barrel 0.70, cam 0.32 |
 | Rear cylinder, head and valve gear | 4.71 | 13% | head 2.27, barrel 0.70, cam 0.32 |
-| Crank, rods and pistons | 4.42 | 12% | crank 2.81, rear piston 0.21, front piston 0.21 |
+| Crank, rods and pistons | 4.43 | 12% | crank 2.82, rear piston 0.21, front piston 0.21 |
 | Starter and generator | 3.27 | 9% | starter 0.90, stator 0.89, rotor 0.88 |
 | Covers, guard and spacer | 1.43 | 4% | left cover 0.59, right cover 0.57, mount spacer 0.18 |
 | Timing drive | 0.95 | 3% | lay gear 0.35, lay shaft 0.25, lay sprocket left 0.11 |
-| Oil pump, filter and unions | 0.58 | 2% | oil pump gear 0.19, oil pump 0.13, return union 0.07 |
+| Oil pump, filter and unions | 0.63 | 2% | oil pump gear 0.19, oil pump 0.13, return union 0.07 |
 | Case screws | 0.40 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
 | Water pump | 0.20 | 1% | water pump 0.18, water pump shaft 0.02 |
 
@@ -36,14 +36,14 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Water pump impeller and seals | 40 | 60 | 90 |
 | Sensors, switches, stator screws and leads | 80 | 130 | 200 |
-| One-way crankcase valve and oil separator | 30 | 60 | 120 |
-| **Sum** | **1,140** | **2,010** | **3,300** |
+| Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
+| **Sum** | **1,120** | **1,980** | **3,260** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 36.4 | +4.0 kg, +12% |
-| With the two proposed savings on issue #60 | 36.1 | +3.7 kg, +11% |
-| And with the parts not drawn | 38.1 (37.2 to 39.4) | +5.7 kg (+4.8 to +7.0), +18% |
+| As drawn | 36.5 | +4.1 kg, +13% |
+| With the two proposed savings on issue #60 | 36.2 | +3.8 kg, +12% |
+| And with the parts not drawn | 38.2 (37.3 to 39.5) | +5.8 kg (+4.9 to +7.1), +18% |
 | The same, less parts the claim may leave out | 37.1 | +4.7 kg |
 
 The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 1.06 kg. Oil, coolant and hoses are in none of these figures.
