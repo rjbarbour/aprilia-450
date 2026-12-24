@@ -83,6 +83,8 @@ All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned s
 
 **Use a torque of no more than 42 N m at every speed.** The highest published torque for an RXV 450 that agrees with its published power is 42 N m at 8,500 rpm (documented as a claim, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)). The raised set exceeds that from 2,000 to 8,000 rpm. The curve below lowers the inlet pressure at each speed until the torque is 42 N m, or keeps the raised set where it gives less. Keep the raised set as the upper bound until a dyno curve or a pressure trace replaces both.
 
+**Check against the pipe model (issue #172).** [`tools/airflow`](../tools/airflow/results.md) calculates the full-throttle torque with pressure waves in the pipes. The custom engine peaks at 43 N m at 6,000 rpm (10 to 90% range 38 to 48) and gives 35 N m at 2,000 rpm (30 to 38). The modified engine peaks at 43 N m between 6,000 and 7,000 rpm (37 to 49). So 42 N m is higher than the calculated range at 2,000 rpm, where the bearing load is greatest. Between about 5,000 and 8,000 rpm the engines could exceed it by up to about 7 N m. The load cases are unchanged. The raised set stays the upper bound.
+
 | Custom engine, rpm | 2,000 | 3,000 | 5,000 | 7,000 | 9,000 |
 |---|---|---|---|---|---|
 | Torque, N m | 42 | 42 | 42 | 42 | 41 |
@@ -493,6 +495,8 @@ Four other choices in the custom engine become more doubtful with a longer life.
 | Oil at a change | 2.1 litres (D-15) | 2.1 litres modified; about 2.9 litres custom | A larger tank, if the frame has room. This has not been checked |
 | Oil cooler | required on the custom engine (owner); proposed on the modified one (D-30) | required on both (proposal) | Cooler and hoses |
 | Crank inertia | as drawn, or up to half as much again (section 4) | the same crank | Nothing |
+
+**Calculated power (issue #172).** The powers in the table assume that the engine reaches the torque limit. With pressure waves in the pipes, the sport tuning gives 52 hp modified (10 to 90% range 46 to 58) and 47 hp custom (41 to 52). The adventure tuning gives 47 hp modified and 45 hp custom (40 to 47 for both). These figures come from [`tools/airflow`](../tools/airflow/results.md), rest on assumed pipe dimensions, and are matched to the original's published figures.
 
 **Torque limit.** 42 N m is the working figure, because it keeps the loss of power within the owner's allowance. `INTENT.md` allows peak power to fall by 5 to 10 hp, and the original's better published figure is 51.3 hp (documented as a claim, section 3). At 42 N m the adventure tuning gives about 47 hp. At 36 N m it gives about 40 hp, which is about 11 hp less than the original. The choice changes no part, so it is easy to reverse. The owner has confirmed neither figure.
 
