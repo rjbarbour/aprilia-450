@@ -1,0 +1,30 @@
+{
+  "_note": "Inputs to tunings.py: two draft tunings, sport and adventure (issue #166). Each entry carries its evidence status; the script stops if one is missing. The sport tuning's limiters, sprockets, torque limit, ride and motorcycle mass are the ones other tools hold (tools/modified, tools/duty, tools/loadcases, model/source) and are read from there.",
+  "adventure": {
+    "limiter": {"value": 8000, "unit": "rpm, both engines", "status": "proposal, unconfirmed"},
+    "torque_cap": {"value": 36, "unit": "N m at the crank, both engines, at every speed", "status": "proposal, unconfirmed"},
+    "sprockets": {"value": [15, 42], "status": "proposal, unconfirmed; one of the pairs compared in tools/modified"},
+    "luggage": {"value": 30, "unit": "kg added to the motorcycle and rider", "status": "assumed; one rider reports 29 to 30 kg on a Honda CRF300 Rally on the Trans Euro Trail (reported, kriega.com/stories/2025/laramajateteurope)"},
+    "drag_area": {"value": 0.7, "unit": "m2, drag coefficient times frontal area, with luggage", "status": "assumed: the sport ride's 0.6 with luggage and a screen or upright rider"},
+    "states": {
+      "value": [
+        {"name": "Motorway, 70 mph", "share": 0.20, "speed_from": "cruise", "gear": 5, "rolling": 0.02, "climb": 0.0},
+        {"name": "Main road, 90 km/h", "share": 0.20, "kmh": 90.0, "gear": 5, "rolling": 0.02, "climb": 0.0},
+        {"name": "Overtaking, full throttle", "share": 0.02, "kmh": 100.0, "gear": 4, "full": true},
+        {"name": "Gravel track", "share": 0.30, "kmh": 45.0, "gear": 3, "rolling": 0.05, "climb": 0.0},
+        {"name": "Rough lane", "share": 0.12, "kmh": 22.0, "gear": 2, "rolling": 0.06, "climb": 0.0},
+        {"name": "Loaded climb, soft ground", "share": 0.08, "kmh": 15.0, "gear": 1, "rolling": 0.08, "climb": 0.12},
+        {"name": "Standing at idle", "share": 0.08, "kmh": 0.0, "gear": 0}
+      ],
+      "unit": "as in tools/duty/inputs.json",
+      "status": "assumed: no ride has been logged"
+    }
+  },
+  "life": {"value": {"Sport": 500, "Adventure": 1000}, "unit": "h, cases, crank, rods and gearbox bearings", "status": "sport: assumed in docs/design-basis.md, section 2; adventure: proposal, unconfirmed"},
+  "motorway_drives": {"value": [[15, 48], [15, 44], [15, 42]], "status": "15/48 documented as standard; the others from tools/modified"},
+  "faster": {"value": 130, "unit": "km/h", "status": "chosen as a second motorway speed: the usual limit in much of Europe (recalled)"},
+  "ratio_trial": {"value": 11.0, "unit": "to 1", "status": "chosen to compare with the custom engine's ratio as drawn"},
+  "tank": {"value": 7.8, "unit": "litres of fuel", "status": "documented, secondary source: RXV 450 of 2006, motorcyclespecs.co.za/model/aprilia/aprilia-rxv-450-06.html"},
+  "wall_9000": {"value": [1.67, 1.93], "unit": "fatigue factors of the left and right bearing walls, untuned, 9,000 rpm", "status": "calculated, model/checks/results-1798071962-5505/wall_fatigue.txt; the file by speed beside it leaves this case out"},
+  "chart": {"value": {"oil": 3000, "pistons": 9000}, "unit": "km", "status": "documented: Aprilia's chart for the restricted road version, reference data section 8"}
+}

@@ -11,10 +11,11 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 3. **Check strength on the load cases in section 3.** Full throttle at low speed sets the rod bearing load. The limiter sets the pull on the rods. The hardest pull in first gear sets the load on the gearbox output bearing.
 4. **The gearbox output bearing may be overloaded in the hardest pull.** The calculated load is above its static rating (section 6). The result depends on the position of the bearing, which is not known for the original.
 5. **The oil system is the least finished part of the custom engine.** The main bearings need a thicker oil film. The engine oil and gearbox oil can mix in the present model. The oil receives more heat than its tank and pipes are calculated to lose.
-6. **The custom engine's valve gear needs two changes.** The contact stress on the exhaust cam lobe is above the guide limit. No spring in the search met every target with the present inlet lobe.
+6. **The custom engine's exhaust cam lobe needs a change.** The contact stress on the exhaust cam lobe is above the guide limit. The gentler inlet lobe and its spring, which meet the targets on paper (D-21), still need a cam grinder's and a spring maker's view.
 7. **At the same road speed, both engines put no more heat into the coolant and oil than the original does.** This is a comparison on one model, not proof that the original's cooling is enough.
 8. **The modified engine depends on the condition of its original parts.** Their stresses have not been checked, because their shapes and alloys are not known.
 9. **Three material choices should be looked at again:** the piston alloy, magnesium for covers that carry a joint or a bearing, and the head's strength when hot.
+10. **An adventure tuning is proposed beside the sport one.** It would make an oil cooler necessary on both engines for hours at 70 mph, and would need planned renewal of the modified engine's pistons and of the gearbox bearings (section 15). The owner has not confirmed its figures.
 
 **How far to trust each section.** The figures come from merged results on the main branch. Work on #11, #98, #13, #138 and #14 is still changing the valve gear, bearings, lubrication and cases of the custom engine, so sections 4, 5, 6, 7 and 9 will need an update when those issues close. Sections 10 to 12 are short because their parts are bought or carried over.
 
@@ -22,7 +23,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 
 ## 2. Requirements and duty cycle
 
-The requirements are the owner's, in [`INTENT.md`](../INTENT.md), and their evidence is in [`requirements/matrix.md`](../requirements/matrix.md). They are not repeated here. The table adds the working figures that the design needs and the requirements do not give.
+The requirements are the owner's, in [`INTENT.md`](../INTENT.md), and their evidence is in [`requirements/matrix.md`](../requirements/matrix.md). They are not repeated here. The table adds the working figures that the design needs and the requirements do not give. Sections 2 to 13 describe the sport tuning; section 15 adds an adventure tuning.
 
 | Item | Modified original | Custom engine | Status |
 |---|---|---|---|
@@ -41,7 +42,7 @@ The requirements are the owner's, in [`INTENT.md`](../INTENT.md), and their evid
 
 The first oil interval is therefore about a sixth of the target. What would close the gap is oil analysis from the owner's engine, more oil, and clean, cool oil (sections 7 and 8). `requirements/matrix.md` records the custom engine's lack of evidence as open.
 
-**Working life.** The owner has set no figure. 500 hours is a design figure, to give fatigue and bearing sums something to be judged against, and is the owner's to change. Reports have original engines failing at 15 to 105 hours, and others reaching 312 and about 600 hours on major original parts (reported, [failure record](reference/failure-record.md)), so 500 hours is near the best reported. It does not apply to pistons and rings, which Aprilia renews at 9,000 km or 90 hours (documented, [reference data](reference/engine-reference-data.md), section 8).
+**Working life.** 500 hours is a design figure, to give fatigue and bearing sums something to be judged against. Asked whether it is acceptable, the owner said on 2026-12-24 that these will not be high-mileage motorcycles. That is read here as accepting 500 hours for the sport tuning (inferred). The owner can change it. Section 15 proposes a longer life for an adventure tuning. Reports have original engines failing at 15 to 105 hours, and others reaching 312 and about 600 hours on major original parts (reported, [failure record](reference/failure-record.md)), so 500 hours is near the best reported. It does not apply to pistons and rings, which Aprilia renews at 9,000 km or 90 hours (documented, [reference data](reference/engine-reference-data.md), section 8).
 
 ### Reference ride
 
@@ -400,6 +401,130 @@ The custom engine's materials are as drawn in the model and listed with their pr
 | Fatigue strengths of the casting, the crank steel and the titanium, and the effect of nitriding | Every fatigue factor in sections 4 and 9. In nitrided 4340 the crank's factor would be about 1.3 in place of 1.53 (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)) | Figures from the foundry, the steel supplier and the titanium supplier |
 | Oil viscosity and temperature | Bearing films | The oil's data sheet; the original's oil temperature after a steady run |
 | Positions of the bearings and gears along the gearbox shafts | Gearbox bearing lives and the load in the hardest pull | Measurements from an opened gearbox |
+| The adventure tuning: its ride, life, service interval, limiter, torque limit and 70 mph as the motorway speed | Section 15 | The owner's view; a log of a loaded trip |
 | Shell material and rating | Rod bearing margin | A shell maker's data for the chosen part |
 
 The measurements on the motorcycle are parked for now (owner, 2026-12-23), so the figures that depend on them stay unconfirmed.
+
+## 15. Sport and adventure tunings
+
+This section compares two draft tunings of each engine, for issue #166. The **sport tuning** is for the owner's low-mileage motorcycle, and is the one that sections 2 to 13 describe. The **adventure tuning** is for long trips such as the Trans Euro Trail, a mostly unpaved route across Europe, with luggage and hours on the motorway.
+
+The owner said on 2026-12-24 that the motorcycles will not cover high mileages, that a light adventure motorcycle for that trail is one possible use, and that such a motorcycle must be able to use motorways. **The owner has not confirmed any adventure figure below.** They are proposals. Unless a figure is marked otherwise, it is calculated in [`tools/tunings`](../tools/tunings/results.md) from an uncalibrated model and mostly assumed inputs.
+
+### What the adventure use rules out
+
+| Part or choice | Engine | Why it does not suit the adventure use | Proposal |
+|---|---|---|---|
+| No oil cooler | Modified | At a steady 70 mph the oil takes in 4.3 kW, and the cases and tank are calculated to shed only 1.4 kW of it (0.7 to 2.1) | Fit one for this tuning. It stays undecided for the sport tuning (section 8) |
+| Standard 15/48 final drive | Both | 70 mph needs 7,629 rpm, which is 95% of the proposed limiter | 15/42 |
+| 25 hours between oil changes | Both | It is about 1,500 km on the ride below, so a trip of 6,500 km would need four changes on the road | See "Service interval" below |
+| Pistons kept for the whole life | Modified | Aprilia renews them at 9,000 km (documented, reference data section 8), against a proposed life of about 60,000 km | Plan to renew them, or accept a shorter life |
+| 1,000 hours without a rebuild | Modified | The best reported life on major original parts is about 600 hours (reported, section 2), and new crankcases, cranks and heads are no longer listed (section 12) | Open and inspect the engine at 500 hours |
+| 2618 alloy for the piston | Custom, as drawn | It wears faster than 4032 (section 13) | 4032, if the pin bosses pass |
+| Exhaust cam lobe as drawn | Custom | Its contact stress is about 1,100 MPa at 9,000 rpm (section 5). A spring made for 8,000 rpm would lower it to about 980 MPa, still above the 600 to 750 MPa guide | Redraw it for either tuning (#11) |
+| Output bearing of the original's size | Custom | The hardest pull loads it to 11.6 kN, against a static rating of 7.8 kN (section 6) | A stronger bearing for either tuning |
+
+The adventure use does not rule out the crank, rods, bore, stroke, V angle, gearbox ratios or mounts of either engine. That is a result of the sums made so far, not proof that they will last.
+
+Four other choices in the custom engine become more doubtful with a longer life. None is ruled out yet.
+
+1. **The clutch runs in the engine oil** (D-22). Clutch debris then collects in the oil that feeds the crank bearings, which works against a long oil interval (recalled).
+2. **The rods are titanium.** Their side faces and small ends depend on a coating and a bush (D-16), and no wear life has been found for either.
+3. **The magnesium covers** are closer to their temperature limit when the oil stays hot for hours (section 13).
+4. **The alternator rotor's joint to the crank** has a twisting resonance at 7,766 rpm (section 4). In fifth gear on 15/42, that speed is about 131 km/h (calculated), so holding 130 km/h would keep the engine close to it. The torque there has been calculated only at full throttle.
+
+### Settings
+
+| Setting | Sport | Adventure (proposal, unconfirmed) | What has to change between them |
+|---|---|---|---|
+| Limiter | 10,000 rpm modified, 9,000 custom (section 2) | 8,000 rpm, both | The engine computer's settings, if it accepts them (section 11) |
+| Torque limit | 42 N m, the load case of section 3 | 36 N m | The map, with a throttle that the computer controls or with later ignition. A fixed restrictor acts mainly at high speed (recalled), so it would not protect the engine at low speed |
+| Highest power | 54 hp modified, 52 hp custom | 40 hp, both | Follows from the two settings above |
+| Final drive | 15/44 | 15/42 | Rear sprocket and chain length |
+| Camshafts | as section 5 | the same to begin with | Nothing. Cams with a shorter open period could help at low speed, and have not been studied |
+| Valve springs | made for 9,000 rpm in the custom engine; originals in the modified engine | the same to begin with | Nothing. A spring for 8,000 rpm needs 79% of the force |
+| Compression ratio | 12:1 modified, 11.8:1 custom | the same | Nothing. A different ratio needs different pistons. At 11:1 the custom engine's rod load falls by 3 to 4% and its fuel use at 70 mph rises by 1 to 2%, which does not justify a second piston |
+| Oil at a change | 2.1 litres (D-15) | 2.1 litres modified; about 2.9 litres custom | A larger tank, if the frame has room. This has not been checked |
+| Oil cooler | required on the custom engine (owner); undecided on the modified one | required on both (proposal) | Cooler and hoses |
+| Crank inertia | as drawn, or up to half as much again (section 4) | the same crank | Nothing |
+
+**Power.** `INTENT.md` allows peak power to fall by 5 to 10 hp. The original's better published figure is 51.3 hp (documented as a claim, section 3). At 40 hp the adventure tuning is about 11 hp below it, slightly outside the allowance. With the limiter at 8,000 rpm but the torque limit left at 42 N m, the power would be about 47 hp (calculated), inside the allowance. The owner has to choose between them. The lower torque limit is reversible, because it changes no part.
+
+### Adventure ride, life and service interval
+
+All three are proposals that the owner has not confirmed. No ride has been logged.
+
+**Ride.** It averages 60 km/h with 30 kg of luggage. One rider reports carrying 29 to 30 kg on a Honda CRF300 Rally on the trail (reported, [Kriega](https://kriega.com/stories/2025/laramajateteurope)).
+
+| State | Share of time (assumed) | Gear | rpm | Crank power, kW |
+|---|---|---|---|---|
+| Motorway, 70 mph | 20% | 5 | 6,676 | 15.9 |
+| Main road, 90 km/h | 20% | 5 | 5,333 | 8.6 |
+| Overtaking, full throttle | 2% | 4 | 7,145 | 26.9 |
+| Gravel track, 45 km/h | 30% | 3 | 3,903 | 2.5 |
+| Rough lane, 22 km/h | 12% | 2 | 2,393 | 1.0 |
+| Loaded climb, 15 km/h | 8% | 1 | 2,192 | 2.2 |
+| Standing at idle | 8% | none | 1,900 | 0 |
+
+**Life.** 1,000 hours for the cases, crank and rods, which is about 60,000 km. The sport tuning's 500 hours is about 21,000 km. Each cylinder would fire about 130 million times, against 56 million. Section 2 already asks for fatigue strengths at 500 million cycles, so the longer life does not change that requirement.
+
+**Service interval.**
+
+| Work | Adventure (proposal, unconfirmed) | Basis |
+|---|---|---|
+| Oil and filter | Start at 25 hours, about 1,500 km. Go to 2,500 km and then about 4,700 km, only if oil analysis supports each step | D-15's steps. Aprilia's 3,000 km for road use, scaled by oil volume and crank turns, gives about 4,700 km with 2.1 litres |
+| The same, halved for dust, wet or off-road use as Aprilia asks | about 2,400 km | the same sum. Half of this ride's time is off the road |
+| Valve clearance | First check at 4,500 km, then every 9,000 km if nothing has moved | half of Aprilia's 9,000 km for the first check (assumed); 9,000 km documented for road use |
+| Pistons, modified engine | Inspect or renew at about 8,400 km | Aprilia's 9,000 km, scaled by crank turns |
+| Pistons, custom engine | No estimate | No wear figure exists for the piston as drawn |
+| Gearbox bearings, both | Renew at 500 hours, about 30,000 km | One of the four is calculated to have failed in 10% of engines at 480 hours |
+
+**Neither engine is shown to reach the owner's oil interval target of about 6,500 km in this tuning.** Scaling Aprilia's road interval gives it with 2.9 litres of oil. If the interval is halved for off-road use, it would take 5.8 litres, which is not practical on this motorcycle (inferred). Oil analysis is therefore the only route shown here to 6,500 km.
+
+**Fuel range.** The original's 7.8 litre tank (documented, [secondary source](https://www.motorcyclespecs.co.za/model/aprilia/aprilia-rxv-450-06.html)) gives about 190 km on this ride until it is empty. One guide to the trail calls 200 km or more comfortable and asks for 250 to 300 km on remote sections (reported, [Gravelface](https://gravelface.com/blogs/bike-recommender/how-hard-is-the-trans-euro-trail-tet-and-which-bike-fits-where)). More fuel would have to be carried. That affects the motorcycle and not the engine.
+
+### Motorway at a steady 70 mph
+
+The owner requires the adventure motorcycle to be able to use motorways. 70 mph (113 km/h) held for hours is assumed, because the owner has given no speed. The figures include luggage and a larger drag area (assumed), but no headwind or hills.
+
+| Fifth gear, custom engine | 15/48 | 15/44 | 15/42 | 15/42 at 130 km/h |
+|---|---|---|---|---|
+| Engine speed, rpm | 7,629 | 6,994 | 6,676 | 7,704 |
+| Share of the 8,000 rpm limiter | 95% | 87% | 83% | 96% |
+| Power needed, kW | 15.9 | 15.9 | 15.9 | 23.8 |
+| Acceleration in reserve, m/s² | 1.6 | 1.3 | 1.1 | 0.6 |
+| Mean piston speed, m/s | 12.6 | 11.5 | 11.0 | 12.7 |
+| Heat to coolant, kW | 10.8 | 10.2 | 10.0 | 13.3 |
+| Heat to oil, kW | 4.9 | 4.4 | 4.2 | 5.5 |
+| Oil heat left for a cooler, kW | 3.5 (2.8 to 4.2) | 3.0 (2.3 to 3.7) | 2.8 (2.1 to 3.5) | 4.1 (3.4 to 4.8) |
+| Rod bearing, average cycle, MPa | 18 | 20 | 22 | 26 |
+| Gearbox bearings as a set, hours at this speed alone, with the shock factor of 1.5 and without it | 229 and 774 | 193 and 650 | 175 and 592 | 69 and 235 |
+
+The modified engine is within 0.2 kW, 7 MPa and 1 hour of these figures.
+
+1. **Engine speed.** The five-speed gearbox has no taller gear for the motorway. 15/42 lowers the engine speed by 12% from the standard 15/48. A 16-tooth front sprocket stays set aside, because of a report that it touches the swingarm (D-15).
+2. **Coolant.** The radiators have to pass about 155 W/K. With the 25% in hand of section 8 that becomes about 195 W/K, a little above the sport tuning's 185. The capacity of the original's radiators is not known.
+3. **Oil.** A cooler has to pass about 35 W/K (26 to 44), with the oil at 120 °C in 40 °C air (both assumed). **Proposal:** size it for 45 W/K at 70 mph, with a thermostat so that the oil still warms up on the lanes.
+4. **Crank bearings.** The load on the rod bearing is about a third of the load at full throttle. No wear life can be given, because the rod bearing's oil film has not been calculated (section 6). Hours of hot, thin oil are the greater concern (inferred).
+5. **Pistons.** The mean piston speed is well below the 14.9 and 16.5 m/s that the engines reach at the sport limiters (section 3). No wear life has been calculated for the pistons or rings. Aprilia's 9,000 km on the standard sprockets has the same number of crank turns as 10,300 km at this speed on 15/42.
+6. **Gearbox bearings.** The input shaft's clutch-side bearing is the shortest-lived of the four. The shock factor is harsh for steady running (inferred), so the true life should lie nearer the longer figure. A taller final drive shortens these lives, because the gearbox has to carry more torque at the same speed.
+7. **130 km/h** leaves too little in reserve to be used as a steady speed: the engine runs at 96% of its limiter. In the calculation, the modified engine needs help from inlet tuning to hold it.
+
+### Parts sized for the harder tuning
+
+If one engine has to accept either tuning, each part needs the higher of the two requirements.
+
+| Part | Harder tuning | Size it for |
+|---|---|---|
+| Rods, caps, rod bolts, valves and springs | Sport | The sport limiter, and 10% over it. At 8,000 rpm the inertia load is 79% of the custom engine's sport load, and 64% of the modified engine's |
+| Crank, bearing walls, head studs and gasket | Sport | 42 N m from 2,000 rpm. The left bearing wall's fatigue factor is 1.23 in sport and 1.38 in adventure, so neither meets the 1.5 target |
+| Rod shells | Sport | 71 to 74 MPa custom, 73 to 77 modified (section 6), against 62 to 68 in adventure |
+| Alternator rotor joint | Sport | 199 N m at 2% damping, against 182 below 8,000 rpm |
+| Pistons, rings, cam lobes, valve seats and shells, for wear | Adventure | 1,000 hours and about 260 million crank turns, against about 112 million |
+| Output bearing, chain and mounts, hardest pull in first gear | Adventure | 6.2 kN at the chain and 11.6 kN at the bearing, against 6.0 and 11.3. With luggage the tyre grips more, so the 36 N m limit sets the pull. Without that limit the chain pull would be 7.3 kN |
+| Gearbox bearings, for life | Adventure | 1,000 hours, or renewal at 500 |
+| Clutch | Sport | 180 N m (section 10) |
+| Radiators | Sport for short full-power bursts, adventure for steady running | 195 W/K at 70 mph |
+| Oil cooler | Adventure | 45 W/K at 70 mph |
+| Crank inertia | Adventure | The speed swings by 37% within a cycle on the loaded climb at 2,192 rpm, against 22% on the sport ride's soft climb. Half as much inertia again would leave about 25%, so the rider would also have to slip the clutch or climb faster |
