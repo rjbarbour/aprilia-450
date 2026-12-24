@@ -271,8 +271,19 @@ for n, (tt, m, ph, x, r) in enumerate(((31, 2.616, 0.526, 30, 0.1520737), (25, 2
     g.a('  joint output_gear_%d_turn = revolute(out_axis, output_gear_%d.axis, same_way: true, follows: main_turn, ratio: %.7f, at: 0 deg, offset_a: place(origin: [0, 0, %s], z: [0, 0, 1]))' % (n, n, r / R_MAIN, x))
 g.use('output_collar', 'output_collar'); g.fix('output_collar_on', 'output_shaft.axis', 'output_collar.axis')
 g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.axis', 'output_sprocket.axis')
-for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'pressure_plate'):
+for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
     g.use(n, n); g.fix(n + '_on', 'mainshaft.axis', n + '.axis')
+g.use('pressure_plate', 'pressure_plate')
+g.a('  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: -23.1 deg where it meets new plates, -38.5 deg released')
+g.a('  joint clutch_lift = prismatic(mainshaft.axis, pressure_plate.axis, same_way: true, limit: -1..1.6, at: 0)')
+g.use('lifter_plate', 'lifter_plate'); g.fix('lifter_plate_on', 'pressure_plate.axis', 'lifter_plate.axis')
+for i in range(1, 7):
+    g.use('clutch_spring_%d' % i, 'clutch_spring'); g.fix('clutch_spring_%d_on' % i, 'clutch_hub.spring_%d' % i, 'clutch_spring_%d.base' % i)
+    g.use('clutch_screw_%d' % i, 'countersunk_screw'); g.fix('clutch_screw_%d_in' % i, 'lifter_plate.screw_%d' % i, 'clutch_screw_%d.seat' % i)
+    g.a('  fit clutch_screw_%d_thread = threaded(clutch_screw_%d, pressure_plate, pitch: 1)' % (i, i))
+g.use('release_bearing', 'release_bearing'); g.fix('release_bearing_in', 'lifter_plate.bearing_seat', 'release_bearing.base')
+g.use('release_piece', 'release_piece')
+g.a('  joint release_piece_turn = revolute(release_bearing.outer, release_piece.base, same_way: true, follows: main_turn, ratio: 1, at: 0 deg)')
 g.use('main_bearing_left', 'bearing', bore=17, outer=40, width=12); g.fix('main_bearing_left_in', 'left_main_bearing', 'main_bearing_left.base')
 g.use('main_bearing_right', 'bearing', bore=25, outer=52, width=15); g.fix('main_bearing_right_in', 'right_main_bearing', 'main_bearing_right.base')
 g.use('out_bearing_left', 'roller_bearing'); g.fix('out_bearing_left_in', 'left_out_bearing', 'out_bearing_left.base')
@@ -373,6 +384,12 @@ for s in 'ab': e.use('starter_screw_' + s, 'cover_screw', length=16); e.fix('sta
 # ---------------------------------------------------------------- covers and guards
 k = sub('covers', 'covers_guards', 'Covers and guards', None, ('guard_screw_a_seat', 'guard_screw_b_seat', 'top_mount'))
 k.use('right_cover', 'right_cover'); k.fix('right_cover_on', 'world', 'right_cover.joint_face')
+k.use('release_shaft', 'release_shaft')
+k.a('  joint release_turn = revolute(right_cover.release_axis, release_shaft.axis, same_way: true, limit: -52 deg..0 deg, at: -23.1 deg)')
+k.use('release_bearing_foot', 'bearing', bore=8, outer=12, width=10); k.fix('release_bearing_foot_in', 'right_cover.release_foot_seat', 'release_bearing_foot.base')
+k.use('release_bush', 'bearing', bore=12, outer=14, width=10); k.fix('release_bush_in', 'right_cover.release_bush_seat', 'release_bush.base')
+k.use('release_bearing_top', 'bearing', bore=12, outer=16, width=10); k.fix('release_bearing_top_in', 'right_cover.release_top_seat', 'release_bearing_top.base')
+k.use('release_seal', 'oil_seal', inner=12, outer=19, width=5); k.fix('release_seal_in', 'right_cover.release_seal_seat', 'release_seal.base')
 k.use('left_cover', 'left_cover'); k.fix('left_cover_on', 'world', 'left_cover.joint_face')
 COVERS = json.load(open(paths.GENERATORS / 'cover_screws.json'))     # how many screws and ring dowels each side cover has, written by cases.py
 for side, length in (('right', 30), ('left', 25)):

@@ -1,0 +1,13 @@
+partdown 2
+part "Clutch release bearing" {
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#c8ccd1"
+  bought
+  designation "Thrust needle bearing AXK 1226, 12 x 26 x 2, with two washers AS 1226"
+  // The original's release bearing has the same size (documented, docs/reference/engine-reference-data.md, section 11)
+  // rough: one ring stands for the cage and its two 1 mm washers
+  sketch plan on xy { ring = circle(d: 26) - circle(d: 12.1) }
+  bearing = extrude(plan, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer = place(origin: [0, 0, 4], z: [0, 0, 1], x: [1, 0, 0])
+}

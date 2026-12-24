@@ -1,0 +1,18 @@
+partdown 2
+part "Clutch spring" {
+  material "Chrome-silicon-vanadium spring steel" (density: 0.00785 g/mm3)
+  color "#5d6ea8"
+  bought
+  designation "Clutch spring, {wire} mm chrome-silicon wire, {coil_d} mean diameter, {coils} working coils, {free} free length"
+  param wire: length = 2.8 in 2..3.5 "Wire diameter"
+  param coil_d: length = 14.5 in 12..20 "Mean coil diameter"
+  param coils: count = 6.5 in 4..10 "Working coils"
+  param free: length = 38.3 in 30..50 "Free length"
+  param installed: length = 27.5 in 24..34 "Length with the clutch engaged"
+  param lift: length = 1.5 in 1..2 "Travel that releases the clutch"
+  // why: a draft spring, sized by checks/clutch.py to carry the engine's torque with a low-friction oil
+  // rough: drawn at its length with the clutch released, because a drawn spring cannot compress. Drawn at an even pitch with one coil for each closed and ground end
+  let drawn = installed - lift - 0.1
+  spring = tube(along: helix(d: coil_d, pitch: (drawn - wire) / (coils + 1), turns: coils + 1, about: place(origin: [0, 0, wire / 2], z: [0, 0, 1], x: [1, 0, 0])), d: wire)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

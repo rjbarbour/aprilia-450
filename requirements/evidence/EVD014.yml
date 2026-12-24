@@ -11,16 +11,16 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 423 bodies, 39.92 kg
+- keyword: 444 bodies, 40.15 kg
   path: model/README.md
   type: file
 result: unclear
-reviewed: 9d7CUjVLdwamqPnksPdzl9y8fCiF5Bp7fTL5fgSwLVc=
+reviewed: 9ka9sdfDHtpEoA1NjszOiZuoEQ6EkLVOBR-zMCj52Jo=
 source: |
   tools/budgets/results.md
   model/README.md
   https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105
 status: calculated
 text: |
-  39.9 kg from the model's volumes and assumed densities, 23% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 2 kg (assumed), which would make it about 41.1 kg. The outline has not been compared.
-version: 1798089238-b311
+  40.2 kg from the model's volumes and assumed densities, 24% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 0.3 to 1.6 kg (assumed), which would make it about 41.0 kg. The outline has not been compared.
+version: 1798090887-3062
