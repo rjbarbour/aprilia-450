@@ -11,7 +11,9 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import subprocess
 import sys
+import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -28,6 +30,17 @@ def checksums():
     return {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest()[:16] for name in SOURCES}
 
 
+def is_current(variant, drawn):
+    """Stop if the measured folder was not written by the source as it is now. The case halves have no source here."""
+    with tempfile.TemporaryDirectory() as folder:
+        subprocess.run([sys.executable, HERE / 'generate.py', variant, folder], check=True)
+        expected = shared.sources(pathlib.Path(folder))
+    drawn = {name: value for name, value in drawn.items() if not name.startswith('original_')}
+    stale = sorted(name for name in {**drawn, **expected} if drawn.get(name) != expected.get(name))
+    if stale:
+        raise shared.Problem(f"the folder does not match the source ({', '.join(stale)}): run generate.py {variant} on it again")
+
+
 def check(variant):
     found = shared.read(HERE / 'contacts' / f'{variant}.json')
     faults, known = shared.judge(found, shared.read(HERE / 'contacts' / f'{variant}.expected.json'), checksums())
@@ -42,7 +55,9 @@ def check(variant):
 def main(arguments):
     try:
         if len(arguments) == 3 and arguments[0] == 'record' and arguments[1] in VARIANTS:
-            found = shared.record(pathlib.Path(arguments[2]).resolve())
+            project = pathlib.Path(arguments[2]).resolve()
+            is_current(arguments[1], shared.sources(project))
+            found = shared.record(project)
             found.update(project=f'model/original, {arguments[1]}', sources=checksums())
             (HERE / 'contacts' / f'{arguments[1]}.json').write_text(shared.written(found), encoding='utf-8')
             return 0 if check(arguments[1]) else 1

@@ -32,6 +32,8 @@ The two case halves are not here. They are traced from photographs and from the 
 | Scaled | Read from a section drawing or from photographs, to about 1 to 3 mm | 47 |
 | Assumed | No source. Chosen to fit the space and the other dimensions | 30 |
 
+"Scaled" is a narrower label for a figure that the repository's rules call calculated: a length in a picture multiplied by a scale worked out from a known dimension in it. Issue #175 asks for the separate label, because these figures are less certain than the other calculated ones.
+
 Each part file that `generate.py` writes lists its own dimensions with their status and source. The Accuracy tab of each 3D Builds page colours every part by what its shape mainly rests on. In the unmodified engine that is 11 parts measured, 93 with the main size from Aprilia, 22 scaled and 58 assumed.
 
 The scan is of a 550, and the engine modelled is a 450. The outside is taken to be the same (assumed).
@@ -88,4 +90,4 @@ python3 model/original/measure.py unmodified OUT                  # about 4 minu
 ORIGINAL_CASE=CASE python3 -m unittest discover -s model/original
 ```
 
-`tools/checks.sh` runs the tests and `contacts.py check` on every pull request. The check fails if a source file here has changed since the contacts were recorded.
+`tools/checks.sh` runs the tests and `contacts.py check` on every pull request. The check fails if a source file here has changed since the contacts were recorded, and `record` refuses a folder that the present source did not write.
