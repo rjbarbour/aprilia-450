@@ -34,23 +34,31 @@ part "Cylinder head" {
   exhaust_stub = tube(along: [[7.6, 47.6, 17.35], [15.5, 61.3, 19.75]], d: exhaust_d + 12)
   coolant_out = tube(along: [[-52, 0, 39.5], [-76, 0, 39.5]], d: 16)
 
-  // why: a boss outside the wall carries the drain from the cam box's low corner to the chain tunnel
-  drain_boss = tube(along: [[54.5, 48, 51.5], [71.5, -22.193, -0.049]], d: 14)
+  // why: a boss outside the wall carries the drain from the cam box's low corner to the chain tunnel. The corner has a small sump, so that the drain passes clear of the head nut beside it
+  drain_boss = tube(along: [[55, 53.4, 48.5], [71.5, -22.193, -0.049]], d: 13)
+  sketch sump_boss_plan on xy(62) { boss = rect(18, 19, center: [51.4, 47.5], corner: 5) }
+  sump_boss = extrude(sump_boss_plan, 26, down: true)
 
   trim = cut(below: xy(0))
 
   // Cam box: deep on the exhaust side for springs and stud nuts, shallow over the inlet runner
-  sketch deep_plan on xy(top) { pocket = rect(108, 71, center: [0, 15.5], corner: 6) }
+  sketch deep_plan on xy(top) { pocket = rect(108, 66, center: [0, 18], corner: 6) }
   deep_box = cut(deep_plan, depth: top - 46)
-  sketch shallow_plan on xy(top) { pocket = rect(108, 48, center: [0, -42], corner: 6) }
+  sketch shallow_plan on xy(top) { pocket = rect(108, 52, center: [0, -40], corner: 6) }
   shallow_box = cut(shallow_plan, depth: top - 72)
+  sketch sump_plan on xy(58) { pocket = rect(10, 10, center: [52.5, 48], corner: 3) }
+  sump = cut(sump_plan, depth: 14)
   // Walls that carry the camshaft journals and the rocker pins
-  sketch web_plan on xy(46) { webs = rect(10, 74, center: [28, -24]) + rect(10, 74, center: [-28, -24]) }
+  sketch web_plan on xy(46) { webs = rect(10, 80, center: [28, -27]) + rect(10, 80, center: [-28, -27]) }
   webs = extrude(web_plan, top - 46)
   // Guides for the inlet buckets, along the valve axis
   bucket_boss_a = tube(along: [[in_x, in_y - 66 * su, seat_z + 66 * cu], [in_x, in_y - 81 * su, seat_z + 81 * cu]], d: 34)
   bucket_boss_b = tube(along: [[-in_x, in_y - 66 * su, seat_z + 66 * cu], [-in_x, in_y - 81 * su, seat_z + 81 * cu]], d: 34)
   plug_boss = tube(along: [[0, 0, 40], [0, 0, top - 9]], d: 28)
+  // why: the exhaust springs had a flat floor under them that did not follow the valves' lean. Each now stands on a post cut square to its valve
+  let ex_spring = 45
+  ex_post_a = tube(along: [[ex_x, ex_y + 34 * su, seat_z + 34 * cu], [ex_x, ex_y + ex_spring * su, seat_z + ex_spring * cu]], d: 23)
+  ex_post_b = tube(along: [[-ex_x, ex_y + 34 * su, seat_z + 34 * cu], [-ex_x, ex_y + ex_spring * su, seat_z + ex_spring * cu]], d: 23)
 
   // why: the chamber is a shallow pent roof over a circle squish_w inside the bore; the squish band and roof height set the compression ratio, about 11.6:1 with the pocketed piston (calculated from the model's chamber volume, 21.2 cc, give or take 0.3 cc)
   param squish_w: length = 7 in 3..10 "Squish band width"
@@ -149,6 +157,10 @@ part "Cylinder head" {
   bucket_bore_a = cut(along: [[in_x, in_y - 47 * su, seat_z + 47 * cu], [in_x, in_y - 100 * su, seat_z + 100 * cu]], d: 26.02)
   bucket_bore_b = cut(along: [[-in_x, in_y - 47 * su, seat_z + 47 * cu], [-in_x, in_y - 100 * su, seat_z + 100 * cu]], d: 26.02)
 
+  // why: the inlet springs stand on the floors of the bucket bores. A hole from each into the lower part of the cam box lets the oil out
+  bucket_drain_a = cut(along: [[in_x, -20, 55.8], [in_x, -12, 55.8]], d: 5)
+  bucket_drain_b = cut(along: [[-in_x, -20, 55.8], [-in_x, -12, 55.8]], d: 5)
+
   // Camshaft bore, split on the top face; caps close it
   cam_bore = cut(along: [[-34, cam_y, cam_z], [34, cam_y, cam_z]], d: 24.02)
   // Room for the lobes to turn between the two cam bearings
@@ -169,14 +181,21 @@ part "Cylinder head" {
   tensioner_taps = hole(tensioner_seat, at: [[0, 15], [0, -15]], thread: "M6", depth: 9, thread_depth: 8.5)
 
   // Spark plug well and thread
-  plug_well = cut(along: [[0, 0, 22], [0, 0, top + 1]], d: 21)
-  frame plug_seat = place(origin: [0, 0, 22], z: [0, 0, 1], x: [1, 0, 0])
-  plug_thread = hole(plug_seat, at: [0, 0], thread: "M10x1", depth: 18)
+  // why: the plug's thread is 19 mm long, so its seat stands that far above the chamber roof and the thread ends level with the roof
+  let plug_z = roof_h + 19
+  plug_well = cut(along: [[0, 0, plug_z], [0, 0, top + 1]], d: 21)
+  frame plug_seat = place(origin: [0, 0, plug_z], z: [0, 0, 1], x: [1, 0, 0])
+  plug_thread = hole(plug_seat, at: [0, 0], thread: "M10x1", depth: 22)
 
-  // Head studs: nuts sit on the cam box floor and in two wells beside the camshaft
-  stud_well_a = cut(along: [[44, -40.5, 50], [44, -40.5, top + 1]], d: 22)
-  stud_well_b = cut(along: [[-44, -40.5, 50], [-44, -40.5, top + 1]], d: 22)
-  frame floor = place(origin: [0, 0, 50], z: [0, 0, 1], x: [1, 0, 0])
+  // Head studs. Each nut bears on a hardened washer, on a seat cut square to the stud: two on the cam box floor, two in wells beside the camshaft
+  let ex_nut_seat = 45.25
+  let in_nut_seat = 49.25
+  let nut_well = 22.6
+  nut_seat_a = cut(along: [[44, 40.5, ex_nut_seat], [44, 40.5, top + 1]], d: nut_well)
+  nut_seat_b = cut(along: [[-44, 40.5, ex_nut_seat], [-44, 40.5, top + 1]], d: nut_well)
+  stud_well_a = cut(along: [[44, -40.5, in_nut_seat], [44, -40.5, top + 1]], d: nut_well)
+  stud_well_b = cut(along: [[-44, -40.5, in_nut_seat], [-44, -40.5, top + 1]], d: nut_well)
+  frame floor = place(origin: [0, 0, in_nut_seat], z: [0, 0, 1], x: [1, 0, 0])
   studs = hole(floor, at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]], d: 10.5)
 
   // Water: kidneys rise from the barrel's open deck at each side, joined over the exhaust ports by a cored gallery, out through the spigot
@@ -218,7 +237,11 @@ part "Cylinder head" {
   spray_in_b = cut(along: [[-in_x, gallery_y, gallery_z], [-in_x, gallery_y, 74]], d: 0.9)
   spray_ex = cut(along: [[0, gallery_y, gallery_z], [0, gallery_y, 74]], d: 0.9)
   // why: the cam box floor lies below the only way out, the camshaft's hole into the chain tunnel, so oil would have stood in it up to the valve springs. A drain from its low corner, drilled from the gasket face through the tunnel's mouth, lets the oil fall down the tunnel to the case
-  cam_box_drain = cut(along: [[54, 50.064, 53.016], [71.5, -22.193, -0.049]], d: 8)
+  cam_box_drain = cut(along: [[55.2, 50.5, 46.6], [71.5, -22.193, -0.049]], d: 7)
+
+  // Cam cap screws, one on each side of the camshaft in each wall
+  frame cap_joint = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  cap_taps = hole(cap_joint, at: [[28, -60.5], [28, -16], [-28, -60.5], [-28, -16]], thread: "M6", depth: 20, thread_depth: 17.5)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame cam_axis = place(origin: [0, cam_y, cam_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -229,6 +252,6 @@ part "Cylinder head" {
   frame ex_b = place(origin: [-ex_x, ex_y, seat_z], z: [0, su, cu], x: [1, 0, 0])
   frame inlet_face = place(origin: [0, -92, 64.75], z: [0, -0.829, 0.559], x: [1, 0, 0])
   frame exhaust_face = place(origin: [15.5, 61.3, 19.75], z: [0.494, 0.857, 0.15], x: [0, -0.172, 0.985])
-  frame plug = place(origin: [0, 0, 22], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug = place(origin: [0, 0, plug_z], z: [0, 0, 1], x: [1, 0, 0])
   frame rocker_axis = place(origin: [0, 2, 111], z: [1, 0, 0], x: [0, 1, 0])
 }
