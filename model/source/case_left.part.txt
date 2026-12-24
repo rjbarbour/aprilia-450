@@ -223,10 +223,10 @@ part "Crankcase, left half" {
   dirty_gallery = cut(along: [[-1, -54.83, -62.99], [42, -54.83, -62.99]], d: 6)
   // why: one drilling, made down the middle of the open tower, is the filter's outlet and the left main bearing's feed, so it needs no plug. It slants 4 mm outward on its way, to reach the bearing at its oil groove
   main_feed = cut(along: [[39, -71.03, -63.37], [44.10, 0, 0]], d: 5)
+  // why: a channel behind the shell, 5 mm wide and 3 mm deep, carries the oil from the drilling up to the shell's hole at the front of its upper half. The film there is under little pressure, and the lower half of the shell, which takes the firing load, stays plain (film calculated; not tested)
+  sketch feed_channel_plan on yz(45.5) { channel = round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], [-28.84, 8.27], [-34.77, -9.32], [-20.18, -22.20]]), 1) }
+  feed_channel = cut(feed_channel_plan, depth: 5)
   filter_inlet = cut(along: [[39, -60.75, -68.52], [39, -54.83, -62.99]], d: 6)
-  // why: a passage across the joint face, above the gearbox oil level (assumed), lets the crank chamber breathe into the gearbox, whose top carries the breather outlet. Without it the crank chamber had no vent
-  sketch vent_plan on yz(8) { v = rect(14, 8, center: [61, 20], corner: 2) }
-  crank_vent = cut(vent_plan, depth: 8)
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
