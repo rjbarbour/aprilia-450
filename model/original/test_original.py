@@ -57,14 +57,16 @@ class Engine(unittest.TestCase):
                 self.assertAlmostEqual(g, w, delta=check_interface.POSITION, msg=f'{what}: {got} against {want}')
 
     def test_ports(self):
+        """On the scanned 550's deck, the ports stand where the reference table has them."""
         d = self.d
         for c in ('front', 'rear'):
-            self.near(f'inlet {c}', gen.world(d, c, (0, -d['in_y'], d['in_z'])))
-            self.near(f'exhaust {c}', gen.world(d, c, (d['ex_x'], d['ex_y'], d['ex_z'])))
+            self.near(f'inlet {c}', gen.world(d, c, (0, -d['in_y'], d['in_z'] + d['drop'])))
+            self.near(f'exhaust {c}', gen.world(d, c, (d['ex_x'], d['ex_y'], d['ex_z'] + d['drop'])))
 
     def test_shafts(self):
+        """The scanned SXV's spacer beside the sprocket is 22 mm long and the RXV's is 14 mm."""
         d = self.d
-        self.near('output', (d['out_end'], d['out_y'], d['out_z']))
+        self.near('output', (d['out_end'] + 22 - 14, d['out_y'], d['out_z']))
         self.near('shifter', (d['sel_end'], d['sel_y'], d['sel_z']))
 
     @unittest.skipUnless(os.environ.get('ORIGINAL_CASE'), 'ORIGINAL_CASE does not name the folder of the case halves')
@@ -123,7 +125,8 @@ class Engine(unittest.TestCase):
         def drawn(text):
             return [line for line in text.splitlines() if not line.strip().startswith('//')]
         changed = {n for n in self.files if drawn(self.files[n]) != drawn(self.modified[n])}
-        self.assertEqual(changed, {'piston.part.txt', 'bucket.part.txt', 'main.asm.txt'})
+        self.assertEqual(changed, {'piston.part.txt', 'bucket.part.txt', 'main.asm.txt', 'starter.part.txt',
+                                   'starter_double.part.txt', 'starter_idler.part.txt', 'starter_ring.part.txt'})
         a, b = (f['main.asm.txt'].splitlines()[2:] for f in (self.files, self.modified))
         differ = {line for line in set(a) ^ set(b)}
         self.assertTrue(all(any(n in line for n in ('out_bearing_left', 'oil_cooler', 'cooler_place')) for line in differ), differ)

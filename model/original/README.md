@@ -4,8 +4,8 @@ This folder holds the source of two 3D models: the RXV 450 engine as Aprilia mad
 
 Nothing should be made from these models. The outside faces and the shaft positions follow measurements, but most internal shapes are scaled from pictures or assumed. Someone qualified must check any part before it is made or run.
 
-- [Unmodified engine in 3D Builds](https://claude.ai/artifact/VGvzfbt4SAPFj24nrm6kY7) (private to the owner), saved version `1798087889-5b48`
-- [Modified engine in 3D Builds](https://claude.ai/artifact/99tH6KoMCTuw3SmbM281w2) (private to the owner), saved version `1798087893-4fcd`
+- [Unmodified engine in 3D Builds](https://claude.ai/artifact/VGvzfbt4SAPFj24nrm6kY7) (private to the owner), saved version `1798089731-40f6`
+- [Modified engine in 3D Builds](https://claude.ai/artifact/99tH6KoMCTuw3SmbM281w2) (private to the owner), saved version `1798089735-a6d3`
 
 ## Files
 
@@ -26,27 +26,28 @@ The two case halves are not here. They are traced from photographs and from the 
 
 | Status | Meaning | Dimensions in `dimensions.csv` |
 |---|---|---|
-| Measured | Read from the scan of an SXV 550 engine | 37 |
+| Measured | Read from the scan of an SXV 550 engine | 35 |
 | Documented | In the service manual, the parts catalogue or Aprilia's technical course | 44 |
-| Calculated | Worked out from other dimensions | 10 |
+| Calculated | Worked out from other dimensions, or inferred | 13 |
 | Scaled | Read from a section drawing or from photographs, to about 1 to 3 mm | 47 |
-| Assumed | No source. Chosen to fit the space and the other dimensions | 30 |
+| Assumed | No source. Chosen to fit the space and the other dimensions | 31 |
 
 "Scaled" is a narrower label for a figure that the repository's rules call calculated: a length in a picture multiplied by a scale worked out from a known dimension in it. Issue #175 asks for the separate label, because these figures are less certain than the other calculated ones.
 
 Each part file that `generate.py` writes lists its own dimensions with their status and source. The Accuracy tab of each 3D Builds page colours every part by what its shape mainly rests on. In the unmodified engine that is 11 parts measured, 93 with the main size from Aprilia, 22 scaled and 58 assumed.
 
-The scan is of a 550, and the engine modelled is a 450. The outside is taken to be the same (assumed).
+The scan is of an SXV 550, and the engine modelled is an RXV 450. Decision D-31 gives the two corrections made for this: the heads stand 7.4 mm closer to the crank than in the scan, and the front sprocket stands 8 mm further in. The rest of the outside is taken to be the same (assumed).
 
 ## What the modified engine changes
 
 | Change | In the model | Decision |
 |---|---|---|
 | Pistons for 12:1 in place of 13:1 | A shallow dish in the crown | D-15 |
-| DLC-coated inlet buckets | Same shape, different finish | D-18 |
+| DLC-coated inlet buckets | Same shape, different finish | D-18, proposed by Claude and not yet accepted by the owner |
+| Later starter gears, 9/55, 22 and 52 teeth, in place of 10/55, 21 and 53 | Three gears drawn with the later tooth counts | D-18, proposed by Claude and not yet accepted by the owner |
 | No added flywheel weight on the first build | Same flywheel as the original | D-30, proposed by Claude and not yet accepted by the owner |
 | Roller bearing NUP 205 ECP beside the sprocket | Replaces the ball bearing of the same size | D-30, proposed by Claude and not yet accepted by the owner |
-| Oil cooler | A stand-in. Its size, shape and place are assumed; the thermostat and hoses are not drawn | D-30, proposed by Claude and not yet accepted by the owner |
+| Oil cooler | A stand-in. It is drawn beside the engine, because the front tyre would reach it ahead of the engine. Its size, shape and place are assumed; the thermostat and hoses are not drawn | D-30, proposed by Claude and not yet accepted by the owner |
 
 To take out a proposal, or to draw the 250 g flywheel weight of D-15, change its row in `modified.csv`; the row says what to write. A test fails if any other part differs between the engines. The Changes tab also lists the changes that alter no drawn shape, such as the rev limit, the rear sprocket and the oil quantity.
 
@@ -58,25 +59,28 @@ Measured in the two saved versions:
 |---|---|---|
 | Overlaps at rest and in the turned positions checked | None | None |
 | Parts that touch nothing | None | The oil cooler, which would hang on the frame |
-| Compression ratio, both cylinders | 12.96:1 (13:1 documented) | 11.96:1 (12:1 chosen) |
-| Least gap, inlet valve to piston | 1.50 mm | 1.50 mm |
-| Least gap, exhaust valve to piston | 1.47 mm | 1.47 mm |
-| Mass as drawn | 35.5 kg | 36.5 kg, of which the oil cooler stand-in is about 1 kg |
+| Compression ratio, both cylinders | 12.96:1 to 12.97:1 (13:1 documented) | 11.97:1 (12:1 chosen) |
+| Least gap, inlet and exhaust valves to piston | 1.48 mm | 1.48 mm |
+| Mass as drawn | 34.0 kg | 35.0 kg, of which the oil cooler stand-in is about 1 kg |
 
-- The turned positions are every 60° of two crank turns, for both engines.
+- The turned positions are every 60° of two crank turns for the unmodified engine and every 120° for the modified one, which differs in no part that the crank moves except the pistons and starter gears.
 - The volume above the piston is counted on a 0.75 mm grid. The size of the combustion chamber was set so that the unmodified engine comes to 13:1, so this result does not confirm the chamber's shape.
 - The valve gaps are measured every 10° near the top of the exhaust stroke. The piston's valve pockets are drawn to leave 1.5 mm with the assumed valve lift, so the gaps do not show what a real engine has.
-- The port faces, the output shaft, the gear lever shaft and the frame mounts agree with section 6 of the [reference data](../../docs/reference/engine-reference-data.md) (`test_original.py`). The mounts belong to the case halves, so that test runs only where they are present.
+- The port faces, the output shaft, the gear lever shaft and the frame mounts agree with section 6 of the [reference data](../../docs/reference/engine-reference-data.md), once the two corrections of D-31 are taken off (`test_original.py`). The mounts belong to the case halves, so that test runs only where they are present.
 
 ## Known limits
 
 1. The decompressor, chain tensioner, gear selector forks, cover screws, wiring, and the oil and coolant passages in the heads and barrels are not drawn.
 2. The valve lift and the lobe shapes are assumed. Only the timing is documented.
 3. The manual gives a water pump ratio of 44/22, which does not match the 40-tooth gear that drives the pump here. This is not resolved.
-4. The modules of the starter and oil pump gears, and the 18-tooth gear that drives the oil pump, are inferred from tooth counts and photographed shaft positions.
+4. The starter motor's 9 teeth are assumed. The modules of the starter and oil pump gears, and the 18-tooth gear that drives the oil pump, are inferred from tooth counts and photographed shaft positions.
 5. The piston has no metal left at the outer edge of its crown where a valve pocket breaks out, and the rod is only 0.7 mm thick outside its screws (both measured in the model). The shapes there are assumed, so this says nothing about the real parts.
 6. The clutch friction and steel plates have no tabs, and gears are fixed to their shafts without dogs, so the model does not show gear changes.
 7. The contact check shows that parts touch in one position. It does not show that they are fastened.
+8. These catalogued parts are not drawn: the fifteenth case screw, one M6x25 screw per head, the head bolt washers, the crank thrust washers, valve stem seals, lower spring cups, exhaust valve shims, piston pin clips, the flywheel washer and shaft keys, the oil pressure and non-return valves, the selector index lever, and the water pump flange and seals.
+9. These sizes differ from the parts catalogue or the scan: the gear lever shaft is 13.9 mm where its seal is 15 mm inside; the oil pump idler pin is 10.4 mm where its needle cage is 11 mm inside; the primary gearbox shaft has a 21 mm core where its circlips are for 25 mm; the oil pump housing is 12 mm long, although its rotors are 19 and 8 mm wide; and the starter motor is 42 mm in diameter, although the scan gives about 48.7 mm, because the larger body runs into the case halves as they are drawn.
+10. The output bearing beside the sprocket stands 52.5 mm from the centre plane, where the case halves have its seat. A sum from the seal and spacer gives about 69 mm (calculated, issue #176). This is not resolved, and it affects the bearing's load.
+11. The cam chain needs about 79 links at the assumed 6.35 mm pitch (calculated). The number on an RXV 450 is not known.
 
 ## Build and check
 

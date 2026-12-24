@@ -153,32 +153,35 @@ part('head_gasket', 'Head gasket', '#6d7278', STEEL, '''
 
 part('head', 'Cylinder head', '#b9bdc1', CASE, '''
   // One pattern serves both cylinders, turned about (documented: one head assembly in the parts catalogue)
-  // The port faces, camshaft axis, joint height and outline are measured on the scan. rough: everything inside is assumed. Coolant and oil passages are not drawn
+  // The port faces, camshaft axis, joint height and outline are measured on the scan of a 550. Their heights are lowered by the difference between the two case decks (inferred). rough: everything inside is assumed. Coolant and oil passages are not drawn
   sketch block_plan on xy($gasket_t$) { block = $head_plan$ }
   block = extrude(block_plan, $45 - gasket_t$)
   sketch upper_plan on xy(44) { upper = polygon([[-82, 0], [-82, -84], [45, -76], [62, -70], [62, -4], [33, 0], [33, 60], [-33, 60], [-33, 0]], corner: 6) }
   upper = extrude(upper_plan, $joint_z - 44$)
   sketch well_plan on xy($joint_z$) { well = polygon([[-79, -3], [-79, -80], [42, -72], [58, -67], [58, -8], [29, -4], [29, 56], [-29, 56], [-29, -3]], corner: 4) }
-  well = cut(well_plan, depth: $joint_z - 60$)
+  well = cut(well_plan, depth: $joint_z - 53$)
   sketch side_plan on xy(46) { side = polygon([[45, -90], [90, -90], [90, 10], [45, 10]]) }
   under_shelf = cut(side_plan, depth: 0.5)
   // Port walls
   inlet_wall = tube(along: [[0, $-in_y$, $in_z$], [0, $-in_y + 34*0.829$, $in_z - 34*0.559$], [0, -45, 50]], d: $in_d + 8$, bend: 30)
   exhaust_wall = tube(along: [[$ex_x$, $ex_y$, $ex_z$], [$ex_x - 15*0.49$, $ex_y - 15*0.857$, $ex_z - 15*0.15$]], d: 40)
   plug_wall = tube(along: [[$plug_x$, $plug_y$, $plug_z$], [$plug_x - 26*plug_u$, $plug_y - 26*plug_v$, $plug_z - 26*plug_w$]], d: 24)
+  // The gasket face is flat, so nothing of the port and plug walls stands below it
+  sketch face_plan on xy($gasket_t$) { below = rect(200, 220, center: [0, -10]) }
+  gasket_face = cut(face_plan, depth: 25)
   // Bucket guides
   frame in_a = place(origin: [$in_x$, $-in_seat_y$, $seat_z$], z: [0, $-sin(in_angle)$, $cos(in_angle)$], x: [1, 0, 0])
   frame in_b = place(origin: [$-in_x$, $-in_seat_y$, $seat_z$], z: [0, $-sin(in_angle)$, $cos(in_angle)$], x: [1, 0, 0])
   frame ex_a = place(origin: [$ex_x_v$, $ex_seat_y$, $seat_z$], z: [0, $sin(ex_angle)$, $cos(ex_angle)$], x: [1, 0, 0])
   frame ex_b = place(origin: [$-ex_x_v$, $ex_seat_y$, $seat_z$], z: [0, $sin(ex_angle)$, $cos(ex_angle)$], x: [1, 0, 0])
-  guide_a = tube(along: [[$in_x$, $-in_seat_y - 52*sin(in_angle)$, $seat_z + 52*cos(in_angle)$], [$in_x$, $-in_seat_y - 86*sin(in_angle)$, $seat_z + 86*cos(in_angle)$]], d: 32)
-  guide_b = tube(along: [[$-in_x$, $-in_seat_y - 52*sin(in_angle)$, $seat_z + 52*cos(in_angle)$], [$-in_x$, $-in_seat_y - 86*sin(in_angle)$, $seat_z + 86*cos(in_angle)$]], d: 32)
+  guide_a = tube(along: [[$in_x$, $-in_seat_y - 44.6*sin(in_angle)$, $seat_z + 44.6*cos(in_angle)$], [$in_x$, $-in_seat_y - 78.6*sin(in_angle)$, $seat_z + 78.6*cos(in_angle)$]], d: 32)
+  guide_b = tube(along: [[$-in_x$, $-in_seat_y - 44.6*sin(in_angle)$, $seat_z + 44.6*cos(in_angle)$], [$-in_x$, $-in_seat_y - 78.6*sin(in_angle)$, $seat_z + 78.6*cos(in_angle)$]], d: 32)
   // Bearing walls: the camshaft goes in from the chain side through the larger bearing. rough: how the original holds its bearings is assumed
-  sketch wall_a_plan on yz($cam_brg_a_x - 4.5$) { wall = polygon([[-66, 58], [-6, 58], [-9, $cam_z$], [-61, $cam_z$]]) + circle(r: 26, center: [$cam_y$, $cam_z$]) }
+  sketch wall_a_plan on yz($cam_brg_a_x - 4.5$) { wall = polygon([[-66, 51], [-6, 51], [-9, $cam_z$], [-61, $cam_z$]]) + circle(r: 26, center: [$cam_y$, $cam_z$]) }
   wall_a = extrude(wall_a_plan, 9)
-  sketch wall_b_plan on yz($cam_brg_b_x - 3.5$) { wall = polygon([[-64, 58], [-6, 58], [-11, $cam_z$], [-59, $cam_z$]]) + circle(r: 23.5, center: [$cam_y$, $cam_z$]) }
+  sketch wall_b_plan on yz($cam_brg_b_x - 3.5$) { wall = polygon([[-64, 51], [-6, 51], [-11, $cam_z$], [-59, $cam_z$]]) + circle(r: 23.5, center: [$cam_y$, $cam_z$]) }
   wall_b = extrude(wall_b_plan, 7)
-  sketch rocker_post_plan on yz(24) { post = polygon([[-5, 58], [17, 58], [11, $rocker_z$], [-5, $rocker_z$]]) + circle(r: 8.5, center: [$rocker_y$, $rocker_z$]) }
+  sketch rocker_post_plan on yz(24) { post = polygon([[-5, 51], [17, 51], [11, $rocker_z$], [-5, $rocker_z$]]) + circle(r: 8.5, center: [$rocker_y$, $rocker_z$]) }
   rocker_post_a = extrude(rocker_post_plan, 5)
   rocker_post_b = mirror(rocker_post_a, across: yz)
   // Cuts
@@ -220,16 +223,16 @@ part('head', 'Cylinder head', '#b9bdc1', CASE, '''
   ''' + BASE, 'made by cast then machine as "Casting"')
 
 part('cover', 'Cam cover', '#8d9298', 'material "Magnesium alloy" (density: 0.0018 g/mm3)', '''
-  // The outline, the top and the round bosses at the camshaft ends follow the scan (measured). rough: the wall and the material are assumed
+  // The outline, the top and the round bosses at the camshaft ends follow the scan (measured). Magnesium is documented (course p. 11). rough: the wall is assumed
   let low = $joint_z$
   let top = $top_z$
-  sketch box_plan on yz(-80) { box = polygon([[-84, low], [-71, 115], [-66, top - 11], [-58, top], [-14, top], [-5, top - 11], [0, 120], [0, low]], corner: [0, 6, 6, 8, 8, 6, 6, 0]) }
+  sketch box_plan on yz(-80) { box = polygon([[-84, low], [-71, $115 - drop$], [-66, top - 11], [-58, top], [-14, top], [-5, top - 11], [0, $120 - drop$], [0, low]], corner: [0, 6, 6, 8, 8, 6, 6, 0]) }
   box = extrude(box_plan, 143)
-  sketch bump_plan on yz(-33) { bump = polygon([[-40, low], [-40, top], [-14, top], [5, top - 11], [28, 125], [43, 110], [52, 95], [60, 88], [60, low]]) }
+  sketch bump_plan on yz(-33) { bump = polygon([[-40, low], [-40, top], [-14, top], [5, top - 11], [28, $125 - drop$], [43, $110 - drop$], [52, $95 - drop$], [60, $88 - drop$], [60, low]]) }
   bump = extrude(bump_plan, 66)
-  sketch box_room_plan on yz(60) { room = polygon([[-80.5, low - 1], [-68, 114], [-63, top - 12], [-56.5, top - $wall$], [-15, top - $wall$], [-8, top - 12], [-3, 119], [-3, low - 1]]) }
+  sketch box_room_plan on yz(60) { room = polygon([[-80.5, low - 1], [-68, $114 - drop$], [-63, top - 12], [-56.5, top - $wall$], [-15, top - $wall$], [-8, top - 12], [-3, $119 - drop$], [-3, low - 1]]) }
   box_room = cut(box_room_plan, depth: 137)
-  sketch bump_room_plan on yz(30) { room = polygon([[-40, low - 1], [-40, top - $wall$], [-15, top - $wall$], [3.4, top - 13.7], [26, 122.5], [40.5, 108.2], [49.2, 93.6], [57, 86.5], [57, low - 1]]) }
+  sketch bump_room_plan on yz(30) { room = polygon([[-40, low - 1], [-40, top - $wall$], [-15, top - $wall$], [3.4, top - 13.7], [26, $122.5 - drop$], [40.5, $108.2 - drop$], [49.2, $93.6 - drop$], [57, $86.5 - drop$], [57, low - 1]]) }
   bump_room = cut(bump_room_plan, depth: 60)
   // The inlet port wall of the head rises through the edge of the cover
   inlet_gap = cut(along: [[0, $-in_y - 20*0.829$, $in_z + 20*0.559$], [0, $-in_y + 34*0.829$, $in_z - 34*0.559$]], d: $in_d + 8.4$)
@@ -248,7 +251,7 @@ part('plug', 'Spark plug NGK CR8EB', '#e8e6df', 'material "Ceramic and steel" (d
 
 # ---------------------------------------------------------------- valve gear
 part('valve', 'Valve', '#8b7f86', 'material "Titanium" (density: 0.0045 g/mm3)', '''
-  // Titanium is reported by owners, not documented
+  // Titanium is documented (course p. 11)
   sketch half on xz { profile = polygon([[0, 0], [head_d/2 - 0.6, 0], [head_d/2, 0.6], [head_d/2, 1.2], [head_d/2 - 1.6, 2.8], [head_d/4, 5.5], [3.6, 11], [$stem_d/2$, 20], [$stem_d/2$, length], [0, length]]) }
   valve = revolve(half, axis: y)
   ''' + BASE, 'bought', '''param head_d: length = 30 in 20..34 "Head diameter"
@@ -328,8 +331,8 @@ part('cam_sprocket', 'Cam sprocket', '#8a9098', STEEL, '''
   sprocket = extrude(plan, 2.8)
   ''' + AXIS, 'made by machine then heat_treat')
 
-part('cam_chain', 'Cam chain, 82 links', '#3a3d42', STEEL, '''
-  // rough: drawn as a taut band; links, rollers and the slack of about 2.7 mm are left out. Along X from the lay shaft to the camshaft
+part('cam_chain', 'Cam chain', '#3a3d42', STEEL, '''
+  // rough: drawn as a taut band; links, rollers and slack are left out. Along X from the lay shaft to the camshaft
   let far = $chain_centres$
   let r1 = $chain_d(lay_teeth)/2$
   let r2 = $chain_d(cam_teeth)/2$
@@ -353,7 +356,7 @@ part('lay_shaft', 'Timing lay shaft', '#858b93', STEEL, '''
   // One 20-tooth sprocket is cut on the shaft at the generator end; the other and the 40-tooth gear are fitted (documented, parts catalogue)
   sketch core_plan on yz($-chain_x - 60$) { c = circle(d: 12) }
   core = extrude(core_plan, $2*chain_x + 60 - 1$)
-  sketch left_end_plan on yz(29) { c = circle(d: 17) }
+  sketch left_end_plan on yz(29) { c = circle(d: 14) }
   left_end = extrude(left_end_plan, 14.5)
   sketch neck_plan on yz(43) { c = circle(d: 14) }
   neck = extrude(neck_plan, $chain_x - 43 + 2$)
@@ -455,8 +458,11 @@ part('mainshaft', 'Gearbox primary shaft with gears', '#858b93', STEEL, '''
   // Order from the generator side: 2nd, 4th, 3rd, 5th (documented, manual p. 137), then 1st cut on the shaft. rough: gear planes, widths and modules are assumed or calculated; dogs, bushes and circlips are not drawn
   sketch core_plan on yz(-42.8) { c = circle(d: 21) }
   core = extrude(core_plan, 84.4)
-  sketch right on yz(-119) { c = circle(d: 25) }
-  right_end = extrude(right, 76.3)
+  sketch right on yz(-112) { c = circle(d: 25) }
+  right_end = extrude(right, 69.3)
+  // Clutch nut thread M18 x 1.25 (documented)
+  sketch nut_plan on yz(-119) { c = circle(d: 18) }
+  nut_end = extrude(nut_plan, 7.1)
   sketch left on yz(41.6) { c = circle(d: 17) }
   left_end = extrude(left, 12.3)
   $main_gears$
@@ -465,7 +471,7 @@ part('mainshaft', 'Gearbox primary shaft with gears', '#858b93', STEEL, '''
   ''' + AXIS, 'made by forge then machine then heat_treat')
 
 part('output_shaft', 'Gearbox secondary shaft', '#858b93', STEEL, '''
-  sketch core_plan on yz(-41.8) { c = circle(d: 24) }
+  sketch core_plan on yz(-41.8) { c = circle(d: 25) }
   core = extrude(core_plan, 86.7)
   sketch right on yz(-55.8) { c = circle(d: 17) }
   right_end = extrude(right, 14.1)
@@ -479,7 +485,7 @@ part('output_shaft', 'Gearbox secondary shaft', '#858b93', STEEL, '''
   ''' + AXIS, 'made by forge then machine then heat_treat')
 
 part('output_gear', 'Gearbox secondary gear', '#8a9098', STEEL, '''
-  sketch plan on yz($-gear_w/2$) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) - circle(d: 24.06) }
+  sketch plan on yz($-gear_w/2$) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) - circle(d: 25.06) }
   gear_body = extrude(plan, $gear_w$)
   ''' + AXIS, 'made by machine then heat_treat', '''param teeth: count = 31 in 20..34 "Teeth"
   param pitch_size: length = 2.6 in 2..3.5 "Tooth module"
@@ -505,8 +511,8 @@ part('roller_bearing', 'Proposed roller bearing, NUP 205 ECP', '#d08a3c', 'mater
   lip_far = mirror(lip, across: xy)
   ''' + BASE, 'bought')
 
-part('shift_drum', 'Selector drum', '#70767e', STEEL, '''
-  // rough: the drum and the runs of its three tracks are assumed; the bearings, 25x42x9 and 25x37x7, are documented
+part('shift_drum', 'Selector drum', '#70767e', 'material "Aluminium" (density: 0.0027 g/mm3)', '''
+  // Aluminium is documented (course p. 38). rough: the drum and the runs of its three tracks are assumed; the bearings, 25x42x9 and 25x37x7, are documented
   sketch plan on yz(-39.5) { d = circle(r: $drum_r$) }
   drum = extrude(plan, 81)
   sketch ends_plan on yz(-51.8) { d = circle(d: 25) }
@@ -549,7 +555,7 @@ part('oil_seal', 'Oil seal', '#26282b', 'material "NBR" (density: 0.0014 g/mm3)'
 
 # ---------------------------------------------------------------- starting and charging
 part('starter', 'Starter motor', '#2d3035', 'material "Starter motor" (density: 0.0042 g/mm3)', '''
-  // 12 V 480 W (documented). The body diameter and rear end follow the scan; its nose length is assumed
+  // 12 V 480 W (documented). The rear end follows the scan. rough: the body is drawn 42 mm in diameter to clear the case halves; the scan gives about 48.7 mm. Its nose length is assumed
   sketch body on yz(-48) { b = circle(d: 42) }
   motor = extrude(body, 87.5)
   // The photographed nose stands 3.8 mm from the measured body axis; the two readings differ by about their uncertainty
@@ -622,8 +628,8 @@ part('oil_filter', 'Oil filter element', '#c9a24a', 'material "Filter paper and 
   ''' + AXIS, 'bought')
 
 # ---------------------------------------------------------------- covers
-part('generator_cover', 'Generator cover', '#9a9ea4', CASE, '''
-  // Dome, face and outline measured on the scan. rough: the wall is assumed
+part('generator_cover', 'Generator cover', '#9a9ea4', 'material "Magnesium alloy" (density: 0.0018 g/mm3)', '''
+  // Magnesium is documented (course p. 11). Dome, face and outline measured on the scan. rough: the wall is assumed
   sketch base_plan on yz($gasket_left + 0.5$) { base = $gen_outline$ }
   base = extrude(base_plan, 9)
   sketch dome_half on xy { dome = polygon([[88, 0], [88, 70], [97, 68], [122, $gen_cover_r + 1.5$], [128, 60], [134, 54], [140, 37], [$gen_cover_x$, 12], [$gen_cover_x$, 0]]) }
@@ -661,8 +667,8 @@ part('clutch_casing', 'Clutch-side cover', '#9a9ea4', CASE, '''
   filter_room = cut(along: [[-130, $filter_y$, $filter_z$], [-85.9, $filter_y$, $filter_z$]], d: 58)
   lay_bore = cut(along: [[-130, $lay_y$, $lay_z$], [-60, $lay_y$, $lay_z$]], d: 14)
   ''' + BASE, 'made by cast then machine as "Casting"')
-part('clutch_cover', 'Clutch cover', '#8d9298', CASE, '''
-  // Fixed by five screws (documented). Face and edge measured on the scan
+part('clutch_cover', 'Clutch cover', '#8d9298', 'material "Magnesium alloy" (density: 0.0018 g/mm3)', '''
+  // Magnesium and five screws are documented. Face and edge measured on the scan
   sketch half on xy { shell = polygon([[-122.04, 76], [-122.04, $clu_cover_r + 3$], [-136, 78], [-143, 69], [-147, 51], [$-clu_cover_x$, 20], [$-clu_cover_x$, 0], [-147, 0], [-147, 20], [-144, 50], [-140, 67], [-134, 74]]) }
   cover = revolve(half, axis: x)
   ''' + AXIS, 'made by cast then machine as "Casting"')
