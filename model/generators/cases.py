@@ -47,7 +47,7 @@ CR_T, CR_H, CR_L = (-24, -88, -54), 12, 26                       # a point the h
 _cr = (TX, FY - CR_H * NI[0], FZ - CR_H * NI[1]); _cl = math.dist(_cr, CR_T); CR_D = [(b - a) / _cl for a, b in zip(_cr, CR_T)]
 def on_return(t): return '%.2f, %.2f, %.2f' % tuple(a + t * d for a, d in zip(_cr, CR_D))
 # The cooler's bracket stands on four bosses on the front face, right half. That face runs from (-128.66, 27.30) down to (-72, -55)
-CB_X, CB_S, CB_H = (-46, -88), (22, 54), 9                       # across the engine, down the face from its upper corner, and how far the bosses stand out
+CB_AT, CB_H = ((-46, 22), (-62, 54), (-88, 22), (-88, 54)), 9     # across the engine and down the face from its upper corner; how far the bosses stand out. The second stands further right, so that the starter motor can slide back out of the left half past it
 CB_U = (56.66 / 99.96, -82.30 / 99.96); CB_N = (CB_U[1], -CB_U[0])
 def on_front(s_, h): return '%.2f, %.2f' % (-128.66 + s_ * CB_U[0] + h * CB_N[0], 27.30 + s_ * CB_U[1] + h * CB_N[1])
 FILTER_ISLAND = 'circle(r: 21, center: [%.2f, %.2f])' % (FY, FZ)
@@ -422,7 +422,7 @@ part "Crankcase, right half" {
   main_feed_boss = tube(along: [[-'''+str(FEED_X)+''', '''+str(GY)+''', '''+str(GZ)+'''], [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+''']], d: 13)
   // why: four bosses on the front face carry the oil cooler's bracket. They stand 9 mm out, so that their threads end in the wall and do not reach the pockets or the clutch chest behind it
 '''+''.join('''  cooler_boss_%d = tube(along: [[%s, %s], [%s, %s]], d: 14)
-''' % (i + 1, x, on_front(q, -3), x, on_front(q, CB_H)) for i, (x, q) in enumerate((x, q) for x in CB_X for q in CB_S))+'''
+''' % (i + 1, x, on_front(q, -3), x, on_front(q, CB_H)) for i, (x, q) in enumerate(CB_AT))+'''
 '''+frames()+'''
   sketch chamber_plan on yz { chamber = circle(r: 61) + rect(44, 26, center: [8, -61]) }
   chamber = cut(chamber_plan, depth: 35)
@@ -615,7 +615,7 @@ part "Crankcase, right half" {
   pressure_tap = hole(cooler_feed_seat, at: [0, 0], thread: "M12x1.5", depth: 12, thread_depth: 11)
 '''+''.join('''  frame cooler_tap_%d = place(origin: [%s, %s], z: [0, %.5f, %.5f], x: [1, 0, 0])
   cooler_thread_%d = hole(cooler_tap_%d, at: [0, 0], thread: "M6", depth: 12, thread_depth: 11)
-''' % (i + 1, x, on_front(q, CB_H), *CB_N, i + 1, i + 1) for i, (x, q) in enumerate((x, q) for x in CB_X for q in CB_S))+'''  // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and spills into the chest when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
+''' % (i + 1, x, on_front(q, CB_H), *CB_N, i + 1, i + 1) for i, (x, q) in enumerate(CB_AT))+'''  // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and spills into the chest when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
   // rough: the opening pressure, 500 kPa, is assumed; the valve is a bought cartridge and its seat in the case is drawn as a plain tapped hole
   frame relief_seat = place(origin: [-65, '''+'%.2f, %.2f' % (RVY, RVZ)+'''], z: [-1, 0, 0], x: [0, 1, 0])
   relief_tap = hole(relief_seat, at: [0, 0], thread: "M12x1", depth: 10, thread_depth: 8)
@@ -655,5 +655,5 @@ open(P+'case_right.part.txt','w').write(right)
 import json
 json.dump(SCREWS, open(paths.GENERATORS / 'screws.json', 'w'))
 json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)],
-           'cooler': {'feed': [[PX, DY + 19 * PU[0], DZ + 19 * PU[1]], [0, *PU]], 'return': [[a + CR_L * d for a, d in zip(_cr, CR_D)], CR_D], 'boss_x': CB_X, 'boss_s': CB_S, 'boss_h': CB_H, 'face': [-128.66, 27.30], 'down': CB_U, 'ahead': CB_N}}, open(paths.GENERATORS / 'oil.json', 'w'))
+           'cooler': {'feed': [[PX, DY + 19 * PU[0], DZ + 19 * PU[1]], [0, *PU]], 'return': [[a + CR_L * d for a, d in zip(_cr, CR_D)], CR_D], 'bosses': CB_AT, 'boss_h': CB_H, 'face': [-128.66, 27.30], 'down': CB_U, 'ahead': CB_N}}, open(paths.GENERATORS / 'oil.json', 'w'))
 print('ok')

@@ -33,7 +33,7 @@ part "%s" {
 ''' % (title, why, bend, ', '.join(pt(p) for p in points), bend))
 f, fd = OIL['feed']; up45 = (0, fd[2], -fd[1]); turn = along(f, fd, size('oil_elbow_45', 'rise')); out45 = tuple((a + b) / 2 ** 0.5 for a, b in zip(fd, up45)); r, rd = OIL['return']
 hose('cooler_hose_in', 'Oil hose, pump to cooler', 'why: from the union on the pump\'s pressure drilling, up between the arms of the bracket and over the starter motor to the cooler\'s left port',
-     [along(turn, out45, 13), along(turn, out45, 43.5), (f[0] - 4, -152.5, -17.4), along(elbow_l, (-1, 0, 0), 63), along(elbow_l, (-1, 0, 0), 16)], 38)
+     [along(turn, out45, 13), along(turn, out45, 43.5), (f[0] - 4, -152.5, -17.4), along(elbow_l, (-1, 0, 0), 60), along(elbow_l, (-1, 0, 0), 16)], 36)
 hose('cooler_hose_out', 'Oil hose, cooler to filter', 'why: from the cooler\'s right port, down outside the bracket and across below it to the union on the filter tower',
      [along(elbow_r, BACK, 16), (elbow_r[0], -127, -24), (-94, -101, -47), along(r, rd, 66), along(r, rd, 18 + 10)], 30)
 
@@ -41,7 +41,7 @@ hose('cooler_hose_out', 'Oil hose, cooler to filter', 'why: from the cooler\'s r
 U, N, F, H = OIL['down'], OIL['ahead'], OIL['face'], OIL['boss_h']
 def on_face(s, h): return (F[0] + s * U[0] + h * N[0], F[1] + s * U[1] + h * N[1])
 def yz(p): return '[%.2f, %.2f]' % tuple(p[-2:])
-t, mount = 4, size('rubber_mount', 'tall'); s0, s1 = OIL['boss_s']; xs = sorted(OIL['boss_x']); x0, x1 = xs[0] - 9, xs[1] + 13
+t, mount = 4, size('rubber_mount', 'tall'); bosses = OIL['bosses']; s0, s1 = (f(q for _, q in bosses) for f in (min, max)); xs = [f(x for x, _ in bosses) for f in (min, max)]; x0, x1 = xs[0] - 9, xs[1] + 13
 back = deep / 2 + mount                                                 # the frame's front face, in the cooler's axes
 (P / 'cooler_bracket.part.txt').write_text('''partdown 2
 part "Oil cooler bracket" {
@@ -54,7 +54,7 @@ part "Oil cooler bracket" {
   frame face = place(origin: [%s, %s], z: [0, %.5f, %.5f], x: [1, 0, 0])
   sketch base_plan on face { plate = rect(%g, %g, corner: 5) - repeat(circle(d: 6.6), at: [%s]) - rect(%g, %g, center: [%g, 0], corner: 5) }
   base = extrude(base_plan, %g)
-''' % (0.5 * (x0 + x1), '%.2f, %.2f' % on_face((s0 + s1) / 2, H), *N, x1 - x0, s1 - s0 + 16, ', '.join('[%g, %g]' % (x - (x0 + x1) / 2, b * (s1 - s0) / 2) for x in xs for b in (-1, 1)), xs[1] - xs[0] - 30, s1 - s0 - 14, xs[1] - 9 - (xs[1] - xs[0] - 30) / 2 - (x0 + x1) / 2, t)
+''' % (0.5 * (x0 + x1), '%.2f, %.2f' % on_face((s0 + s1) / 2, H), *N, x1 - x0, s1 - s0 + 16, ', '.join('[%g, %g]' % (x - (x0 + x1) / 2, (s0 + s1) / 2 - q) for x, q in bosses), xs[1] - xs[0] - 30, s1 - s0 - 18, xs[1] - 9 - (xs[1] - xs[0] - 30) / 2 - (x0 + x1) / 2, t)
 + ''.join('''  sketch arm_%s_plan on yz(%g) { arm = polygon([%s]) }
   arm_%s = extrude(arm_%s_plan, %g)
 ''' % (k, x, ', '.join(yz(p) for p in (on_face(s0 - 8, H + 1), on_face(s1 - 6, H + 1), at(0, back + t - 1, ear_z - 14), at(0, back + t - 1, ear_z + 8))), k, k, t) for k, x in (('right', xs[0] + 8), ('left', xs[1] + 8)))
@@ -63,7 +63,7 @@ part "Oil cooler bracket" {
   ring = extrude(frame_plan, %g)
   frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 ''' % (pt(at(0, back, 0)), '[%s]' % ', '.join('%.5f' % v for v in BACK), 2 * ear_x + 18, 2 * ear_z + 18, 2 * ear_x - 18, 2 * ear_z - 18, *(v for a in (-1, 1) for b in (-1, 1) for v in (a * ear_x, b * ear_z)), t)
-+ ''.join('  frame seat_%d = place(origin: [%s, %.2f, %.2f], z: [0, %.5f, %.5f], x: [1, 0, 0])\n' % (i + 1, x, *on_face(q, H + t), *N) for i, (x, q) in enumerate((x, q) for x in OIL['boss_x'] for q in OIL['boss_s']))
++ ''.join('  frame seat_%d = place(origin: [%s, %.2f, %.2f], z: [0, %.5f, %.5f], x: [1, 0, 0])\n' % (i + 1, x, *on_face(q, H + t), *N) for i, (x, q) in enumerate(bosses))
 + '}\n')
 json.dump({'seat': 'place(origin: %s, z: [%s], x: [1, 0, 0])' % (pt(C), ', '.join('%.5f' % v for v in UP))}, open(paths.GENERATORS / 'cooler.json', 'w'))
 print('cooler: tails end', pt(tail_l), pt(tail_r))
