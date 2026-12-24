@@ -10,7 +10,8 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 |---|---|---|
 | `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 100 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 121 files |
 | `generators/` | Python scripts that write some of the source files, a test of them, and the five data files they pass between them: `screws.json` and `oil.json` (written by `cases.py`), `chainpath.json` (by `chainpath.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 14 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps | 37 scripts and two tests, with their recorded outputs for each version |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 38 scripts and three tests, with their recorded outputs for each version |
+| `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
 | `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 46 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
@@ -39,6 +40,30 @@ python3 model/checks/compare.py compare before.json after.json
 ```
 
 A record took about two and a half minutes on four processor cores (measured). Two records of the same files were identical, and a trial copy with the piston crown raised by 0.05 mm was reported as different, with the pistons, their rings and the valve gaps named (both measured on 2026-12-23; the trial's output is [`checks/results-1798066010-f93a/compare_trial.txt`](checks/results-1798066010-f93a/compare_trial.txt)). The record for version `1798066010-f93a` is [`checks/results-1798066010-f93a/measurements.json`](checks/results-1798066010-f93a/measurements.json). The record for the files here is [`checks/results-1798072148-e299/measurements.json`](checks/results-1798072148-e299/measurements.json) (measured on 2026-12-24). A gap is sampled, so a clash between two of the angles is not seen.
+
+## Which parts touch
+
+`checks/contacts.py` lists every pair of parts that touch, and reports any part that touches nothing. The build tool reports overlaps but not gaps, so a part that floats does not show in a build.
+
+```
+python3 model/checks/contacts.py record custom     # after any change to source/: about a minute, needs the 3D Builds command
+python3 model/checks/contacts.py check             # judge the committed records: needs only Python
+```
+
+Run `record` after every change to a part or assembly file, and commit [`contacts/custom.json`](contacts/custom.json) with the change. `tools/checks.sh` runs `check` on every pull request. It does not measure, because the 3D Builds command is not in this repository. It fails if the model has changed since the record was made; a change to a comment line does not count.
+
+Two parts count as touching when the gap between them, as drawn, is 0.06 mm or less. That limit is chosen for the check (assumed), to fall between two gaps measured in the model: the running fits leave up to 0.05 mm, and the next gap up is 0.09 mm ([`contacts/custom.json`](contacts/custom.json), which lists every gap up to 1 mm). The build tool states that its meshes for this check are within about 0.01 mm of the true surface (documented, in the tolerance it writes with each mesh), and the script stops if one is coarser than 0.02 mm (assumed limit). `check` fails for each of these:
+
+1. A part that touches nothing, or a group of parts that touches only itself.
+2. A part or group that only rubber joins to the engine. A rubber seal does not hold a joint together.
+3. A pair in the `must_touch` list that does not touch.
+4. An entry in the exceptions file that no longer applies, so that the entry goes when the fault is corrected.
+
+[`contacts/custom.expected.json`](contacts/custom.expected.json) holds the exceptions, each with its reason. `loose` lists parts for the first two rules, and `must_touch` lists the required contacts. A `fault` in a `must_touch` entry marks a contact that is known to be missing. An exception marked "Fault" is still a fault, and names the issue that owns it.
+
+**Limits.** The check looks at the drawn position only. It does not show that a part is fastened: the starter motor touches its gear and nothing else, and was found by its `must_touch` entry. It does not show that the right faces meet: before issue #162, studs 1 and 3 of each cylinder touched the head although their nuts stood clear of it (measured on version `1798083675-4022`).
+
+To check another engine model, give the record a name and the model's folder: `contacts.py record unmodified FOLDER`. It then has its own two files in `contacts/`.
 
 ## Change a shared dimension
 
