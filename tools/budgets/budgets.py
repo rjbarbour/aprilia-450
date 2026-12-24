@@ -207,26 +207,27 @@ def jet_flow(bore, pressure):
     return 60000 * get("oil", "jet_flow") * math.pi / 4 * (bore / 1000) ** 2 * math.sqrt(2 * pressure * 1000 / get("oil", "density"))
 
 
-def clearance(which, drawn, hot):
-    """Clearance on the radius, mm. Hot, the housing and the journal have each grown by their own metal's rate."""
-    radius, growth = get("oil", "housing")[which]
-    return drawn + (growth - get("oil", "journal_growth")) * 1e-6 * get("oil", "warming") * radius if hot else drawn
+def clearance(which, hot, cold=None):
+    """Clearance on the radius, mm: as drawn, or `cold` in its place. Hot, the housing and the journal have each grown by their own metal's rate."""
+    housing = get("oil", f"{which}_housing")
+    drawn = cold or (housing - get("oil", "cam_journal") if which == "cam" else get("oil", f"{which}_play")) / 2
+    growth = get("oil", "housing_growth")[which] - get("oil", "journal_growth")
+    return drawn + growth * 1e-6 * get("oil", "warming") * housing / 2 if hot else drawn
 
 
 def demand(pressure, viscosity, half, rpm, hot=True, main_clearance=None):
     e, rho, w = get("oil", "eccentricity"), get("oil", "density"), rpm * math.pi / 30
     pumped = lambda d, width, c, turns: 60000 * get("oil", "pumped") * d / 2 * c * width * 1e-9 * turns
-    d, width, offset, (groove, c) = (get("oil", k) for k in ("main_journal", "main_width", "groove_offset", "main"))
+    d, width, offset, groove = (get("oil", k) for k in ("main_journal", "main_width", "groove_offset", "groove_width"))
     lands = [(width - groove) / 2 - offset, (width - groove) / 2 + offset]
-    c = clearance("main", main_clearance or c, hot)
+    c = clearance("main", hot, main_clearance)
     mains = 2 * (bearing_flow(d, lands, c, pressure, viscosity, e, half) + pumped(d, width - groove, c, rpm / 60))
     spin = rho * w ** 2 / 2 / 1000 * 1e-6       # kPa for each mm2 of radius squared
     at_pin = pressure + spin * ((get("oil", "stroke") / 2) ** 2 - (d / 2) ** 2)
     d, width = get("oil", "crankpin"), get("oil", "rod_width")
-    c = clearance("rod", get("oil", "rod"), hot)
+    c = clearance("rod", hot)
     rods = 2 * (bearing_flow(d, [width / 2] * 2, c, at_pin, viscosity, e, True) + pumped(d, width, c, rpm / 60))
-    d, width, c = get("oil", "cam")
-    c = clearance("cam", c, hot)
+    d, width, c = get("oil", "cam_journal"), get("oil", "cam_width"), clearance("cam", hot)
     cams = 4 * (bearing_flow(d, [width / 2] * 2, c, pressure, viscosity, e, True) + pumped(d, width, c, rpm / 120))
     return dict(mains=mains, rods=rods, cams=cams, heads=2 * jet_flow(get("oil", "head_jet"), pressure),
                 pistons=2 * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
@@ -248,7 +249,7 @@ def oil(engine, shared, tables, full):
     end = len(speeds) - 1
     thin, thick = (sum(demand(pressures[end], v, True, speeds[end]).values()) for v in (visc[0], visc[2]))
     ring = demand(pressures[end], visc[1], False, speeds[end])["mains"]
-    cold_c, hot_c = (1000 * clearance("main", get("oil", "main")[1], h) for h in (False, True))
+    cold_c, hot_c = (1000 * clearance("main", h) for h in (False, True))
     tight = demand(pressures[end], visc[1], True, speeds[end], main_clearance=get("oil", "tighter"))["mains"]
     drawn = demand(pressures[end], visc[1], True, speeds[end], hot=False)["mains"]
     lines += [f"The piston jets are taken to have a sprung ball that shuts them below {get('oil', 'jet_opens')} kPa, so they take nothing at idle.", ""]
@@ -268,6 +269,7 @@ def oil(engine, shared, tables, full):
     lines += ["Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the two suction passages:", ""]
     rows, cold = [], get("oil", "cold_viscosity")
     for name, bore, length, side in get("oil", "passages"):
+        bore = get("oil", bore)
         extra = 1 if side == "feed" else scav     # the scavenge side carries the same oil, mixed with air
         q, mixed = deliver[end] * extra, rho / extra
         v = q / 60000 / (math.pi / 4 * (bore / 1000) ** 2)
@@ -277,7 +279,7 @@ def oil(engine, shared, tables, full):
         q_cold = deliver[0] / 60000       # oil alone
         freezing = 128 * cold * length / 1000 * q_cold / (math.pi * (bore / 1000) ** 4) / 1000
         suction = "suction" in name
-        rows.append([name, f"{bore}", f"{q:.0f}", f"{v:.1f}", f"{hot:.0f}" if suction else "", f"{freezing:.0f}" if suction else ""])
+        rows.append([name, f"{bore:g}", f"{q:.0f}", f"{v:.1f}", f"{hot:.0f}" if suction else "", f"{freezing:.0f}" if suction else ""])
     lines += table(["Passage", "Bore, mm", "Flow with any air, l/min", "Speed, m/s", "Loss hot, kPa", "Loss at idle speed with the oil near 0 °C, kPa"], rows)
     lines += ["Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.", ""]
     d = get("oil", "main_journal")

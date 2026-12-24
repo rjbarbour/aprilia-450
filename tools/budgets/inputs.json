@@ -50,13 +50,18 @@
     "main_journal": {"from": "model/source/crank.part.txt", "param": "main_d"},
     "main_width": {"from": "model/source/main_shell.part.txt", "param": "width"},
     "groove_offset": {"from": "model/source/crank_train.asm.txt", "match": "use main_shell_right = .*groove_at: (-?[\\d.]+)", "note": "mm from the middle of the shell's width; the left shell is its mirror image"},
-    "main": {"value": [4, 0.025], "unit": "mm: groove width, clearance on the radius", "status": "measured in the model: main_shell.part.txt"},
+    "groove_width": {"from": "model/source/main_shell.part.txt", "match": "groove(?:_plan on xz \\{ g = rect\\([\\d.]+, | = cut\\(groove_plan, depth: )([\\d.]+)"},
+    "main_play": {"from": "model/source/main_shell.part.txt", "match": "circle\\(d: inner \\+ ([\\d.]+)\\)", "note": "mm on the diameter"},
+    "main_housing": {"from": "model/source/main_shell.part.txt", "param": "outer"},
     "tighter": {"value": 0.010, "unit": "mm: main bearing clearance on the radius, cold", "status": "proposed on issue #13, not in the model"},
     "crankpin": {"from": "model/source/crank.part.txt", "param": "pin_d"},
     "rod_width": {"from": "model/source/crank_train.asm.txt", "match": "use front_rod_shell = .*width: ([\\d.]+)\\)"},
-    "rod": {"value": 0.025, "unit": "mm: clearance on the radius", "status": "measured in the model: shell.part.txt"},
-    "cam": {"value": [24, 10, 0.010], "unit": "mm: journal, width, clearance on the radius; two journals in each head", "status": "measured in the model: camshaft.part.txt, head.part.txt"},
-    "housing": {"value": {"main": [20.5, 22], "rod": [19, 8.6], "cam": [12, 22]}, "unit": "mm: radius of the housing bore; then its growth in millionths for each K", "status": "radii measured in the model; growth recalled: cast aluminium 22, titanium alloy 8.6"},
+    "rod_play": {"from": "model/source/shell.part.txt", "match": "circle\\(d: inner \\+ ([\\d.]+)\\)", "note": "mm on the diameter"},
+    "rod_housing": {"from": "model/source/crank_train.asm.txt", "match": "use front_rod_shell = .*outer: ([\\d.]+),"},
+    "cam_journal": {"from": "model/source/camshaft.part.txt", "match": "sketch journal_plan .*circle\\(d: ([\\d.]+)\\)", "note": "two journals in each head"},
+    "cam_width": {"from": "model/source/camshaft.part.txt", "match": "journal_far = extrude\\(journal_plan, ([\\d.]+)\\)"},
+    "cam_housing": {"from": "model/source/head.part.txt", "match": "cam_bore = cut\\(.*d: ([\\d.]+)\\)"},
+    "housing_growth": {"value": {"main": 22, "rod": 8.6, "cam": 22}, "unit": "millionths for each K", "status": "recalled: cast aluminium 22, titanium alloy 8.6"},
     "journal_growth": {"value": 12, "unit": "millionths for each K", "status": "recalled: steel"},
     "warming": {"value": 100, "unit": "K, from the temperature the parts are measured at to running", "status": "assumed"},
     "pumped": {"value": 4.3, "unit": "ratio: oil the turning shaft drags out of the sides, over radius x clearance x turns a second x width", "status": "recalled: Raimondi and Boyd's charts for a short, heavily loaded bearing; not checked against a copy"},
@@ -67,11 +72,15 @@
     "pump_ratio": {"value": 1.1, "unit": "pump turns for each crank turn", "status": "calculated: 22 to 56 to 20 teeth, as drawn"},
     "pump_efficiency": {"value": 0.75, "unit": "ratio of oil delivered to oil swept, hot", "status": "assumed"},
     "scavenge": {"value": 2.5, "unit": "ratio of scavenge to feed displacement", "status": "recalled: dry sumps use about 2 to 3, because the scavenge side also draws air, taken here as evenly mixed with the oil"},
-    "passages": {"unit": "mm bore, mm length, then which pump it serves", "status": "measured in the model: cases.py", "value": [
-      ["Tank feed drilling to the pump (suction)", 7, 90, "feed"],
-      ["Well to the scavenge pump (suction)", 9, 45, "scavenge"],
-      ["Pump to filter (pressure)", 6, 130, "feed"],
-      ["Clean gallery (pressure)", 8, 90, "feed"]
+    "tank_feed_bore": {"from": "model/source/case_right.part.txt", "match": "feed_gallery = cut\\(.*d: ([\\d.]+)\\)"},
+    "scavenge_bore": {"from": "model/source/case_right.part.txt", "match": "scavenge = cut\\(.*d: ([\\d.]+)\\)"},
+    "filter_bore": {"from": "model/source/case_right.part.txt", "match": "dirty_gallery = cut\\(.*d: ([\\d.]+)\\)"},
+    "gallery_bore": {"from": "model/source/case_right.part.txt", "match": " gallery = cut\\(.*d: ([\\d.]+)\\)"},
+    "passages": {"unit": "name of the bore above, mm length, then which pump it serves", "status": "lengths measured in the model, rounded", "value": [
+      ["Tank feed drilling to the pump (suction)", "tank_feed_bore", 90, "feed"],
+      ["Well to the scavenge pump (suction)", "scavenge_bore", 45, "scavenge"],
+      ["Pump to filter (pressure)", "filter_bore", 130, "feed"],
+      ["Clean gallery (pressure)", "gallery_bore", 90, "feed"]
     ]}
   },
   "fuel": {

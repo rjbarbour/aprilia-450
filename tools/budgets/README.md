@@ -21,7 +21,7 @@ It takes a few seconds. It stops and writes nothing if an input has no evidence 
 | `masses.csv` | The mass of every body, from a local build of `model/source/`. List them again when the model changes |
 | `results.md` | Written by the script |
 
-Gearing and cruise power are read from `tools/modified/inputs.json`. The engines, the gas model and the friction come from `tools/cylinder/`. The journal sizes, bearing widths, groove position and stroke in the oil sums are read from `model/source/`.
+Gearing and cruise power are read from `tools/modified/inputs.json`. The engines, the gas model and the friction come from `tools/cylinder/`. The sizes of the bearings, their clearances, the groove, the stroke and the oil drillings' bores are read from `model/source/`. The lengths of the drillings are typed in `inputs.json`.
 
 ## What it leaves out
 
