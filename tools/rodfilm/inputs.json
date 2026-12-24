@@ -1,0 +1,40 @@
+{
+  "_note": "Inputs to rodfilm.py (issue #196). Each entry carries its evidence status; the script stops if one is missing. Loads, masses, sizes, tunings, oil pressures and the rod bearing's growth with heat are read from the tools and model files that hold them.",
+  "oil": {
+    "viscosity_40": {"value": 161.0, "unit": "mm2/s at 40 C", "status": "documented: Motul 7100 10W-60 data sheet, 2024-06-14, azupim01.motul.com; an example of the grade that Aprilia specifies, not a chosen oil"},
+    "viscosity_100": {"value": 23.6, "unit": "mm2/s at 100 C", "status": "documented, same sheet"},
+    "density_20": {"value": 853, "unit": "kg/m3 at 20 C", "status": "documented, same sheet"},
+    "sheared_150": {"value": 5.5, "unit": "mPa s at 150 C at the high shear rate of a bearing (HTHS, ASTM D4741)", "status": "documented, same sheet"},
+    "density_fall": {"value": 0.65, "unit": "kg/m3 for each K", "status": "recalled, mineral and synthetic engine oils"},
+    "supply": {"value": [120, 140], "unit": "C, oil reaching the bearings", "status": "120 proposed as the design tank temperature in docs/design-basis.md, section 7; 140 assumed, hot running"}
+  },
+  "limits": {
+    "wanted": {"value": 1.5, "unit": "micrometres", "status": "documented: King Engine Bearings, Engine Bearing Materials: at 0.000060 in or lower mixed lubrication, with some metal contact, occurs frequently"},
+    "floor": {"value": 0.5, "unit": "micrometres", "status": "documented as the least that is met in engine bearings, not as a safe figure: King Engine Bearings, Engine Professional, October 2023, page 60"}
+  },
+  "modified_clearance": {"value": [7, 15, 22.5], "unit": "micrometres on the radius: tightest, middle and loosest", "status": "calculated in reference data section 10 from Aprilia's class sizes and reported shell thicknesses: 14 to 45 micrometres on the diameter; the middle is rounded"},
+  "clearances": {"value": [10, 15, 20, 25, 30], "unit": "micrometres on the radius, warm", "status": "chosen to compare"},
+  "tables": {"value": {"custom": [2000, 3000, 5000, 7000, 8000, 9000], "modified": [2000, 3000, 5000, 7000, 8000, 9000, 10000]}, "unit": "rpm", "status": "chosen: 2,000 rpm to each limiter"},
+  "table_3_1": {
+    "value": {
+      "10": [0.244, 0.182, 0.131, 0.090, 0.058, 0.035, 0.0189, 0.0087, 0.0029],
+      "30": [0.253, 0.198, 0.153, 0.117, 0.0885, 0.0659, 0.0481, 0.0338, 0.0218],
+      "90": [0.321, 0.330, 0.344, 0.363, 0.386, 0.413, 0.443, 0.477, 0.513],
+      "160": [0.400, 0.495, 0.603, 0.725, 0.861, 1.01, 1.18, 1.36, 1.56]
+    },
+    "unit": "mobility of a very narrow bearing, times (width / diameter) squared, by angle between load and off-centre direction in degrees, at 0.1 to 0.9 of the clearance off centre",
+    "status": "documented: G. A. Clayton, Engine Bearing Analysis and Design, PhD thesis, University of Leeds, 1990, table 3.1, column headed Solution of Equations 3.13, etheses.whiterose.ac.uk/id/eprint/4396"
+  },
+  "hydra": {
+    "diameter": {"value": 57.139, "unit": "mm", "status": "documented, Clayton, section 7.1: front main bearing of a Ricardo Hydra single-cylinder engine"},
+    "land": {"value": 11.28, "unit": "mm; two of them, each side of a groove all round", "status": "documented, same"},
+    "viscosity_40": {"value": 90.1, "unit": "mm2/s", "status": "documented, Clayton, table 6.1, Rotella X 30"},
+    "viscosity_100": {"value": 10.8, "unit": "mm2/s", "status": "documented, same"},
+    "density_15": {"value": 891, "unit": "kg/m3", "status": "documented, same"},
+    "cases": {
+      "value": [[3000, 50, 116.5, 2.42], [3000, 88, 100.4, 2.55], [3000, 120, 97.3, 2.37], [5500, 50, 135.5, 1.48], [5500, 88, 108.4, 1.64], [5500, 120, 101.3, 1.57]],
+      "unit": "rpm; clearance on the diameter, micrometres; oil temperature, C; least film, micrometres",
+      "status": "documented as graphs, read by eye here to about 0.5 C and 0.03 micrometres: Clayton, figures 7.11 and 7.14. Which curve is 88 and which is 120 at 5,500 rpm follows the labels at 4,300 rpm"
+    }
+  }
+}
