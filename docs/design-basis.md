@@ -29,9 +29,11 @@ The requirements are the owner's, in [`INTENT.md`](../INTENT.md), and their evid
 |---|---|---|---|
 | Limiter | 10,000 rpm | 9,000 rpm | chosen, D-15; draft value from the safety review (#23) |
 | Final drive | 15/44 | not decided; 15/44 used here | chosen, D-15; assumed |
-| Compression ratio | 12:1 | 11.8:1 | chosen, D-15; measured in the model |
+| Compression ratio | 12:1 | 11.3:1 | chosen, D-15; measured in the model, D-25 |
 | First oil interval | 25 h | 25 h, to compare like with like | chosen, D-15; assumed |
 | Working life of cases, crank and rods | 500 h, about 21,000 km | the same | assumed here, see below |
+
+**The custom engine's compression ratio fell from 11.78:1 to 11.32:1** when the valve seats were drawn (D-25). The custom engine's pressures, loads and powers in this document were worked out at 11.78:1 and are left as they were. At 11.32:1 the peak pressures and bearing loads are 2 to 4% lower, the highest power is 51 hp instead of 52, and fuel use at 70 mph is about 1% higher (calculated). The files in [`tools/`](../tools/) hold the present figures.
 
 **Service interval.** The owner asks for intervals about halfway between the RXV's and a Honda CRF300L's ([`INTENT.md`](../INTENT.md)). Neither engine is shown to reach that.
 
@@ -140,11 +142,11 @@ Calculated ([`tools/cranktrain`](../tools/cranktrain/results.md), [crank and rod
 
 ## 5. Chamber, valves and cam drive
 
-The port figures were read from model version 1798042194-40a8, and the chamber and gap figures from 1798072148-e299.
+The port figures were read from model version 1798042194-40a8, the gap figures from 1798072148-e299 and the chamber figures from 1798084603-bdfc.
 
 | Item | Custom engine | Modified original |
 |---|---|---|
-| Compression ratio | 11.78:1 (11.63 to 11.94) as drawn (measured in the model, [chamber check](../model/checks/results-1798072148-e299/chamber_after.txt)) | 12:1 (chosen, D-15) |
+| Compression ratio | 11.32:1 (11.18 to 11.46) as drawn (measured in the model, [chamber check](../model/checks/results-1798084603-bdfc/chamber.txt)) | 12:1 (chosen, D-15) |
 | Valve lift | 7.5 mm inlet (chosen, [`tools/cam`](../tools/cam/results.md)); 6.7 mm exhaust (assumed, [`camshaft.part.txt`](../model/source/camshaft.part.txt)) | not known |
 | Valve head diameter | `in_valve` and `ex_valve` in [`head.part.txt`](../model/source/head.part.txt) (as drawn) | not known |
 | Valve timing | from the lobes as drawn, [`lobe-centres.md`](../tools/cylinder/lobe-centres.md) | reference data section 2 (documented) |
@@ -316,7 +318,7 @@ Calculated for D-20 over the whole width of the wall ([by speed](../model/checks
 1. **The bearing wall does not meet its target on the 42 N m curve.** The left wall falls short at every speed and the right wall falls just short at both ends of the range. Holding the torque down at low speed is therefore not enough. Get a foundry's fatigue figure (section 13) before adding metal.
 2. **The head gasket needs a stud clamp load, and the barrel height needs a tolerance.** Neither has been worked out. A wrong barrel height is the reported cause of the original's gasket failures (failure record, failure 2). The clamp calculation should use the strongest-cycle force above, on the maker's sealing diameter.
 3. **The mounts have been solved without landing loads or loads from the swingarm.** The lower rear mount and the swingarm pivot wall meet the 1.5 target under the chain pull and the shaking force ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765), calculated). Each upper mount lug carries 1.0 kN fore and aft at that target ([calculated](../model/checks/results-1798080941-3543/lug_load.txt)), against a rough need of 0.65 to 1.3 kN that rests on an assumed frame stiffness (decision D-23).
-4. **Mass** is 36.9 kg as drawn (measured in model version 1798081553-3c7a) and about 39 kg, from 38.1 to 40.4, with the parts not yet drawn (assumed), which now include an oil cooler; both are in [`tools/budgets`](../tools/budgets/results.md). The original is claimed at 32.4 kg (documented, for the SXV 4.5 in a launch report cited in reference data section 14; what that includes is unknown). The owner has set no limit.
+4. **Mass** is 36.6 kg as drawn (measured in model version 1798084603-bdfc) and about 39 kg, from 37.7 to 40.0, with the parts not yet drawn (assumed), which now include an oil cooler; both are in [`tools/budgets`](../tools/budgets/results.md). The original is claimed at 32.4 kg (documented, for the SXV 4.5 in a launch report cited in reference data section 14; what that includes is unknown). The owner has set no limit.
 5. **Modified engine:** its castings are used within the original's own limits. Its lower rev limit cuts inertia loads, and 12:1 cuts the peak pressure by about 6% at 3,000 rpm (calculated). A casting that is already cracked or corroded may still fail, so the castings have to be inspected before they are reused.
 
 ## 10. Gearbox, clutch and primary drive
@@ -376,7 +378,7 @@ The custom engine's materials are as drawn in the model and listed with their pr
 
 | Part | Material now | Governing point | Basis |
 |---|---|---|---|
-| Heads and barrels | A356-T6 (custom) | Strength when hot. In the related T7 temper, yield falls from 211 MPa cold to 184 at 150 °C, 158 at 200 °C and 122 at 250 °C, and cylinder heads reach up to 250 °C (documented, [PMC7085052](https://pmc.ncbi.nlm.nih.gov/articles/PMC7085052/)) | Check the head with the strength at its own temperature. Room-temperature figures overstate it. No head temperature has been calculated |
+| Heads and barrels | A356-T6 (custom) | Strength when hot. In the related T7 temper, yield falls from 211 MPa cold to 184 at 150 °C, 158 at 200 °C and 122 at 250 °C, and cylinder heads reach up to 250 °C (documented, [PMC7085052](https://pmc.ncbi.nlm.nih.gov/articles/PMC7085052/)) | Check the head with the strength at its own temperature. Room-temperature figures overstate it. A first conduction sum gives 209 to 368 °C between the exhaust valves at 70 mph, which is too hot at its upper end (calculated on assumed heat, not calibrated, [`model/README.md`](../model/README.md), "Corrected cylinder head") |
 | Cases | A356-T6 (custom) | Fatigue at the bearing wall. Lowest factor 1.13 with the raised inlet, 1.23 on the 42 N m curve, against a target of 1.5 (calculated on an assumed strength, section 9) | Ask a foundry for the fatigue strength of its own castings before adding metal. Unknown alloy on the original |
 | Piston | 2618 (custom); 12:1 forging not chosen (modified) | Life against strength. 4032 has about 12% silicon, wears less and needs less cold clearance, because 2618 expands about 15% more. 2618 is stronger and more tolerant of knock (documented, [JE Pistons](https://info.jepistons.com/2618-vs.-4032-material-differences)) | **Proposal:** ask for 4032 first on both engines, as the ride is lightly loaded. Keep 2618 if the pin bosses do not pass in 4032: broken bosses are a known fault |
 | Crank | 32CrMoV13, nitrided (custom); original forging kept (modified) | Fatigue factor 1.53 against 1.5 (calculated on assumed strengths, D-20). Strong tri-metal shells also call for a hard journal (recalled) | A supplier's fatigue figure is needed. Do not regrind a nitrided journal without renewing the case (recalled) |
@@ -444,7 +446,7 @@ Four other choices in the custom engine become more doubtful with a longer life.
 | Final drive | 15/44 | 15/42 | Rear sprocket and chain length |
 | Camshafts | as section 5 | the same to begin with | Nothing. Cams with a shorter open period could help at low speed, and have not been studied |
 | Valve springs | made for 9,000 rpm in the custom engine; originals in the modified engine | the same to begin with | Nothing. A spring for 8,000 rpm needs 79% of the force |
-| Compression ratio | 12:1 modified, 11.8:1 custom | the same | Nothing. A different ratio needs different pistons. At 11:1 the custom engine's rod load falls by about 4% and its fuel use at 70 mph rises by 1 to 2%, which does not justify a second piston |
+| Compression ratio | 12:1 modified, 11.3:1 custom | the same | Nothing. A different ratio needs different pistons. At 11:1 the custom engine's rod load falls by about 4% and its fuel use at 70 mph rises by 1 to 2%, which does not justify a second piston |
 | Oil at a change | 2.1 litres (D-15) | 2.1 litres modified; about 2.9 litres custom | A larger tank, if the frame has room. This has not been checked |
 | Oil cooler | required on the custom engine (owner); undecided on the modified one | required on both (proposal) | Cooler and hoses |
 | Crank inertia | as drawn, or up to half as much again (section 4) | the same crank | Nothing |
