@@ -7,9 +7,9 @@ Written by `bearing_loads.py`; do not edit by hand. Every figure is calculated f
 | Check | Result | |
 |---|---|---|
 | Firing order | Rear top dead centre in the model is 283.0° after the front; documented 283° | pass |
-| Momentum | Sum of bearing, bore and head forces against the rate of change of momentum: largest gap 6e-11 of the peak | pass |
-| Gas load cancels | Gas pressure adds 3e-16 of itself to the shaking force; it should add nothing | pass |
-| Work | Mean torque against the work done by the gas: gap 3e-15 | pass |
+| Momentum | Sum of bearing, bore and head forces against the rate of change of momentum: largest gap under 1e-09 of the peak | pass |
+| Gas load cancels | Gas pressure adds under 1e-09 of itself to the shaking force; it should add nothing | pass |
+| Work | Mean torque against the work done by the gas: gap under 1e-06 | pass |
 | Hand formula | Rod load at top dead centre with no gas, 9,000 rpm: 15,277 N, two-mass formula 15,277 N | pass |
 | Long-rod limit | Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady 0.2250 of one piston's force is left; cos 77° = 0.2250 | pass |
 | Missing status | An input without evidence status stops the script | pass |
