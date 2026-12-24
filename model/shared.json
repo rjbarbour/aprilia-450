@@ -175,7 +175,13 @@
     "wp_5_y": {"value": 23.78, "status": "assumed", "about": "Water pump screw 5, behind the pump's axis"},
     "wp_5_z": {"value": -7.73, "status": "assumed", "about": "Water pump screw 5, above the pump's axis"},
     "small_bush": {"value": 19, "status": "assumed", "about": "Bush in the rod's small end, outside diameter; the rod draws its bore as the pin and two bush walls, so its wall is set from this"},
-    "plug_d": {"value": 18.2, "status": "calculated", "about": "Balance plugs in the crank webs, diameter (tools/cranktrain)"}
+    "plug_d": {"value": 18.2, "status": "calculated", "about": "Balance plugs in the crank webs, diameter (tools/cranktrain)"},
+    "web_t": {"value": 13.9, "status": "assumed", "about": "Crank webs, thickness, and so the length of the balance plugs"},
+    "water_end": {"value": 8, "status": "assumed", "about": "Water pump shaft, diameter of the ends that carry the gear and the impeller"},
+    "water_bearing_od": {"value": 22, "status": "documented", "about": "Water pump bearings, size 6900, outside diameter"},
+    "water_oil_seal_od": {"value": 17, "status": "assumed", "about": "Water pump oil seal, outside diameter"},
+    "water_seal_od": {"value": 26, "status": "assumed", "about": "Water pump coolant seal, diameter of its flange"},
+    "water_neck": {"value": 29, "status": "assumed", "about": "Water pump body, diameter of the neck in the alternator cover"}
   },
   "copies": [
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
@@ -384,9 +390,6 @@
     {"in": ["cases.py"], "text": "frame starter_face = place(origin: [{starter_face}, 0, 0]"},
     {"in": ["cases.py"], "text": "frame starter_seat = place(origin: [0, {starter_y}, {starter_z}]"},
     {"in": ["starting_charging.asm.txt"], "text": "frame starter_seat = place(origin: [0, {starter_y}, {starter_z}]"},
-    {"in": ["water_pump_shaft.part.txt"], "text": "[95.5, {water_shaft / 2}], [111.55, {water_shaft / 2}]"},
-    {"in": ["asm.py"], "text": "'bearing', bore={water_shaft}, outer=22"},
-    {"in": ["asm.py"], "text": "'oil_seal', inner={water_shaft}, outer=17"},
     {"in": ["cases.py"], "text": "DOWEL_D, DOWEL_IN = {case_dowel_d}, {dowel_len / 2}"},
     {"in": ["ring_dowel.part.txt"], "text": "param outer: length = {case_dowel_d} in"},
     {"in": ["barrel.part.txt"], "text": "[-stud_x, -stud_y]], d: {head_dowel_d}, depth: {dowel_len / 2 + 0.3})"},
@@ -582,6 +585,22 @@
     {"in": ["rod.part.txt"], "text": "param bush_wall: length = {small_bush / 2 - gudgeon / 2} in"},
     {"in": ["asm.py"], "text": "'small_end_bush', outer={small_bush})"},
     {"in": ["crank.part.txt"], "text": "param plug_d: length = {plug_d} in"},
-    {"in": ["balance_plug.part.txt"], "text": "param d: length = {plug_d} in"}
+    {"in": ["balance_plug.part.txt"], "text": "param d: length = {plug_d} in"},
+    {"in": ["water_pump_shaft.part.txt"], "text": "[88, {water_end / 2}], [95.5, {water_end / 2}], [95.5, {water_shaft / 2}], [111.55, {water_shaft / 2}], [111.55, {water_shaft / 2 - 0.2}], [112.55, {water_shaft / 2 - 0.2}], [112.55, {water_shaft / 2}], [127.5, {water_shaft / 2}], [127.5, {water_end / 2}], [134.5, {water_end / 2}]", "why": "the bearings' journal, the groove for the circlip, 0.2 deep, and the journal for the two seals"},
+    {"in": ["shaft_circlip.part.txt"], "text": "param shaft: length = {water_shaft} in", "why": "the pump shaft is the only one that uses this circlip"},
+    {"in": ["water_pump_spacer.part.txt"], "text": "circle(d: {water_shaft + 0.1})) + (circle(d: {water_bearing_od - 0.1})", "why": "the inner tube slides on the shaft"},
+    {"in": ["water_pump_seal.part.txt"], "text": "[[119, {water_shaft / 2}], [119, {water_seal_od / 2}], [122, {water_seal_od / 2}], [122, 10], [126.8, 10], [126.8, {water_shaft / 2}]]"},
+    {"in": ["asm.py"], "text": "w.use('water_pump_bearing_' + k, 'bearing', bore={water_shaft}, outer={water_bearing_od}"},
+    {"in": ["asm.py"], "text": "w.use('water_pump_oil_seal', 'oil_seal', inner={water_shaft}, outer={water_oil_seal_od}"},
+    {"in": ["asm.py"], "text": "w.use('water_pump_bore_clip', 'circlip', bore={water_bearing_od})"},
+    {"in": ["crank.part.txt"], "text": "param web_t: length = {web_t} in"},
+    {"in": ["balance_plug.part.txt"], "text": "param long: length = {web_t} in"},
+    {"in": ["water_pump_gear.part.txt"], "text": "turn: 1.473 deg) - circle(d: {water_end})"},
+    {"in": ["water_pump_gear.part.txt"], "text": "hub = circle(r: 6.5) - circle(d: {water_end})"},
+    {"in": ["water_pump_impeller.part.txt"], "text": "shaft_bore = cut(along: [[120, 0, 0], [140, 0, 0]], d: {water_end})"},
+    {"in": ["water_pump.part.txt"], "text": "[[93, 0], [93, {water_bearing_od / 2}], [111.5, {water_bearing_od / 2}], [111.5, 9.5], [113, 9.5], [113, {water_oil_seal_od / 2}], [116, {water_oil_seal_od / 2}]"},
+    {"in": ["water_pump.part.txt"], "text": "[[119, 0], [119, {water_seal_od / 2}], [128, {water_seal_od / 2}], [128, 0]]"},
+    {"in": ["water_pump.part.txt"], "text": "[[94, 0], [94, {water_neck / 2}], [103, {water_neck / 2}]"},
+    {"in": ["left_cover.part.txt"], "text": "pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: {water_neck + 0.05})"}
   ]
 }
