@@ -137,3 +137,14 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** No frame mount, output shaft or port face moves. The recess and the metal round the lower rear mount change shape: about 4 mm is left behind the bolt hole. The lowest fatigue factor there is 3.2, against a target of 1.5, under the chain and shaking loads ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765); calculated on assumed material strengths). Landing loads and swingarm loads are not included.
 
 Reversal: a check with landing and swingarm loads that finds the lower rear mount too weak; a real frame that differs from the scan by more than the 1.1 mm gap; a wet clutch that slips in the engine oil that is chosen; or a decompressor that comes back out above idle speed.
+
+## D-23 Wider feet and a rib on the upper frame mount lugs of the custom engine (2026-12-24)
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #14. Nothing has been built. The figures are in [`model/checks/results-1798080941-3543/`](../model/checks/results-1798080941-3543/) and are calculated on assumed material strengths.
+
+- **Fault.** Each lug met the case along only part of its foot, and the stress was high at the sharp corners there.
+- **Change.** Each lug's foot now passes into the case roof and is wider, to the front on the left half and to the rear on the right half. A rib joins the lug's inner side to the ridge between the barrels. The two corners at each foot have a 4 mm radius. This adds 88 g to the two case halves together.
+- **Result.** At a fatigue factor of 1.5, each lug carries a reversing load of 1.0 kN fore and aft. Vertically, the left lug carries 2.8 kN and the right lug 1.5 kN. The rough estimate of the need is 0.65 to 1.3 kN for each lug fore and aft, from an assumed frame stiffness of 5 to 10 kN/mm. The lugs therefore meet the lower part of that range and not the upper part.
+
+**Interface.** The mount does not move. The bolt holes, their diameters and the outer faces of the lugs are unchanged. The added metal is on the inner side, where the frame has no part.
+
+Reversal: a measured or calculated frame stiffness that puts the load on a lug above 1.0 kN; a barrel or chain tunnel that needs the space of a rib; or a casting supplier who cannot make the ribs.

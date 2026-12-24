@@ -1,0 +1,5 @@
+Thinnest wall of each case half (the 3D Builds command, --check "min_wall >= 2 mm").
+case_left   1.995 mm near (59.3, 51.3, 31.1)
+case_right  2.0 mm near (-58, -43, -86)
+The new right lug first left a 0.6 mm skin near (-78.6, -16.8, 127), beside the room for the lay gear. That room now runs to
+x = -79.6, which removes the skin.
