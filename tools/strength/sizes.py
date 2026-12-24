@@ -13,3 +13,9 @@ SIZE = {k: float(v["value"]) for k, v in json.loads((MODEL / "shared.json").read
 def parameter(part, name):
     text = (MODEL / f"source/{part}.part.txt").read_text()
     return float(re.search(rf"^\s*(?:param|let) {name}(?:: \w+)? = (-?[\d.]+)", text, re.M).group(1))
+
+
+def bore(part, name):
+    """The diameter of a straight hole in a part: a line such as  name = cut(along: ..., d: 17.2)."""
+    text = (MODEL / f"source/{part}.part.txt").read_text()
+    return float(re.search(rf"^\s*{name} = cut\(along: .*, d: ([\d.]+)\)", text, re.M).group(1))

@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "cranktrain")]
 from bearing_loads import value  # noqa: E402
 from fem import EDGES, GAUSS, TRIANGLE, log, slope  # noqa: E402
-from sizes import SIZE, parameter  # noqa: E402
+from sizes import SIZE, bore, parameter  # noqa: E402
 
 MODULUS, POISSON = 72000., .33            # A356-T6
 MID, HALF = 47., 12.                      # main bearing bore: its middle from the centre plane, and half its length
@@ -36,6 +36,7 @@ THREAD, DEPTH = 5.3, 24.                  # radius that takes in a stud thread's
 TRAIN = json.loads((HERE.parents[1] / "cranktrain/inputs.json").read_text())["geometry"]
 FRONT, REAR = (math.radians(value(TRAIN[k], k)) for k in ("front_axis", "rear_axis"))
 MOUNT = {k: (parameter("case_left", k + "_y"), parameter("case_left", k + "_z")) for k in ("pivot", "rear", "top")}
+RADIUS = {k: bore("case_left", k + "_bore")/2 for k in MOUNT}
 DECK = parameter("case_left", "deck")     # crank axis to the barrel's seat
 
 
@@ -179,28 +180,24 @@ class Loads:
 
 
     def mounts(self, size):
-        """A shaft or bolt pushing on one side of its hole. On the pivot each half alone, down or forward, since a swingarm's
-        push does that; on the lower rear mount both halves, each way; on the upper mounts both, shared round the hole."""
-        def hole(name, radius, side):
-            y, z = MOUNT[name]
-            to = self.centre - [0, y, z]
-            near = (np.hypot(to[:, 1], to[:, 2]) < radius + .5) & (side*self.centre[:, 0] > 0)
-            return near & (np.abs(self.normal[:, 0]) < .3*self.area)
+        """A shaft or bolt pushing on the hole of each half alone. The swingarm's push on the pivot is down and forward, and the
+        frame's push on the lower rear mount is up and backward, each on one side of the hole. The push on an upper mount is
+        shared round its hole, so that it serves both ways."""
         out = {}
-        for name, radius, sides, ways in (("pivot", 8.6, ((1,), (-1,)), ("y-", "z-")), ("rear", 5.3, ((1, -1),), ("y+", "y-", "z+", "z-")), ("top", 5.3, ((1, -1),), ("y", "z"))):
-            for group in sides:
+        for name, ways in (("pivot", ("y-", "z-")), ("rear", ("y+", "z+")), ("top", ("y", "z"))):
+            to = self.centre - [0, *MOUNT[name]]
+            hole = (np.hypot(to[:, 1], to[:, 2]) < RADIUS[name] + .5) & (np.abs(self.normal[:, 0]) < .3*self.area)
+            for half, side in (("L", 1), ("R", -1)):
                 for way in ways:
                     v = np.array({"y": [0., 1, 0], "z": [0., 0, 1]}[way[0]]) * (-1 if way.endswith("-") else 1)
-                    total = np.zeros(self.x.shape)
-                    for side in group:
-                        def push(p, v=v, name=name, both=len(way) == 1):
-                            n = (p - [0, *MOUNT[name]])*[0, 1, 1]
-                            n /= np.linalg.norm(n, axis=1)[:, None]
-                            along = n @ v
-                            return (along if both else along.clip(0))[:, None]*n
-                        f = self.surface(hole(name, radius, side), push)
-                        total += f*size/len(group)/(f.sum(0) @ v)
-                    out[name + {(1,): "L", (-1,): "R"}.get(group, "") + way] = self.balanced(total)
+
+                    def push(p, v=v, name=name, both=len(way) == 1):
+                        n = (p - [0, *MOUNT[name]])*[0, 1, 1]
+                        n /= np.linalg.norm(n, axis=1)[:, None]
+                        along = n @ v
+                        return (along if both else along.clip(0))[:, None]*n
+                    f = self.surface(hole & (side*self.centre[:, 0] > 0), push)
+                    out[name + half + way] = self.balanced(f*size/(f.sum(0) @ v))
         return out
 
 

@@ -58,11 +58,10 @@ if __name__ == "__main__":
     step, unit = sys.argv[1:3]
     file = np.load(unit)
     raw = {k: file[k] for k in file.files if not k.endswith("_S")}
-    names = [k[:-2] for k in raw if k.endswith("_u")]
     push = {"pivotLy-": 0., "pivotRy-": 0., "pivotLz-": HEAVY*(RATIO-1), "pivotRz-": (1-HEAVY)*(RATIO-1)}
-    force = {**push, **mounts.reactions({"C": mounts.movements(raw, names), "index": {n: i for i, n in enumerate(names)}}, push, SPRING)}
+    force = {**push, **mounts.reactions(mounts.movements(raw), push, SPRING)}
     whole = raw["X"].astype(float)
-    moved = sum(force.get(n, 0.)*raw[n + "_u"].astype(float) for n in names)*1000/mounts.UNIT      # for 1 kN at the wheel
+    moved = sum(force[n]*raw[n + "_u"].astype(float) for n in force)*1000/mounts.UNIT      # for 1 kN at the wheel
     for finest in (2., 1., .6):
         with tempfile.TemporaryDirectory() as folder:
             mesh(step, finest, folder + "/block.msh")
