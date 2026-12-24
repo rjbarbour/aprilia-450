@@ -288,12 +288,12 @@ part "Crankcase, left half" {
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 1.5)
   front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
-  // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
   rear_studs = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], thread: "M10x1.25", depth: 25)
   // Rear cam chain rises through the deck into the barrel tunnel
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
+  // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
+  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
 
   // Shafts and bearings
   main_bore = cut(along: [[30, 0, 0], [66, 0, 0]], d: 41)
@@ -558,11 +558,11 @@ part "Crankcase, right half" {
   rear_skirt = cut(r_skirt_plan, depth: 71)
   front_studs = hole(front_cut, at: [[44, 40.5], [44, -40.5]], thread: "M10x1.25", depth: 25)
   rear_studs = hole(rear_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
-  // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
   // Front cam chain rises through the deck into the barrel tunnel
   sketch chain_plan on front_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
+  // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
+  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
 
   // why: room for the lay gear's tips next to the front deck wall, carried out to the mouth of the chest so that the gear can go in. The recess used to stop at x = -78, and the wall outside it stood 0.6 mm inside the gear's tips. Reaching past the upper mount lug's outer face, it also leaves no thin skin under the lug
   lay_gear_room = cut(along: [[-chest_w - 1, lay_y, lay_z], [-65.6, lay_y, lay_z]], d: 102)

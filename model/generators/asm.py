@@ -173,6 +173,12 @@ def cylinder(cy):
             seat = FACE + float(_let('head', 'ex_nut_seat' if sy > 0 else 'in_nut_seat'))
             s.use('washer_%d' % i, 'head_washer'); s.fix('washer_%d_on' % i, 'barrel.base', 'washer_%d.seat' % i, off='%s, %s, %g' % (sx, sy, seat))
             s.use('stud_%d' % i, 'stud', nut_at=round(seat + float(_size('head_washer', 'thick')), 3)); s.fix('stud_%d_in' % i, 'barrel.base', 'stud_%d.base' % i, off='%s, %s, 0' % (sx, sy))
+    def small_valve_parts(v, seat, tip, shim, guide, tall):
+        # lengths along the valve, in mm above its face: spring seat, end of the stem, shim thickness, guide's lower end and length
+        s.use(v + '_collets', 'valve_collets', seat=seat); s.fix(v + '_collets_on', v + '_valve.base', v + '_collets.base')
+        s.use(v + '_shim', 'valve_shim', foot=tip, thick=shim); s.fix(v + '_shim_on', v + '_valve.base', v + '_shim.base')
+        s.use(v + '_guide', 'valve_guide', foot=guide, tall=tall); s.fix(v + '_guide_in', 'head.' + v, v + '_guide.base')
+        s.use(v + '_seal', 'stem_seal', top=guide + tall); s.fix(v + '_seal_on', 'head.' + v, v + '_seal.base')
     for v in ('in_a', 'in_b'):
         s.use(v + '_bucket', 'bucket')
         s.a('  joint %s_lift = prismatic(head.%s, %s_bucket.base, same_way: true, free: true, limit: -9..1, at: 0)' % (v, v, v))
@@ -180,14 +186,16 @@ def cylinder(cy):
         s.use(v + '_seat', 'valve_seat'); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
         s.use(v + '_retainer', 'retainer'); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
         s.use(v + '_spring', 'valve_spring'); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
+        small_valve_parts(v, 47, 77.7, 2.7, 28, 28)
     s.use('rocker', 'rocker')
     s.a('  joint rocker_swing = revolute(head.rocker_axis, rocker.pivot, same_way: true, free: true, limit: -14..2 deg, at: %s deg)' % ROCK[cy])
     for v in ('ex_a', 'ex_b'):
         s.use(v + '_seat', 'valve_seat', head_d=25, od=27, bore=21); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
-        s.use(v + '_valve', 'valve', head_d=25, length=77.8)
+        s.use(v + '_valve', 'valve', head_d=25, length=75.7)
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
         s.use(v + '_spring', 'valve_spring', seat=45, wire=3, coil_d=17, coils=3.75, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
+        small_valve_parts(v, 45, 75.7, 2.1, 22, 30)
     s.use('cam', 'camshaft', hand=hand, held='held', proud='proud', ex_base=EX_BASE)
     s.a('  joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: %s deg)' % cam_at)
     for v in ('in_a', 'in_b'): s.a('  close %s_ride = rides(%s_bucket.axle, cam.rim_%s, radius: 3000)' % (v, v, v))
