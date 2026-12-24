@@ -1,0 +1,60 @@
+Crank with four balance plugs, version 1798089238-b311. Lowest fatigue factors near the crankpin grooves, calculated.
+Mesh: second-order tetrahedra, 0.35 mm at the two critical corners (-22, -2.5, 7) and (22, -2.5, 7), 140,659 nodes; 0.5 mm gave 1.58 on the average cycle against 1.57 here.
+Nitrided 32CrMoV13 taken as 1,300 MPa tensile, 780 MPa fatigue strength (assumed); target 1.5 (assumed). The plugs' pull at speed is a load on their holes; their press fit is left out.
+Each case: speed | pressure (1.144 = raised inlet) | x1.2 = strongest single cycles. Places in mm: x along the crank to the left, z towards the crankpin.
+
+
+    3s nodes 140659 tets 93176 volume 308034.2
+   10s unbalance of the meshed part 20024 g mm away from the pin
+   27s factorised 421971
+   42s solved 18
+3000 rpm 1.144|55|8.0 x1.2: rod 40.5 kN, main 25.4 kN, torque up to 447 N m, left over 301 N 7851 N mm; lowest factor 1.30, peak von Mises 659
+    [-21.9, -3.0, 7.1] factor 1.30, up to 741, down to -32, von Mises 659
+    [22.0, -2.3, 7.0] factor 1.31, up to 737, down to -28, von Mises 651
+    [-21.8, 2.2, 7.1] factor 1.39, up to 692, down to -41, von Mises 613
+    [22.0, -7.9, 8.6] factor 1.40, up to 691, down to -18, von Mises 603
+    [21.9, 2.7, 7.1] factor 1.42, up to 679, down to -39, von Mises 590
+    [-21.6, -7.7, 8.8] factor 1.43, up to 678, down to -23, von Mises 589
+    [22.1, 7.6, 8.4] factor 1.77, up to 539, down to -47, von Mises 456
+    [-21.3, 7.1, 8.6] factor 1.92, up to 497, down to -46, von Mises 409
+3000 rpm 1.144|55|8.0 x1: rod 33.4 kN, main 21.1 kN, torque up to 370 N m, left over 248 N 6511 N mm; lowest factor 1.57, peak von Mises 547
+    [-21.9, -3.0, 7.1] factor 1.57, up to 615, down to -25, von Mises 547
+    [22.0, -2.3, 7.0] factor 1.58, up to 612, down to -22, von Mises 541
+    [-21.8, 2.2, 7.1] factor 1.67, up to 575, down to -33, von Mises 509
+    [22.0, -7.9, 8.6] factor 1.69, up to 574, down to -13, von Mises 501
+    [21.9, 2.7, 7.1] factor 1.71, up to 563, down to -32, von Mises 490
+    [-21.6, -7.7, 8.8] factor 1.72, up to 562, down to -18, von Mises 489
+    [22.1, 7.6, 8.4] factor 2.14, up to 447, down to -39, von Mises 378
+    [-21.3, 7.1, 8.6] factor 2.32, up to 413, down to -37, von Mises 340
+9000 rpm 1.144|55|8.0 x1: rod 19.5 kN, main 18.4 kN, torque up to 353 N m, left over 126 N 5553 N mm; lowest factor 1.74, peak von Mises 495
+    [-22.2, -1.1, 6.7] factor 1.74, up to 555, down to -31, von Mises 489
+    [22.0, -3.0, 7.1] factor 1.74, up to 553, down to -29, von Mises 487
+    [-22.0, -6.0, 7.9] factor 1.83, up to 526, down to -35, von Mises 461
+    [22.3, 2.0, 6.7] factor 1.83, up to 530, down to -8, von Mises 464
+    [22.0, -7.9, 8.6] factor 1.84, up to 525, down to -26, von Mises 458
+    [-22.0, 4.2, 7.4] factor 1.93, up to 494, down to -52, von Mises 416
+    [22.1, 7.6, 8.4] factor 2.30, up to 418, down to -24, von Mises 353
+    [-22.4, -10.6, 9.9] factor 2.35, up to 417, down to -19, von Mises 332
+9900 rpm no gas x1: rod 18.4 kN, main 2.8 kN, torque up to 100 N m, left over 34 N 3649 N mm; lowest factor 7.06, peak von Mises 135
+    [-22.9, 0.3, 5.7] factor 7.06, up to 154, down to 2, von Mises 134
+    [10.9, -14.1, 35.1] factor 7.09, up to 144, down to -6, von Mises 126
+    [22.9, 0.9, 5.7] factor 7.13, up to 153, down to 2, von Mises 131
+    [-22.9, 5.7, 6.6] factor 7.35, up to 148, down to 7, von Mises 126
+    [22.9, -4.3, 6.2] factor 7.56, up to 144, down to 1, von Mises 126
+    [-22.9, -5.3, 6.6] factor 7.60, up to 142, down to 2, von Mises 125
+    [22.7, 8.1, 8.0] factor 7.60, up to 137, down to 1, von Mises 117
+    [22.9, -9.7, 8.4] factor 7.99, up to 137, down to 1, von Mises 121
+
+The crank of version 1798088480-efc2, without plugs, 0.5 mm at the same corners
+   15s factorised 288456
+3000 rpm 1.144|55|8.0 x1: rod 33.4 kN, main 20.8 kN, torque up to 370 N m, left over 108 N 3021 N mm; lowest factor 1.59, peak von Mises 532
+    [-21.8, -2.8, 7.2] factor 1.59, up to 606, down to -35, von Mises 530
+    [21.7, -3.0, 7.3] factor 1.61, up to 599, down to -31, von Mises 530
+    [22.0, 2.5, 7.0] factor 1.68, up to 570, down to -40, von Mises 496
+    [21.7, -8.1, 9.0] factor 1.70, up to 568, down to -22, von Mises 471
+    [-21.6, 2.8, 7.3] factor 1.75, up to 547, down to -43, von Mises 475
+    [-21.8, -7.7, 8.7] factor 1.79, up to 538, down to -24, von Mises 472
+    [-22.6, 7.7, 7.9] factor 2.29, up to 418, down to -31, von Mises 352
+    [21.4, 7.3, 8.7] factor 2.41, up to 393, down to -50, von Mises 326
+
+The same loads on a mesh of 1.3 mm along the whole of both grooves gave 1.40 with plugs and 1.42 without, so that mesh was too coarse to judge.

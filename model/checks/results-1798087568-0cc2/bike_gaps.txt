@@ -1,0 +1,57 @@
+Gaps from the oil cooler and its fittings to the rest of the bike, mm. Measured in the bike mock-up with the engine of this version.
+The hose from the pump and its union are measured as corrected afterwards: the union is 6 mm longer, so that the two hoses no longer touch.
+The mock-up's exhaust pipe, tank hoses and coolant hoses are guessed routes. The frame is the frame scan. The fork is at the height it is drawn; the last block has the wheel 206 mm higher, which is its nearest to the cooler.
+
+cooler
+   services.oil_hoses              16.5
+   services.exhaust_front          39.7
+   front_end.tyre                  85.6
+   services.coolant_hot           135.2
+   services.coolant_cold          194.9
+cooler_guard
+   services.oil_hoses              20.6
+   services.exhaust_front          35.6
+   front_end.tyre                  78.8
+   services.coolant_hot           142.9
+   services.radiator_right        198.4
+cooler_shield
+   services.exhaust_front          14.9
+   services.oil_hoses              31.5
+   services.coolant_hot           102.9
+   front_end.tyre                 142.0
+   services.coolant_cold          163.7
+cooler_bracket
+   services.oil_hoses               1.3
+   services.exhaust_front          56.2
+   front_end.tyre                 143.8
+   services.coolant_hot           145.0
+   services.coolant_cold          152.5
+cooler_hose_in
+   services.oil_hoses               8.5
+   services.exhaust_front          24.8
+   services.coolant_hot           129.1
+   front_end.tyre                 178.7
+   services.coolant_cold          181.3
+cooler_hose_out
+   services.oil_hoses              12.5
+   services.exhaust_front          71.6
+   services.coolant_cold          190.8
+   services.coolant_hot           192.5
+   chassis.castings               195.5
+cooler_elbow_in
+   services.exhaust_front          27.8
+   services.oil_hoses              49.7
+   services.coolant_hot           119.0
+   front_end.tyre                 165.3
+   services.coolant_cold          178.7
+cooler_elbow_out
+   services.exhaust_front          54.0
+   services.oil_hoses              80.6
+   front_end.tyre                 188.9
+   services.radiator_right        194.7
+   services.coolant_hot           195.2
+
+Front wheel raised 206 mm along the forks
+   guard to tyre                   25.5
+   shield to tyre                  42.3
+   lower front nut to tyre         75.9

@@ -16,11 +16,11 @@
     "oil_feed": {"from": "model/source/crank_train.asm.txt", "match": "use main_shell_left = .*feed_turn: (-?[\\d.]+) deg", "note": "Main bearing feed hole, degrees from the rearward axis, up positive"}
   },
   "masses": {
-    "piston_group": {"value": 283.84, "status": "measured in the model", "note": "Piston 211.5, pin 51.2, rings 20.2, clips 0.94"},
-    "rod_parts": {"value": [["rod half", 195.54, 53.488, 288.43], ["cap", 71.96, -16.395, 27.92], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model, titanium rod and cap; shell inertia calculated as a thin ring", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
-    "crank_mass": {"value": 2829.0, "status": "measured in the model"},
-    "crank_unbalance": {"value": 14204, "unit": "g mm", "status": "calculated: 14,182 measured in the model at version 1798071962-5505, with 22 added for the key slot cut on the crankpin's side", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
-    "crank_inertia": {"value": 2800, "status": "measured in the model, about the crank's axis"},
+    "piston_group": {"value": 296.64, "status": "measured in the model at version 1798089238-b311", "note": "Piston 224.3, pin 51.2, rings 20.2, clips 0.94"},
+    "rod_parts": {"value": [["rod half", 192.7, 52.299, 281.7], ["cap", 73.1, -16.354, 28.25], ["small-end bush", 9.1, 104, 0.74], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model at version 1798089238-b311, titanium rod and cap; inertia of the shell and the bush calculated as thin rings", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
+    "crank_mass": {"value": 2964, "status": "measured in the model at version 1798089238-b311", "note": "Steel 2,718, four tungsten alloy balance plugs 246"},
+    "crank_unbalance": {"value": 20096, "unit": "g mm", "status": "measured in the model at version 1798089238-b311, with the balance plugs", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
+    "crank_inertia": {"value": 3098, "status": "measured in the model at version 1798089238-b311, about the crank's axis, with the balance plugs"},
     "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced"}
   },
   "original_masses": {
@@ -54,6 +54,8 @@
     "face_width": {"from": "model/source/primary_pinion.part.txt", "match": "gear_body = extrude\\(plan, ([\\d.]+)\\)"},
     "damping": {"value": [0.01, 0.02, 0.04], "status": "assumed: share of critical damping. Not measured on any engine of this kind"},
     "ranges": {"value": {"left shaft 30% softer": {"left": 0.7}, "left shaft 30% stiffer": {"left": 1.3}, "gear contact 0.3 as stiff": {"mesh": 0.3}, "clutch basket twice as heavy": {"basket": 2.0}}, "status": "assumed range of the uncertain inputs"},
+    "rotor_lighter": {"value": [150, 300, 500], "unit": "kg mm2", "status": "assumed: rotors to compare. No alternator is chosen"},
+    "nut_tighter": {"value": 120, "unit": "N m", "status": "assumed: a tighter nut to compare, if the alternator's maker allows it"},
     "stress_factor": {"value": 2.0, "status": "assumed, for the keyway and the edge of the rotor's grip"},
     "shear_fatigue": {"value": 300, "unit": "MPa", "status": "assumed: 0.58 of half the 1,300 MPa tensile strength in crank.part.txt, taken down by a fifth for surface and size"}
   },

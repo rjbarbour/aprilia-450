@@ -9,3 +9,12 @@ low-friction oil          0.106      0.094          191          174            
 high-friction oil         0.152      0.132          274          249            216
 Needed: 122 N m to carry the engine, 180 with the margin asked for
 
+Release: blade stops 1.20 mm short of the flat's place at rest on new plates
+  new plates   shaft turns 23.1 to 38.5 degrees for 1.5 mm of lift, cable moves 11.8 mm, most cable pull 378 N, 86 N at the lever
+  worn plates  shaft turns 5.2 to 29.2 degrees for 1.5 mm of lift, cable moves 18.3 mm, most cable pull 246 N, 56 N at the lever
+  line contact between blade and flat: 1506 MPa (both hardened; limit not sourced)
+  bending stress in the shaft at the notch: 308 MPa. Supports 19.5 mm below and 18.5 mm above the blade; the bush carries 1164 N
+
+Plate gap when released, if shared evenly: 0.094 mm a face
+  drag at a 1,900 rpm idle with the gaps full of oil at 90 C: up to 2.3 N m
+  drag at a 1,900 rpm idle with the gaps full of oil at 20 C: up to 41.0 N m
