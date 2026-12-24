@@ -25,24 +25,22 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Part | Low, g | Middle, g | High, g |
 |---|---|---|---|
 | Cover and clutch spring screws, about 32 | 180 | 240 | 360 |
-| Gaskets, O-rings and lip seals | 60 | 100 | 160 |
-| Valve guides, less the metal they replace; the seats are now drawn | 20 | 40 | 70 |
+| Gaskets, O-rings and lip seals, less the stem seals and spigot rings now drawn | 40 | 80 | 140 |
 | Clutch release mechanism, springs and hub nut | 200 | 300 | 450 |
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
 | Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
-| Crank nut on the right, keys, cam sprocket screws | 60 | 90 | 140 |
 | Oil cooler with its bracket and guard, without hoses | 400 | 600 | 900 |
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Water pump impeller and seals | 40 | 60 | 90 |
 | Sensors, switches and leads | 80 | 130 | 200 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **1,150** | **2,040** | **3,400** |
+| **Sum** | **1,050** | **1,890** | **3,170** |
 
 | Account | kg | Against the claim |
 |---|---|---|
 | As drawn | 37.2 | +4.8 kg, +15% |
-| And with the parts not drawn | 39.3 (38.4 to 40.6) | +6.9 kg (+6.0 to +8.2), +21% |
-| The same, less parts the claim may leave out | 38.2 | +5.8 kg |
+| And with the parts not drawn | 39.1 (38.3 to 40.4) | +6.7 kg (+5.9 to +8.0), +21% |
+| The same, less parts the claim may leave out | 38.0 | +5.6 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
