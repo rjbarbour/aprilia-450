@@ -1,0 +1,19 @@
+partdown 2
+part "Valve seat" {
+  material "Sintered valve seat steel" (density: 0.0074 g/mm3)
+  color "#8a7f70"
+  bought
+  designation "Valve seat ring, {od} x {bore} x {tall}, 45 degree seat"
+  param head_d: length = 29.5 in 22..34 "Head diameter of its valve"
+  param od: length = 31 in 24..36 "Outside diameter"
+  param bore: length = 25 in 18..30 "Bore, the same as the port's throat"
+  param top: length = 6 in 4..8 "Upper end above the valve's face"
+  let foot = 0.5
+  let tall = top - foot
+  // why: a ring 3 mm wide at the throat is the widest that leaves 2 mm of the head between any two valve pockets (calculated)
+  // rough: the press fit is not drawn and has not been chosen; 0.06 to 0.10 mm on the diameter is usual (recalled). The seat stands 0.03 mm clear of the valve so that the two do not overlap in the model
+  let cone = head_d / 2 + 0.63
+  sketch half on xz { profile = polygon([[od / 2, foot], [od / 2, top], [bore / 2, top], [bore / 2, cone - bore / 2], [cone - foot, foot]]) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

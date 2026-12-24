@@ -145,6 +145,7 @@ def cylinder(cy):
     s.use('oil_ring', 'oil_ring'); s.fix('oil_ring_in', 'barrel.oil_ring_seat', 'oil_ring.base')
     s.use('oil_jet', 'oil_jet'); s.fix('oil_jet_in', 'head.oil_jet_seat', 'oil_jet.seat')
     s.use('oil_plug', 'oil_plug_flush', d=6); s.fix('oil_plug_in', 'head.oil_plug_seat', 'oil_plug.seat'); s.a('  fit oil_plug_thread = threaded(oil_plug, head, pitch: 1)')
+    for k in 'ab': s.use('bridge_plug_' + k, 'oil_plug_flush', d=6); s.fix('bridge_plug_%s_in' % k, 'head.bridge_plug_' + k, 'bridge_plug_%s.seat' % k); s.a('  fit bridge_plug_%s_thread = threaded(bridge_plug_%s, head, pitch: 1)' % (k, k))
     i = 0
     for sx in (44, -44):
         for sy in (40.5, -40.5):
@@ -157,11 +158,13 @@ def cylinder(cy):
         s.use(v + '_bucket', 'bucket')
         s.a('  joint %s_lift = prismatic(head.%s, %s_bucket.base, same_way: true, free: true, limit: -9..1, at: 0)' % (v, v, v))
         s.use(v + '_valve', 'valve'); s.fix(v + '_valve_in', v + '_bucket.base', v + '_valve.base')
+        s.use(v + '_seat', 'valve_seat'); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
         s.use(v + '_retainer', 'retainer'); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
         s.use(v + '_spring', 'valve_spring'); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
     s.use('rocker', 'rocker')
     s.a('  joint rocker_swing = revolute(head.rocker_axis, rocker.pivot, same_way: true, free: true, limit: -14..2 deg, at: %s deg)' % ROCK[cy])
     for v in ('ex_a', 'ex_b'):
+        s.use(v + '_seat', 'valve_seat', head_d=25, od=27, bore=21); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
         s.use(v + '_valve', 'valve', head_d=25, length=77.8)
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')

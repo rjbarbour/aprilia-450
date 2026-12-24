@@ -32,7 +32,7 @@ part "Cylinder head" {
   // Inlet runner to the measured throttle-body face, and exhaust stub to the measured pipe face
   inlet_runner = tube(along: [[0, -50, 36.4], [0, -92, 64.75]], d: inlet_d + 10)
   exhaust_stub = tube(along: [[7.6, 47.6, 17.35], [15.5, 61.3, 19.75]], d: exhaust_d + 12)
-  coolant_out = tube(along: [[-52, 0, 39.5], [-76, 0, 39.5]], d: 16)
+  coolant_out = tube(along: [[-52, -21, 39.5], [-76, -21, 39.5]], d: 16)
 
   // why: a boss outside the wall carries the drain from the cam box's low corner to the chain tunnel. The corner has a small sump, so that the drain passes clear of the head nut beside it
   drain_boss = tube(along: [[55, 53.4, 48.5], [71.5, -22.193, -0.049]], d: 13)
@@ -67,16 +67,20 @@ part "Cylinder head" {
   sketch chamber_high on xy(roof_h) { roof = rect(50, 16, corner: 7) }
   chamber = cut(loft: [chamber_low, chamber_high])
 
-  // Valve head recesses and throats
-  in_seat_a = cut(along: [[in_x, in_y + 9 * su, seat_z - 9 * cu], [in_x, in_y - 2.7 * su, seat_z + 2.7 * cu]], d: in_valve + 0.7)
-  in_seat_b = cut(along: [[-in_x, in_y + 9 * su, seat_z - 9 * cu], [-in_x, in_y - 2.7 * su, seat_z + 2.7 * cu]], d: in_valve + 0.7)
-  ex_seat_a = cut(along: [[ex_x, ex_y - 9 * su, seat_z - 9 * cu], [ex_x, ex_y + 2.7 * su, seat_z + 2.7 * cu]], d: ex_valve + 0.7)
-  ex_seat_b = cut(along: [[-ex_x, ex_y - 9 * su, seat_z - 9 * cu], [-ex_x, ex_y + 2.7 * su, seat_z + 2.7 * cu]], d: ex_valve + 0.7)
+  // Pockets for the pressed-in valve seats, bored from the chamber along each valve
+  // why: the valves had nothing to seat on. With seats 3 mm wide at the throat, 2 mm of metal is left between any two pockets (calculated from the centres). Wider seats would leave less
+  let in_seat_d = 31
+  let ex_seat_d = 27
+  let seat_top = 6
+  in_seat_a = cut(along: [[in_x, in_y + 9 * su, seat_z - 9 * cu], [in_x, in_y - seat_top * su, seat_z + seat_top * cu]], d: in_seat_d)
+  in_seat_b = cut(along: [[-in_x, in_y + 9 * su, seat_z - 9 * cu], [-in_x, in_y - seat_top * su, seat_z + seat_top * cu]], d: in_seat_d)
+  ex_seat_a = cut(along: [[ex_x, ex_y - 9 * su, seat_z - 9 * cu], [ex_x, ex_y + seat_top * su, seat_z + seat_top * cu]], d: ex_seat_d)
+  ex_seat_b = cut(along: [[-ex_x, ex_y - 9 * su, seat_z - 9 * cu], [-ex_x, ex_y + seat_top * su, seat_z + seat_top * cu]], d: ex_seat_d)
 
   // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
   // why: the wall between the two branches used to start as a sharp edge. Its nose now has a 1.5 mm radius, and so have the two ridges it leaves along the roof and floor as far as the fork, where the fork's first outline is rounded to match. A rounded nose is meant to split the inlet flow, and join the exhaust flow, with less disturbance than a knife edge (not tested). The radius is assumed
-  // rough: the valve guides and seat inserts are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
+  // rough: the valve guides are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
   // These lines are written by gen/ports.py. Change the choices there, not the numbers here
   frame in_a_at0 = place(origin: [16.50, -15.78, 6.36], z: [0.0000, -0.2756, 0.9613], x: [1.0000, -0.0000, -0.0000])
   sketch in_a_ring0 on in_a_at0 { ring = circle(d: 25) }
@@ -198,17 +202,47 @@ part "Cylinder head" {
   frame floor = place(origin: [0, 0, in_nut_seat], z: [0, 0, 1], x: [1, 0, 0])
   studs = hole(floor, at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]], d: 10.5)
 
-  // Water: kidneys rise from the barrel's open deck at each side, joined over the exhaust ports by a cored gallery, out through the spigot
-  // rough: cores are simplified; the gallery does not pass round the inlet side
-  sketch kidney_plan on xy(36) {
-    kidneys = (circle(r: 48) - circle(r: 43)) & (polygon([[0, 0], [70, -40], [70, 40]]) + polygon([[0, 0], [-70, -40], [-70, 40]]))
+  // Coolant. It enters from the barrel's open jacket on the +x side only, through holes in the gasket that measure it, crosses to the -x side over the exhaust ports, and leaves at the valley end of the -x side, which is the highest point of the jacket when the engine stands in the frame
+  // why: coolant used to touch only two side passages and a low ring over the exhaust ports. None passed over the chamber, round the plug or between the exhaust valves, and the outlet stood on the same side as one of the two passages from the barrel, so most of the flow missed the exhaust ports
+  // rough: the cores have square edges and no draft; the prints that hold them, and the holes for clearing the sand, are not drawn except the two slots in the gasket face
+  let core_top = 41
+  let slot_in = 43
+  let slot_out = 48
+  // Slots in the gasket face, over the barrel's jacket
+  sketch slot_plan on xy(12) {
+    slots = (circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -40], [70, 47]]) + polygon([[0, 0], [-70, -40], [-70, 47]]))
   }
-  kidneys = cut(kidney_plan, depth: 36)
-  sketch gallery_plan on xy(43) {
-    gallery = (circle(r: 48) - circle(r: 43)) - polygon([[0, 0], [-60, -86], [60, -86]])
+  slots = cut(slot_plan, depth: 12)
+  // Side chambers. The +x one is low at its valley end, so that no air stays there
+  sketch side_low_plan on xy(20) { low = polygon([[49.5, -26], [38.5, -27.5], [38.5, -12], [32, 0], [32, 4], [49.5, 4]], corner: [3, 3, 2, 3, 0, 0]) }
+  side_low = cut(side_low_plan, depth: 10)
+  sketch side_a_plan on xy(core_top) { side = polygon([[49.5, -6], [35.3, -6], [32, 0], [33.5, 8], [34.5, 17], [31.5, 28], [49.5, 28]], corner: [3, 1, 2, 3, 3, 3, 3]) }
+  side_a = cut(side_a_plan, depth: core_top - 10)
+  sketch side_b_plan on xy(core_top) { side = polygon([[-52.5, -27.5], [-38.5, -27.5], [-38.5, -12], [-32, 0], [-33.5, 8], [-34.5, 17], [-31.5, 28], [-52.5, 28]], corner: [3, 3, 2, 3, 3, 3, 3, 3]) }
+  side_b = cut(side_b_plan, depth: core_top - 10)
+  // Over the exhaust ports, round the plug's boss and the exhaust valves' guides. The narrow place on the centre line makes the coolant take the drilled way between the exhaust valves as well
+  sketch deck_plan on xy(core_top) {
+    deck = polygon([[-40, -6], [40, -6], [40, 28], [18, 34], [4, 30], [-4, 30], [-18, 34], [-40, 28]], corner: [0, 0, 0, 3, 3, 3, 3, 0]) - circle(r: 14.3) - circle(r: 7, center: [ex_x, 24.3]) - circle(r: 7, center: [-ex_x, 24.3])
   }
-  gallery = cut(gallery_plan, depth: 7)
-  coolant_bore = cut(along: [[-45, 0, 39.5], [-77, 0, 39.5]], d: 11)
+  deck = cut(deck_plan, depth: core_top - 31.5)
+  // Down beside the plug, between the inlet and exhaust ports
+  sketch saddle_plan on xy(core_top) { saddles = polygon([[17.5, -3.5], [38, -5], [38, 9], [18.5, 7.5]], corner: 2) + polygon([[-17.5, -3.5], [-38, -5], [-38, 9], [-18.5, 7.5]], corner: 2) }
+  saddles = cut(saddle_plan, depth: core_top - 21)
+  plug_side_a = cut(along: [[36, 3, 25.5], [14, 1.5, 20.5]], d: 7)
+  plug_side_b = cut(along: [[-36, 3, 25.5], [-14, 1.5, 20.5]], d: 7)
+  // Two drillings meet between the exhaust valves: one down from the cam box floor through the deck, one in from the outer wall through the -x chamber. A plug closes the outer end of each
+  bridge_down = cut(along: [[0.000, 11.000, 18.000], [0.000, 37.691, 48.250]], d: 5)
+  bridge_out = cut(along: [[0.000, 11.000, 18.000], [-59.288, -23.585, 25.411]], d: 4)
+  frame bridge_plug_a = place(origin: [0.000, 35.044, 45.250], z: [0.000, 0.662, 0.750], x: [1, 0, 0])
+  frame bridge_plug_b = place(origin: [-57.571, -22.583, 25.196], z: [-0.859, -0.501, 0.107], x: [0.504, -0.864, 0.000])
+  bridge_tap_a = hole(bridge_plug_a, at: [0, 0], thread: "M6x1", depth: 8, thread_depth: 7.5)
+  bridge_tap_b = hole(bridge_plug_b, at: [0, 0], thread: "M6x1", depth: 8, thread_depth: 7.5)
+  // Over the exhaust side of the barrel's jacket the gasket is open, so that the barrel's coolant wets the head's face under the ports. The groove is shallow because the port floor is close above it
+  sketch groove_plan on xy(1.5) { groove = (circle(r: slot_out) - circle(r: slot_in)) & polygon([[0, 0], [54.69, 70], [-54.69, 70]]) }
+  groove = cut(groove_plan, depth: 1.5)
+  // The way out, at the highest place, and a vent from the top of the barrel's jacket at its valley side
+  coolant_bore = cut(along: [[-45, -21, 39.5], [-77, -21, 39.5]], d: 11)
+  barrel_vent = cut(along: [[-18.5, -41.6, 0], [-40, -22, 14]], d: 3)
 
   // why: the camshaft bearings, the lobes and the rocker pad had no oil. Filtered oil comes up through the barrel to a jet at the foot of a slanted drilling, which measures it. A gallery across the head takes it to a drilling into each camshaft bearing, and to three small holes in the cam box floor that spray up at the lobes. The camshaft carries the lobe's oil on to the rocker pad and the buckets
   // rough: the jet is sized by a simple flow sum, not tested: about 1.1 l/min to each head with hot oil at 400 kPa (calculated, tools/budgets). The oil that leaves the camshaft bearings is taken as the rocker pivot's supply; it has no drilling of its own
