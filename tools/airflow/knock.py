@@ -96,10 +96,11 @@ def steady_loss(job):
 
 
 def latest(need, torque, centres, fuel):
-    """Earliest burn centre at which the fuel is good enough, and the share of the best torque left there."""
-    if need[0] <= fuel: return centres[0], 1.0
-    if need[-1] > fuel: return None, torque[-1] / torque[0]
-    c = float(np.interp(-fuel, -need, centres)); return c, float(np.interp(c, centres, torque) / torque[0])
+    """Burn centre that gives the most torque without knock on this fuel, and the share of the best torque left there."""
+    if need[-1] > fuel: return None, torque[-1] / torque.max()
+    knock = centres[0] if need[0] <= fuel else float(np.interp(-fuel, -need, centres))
+    c = max(knock, centres[int(torque.argmax())])
+    return c, float(np.interp(c, centres, torque) / torque.max())
 
 
 def engines(workers):
@@ -135,7 +136,7 @@ def report():
     add(f"\nThe differences run from {err.min():+.1f} to {err.max():+.1f}. The method asks for too much octane in {int((err > 0).sum())} of {len(err)} cases, so it is more likely to report knock where there is none than to miss it. The test engine ran at 600 and 900 rpm. Nothing here checks the method above that speed.\n")
     label = af.title
     for h, title in ((0.0, "Air at 25 °C"), (float(S["hotter"]), f"Air at {25 + S['hotter']} °C")):
-        add(f"## {title}, full throttle\n\nThe octane column is the middle of {S['sets']} sets of inputs with half the fuel burned at 8° after top dead centre, and the range in brackets covers all of them. The other columns give the burn centre at which the fuel is just good enough, and the torque lost by burning that late.\n")
+        add(f"## {title}, full throttle\n\nThe octane column is the middle of {S['sets']} sets of inputs with half the fuel burned at 8° after top dead centre, and the range in brackets covers all of them. The other columns give the burn centre that makes the most torque without knock on each fuel, and the torque lost against the best of the burn centres tried.\n")
         add("| Engine | rpm | Octane needed at 8° | " + " | ".join(f"Margin on {f}" for f in S["fuels"]) + " | " + " | ".join(f"{f} RON: burn centre, torque lost" for f in S["fuels"]) + " |\n|---|---|---|" + "---|" * (2 * len(S["fuels"])))
         for r in R:
             if r["load"] != "full throttle" or float(r["hotter_K"]) != h: continue

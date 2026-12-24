@@ -99,7 +99,7 @@ python3 tools/airflow/knock.py             # rewrites knock.md from knock.csv, i
 | Modified, 12:1 | 2,000 to 5,000 rpm. It needs 114, 104, 100 and 96 octane at 2,000, 3,000, 4,000 and 5,000 rpm with the earliest burn tried | Later ignition, so that half the fuel has burned at about 21°, 14°, 11° and 9° after top dead centre at those speeds instead of 8° |
 | Custom as drawn, 11.3:1 | 2,000 to 4,000 rpm. It needs 110, 100 and 96 | The same, with half the fuel burned at about 18°, 12° and 9° |
 
-These are proposals for issue #197. They cost about 1% of the torque at those speeds (calculated), so neither a lower compression ratio nor a torque limit is proposed. With 98 RON the burn can be about 2° earlier. At a steady 70 mph both engines have a margin of 24 octane numbers or more.
+These are proposals for issue #197. They cost up to about 2% of the torque at 2,000 rpm and 1% or less above it (calculated), so neither a lower compression ratio nor a torque limit is proposed. With 98 RON the burn can be about 2° earlier. At a steady 70 mph both engines have a margin of 24 octane numbers or more.
 
 **Uncertainty.**
 
