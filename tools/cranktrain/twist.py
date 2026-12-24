@@ -104,7 +104,9 @@ def torque(level, rpm):
 
 
 def response(J, K, level, rpm, damping):
-    """Greatest torque in N m between rotor and crank, and at the pinion, over one cycle at a steady speed."""
+    """Greatest torque in N m between rotor and crank, and at the pinion, over one cycle at a steady speed.
+
+    The rotor's torque only speeds it up and slows it down. The pinion also carries the mean torque to the gearbox."""
     F = torque(level, rpm)
     share = 0.5 + G["rod_offset"] / (2 * (T["web_in"] + T["web_t"] / 2))
     drive = np.zeros((6, F.shape[1]), complex)
@@ -117,7 +119,9 @@ def response(J, K, level, rpm, damping):
     for i in range(1, 6):
         speed_up += np.outer(V[:, i], -w ** 2 * q[i] / (wn[i] ** 2 - w ** 2 + 2j * damping * wn[i] * w))
     peak = lambda x: float(np.abs(np.fft.irfft(x, bl.N)).max())
-    return peak(J[0] * speed_up[0]), peak(J[5] * speed_up[5])
+    through_gears = J[5] * speed_up[5]
+    through_gears[0] = F[:, 0].sum()
+    return peak(J[0] * speed_up[0]), peak(through_gears)
 
 
 def sweep(level, damping, **change):
@@ -168,7 +172,7 @@ def main():
           [[f"{n / 2:g}", f"{hz[0] * 60 / (n / 2):,.0f}"] for n in range(30, 8, -1) if 5000 <= hz[0] * 120 / n <= 1.1 * LIMIT])
 
     out.extend(["## Torque between the rotor and the crank", "",
-                f"Highest over 2,000 to {LIMIT:,.0f} rpm at full throttle, average cycle. The untuned engine and the raised inlet pressure are the two cases in `tools/cylinder`.", ""])
+                f"Highest over 2,000 to {LIMIT:,.0f} rpm at full throttle, average cycle. The untuned engine and the raised inlet pressure are the two cases in `tools/cylinder`. The torque at the pinion includes the mean torque that goes to the gearbox, before friction is taken off. The rotor's torque leaves out the small mean load of the alternator.", ""])
     rows, worst = [], {}
     for level, name in zip(LEVELS, ("untuned", "raised inlet")):
         for z in (low, middle, high):

@@ -31,16 +31,16 @@ The lowest is 1,035 Hz, in which the rotor twists against the crank. The next is
 
 ## Torque between the rotor and the crank
 
-Highest over 2,000 to 9,000 rpm at full throttle, average cycle. The untuned engine and the raised inlet pressure are the two cases in `tools/cylinder`.
+Highest over 2,000 to 9,000 rpm at full throttle, average cycle. The untuned engine and the raised inlet pressure are the two cases in `tools/cylinder`. The torque at the pinion includes the mean torque that goes to the gearbox, before friction is taken off. The rotor's torque leaves out the small mean load of the alternator.
 
 | Engine | Damping | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| untuned | 1% | 201 at 8,250 rpm | 42 at 8,350 rpm |
-| untuned | 2% | 155 at 8,250 rpm | 33 at 8,400 rpm |
-| untuned | 4% | 132 at 8,150 rpm | 27 at 8,450 rpm |
-| raised inlet | 1% | 259 at 8,250 rpm | 55 at 8,350 rpm |
-| raised inlet | 2% | 199 at 8,250 rpm | 43 at 8,400 rpm |
-| raised inlet | 4% | 170 at 8,300 rpm | 36 at 8,450 rpm |
+| untuned | 1% | 201 at 8,250 rpm | 81 at 8,350 rpm |
+| untuned | 2% | 155 at 8,250 rpm | 71 at 8,400 rpm |
+| untuned | 4% | 132 at 8,150 rpm | 66 at 8,450 rpm |
+| raised inlet | 1% | 259 at 8,250 rpm | 106 at 8,350 rpm |
+| raised inlet | 2% | 199 at 8,250 rpm | 93 at 8,400 rpm |
+| raised inlet | 4% | 170 at 8,300 rpm | 86 at 8,450 rpm |
 
 With a rigid shaft and the raised inlet the rotor's torque would be at most 113 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
 
@@ -55,11 +55,11 @@ Raised inlet, 2% damping. The design basis asks for up to half as much inertia a
 
 | Change | Lowest frequency, Hz | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| As drawn | 1,035 | 199 at 8,250 rpm | 43 |
-| 250 g ring on the rotor at 55 mm radius | 951 | 291 at 8,800 rpm | 42 |
-| Half as much again, all on the rotor | 847 | 389 at 7,850 rpm | 49 |
-| Half as much again, all on the crank webs | 969 | 170 at 8,950 rpm | 28 |
-| Half as much again, all on the clutch side | 763 | 137 at 7,700 rpm | 209 |
+| As drawn | 1,035 | 199 at 8,250 rpm | 93 |
+| 250 g ring on the rotor at 55 mm radius | 951 | 291 at 8,800 rpm | 92 |
+| Half as much again, all on the rotor | 847 | 389 at 7,850 rpm | 99 |
+| Half as much again, all on the crank webs | 969 | 170 at 8,950 rpm | 78 |
+| Half as much again, all on the clutch side | 763 | 137 at 7,700 rpm | 258 |
 
 ## How far the answer moves with the uncertain inputs
 
@@ -67,10 +67,10 @@ Raised inlet, 2% damping.
 
 | Input changed | Lowest frequency, Hz | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| Left shaft 30% softer | 895 | 251 at 8,250 rpm | 51 |
-| Left shaft 30% stiffer | 1,140 | 182 at 9,000 rpm | 36 |
-| Gear contact 0.3 as stiff | 995 | 189 at 7,950 rpm | 53 |
-| Clutch basket twice as heavy | 969 | 188 at 8,900 rpm | 80 |
+| Left shaft 30% softer | 895 | 251 at 8,250 rpm | 100 |
+| Left shaft 30% stiffer | 1,140 | 182 at 9,000 rpm | 87 |
+| Gear contact 0.3 as stiff | 995 | 189 at 7,950 rpm | 104 |
+| Clutch basket twice as heavy | 969 | 188 at 8,900 rpm | 130 |
 
 ## Limits
 
