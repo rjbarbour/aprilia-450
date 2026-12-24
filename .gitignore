@@ -11,6 +11,9 @@ tools/cranktrain/load-histories.npz
 
 *.egg-info/
 
+# Built by tools/viewer/build.sh
+tools/viewer/out/
+
 # Working files of the model scripts
 model/scratch/
 model/source/*.mesh.txt

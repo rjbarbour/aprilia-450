@@ -133,9 +133,9 @@ The life of the four as a set is the time at which the chance that at least one 
 
 ## Gearbox bearings, hardest pull
 
-First gear on 15/48, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 5.5 kN, which takes 32 N m at the crank. The sprocket's position is a placeholder in the model, and the load on the bearing beside it depends on that position.
+First gear on 15/44, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 6.0 kN, which takes 35 N m at the crank. On 15/48 it would pull 5.5 kN at 32 N m. The sprocket's position is a placeholder in the model, and the load on the bearing beside it depends on that position.
 
 | Bearing | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
 |---|---|---|---|---|
-| Output shaft, sprocket side | 10.0 | 15.1 | 7.8 | 0.78 and 0.52 |
-| Input shaft, clutch side | 2.6 | 3.8 | 7.8 | 3.05 and 2.03 |
+| Output shaft, sprocket side | 11.0 | 16.4 | 7.8 | 0.71 and 0.47 |
+| Input shaft, clutch side | 2.8 | 4.2 | 7.8 | 2.80 and 1.86 |
