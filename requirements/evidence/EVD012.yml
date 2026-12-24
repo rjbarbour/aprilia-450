@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 42 N m 1.75 left, 1.69 right
+- keyword: 1.70 and 1.72 on the 42 N m curve
   path: model/README.md
   type: file
-result: against
-reviewed: k9yrCLvIlQEopxsb1kLFEjkTy9EqHhrZ1zDIBm9GMI4=
+result: partial
+reviewed: cM480i8VjaU02_w2BXsJG23KgiRSnMna-b22bUVeXGI=
 source: model/README.md
 status: calculated
 text: |
-  The second bearing wall, with reshaped notches, cuts the largest bearing tilt from 45 to 5.1 µm, and most of the wall passes the fatigue target. The wall is now 8 mm thick (decision D-44). With the main shells pressed in and the case 100 K warmer, the lowest points on the whole-case mesh read 1.75 left and 1.69 right on the 42 N m curve, and 1.58 and 1.56 on the upper torque estimate, against 1.5 (assumed). On a finer mesh, three square corners without a casting radius read down to 1.24. The tilt was not calculated again.
-version: 1798116223-cf5a
+  The second bearing wall, with reshaped notches, cuts the largest bearing tilt from 45 to 5.1 µm. The wall is 8 mm thick, with radii at its corners (decisions D-44 and D-47). On a fine mesh, with the main shells pressed in, the lowest factors are 1.70 left and 1.72 right on the 42 N m curve, and 1.54 and 1.58 on the upper torque estimate, against 1.5 (assumed). The fatigue strength is assumed, and no foundry has been asked. The tilt was not calculated again.
+version: 1798137135-009c

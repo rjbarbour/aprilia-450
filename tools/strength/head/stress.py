@@ -51,8 +51,8 @@ GAUSS = [[.5854102 if a == b else .1381966 for a in range(4)] for b in range(4)]
 
 
 class Head:
-    def __init__(self, step, film, size):
-        s = self.solid = Solid(step, MODULUS, POISSON, size=size, per_turn=8, finest=1.5, fine_at=[(0, 0, 10, 24, 2.)])
+    def __init__(self, step, film, size, fine=()):
+        s = self.solid = Solid(step, MODULUS, POISSON, size=size, per_turn=8, finest=.7 if fine else 1.5, fine_at=[(0, 0, 10, 24, 2.), *fine])
         log("nodes", s.count, "tetrahedra", len(s.tets))
         c, n = s.centres, s.units
         self.area = np.linalg.norm(s.normals, axis=1)
@@ -149,9 +149,10 @@ if __name__ == "__main__":
     ask.add_argument("out")
     ask.add_argument("--film", default=str(HERE/"wall_film.npz"))
     ask.add_argument("--size", type=float, default=6.)
+    ask.add_argument("--fine", action="append", default=[], metavar="X,Y,Z,RADIUS,SIZE", help="a place to mesh finely, mm; give it again for another place")
     a = ask.parse_args()
     gas = json.loads((HERE/"gas.json").read_text())
-    head = Head(a.step, np.load(a.film), a.size)
+    head = Head(a.step, np.load(a.film), a.size, [tuple(map(float, f.split(","))) for f in a.fine])
     s = head.solid
     c, n, z, r = s.centres, s.units, s.centres[:, 2], np.hypot(s.centres[:, 0], s.centres[:, 1])
     heat = {}

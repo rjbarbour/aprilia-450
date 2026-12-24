@@ -36,16 +36,16 @@ print('Strip of joint face between the crank chamber and the gearbox, 0.3 mm fro
 for body, sign in (('case_left', 1), ('case_right', -1)):
     points = [(sign * 0.3, y, z) for y, z in zip(Y.ravel(), Z.ravel())]
     rings = []
-    for i in fits['dowelled']:
-        for r in np.arange(5.5, 9.1, 0.25):
+    for i, d_out in zip(fits['dowelled'], fits['dowel_d']):
+        for r in np.arange(d_out / 2 + 0.5, d_out / 2 + 4.1, 0.25):
             rings += [(i, r, sign * x, screws[i - 1][0] + r * np.cos(a), screws[i - 1][1] + r * np.sin(a)) for x in (0.5, 3, 6) for a in np.arange(0, 2 * np.pi, 0.1)]
     d = probe(body, points + [r[2:] for r in rings])
     solid[body] = (d[:len(points)] < 0).reshape(Y.shape)
     print('  %-10s %.1f mm at y %.1f, z %.1f' % ((body,) + strip(solid[body], ys, zs)))
     air = d[len(points):] > 0
-    for i in fits['dowelled']:
+    for i, d_out in zip(fits['dowelled'], fits['dowel_d']):
         out = [r[1] for r, a in zip(rings, air) if a and r[0] == i]
-        print('  %-10s metal round the dowel at joint screw %d: %s mm' % (body, i, '%.2f' % (min(out) - 5 - 0.25) if out else 'more than 4'))
+        print('  %-10s metal round the dowel at joint screw %d: %s mm' % (body, i, '%.2f' % (min(out) - d_out / 2 - 0.25) if out else 'more than 4'))
 print('  %-10s %.1f mm at y %.1f, z %.1f' % (('both',) + strip(solid['case_left'] & solid['case_right'], ys, zs)))
 WANT = [('crank_train.thrust_washer_inner', 'crank_train.crank'), ('crank_train.thrust_washer_outer', 'crank_train.timing_gear'),
         ('timing.lay_washer', 'timing.lay_gear'), ('timing.lay_washer', 'case_right'),

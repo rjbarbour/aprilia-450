@@ -446,3 +446,48 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** No frame mount, output shaft or port face moves. The clutch cover stands out 2 mm further, and the bike mock-up still shows 9.8 mm to the frame.
 
 Reversal: a plug maker's drawing whose upper part does not fit the tube; a heat range test that asks for a plug with a larger hexagon; or a foundry that cannot cast the higher port floor. The 3D Builds version to go back to is `1798116223-cf5a`.
+
+## D-47 Casting radii, a third ring dowel and a thicker wall in the custom engine's case halves (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #14. Nothing has been built or tested. They finish the corners that D-44 left open. The figures are calculated on an assumed fatigue strength of 52.5 MPa and are in [`case_strength.txt`](../model/checks/results-1798137135-009c/case_strength.txt).
+
+- **Left bearing wall.** A pocket 8 mm wide behind the wall is now solid metal, and the corners beside it have radii of 2.5 and 2 mm. A radius of 2.5 mm alone gave only 1.39 at the corner that D-44 found at 1.24.
+- **Right bearing wall.** The corner under the rib has a radius of 2 mm, and the corner of the gap beside the cylinder bore has a radius of 2.5 mm.
+- **Bearing walls, result.** On the finer mesh, the lowest factor at any speed from 2,000 rpm is 1.54 on the left and 1.58 on the right with the upper torque estimate. It was 1.24 and 1.31. On the 42 N m curve it is 1.70 and 1.72. The target is 1.5 (assumed).
+- **Lower rear mounts.** The rib beside each mount no longer ends in a square corner. It slopes into the lug, and the cut beside it ends on a radius of 8 mm.
+- **Landing, result.** On a mesh of 0.6 mm, the corner beside the left mount reaches the 1.5 target at a repeated rear wheel force of 5.8 kN and yields at 15.7 kN. It was 3.7 and 9.8 kN. The movements at the edge of this mesh come from the whole-case solve of the earlier shape, and that solve has not been repeated.
+- **Case joint.** A ring dowel, 11 mm outside and 12 mm long, stands round joint screw 16, between the two cylinders. The friction there is only 0.66 of the sliding force that the screw's share of the joint has to carry (calculated, with an assumed clamp and friction of 0.12). The dowel is meant to carry the sliding force of 1.9 kN instead, which presses on each half with about 29 MPa (calculated on the 6 mm of dowel in each half). The screw is 5 mm longer, and its boss in each half is 1 mm larger in radius.
+- **Wall between the crank chamber and the gearbox.** The strip beside the joint face now runs 17.5 mm into each half instead of 8 and 6 mm. The wall behind the groove for the rod's bolts was 2.0 mm thick, and it is now about 3.5 mm.
+- **Mass.** The two halves gain 19 g (measured in the model).
+
+**Thin places left as drawn.** The 2 mm rings round the side covers' dowels are machined into bosses of 13 mm. The smallest figures in the wall record are edges where two cuts meet, and not walls. The barrel mouths stay at about 2.5 mm.
+
+**Interface.** No frame mount, output shaft or port face moves. The lower rear mount keeps its hole, its width and its faces.
+
+Reversal: a foundry that asks for other radii; or a foundry's fatigue strength below 52.5 MPa. The 3D Builds version to go back to is `1798129348-24b3`.
+
+## D-48 A stronger alloy and a pocket in the coolant space for the custom engine's cylinder heads (2026-12-24)
+
+A drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #249. Nothing has been built or tested, and no foundry has been asked. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798137135-009c/head_strength.txt).
+
+- **Alloy.** The heads are to be cast in AlSi7Cu0.5Mg0.3 with the T7 heat treatment instead of A356-T6. It is A356 with about 0.5% of copper, and car makers use it for sand-cast cylinder heads (documented, [Koutiri and others](https://hal.science/hal-00809340)).
+- **Strength.** Specimens cut from sand-cast heads of this alloy had a strength of 318 to 330 MPa, a yield strength of 250 to 260 MPa and a fatigue limit of 83 MPa in bending, with a standard deviation of 18 MPa (documented, same paper). The hot strengths keep the ratios measured on A356 with 0.5% copper (documented, [Natesan](https://research.chalmers.se/publication/507834)).
+- **Shape.** One coolant drilling came through the roof of the coolant space exactly at its edge. On a fine mesh the factor there is 1.29, even with the new alloy. A round pocket, 13 mm across, now moves the edge away from the drilling. The head weighs 2.26 kg, as before.
+- **Fatigue, result.** On a mesh of 0.8 mm at the weakest places, the lowest factor is 1.56 at full throttle and 1.63 with all metal at 100 °C, against a target of 1.5 (assumed). For A356-T6 a coarser mesh gave 1.24 and 1.36.
+- **Fatigue, lower estimate.** The same paper's plain tension tests gave lower strengths. With those the factors are 1.33 and 1.39, which miss the target.
+- **Why the bending tests fit better.** At the weakest places only a thin layer of metal carries the highest stress: at the edge of the coolant space the stress falls from 106 to about 46 MPa within 3 mm. A bending specimen also carries its highest stress only near its surface, and a tension specimen carries it all through. Fatigue cracks in this alloy start at pores, so the amount of highly stressed metal matters, and the head has less of it than the bending specimens did. Four of the five bending tests also had a steady pull, of 77 to 284 MPa, as the head has. Two things weaken the comparison: the specimens had no sharp inner edge, and the head's edge is a cast surface. Sample castings should settle it.
+- **Clamp.** The share of the studs' clamp that rests on the gasket's bead is assumed to be 60%. If the bead took all of it, the lowest factor would be 1.20.
+- **Warm-ups.** The metal between the exhaust valves reaches 263 °C at 9,000 rpm and full throttle. The heat stress there is 1.9 times its yield strength, so it yields each time the head warms fully. Half the strain range is about 0.23%. A test on A356 cast without large pores was hotter and more strained, and lasted 2,200 cycles from 50 to 275 °C (documented, [Azadi and Shirazabad](https://doi.org/10.1016/j.matdes.2012.08.066)). The target is 1,000 full warm-ups, which is one an hour for 1,000 hours (assumed). The margin is 2.2.
+- **Pores.** A356 from a head with 9.5% pores by area, some 0.5 mm across, lasted only 350 to 600 cycles between 120 and 280 °C (documented, [Angeloni](https://theses.hal.science/tel-00661622)). The drawing must therefore limit the pores between the exhaust valves. The proposed limits are 0.25 mm for the largest pore, which is about the largest that Koutiri measured, and 1% by area (assumed).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep A356-T6 | The factor of 1.24 rests on an assumed fatigue strength, and no measured figure from a sand-cast head was found that raises it to 1.5 |
+| Press the castings hot to close the pores (hot isostatic pressing) | It should help the warm-ups, but it adds a supplier and a cost. It stays as the next step if a foundry cannot meet the pore limit |
+| Change only the shape of the head | The wall between the exhaust ports has no room for a larger coolant passage (D-27), so shape alone does not reach the target. The one local change that helps is made |
+
+**Not covered.** The pocket's effect on the coolant flow was not simulated. The edges of the coolant space are still drawn without a casting radius. No test of repeated warm-ups was found for this alloy itself. The heat input and the coolant film are not calibrated against an engine.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a foundry that cannot cast this alloy or meet the pore limit; sample bars whose fatigue limit is below about 73 MPa in bending (the value at which the lowest factor falls to 1.5, calculated); or a measured head temperature well above 263 °C.
