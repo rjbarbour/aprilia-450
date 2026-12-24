@@ -223,28 +223,29 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
 
-## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, a roller output bearing and an oil cooler (2026-12-24)
-Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. D-28 and D-29 are used by open pull requests. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, two roller gearbox bearings and an oil cooler (2026-12-24)
+Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
 
-- **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the rotor and the crank to 15% to 21% above the original's, while the modified engine without it carries 6% to 24% less than the original (calculated). With the weight, friction in the taper holds 0.67 of the peak torque in the middle case, against a target of 1.5 (calculated; target assumed). The original's own joint also misses the target in this sum, at 0.78 (calculated), so the levels are doubtful and the comparison carries more weight. Reversal: a measured taper and rotor that show a factor of 1.5 with the weight.
-- **A cylindrical roller bearing, SKF NUP 205 ECP, beside the sprocket**, in place of the ball bearing of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open. The hardest first-gear pull on 15/44 puts 11.3 kN on this bearing, or 17.0 kN with the shock factor, against 10.4 and 15.6 kN on the original 15/48 (calculated). The ball bearing's static rating of 7.8 kN is 0.46 of the load with shock, against a target of 1. The roller bearing's 27 kN is 1.59 times it, against a target of 1.5 (calculated from documented ratings and targets). It does not reach the maker's figure of 3 for impact loads (documented). The original bearing is overloaded in the same sum, so the change of sprockets makes an existing shortfall about 9% worse and does not cause it. Reversal: a measured bearing position that lowers the load, a shaft or housing that the roller bearing does not fit, or a shaft that needs a different bearing to hold it endways.
+**Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
+
+- **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
+- **Two cylindrical roller bearings, SKF NUP 205 ECP**, in place of the two ball bearings of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open. The loads are those of the hardest first-gear pull on 15/44, against a ball bearing's static rating of 7.8 kN and a roller bearing's 27 kN (documented). The targets are 1 for a ball bearing and 1.5 for a roller bearing (documented).
+  - *Output shaft, beside the sprocket:* 9.2 kN, or 13.8 kN with the shock factor. The factor with shock is 0.57 for the ball bearing and 1.96 for the roller bearing (calculated). This takes the bearing at 52.5 mm from the centre plane, where the case model has its seat (assumed). The spacer's length would put it at about 69 mm, where the load is 7.9 kN and the factors are 0.66 and 2.28 (calculated).
+  - *Input shaft, clutch end:* 6.2 kN, or 9.3 kN with the shock factor. The factor with shock is 0.84 for the ball bearing and 2.90 for the roller bearing (calculated).
+  - The original on 15/48 also misses the target at both places, at 0.62 and 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
+  - Without the shock factor, the bearing beside the sprocket reaches 2.94 against the maker's figure of 3 for impact loads (documented).
+  - What holds each shaft endways has to be settled before a roller bearing is bought. Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
 No mount, output shaft or port face moves.
 
-## D-37 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
+## D-31 The RXV 450 models place the ports lower and the sprocket further in than the scanned SXV 550 (2026-12-24)
+Drafting choices made by Claude, not by the owner, for issues #175 and #177. They change only the unmodified and modified RXV 450 models in [`model/original/`](../model/original/README.md). The custom engine's model and the table in reference data section 6 keep the scanned positions. Nothing has been measured on an RXV 450, and nothing has been built.
 
-The owner requires oil cooling on this engine (2026-12-24). The type, size and place are drafting choices made by Claude under section 6 of `INTENT.md`, for issue #156. Nothing has been built. Figures and what is not settled are in [`model/README.md`](../model/README.md#oil-cooler-issue-156).
+- **The heads and ports stand 7.4 mm closer to the crank along each cylinder than in the scan.** The scan is of an SXV 550. Its case deck is taken to be 142.4 mm above the crank (inferred from a lug on both scanned heads), against 135 mm on the 450 (scaled from photographs of an RXV 450 case). Three other sources agree that the 550 is taller: the parts catalogue lists different barrels and cam chains and a chain guide plate of 177 mm for the 450 against 186 mm for the 550 (documented), and the technical course's section drawing puts the camshaft 110.5 mm above a 135 mm deck, against 108.6 mm drawn here and 116 mm before (calculated). Reversal: a measurement from the case deck to the head cover joint on an RXV 450. The model has 78.6 mm.
+- **The sprocket seat stands 90.9 mm from the centre plane, not 98.9 mm.** The parts catalogue gives a spacer of 25 x 32 x 14 mm for the RXV and 25 x 32 x 22 mm for the SXV (documented), so the seat moves 8 mm inwards (calculated, if the bearing and seal stand in the same place on both). The end of the shaft is moved by the same 8 mm, to 107.4 mm (assumed). Reversal: a measurement of either on an RXV 450.
 
-- **Air, not coolant.** A coolant exchanger would add about 3.3 kW to the radiators at a steady 70 mph and take them past their 12 kW design point (calculated on [issue #13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8016115575)). It would also need 110 to 165 W/K, against about 41 W/K for an air cooler. The cost is that the core stands in the open, behind the front wheel.
-- **Sixteen rows, lying across the engine ahead of the case.** It lies within the width of the radiators. The same core upright on the right stood further out than the radiators, where a fall would reach it first. A 19-row core was not chosen, because it needs more room and 16 rows are calculated to be enough if air reaches the core at 5 m/s. That speed is assumed.
-- **Hung on the engine, on rubber.** The frame has no tube near this place. The rubber mounts are meant to keep the engine's shaking from cracking the core.
-- **A thermostat valve in the case, not a block in the hoses.** The blocks that were found are too large for the space. One valve in the case also saves four hose joints. The cost is that no bought valve of this size has been found.
-- **Return ahead of the filter.** The filter element is meant to catch anything the cooler sheds.
-
-**Interface.** No frame mount, output shaft or port face changes. The tank's oil hoses would have to run about 10 mm further out than they are sketched in the bike mock-up.
-
-Reversal: a measured air speed behind the front wheel well under 5 m/s; an oil temperature on a running engine that shows the cooler is too small or not needed; no thermostat valve that fits, which would send the design back to a block in the hoses; or a frame scan that offers a safer place.
+The custom engine has to fit an RXV frame, so its output shaft and ports need the same check before they are fixed. This entry does not change them.
 
 ## D-32 Narrower coolant jacket and thicker bore wall in the custom engine's barrels (2026-12-24)
 
@@ -309,6 +310,20 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** No frame mount, output shaft or port face changes.
 
 Reversal: a bought pump cartridge or pump that fits the same drive, a real radiator and hose circuit that needs more pressure than this impeller gives, or a filter element with its own bypass.
+
+## D-37 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
+
+The owner requires oil cooling on this engine (2026-12-24). The type, size and place are drafting choices made by Claude under section 6 of `INTENT.md`, for issue #156. Nothing has been built. Figures and what is not settled are in [`model/README.md`](../model/README.md#oil-cooler-issue-156).
+
+- **Air, not coolant.** A coolant exchanger would add about 3.3 kW to the radiators at a steady 70 mph and take them past their 12 kW design point (calculated on [issue #13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8016115575)). It would also need 110 to 165 W/K, against about 41 W/K for an air cooler. The cost is that the core stands in the open, behind the front wheel.
+- **Sixteen rows, lying across the engine ahead of the case.** It lies within the width of the radiators. The same core upright on the right stood further out than the radiators, where a fall would reach it first. A 19-row core was not chosen, because it needs more room and 16 rows are calculated to be enough if air reaches the core at 5 m/s. That speed is assumed.
+- **Hung on the engine, on rubber.** The frame has no tube near this place. The rubber mounts are meant to keep the engine's shaking from cracking the core.
+- **A thermostat valve in the case, not a block in the hoses.** The blocks that were found are too large for the space. One valve in the case also saves four hose joints. The cost is that no bought valve of this size has been found.
+- **Return ahead of the filter.** The filter element is meant to catch anything the cooler sheds.
+
+**Interface.** No frame mount, output shaft or port face changes. The tank's oil hoses would have to run about 10 mm further out than they are sketched in the bike mock-up.
+
+Reversal: a measured air speed behind the front wheel well under 5 m/s; an oil temperature on a running engine that shows the cooler is too small or not needed; no thermostat valve that fits, which would send the design back to a block in the hoses; or a frame scan that offers a safer place.
 
 ## D-40 A cable-worked release in the clutch cover, and draft clutch springs, in the custom engine (2026-12-24)
 

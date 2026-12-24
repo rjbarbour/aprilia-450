@@ -24,7 +24,7 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Part | Low, g | Middle, g | High, g |
 |---|---|---|---|
-| Gaskets, O-rings and lip seals | 60 | 100 | 160 |
+| Gaskets, O-rings and lip seals, less those now drawn | 40 | 80 | 140 |
 | Clutch cable's adjuster and the release arm's return spring; the rest of the release is now drawn | 10 | 20 | 40 |
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
 | Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
@@ -32,7 +32,7 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Sensors, switches and leads | 80 | 130 | 200 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **320** | **830** | **1,590** |
+| **Sum** | **300** | **810** | **1,570** |
 
 | Account | kg | Against the claim |
 |---|---|---|

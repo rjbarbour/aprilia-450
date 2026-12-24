@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "tools/cranktrain"), str(ROOT / "tools/cylinder")]
 import bearing_loads as bl  # noqa: E402
+import original  # noqa: E402
 
 SPEEDS = (3000, 5000, 7600, 9000, 9500, 10000, 10500, 11000, 11500)
 ENGINE = "original_rxv"
@@ -183,10 +184,11 @@ def gearing(out):
 
 def taper_capacity():
     """Lowest and highest torque in N m that friction in the crank taper can hold, without the key."""
-    a, cap = math.radians(get("flywheel", "taper_half_angle")), []
+    radius, a, _ = original.taper()
+    cap = []
     for k, mu in zip(sorted(get("flywheel", "nut_factor"), reverse=True), sorted(get("flywheel", "taper_friction"))):
         clamp = get("flywheel", "nut_torque") / (k * get("flywheel", "nut_thread") / 1000)
-        cap.append(mu * clamp * get("flywheel", "taper_radius") / 1000 / (math.sin(a) + mu * math.cos(a)))
+        cap.append(mu * clamp * radius / 1000 / (math.sin(a) + mu * math.cos(a)))
     return cap
 
 
@@ -213,7 +215,7 @@ def flywheel(out, idle_wanted):
     out += table([f"Ring at {r * 1000:.0f} mm radius", "Added inertia, kg m²", "Change", "Idle with the same steadiness, rpm", "Peak torque through the rotor's taper, N m"], rows)
     need = own * ((rpm / idle_wanted) ** 2 - 1)
     out += [f"The idle that offsets the taller gearing ({idle_wanted:,.0f} rpm) needs {need:.5f} kg m² more, a ring of {need / r / r * 1000:.0f} g at that radius. An idle of 1,400 rpm needs {own * ((rpm / 1400) ** 2 - 1) / r / r * 1000:,.0f} g.", "",
-            f"The taper can pass about {cap[0]:.0f} to {cap[1]:.0f} N m at the documented {get('flywheel', 'nut_torque')} N m on the nut, if the taper is as assumed. The peak crank torque used is {peak:.0f} N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.", ""]
+            f"The taper can pass about {cap[0]:.0f} to {cap[1]:.0f} N m at the documented {get('flywheel', 'nut_torque')} N m on the nut, if the taper is as the model of the original engine draws it, which is assumed. The peak crank torque used is {peak:.0f} N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.", ""]
 
 
 def oil(out):
