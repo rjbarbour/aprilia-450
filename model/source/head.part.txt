@@ -30,7 +30,11 @@ part "Cylinder head" {
   block = extrude(plan, top)
 
   // Inlet runner to the measured throttle-body face, and exhaust stub to the measured pipe face
-  inlet_runner = tube(along: [[0, -50, 36.4], [0, -92, 64.75]], d: inlet_d + 10)
+  inlet_runner = tube(along: [[0, -50, 36.4], [0, -87.855, 61.952]], d: inlet_d + 10)
+  frame inlet_face = place(origin: [0, -92, 64.75], z: [0, -0.829, 0.559], x: [1, 0, 0])
+  // why: nothing held the throttle body to the head. The runner ends inside the flange, so that the two do not share a face. The flange has two screw lugs 64 mm apart on a diagonal, as the original has (measured on the engine scan)
+  sketch inlet_flange_plan on inlet_face { flange = slot(from: [0, 0], to: [27.9, 16.25], width: 52, end_width: 17) + slot(from: [0, 0], to: [-27.9, -16.25], width: 52, end_width: 17) }
+  inlet_flange = extrude(inlet_flange_plan, 15, down: true)
   exhaust_stub = tube(along: [[7.6, 47.6, 17.35], [15.5, 61.3, 19.75]], d: exhaust_d + 12)
   coolant_out = tube(along: [[-52, -21, 39.5], [-76, -21, 39.5]], d: 16)
 
@@ -60,7 +64,7 @@ part "Cylinder head" {
   ex_post_a = tube(along: [[ex_x, ex_y + 34 * su, seat_z + 34 * cu], [ex_x, ex_y + ex_spring * su, seat_z + ex_spring * cu]], d: 23)
   ex_post_b = tube(along: [[-ex_x, ex_y + 34 * su, seat_z + 34 * cu], [-ex_x, ex_y + ex_spring * su, seat_z + ex_spring * cu]], d: 23)
 
-  // why: the chamber is a shallow pent roof over a circle squish_w inside the bore; the squish band and roof height set the compression ratio, about 11.6:1 with the pocketed piston (calculated from the model's chamber volume, 21.2 cc, give or take 0.3 cc)
+  // why: the chamber is a shallow pent roof over a circle squish_w inside the bore; the squish band and roof height set the compression ratio, about 11.3:1 with the pocketed piston (calculated from the model's chamber volume, 21.76 cc, give or take 0.3 cc)
   param squish_w: length = 7 in 3..10 "Squish band width"
   param roof_h: length = 7 in 6..9 "Chamber roof height"
   sketch chamber_low on xy { rim = circle(d: bore - 2 * squish_w) }
@@ -184,6 +188,8 @@ part "Cylinder head" {
   tensioner_bore = hole(tensioner_seat, at: [0, 0], d: 14.02, depth: 12)
   tensioner_taps = hole(tensioner_seat, at: [[0, 15], [0, -15]], thread: "M6", depth: 9, thread_depth: 8.5)
 
+  inlet_taps = hole(inlet_face, at: [[27.9, 16.25], [-27.9, -16.25]], thread: "M6", depth: 13, thread_depth: 12)
+
   // Spark plug well and thread
   // why: the plug's thread is 19 mm long, so its seat stands that far above the chamber roof and the thread ends level with the roof
   let plug_z = roof_h + 19
@@ -284,7 +290,6 @@ part "Cylinder head" {
   frame in_b = place(origin: [-in_x, in_y, seat_z], z: [0, -su, cu], x: [1, 0, 0])
   frame ex_a = place(origin: [ex_x, ex_y, seat_z], z: [0, su, cu], x: [1, 0, 0])
   frame ex_b = place(origin: [-ex_x, ex_y, seat_z], z: [0, su, cu], x: [1, 0, 0])
-  frame inlet_face = place(origin: [0, -92, 64.75], z: [0, -0.829, 0.559], x: [1, 0, 0])
   frame exhaust_face = place(origin: [15.5, 61.3, 19.75], z: [0.494, 0.857, 0.15], x: [0, -0.172, 0.985])
   frame plug = place(origin: [0, 0, plug_z], z: [0, 0, 1], x: [1, 0, 0])
   frame rocker_axis = place(origin: [0, 2, 111], z: [1, 0, 0], x: [0, 1, 0])
