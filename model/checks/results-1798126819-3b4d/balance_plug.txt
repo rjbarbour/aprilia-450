@@ -1,0 +1,7 @@
+Plug 18.2 x 13.9 mm, 61 g. Thinnest metal beside it 3.6 mm, between the two plugs of a web
+The steel grows more than the plug: 0.013 mm of the fit is lost 110 K hotter
+loosest fit, 0.030 mm: 88 MPa cold and 49 MPa hot; hoop stress in the steel 272 MPa cold; push needed to move the plug, hot, 4.7 kN
+tightest fit, 0.045 mm: 131 MPa cold and 93 MPa hot; hoop stress in the steel 409 MPa cold; push needed to move the plug, hot, 8.9 kN
+Endways shaking of 100 g needs 60 N
+At 9000 rpm the web carries the plug outward with 2.5 kN. That push alone gives 305 N of grip endways
+At 10500 rpm the web carries the plug outward with 3.5 kN. That push alone gives 415 N of grip endways

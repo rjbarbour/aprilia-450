@@ -23,7 +23,7 @@ part "Water pump body" {
   bore_front = cut(along: [[127.2, -11, 15.2], [127.2, -26, 35.8]], d: 11)
   bore_rear = cut(along: [[127.2, 11, 15.2], [127.2, 26, 35.8]], d: 11)
   // why: the drain passed 0.2 mm behind the coolant seal's seat (#242). A smaller hole, moved, leaves 0.8 mm
-  drain = cut(along: [[117.1, 0, 0], [117.1, 0, -30]], d: 2.2)
+  drain = cut(along: [[117.2, 0, 0], [117.2, 0, -30]], d: 2)
   // why: a hollow in the flange's edge leaves room for one of the cover's own screws
   notch = cut(along: [[102, 29.79, 9.55], [109, 29.79, 9.55]], d: 11.6)
   frame front = place(origin: [135, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])

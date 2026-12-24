@@ -1,0 +1,18 @@
+exhaust port: its floor is 3.96 mm above the gasket face at the lowest, at (14, 56)
+  the space from (-34, 3, 10) to (34, 51, 50):
+    4.09 mm at (-1.2, 22.7, 28.0)
+    4.09 mm at (-7.5, 32.0, 32.7)
+    4.19 mm at (13.5, 34.0, 32.7)
+  the space from (28, 54, -0) to (34, 60, 4):
+    3.64 mm at (28.8, 56.6, 2.4)
+inlet port: its floor is 14.28 mm above the gasket face at the lowest, at (-12, -38)
+  the space from (-34, -43, -0) to (-18, -26, 12):
+    5.57 mm at (-29.3, -29.9, 8.3)
+  the space from (-32, -30, 0) to (32, 2, 10):
+    2.54 mm at (-9.0, -24.6, 2.7)
+    2.54 mm at (24.0, -24.6, 2.7)
+    2.55 mm at (-24.0, -24.6, 2.7)
+  the space from (-29, -45, 46) to (30, 2, 62):
+    3.37 mm at (-12.9, -38.7, 47.9)
+    3.38 mm at (12.9, -38.7, 47.9)
+    7.81 mm at (10.1, -42.7, 59.0)

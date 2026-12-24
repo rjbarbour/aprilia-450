@@ -59,7 +59,8 @@ def mass():
         key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") else key
         groups.setdefault(key, []).append((g, body.split(".")[-1]))
     maybe = tuple(get("mass", "perhaps_excluded"))
-    out_of_claim = sum(g for b, g in rows if b.split(".")[-1].startswith(maybe))
+    names = [(b.split(".")[-1], g) for b, g in rows]
+    out_of_claim = sum(g for n, g in names if n.startswith(maybe) and not n.startswith("plug_"))   # the plug's tube and its O-ring are part of the head
     missing = get("mass", "not_drawn")
     extra = [sum(r[i] for r in missing) for i in (1, 2, 3)]
     claim = get("mass", "original") * 1000
