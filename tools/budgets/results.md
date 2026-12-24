@@ -131,6 +131,34 @@ Speed of the oil in the drilled passages at the rev limit, and the pressure lost
 
 Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.
 
+**Between the pump and the bearings.** Pressure lost on the way, in kPa, with the relief valve taking what the bearings do not:
+
+| State | Flow, l/min | Pump to filter | New filter element | Clean gallery |
+|---|---|---|---|---|
+| Hot, 9,000 rpm | 7.4 | 19 | 7 | 5 |
+| Near 0 °C, 1,900 rpm | 3.5 | 356 | 662 | 78 |
+
+With hot oil the bearings get about 469 kPa when the relief valve opens at 500 kPa, so the 400 kPa used above can be had.
+
+**The filter needs a bypass.** The element drawn has about 71 cm² of paper. With oil near 0 °C it would need 662 kPa to pass the flow at idle, which is more than the relief valve allows, so the bearings would be short of oil on a cold start. A blocked element would do the same with hot oil. A valve that opens at 100 kPa across the element needs a port of at least 5.1 mm to pass the pump's whole delivery when hot.
+
+**The filter works hard for its size.** At the rev limit each cm² of paper passes 0.10 l/min, against 0.06 to 0.1 in usual car filters. A longer element would last longer; this one should be changed at every oil change.
+
+**The drilling from the pump to the filter is too narrow for cold oil.** With the bypass open, the oil near 0 °C loses about 535 kPa before it reaches the bearings at idle, against 500 kPa at the relief valve. An 8 mm drilling in place of the 6 mm one would bring that to 291 kPa.
+
+**Relief valve.** At the rev limit it has to spill 4.9 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.8 mm. An M12 cartridge has room for that.
+
+**The pump's four rotor sets** at the rev limit. Each scavenge set is taken to sweep 2.5 times its oil, because it also draws air.
+
+| Set | Oil, l/min | Where the oil comes from | Sweep, cm³ a turn | Rotor width, mm |
+|---|---|---|---|---|
+| Feed | 12.3 | from the tank | 1.66 | 4.6 |
+| Crank chamber | 4.5 | half of the main bearings' oil, the rod bearings, the piston jets | 1.53 | 4.2 |
+| Alternator chest | 1.5 | a quarter of the main bearings' oil, the rear head | 0.49 | 1.4 |
+| Clutch chest | 6.3 | a quarter of the main bearings' oil, the front head, the relief valve's spill | 2.13 | 5.9 |
+
+The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots. With five plates of 2.5 mm the four sets need 29 mm, and the drawn body is 34 mm long. A set much narrower than 3 mm is hard to make (recalled), so the narrowest would be made wider.
+
 The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm. Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.
 
 ## Fuel
