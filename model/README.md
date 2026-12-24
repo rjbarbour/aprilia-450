@@ -52,7 +52,7 @@ python3 model/checks/contacts.py check             # judge the committed records
 
 Run `record` after every change to a part or assembly file, and commit [`contacts/custom.json`](contacts/custom.json) with the change. `tools/checks.sh` runs `check` on every pull request. It does not measure, because the 3D Builds command is not in this repository. It fails if the model has changed since the record was made; a change to a comment line does not count.
 
-Two parts count as touching when the gap between them, as drawn, is 0.06 mm or less. The running fits in the model leave up to 0.05 mm, and the next gap up is 0.09 mm. The meshes are good to 0.01 mm. The record also lists the gaps up to 1 mm. `check` fails for each of these:
+Two parts count as touching when the gap between them, as drawn, is 0.06 mm or less. That limit is chosen for the check (assumed), to fall between two gaps measured in the model: the running fits leave up to 0.05 mm, and the next gap up is 0.09 mm ([`contacts/custom.json`](contacts/custom.json), which lists every gap up to 1 mm). The build tool states that its meshes for this check are within about 0.01 mm of the true surface (documented, in the tolerance it writes with each mesh), and the script stops if one is coarser than 0.02 mm (assumed limit). `check` fails for each of these:
 
 1. A part that touches nothing, or a group of parts that touches only itself.
 2. A part or group that only rubber joins to the engine. A rubber seal does not hold a joint together.
