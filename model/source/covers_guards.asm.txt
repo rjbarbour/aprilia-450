@@ -8,7 +8,7 @@ assembly "Covers and guards" {
   use right_cover = part("right_cover.part")
   joint right_cover_on = fixed(world, right_cover.joint_face, same_way: true)
   use release_shaft = part("release_shaft.part")
-  joint release_turn = revolute(right_cover.release_axis, release_shaft.axis, same_way: true, limit: -52 deg..0 deg, at: -23.1 deg)
+  joint release_turn = revolute(right_cover.release_axis, release_shaft.axis, same_way: true, limit: -40 deg..30 deg, at: 7.3 deg)
   use release_bearing_foot = part("bearing.part", bore: 8, outer: 12, width: 10)
   joint release_bearing_foot_in = fixed(right_cover.release_foot_seat, release_bearing_foot.base, same_way: true)
   use release_bush = part("bearing.part", bore: 12, outer: 14, width: 10)

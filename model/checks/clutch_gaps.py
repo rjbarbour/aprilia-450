@@ -1,9 +1,9 @@
-# Gaps round the clutch and its release in four positions, measured on the drawn parts. Run from the repository's root:
+# Gaps round the clutch and its release in five positions, measured on the drawn parts. Run from the repository's root:
 #   ENGINE_CAD=... python3 model/checks/clutch_gaps.py
 # The build turns the release shaft and moves the plate one at a time, so each position sets both. The angles and lifts are those clutch.py calculates
 import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
-POSITIONS = (('engaged, new plates', -23.1, 0), ('released, new plates', -38.5, 1.5), ('engaged, plates worn by 1 mm', -5.2, -1), ('released, plates worn by 1 mm', -29.2, 0.5))
+POSITIONS = (('arm at rest, new plates', 28, 0), ('engaged, new plates', 7.3, 0), ('released, new plates', -17.6, 1.5), ('engaged, plates worn by 1 mm', 24.3, -1), ('released, plates worn by 1 mm', -0.9, 0.5))
 PAIRS = (('gearbox.lifter_plate', 'covers.right_cover'), ('gearbox.pressure_plate', 'gearbox.clutch_basket'), ('gearbox.release_piece', 'covers.release_shaft'), ('gearbox.lifter_plate', 'gearbox.clutch_nut'), ('covers.release_shaft', 'covers.right_cover'))
 print('Gaps round the clutch, mm, measured on the drawn parts with the 3D Builds --gap command. Curved faces may be off by a few tenths\n')
 for name, turn, lift in POSITIONS:

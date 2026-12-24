@@ -6,13 +6,13 @@ part "Clutch release piece" {
   // why: the release shaft pushes on its blade, and it pushes the lifter plate through the bearing. The blade stands in the shaft's notch, which keeps this piece from turning and the shaft from coming out
   // Own axes: Z out of the engine from the bearing's outer face, X along the release shaft
   param blade_w: length = 10 in 6..11 "Blade, across the shaft"
-  param end: length = 7.8 in 7..13 "Bearing to the end of the blade"
-  // why: the blade stops 1.2 mm short of where the shaft's flat stands with the arm at rest, when the plates are new. They can wear by 1 mm before it reaches that place
+  param end: length = 6.95 in 6..13 "Bearing to the end of the blade"
+  // why: the blade's end is flat and square to the clutch's axis, so the shaft's round nose pushes it straight in. It stops 1.2 mm short of where the nose stands with the arm at rest, when the plates are new. They can wear by 1 mm before it reaches that place
   sketch flange_plan on xy { flange = circle(d: 25) }
   flange = extrude(flange_plan, 2.5)
   sketch pilot_plan on xy(-3.5) { pilot = circle(d: 12) }
   pilot = extrude(pilot_plan, 3.5)
-  sketch blade_plan on yz(-6) { blade = polygon([[-blade_w / 2, 1], [blade_w / 2, 1], [blade_w / 2, end], [-blade_w / 2, end]], corner: [0, 0, 3, 3]) }
+  sketch blade_plan on yz(-6) { blade = polygon([[-blade_w / 2, 1], [blade_w / 2, 1], [blade_w / 2, end], [-blade_w / 2, end]], corner: [0, 0, 1, 1]) }
   blade = extrude(blade_plan, 12)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

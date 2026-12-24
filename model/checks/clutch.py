@@ -13,7 +13,8 @@ LAND = 0.75              # share of the lining that is not groove (assumed)
 SHEAR, WEAR = 79300.0, 1.0      # MPa, spring steel (recalled); mm of wear the plate pack is allowed (calculated from the original's limits, reference data section 10)
 NEED, ASK = 122.0, 180.0        # N m at the clutch: the engine's most torque at 48 N m, and the capacity to ask for (docs/design-basis.md, section 10)
 LEVER, CABLE = 5.5, 0.80        # handlebar lever ratio and cable efficiency (assumed)
-JOURNAL_MU = 0.01               # needle bearings (recalled)
+REST = math.radians(28)         # where the arm rests, set by the cable's adjuster (chosen)
+NOSE_MU = 0.10                  # hardened steel on hardened steel in engine oil (assumed)
 
 wire, coil, turns, free, fitted, lift = (param('clutch_spring', k) for k in ('wire', 'coil_d', 'coils', 'free', 'installed', 'lift'))
 count = int(re.search(r'post_plan on yz\([-\d.]+\) \{ p = spin\(.*count: (\d+)\)', text['pressure_plate']).group(1))
@@ -35,32 +36,35 @@ for name, static, sliding in OILS:
     print('%-20s %10.3f %10.3f %12.0f %12.0f %14.0f' % (name, static, sliding, *t))
 print('Needed: %.0f N m to carry the engine, %.0f with the margin asked for\n' % (NEED, ASK))
 
-half = param('release_piece', 'blade_w') / 2; corner = num('release_piece', r'corner: \[0, 0, ([\d.]+)'); reach = param('release_piece', 'end'); arm = param('release_shaft', 'arm'); flat = param('release_shaft', 'flat')
+reach = param('release_piece', 'end'); arm, nose, off = (param('release_shaft', k) for k in ('arm', 'nose_r', 'nose_off')); r = num('release_shaft', r'body = circle\(d: ([\d.]+)\)') / 2
 seat = num('lifter_plate', r'bearing_seat = place\(origin: \[(-[\d.]+)'); thick = num('release_bearing', r'extrude\(plan, ([\d.]+)\)')
 cover = (root / 'right_cover.part.txt').read_text(); axis = float(re.search(r'let release_x = (-[\d.]+)', cover).group(1))
-gap = (seat - thick - reach) - axis - flat              # blade end to where the flat stands with the arm at rest, plates new and engaged
-def angle(g):                                           # the flat turns about the shaft's axis until it meets the blade's rounded corner
-    lo, hi = -math.atan2(half - corner, g + flat + corner), math.pi / 2
-    for _ in range(60):
-        a = (lo + hi) / 2
-        if (g + flat + corner) * math.cos(a) - (half - corner) * math.sin(a) > corner + flat: lo = a
-        else: hi = a
-    return lo
-print('Release: blade stops %.2f mm short of the flat\'s place at rest on new plates' % gap)
-for name, g, f0 in (('new plates', gap, new), ('worn plates', gap - WEAR, worn)):
-    a, b = angle(g), angle(g + lift); f1 = f0 + count * rate * lift; pull = max(f * (angle(g + x + .01) - angle(g + x - .01)) ** -1 * .02 / arm for x, f in ((0.01, f0), (lift, f1)))
-    print('  %-12s shaft turns %.1f to %.1f degrees for %.1f mm of lift, cable moves %.1f mm, most cable pull %.0f N, %.0f N at the lever' % (name, math.degrees(a), math.degrees(b), lift, arm * 2 * math.sin((b - a) / 2), pull, pull / LEVER / CABLE))
+aside = float(re.search(r'let release_aside = ([\d.]+)', cover).group(1))       # the shaft's axis stands this far to one side of the clutch's axis
+blade = (seat - thick - reach) - axis                   # the shaft's axis to the blade's end, plates new and engaged
+def angle(x): return math.asin((nose - x) / off)        # the nose reaches x from the shaft's axis, towards the engine, at this angle of the shaft
+gap = blade - (nose - off * math.sin(REST))
+print('Release: the blade stops %.2f mm short of the nose with the arm at rest at %.0f degrees, on new plates' % (gap, math.degrees(REST)))
+for name, x, f0 in (('new plates', blade, new), ('worn plates', blade - WEAR, worn)):
+    a, b = angle(x), angle(x + lift); pull = max((f0 + count * rate * lift * k / 100) * off * math.cos(angle(x + lift * k / 100)) / arm for k in range(101))
+    print('  %-12s shaft turns from %.1f to %.1f degrees for %.1f mm of lift, cable moves %.1f mm, most cable pull %.0f N, %.0f N at the lever' % (name, math.degrees(a), math.degrees(b), lift, arm * 2 * math.sin((a - b) / 2), pull, pull / LEVER / CABLE))
+    print('  %-12s the nose touches the blade from %.2f to %.2f mm off the clutch\'s axis, and up to %.2f mm from the shaft\'s axis, whose radius is %.1f' % ('', off * math.cos(a) - aside, off * math.cos(b) - aside, max(math.hypot(off * math.cos(t), nose - off * math.sin(t)) for t in (a, b)), r))
 length = num('release_piece', r'blade = extrude\(blade_plan, ([\d.]+)\)')
-tilt = angle(gap + lift); press = open_ / math.cos(tilt)     # the flat pushes square to itself, so it needs more than the springs' force and also pushes the piece sideways. No friction counted
-print('  new plates released: the flat leans %.1f degrees, so it presses with %.0f N on the blade, and pushes it sideways with %.0f N' % (math.degrees(tilt), press, open_ * math.tan(tilt)))
-print('  line contact between blade and flat: %.0f MPa (both hardened; limit not sourced)' % (0.418 * math.sqrt(press * 206000 / (length * corner))))
-r = num('release_shaft', r'body = circle\(d: ([\d.]+)\)') / 2                    # the shaft at the notch: a round bar with a slice off it
-slices = [(x, 2 * math.sqrt(r * r - x * x)) for x in ((k + .5) * (r + flat) / 2000 - r for k in range(2000))]; dx = (r + flat) / 2000
-a0 = sum(w * dx for _, w in slices); xc = sum(x * w * dx for x, w in slices) / a0; second = sum((x - xc) ** 2 * w * dx for x, w in slices)
-def along(name): y, z = map(float, (v.replace(' ', '') for v in re.search(name + r' = place\(origin: \[release_x, main_y ([-+] [\d.]+), main_z ([-+] [\d.]+)', cover).groups())); return math.copysign(math.hypot(y, z), z)
+print('  new plates released: the nose presses with %.0f N on the blade\'s flat end, which is square to the clutch\'s axis. Only friction pushes the piece sideways: up to %.0f N at a coefficient of %.2f' % (open_, open_ * NOSE_MU, NOSE_MU))
+print('  line contact between nose and blade: %.0f MPa (both hardened; limit not sourced)' % (0.418 * math.sqrt(open_ * 206000 / (length * nose))))
+one, other = (math.radians(num('release_shaft', p)) for p in (r'tip_x - 14 \* sin\((\d+) deg', r'tip_x - 8 \* sin\((\d+) deg'))      # the shaft at the notch: a round bar cut by two flats that meet at the nose
+step = 0.02; grid = [(k + .5) * step - r for k in range(round(2 * r / step))]; turn = angle(blade + lift)
+def solid_at(x, y):
+    if math.hypot(x, y) > r: return False
+    inside = x * math.cos(one) - (y - off) * math.sin(one) <= nose and x * math.cos(other) + (y - off) * math.sin(other) <= nose
+    return inside and not (abs(math.atan2(y - off, x)) < 1.2 and -one < math.atan2(y - off, x) < other and math.hypot(x, y - off) > nose)
+cells = [(x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)) for x in grid for y in grid if solid_at(x, y)]      # turned to where the clutch is released
+n = len(cells); xc, yc = sum(x for x, _ in cells) / n, sum(y for _, y in cells) / n; da = step * step
+ixx, iyy, ixy = sum((x - xc) ** 2 for x, _ in cells) * da, sum((y - yc) ** 2 for _, y in cells) * da, sum((x - xc) * (y - yc) for x, y in cells) * da
+def along(name): y, z = map(float, (v.replace(' ', '') for v in re.search(name + r' = place\(origin: \[release_x, release_y ([-+] [\d.]+), release_z ([-+] [\d.]+)', cover).groups())); return math.copysign(math.hypot(y, z), z)
 below, above = -along('release_foot_seat'), along('release_bush_seat')
-moment = press * (below * above / (below + above) - length / 8)
-print('  bending stress in the shaft at the notch: %.0f MPa. Supports %.1f mm below and %.1f mm above the blade; the bush carries %.0f N' % (moment * max(flat - xc, r + xc) / second, below, above, press * below / (below + above)))
+moment = open_ * (below * above / (below + above) - length / 8)
+bend = max(abs(moment * ((x - xc) * iyy - (y - yc) * ixy) / (ixx * iyy - ixy ** 2)) for x, y in cells)
+print('  bending stress in the shaft at the notch: %.0f MPa. Supports %.1f mm below and %.1f mm above the blade; the bush carries %.0f N' % (bend, below, above, open_ * below / (below + above)))
 print('\nPlate gap when released, if shared evenly: %.3f mm a face' % (lift / FACES))
 for name, eta in (('oil at 90 C', 0.017), ('oil at 20 C', 0.30)):      # Pa s, 10W-60 (recalled)
     w = 1900 * 2 * math.pi / 60 * 22 / 56

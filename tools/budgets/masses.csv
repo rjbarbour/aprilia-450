@@ -310,7 +310,7 @@ gearbox.clutch_screw_5,3.7
 gearbox.clutch_spring_6,16.6
 gearbox.clutch_screw_6,3.7
 gearbox.release_bearing,13
-gearbox.release_piece,17.4
+gearbox.release_piece,16.9
 gearbox.main_bearing_left,96.3
 gearbox.main_bearing_right,191
 gearbox.out_bearing_left,191
@@ -410,7 +410,7 @@ starting.starter_o_ring,0.54
 starting.starter_screw_a,6.8
 starting.starter_screw_b,6.8
 covers.right_cover,607.3
-covers.release_shaft,122.5
+covers.release_shaft,116.5
 covers.release_bearing_foot,4.9
 covers.release_bush,3.2
 covers.release_bearing_top,6.8
