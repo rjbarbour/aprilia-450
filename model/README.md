@@ -254,7 +254,7 @@ The same save corrects three faults from the assembly review ([issue #59](https:
 
 ## Output shaft bearings, collar and sprocket (issue #116)
 
-Draft choices by Claude, recorded as decision D-30. Nothing here has been built or tested.
+Draft choices by Claude, recorded as decision D-33. Nothing here has been built or tested.
 
 1. **Right bearing.** The right case half takes a 17 x 47 x 14 bearing, the original's size (documented), in place of 17 x 40 x 12. At least 2.5 mm of metal is left round its bore (sampled, `checks/drillwall.py`).
 2. **Left bearing.** A roller bearing, NUP 205 ECP, fits where the ball bearing did. It is drawn as one ring.
