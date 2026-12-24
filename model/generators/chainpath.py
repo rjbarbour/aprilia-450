@@ -1,13 +1,14 @@
 # Works out the path of the cam chains, the wear travel of the tensioner blade, and where the guide, blade and tensioner bolt on.
 # Writes cam_chain, chain_guide and chain_blade whole, and one marked block each in barrel and head.
-# Run after cases.py:  python3 chainpath.py [project folder]. The default folder is model/source beside this script.
+# Run after cases.py:  python3 model/generators/chainpath.py [project folder]
 #
 # Axes of the chain plane: origin on the lay shaft, x toward the camshaft, y toward the slack run. Both chains read the same in these axes:
 # the slack run lies on the front cylinder's exhaust side and on the rear cylinder's valley side, because the lay shaft turns against the crank.
-import json, math, os, re, sys
+import json, math, os, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-P = os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'source'), '')
+P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
 
 # ---- choices
 PITCH, LINKS, TEETH = 6.35, 84, (19, 25)

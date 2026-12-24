@@ -115,27 +115,27 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 
 | Engine | Bearing | Rating, kN | Life, h | Most of the damage |
 |---|---|---|---|---|
-| Modified original | Input shaft, left | 9.95 | 8,573 | Overtaking, full throttle, 52% |
-| Modified original | Input shaft, clutch side | 14.8 | 779 | Overtaking, full throttle, 62% |
-| Modified original | Output shaft, sprocket side | 14.8 | 786 | Overtaking, full throttle, 74% |
-| Modified original | Output shaft, right | 14.3 | 3,996 | Overtaking, full throttle, 56% |
-| Custom | Input shaft, left | 9.95 | 8,805 | Overtaking, full throttle, 51% |
-| Custom | Input shaft, clutch side | 14.8 | 801 | Overtaking, full throttle, 61% |
-| Custom | Output shaft, sprocket side | 14.8 | 813 | Overtaking, full throttle, 73% |
-| Custom | Output shaft, right | 14.3 | 4,099 | Overtaking, full throttle, 55% |
+| Modified original | Input shaft, left | 9.95 | 8,806 | Overtaking, full throttle, 54% |
+| Modified original | Input shaft, clutch side | 14.8 | 892 | Overtaking, full throttle, 62% |
+| Modified original | Output shaft, sprocket side | 14.8 | 701 | Overtaking, full throttle, 74% |
+| Modified original | Output shaft, right | 14.3 | 5,210 | Overtaking, full throttle, 56% |
+| Custom | Input shaft, left | 9.95 | 9,052 | Overtaking, full throttle, 53% |
+| Custom | Input shaft, clutch side | 14.8 | 918 | Overtaking, full throttle, 61% |
+| Custom | Output shaft, sprocket side | 14.8 | 725 | Overtaking, full throttle, 73% |
+| Custom | Output shaft, right | 14.3 | 5,343 | Overtaking, full throttle, 54% |
 
 The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:
 
 | Engine | Life of the set, h |
 |---|---|
-| Modified original | 380 |
-| Custom | 391 |
+| Modified original | 387 |
+| Custom | 400 |
 
 ## Gearbox bearings, hardest pull
 
-First gear on 15/44, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 6.0 kN, which takes 35 N m at the crank. On 15/48 it would pull 5.5 kN at 32 N m. The sprocket's position is a placeholder in the model, and the load on the bearing beside it depends on that position.
+First gear on 15/44, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 6.0 kN, which takes 35 N m at the crank. On 15/48 it would pull 5.5 kN at 32 N m. The sprocket is taken to seat against the collar on the output shaft, which puts its middle 102.4 mm from the centre plane. With its outer face level with the end of the shaft, its middle would be at 111.9 mm and the load on the bearing beside it 11.8 kN. The bearing is taken where the custom model draws it, 62.5 mm from the centre plane. Directly behind the oil seal, at 68.6 mm, it would carry 10.7 kN.
 
 | Bearing | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
 |---|---|---|---|---|
-| Output shaft, sprocket side | 11.0 | 16.4 | 7.8 | 0.71 and 0.47 |
-| Input shaft, clutch side | 2.8 | 4.2 | 7.8 | 2.80 and 1.86 |
+| Output shaft, sprocket side | 11.3 | 17.0 | 7.8 | 0.69 and 0.46 |
+| Input shaft, clutch side | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |

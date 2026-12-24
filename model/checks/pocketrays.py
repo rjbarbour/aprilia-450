@@ -1,26 +1,28 @@
 # Rays down each inlet valve's stem axis onto the piston: equal distances round a ring mean the pocket floor is square to the stem and centred on it
-import math, sys, subprocess, numpy as np
+import pathlib, math, sys, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+import dims                     # every engine figure here is read from the model source
 cyl = sys.argv[1]; spin = sys.argv[2]
-af = math.radians(49.9); ar = math.radians(27.1); deck = 116; H = 41 + 0.75
+B = dims.banks()[cyl]; S_ = dims.stack(); V = dims.head(); lean = math.radians(B['lean']); deck = S_['deck']; H = S_['barrel'] + S_['gasket']
 if cyl == 'front':
-    O = np.array([-10.2, -deck*math.sin(af), deck*math.cos(af)]); X = np.array([-1, 0, 0]); Z = np.array([0, -math.sin(af), math.cos(af)])
+    O = np.array([B['x'], -deck*math.sin(lean), deck*math.cos(lean)]); X = np.array([-1, 0, 0]); Z = np.array([0, -math.sin(lean), math.cos(lean)])
 else:
-    O = np.array([10.2, deck*math.sin(ar), deck*math.cos(ar)]); X = np.array([1, 0, 0]); Z = np.array([0, math.sin(ar), math.cos(ar)])
+    O = np.array([B['x'], deck*math.sin(lean), deck*math.cos(lean)]); X = np.array([1, 0, 0]); Z = np.array([0, math.sin(lean), math.cos(lean)])
 Y = np.cross(Z, X)
-va = math.radians(16); su, cu = math.sin(va), math.cos(va)
+va = math.radians(V['valve_angle']); su, cu = math.sin(va), math.cos(va)
 def G(p): return O + X*p[0] + Y*p[1] + Z*(p[2] + H)
 def D(v): return X*v[0] + Y*v[1] + Z*v[2]
 out = []
-for name, x, y, sg, rings in (('in_a', 16.5, -15.5, -1, (0, 6, 12, 17, 19.5)), ('in_b', -16.5, -15.5, -1, (0, 6, 12, 17, 19.5)), ('ex_a', 14.5, 15.5, 1, (0, 6, 12, 14.5, 17)), ('ex_b', -14.5, 15.5, 1, (0, 6, 12, 14.5, 17))):
-    C = G([x, y, 5.4]); a = D([0, sg*su, cu]); e1 = D([1, 0, 0]); e2 = np.cross(a, e1)
-    f = '/home/claude/gen/q/rays_%s_%s.txt' % (cyl, name)
+for name, x, y, sg, rings in (('in_a', V['in_x'], V['in_y'], -1, (0, 6, 12, 17, 19.5)), ('in_b', -V['in_x'], V['in_y'], -1, (0, 6, 12, 17, 19.5)), ('ex_a', V['ex_x'], V['ex_y'], 1, (0, 6, 12, 14.5, 17)), ('ex_b', -V['ex_x'], V['ex_y'], 1, (0, 6, 12, 14.5, 17))):
+    C = G([x, y, V['seat_z']]); a = D([0, sg*su, cu]); e1 = D([1, 0, 0]); e2 = np.cross(a, e1)
+    f = paths.scratch('rays_%s_%s.txt' % (cyl, name))
     rows = []
     for r in rings:
         for k in range(12 if r else 1):
             t = math.radians(30*k); S = C + r*(math.cos(t)*e1 + math.sin(t)*e2) + 5*a
             rows.append((r, k, S))
     open(f, 'w').write(''.join('%.4f %.4f %.4f %.6f %.6f %.6f\n' % (*S, *(-a)) for r, k, S in rows))
-    subprocess.run(['/home/claude/gen/cad', '/home/claude/cad-54f0/project', '--pose', 'crank_train.spin=' + spin, '--fine', '--probe', 'crank_train.%s_piston:%s' % (cyl, f)], capture_output=True)
+    paths.probe(f, str(paths.PROJECT), '--pose', 'crank_train.spin=' + spin, '--fine', of='crank_train.%s_piston' % cyl)
     d = [float(l.split()[0]) - 5 for l in open(f + '.out') if not l.startswith('#')]
     i = 0
     for r in rings:

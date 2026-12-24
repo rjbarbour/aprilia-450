@@ -1,21 +1,22 @@
 # The nose of the wall (septum) between the two branches of each port fork in the head: is it sharp or round, and how thick is the wall behind it?
-# The nose is found from the branch centre lines in gen/ports.json. Three cuts are taken through it with the kernel's probe (head.part only):
+# The nose is found from the branch centre lines in model/generators/ports.json. Three cuts are taken through it with the kernel's probe (head.part only):
 #   plan: the plane through both branch centre lines; side: the plane midway between the branches; and plan cuts 5 mm above and below.
 # For each plan cut it prints where the nose is, the wall's width at set distances behind the nose, and how deep in metal the middle of the wall is there.
 # A round nose of radius r has width 2*sqrt(2rh - h*h) at distance h behind it and its middle is h deep until h = r; a sharp wedge is much thinner and shallower.
-# Run after a plain build:  python3 gen/septum.py OUT.png [project folder]
-import sys, json, subprocess, numpy as np
+# Run after a plain build:  python3 model/checks/septum.py OUT.png [project folder]
+import pathlib, sys, json, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-out = sys.argv[1]; root = sys.argv[2] if len(sys.argv) > 2 else '/home/claude/cad-54f0/project'
+out = sys.argv[1]; root = sys.argv[2] if len(sys.argv) > 2 else str(paths.PROJECT)
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
-sys.path.insert(0, '/home/claude/gen'); import dims
-J = json.load(open('/home/claude/gen/ports.json'))
+import dims
+J = json.load(open(paths.GENERATORS / 'ports.json'))
 def probe(pts):
-    f = '/home/claude/gen/q/septum.txt'; np.savetxt(f, pts.reshape(-1, 3), fmt='%.3f')
-    return np.loadtxt(dims.probe([root, '--only', 'head.part', '--probe', f], f))[:, 0].reshape(pts.shape[:-1])     # stops if the probe fails
+    f = paths.scratch('septum.txt'); np.savetxt(f, pts.reshape(-1, 3), fmt='%.3f')
+    return np.loadtxt(paths.probe(f, root, '--only', 'head.part'))[:, 0].reshape(pts.shape[:-1])     # stops if the probe fails
 g = 0.05; fig, ax = plt.subplots(2, 3, figsize=(15, 9))
 for row, key in enumerate(('inlet', 'exhaust')):
-    d = J[key]['d']                                   # the branch bore, as gen/ports.py drew it
+    d = J[key]['d']                                   # the branch bore, as model/generators/ports.py drew it
     a, b = np.array(J[key]['a']), np.array(J[key]['b'])
     sep = np.linalg.norm(a - b, axis=1); u0 = int(np.argmin(np.abs(sep - d)))
     N = (a[u0] + b[u0]) / 2; ep = unit(a[u0] - b[u0]); ef = unit(unit(a[u0 + 1] - a[u0 - 1]) + unit(b[u0 + 1] - b[u0 - 1])); ef = unit(ef - ef.dot(ep) * ep); en = np.cross(ef, ep)

@@ -1,0 +1,7 @@
+3D Builds STEP: 1636228 mm3, 664 faces, valid True, passes self-intersection check True
+build123d STEP: 1635374 mm3, 668 faces, valid True, passes self-intersection check False
+only in the first
+  1635446 mm3  x -0.0..95.0  y -150.0..228.0  z -100.0..186.8  <- over half the solid: shared body or a real difference?
+      782 mm3  x 33.0..37.0  y -61.0..61.0  z -61.0..60.9
+only in the second
+  1635446 mm3  x -0.0..95.0  y -150.0..228.0  z -100.0..186.8  <- over half the solid: shared body or a real difference?
