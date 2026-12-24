@@ -59,6 +59,10 @@ push_pull[0, 0], push_pull[0, 1] = np.cos(np.linspace(0, 2 * math.pi, 96, False)
 quick, _ = report.half_range(report.five(push_pull), np.ones(1), leave=0.5)
 assert abs(quick / math.sqrt(3) - 1) < 1e-6
 
+# a force of constant size that turns once in a cycle: half its largest change is that size
+angle = np.linspace(0, 2 * math.pi, 96, False)
+assert abs(report.half_change(np.array([[np.cos(angle), np.sin(angle)]]))[0] - 1) < 1e-9
+
 text = (work / "bodies.txt").read_text(encoding="utf-8")
 bodies, sides = en.body_list(text), en.body_list(text, sizes=True)
 total = sum(g for _, g in bodies.values()) * 1e-6

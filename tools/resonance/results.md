@@ -46,28 +46,28 @@ The largest part of the shaking force turns once in each turn of the crank, so i
 
 ## Force on the frame lugs
 
-Largest repeated force on one lug, fore and aft and up together, in kN, with the speed where it comes. Full throttle, raised inlet, average cycle, damping 2% (assumed). The best counterweight is the one that gives the least shaking force at 9,000 rpm (`tools/cranktrain`).
+Largest repeated force on one lug, fore and aft and up together, in kN (half the largest change between any two moments of the cycle), with the speed where it comes. Full throttle, raised inlet, average cycle, damping 2% (assumed). The best counterweight is the one that gives the least shaking force at 9,000 rpm (`tools/cranktrain`).
 
 | Stiffness, kN/mm | Counterweight | Upper, to 9,000 rpm | Upper, to 8,000 rpm | Lower rear, to 9,000 rpm | Swingarm pivot, to 9,000 rpm |
 |---|---|---|---|---|---|
-| 5 | as drawn | 33.5 at 6,350 | 33.5 at 6,350 | 18.6 at 8,450 | 17.1 at 8,450 |
-| 10 | as drawn | 64.7 at 8,800 | 11.9 at 8,000 | 25.0 at 8,800 | 8.2 at 8,800 |
-| 20 | as drawn | 10.4 at 8,000 | 10.4 at 8,000 | 10.0 at 8,000 | 9.0 at 8,000 |
-| 30 | as drawn | 8.8 at 9,000 | 5.9 at 7,150 | 6.0 at 9,000 | 4.8 at 9,000 |
-| 50 | as drawn | 9.8 at 8,650 | 4.4 at 6,950 | 3.9 at 8,700 | 2.2 at 8,550 |
-| 70 | as drawn | 5.2 at 9,000 | 5.0 at 7,800 | 2.2 at 9,000 | 2.2 at 9,000 |
-| 100 | as drawn | 5.7 at 8,700 | 3.1 at 8,000 | 2.3 at 8,900 | 2.2 at 8,700 |
-| 200 | as drawn | 3.9 at 9,000 | 3.4 at 7,350 | 2.2 at 9,000 | 2.0 at 9,000 |
-| 300 | as drawn | 4.0 at 9,000 | 3.8 at 7,950 | 1.9 at 9,000 | 2.0 at 8,850 |
-| 5 | best | 13.2 at 6,350 | 13.2 at 6,350 | 5.7 at 6,400 | 5.0 at 8,450 |
-| 10 | best | 24.7 at 8,800 | 6.2 at 5,850 | 9.6 at 8,850 | 5.4 at 8,850 |
-| 20 | best | 9.2 at 8,000 | 9.2 at 8,000 | 9.1 at 8,000 | 8.6 at 8,000 |
-| 30 | best | 6.8 at 9,000 | 4.8 at 7,100 | 5.2 at 9,000 | 4.8 at 9,000 |
-| 50 | best | 8.3 at 8,650 | 3.3 at 6,900 | 3.2 at 8,700 | 1.7 at 8,550 |
-| 70 | best | 3.7 at 9,000 | 3.6 at 7,750 | 1.5 at 7,750 | 1.6 at 9,000 |
-| 100 | best | 4.0 at 8,700 | 2.2 at 6,200 | 1.7 at 8,700 | 1.8 at 8,750 |
-| 200 | best | 2.3 at 9,000 | 2.3 at 7,350 | 1.5 at 9,000 | 1.4 at 9,000 |
-| 300 | best | 2.4 at 7,950 | 2.4 at 7,950 | 1.3 at 8,050 | 1.5 at 8,000 |
+| 5 | as drawn | 33.5 at 6,350 | 33.5 at 6,350 | 18.5 at 8,450 | 16.9 at 8,450 |
+| 10 | as drawn | 64.7 at 8,800 | 11.9 at 8,000 | 24.9 at 8,800 | 8.1 at 8,850 |
+| 20 | as drawn | 8.1 at 8,000 | 8.1 at 8,000 | 9.9 at 8,000 | 8.7 at 8,000 |
+| 30 | as drawn | 7.7 at 9,000 | 5.9 at 7,150 | 6.0 at 9,000 | 4.6 at 9,000 |
+| 50 | as drawn | 9.8 at 8,650 | 4.3 at 6,950 | 3.7 at 8,700 | 2.1 at 8,550 |
+| 70 | as drawn | 5.1 at 9,000 | 5.0 at 7,800 | 2.0 at 9,000 | 2.1 at 9,000 |
+| 100 | as drawn | 5.7 at 8,700 | 3.1 at 8,000 | 2.2 at 8,700 | 2.1 at 8,700 |
+| 200 | as drawn | 3.8 at 9,000 | 3.4 at 7,350 | 2.0 at 9,000 | 2.0 at 9,000 |
+| 300 | as drawn | 4.0 at 9,000 | 3.8 at 7,950 | 1.9 at 9,000 | 1.9 at 9,000 |
+| 5 | best | 13.2 at 6,350 | 13.2 at 6,350 | 4.9 at 6,350 | 4.8 at 8,450 |
+| 10 | best | 24.6 at 8,800 | 5.5 at 5,850 | 8.6 at 8,800 | 5.4 at 8,850 |
+| 20 | best | 7.7 at 8,000 | 7.7 at 8,000 | 9.0 at 8,000 | 8.5 at 8,000 |
+| 30 | best | 5.7 at 9,000 | 4.8 at 7,100 | 5.0 at 9,000 | 4.6 at 9,000 |
+| 50 | best | 8.2 at 8,650 | 3.3 at 6,900 | 3.1 at 8,700 | 1.6 at 8,550 |
+| 70 | best | 3.6 at 9,000 | 3.6 at 7,750 | 1.4 at 7,750 | 1.5 at 9,000 |
+| 100 | best | 4.0 at 8,700 | 2.2 at 6,200 | 1.6 at 8,700 | 1.7 at 8,750 |
+| 200 | best | 2.3 at 9,000 | 2.3 at 7,350 | 1.4 at 9,000 | 1.4 at 9,000 |
+| 300 | best | 2.4 at 7,950 | 2.4 at 7,950 | 1.2 at 8,050 | 1.5 at 8,000 |
 
 The upper lugs at chosen speeds with the counterweight as drawn, larger of the two, fore and aft / up, in kN:
 
@@ -89,13 +89,13 @@ How the assumed damping changes the largest force on an upper lug up to 9,000 rp
 |---|---|---|---|
 | 5 | 66.7 | 33.5 | 16.7 |
 | 10 | 129.5 | 64.7 | 32.2 |
-| 20 | 18.3 | 10.4 | 6.5 |
-| 30 | 10.2 | 8.8 | 7.3 |
+| 20 | 14.7 | 8.1 | 6.2 |
+| 30 | 9.7 | 7.7 | 6.5 |
 | 50 | 16.8 | 9.8 | 6.5 |
-| 70 | 7.1 | 5.2 | 4.9 |
+| 70 | 7.1 | 5.1 | 4.8 |
 | 100 | 8.0 | 5.7 | 4.6 |
-| 200 | 4.6 | 3.9 | 3.8 |
-| 300 | 5.0 | 4.0 | 3.8 |
+| 200 | 4.6 | 3.8 | 3.7 |
+| 300 | 4.9 | 4.0 | 3.8 |
 
 ## Stress
 

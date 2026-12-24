@@ -89,10 +89,18 @@ class Mounted:
         return self.shapes @ (self.shapes.T @ push / down)
 
     def lug_forces(self, forces, rpm, damping):
-        """Half the range of the force on each lug through the cycle: across, fore and aft, up. In kN."""
+        """The repeated force on each lug: across, fore and aft, up, and the last two together. In kN.
+
+        Each is half the largest change between any two moments, so the last one keeps the timing of its two parts."""
         turn = np.exp(1j * np.outer(np.arange(1, HALF_ORDERS + 1), np.linspace(0, 2 * math.pi, MOMENTS, False)))
         f = self.k * (self.lugs @ self.answer(forces, rpm, damping) @ turn).real.reshape(6, 3, -1) / 1e3
-        return np.ptp(f, axis=2) / 2
+        return np.column_stack([np.ptp(f, axis=2) / 2, half_change(f[:, 1:])])
+
+
+def half_change(y):
+    """Half the largest distance between any two moments of y[item, part, moment]."""
+    dot, size = np.einsum("eam,ean->emn", y, y), (y ** 2).sum(1)
+    return np.sqrt(np.maximum(size[:, :, None] + size[:, None] - 2 * dot, 0).max((1, 2))) / 2
 
 
 def five(s):
@@ -116,9 +124,7 @@ def half_range(y, volume, leave=50):
     high = np.linalg.norm(y - y.mean(2)[:, :, None], axis=1).max(1)      # an upper limit
     pick = np.flatnonzero(high >= level)                    # only these can sit at or above the level, so try every pair on them
     for i in range(0, len(pick), 500):
-        v = y[pick[i:i + 500]].astype(float)
-        dot, size = np.einsum("eam,ean->emn", v, v), (v ** 2).sum(1)
-        low[pick[i:i + 500]] = np.sqrt(np.maximum(size[:, :, None] + size[:, None] - 2 * dot, 0).max((1, 2))) / 2
+        low[pick[i:i + 500]] = half_change(y[pick[i:i + 500]].astype(float))
     order = np.argsort(low)
     at = order[np.searchsorted(np.cumsum(volume[order]), volume.sum() - leave)]
     return low[at], at
@@ -211,7 +217,7 @@ def main():
         meets = [f"{60 * f:,.0f}" for f in mounted[k].f if 60 * f < last]
         out.append(f"| {k / 1e3:g} | {mounted[k].f[0]:.0f} | {', '.join(meets) or 'none'} | {Mounted(small, k, 0.2).f[0]:.0f} |")
     out += ["", "## Force on the frame lugs", "",
-            f"Largest repeated force on one lug, fore and aft and up together, in kN, with the speed where it comes. Full throttle, raised inlet, average cycle, damping {half:.0%} (assumed). The best counterweight is the one that gives the least shaking force at 9,000 rpm (`tools/cranktrain`).", "",
+            f"Largest repeated force on one lug, fore and aft and up together, in kN (half the largest change between any two moments of the cycle), with the speed where it comes. Full throttle, raised inlet, average cycle, damping {half:.0%} (assumed). The best counterweight is the one that gives the least shaking force at 9,000 rpm (`tools/cranktrain`).", "",
             "| Stiffness, kN/mm | Counterweight | Upper, to 9,000 rpm | Upper, to 8,000 rpm | Lower rear, to 9,000 rpm | Swingarm pivot, to 9,000 rpm |", "|---|---|---|---|---|---|"]
     drawn = forces.train.unbalance
     parts = {}
@@ -221,7 +227,7 @@ def main():
         for k in ks:
             table = np.array([mounted[k].lug_forces(p, int(r), half) for p, r in zip(pushes, speeds)])
             parts[title, k] = table
-            radial = np.hypot(table[..., 1], table[..., 2])
+            radial = table[..., 3]
             a, b = worst(radial, speeds, last), worst(radial, speeds, 8000)
             cell = lambda v: f"{v[0]:.1f} at {v[1]:,}"
             out.append(f"| {k / 1e3:g} | {title} | {cell(a[0])} | {cell(b[0])} | {cell(a[1])} | {cell(a[2])} |")
@@ -236,8 +242,7 @@ def main():
     for k in ks:
         row = []
         for d in INPUTS["damping"]:
-            t = np.array([mounted[k].lug_forces(p, int(r), d)[:2, 1:] for p, r in zip(pushes, speeds)])
-            row.append(f"{np.hypot(t[..., 0], t[..., 1]).max():.1f}")
+            row.append(f"{max(mounted[k].lug_forces(p, int(r), d)[:2, 3].max() for p, r in zip(pushes, speeds)):.1f}")
         out.append(f"| {k / 1e3:g} | " + " | ".join(row) + " |")
     if (HERE / "stress.csv").exists():
         rows = list(csv.DictReader(open(HERE / "stress.csv")))
