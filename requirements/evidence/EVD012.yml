@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 42 N m 1.35 left, 1.44 right
+- keyword: 42 N m 1.75 left, 1.69 right
   path: model/README.md
   type: file
 result: against
-reviewed: HkLTH_P3gjQ78M04hOkl6EmbByw7ID-LEjPlQ20e53w=
+reviewed: k9yrCLvIlQEopxsb1kLFEjkTy9EqHhrZ1zDIBm9GMI4=
 source: model/README.md
 status: calculated
 text: |
-  The second bearing wall, with reshaped notches, cuts the largest bearing tilt from 45 to 5.1 µm, and most of the wall passes the fatigue target. With the main shells pressed in and the case 100 K warmer, the lowest points read 1.35 left and 1.44 right on the 42 N m curve, and 1.24 and 1.35 with the raised inlet, against 1.5 (assumed).
-version: 1798089238-b311
+  The second bearing wall, with reshaped notches, cuts the largest bearing tilt from 45 to 5.1 µm, and most of the wall passes the fatigue target. The wall is now 8 mm thick (decision D-44). With the main shells pressed in and the case 100 K warmer, the lowest points on the whole-case mesh read 1.75 left and 1.69 right on the 42 N m curve, and 1.58 and 1.56 on the upper torque estimate, against 1.5 (assumed). On a finer mesh, three square corners without a casting radius read down to 1.24. The tilt was not calculated again.
+version: 1798116223-cf5a

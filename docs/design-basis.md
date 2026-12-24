@@ -114,7 +114,7 @@ Use the case that loads each part more:
 | Gearbox bearings as a set, reference ride | 814 hours custom, 444 modified | 649 hours custom, 339 modified | Upper estimate |
 | Hardest pull in first gear, sport | 6.0 kN at the chain | the same, because the tyre slips at 35 N m | Either |
 
-The crank meets the 1.5 target on the average cycle with either case: its lowest factor is 1.61 with the upper estimate and 1.75 at 42 N m. The bearing walls miss it with either case when the case is 100 K warmer. Their lowest factor is 1.22 on the left and 1.29 on the right with the upper estimate, and 1.35 and 1.43 at 42 N m (calculated, [record](../model/checks/results-1798103462-e7ac/wall_crank_upper_torque.txt)). The upper estimate is therefore the case to use for both. The strongest cycles have not been run with it.
+The crank meets the 1.5 target on the average cycle with either case: its lowest factor is 1.61 with the upper estimate and 1.75 at 42 N m. The bearing walls, now 8 mm thick (D-44), meet it with either case except at three square corners that the model draws without a casting radius. On the whole-case mesh, with the case 100 K warmer, the lowest factor is 1.58 on the left and 1.56 on the right with the upper estimate, and 1.75 and 1.69 at 42 N m. On a finer mesh the three corners come down to 1.24 on the left and 1.31 on the right with the upper estimate (calculated, [record](../model/checks/results-1798116223-cf5a/walls.txt)). The upper estimate is therefore the case to use for both. The strongest cycles have not been run with it.
 
 Both sets are calculated ([`tools/loadcases`](../tools/loadcases/results.md), which also gives the modified engine).
 
@@ -354,20 +354,19 @@ The firing forces act out to the ring where the gasket seals. They are given for
 
 | Check, custom engine | Result | Target |
 |---|---|---|
-| Bearing wall fatigue factor, 3,000 rpm, raised inlet | 1.14 left, 1.36 right | 1.5 (assumed) |
-| On the 42 N m curve, 2,000 to 9,000 rpm in steps of 1,000 | left 1.21 to 1.27, lowest at 2,000 rpm; right 1.45 to 1.49, lowest at 2,000, 8,000 and 9,000 rpm | 1.5 |
-| Untuned, 2,000 to 9,000 rpm in steps of 1,000 | 1.50 left at 2,000 rpm, 1.78 right at 4,000 rpm | 1.5 |
+| Bearing wall fatigue factor, upper torque estimate, 2,000 to 9,000 rpm in steps of 1,000 | 1.54 or more, except at three square corners, lowest 1.24 left and 1.31 right | 1.5 (assumed) |
+| The same on the 42 N m curve | 1.59 or more, except at two of those corners, lowest 1.32 left and 1.44 right | 1.5 |
 | Bearing tilt over 24 mm | 5.1 µm | none set |
 | Head walls | down to 0.1 mm read beside the exhaust branches ([port check](../model/checks/results-1798042194-40a8/port_area_after.txt)) | not acceptable; to be redrawn |
 
-The fatigue factors are calculated for the case halves of version 1798085895-1e16, with the head oil drillings of D-24 and the cylinder pressures of D-21 ([by speed](../model/checks/results-1798085895-1e16/wall_by_speed.txt)). The tilt is calculated for D-20 ([tilt](../model/checks/results-1798071962-5505/bearing_tilt.txt)), on assumed casting strength, except the head walls, which were measured in the model. The press fit of the bearing shells is not in these factors, and it is expected to lower them.
+The fatigue factors are calculated for the 8 mm walls of D-44, on a fine mesh, with the bearing shells pressed in and the case both cold and 100 K warmer ([record](../model/checks/results-1798116223-cf5a/walls.txt)). The tilt is calculated for D-20 ([tilt](../model/checks/results-1798071962-5505/bearing_tilt.txt)), on assumed casting strength, except the head walls, which were measured in the model.
 
 **Basis**
 
-1. **The bearing wall does not meet its target on the 42 N m curve.** The left wall falls short at every speed and the right wall falls just short at every speed. Holding the torque down at low speed is therefore not enough. Get a foundry's fatigue figure (section 13) before adding metal.
+1. **Three corners of the bearing walls do not meet the target on a fine mesh.** The walls were made 8 mm thick (D-44), and everywhere else their factor is now 1.54 or more, at every speed from 2,000 rpm, on both torque curves. At the three corners the lowest factor is 1.32 on the 42 N m curve and 1.24 on the upper estimate (calculated). The model draws them square, and the casting needs a radius there. A foundry's fatigue figure (section 13) is still needed, because the strength is assumed.
 2. **The head gasket needs a stud clamp load, and the barrel height needs a tolerance.** Neither has been worked out. A wrong barrel height is the reported cause of the original's gasket failures (failure record, failure 2). The clamp calculation should use the highest strongest-cycle force above, 44 kN, on the maker's sealing diameter.
 3. **The mounts have been solved without landing loads or loads from the swingarm.** The lower rear mount and the swingarm pivot wall meet the 1.5 target under the chain pull and the shaking force ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765), calculated). Each upper mount lug carries 1.3 kN or more fore and aft at that target ([calculated](../model/checks/results-1798103462-e7ac/lug_load.txt)), against a rough need of 0.65 to 1.3 kN that rests on an assumed frame stiffness (decisions D-23 and D-42). That estimate leaves out resonance, and the next part gives higher forces.
-4. **Mass** is 40.2 kg as drawn (measured in model version 1798103462-e7ac), with an oil cooler, and about 41.1 kg, from 40.5 to 41.8, with the parts not yet drawn (assumed); both are in [`tools/budgets`](../tools/budgets/results.md). The original is claimed at 32.4 kg (documented, for the SXV 4.5 in a launch report cited in reference data section 14; what that includes is unknown). On the same list of parts, without the cooler, the custom engine is 6.4 kg (5.4 to 7.7) heavier (calculated in the same file). The working target is 39 kg for the complete, dry engine with its oil cooler (decision D-43). Claude chose that figure and the owner has not confirmed it. The same file lists the changes that would meet it, and none has been drawn.
+4. **Mass** is 40.3 kg as drawn (measured in model version 1798116223-cf5a), with an oil cooler, and about 41.1 kg, from 40.6 to 41.9, with the parts not yet drawn (assumed); both are in [`tools/budgets`](../tools/budgets/results.md). The original is claimed at 32.4 kg (documented, for the SXV 4.5 in a launch report cited in reference data section 14; what that includes is unknown). On the same list of parts, without the cooler, the custom engine is 6.5 kg (5.5 to 7.8) heavier (calculated in the same file). The working target is 39 kg for the complete, dry engine with its oil cooler (decision D-43). Claude chose that figure and the owner has not confirmed it. The same file lists the changes that would meet it, and none has been drawn.
 5. **Modified engine:** its castings are used within the original's own limits. Its lower rev limit cuts inertia loads, and 12:1 cuts the peak pressure by about 6% at 3,000 rpm (calculated). A casting that is already cracked or corroded may still fail, so the castings have to be inspected before they are reused.
 
 ### Vibration of the custom engine on its mounts
@@ -448,7 +447,7 @@ The custom engine's materials are as drawn in the model and listed with their pr
 | Part | Material now | Governing point | Basis |
 |---|---|---|---|
 | Heads and barrels | A356-T6 (custom) | Strength when hot. In the related T7 temper, yield falls from 211 MPa cold to 184 at 150 °C, 158 at 200 °C and 122 at 250 °C, and cylinder heads reach up to 250 °C (documented, [PMC7085052](https://pmc.ncbi.nlm.nih.gov/articles/PMC7085052/)) | Check the head with the strength at its own temperature. Room-temperature figures overstate it. A first conduction sum gives 209 to 368 °C between the exhaust valves at 70 mph, which is too hot at its upper end (calculated on assumed heat, not calibrated, [`model/README.md`](../model/README.md), "Corrected cylinder head") |
-| Cases | A356-T6 (custom) | Fatigue at the bearing wall. Lowest factor 1.14 with the raised inlet, 1.21 on the 42 N m curve, against a target of 1.5 (calculated on an assumed strength, section 9) | Ask a foundry for the fatigue strength of its own castings before adding metal. Unknown alloy on the original |
+| Cases | A356-T6 (custom) | Fatigue at the bearing wall. Lowest factor 1.54 on the upper torque estimate, except at three square corners, where it is 1.24, against a target of 1.5 (calculated on an assumed strength, section 9) | Ask a foundry for the fatigue strength of its own castings and for the radius it can cast at those corners. Unknown alloy on the original |
 | Piston | 2618 (custom); 12:1 forging not chosen (modified) | Life against strength. 4032 has about 12% silicon, wears less and needs less cold clearance, because 2618 expands about 15% more. 2618 is stronger and more tolerant of knock (documented, [JE Pistons](https://info.jepistons.com/2618-vs.-4032-material-differences)) | **Proposal:** ask for 4032 first on both engines, as the ride is lightly loaded. Keep 2618 if the pin bosses do not pass in 4032: broken bosses are a known fault |
 | Crank | 32CrMoV13, nitrided (custom); original forging kept (modified) | Fatigue factor 1.53 against 1.5 (calculated on assumed strengths, D-20). Strong tri-metal shells also call for a hard journal (recalled) | A supplier's fatigue figure is needed. Do not regrind a nitrided journal without renewing the case (recalled) |
 | Rods | Titanium 6Al-4V (custom); original kept (modified) | Titanium wears against steel | Coated side faces and a small-end bush are required, D-16 |
@@ -533,7 +532,7 @@ Four other choices in the custom engine become more doubtful with a longer life.
 | Rod bearing, strongest cycles | 62 MPa custom, 67 modified | 55 MPa custom, 59 modified |
 | Rod shell rating to ask for, 10 to 15% above that | 68 to 72 MPa custom, 73 to 77 modified | 60 to 63 MPa custom, 65 to 68 modified |
 | Highest main bearing load, custom | 19.0 kN | 16.7 kN |
-| Bearing wall fatigue factor, custom; target 1.5 | 1.21 left, 1.45 right | 1.41 left, 1.65 right |
+| Bearing wall fatigue factor, custom; target 1.5 | 1.32 left, 1.44 right, at square corners (D-44) | not calculated for the walls of D-44; higher than at 42 N m |
 | Chain pull, hardest in first gear | 7.2 kN | 6.2 kN |
 | Load on the output bearing in that pull | 13.6 kN | 11.6 kN |
 | Gearbox bearings as a set | about 410 hours modified, 690 custom | 480 hours modified, 780 custom |
@@ -608,7 +607,7 @@ If one engine has to accept either tuning, each part needs the higher of the two
 | Part | Harder tuning | Size it for |
 |---|---|---|
 | Rods, caps, rod bolts, valves and springs | Sport | The sport limiter, and 10% over it. At 8,000 rpm the inertia load is 79% of the custom engine's sport load, and 64% of the modified engine's |
-| Crank, bearing walls, head studs and gasket | Equal at 42 N m | 42 N m from 2,000 rpm. The adventure tuning applies the same torque for a longer life. The left bearing wall's fatigue factor is 1.21 in both, against a target of 1.5 |
+| Crank, bearing walls, head studs and gasket | Equal at 42 N m | 42 N m from 2,000 rpm. The adventure tuning applies the same torque for a longer life. The bearing walls' lowest fatigue factor is 1.32 in both, at a square corner of the left wall with a cold case, against a target of 1.5 |
 | Rod shells | Equal at 42 N m | 68 to 72 MPa custom, 73 to 77 modified (section 6) |
 | Alternator rotor joint | Sport | 185 N m at 2% damping, against 171 below 8,000 rpm |
 | Pistons, rings, cam lobes, valve seats and shells, for wear | Adventure | 1,000 hours and about 260 million crank turns, against about 112 million |

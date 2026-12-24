@@ -390,3 +390,22 @@ Chosen by Claude as a working figure, for issue #185. **The owner has not confir
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: the owner sets another figure; a weighed original engine that differs much from 32.9 kg; loads that need the metal; or half as much crank inertia again, which would add about 1.1 kg (calculated).
+
+## D-44 Main bearing walls 8 mm thick in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #14. Nothing has been built or tested. They change the walls of D-14 and D-17. The figures are calculated on an assumed fatigue strength of 52.5 MPa, with the main shells pressed in, and are in [`walls.txt`](../model/checks/results-1798116223-cf5a/walls.txt).
+
+- **Fault.** The lowest fatigue factor was 1.22 in the left wall and 1.29 in the right, at 7,000 rpm on the upper torque estimate with the case 100 K warmer than at assembly. The target is 1.5 (assumed).
+- **Thickness.** The second wall is 8 mm thick instead of 6 mm. The added metal is on the side away from the crank, so the gap to the crank webs is unchanged. The rim round the notch is 5 mm wide instead of 3 mm and 4 mm deep instead of 6 mm.
+- **Solid metal.** Behind the most highly stressed places, the metal is left solid from the second wall to the outer wall. In the left half this takes the place of the short tube beside the oil drilling for the rear cylinder head.
+- **Corners.** The upper rib in the gap in front of the wall now runs out to the edge of the gap. The notch is 60 mm wide and 62 mm deep instead of 63 by 60 mm. One drain opening in the left wall moves by 5 mm.
+- **Result on the same mesh as before.** The lowest factors are 1.58 left and 1.56 right on the upper estimate, and 1.75 and 1.69 on the 42 N m curve.
+- **Result on a finer mesh.** Three square corners are below the target: (45, 7, 40) in the left wall, with 1.24 cold and 1.48 warm, and (-35, -8, 60) and (-37, 13, 59) in the right wall, with 1.31 and 1.46 warm. All are on the upper estimate. Every other place is at 1.54 or more.
+- **Shortfall accepted for now.** The model draws those three corners with no casting radius, and the calculated factor there falls as the mesh gets finer. A casting should have a radius of at least 2.5 mm there (assumed). Two fillets tried at the left corner did not raise its factor, so its shape has to be settled with the foundry's radii and solved again.
+- **Mass.** The two halves gain 87 g (measured in the model).
+
+The tilt of the main bearings was not calculated again.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a foundry's fatigue strength well above 52.5 MPa, which would let the walls go back to 6 mm; a wall that the foundry cannot feed or core; or a measured cylinder pressure that differs much from the two curves. The 3D Builds version to go back to is `1798103462-e7ac`.

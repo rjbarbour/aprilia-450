@@ -122,17 +122,14 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
   - The lower rev limit does not reduce the largest load on the rod bearings, because that load occurs at 3,000 rpm. It is calculated as 36 kN ([modified engine results](../tools/modified/results.md)).
   - The 36 kN figure is too high. It was calculated with the raised inlet pressure, which gives a torque of about 48 Nm at 3,000 rpm (calculated). The published maximum torque is 42 Nm at any speed (documented, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
 - **Option 2 (open).** The strength of the new pistons has to be checked around the piston pin. The remaining original parts are in the same position as in option 1.
-- **Option 3 (open).** The bearing wall is the part of the case that supports the main bearings. It misses its fatigue target at the raised inlet pressure. The target is a fatigue factor of at least 1.5 (assumed). The fatigue factor is the calculated margin against fatigue failure.
+- **Option 3 (open).** The bearing wall is the part of the case that supports the main bearings. It was made thicker on 2026-12-24 (decision [D-44](decisions.md)). The target is a fatigue factor of at least 1.5 (assumed). The fatigue factor is the calculated margin against fatigue failure.
 
-  | Load on the bearing wall | Fatigue factor (calculated) | Meets the target of 1.5? |
+  | Place on the bearing walls | Fatigue factor with torque held to 42 Nm (calculated) | Meets the target of 1.5? |
   |---|---|---|
-  | At 3,000 rpm with the raised inlet pressure | 1.14 | No |
-  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.21 | No |
-  | At 3,000 rpm without the raised inlet pressure | 1.51 | Yes |
+  | Lowest of three square corners that still need a casting radius | 1.32 | No |
+  | Everywhere else, lowest | 1.70 | Yes |
 
-  These are the lowest factors for the weaker wall, in the left case half ([wall results by speed](../model/checks/results-1798085895-1e16/wall_by_speed.txt)).
-
-  The load with the raised inlet pressure is too severe, for the reason given under option 1.
+  These are the lowest factors for both walls from 2,000 to 9,000 rpm, with the case cold or 100 K warmer ([wall results](../model/checks/results-1798116223-cf5a/walls.txt)).
 
 ### K4. Sustained road speed
 
@@ -245,7 +242,7 @@ These reasons are judgements. They draw on the evidence in section 4 and on the 
 - **Realistic to manufacture.** Option 1 needs repair work of a kind that a specialist has already done on this engine, so its score rises from 2 to 3. Option 2 also needs new pistons, which nobody has yet agreed to make. By contrast, the custom engine needs a full set of castings. The walls of the custom cases are as thin as 2.0 mm (measured in the [model](../model/README.md)), and no foundry has seen the design.
 - **Cost.** Parts and outside services for option 2 are put at £3,000 to £5,000 (assumed; the breakdown is below). Option 1 leaves out the made-to-order pistons, and the rebuild may already have covered some of the listed work. The score for option 3 uses the owner's estimate given under rule K9.
 - **Risk of ending without a running engine.** Options 1 and 2 start from an engine that has run since its rebuild, although it does not start at present. Every custom part would be new and untested.
-- **Mass.** Options 1 and 2 add about 0.7 kg of oil and a larger oil tank (calculated, [modified engine results](../tools/modified/results.md)). The custom engine is 40.2 kg as drawn (measured in the [model](../model/README.md), with assumed densities), and about 41.1 kg with the parts that are not yet drawn (assumed, [budgets](../tools/budgets/results.md)). The claimed mass of the original engine is 32.4 kg (documented, [reference data, section 14](reference/engine-reference-data.md)).
+- **Mass.** Options 1 and 2 add about 0.7 kg of oil and a larger oil tank (calculated, [modified engine results](../tools/modified/results.md)). The custom engine is 40.3 kg as drawn (measured in the [model](../model/README.md), with assumed densities), and about 41.1 kg with the parts that are not yet drawn (assumed, [budgets](../tools/budgets/results.md)). The claimed mass of the original engine is 32.4 kg (documented, [reference data, section 14](reference/engine-reference-data.md)).
 - **Peak power.** Rule K6 in section 4 gives the evidence. The score of the custom engine rises from 1 to 2, because its middle estimate is now above both thresholds on the same basis as the other options. The low end of its range stays at 0, because no custom engine has been run and part of the estimated range is below 45 hp.
 - **Power-to-weight and response.** The custom engine is estimated to make about 5 hp less than option 2 and to be about 8.6 kg heavier than the claimed mass of the original engine, so its score stays at 1. Response has not been calculated.
 - **Cruising efficiency.** At a steady 70 mph with 15/44 sprockets, option 2 is estimated to use 4.4 litres per 100 km and the custom engine 4.5 (calculated, [design basis](design-basis.md)). The difference is small against the uncertainty of the model, and no fuel consumption has been measured.
