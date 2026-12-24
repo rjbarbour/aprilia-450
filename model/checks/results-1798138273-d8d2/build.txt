@@ -1,0 +1,7 @@
+Build of model version 1798138273-d8d2 (model/README.md).
+463 bodies, 40.490 kg. No overlaps at the drawn pose. The ten crank angles of version 1798137135-009c were not repeated. The gaps round the rocker and its roller were measured at 56 crank angles over two turns (roller_gaps.txt).
+The bodies that differ from version 1798137135-009c (results-1798137135-009c/build.txt):
+
+"front.rocker": about x -31.7..11.3, y -217.71..-182.58, z 123.45..218.46 mm, 26123 mm3, 205.1 g
+"front.rocker_roller": about x -14.2..-6.2, y -195.58..-181.58, z 205.47..219.46 mm, 1004 mm3, 7.9 g
+The rear rocker and roller are the same parts as the front ones.

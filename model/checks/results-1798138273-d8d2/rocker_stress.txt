@@ -1,4 +1,4 @@
-The exhaust rocker of decision D-47, solved with tools/strength/rocker/rocker.py on 2026-12-24. Every figure is calculated. The highest tension allowed is 214.5 MPa: a yield strength of 650 MPa times 0.33, both assumed. The target factor is 1.5.
+The exhaust rocker of decision D-49, solved with tools/strength/rocker/rocker.py on 2026-12-24. Every figure is calculated. The highest tension allowed is 214.5 MPa: a yield strength of 650 MPa times 0.33, both assumed. The target factor is 1.5.
 
 Exhaust rocker, 1400 N at the roller, 1523 N at the two valves. The pin bends; elements 0.9 mm round the pin; clearance 0.01 mm on the radius
   mass 205 g, inertia about the pin 111 kg mm2, greatest movement 0.066 mm

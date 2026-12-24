@@ -1,6 +1,7 @@
 partdown 2
 part "Cylinder head" {
-  material "A356-T6" (density: 0.00268 g/mm3)
+  // why: A356-T6 gave a lowest fatigue factor of 1.24 against a target of 1.5. This alloy, with the pocket in the coolant space, gives 1.56 on the bending strengths measured on specimens cut from sand-cast cylinder heads (calculated, #249, D-48)
+  material "AlSi7Cu0.5Mg0.3-T7" (density: 0.00268 g/mm3)
   color "#b9bcc0"
   made by cast then heat_treat then machine as "Low-pressure sand casting"
 
@@ -262,6 +263,11 @@ part "Cylinder head" {
   sketch deck_edge on xy(core_top - cove) { low = polygon([[-40, -6], [40, -6], [40, 28], [19, 37], [5, 35.5], [-5, 35.5], [-19, 37], [-40, 28]], corner: [0, 0, 0, 3, 8, 8, 3, 0]) }
   sketch deck_roof on xy(core_top) { high = polygon([[-40, -6], [40, -6], [40, 28], [19, 34.3], [5, 32.9], [-5, 32.9], [-19, 34.3], [-40, 28]], corner: [0, 0, 0, 3, 8, 8, 3, 0]) }
   deck_slope = cut(loft: [deck_edge, deck_roof])
+  // why: the drilling to the exhaust valves broke through this space's upper edge, and the calculated fatigue factor where the two met was 1.29 on a fine mesh, the lowest in the head (#249). A round pocket moves the edge away, so that the drilling comes out in the flat roof
+  sketch mouth_low on xy(core_top - cove) { low = circle(r: 6.5, center: [0, 33]) }
+  mouth_room = cut(mouth_low, depth: core_top - cove - 32.7)
+  sketch mouth_high on xy(core_top) { high = circle(r: 4.5, center: [0, 33]) }
+  mouth_slope = cut(loft: [mouth_low, mouth_high])
   plug_post = tube(along: [[0, 0, core_top - cove - 0.5], [0, 0, core_top + 0.5]], d: 28.6, wall: 3.8)
   // why: the guides lean, and a round post under each left only 0.6 mm of metal at the top of this space. A sleeve that follows the guide keeps 2.5 mm all round it
   ex_sleeve_a = tube(along: [[ex_x, ex_y + 24 * su, seat_z + 24 * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)

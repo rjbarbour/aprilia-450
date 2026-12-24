@@ -1,4 +1,4 @@
-Made with rollergap.py for decision D-47, on the source of live version 1798129348-24b3 with the new rocker and roller.
+Made with rollergap.py for decision D-49, on the source of live version 1798129348-24b3 with the new rocker and roller.
 Running, lift pin in: least gap at 56 crank angles over two turns, mm
   front.rocker_roller to front.cam             0.00  crank at 39
   rear.rocker_roller to rear.cam               0.00  crank at 26

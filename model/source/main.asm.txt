@@ -35,7 +35,7 @@ assembly "77 degree V-twin engine, second pass" {
   joint case_screw_14_in = fixed(case_left.joint_screw_14, case_screw_14.seat, same_way: true)
   use case_screw_15 = part("case_screw_m7.part", length: 80)
   joint case_screw_15_in = fixed(case_left.joint_screw_15, case_screw_15.seat, same_way: true)
-  use case_screw_16 = part("case_screw_m7.part", length: 80)
+  use case_screw_16 = part("case_screw_m7.part", length: 85)
   joint case_screw_16_in = fixed(case_left.joint_screw_16, case_screw_16.seat, same_way: true)
   use case_screw_17 = part("case_screw_m6.part", length: 80)
   joint case_screw_17_in = fixed(case_left.joint_screw_17, case_screw_17.seat, same_way: true)
@@ -43,6 +43,8 @@ assembly "77 degree V-twin engine, second pass" {
   joint case_dowel_1_in = fixed(case_left.case_dowel_1, case_dowel_1.joint_face, same_way: true)
   use case_dowel_11 = part("ring_dowel.part")
   joint case_dowel_11_in = fixed(case_left.case_dowel_11, case_dowel_11.joint_face, same_way: true)
+  use case_dowel_16 = part("ring_dowel.part", outer: 11, inner: 8)
+  joint case_dowel_16_in = fixed(case_left.case_dowel_16, case_dowel_16.joint_face, same_way: true)
 
   // Crank train: its spin joint is the one that drives every other motion
   use crank_train = assembly("crank_train.asm")
