@@ -93,6 +93,15 @@ Failures 9, 11 and 12 get inspection only, and only when the engine is next open
 
 No mount, output shaft or port face moves.
 
+## D-19 The repository is the record of the model, and `shared.json` owns the dimensions parts share (2026-12-23)
+Drafting choices made by Claude within the current pass, from the architecture review on issue #34; the owner can change them. They replace two sources of truth, the 3D Builds design and `model/source/`, and sizes written out separately in each part that uses them.
+
+- **`main` is the record of the model.** The 3D Builds design is the working copy of whoever holds the turn to save it. A turn starts by comparing the two and ends with a pull request. Reason: on 2026-12-23 a save from one session overwrote another's work.
+- **[`model/shared.json`](../model/shared.json) defines each dimension that several files repeat.** `model/generators/shared.py` writes the copies, and `tools/checks.sh` fails when one disagrees. The mounts, ports, output shaft, deck height and cylinder angles stay with section 6 of the reference data and `tools/interface/`. Reason: a Partdown file cannot read a value from another, and of 68 trial builds that each changed one part's copy of a shared size, 31 gave no warning (measured, issue #33).
+- **The model language stays Partdown** (D-07) until the trial in issue #22 is reviewed.
+
+No part, position or size changed. Reversal: a change of model language in which parts can share a value, which would make the list and its script unnecessary; or the owner preferring to work in the 3D Builds page first.
+
 ## D-20 Main bearings fed from above through half-grooved shells, and a one-way crankcase breather valve (2026-12-24)
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. They replace two details of the custom engine: main shells grooved all round and fed at the side that carries the firing load, and an open 14 x 8 mm slot through which the crank chamber breathed into the gearbox.
 

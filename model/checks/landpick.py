@@ -1,7 +1,8 @@
-import numpy as np, sys
+import pathlib, numpy as np, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 from scipy import ndimage as ni
 ys = np.arange(-150, 232, 1.0); zs = np.arange(-102, 190, 1.0)
-L = np.load('/home/claude/gen/q/land_case_left.npy'); R = np.load('/home/claude/gen/q/land_case_right.npy')
+L = np.load(paths.scratch('land_case_left.npy')); R = np.load(paths.scratch('land_case_right.npy'))
 def disk(r):
     k = int(np.ceil(r)); a, b = np.mgrid[-k:k+1, -k:k+1]; return (a*a + b*b) <= r*r
 def feas(RL, RR):

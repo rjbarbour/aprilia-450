@@ -1,9 +1,10 @@
 # Is the oil path open from the pump to both rod bearings? Samples points 1 mm apart along the middle of every passage, in order,
 # and asks how far each is from the metal of the cases, the crank and the main shells. A point inside metal means a blocked passage.
-# Run after a plain build:  python3 gen/oilpath.py [project folder]
-import sys, json, math, subprocess, numpy as np
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
-O = json.load(open('/home/claude/gen/oil.json'))
+# Run after a plain build:  python3 model/checks/oilpath.py [project folder]
+import pathlib, sys, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
+O = json.load(open(paths.GENERATORS / 'oil.json'))
 G = np.array(O['G']); D = np.array(O['D']); foot = np.array(O['foot']); out = np.array(O['out']); px = O['px']; fx = O['feed_x']; TX = O['tx']
 GR = np.linalg.norm(G); rad = G / GR; FR = np.linalg.norm(foot)
 P3 = lambda x, yz: np.array([x, yz[0], yz[1]])
@@ -36,21 +37,21 @@ rows = []; tag = []
 # round the channel behind each main shell, through the shell's hole, and once round the groove in its upper half
 a0, a1 = O['feed_turn'] + 360, O['shell_turn']
 arc = lambda x, rr, u, v: [np.array([x, rr * math.cos(math.radians(t)), rr * math.sin(math.radians(t))]) for t in np.linspace(u, v, 60)]
-paths = []
+routes = []
 for side, x in (('left', fx), ('right', -fx)):
-    paths += [('%s channel behind the shell' % side, arc(x, 22, a0, a1)), ('%s shell hole' % side, [P3(x, np.array([math.cos(math.radians(a1)), math.sin(math.radians(a1))]) * q) for q in np.linspace(22, 19.45, 12)]), ('%s groove, upper half' % side, arc(x, 19.4, 4, 176))]
-    paths += [('%s journal, straight across' % side, [np.array([x, 0, z]) for z in np.linspace(-mainr + .5, mainr - .5, 40)])]
-for i, (n, pts) in enumerate(paths):
+    routes += [('%s channel behind the shell' % side, arc(x, 22, a0, a1)), ('%s shell hole' % side, [P3(x, np.array([math.cos(math.radians(a1)), math.sin(math.radians(a1))]) * q) for q in np.linspace(22, 19.45, 12)]), ('%s groove, upper half' % side, arc(x, 19.4, 4, 176))]
+    routes += [('%s journal, straight across' % side, [np.array([x, 0, z]) for z in np.linspace(-mainr + .5, mainr - .5, 40)])]
+for i, (n, pts) in enumerate(routes):
     for q in pts: rows.append(q); tag.append(len(segs) + i)
 for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
-f = '/home/claude/gen/q/oilpath.txt'; np.savetxt(f, np.array(rows), fmt='%.3f')
-subprocess.run(['/home/claude/gen/cad', root, '--probe', 'case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b:' + f], capture_output=True)
+f = paths.scratch('oilpath.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
+paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b')
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):
     m = tag == i; print('%-52s %5.1f mm long, %3d points, least %6.2f' % (n, np.linalg.norm(b - a), m.sum(), d[m].min()))
-for i, (n, pts) in enumerate(paths):
+for i, (n, pts) in enumerate(routes):
     m = tag == len(segs) + i; print('%-52s %5.1f mm long, %3d points, least %6.2f' % (n, sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:])), m.sum(), d[m].min()))
 print('blocked points:', int((d < 0).sum()), 'of', len(d))
