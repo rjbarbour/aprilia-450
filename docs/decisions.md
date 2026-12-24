@@ -125,6 +125,6 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 - **Oil cooler.** The owner requires oil cooling (2026-12-24). This version keeps space for a cooler ahead of the case. Drawing it is issue #156.
 - **Clearance to the frame and tank.** The case's rear edge below the swingarm pivot is cut back, joint screw 9 moves to (207, -28), the recess round the lower rear mount is reshaped, and both valve covers are sloped.
 
-**Interface.** No frame mount, output shaft or port face moves. The recess and the metal round the lower rear mount change shape: about 4 mm is left behind the bolt hole, and its strength is not checked.
+**Interface.** No frame mount, output shaft or port face moves. The recess and the metal round the lower rear mount change shape: about 4 mm is left behind the bolt hole. The lowest fatigue factor there is 3.2, against a target of 1.5, under the chain and shaking loads ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765); calculated on assumed material strengths). Landing loads and swingarm loads are not included.
 
-Reversal: a check that finds the lower rear mount too weak; a real frame that differs from the scan by more than the 1.1 mm gap; a wet clutch that slips in the engine oil that is chosen; or a decompressor that comes back out above idle speed.
+Reversal: a check with landing and swingarm loads that finds the lower rear mount too weak; a real frame that differs from the scan by more than the 1.1 mm gap; a wet clutch that slips in the engine oil that is chosen; or a decompressor that comes back out above idle speed.
