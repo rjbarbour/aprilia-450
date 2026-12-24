@@ -126,11 +126,11 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
 
   | Load on the bearing wall | Fatigue factor (calculated) | Meets the target of 1.5? |
   |---|---|---|
-  | At 3,000 rpm with the raised inlet pressure | 1.13 | No |
-  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.23 | No |
-  | At 3,000 rpm without the raised inlet pressure | 1.55 | Yes |
+  | At 3,000 rpm with the raised inlet pressure | 1.14 | No |
+  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.21 | No |
+  | At 3,000 rpm without the raised inlet pressure | 1.51 | Yes |
 
-  These are the lowest factors for the weaker wall, in the left case half ([wall results by load](../model/checks/results-1798071962-5505/wall_fatigue.txt) and [by speed](../model/checks/results-1798071962-5505/wall_by_speed.txt)).
+  These are the lowest factors for the weaker wall, in the left case half ([wall results by speed](../model/checks/results-1798085895-1e16/wall_by_speed.txt)).
 
   The load with the raised inlet pressure is too severe, for the reason given under option 1.
 
@@ -167,7 +167,7 @@ All three options are compared with both thresholds: the 45 hp set before scorin
 **The power figures for the options are not comparable, and they must not be used to rank the engines.** Both ranges below come from the same cylinder model. The low figure leaves out pipe tuning. The high figure uses the inlet pressure that makes the model match the claimed 55 hp of the original engine. The custom engine was given the same rise in pressure, although its own pipe tuning has not been worked out. Separate work is estimating both engines on the same basis, and its results will replace these figures.
 
 - **Options 1 and 2 (open).** At the proposed limit of 10,000 rpm, the model gives 37 to 55 hp (calculated, [modified engine results](../tools/modified/results.md)). Both thresholds fall inside that range. An earlier version of this comparison gave 49 to 54 hp, which assumed that the engine makes its claimed 55 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385)). The published figures of 51.3 and 55 hp for the standard engine are above both thresholds (documented). They apply to the standard engine, and the owner's engine has not been tested.
-- **Option 3 (open).** At 9,000 rpm, the highest speed calculated, the model gives 38 to 52 hp (calculated, [cylinder model results](../tools/cylinder/results.md)). Both thresholds fall inside that range too. The model has not been matched to a real engine.
+- **Option 3 (open).** At 9,000 rpm, the highest speed calculated, the model gives 37 to 51 hp (calculated, [cylinder model results](../tools/cylinder/results.md)). Both thresholds fall inside that range too. The model has not been matched to a real engine.
 
 ### K7. Known failures of the original engine
 

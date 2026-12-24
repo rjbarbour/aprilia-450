@@ -1,0 +1,14 @@
+partdown 2
+part "Head stud washer" {
+  material "4340 steel" (density: 0.00785 g/mm3)
+  color "#8d9299"
+  bought
+  designation "Hardened and ground washer, {inner} x {outer} x {thick}"
+  // why: the nut alone would press on the aluminium with about 154 MPa at 35 kN. This washer brings it to about 119 MPa (calculated)
+  param outer: length = 22 in 18..26 "Outside diameter"
+  param inner: length = 10.5 in 10.2..11 "Inside diameter"
+  param thick: length = 3 in 2..4 "Thickness"
+  sketch plan on xy { ring = circle(d: outer) - circle(d: inner) }
+  washer = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

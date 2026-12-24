@@ -3,7 +3,7 @@ part "Throttle body" {
   material "A380 aluminium" (density: 0.0027 g/mm3)
   color "#9a9ea4"
   bought
-  designation "Throttle body, {bore} mm, with butterfly, cable lever and position sensor"
+  designation "Throttle body, {bore} mm, with two-screw flange, butterfly, cable lever and position sensor"
   param bore: length = 38 in 36..42 "Throttle bore"
   param injector_turn: angle = 0 in -180..180 "Injector boss, turned about the bore from the side that faces the other cylinder"
   param plug_side: count = 1 in -1..1 "Which way the injector's connector points"
@@ -16,6 +16,11 @@ part "Throttle body" {
   // rough: a stand-in for a bought unit; the butterfly, spindle, lever and sensor show where they are, not their real shapes
   sketch plan on xy(4) { body = circle(d: bore + 10) - circle(d: bore) }
   body = extrude(plan, 66)
+  // why: a flange held to the head by two M6 screws, through the inlet spacer. Before this the throttle body was held by nothing. The lugs match the original head's screw positions, measured on the scan
+  sketch flange_plan on xy(4) { outline = slot(from: [0, 0], to: [27.9, 16.25], width: 52, end_width: 17) + slot(from: [0, 0], to: [-27.9, -16.25], width: 52, end_width: 17) - circle(d: 6.6, center: [27.9, 16.25]) - circle(d: 6.6, center: [-27.9, -16.25]) }
+  flange = extrude(flange_plan, 10)
+  sketch groove_plan on xy(5.5) { groove = circle(r: 23.6) - circle(r: 20.9) }
+  groove = cut(groove_plan, depth: 2)
   spindle_boss = tube(along: [[-bore / 2 - 9, 0, 38], [bore / 2 + 9, 0, 38]], d: 13)
   injector_boss = tube(along: [[14 * su, -14 * cu, 22], [36 * su, -36 * cu, 44]], d: 20)
   bore_again = cut(along: [[0, 0, 3], [0, 0, 71]], d: bore)
@@ -31,12 +36,15 @@ part "Throttle body" {
   spindle = tube(along: [[-bore / 2 - 9, 0, 38], [bore / 2 + 13, 0, 38]], d: 8)
   butterfly = tube(along: [[0, -0.8 * so, 38 - 0.8 * co], [0, 0.8 * so, 38 + 0.8 * co]], d: bore - 0.4)
   // Cable lever on the +X end of the spindle, position sensor on the -X end
-  sketch lever_plan on yz(bore / 2 + 10) { arm = circle(d: 14, center: [0, 38]) + polygon([[-5, 38], [5, 38], [20, 60], [12, 64]]) + circle(d: 9, center: [16, 62]) }
+  // why: the lever stands up and the sensor sits 4 mm off the spindle, so that a hex key reaches both flange screws
+  sketch lever_plan on yz(bore / 2 + 10) { arm = circle(d: 14, center: [0, 38]) + polygon([[-5, 38], [5, 38], [4, 64], [-4, 64]]) + circle(d: 9, center: [0, 64]) }
   lever = extrude(lever_plan, 3)
-  sketch sensor_plan on yz(-bore / 2 - 9) { box = rect(28, 24, center: [0, 38], corner: 4) }
+  sketch sensor_plan on yz(-bore / 2 - 9) { box = rect(28, 24, center: [4, 38], corner: 4) }
   sensor = extrude(sensor_plan, 12, down: true)
   frame rail_post_top = place(origin: [post_x + 31 * pa * su, post_y - 31 * pa * cu, 44 + 31 * pa], z: [pa * su, -pa * cu, pa], x: [plug_side * cu, plug_side * su, 0])
   rail_tap = hole(rail_post_top, at: [0, 0], thread: "M5", depth: 11, thread_depth: 10)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [27.9, 16.25, 14], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [-27.9, -16.25, 14], z: [0, 0, 1], x: [1, 0, 0])
   frame injector_seat = place(origin: [36 * su, -36 * cu, 44], z: [0.70710678 * su, -0.70710678 * cu, 0.70710678], x: [plug_side * cu, plug_side * su, 0])
 }

@@ -1,6 +1,6 @@
 # Model source
 
-Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-24 from the claude.ai 3D Builds design at version `1798083675-4022`. Every design file here is from that version. Version `1798075416-7866` added the chain guides, decompressor, starter clutch and gearbox seals and cleared the frame (issues #15 and #138, decision D-22). Two small corrections followed. Version `1798076302-4671` moves the drain hole of the crankcase breather valve by about 0.06 mm, to the place set in `cases.py` (issue #13). Version `1798076913-7245` makes the rocker follow the decompressor's pin when the starting state is chosen; no solid changes. The build was repeated for both, with the same bodies and mass. The other checks on `1798075416-7866` were not repeated. Version `1798080941-3543` strengthens the two upper frame mount lugs (issue #14, decision D-23). The build, the thinnest wall and the gaps from the new metal to the barrels were measured again on it. Version `1798081553-3c7a` adds the oil feeds to the cylinder heads, the chest drains and the larger tank feed (issue #160, decision D-24). It also makes the live design set the height of the decompressor lift pin as `main` does. The build, the oil passages, the gearbox flood check and six crank angles were checked again on it.
+Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-24 from the claude.ai 3D Builds design at version `1798085895-1e16`. Every design file here is from that version, which adds the rib on the left bearing wall (issue #14) to `1798085127-268e` (issue #173). Version `1798075416-7866` added the chain guides, decompressor, starter clutch and gearbox seals and cleared the frame (issues #15 and #138, decision D-22). Two small corrections followed. Version `1798076302-4671` moves the drain hole of the crankcase breather valve by about 0.06 mm, to the place set in `cases.py` (issue #13). Version `1798076913-7245` makes the rocker follow the decompressor's pin when the starting state is chosen; no solid changes. The build was repeated for both, with the same bodies and mass. The other checks on `1798075416-7866` were not repeated. Version `1798080941-3543` strengthens the two upper frame mount lugs (issue #14, decision D-23). The build, the thinnest wall and the gaps from the new metal to the barrels were measured again on it. Version `1798081553-3c7a` adds the oil feeds to the cylinder heads, the chest drains and the larger tank feed (issue #160, decision D-24). It also makes the live design set the height of the decompressor lift pin as `main` does. The build, the oil passages, the gearbox flood check and six crank angles were checked again on it. Version `1798083675-4022` takes 0.4 kg of surplus metal out of the lay shaft, the lay gear, the oil pump gear, the left cover and the mount spacer (issue #167). Version `1798084603-bdfc` corrects the cylinder heads (issue #162, decision D-27). The build, eight crank angles, the oil passages, the coolant path and the chamber volume were checked again on it. Version `1798085127-268e` fastens the throttle bodies, the stator and the clutch basket, and gives the exhaust outlets their sockets and lugs (issue #173, decision D-28). Version `1798085376-187e` differs from it only in the torque curves of the Try it tab, which follow the new compression ratio (issue #162); `try_it.tab.txt` is from that version.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
@@ -8,10 +8,12 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 
 | Folder | Contents | Count |
 |---|---|---|
-| `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 97 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 118 files |
+| `source/` | The design as the 3D Builds page reads it: `main.asm.txt`, nine sub-assembly files, 104 part files, the two tabs (`try_it`, `build_it`), five stress-test set-ups (`*.test.txt`), `design.json`, `change.json`, `saved-views.json`, and `manifest.txt`, which says which version of the 3D Builds geometry kernel builds the design | 125 files |
 | `generators/` | Python scripts that write some of the source files, a test of them, and the five data files they pass between them: `screws.json` and `oil.json` (written by `cases.py`), `chainpath.json` (by `chainpath.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 14 files |
-| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps | 35 scripts and two tests, with their recorded outputs for each version |
-| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 37 dimensions |
+| `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 38 scripts and three tests, with their recorded outputs for each version |
+| `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
+| `original/` | The source of two other models, the unmodified and the modified RXV 450 engine, which share their parts. [Its own README](original/README.md) describes them; nothing else in this file applies to them except the build tool | 13 files, without the case halves |
+| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 63 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
@@ -39,6 +41,30 @@ python3 model/checks/compare.py compare before.json after.json
 ```
 
 A record took about two and a half minutes on four processor cores (measured). Two records of the same files were identical, and a trial copy with the piston crown raised by 0.05 mm was reported as different, with the pistons, their rings and the valve gaps named (both measured on 2026-12-23; the trial's output is [`checks/results-1798066010-f93a/compare_trial.txt`](checks/results-1798066010-f93a/compare_trial.txt)). The record for version `1798066010-f93a` is [`checks/results-1798066010-f93a/measurements.json`](checks/results-1798066010-f93a/measurements.json). The record for the files here is [`checks/results-1798072148-e299/measurements.json`](checks/results-1798072148-e299/measurements.json) (measured on 2026-12-24). A gap is sampled, so a clash between two of the angles is not seen.
+
+## Which parts touch
+
+`checks/contacts.py` lists every pair of parts that touch, and reports any part that touches nothing. The build tool reports overlaps but not gaps, so a part that floats does not show in a build.
+
+```
+python3 model/checks/contacts.py record custom     # after any change to source/: about a minute, needs the 3D Builds command
+python3 model/checks/contacts.py check             # judge the committed records: needs only Python
+```
+
+Run `record` after every change to a part or assembly file, and commit [`contacts/custom.json`](contacts/custom.json) with the change. `tools/checks.sh` runs `check` on every pull request. It does not measure, because the 3D Builds command is not in this repository. It fails if the model has changed since the record was made; a change to a comment line does not count.
+
+Two parts count as touching when the gap between them, as drawn, is 0.06 mm or less. That limit is chosen for the check (assumed), to fall between two gaps measured in the model: the running fits leave up to 0.05 mm, and the next gap up is 0.09 mm ([`contacts/custom.json`](contacts/custom.json), which lists every gap up to 1 mm). The build tool states that its meshes for this check are within about 0.01 mm of the true surface (documented, in the tolerance it writes with each mesh), and the script stops if one is coarser than 0.02 mm (assumed limit). `check` fails for each of these:
+
+1. A part that touches nothing, or a group of parts that touches only itself.
+2. A part or group that only rubber joins to the engine. A rubber seal does not hold a joint together.
+3. A pair in the `must_touch` list that does not touch.
+4. An entry in the exceptions file that no longer applies, so that the entry goes when the fault is corrected.
+
+[`contacts/custom.expected.json`](contacts/custom.expected.json) holds the exceptions, each with its reason. `loose` lists parts for the first two rules, and `must_touch` lists the required contacts. A `fault` in a `must_touch` entry marks a contact that is known to be missing. An exception marked "Fault" is still a fault, and names the issue that owns it.
+
+**Limits.** The check looks at the drawn position only. It does not show that a part is fastened: the starter motor touches its gear and nothing else, and was found by its `must_touch` entry. It does not show that the right faces meet: before issue #162, studs 1 and 3 of each cylinder touched the head although their nuts stood clear of it (measured on version `1798083675-4022`).
+
+To check another engine model, give the record a name and the model's folder: `contacts.py record unmodified FOLDER`. It then has its own two files in `contacts/`.
 
 ## Change a shared dimension
 
@@ -73,7 +99,7 @@ To write to a copy instead of `source/`, set `ENGINE_PROJECT` to its folder; the
 
 Comments in the source that name a script as `gen/…` mean the one of that name in `generators/` or `checks/`. The scripts that wrote the first versions (`parts2.py`, `cam.py`, `cam3.py`, `build.py`) and the ones that served a finished renaming (`retab.py`, `cmpbodies.py`) were removed in issue #35, because running one would have overwritten later work; they are in the Git history.
 
-These part files are edited by hand and have no generator: `piston`, `inlet_sleeve`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `reed_valve`, `reed_screw`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
+These part files are edited by hand and have no generator: `piston`, `inlet_spacer`, `inlet_o_ring`, `inlet_screw`, `stator`, `stator_screw`, `clutch_bush`, `clutch_hub`, `clutch_pack`, `pressure_plate`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `reed_valve`, `reed_screw`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
 
 ## Which copy is the record
 
@@ -92,13 +118,13 @@ Measured in the model unless marked. The printed output behind each figure taken
 
 | Quantity | Value | Output file |
 |---|---|---|
-| Bodies and mass as drawn | 229 bodies, 36.50 kg (was 36.90 kg) | `results-1798083675-4022/build.txt`; before: `results-1798081553-3c7a/build.txt`, `results-1798080941-3543/build.txt`, `results-1798075416-7866/build.txt`; before: `results-1798072148-e299/build.txt`, `results-1798071962-5505/build.txt`, `results-1798066010-f93a/build.txt`, `results-1798065286-629b/build.txt`, `results-1798043944-db66/build_after_merge.txt` |
+| Bodies and mass as drawn | 269 bodies, 36.90 kg (was 257 bodies and 36.56 kg) | `results-1798085895-1e16/build.txt`; before: `results-1798085127-268e/build.txt`; before: `results-1798084603-bdfc/build.txt`, `results-1798083675-4022/build.txt`, `results-1798081553-3c7a/build.txt`, `results-1798080941-3543/build.txt`, `results-1798075416-7866/build.txt`; before: `results-1798072148-e299/build.txt`, `results-1798071962-5505/build.txt`, `results-1798066010-f93a/build.txt`, `results-1798065286-629b/build.txt`, `results-1798043944-db66/build_after_merge.txt` |
 | Crank mass and unbalance | 2,820 g; 14,182 g mm away from the crankpin (was 2,815 g; 14,254 g mm) | `results-1798071962-5505/crank_mass.txt`; before: `results-1798065286-629b/crank_mass.txt` |
 | Shaking force at 9,000 rpm | 8.5 kN (was 8.4 kN, and 21.3 kN before the heavier webs and titanium rods); 3.6 kN with the best counterweight for these rods; calculated | `tools/cranktrain/results.md` |
 | Crank webs, least gap | to the case 1.50 mm; to a piston 6.75 mm | `results-1798065286-629b/clearances.txt`; again in `results-1798071962-5505/measurements.json` |
 | Case halves | left 4.36 kg (was 4.31), right 4.53 kg (was 4.50) | `results-1798080941-3543/build.txt`; before: `results-1798075416-7866/build.txt`; before: `results-1798071962-5505/build.txt`, `results-1798066010-f93a/build.txt` |
 | Main bearing tilt over 24 mm under the 8 MPa firing load, largest | 5.1 µm (was 5.3, and 45.1 before the second wall), calculated | `results-1798071962-5505/bearing_tilt.txt`; before: `results-1798066010-f93a/bearing_tilt.txt`, `results-1798043944-db66/bearing_tilt.txt`, `results-1798042259-4cfb/bearing_tilt.txt` |
-| Bearing wall fatigue factor, 3,000 rpm, full throttle, lowest | raised inlet 1.13 left, 1.36 right (was 1.11, 1.21 under the same loads); untuned 1.55, 1.86 (was 1.52, 1.65); target 1.5 (assumed); calculated | `results-1798071962-5505/wall_fatigue.txt`; before: `results-1798066010-f93a/wall_fatigue.txt` |
+| Bearing wall fatigue factor, 3,000 rpm, full throttle, lowest | raised inlet 1.14 left, 1.36 right (was 1.13, 1.36); untuned 1.51, 1.80 (was 1.55, 1.86); target 1.5 (assumed); calculated | `results-1798085895-1e16/wall_by_speed.txt`; before: `results-1798071962-5505/wall_fatigue.txt`; before: `results-1798066010-f93a/wall_fatigue.txt` |
 | Upper frame mount lugs, load each carries at a fatigue factor of 1.5 | left 1.0 kN fore and aft, 2.8 kN vertically; right 1.0 and 1.5 kN; calculated, for a load that reverses, with an assumed fatigue strength of 52.5 MPa | `results-1798080941-3543/lug_load.txt` |
 | New lug metal to the barrels, least gap | left 4.7 mm, right 2.4 mm, within the mesh error of 0.23 mm | `results-1798080941-3543/barrel_gaps.txt` |
 | Share of case metal in walls over 6 mm | left 27% (was 34%), right 33% (was 43%), on a 2.5 mm grid | `thick_case_left_after.txt`, `thick_case_right_after.txt` and the two `_before` files |
@@ -127,7 +153,9 @@ Measured in the model unless marked. The printed output behind each figure taken
 | Exhaust port, smallest flow area | 667 mm² (was 632), against 716 mm² in the face bore | same |
 | Metal under each inlet bucket bore | 1.31 mm above the fork | `bucket_floor_after.txt` |
 | Septum nose between the branches of each port fork | 1.5 mm radius (assumed); the noses stand 5.1 mm (inlet) and 4.6 mm (exhaust) nearer the valves than the sharp edges did | `septum_after.txt`, `septum_before.txt` |
-| Chamber volume, compression ratio | 20.84 cc on both cylinders (was 21.19), on a 0.5 mm grid, good to about 0.3 cc; 11.78:1 (calculated), so between 11.63:1 and 11.94:1 | `results-1798072148-e299/chamber_after.txt` |
+| Chamber volume, compression ratio | 21.76 cc on both cylinders (was 20.84), on a 0.5 mm grid, good to about 0.3 cc; 11.32:1 (calculated; was 11.78:1), so between 11.18:1 and 11.46:1 | `results-1798084603-bdfc/chamber.txt`; before: `results-1798072148-e299/chamber_after.txt` |
+| Spark plug tip to the piston at top dead centre | 3.50 mm on both cylinders, with the electrode 3.5 mm beyond the thread (assumed) | `results-1798084603-bdfc/headfit.txt` |
+| Coolant space in each head | 76 cm³, 180 cm² of wetted surface (was 125); least metal round it 2.7 mm, except at the plugged mouths of the drillings | `results-1798084603-bdfc/headwater.txt` |
 | Valve springs | draft springs drawn at full-lift length: inlet 3.3 mm wire, 18.5 mm mean diameter; exhaust 3.0 and 17.0 | `tools/valvetrain/results.md` |
 
 The limits in the wall checks (2 mm for the rod, 3 mm for the cases) were chosen for the check and are not taken from a standard.
@@ -215,6 +243,7 @@ Draft choices by Claude. Nothing here has been built or tested. Sizes are chosen
 7. **Side chests.** A 7 mm drilling joins the floors of the two side chests, and the scavenge pump draws from it through its own pickup. It has no opening into the crank chamber, so gas should not pass the breather valve through it. The scavenge pump is drawn with a second pair of rotors for this, 26 mm long in all. Its flow has not been worked out.
 8. **Tank feed.** The union now has a 12 mm bore and an M18 thread, and a cored slot 17 mm wide and 7 mm high leads to the pump. The suction lost in the two is about 4 kPa with hot oil, where the 7 mm drilling lost 24, and about 24 kPa with oil near 0 °C at idle, where it lost 100 (calculated).
 9. **Metal left.** The least metal round a pressure drilling is 2.1 mm, in the front barrel. The left half's chest drain also has 2.1 mm.
+10. **Bearing walls.** The walls were solved again with these drillings. The rear feed's tube only just touched the rim behind the left bearing wall and left a sharp crevice, with a fatigue factor of about 0.5 at (49, -3, 43). A second short tube now joins the two (version `1798085895-1e16`, issue #14). With torque held to 42 N m the lowest factors are 1.21 left and 1.45 right, against 1.23 and 1.46 before the drillings (calculated on assumed casting strength, [`wall_by_speed.txt`](checks/results-1798085895-1e16/wall_by_speed.txt)).
 
 The same save corrects three faults from the assembly review ([issue #59](https://github.com/rjbarbour/aprilia-450/issues/59#issuecomment-8016983004)):
 
@@ -222,7 +251,49 @@ The same save corrects three faults from the assembly review ([issue #59](https:
 - **F2.** The Build it tab fits the first starter idler's circlip after the starter gear.
 - **F3.** The Build it tab fits the front piston's circlips from the correct sides.
 
-**Not checked.** The strength of the bearing walls with the new drillings. The flow with a worn pump or worn bearings. The return of oil at a steep lean, uphill or downhill.
+**Not checked.** The flow with a worn pump or worn bearings. The return of oil at a steep lean, uphill or downhill.
+
+## Joints that were not made (issue #173)
+
+Draft choices by Claude, recorded as decision D-28. Nothing here has been built or tested. Live version `1798085127-268e`. Every pair of bodies in version `1798083675-4022` was measured to find parts that should touch, seal or hold each other and do not. Sizes are chosen in drafting (assumed) and set in the part files, unless marked otherwise.
+
+1. **Throttle body to head.** Two M6 x 25 screws hold each throttle body to the two lugs on the head's inlet face. Between them is a flat spacer 4 mm thick, whose bore tapers from 38 to 36 mm, with an O-ring on each side. The throttle lever stands upright so that a hex key reaches both screws. Before, a loose rubber ring stood in the gap and nothing held the throttle body.
+2. **Exhaust outlets.** Each exhaust face has a socket for the pipe and two lugs with M6 holes, at the places measured on the engine scan ([`tools/scan/port_faces.py`](../tools/scan/port_faces.py)). The holes end at least 14 mm outside the coolant groove in the gasket face (calculated). The lower lug hangs about 6 mm below the gasket face, outside the barrel, so that face cannot be milled in one flat pass across the lug. The pipe, its flange and its seal ring are not drawn.
+3. **Alternator stator.** It is centred on a ring inside the alternator cover and held to three pads by M5 x 25 screws. Before, it touched nothing.
+4. **Clutch.** The basket turns on a bearing and a thrust washer on the input shaft. The hub reaches the plates with splines, the plates reach the basket's slots, and the pressure plate bears on the plates. Before, the basket touched only the primary pinion.
+
+The build has no overlapping bodies at the drawn pose and at eight crank angles ([`poses.txt`](checks/results-1798085127-268e/poses.txt)). [`compare_1798084603-bdfc.txt`](checks/results-1798085127-268e/compare_1798084603-bdfc.txt) lists every body and gap that changed. The coolant and head fit checks were repeated: the head temperatures move by 1 °C or less ([`headwater.txt`](checks/results-1798085127-268e/headwater.txt)).
+
+**Not calculated.** The clamp load on the inlet spacer, the squeeze of each O-ring, the torque on the stator screws, and the load on the clutch basket's bearing.
+
+**Still open on issue #173.** The starter touches only its gear and nothing fastens it. The water pump shaft stops 1.0 mm short of the pump body, and no screws hold the pump. The side covers and valve covers have no screws or gaskets drawn.
+
+## Corrected cylinder head (issue #162)
+
+Draft choices by Claude, recorded as decision D-27. Nothing here has been built or tested. Sizes are chosen in drafting (assumed) and set in [`head.part.txt`](source/head.part.txt) and the part files named below, unless marked otherwise. Numbers in brackets are the findings of the [part review](https://github.com/rjbarbour/aprilia-450/issues/32#issuecomment-8018110036). Fits and lengths are measured on the model by `checks/headfit.py` ([`headfit.txt`](checks/results-1798084603-bdfc/headfit.txt)), and coolant and heat by `checks/headwater.py` ([`headwater.txt`](checks/results-1798084603-bdfc/headwater.txt)).
+
+1. **Stud nuts (finding 1).** Each nut stands on a hardened washer, 22 mm across, on a seat cut square to its stud. Three washers are fully supported. The one beside the cam box sump, at (44, 40.5), has metal under 88% of its middle and 83% of its outer edge.
+2. **Gasket (finding 2).** Five 7.5 mm holes on the cam chain side meter the coolant into the head. Three 3 mm holes on the other side let steam and air out of the barrel. Over the exhaust side the gasket is open to the barrel's jacket.
+3. **Spark plug (finding 3).** The plug's seat stands 19 mm above the chamber roof, which is the reach of the plug's thread.
+4. **Spring seats (finding 4).** Each exhaust spring stands on a post cut square to its valve. Every spring's end ring has metal under at least 99% of it.
+5. **Cam caps (finding 5).** Each cap has an M6 screw on both sides of the camshaft. A screw clamps with about 9 kN (recalled, for grade 8.8). The rocker's pull puts about 2 kN on the more heavily loaded screw if one cap carries all of it (calculated).
+6. **Coolant (finding 6).** Coolant enters on the cam chain side, passes over the exhaust ports, down beside the spark plug and through two drillings that meet between the exhaust valves. It leaves at the highest point of the other side. The narrowest part of the way is 218 to 259 mm². In the old head no coolant could reach the outlet, because the gasket was closed.
+7. **Valve seats (finding 9).** Pressed-in rings are drawn, 31 mm across for the inlet valves and 27 mm for the exhaust. At least 2.0 mm of the head is left between any two pockets (calculated from the centres). The press fit is not chosen.
+8. **Piston.** The land above the top ring is 0.25 mm smaller in radius, for clearance when hot.
+9. **Inlet flange (issue #173).** Each inlet port face has two lugs with M6 holes, 64 mm apart on a diagonal, to hold the throttle body. Behind each hole 2.0 mm of metal is left (measured with a probe). The spacer, screws and throttle body flange came with issue #173, above.
+
+**Head temperature.** Steady conduction, with coolant at 95 °C and heat inputs that are assumed. The film figure is the assumed heat transfer from metal to coolant, 5 or 15 kW/m²K. The temperatures are between the exhaust valves, in °C, and are calculated.
+
+| Running condition | Old head | New head |
+|---|---|---|
+| 70 mph, 2.9 kW into the head | 384 to 421 | 323 to 368 |
+| 70 mph, with less heat as the metal warms | 342 to 364 | 296 to 327 |
+| 70 mph, half the heat, falling in the same way | 238 to 253 | 209 to 230 |
+| 9,000 rpm, full throttle | 523 to 556 | 448 to 496 |
+
+**Still too hot as calculated.** A356 in the T7 temper, a relative of the T6 drawn here, loses strength when hot: its yield falls from 211 MPa cold to 158 at 200 °C and 122 at 250 °C (documented, [PMC7085052](https://pmc.ncbi.nlm.nih.gov/articles/PMC7085052/)). A limit of 200 °C is used here (assumed). The metal between the exhaust valves is above that in every case. The hottest place is the wall between the two exhaust ports, where no coolant passage fits. Three things could change this: a better estimate of the heat, a coating in the exhaust ports, or smaller exhaust valves set further apart. The calculation is not calibrated against any test.
+
+**Not checked.** The coolant's flow rate and pressure loss through the real passages. The strength of the head at its own temperature. Whether a foundry can cast the coolant space and clear the sand from it.
 
 ## Lighter small parts (issue #167)
 
@@ -240,7 +311,7 @@ The mount spacer's wider ends spread the bolt's clamp load, so the pressure on t
 
 **Not checked.** Vibration of the thinner gear webs and cover plate, noise, distortion of the gears in heat treatment, and corrosion between the aluminium spacer and the steel bolt.
 
-## Changed in this version (issue #67)
+## Changed in an earlier version (issue #67)
 
 1. Piston: the four valve pockets are deeper, and the inlet pockets are 2 mm narrower so that 3 mm of metal stays over the top ring groove. Deepening alone left 2.83 mm (`trial1_topland.txt`).
 2. Head: the wall between the two branches of each port fork ends in a rounded nose, and the ridges it leaves along the roof and floor are rounded to match. `ports.py` writes this.
@@ -254,7 +325,7 @@ New checks: `topland.py`, `pocketvol.py`, `septum.py`, `lobecentre.py`. They and
 Ports:
 
 1. Each branch leaves its valve along the valve axis, makes one bend and joins the round face bore through a blended fork. The face bores have not moved, so the interface is unchanged.
-2. A rubber inlet sleeve fills the 4 mm gap between each throttle body and its head, tapering from the 38 mm throttle bore to the 36 mm head bore. Only the part in the gap is drawn.
+2. A rubber inlet sleeve fills the 4 mm gap between each throttle body and its head, tapering from the 38 mm throttle bore to the 36 mm head bore. Only the part in the gap is drawn (replaced by a screwed spacer, issue #173).
 3. One ledge of 0.15 mm remains at the start of each fork, facing downstream.
 
 Cam lobes:
@@ -290,7 +361,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 
 ## Known faults in this snapshot
 
-1. Cases: the four ends of the bearing wall notches are below the 1.5 fatigue target at the raised inlet pressure (lowest 1.13, calculated) and pass it narrowly at the untuned pressure (lowest 1.55). The walls round the main bearings, the lower rear mount, the swingarm pivot wall and the upper mount lugs have been stress-tested, without landing loads or loads from the swingarm. The other pockets have not. The load that reaches the upper lugs from the frame is only a rough estimate. Pockets that open into the chests will hold oil, and no drains are drawn. Casting draft and core support are not considered (issue #14).
+1. Cases: the four ends of the bearing wall notches are below the 1.5 fatigue target at the raised inlet pressure (lowest 1.14, calculated) and pass it narrowly at the untuned pressure (lowest 1.50). The walls round the main bearings, the lower rear mount, the swingarm pivot wall and the upper mount lugs have been stress-tested, without landing loads or loads from the swingarm. The other pockets have not. The load that reaches the upper lugs from the frame is only a rough estimate. Pockets that open into the chests will hold oil, and no drains are drawn. Casting draft and core support are not considered (issue #14).
 2. Rod: fails the pull criterion at 10,500 rpm, so the rev ceiling stays at 9,000 rpm. Titanium wears against steel: a hard coating on the side faces and a small-end bush or coated pin are needed and not drawn. The big-end bore closes in by about 50 µm across the joint at 9,000 rpm (calculated; 35 µm in steel), and its effect on the oil film is not checked. The crank's wide grooves take away some of the face the rod runs against. The bolt head is drawn 5 mm high; a standard twelve-point head is about 8 mm (recalled) and would need the case groove about 3 mm deeper. Bolts, threads and preload are not tested; socket access to the bolt heads is not checked.
 3. Oil filter: the element is small (30 x 12 x 24 mm), its area against the pump's flow is not calculated, and no bypass valve is drawn.
 4. Both oil galleries cross the case joint, sealed only by the joint sealant.
@@ -298,7 +369,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 6. Breathers: no oil separator. The gearbox union stands 4.75 mm behind the case's rear face; the frame scan comes no nearer than about 59 mm to the seat's centre (calculated from the scan match in reference data section 6). The swingarm, shock and hoses are not in that scan. The crankcase union's room is unchecked. The crankcase valve's petal has no worked-out natural frequency or life. Oil that collects in the side chests has no drawn way back to the crank chamber, because a plain drain hole there would let gas past the one-way valve.
 7. Screw torques are not set; clamp load and joint sealing are not calculated; spot faces are not drawn.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
-9. Cover, cam-cap and clutch-spring screws are not drawn; nor are most seals, the clutch release mechanism and selector internals.
+9. Cover and clutch-spring screws are not drawn; nor are most seals, the clutch release mechanism and selector internals.
 10. Piston: the gap targets (2.0 mm inlet, 2.5 mm exhaust) and the 3 mm of metal over the top ring groove are rules of thumb (assumed). Crown heat and ring land strength are not worked out.
 11. Head: 1.31 mm of metal under each inlet bucket bore; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
 12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). With the draft springs it reaches 1,096 MPa against 600 to 750 MPa from a teaching source, so it needs a roller or a wider contact (issue #11). The model gears the valve to the rocker at a fixed ratio.

@@ -7,6 +7,11 @@ part "Clutch hub" {
   designation ""
   sketch plan on yz(-131) { hub = circle(d: 96) - circle(d: 25) }
   hub = extrude(plan, 36)
+  // why: a flange backs the plates, so the springs clamp them between it and the pressure plate, and twelve splines drive them
+  sketch flange_plan on yz(-97) { flange = circle(d: 122) - circle(d: 90) }
+  flange = extrude(flange_plan, 2)
+  sketch spline_plan on yz(-131) { splines = spin(rect(6, 8, center: [47.4, 0]), count: 12) - circle(d: 90) }
+  splines = extrude(spline_plan, 35)
   sketch relief on yz(-95) { r = circle(d: 82) - circle(d: 44) }
   lighten = cut(relief, depth: 28)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

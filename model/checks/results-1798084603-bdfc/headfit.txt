@@ -1,0 +1,36 @@
+Share of each ring that has head metal just under it and none just over it
+                                             front    rear
+washer at (44, 40.5), inner edge              100%    100%
+washer at (44, 40.5), middle                   88%     88%
+washer at (44, 40.5), outer edge               83%     83%
+washer at (44, -40.5), inner edge             100%    100%
+washer at (44, -40.5), middle                 100%    100%
+washer at (44, -40.5), outer edge             100%    100%
+washer at (-44, 40.5), inner edge             100%    100%
+washer at (-44, 40.5), middle                 100%    100%
+washer at (-44, 40.5), outer edge             100%    100%
+washer at (-44, -40.5), inner edge            100%    100%
+washer at (-44, -40.5), middle                100%    100%
+washer at (-44, -40.5), outer edge            100%    100%
+inlet spring at x = 16.5, middle of the wire    100%    100%
+inlet spring at x = 16.5, outer edge           99%     99%
+inlet spring at x = 16.5, inner edge          100%    100%
+inlet spring at x = -16.5, middle of the wire    100%    100%
+inlet spring at x = -16.5, outer edge          99%     99%
+inlet spring at x = -16.5, inner edge         100%    100%
+exhaust spring at x = 14.5, middle of the wire    100%    100%
+exhaust spring at x = 14.5, outer edge         99%     99%
+exhaust spring at x = 14.5, inner edge        100%    100%
+exhaust spring at x = -14.5, middle of the wire    100%    100%
+exhaust spring at x = -14.5, outer edge        99%     99%
+exhaust spring at x = -14.5, inner edge       100%    100%
+
+exhaust side studs: nut 0.00 mm from the washer
+inlet side studs: nut 0.00 mm from the washer
+
+front: tip of the spark plug to the piston at top dead centre: 3.50 mm
+rear: tip of the spark plug to the piston at top dead centre: 3.50 mm
+
+metal between valve seat pockets, inlet to inlet: 2.00 mm at the height of the seats (calculated from the centres)
+metal between valve seat pockets, exhaust to exhaust: 2.00 mm at the height of the seats (calculated from the centres)
+metal between valve seat pockets, inlet to exhaust: 2.06 mm at the height of the seats (calculated from the centres)
