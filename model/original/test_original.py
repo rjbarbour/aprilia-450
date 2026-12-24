@@ -119,7 +119,7 @@ class Engine(unittest.TestCase):
         self.assertEqual(d['dish'], 0)
 
     def test_only_the_changed_parts_differ(self):
-        proposed = {'roller_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30 and issue #178
+        proposed = {'roller_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30
         self.assertEqual(set(self.modified) - set(self.files), proposed)
         self.assertEqual(set(self.files) - set(self.modified), set())
         def drawn(text):

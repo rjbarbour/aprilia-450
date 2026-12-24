@@ -562,7 +562,7 @@ def changes_tab(d, o):
     if d['out_bearing'] == 'roller':
         drawn.append(('Proposal: roller bearing', ['out_bearing_left'], 'NUP 205 ECP', f'In place of the ball bearing of the same size beside the sprocket. The ball bearing is calculated to be overloaded. What holds the shaft endways is not settled. {D30}'))
     if d['main_bearing'] == 'roller':
-        drawn.append(('Proposal: input shaft bearing', ['main_bearing_right'], 'NUP 205 ECP', 'A roller bearing in place of the ball bearing of the same size at the clutch end. The ball bearing is calculated to reach 0.84 of its target in the hardest pull in first gear (issue #178). Not yet accepted (proposed by Claude).'))
+        drawn.append(('Proposal: input shaft bearing', ['main_bearing_right'], 'NUP 205 ECP', f'In place of the ball bearing of the same size at the clutch end. The ball bearing is calculated to reach 0.84 of its target in the hardest pull in first gear. What holds the shaft endways is not settled. {D30}'))
     if d['oil_cooler'] != 'none':
         drawn.append(('Proposal: oil cooler', ['oil_cooler'], 'About 45 W/K', f"A stand-in for size only. It is drawn beside the engine to keep it out of the front tyre's path. Its place is not chosen, and it has not been checked against the frame, the radiator or the rider's leg. The thermostat and hoses are not drawn. {D30}"))
     rest = [
