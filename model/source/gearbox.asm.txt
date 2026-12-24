@@ -47,7 +47,7 @@ assembly "Gearbox and clutch" {
   use clutch_nut = part("clutch_nut.part")
   joint clutch_nut_on = fixed(mainshaft.axis, clutch_nut.axis, same_way: true)
   use pressure_plate = part("pressure_plate.part")
-  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: -23.1 deg where it meets new plates, -38.5 deg released
+  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: 7.3 deg where it meets new plates, -17.6 deg released
   joint clutch_lift = prismatic(mainshaft.axis, pressure_plate.axis, same_way: true, limit: -1..1.6, at: 0)
   use lifter_plate = part("lifter_plate.part")
   joint lifter_plate_on = fixed(pressure_plate.axis, lifter_plate.axis, same_way: true)

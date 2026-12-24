@@ -15,7 +15,7 @@ Model version 1798090887-3062. 444 bodies, **40.15 kg as drawn**, against 32.4 k
 | Crank, rods and pistons | 4.69 | 12% | crank 2.72, rear piston 0.22, front piston 0.22 |
 | Starter and generator | 3.45 | 9% | rotor 0.92, starter 0.90, stator 0.87 |
 | Oil pump, filter and unions | 2.24 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
-| Covers, guard and spacer | 1.63 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
+| Covers, guard and spacer | 1.62 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
 | Timing drive | 0.87 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
 | Case screws | 0.43 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
 | Water pump | 0.27 | 1% | water pump 0.10, water pump front 0.03, water pump shaft 0.03 |
@@ -36,8 +36,8 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.2 | +7.8 kg, +24% |
-| And with the parts not drawn | 41.0 (40.5 to 41.7) | +8.6 kg (+8.1 to +9.3), +26% |
+| As drawn | 40.1 | +7.7 kg, +24% |
+| And with the parts not drawn | 41.0 (40.4 to 41.7) | +8.6 kg (+8.0 to +9.3), +26% |
 | The same, less parts the claim may leave out | 39.9 | +7.5 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.

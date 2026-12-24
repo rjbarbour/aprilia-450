@@ -371,11 +371,11 @@ An error of 0.03 mm in the centres changes the backlash by 0.022 mm. The least b
 
 ## Clutch release and springs (issue #183)
 
-Draft choices by Claude, recorded as decision D-40. Nothing here has been built or tested. First saved in live version `1798090887-3062`. The clutch drawn stands in for a bought one, whose sizes are not known, so every size below is assumed unless marked otherwise. [`checks/clutch.py`](checks/clutch.py) makes the sums ([record](checks/results-1798090887-3062/clutch.txt)).
+Draft choices by Claude, recorded as decision D-40. Nothing here has been built or tested. First saved in live version `1798090887-3062`; the release was changed for issue #227 in version `@V@`. The clutch drawn stands in for a bought one, whose sizes are not known, so every size below is assumed unless marked otherwise. [`checks/clutch.py`](checks/clutch.py) makes the sums ([record](checks/results-@V@/clutch.txt)).
 
 1. **Clutch.** The pressure plate now stands on the inner side of the plates. Its six posts pass through the floor of the hub, with a spring round each, and a lifter plate holds the springs' outer ends. The hub's outer flange backs the plates. A nut with a lock washer holds the hub on the input shaft. The end of the shaft was not measured on an original.
-2. **Release.** A shaft crosses the clutch's axis inside the cover and leaves it at the top, leaning back 30 degrees. It turns in two needle bearings and a bush. Its flat pushes a hardened piece inward, which pushes the lifter plate through a thrust bearing. The bearings and the seal have the original's sizes (documented, `docs/reference/engine-reference-data.md` section 11).
-3. **Cable.** A 44 mm arm on the shaft faces a stop for the cable's adjuster, cast on the cover. The cable, the lever and the arm's return spring are not drawn.
+2. **Release.** A shaft crosses the clutch inside the cover and leaves it at the top, leaning back 30 degrees. It turns in two needle bearings and a bush. A round nose on the shaft, 3.5 mm off the shaft's axis, pushes the flat end of a hardened piece inward, and that piece pushes the lifter plate through a thrust bearing. The shaft stands 3.4 mm to one side of the clutch's axis, so that the nose meets the piece within 0.3 mm of that axis (calculated). The bearings and the seal have the original's sizes (documented, `docs/reference/engine-reference-data.md` section 11).
+3. **Cable.** A 30 mm arm on the shaft faces a stop for the cable's adjuster, cast on the cover. The cable, the lever and the arm's return spring are not drawn.
 4. **Travel.** The plates are released at 1.5 mm. The release still works on plates worn by 1 mm, which is the wear the original's limits allow (calculated), and the cable's adjuster takes that up.
 
 | Torque the clutch holds, N m (calculated) | New plates | Worn by 1 mm |
@@ -387,18 +387,18 @@ The engine needs 122 N m at the clutch, and the design basis asks for 180. The t
 
 | Release (calculated) | New plates | Worn by 1 mm |
 |---|---|---|
-| Cable travel | 12 mm | 18 mm |
-| Most pull in the cable | 378 N | 246 N |
-| Most pull at the lever, for a 5.5 to 1 lever and a cable that passes on 80% (both assumed) | 86 N | 56 N |
+| Cable travel | 13 mm | 13 mm |
+| Most pull in the cable | 253 N | 243 N |
+| Most pull at the lever, for a 5.5 to 1 lever and a cable that passes on 80% (both assumed) | 57 N | 55 N |
 
-**Checks.** Nothing overlaps with the clutch engaged, released, or engaged on worn plates, apart from the plates themselves, which are drawn at full thickness. The lifter plate stays at least 0.5 mm from the cover, which it reaches with the clutch engaged on worn plates, and the released pressure plate stands 0.5 mm from the basket (both measured in the model by [`checks/clutch_gaps.py`](checks/clutch_gaps.py), in four positions: [record](checks/results-1798090887-3062/clutch_gaps.txt)). In the bike mock-up the shaft and its arm stand 24 mm from the frame's castings (measured there, to a scan that matches the engine's mounts to within 1 to 4 mm: [record](checks/results-1798090887-3062/clutch_bike_gaps.txt)).
+**Checks.** Nothing overlaps with the clutch engaged, released, or engaged on worn plates, apart from the plates themselves, which are drawn at full thickness. The lifter plate stays at least 0.5 mm from the cover, which it reaches with the clutch engaged on worn plates, and the released pressure plate stands 0.5 mm from the basket (both measured in the model by [`checks/clutch_gaps.py`](checks/clutch_gaps.py), in five positions: [record](checks/results-@V@/clutch_gaps.txt)). In the bike mock-up the shaft and its arm stand 24 mm from the frame's castings (measured there, to a scan that matches the engine's mounts to within 1 to 4 mm: [record](checks/results-@V@/clutch_bike_gaps.txt)).
 
 **Not settled**
 
-1. The lever is heavy with new plates. If the engine oil is fixed at a high-friction grade, springs a quarter weaker would still hold 180 N m, even on worn plates (calculated).
+1. The lever is calculated at 57 N, for an assumed lever ratio and cable. Nobody has tried it. If the engine oil is fixed at a high-friction grade, springs a quarter weaker would still hold 180 N m, even on worn plates (calculated).
 2. In cold oil the released clutch is calculated to drag with up to 41 N m at idle, as an upper bound with every gap full of oil. In hot oil the figure is 2.3 N m.
-3. With new plates released, the shaft's flat leans 38.5 degrees. It then presses on the release piece with 2.9 kN, at about 1,700 MPa along a line (calculated, without friction). Both are hardened, but no limit for this contact was sourced.
-4. The leaning flat also pushes the release piece sideways with about 1.8 kN (calculated, without friction). The piece's pilot passes that to the bore of a thrust needle bearing, which is made for thrust and not for side load (recalled), and the posts then rub on their holes in the hub. This needs a change: issue #227.
+3. With new plates released, the nose presses on the release piece with 2.3 kN, at about 1,400 MPa along a line (calculated). Both are hardened, but no limit for this contact was sourced.
+4. Friction between the nose and the piece still pushes the piece sideways, with up to about 230 N at an assumed friction coefficient of 0.10 (calculated). The thrust needle bearing that locates the piece is not made for side load (recalled).
 5. A Rekluse automatic clutch is still possible in principle. Whether one accepts this release has to be asked of the maker.
 6. The brake pedal and the rider's boot are not in the mock-up, and the cover now stands out 9.5 mm further at the release shaft.
 
