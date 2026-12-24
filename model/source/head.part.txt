@@ -243,9 +243,12 @@ part "Cylinder head" {
   side_b = cut(side_b_plan, depth: core_top - 10)
   // Over the exhaust ports, round the plug's boss and the exhaust valves' guides. The narrow place on the centre line makes the coolant take the drilled way between the exhaust valves as well
   sketch deck_plan on xy(core_top) {
-    deck = polygon([[-40, -6], [40, -6], [40, 28], [18, 34], [4, 30], [-4, 30], [-18, 34], [-40, 28]], corner: [0, 0, 0, 3, 3, 3, 3, 0]) - circle(r: 14.3) - circle(r: 7, center: [ex_x, 24.3]) - circle(r: 7, center: [-ex_x, 24.3])
+    deck = polygon([[-40, -6], [40, -6], [40, 28], [19, 37], [4, 32], [-4, 32], [-19, 37], [-40, 28]], corner: [0, 0, 0, 3, 3, 3, 3, 0]) - circle(r: 14.3) - circle(r: 7, center: [ex_x, 24.3]) - circle(r: 7, center: [-ex_x, 24.3])
   }
   deck = cut(deck_plan, depth: core_top - 31.5)
+  // why: the guides lean, and a round post under each left only 0.6 mm of metal at the top of this space. A sleeve that follows the guide keeps 2.5 mm all round it
+  ex_sleeve_a = tube(along: [[ex_x, ex_y + 24 * su, seat_z + 24 * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
+  ex_sleeve_b = tube(along: [[-ex_x, ex_y + 24 * su, seat_z + 24 * cu], [-ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
   // Down beside the plug, between the inlet and exhaust ports
   sketch saddle_plan on xy(core_top) { saddles = polygon([[17.5, -3.5], [38, -5], [38, 9], [18.5, 7.5]], corner: 2) + polygon([[-17.5, -3.5], [-38, -5], [-38, 9], [-18.5, 7.5]], corner: 2) }
   saddles = cut(saddle_plan, depth: core_top - 21)
