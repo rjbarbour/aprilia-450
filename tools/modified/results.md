@@ -85,7 +85,7 @@ Criterion: the energy taken from and given back to the crank within one idle cyc
 
 The idle that offsets the taller gearing (1,742 rpm) needs 0.00090 kg m² more, a ring of 299 g at that radius. An idle of 1,400 rpm needs 1,323 g.
 
-The taper can pass about 158 to 237 N m at the documented 98 N m on the nut, if the taper is as assumed. The peak crank torque used is 478 N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.
+The taper can pass about 215 to 315 N m at the documented 98 N m on the nut, if the taper is as the model of the original engine draws it, which is assumed. The peak crank torque used is 478 N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.
 
 ## Oil
 

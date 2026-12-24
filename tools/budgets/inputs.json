@@ -5,7 +5,7 @@
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Clutch spring screws, about 6", 25, 40, 60],
-      ["Gaskets, O-rings and lip seals", 60, 100, 160],
+      ["Gaskets, O-rings and lip seals, less the stem seals, spigot rings and starter ring now drawn", 40, 80, 140],
       ["Clutch release mechanism, springs and hub nut", 200, 300, 450],
       ["Primary gear in steel; it is drawn in aluminium with the basket", 200, 300, 450],
       ["Selector forks, shafts and detent, less the drum's surplus: it is drawn solid", -250, -100, 100],
