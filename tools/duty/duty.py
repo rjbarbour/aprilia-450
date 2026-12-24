@@ -53,9 +53,11 @@ def shaft_planes():
     at = lambda name: drawn(box, rf"frame {name} = place\(origin: \[{num},")[0]  # noqa: E731
     start, = drawn("clutch_basket.part", rf"sketch gear_plan on yz\({num}\)")
     width, = drawn("clutch_basket.part", rf"primary_gear = extrude\(gear_plan, {num}\)")
+    thick, = drawn("output_sprocket.part", rf"sprocket = extrude\(plan, {num}\)")
+    shoulder = BOX["sprocket_seat"][0]
     return dict(gears=[drawn(box, rf"joint output_gear_{i}_turn = .*offset_a: place\(origin: \[0, 0, {num}\]")[0] for i in range(1, 6)],
                 main=(at("left_main_bearing"), at("right_main_bearing")), out=(at("left_out_bearing"), at("right_out_bearing")),
-                sprocket=drawn("output_sprocket.part", rf"param chain_line: length = {num}")[0], primary=start + width / 2)
+                sprocket=shoulder + thick / 2, primary=start + width / 2)
 
 
 ROAD = {k: get("road", k) for k in SPEC["road"]} | {"mass": get("bike", "mass", src=BUD)}
@@ -140,30 +142,30 @@ def conductance(kw):
     return kw * 1000 / (COOL["hot"] - COOL["air"])
 
 
-def shaft_loads(gear, torque, sprocket):
+def shaft_loads(gear, torque, sprocket, planes=PLANES):
     """Bearing loads in N on the mainshaft and output shaft for a crank torque in N m, shock left out.
 
     Plane axes are aft and up. The output shaft turns so that its top moves forward and the chain's top run pulls aft."""
     a, b = TEETH[gear - 1]
     main = torque * PRIMARY[1] / PRIMARY[0]
     tan = math.tan(math.radians(BOX["pressure_angle"]))
-    along = np.array(BOX["output_from_mainshaft"]); along = along / np.hypot(*along)
+    along = np.array(BOX["output_from_mainshaft"]); centres = np.hypot(*along); along = along / centres
     down = np.array([along[1], -along[0]])
-    f = main / (BOX["centres"] / 1000 * a / (a + b))
+    f = main / (centres / 1000 * a / (a + b))
     on_output = f * (down + tan * along)
     crank = np.array(BOX["mainshaft_from_crank"]); primary_centres = np.hypot(*crank); crank = crank / primary_centres
     fp = main / (primary_centres / 1000 * PRIMARY[1] / sum(PRIMARY))
     primary = fp * (np.array([-crank[1], crank[0]]) + tan * crank)
     chain = np.array([main * b / a / (BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)), 0.0])
-    plane = PLANES["gears"][gear - 1]
+    plane = planes["gears"][gear - 1]
 
     def carry(forces, bearings):
         left, right = bearings
         on_left = sum(v * (x - right) for v, x in forces) / (left - right)
         return np.hypot(*on_left), np.hypot(*(sum(v for v, _ in forces) - on_left))
 
-    return dict(main=carry([(-on_output, plane), (primary, PLANES["primary"])], PLANES["main"]),
-                out=carry([(on_output, plane), (chain, PLANES["sprocket"])], PLANES["out"]))
+    return dict(main=carry([(-on_output, plane), (primary, planes["primary"])], planes["main"]),
+                out=carry([(on_output, plane), (chain, planes["sprocket"])], planes["out"]))
 
 
 def bearing_life(build, runs):
@@ -192,13 +194,13 @@ def set_life(lives):
     return sum(h ** -e for h in lives) ** (-1 / e)
 
 
-def hardest_pull(sprockets):
+def hardest_pull(sprockets, planes=PLANES):
     """First gear with the tyre at its limit: chain pull in N, crank torque in N m and the loads on the bearings with a static rating, N."""
     front, rear = (BOX["chain_pitch"] / 2000 / math.sin(math.pi / z) for z in sprockets)
     pull = ROAD["mass"] * G * get("bike", "grip", src=BUD) * TYRE / 2 / math.pi / rear
     a, b = TEETH[0]
     torque = pull * front * a / b * PRIMARY[0] / PRIMARY[1]
-    loads = shaft_loads(1, torque, sprockets[0])
+    loads = shaft_loads(1, torque, sprockets[0], planes)
     return pull, torque, {"Output shaft, sprocket side": loads["out"][0], "Input shaft, clutch side": loads["main"][1]}
 
 
@@ -299,9 +301,18 @@ def main():
     out += table(["Engine", "Life of the set, h"], [[name, f"{set_life(hours_each):,.0f}"] for name, hours_each in sets.items()])
     pull, torque, loads = hardest_pull(FINAL_DRIVES["chosen"])
     standard = hardest_pull(FINAL_DRIVES["standard"])
+    # The two limits: the sprocket level with the end of the shaft, and the bearing directly behind the seal
+    shoulder, end = BOX["sprocket_seat"]
+    furthest = end - (PLANES["sprocket"] - shoulder)
+    seal_face, seal, bearing = BOX["seal_and_bearing"]
+    closest = seal_face - seal - bearing / 2
+    outer, near = (hardest_pull(FINAL_DRIVES["chosen"], PLANES | change)[2]["Output shaft, sprocket side"] / 1000
+                   for change in ({"sprocket": furthest}, {"out": (closest, PLANES["out"][1])}))
     out += ["## Gearbox bearings, hardest pull", "", f"First gear on {FINAL_DRIVES['chosen'][0]}/{FINAL_DRIVES['chosen'][1]}, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls {pull / 1000:.1f} kN, which takes {torque:.0f} N m at the crank. "
             f"On {FINAL_DRIVES['standard'][0]}/{FINAL_DRIVES['standard'][1]} it would pull {standard[0] / 1000:.1f} kN at {standard[1]:.0f} N m. "
-            "The sprocket's position is a placeholder in the model, and the load on the bearing beside it depends on that position.", ""]
+            f"The sprocket is taken to seat against the collar on the output shaft, which puts its middle {PLANES['sprocket']:.1f} mm from the centre plane. "
+            f"With its outer face level with the end of the shaft, its middle would be at {furthest:.1f} mm and the load on the bearing beside it {outer:.1f} kN. "
+            f"The bearing is taken where the custom model draws it, {PLANES['out'][0]:g} mm from the centre plane. Directly behind the oil seal, at {closest:.1f} mm, it would carry {near:.1f} kN.", ""]
     out += table(["Bearing", "Load, kN", f"With the shock factor of {BOX['shock']:g}, kN", "Static rating, kN", "Rating over load, without and with shock"],
                  [[n, f"{v / 1000:.1f}", f"{v * BOX['shock'] / 1000:.1f}", f"{BOX['static_rating']:g}", f"{BOX['static_rating'] * 1000 / v:.2f} and {BOX['static_rating'] * 1000 / v / BOX['shock']:.2f}"] for n, v in loads.items()])
     (HERE / "results.md").write_text("\n".join(out).rstrip() + "\n")

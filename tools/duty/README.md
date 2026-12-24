@@ -25,7 +25,7 @@ It takes about 15 seconds. It stops if an input has no evidence status or a chec
 - Each state is steady. Drag, rolling resistance and climb give the crank power, and the script finds the throttle opening that makes it.
 - Below full throttle the mixture is chemically correct and the inlet has no pipe tuning. At full throttle the inlet pressure is raised until the original matches its claimed power.
 - The heat split is that of issue #13.
-- Bearing life is the ISO 281 basic rating life, added up over the states by share of damage. Gear and chain forces are combined as vectors, from shaft positions on issue #17.
+- Bearing life is the ISO 281 basic rating life, added up over the states by share of damage. Gear and chain forces are combined as vectors, from shaft positions measured on the engine scan (issue #17). The sprocket is taken to seat against the collar on the output shaft, also measured on the scan. The bearings and gears are where the custom model draws them along the shafts.
 
 ## What it leaves out
 

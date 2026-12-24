@@ -9,14 +9,14 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 1. **Neither engine is shown to reach the owner's service interval.** The target is about 6,500 km between oil changes. The modified engine starts at 25 hours, which is about 1,050 km, and the custom engine has no estimate of its own (section 2).
 2. **Design for light load and many turns.** The reference ride needs 14 kW at 70 mph and under 2 kW on the lanes, yet the crank turns about 5.6 million times in 25 hours (calculated).
 3. **Check strength on the load cases in section 3.** Full throttle at low speed sets the rod bearing load. The limiter sets the pull on the rods. The hardest pull in first gear sets the load on the gearbox output bearing.
-4. **The gearbox output bearing may be overloaded in the hardest pull.** The calculated load is above its static rating (section 6). The result depends on a sprocket position that has not been measured.
+4. **The gearbox output bearing may be overloaded in the hardest pull.** The calculated load is above its static rating (section 6). The result depends on the position of the bearing, which is not known for the original.
 5. **The oil system is the least finished part of the custom engine.** The main bearings need a thicker oil film. The engine oil and gearbox oil can mix in the present model. The oil receives more heat than its tank and pipes are calculated to lose.
 6. **The custom engine's valve gear needs two changes.** The contact stress on the exhaust cam lobe is above the guide limit. No spring in the search met every target with the present inlet lobe.
 7. **At the same road speed, both engines put no more heat into the coolant and oil than the original does.** This is a comparison on one model, not proof that the original's cooling is enough.
 8. **The modified engine depends on the condition of its original parts.** Their stresses have not been checked, because their shapes and alloys are not known.
 9. **Three material choices should be looked at again:** the piston alloy, magnesium for covers that carry a joint or a bearing, and the head's strength when hot.
 
-**How far to trust each section.** The figures come from merged results on the main branch. Work on #11, #98, #13, #138 and #14 is still changing the valve gear, bearings, lubrication and cases of the custom engine, so sections 4, 5, 6, 7 and 9 will need an update when those issues close. The gearbox results in section 6 also wait for the corrected shaft positions (#116). Sections 10 to 12 are short because their parts are bought or carried over.
+**How far to trust each section.** The figures come from merged results on the main branch. Work on #11, #98, #13, #138 and #14 is still changing the valve gear, bearings, lubrication and cases of the custom engine, so sections 4, 5, 6, 7 and 9 will need an update when those issues close. Sections 10 to 12 are short because their parts are bought or carried over.
 
 **What can be run again.** `tools/checks.sh` rebuilds every result quoted from `tools/`. The stress sums for the cases, crank and rods, and the oil film sum for the main bearings, have no script in this repository. Their results are recorded in `model/checks` and on #13, and cannot be rebuilt from it.
 
@@ -210,18 +210,24 @@ Both engines carry over the gearbox, so this holds for both.
 
 | Bearing | Size | Rating, kN | Basic life over the reference ride, h |
 |---|---|---|---|
-| Input shaft, clutch side | 25 x 52 x 15 | 14.8 | about 780 |
-| Output shaft, sprocket side | 25 x 52 x 15 | 14.8 | about 780 |
-| Output shaft, right | 17 x 47 x 14 | 14.3 | about 3,990 |
-| Input shaft, left | 17 x 40 x 12 | 9.95 | about 8,570 |
+| Input shaft, clutch side | 25 x 52 x 15 | 14.8 | about 890 |
+| Output shaft, sprocket side | 25 x 52 x 15 | 14.8 | about 700 |
+| Output shaft, right | 17 x 47 x 14 | 14.3 | about 5,200 |
+| Input shaft, left | 17 x 40 x 12 | 9.95 | about 8,820 |
 
-Sizes are documented (reference data, section 11). Ratings are documented for standard SKF bearings of those sizes; that Aprilia's match is inferred. Lives are calculated by ISO 281 with a shock factor of 1.5 (assumed). The positions along the shafts are those drawn in the custom model, not the original's. The distances between the shafts are the original's (calculated and measured on photographs, #17), because the model draws them too far apart for the carried-over gears (#116). Moving the bearings by 6 to 7.5 mm changed these lives by a fifth to a half (calculated), so measured positions matter.
+Sizes are documented (reference data, section 11). Ratings are documented for standard SKF bearings of those sizes; that Aprilia's match is inferred. Lives are calculated by ISO 281 with a shock factor of 1.5 (assumed). The positions along the shafts are those drawn in the custom model, not the original's. The distance between the shafts is 55.9 mm, measured on the engine scan as the distance from the centre of the clutch cover to the output shaft (#17). That the clutch cover is centred on the input shaft is assumed. The custom model draws the shafts within about 1 mm of the scan's positions (#17). The sprocket's position comes from the same scan (reference data, section 6). Moving the bearings by 6 to 7.5 mm changed these lives by a fifth to a half (calculated), so measured positions matter.
 
-Each bearing on its own exceeds 500 hours. As a set they do not: the chance that at least one of the four has failed reaches 10% at about 380 hours (calculated, [`tools/duty`](../tools/duty/results.md)). The two 25 x 52 x 15 bearings have the shortest lives, about 780 hours each. Most of their damage comes in the 3% of the ride at full throttle, so more hard riding would bring them below 500 hours. The lives assume clean oil. In a wet clutch gearbox that shares its oil with clutch debris they will be shorter (recalled). Basis: renew all four bearings at any rebuild, and change the gearbox oil on the engine oil's schedule, as Aprilia's charts do (documented, reference data section 8).
+Each bearing on its own exceeds 500 hours. As a set they do not: the chance that at least one of the four has failed reaches 10% at about 390 hours (calculated, [`tools/duty`](../tools/duty/results.md)). The two 25 x 52 x 15 bearings have the shortest lives, about 890 and 700 hours. Most of their damage comes in the 3% of the ride at full throttle, so more hard riding would bring them below 500 hours. The lives assume clean oil. In a wet clutch gearbox that shares its oil with clutch debris they will be shorter (recalled). Basis: renew all four bearings at any rebuild, and change the gearbox oil on the engine oil's schedule, as Aprilia's charts do (documented, reference data section 8).
 
-**The hardest pull in first gear.** With the tyre about to slip on the 15/44 final drive, the chain pulls about 6.0 kN. Only 35 N m at the crank is needed for that, so either engine can do it. The load on the output bearing beside the sprocket is then about 11.0 kN, or 16.4 kN with the shock factor. On the standard 15/48 the chain pull is 5.5 kN, because the larger rear sprocket needs less pull for the same force at the tyre. Its static rating is 7.8 kN (documented for a standard bearing of the same size, SKF 6205). The clutch-side input bearing carries 2.8 kN against the same rating (calculated, [`tools/duty`](../tools/duty/results.md)).
+**The hardest pull in first gear.** With the tyre about to slip on the 15/44 final drive, the chain pulls about 6.0 kN. Only 35 N m at the crank is needed for that, so either engine can do it. The load on the output bearing beside the sprocket is then about 11.3 kN, or 17.0 kN with the shock factor (calculated, [`tools/duty`](../tools/duty/results.md)). On the standard 15/48 the chain pull is 5.5 kN, because the larger rear sprocket needs less pull for the same force at the tyre. The bearing's static rating is 7.8 kN (documented for a standard bearing of the same size, SKF 6205). The clutch-side input bearing carries 2.7 kN against the same rating (calculated, [`tools/duty`](../tools/duty/results.md)).
 
-This is a reason to check the bearing, not proof that it fails. The pull assumes that the rear wheel carries all the weight. The sprocket's position is a placeholder in the model, and the load depends on it. The original uses the same size of bearing. **Basis:** measure the distance from the bearing to the sprocket before the case is drawn around it. If the load is confirmed, choose a stronger bearing for the custom engine or move it closer to the sprocket. The set life and this load both have to be calculated again when #116 corrects the shaft positions.
+This is a reason to check the bearing, not proof that it fails. The pull assumes that the rear wheel carries all the weight. The original uses the same size of bearing.
+
+The engine scan limits where the sprocket can be, although the sprocket was not on the scanned engine. A collar on the output shaft ends 98.9 mm from the centre plane, and the shaft ends at 115.4 mm (measured, reference data section 6). A sprocket 7 mm thick (assumed, as drawn in the model) that seats against the collar has its middle at 102.4 mm (calculated). At the end of the shaft its middle would be at 111.9 mm, and the bearing load would be 11.8 kN. The original bearing's position is not known, so the model's 62.5 mm is used. If the bearing were directly behind the oil seal, at 68.6 mm, it would carry 10.7 kN (calculated, [`tools/duty`](../tools/duty/results.md)).
+
+The load is therefore above the static rating in all three of these cases. **Basis:** choose a stronger bearing for the custom engine. Moving this bearing closer to the sprocket is not enough. The bearing's position in the original case still has to be measured.
+
+The model draws the middle of the sprocket 97 mm from the centre plane, as a placeholder. There the sprocket would overlap the original shaft's collar by about 5 mm (calculated). The model has to be corrected if the original shaft is carried over (#116).
 
 The custom model draws the right output bearing as 17 x 40 x 12, smaller than the original; #116 covers it.
 
@@ -320,7 +326,7 @@ The gearbox is carried over on both engines (D-06), so only its interface is set
 | Item | Figure | Status |
 |---|---|---|
 | Primary drive | 22 to 56 teeth | documented, reference data section 3 |
-| Distance between the gearbox shafts | `centres` in [`tools/duty/inputs.json`](../tools/duty/inputs.json) | calculated from the tooth counts for an inferred module, #17. The custom model draws the shafts too far apart and has to be corrected (#116) |
+| Distance between the gearbox shafts | `output_from_mainshaft` in [`tools/duty/inputs.json`](../tools/duty/inputs.json) | measured on the engine scan, #17; the custom model agrees within about 1 mm |
 | Output shaft position | unchanged | an interface point, D-04 and reference data section 6 |
 | Torque at the clutch | 107 N m at 42 N m of engine torque; 122 N m at 48 | calculated from the torques in section 3 and the primary drive |
 | Clutch capacity to ask a supplier for | 180 N m or more | proposal: 1.5 times the higher torque (assumed factor) |
@@ -394,7 +400,7 @@ The custom engine's materials are as drawn in the model and listed with their pr
 | Radiator and tank capacity | Whether either engine stays cool | Size and temperatures of the original's |
 | Fatigue strengths of the casting, the crank steel and the titanium, and the effect of nitriding | Every fatigue factor in sections 4 and 9. In nitrided 4340 the crank's factor would be about 1.3 in place of 1.55 (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)) | Figures from the foundry, the steel supplier and the titanium supplier |
 | Oil viscosity and temperature | Bearing films | The oil's data sheet; the original's oil temperature after a steady run |
-| Positions along the gearbox shafts, and the sprocket's | Gearbox bearing lives and the load in the hardest pull | Measurements from an opened gearbox |
+| Positions of the bearings and gears along the gearbox shafts | Gearbox bearing lives and the load in the hardest pull | Measurements from an opened gearbox |
 | Shell material and rating | Rod bearing margin | A shell maker's data for the chosen part |
 
 The measurements on the motorcycle are parked for now (owner, 2026-12-23), so the figures that depend on them stay unconfirmed.

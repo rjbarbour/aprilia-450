@@ -104,6 +104,20 @@ Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 
 
 The rest of this section is a draft. It rests on an SXV 550 engine scan and an SXV 450 frame scan, and nothing in it has been checked on an RXV 450. The tape checks on [issue #2](https://github.com/rjbarbour/aprilia-450/issues/2) are still to be done.
 
+### End of the output shaft
+
+Distances are from the centre plane, on the generator side. They were measured on the engine scan's point cloud with [`tools/scan/output_shaft.py`](../../tools/scan/output_shaft.py). That an RXV 450 has the same shaft end is inferred.
+
+| Feature | Position or size, mm | Status |
+|---|---|---|
+| Case face round the oil seal | 81.1 | measured |
+| Collar, diameter | 32.0 | measured; it matches the 32 x 40 x 5 seal in the parts catalogue (documented, issue #17) |
+| Collar, outer face | 98.9 | measured |
+| Splines, outside diameter | about 25 | measured |
+| End of the shaft | 115.4 | measured |
+
+The sprocket is meant to seat against the collar (inferred), so its inner face should be 98.9 mm from the centre plane.
+
 ### Crank centre
 
 In the axes of the table above, the crank centre is at aft −211.5, up −35.5. The scan has no feature that marks it. The figure was fitted to the scan's point cloud for the first model (calculated). This repository holds no record of that fit, so the figure was checked two other ways:
@@ -147,7 +161,8 @@ All in mm. The frame's lugs at the lower rear mount are read from their outside 
 
 - Every position on an RXV 450, starting with the four tape checks on issue #2. Until then decision D-03 is neither confirmed nor reversed.
 - Shim thicknesses, left and right, and the spacers at the upper mount.
-- Positions of the coolant and oil unions, and the chain line.
+- Positions of the coolant and oil unions.
+- The chain line. The scan limits it (below), but the sprocket was not on the scanned engine.
 - The loads each mount carries.
 
 No change to a mount, the output shaft or a port face is proposed here.
