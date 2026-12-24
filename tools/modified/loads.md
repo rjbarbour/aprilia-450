@@ -44,6 +44,8 @@ The two bearings of 25 x 52 x 15 mm in the hardest first-gear pull: all the weig
 
 The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for 1.5 on a ball bearing and 3 on a roller bearing under impact load. Those compare with the factor without shock.
 
+**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at 52.5 mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at 69.4 mm instead, if the spacer touches both the bearing and the sprocket (assumed). The load on 15/44 would then be 7.9 kN, and the factor with shock 0.66 for the ball bearing and 2.28 for the roller bearing.
+
 With the sprocket at the far end of its shaft the load beside it is 9.8 kN, and the roller bearing's factor with shock is 1.83.
 
 The static rating marks the load that starts to dent the bearing's tracks, not the load that breaks it. A bearing past it runs rougher and wears out sooner.

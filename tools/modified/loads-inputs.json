@@ -6,6 +6,7 @@
     "from_rpm": {"value": 3000, "unit": "rpm, lowest speed run", "status": "chosen: the lowest speed in pressures.npz"}
   },
   "bearing": {
+    "spacer": {"value": 14, "unit": "mm, length of the RXV's spacer between the output bearing and the sprocket, 25 x 32 x 14", "status": "documented: parts catalogue 2006-07; decision D-31. That it touches the bearing is assumed"},
     "ball_target": {"value": 1.0, "unit": "ratio of static rating to load, ball bearing that turns, normal running", "status": "documented: JTEKT, table 5-10, jtekt.co.jp/products/bearing/en/support/bearing-knowledge/5-5000.html"},
     "roller_target": {"value": 1.5, "unit": "the same for a roller bearing", "status": "documented: same table"},
     "ball_impact": {"value": 1.5, "unit": "the same table's figure for a ball bearing under impact load, against the load without a shock factor", "status": "documented: same table"},

@@ -132,6 +132,11 @@ def bearing(builds, runs):
     b = builds["Modified original"]
     most = original.D["out_end"] - (PLANES["sprocket"] - original.D["collar_end"])
     worst = duty.hardest_pull(b.sprockets, PLANES | {"sprocket": most})[2][SIDE] / 1000
+    # The spacer runs from the bearing to the sprocket's seat, if it touches both
+    near = original.D["collar_end"] - get("bearing", "spacer") - float(original.D["out_brg_left"].split("x")[2]) / 2
+    closer = duty.hardest_pull(b.sprockets, PLANES | {"out": (near, PLANES["out"][1])})[2][SIDE] / 1000
+    seat, factors["near"] = PLANES["out"][0], roller / closer / shock
+    ball_near = duty.BOX["static_rating"] / closer / shock
     lives = {name: rating_life(b, runs["Modified original"], place, ball(place), 3) for name, place in PLACES.items()}
     rollers = [rating_life(b, runs["Modified original"], place, dynamic, get("bearing", "roller_exponent")) if name in (SIDE, CLUTCH) else lives[name] for name, place in PLACES.items()]
     out = ["## Gearbox bearings", "",
@@ -139,6 +144,8 @@ def bearing(builds, runs):
            "First gear is at the clutch end there, as the service manual shows it (documented, reference data section 4, item 17). The exact positions of the gears and bearings are assumed.", ""]
     out += mod.table(["Bearing", "Engine and sprockets", "Kind", "Chain pull, kN", "Load, kN", f"Load with the shock factor of {shock:g}, kN", "Static rating, kN", "Factor with shock", "Target", "Factor without shock", "Rating life over the ride, h"], rows)
     out += [f"The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for {get('bearing', 'ball_impact'):g} on a ball bearing and {get('bearing', 'roller_impact'):g} on a roller bearing under impact load. Those compare with the factor without shock.", "",
+            f"**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at {seat:g} mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at {near:.1f} mm instead, if the spacer touches both the bearing and the sprocket (assumed). "
+            f"The load on 15/44 would then be {closer:.1f} kN, and the factor with shock {ball_near:.2f} for the ball bearing and {factors['near']:.2f} for the roller bearing.", "",
             f"With the sprocket at the far end of its shaft the load beside it is {worst:.1f} kN, and the roller bearing's factor with shock is {roller / worst / shock:.2f}.", "",
             "The static rating marks the load that starts to dent the bearing's tracks, not the load that breaks it. A bearing past it runs rougher and wears out sooner.", "",
             "Rating life of the ball bearings in the modified engine over the ride:", ""]
