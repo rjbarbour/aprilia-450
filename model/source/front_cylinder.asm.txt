@@ -46,7 +46,7 @@ assembly "Front cylinder" {
   joint ex_b_retainer_on = fixed(ex_b_valve.base, ex_b_retainer.base, same_way: true)
   use ex_b_spring = part("valve_spring.part", seat: 45, wire: 3, coil_d: 17, coils: 3.75, lift: 6.7)
   joint ex_b_spring_in = fixed(head.ex_b, ex_b_spring.base, same_way: true)
-  use cam = part("camshaft.part", hand: 1)
+  use cam = part("camshaft.part", hand: 1, held: held)
   joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: -24.95 deg)
   close in_a_ride = rides(in_a_bucket.axle, cam.rim_in_a, radius: 3000)
   close in_b_ride = rides(in_b_bucket.axle, cam.rim_in_b, radius: 3000)
