@@ -165,7 +165,7 @@
     "wp_4_z": {"value": -23.78, "status": "assumed", "about": "Water pump screw 4, above the pump's axis"},
     "wp_5_y": {"value": 23.78, "status": "assumed", "about": "Water pump screw 5, behind the pump's axis"},
     "wp_5_z": {"value": -7.73, "status": "assumed", "about": "Water pump screw 5, above the pump's axis"},
-    "small_bush": {"value": 19, "status": "assumed", "about": "Bush in the rod's small end, outside diameter; the rod draws its bore as the pin and two bush walls"},
+    "small_bush": {"value": 19, "status": "assumed", "about": "Bush in the rod's small end, outside diameter; the rod draws its bore as the pin and two bush walls, so its wall is set from this"},
     "plug_d": {"value": 18.2, "status": "calculated", "about": "Balance plugs in the crank webs, diameter (tools/cranktrain)"}
   },
   "copies": [
@@ -524,6 +524,7 @@
     {"in": ["water_pump.part.txt", "water_pump_front.part.txt"], "text": "screw_holes = hole(screw_top, at: [[0.00, {wp_1_z}], [{wp_2_y}, {wp_2_z}], [{wp_3_y}, {wp_3_z}], [{wp_4_y}, {wp_4_z}], [{wp_5_y}, {wp_5_z}]]"},
     {"in": ["small_end_bush.part.txt"], "text": "param inner: length = {gudgeon} in"},
     {"in": ["small_end_bush.part.txt"], "text": "param outer: length = {small_bush} in"},
+    {"in": ["rod.part.txt"], "text": "param bush_wall: length = {small_bush / 2 - gudgeon / 2} in"},
     {"in": ["asm.py"], "text": "'small_end_bush', outer={small_bush})"},
     {"in": ["crank.part.txt"], "text": "param plug_d: length = {plug_d} in"},
     {"in": ["balance_plug.part.txt"], "text": "param d: length = {plug_d} in"},
