@@ -288,8 +288,8 @@ part "Crankcase, left half" {
   sketch out_boss_plan on yz(half_w) { boss = circle(d: 78, center: [out_y, out_z]) }
   output_boss = extrude(out_boss_plan, 20)
   output_bore = cut(along: [[54, out_y, out_z], [70, out_y, out_z]], d: 52)
-  output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 30)
-  seal_bore = cut(along: [[73, out_y, out_z], [81, out_y, out_z]], d: 40)
+  output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 34)
+  seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: 40)
   frame plate_seat = place(origin: [55, out_y, out_z], z: [-1, 0, 0], x: [0, 1, 0])
   plate_taps = hole(plate_seat, at: [[0, 33], [-28.58, -16.5], [28.58, -16.5]], thread: "M5", depth: 11, thread_depth: 9)
   // Two bosses for the sprocket guard screws, ahead of the sprocket and outside the chain
@@ -356,7 +356,7 @@ part "Crankcase, left half" {
   frame plate_tap_1 = place(origin: [52, out_y, out_z - 33], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_2 = place(origin: [52, out_y - 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_3 = place(origin: [52, out_y + 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
-  frame out_seal_seat = place(origin: [73, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame out_seal_seat = place(origin: [76, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   // why: a pin pressed into each island carries a starter idler. The holes stop short of the crank chamber
   idler_pin_a = cut(along: [[45.5, -46.26, -12.80], [66, -46.26, -12.80]], d: 9)
   idler_pin_b = cut(along: [[59, -95.41, -26.40], [66, -95.41, -26.40]], d: 9)
@@ -427,7 +427,7 @@ part "Crankcase, right half" {
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [-43, 20.51, 20.51]) + edges(near: [-43, 5, -28.57]) + edges(near: [-43, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [-60, 20.51, 20.51]) + edges(near: [-60, 5, -28.57]) + edges(near: [-60, -28.9, 2]), 2.5)
-  sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 25, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
+  sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
@@ -438,7 +438,7 @@ part "Crankcase, right half" {
   floor_core = cut(floor_core_plan, depth: 5.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
-    deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 25, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35])
+    deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35])
     floor = inside & deep
   }
   box_floor_core = cut(box_floor_plan, depth: 5.5)
@@ -551,7 +551,7 @@ part "Crankcase, right half" {
   // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. The first drafts had an open 30 mm hole here
   input_seal_bore = cut(along: [[-58, main_y, main_z], [-66, main_y, main_z]], d: 40)
   frame input_seal_seat = place(origin: [-65, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
-  output_bore = cut(along: [[-37, out_y, out_z], [-52, out_y, out_z]], d: 40)
+  output_bore = cut(along: [[-37, out_y, out_z], [-53, out_y, out_z]], d: 47)
 
   sketch pivot_relief on yz(-54.6) { r = rect(40, 80, center: [214, 35]) }
   pivot_faces = cut(pivot_relief, depth: 5.4)

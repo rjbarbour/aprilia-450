@@ -39,8 +39,8 @@ Over the whole ride of that tuning. The gearbox figures carry the shock factor o
 | Working life, h | 500 | 1,000 | 1,000 | 500 | 1,000 | 1,000 |
 | The same, km | 21,017 | 59,871 | 59,871 | 21,017 | 59,871 | 59,871 |
 | Firings of each cylinder in that life, millions | 56 | 130 | 130 | 56 | 130 | 130 |
-| Gearbox bearings as a set, h | 444 | 414 | 480 | 445 | 413 | 480 |
-| Shortest of the four, h | 815 | 841 | 947 | 816 | 840 | 947 |
+| Gearbox bearings as a set, h | 444 | 414 | 480 | 814 | 693 | 783 |
+| Shortest of the four, h | 815 | 841 | 947 | 1,012 | 840 | 947 |
 | Mean heat to oil, kW | 1.8 | 2.2 | 2.2 | 1.8 | 2.2 | 2.2 |
 | Mean heat to coolant, kW | 4.2 | 5.2 | 5.2 | 4.2 | 5.2 | 5.1 |
 | Fuel, l/100 km | 4.6 | 4.2 | 4.1 | 4.7 | 4.2 | 4.2 |
@@ -104,11 +104,11 @@ Life if the motorcycle did nothing else. The gearbox figures are ISO 281 rating 
 | Modified original | 15/48, 113 km/h | 4,063 | 229 and 773 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
 | Modified original | 15/44, 113 km/h | 3,725 | 193 and 650 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
 | Modified original | 15/42, 113 km/h | 3,556 | 175 and 592 | 304 and 1,026 (input, clutch side) | 3,429 | 10,286 |
-| Custom | 15/48, 113 km/h | 4,063 | 229 and 774 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
-| Custom | 15/44, 113 km/h | 3,725 | 193 and 650 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
-| Custom | 15/42, 113 km/h | 3,556 | 175 and 592 | 304 and 1,025 (input, clutch side) | 3,429 | 10,286 |
+| Custom | 15/48, 113 km/h | 4,063 | 338 and 1,140 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
+| Custom | 15/44, 113 km/h | 3,725 | 284 and 957 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
+| Custom | 15/42, 113 km/h | 3,556 | 258 and 872 | 304 and 1,025 (input, clutch side) | 3,429 | 10,286 |
 | Modified original | 15/42, 130 km/h | 3,556 | 69 and 235 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
-| Custom | 15/42, 130 km/h | 3,556 | 70 and 235 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
+| Custom | 15/42, 130 km/h | 3,556 | 102 and 345 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
 
 Aprilia's intervals are taken as the crank turns of the same distance in fifth gear on the standard sprockets, 4,063 a km. Lower gears make more turns, so this is the least the chart can stand for.
 

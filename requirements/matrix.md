@@ -222,7 +222,7 @@ Quoted from [`INTENT.md`](../INTENT.md).
 | | Engine | Evidence | Result | Status | Source |
 |---|---|---|---|---|---|
 | EVD003 | Modified original | **Keeps the original cases, heads and gearbox.** By decision D-12 this option keeps the parts that carry the mounts, ports and gearbox, so its fit should not change. No part of the owner's engine has been inspected. | Partly supports it | Documented | [`docs/decisions.md`](../docs/decisions.md) |
-| EVD018 | Custom | **Gearbox shaft spacing.** The mainshaft is drawn 56.3 mm from the output shaft. The original's is 55.9 mm from it, measured on the engine scan as the centre of the clutch cover, and photographs give 55.2 and 56.4 mm. The two agree within about 1 mm. No gearbox or bare case has been measured, and the right output bearing is still drawn as 17 x 40 x 12 against the original's 17 x 47 x 14 (#116). | Partly supports it | Measured | [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483) |
+| EVD018 | Custom | **Gearbox shaft spacing.** The mainshaft is drawn 56.3 mm from the output shaft. The original's is 55.9 mm from it, measured on the engine scan as the centre of the clutch cover, and photographs give 55.2 and 56.4 mm. The two agree within about 1 mm. No gearbox or bare case has been measured. The right output bearing is drawn at the original's size, 17 x 47 x 14 (#116). | Partly supports it | Measured | [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483) |
 
 **Still needed:** The shaft spacing measured on an original gearbox or case (#17).
 

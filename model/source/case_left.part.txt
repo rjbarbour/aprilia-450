@@ -178,8 +178,8 @@ part "Crankcase, left half" {
   sketch out_boss_plan on yz(half_w) { boss = circle(d: 78, center: [out_y, out_z]) }
   output_boss = extrude(out_boss_plan, 20)
   output_bore = cut(along: [[54, out_y, out_z], [70, out_y, out_z]], d: 52)
-  output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 30)
-  seal_bore = cut(along: [[73, out_y, out_z], [81, out_y, out_z]], d: 40)
+  output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 34)
+  seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: 40)
   frame plate_seat = place(origin: [55, out_y, out_z], z: [-1, 0, 0], x: [0, 1, 0])
   plate_taps = hole(plate_seat, at: [[0, 33], [-28.58, -16.5], [28.58, -16.5]], thread: "M5", depth: 11, thread_depth: 9)
   // Two bosses for the sprocket guard screws, ahead of the sprocket and outside the chain
@@ -272,7 +272,7 @@ part "Crankcase, left half" {
   frame plate_tap_1 = place(origin: [52, out_y, out_z - 33], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_2 = place(origin: [52, out_y - 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_3 = place(origin: [52, out_y + 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
-  frame out_seal_seat = place(origin: [73, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame out_seal_seat = place(origin: [76, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   // why: a pin pressed into each island carries a starter idler. The holes stop short of the crank chamber
   idler_pin_a = cut(along: [[45.5, -46.26, -12.80], [66, -46.26, -12.80]], d: 9)
   idler_pin_b = cut(along: [[59, -95.41, -26.40], [66, -95.41, -26.40]], d: 9)

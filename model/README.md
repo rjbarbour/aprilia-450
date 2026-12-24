@@ -73,7 +73,7 @@ To write to a copy instead of `source/`, set `ENGINE_PROJECT` to its folder; the
 
 Comments in the source that name a script as `gen/…` mean the one of that name in `generators/` or `checks/`. The scripts that wrote the first versions (`parts2.py`, `cam.py`, `cam3.py`, `build.py`) and the ones that served a finished renaming (`retab.py`, `cmpbodies.py`) were removed in issue #35, because running one would have overwritten later work; they are in the Git history.
 
-These part files are edited by hand and have no generator: `piston`, `inlet_spacer`, `inlet_o_ring`, `inlet_screw`, `stator`, `stator_screw`, `clutch_bush`, `clutch_hub`, `clutch_pack`, `pressure_plate`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `reed_valve`, `reed_screw`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
+These part files are edited by hand and have no generator: `piston`, `inlet_spacer`, `inlet_o_ring`, `inlet_screw`, `stator`, `stator_screw`, `clutch_bush`, `roller_bearing`, `output_collar`, `output_shaft`, `output_sprocket`, `clutch_hub`, `clutch_pack`, `pressure_plate`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `reed_valve`, `reed_screw`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
 
 ## Which copy is the record
 
@@ -225,6 +225,18 @@ The same save corrects three faults from the assembly review ([issue #59](https:
 - **F3.** The Build it tab fits the front piston's circlips from the correct sides.
 
 **Not checked.** The strength of the bearing walls with the new drillings. The flow with a worn pump or worn bearings. The return of oil at a steep lean, uphill or downhill.
+
+## Output shaft bearings, collar and sprocket (issue #116)
+
+Draft choices by Claude, recorded as decision D-29. Nothing here has been built or tested.
+
+1. **Right bearing.** The right case half takes a 17 x 47 x 14 bearing, the original's size (documented), in place of 17 x 40 x 12. At least 2.5 mm of metal is left round its bore (sampled, `checks/drillwall.py`).
+2. **Left bearing.** A roller bearing, NUP 205 ECP, fits where the ball bearing did. It is drawn as one ring.
+3. **Collar.** A sleeve 32 mm across runs from the left bearing to the sprocket. The opening in the left case is 34 mm across, so that the case half passes over the shaft and the collar goes on afterwards.
+4. **Oil seal.** It is 32 x 40 x 5 and level with the case's outer face, 81 mm from the centre plane.
+5. **Sprocket.** It seats against the collar, with its middle at 102.4 mm.
+
+**Not drawn or not measured.** The sprocket's circlip, the O-ring inside the collar, and the original shaft's shoulder. The shoulder drawn inboard of the left bearing, 31 mm across, is assumed. The fit of a roller bearing on the original shaft's journal has not been checked.
 
 ## Joints that were not made (issue #173)
 

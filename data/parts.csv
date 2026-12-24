@@ -134,11 +134,15 @@ clutch-pack,custom,Clutch plates,"Clutch, gearbox and final drive",,global-bin,,
 clutch-pressure-plate,custom,Clutch pressure plate,"Clutch, gearbox and final drive",,global-bin,,,,,,,,pressure_plate.part,,,,As the basket
 gearbox-input-shaft,custom,Gearbox input shaft,"Clutch, gearbox and final drive",,xv,,,,,,,,mainshaft.part,,,,Carried over for a prototype. A product would need its own gearbox
 gearbox-output-shaft,custom,Gearbox output shaft,"Clutch, gearbox and final drive",,xv,,,,,,,,output_shaft.part,,,,Carried over for a prototype. A product would need its own gearbox
+output-collar,custom,Output shaft collar,"Clutch, gearbox and final drive",,xv,,,,,,,,output_collar.part,,,,Carried over with the shaft. That it is separate from the shaft is assumed
 gearbox-gear,custom,Gearbox output gear,"Clutch, gearbox and final drive",,xv,,,,,,,,output_gear.part,,,,Carried over for a prototype. A product would need its own gearbox
 selector,custom,Selector drum and shaft,"Clutch, gearbox and final drive",,xv,,,,,,,,shift_drum.part,,,,Carried over for a prototype. A product would need its own gearbox
-gearbox-bearing-25,custom,"Gearbox bearing, 25 mm bore","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=25,,,
-gearbox-bearing-17,custom,"Gearbox bearing, 17 mm bore","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=17,,,
-output-seal,custom,"Oil seal, 25 x 40 x 7","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=25,,,One on the output shaft and one on the input shaft
+gearbox-bearing-25,custom,"Input shaft bearing, clutch side, 25 x 52 x 15","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=25,,,
+gearbox-bearing-17,custom,"Input shaft bearing, left, 17 x 40 x 12","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=17 outer=40,,,
+output-bearing-right,custom,"Output shaft bearing, right, 17 x 47 x 14","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=17 outer=47,,,The size of the original (documented). SKF 6303 fits
+output-bearing-left,custom,"Output shaft bearing, sprocket side, NUP 205 ECP","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,roller_bearing.part,,,,"A roller bearing in place of the original's ball bearing size: static rating 27 kN (documented, https://uk.rs-online.com/web/p/roller-bearings/2101450) against a load of 11.3 kN (calculated). No price checked"
+input-seal,custom,"Input shaft oil seal, 25 x 40 x 7","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=25,,,
+output-seal,custom,"Output shaft oil seal, 32 x 40 x 5","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=32,,,The size of the original (documented). It runs on the collar
 selector-seal,custom,"Selector shaft oil seal, 15 x 21 x 3","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=15,,,The size of the original's AP9150393 (documented)
 bearing-plate,custom,Output bearing retaining plate,"Clutch, gearbox and final drive",,custom,,,,,,,,bearing_plate.part,,,,
 plate-screw,custom,Retaining plate screw,"Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,plate_screw.part,,,,
