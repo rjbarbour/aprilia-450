@@ -11,7 +11,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 3. **Check strength on the load cases in section 3.** Full throttle at low speed sets the rod bearing load. The limiter sets the pull on the rods. The hardest pull in first gear sets the load on the gearbox output bearing.
 4. **The gearbox output bearing may be overloaded in the hardest pull.** The calculated load is above its static rating (section 6). The result depends on the position of the bearing, which is not known for the original.
 5. **The oil system is the least finished part of the custom engine.** The main bearings need a thicker oil film. The engine oil and gearbox oil can mix in the present model. The oil receives more heat than its tank and pipes are calculated to lose.
-6. **The custom engine's exhaust cam lobe needs a change.** The contact stress on the exhaust cam lobe is above the guide limit. The gentler inlet lobe and its spring, which meet the targets on paper (D-21), still need a cam grinder's and a spring maker's view.
+6. **The custom engine's exhaust rocker now has a roller** (draft, D-26). The calculated contact stress is above the guide limit for a sliding follower and about two thirds of a documented limit for a rolling one. A roller with a high enough bearing rating has still to be found. The gentler inlet lobe and its spring, which meet the targets on paper (D-21), still need a cam grinder's and a spring maker's view.
 7. **At the same road speed, both engines put no more heat into the coolant and oil than the original does.** This is a comparison on one model, not proof that the original's cooling is enough.
 8. **The modified engine depends on the condition of its original parts.** Their stresses have not been checked, because their shapes and alloys are not known.
 9. **Three material choices should be looked at again:** the piston alloy, magnesium for covers that carry a joint or a bearing, and the head's strength when hot.
@@ -156,14 +156,14 @@ The port figures were read from model version 1798042194-40a8, and the chamber a
 
 | | Inlet, lobe before D-21 | Inlet, lobe as drawn | Exhaust |
 |---|---|---|---|
-| Force shut and at full lift, N | 170 and 619 | 70 and 464 | 120 and 404 |
+| Force shut and at full lift, N | 170 and 619 | 70 and 464 | 135 and 427 |
 | Force margin at 9,000 rpm | 1.31 | 1.32 | 1.30 |
 | Fatigue factor | 1.05: fails | 1.21 | 1.20 |
 
 **Basis**
 
 1. **Inlet lobe: the gentler one from #98 is now drawn** (draft, D-21). It has about 1% less area under its lift curve (calculated, [`tools/cam`](../tools/cam/inlet-proposal.md)), and a spring in the search meets both targets with it. No spring tried meets both with the lobe it replaced.
-2. **Exhaust lobe: it needs a wider contact or a proven roller.** The 6 mm lobe reaches about 1,100 MPa of contact stress. A teaching source gives 600 to 750 MPa as the limit, and a 10 mm lobe would still reach about 850 MPa (calculated; both the figures and the teaching source are in `tools/valvetrain`). A 14 mm roller drawn on a copy of the model fits, but its contact stress is also about 1,100 MPa (calculated, [#11](https://github.com/rjbarbour/aprilia-450/issues/11#issuecomment-8014333448)). A roller therefore helps only if rolling contact allows a higher stress than sliding contact. No source for that limit has been found, so the roller is not adopted.
+2. **Exhaust lobe: a 14 mm roller on the rocker replaces the sliding pad** (draft, D-26). The 6 mm wide lobe reaches about 1,360 MPa with cylinder pressure included (calculated, [`tools/valvetrain`](../tools/valvetrain/results.md)). RBC Bearings gives 2,055 MPa as the limit for unlimited life of rolling contact at a hardness of HRC 58 (documented). Both the lobe and the roller must be at least that hard. The teaching source's limit of 600 to 750 MPa for a sliding follower would not be met even by a 10 mm wide lobe, which would reach about 850 MPa from the springs alone (calculated). The roller's bearing is calculated to last about 720 hours over the reference ride, with an assumed rating, and about 100 hours at 9,000 rpm and full throttle.
 3. **At 10% over the limiter the spring margin falls to about 1.08** (calculated). The valves should still follow the cam. The remaining margin for spring vibration, which has not been calculated, is small.
 4. **The lobe centres have been moved apart** (draft, D-21). The calculation gives 2 to 4% more torque at part throttle, and less leftover exhaust gas at small throttle openings ([`lobe-centres.md`](../tools/cylinder/lobe-centres.md)).
 5. **Modified engine:** the original springs stay for a first build if they measure within limits (D-15). The inlet buckets are to be DLC-coated and the oil jets cleaned (draft, D-18).

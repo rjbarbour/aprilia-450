@@ -122,7 +122,7 @@ Two draft choices made by Claude, not by the owner, for issues #98 and #11. They
 - **Gentler inlet lobe**: same lift, base circle, open period and ramps. The deceleration builds over half of each side, so it is lower where the lift is lower and the spring weaker. No spring tried met every target with the lobe it replaces; one does with this lobe, at about 25% less force at full lift. The least radius of curvature is 5.23 mm (was 3.19). The area under the lift curve is about 1% smaller. Reversal: a cam grinder's advice, or valve gear measured to be much lighter or heavier than the 82 g used here. To reverse, set `hold_share` to 0.04, `fall_share` to 0.16 and leave out `nose_build_share` in `tools/cam/inputs.json`.
 - **Draft springs**: inlet 3.3 mm wire, 18.5 mm mean diameter and 3.5 working coils; exhaust 3.0, 17.0 and 3.75. Seat and full-lift forces are 70 and 464 N, and 120 and 404 N. The targets are 1.3 times the force needed at 9,000 rpm, a fatigue factor of 1.2, and a natural frequency 13 times the camshaft's (all assumed or recalled). Reversal: a spring maker's advice, or a different rev limit.
 
-The exhaust lobe stays overloaded: 1,096 MPa on its 6 mm width against 600 to 750 MPa from a teaching source (documented). A 14 mm roller drawn on a copy of the model fits and gives the same lift, but its contact stress is also about 1,100 MPa. It is not adopted, because no published limit for a rolling steel cam contact has been found ([#11](https://github.com/rjbarbour/aprilia-450/issues/11#issuecomment-8014333448)). No mount, output shaft or port face moves. Sums: [`tools/cylinder/lobe-centres.md`](../tools/cylinder/lobe-centres.md) and [`tools/valvetrain/results.md`](../tools/valvetrain/results.md); the comparison with the replaced lobe is in `model/checks/results-1798072148-e299/valve_springs_before.md`. Saved in model version `1798072148-e299`.
+The exhaust lobe stays overloaded: 1,096 MPa on its 6 mm width against 600 to 750 MPa from a teaching source (documented). A 14 mm roller drawn on a copy of the model fits and gives the same lift, but its contact stress is also about 1,100 MPa. It is not adopted, because no published limit for a rolling steel cam contact has been found ([#11](https://github.com/rjbarbour/aprilia-450/issues/11#issuecomment-8014333448)). D-26 later adopted a roller. No mount, output shaft or port face moves. Sums: [`tools/cylinder/lobe-centres.md`](../tools/cylinder/lobe-centres.md) and [`tools/valvetrain/results.md`](../tools/valvetrain/results.md); the comparison with the replaced lobe is in `model/checks/results-1798072148-e299/valve_springs_before.md`. Saved in model version `1798072148-e299`.
 
 ## D-22 Chain guides, decompressor, starter clutch, separate oils and frame clearance in the custom engine (2026-12-24)
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #15 and #138. Nothing has been built. The figures and their sources are in [`model/README.md`](../model/README.md) and [`model/checks/results-1798075416-7866/`](../model/checks/results-1798075416-7866/).
@@ -172,3 +172,25 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** The mount does not move. The bolt, its holes and the outer faces of the lugs are unchanged. The clamp load still passes from lug to lug through the spacer, over a larger area.
 
 Reversal: a clamp load above about 44 kN, which would bring the pressure on the lugs back near 150 MPa (calculated); corrosion between the aluminium and the steel bolt that a coating or grease does not prevent; or a barrel or throttle that needs the space.
+
+## D-26 A roller on the exhaust rocker of the custom engine (2026-12-24)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #11. It replaces the solid pad that slid on the exhaust lobe. Nothing has been built or tested. Figures are calculated in [`tools/valvetrain/results.md`](../tools/valvetrain/results.md) unless marked.
+
+- **Fault.** The exhaust lobe is 6 mm wide, because its nose passes between the two inlet buckets. It works both exhaust valves. The pad pressed on it at 1,096 MPa, before cylinder pressure was counted. A teaching source gives 600 to 750 MPa as the limit for a sliding follower (documented).
+- **Change.** A roller of 14 mm diameter and 7 mm width turns on a 6 mm pin in a fork at the end of the rocker. The lobe is redrawn for the roller and gives the valves the same lift. Its base circle is 12.4 mm in radius (was 14.0), so that the roller clears the sloped valve cover. The exhaust springs change to 3.1 mm wire, 18.0 mm mean diameter and 3.5 working coils, because the rocker is heavier.
+- **Limit.** RBC Bearings gives 2,055 MPa as the greatest contact stress for unlimited life of a cam follower's track at a hardness of HRC 58 ([technical data](https://www.rbcbearings.com/literature/pdfs/rbc-cf.pdf), documented). Ford reported 1,627 MPa at the nose of a production roller camshaft ([Virginia Tech thesis](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/c14619ba-91b5-4cc9-9d6f-6a438cadadad/content), documented).
+- **Result.** The greatest stress is about 1,360 MPa, with the highest calculated cylinder pressure at exhaust opening. The limit is 1.5 times that.
+- **Hardness.** The lobes and the roller must be at least HRC 58. Chilled cast iron is dropped as an alternative material for the camshaft, because no limit was found for it under a roller.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A 10 mm wide lobe with a sliding pad | It would still reach about 850 MPa from the springs alone. It does not fit between the inlet buckets |
+| A roller of 12 mm diameter | It keeps the old lobe, but the smaller bearing would last about half as long (estimated from recalled catalogue ratings) |
+| A 14 mm roller on the old 14 mm base circle | It overlapped the valve cover by about 0.2 mm at full lift (measured on a copy of the model) |
+
+**Not settled.** No supplier's roller is chosen. It needs a dynamic rating of at least 2,800 N, because RBC keeps the load within half the rating. With 2,510 N, the rating of a slightly larger catalogue roller, the bearing is calculated to last about 720 hours over the reference ride and about 100 hours at 9,000 rpm and full throttle. The roller slips when the valve clearance unloads it, and that wear is not calculated. Oil reaches the roller only as spray from the holes over the lobes. The staked ends that are meant to hold the pin are not drawn.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: no roller of this size with a high enough rating; a cam grinder who cannot reach HRC 58 on the lobe; or a head test that shows wear or slip marks on the lobe.
