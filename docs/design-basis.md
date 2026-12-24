@@ -400,7 +400,7 @@ The gearbox is carried over on both engines (D-06), so only its interface is set
 | Distance between the gearbox shafts | from `mainshaft` in [`tools/duty/inputs.json`](../tools/duty/inputs.json) to the output shaft in reference data section 6 | measured on the engine scan, #17; the custom model agrees within about 1 mm |
 | Output shaft position | unchanged | an interface point, D-04 and reference data section 6 |
 | Torque at the clutch | 107 N m at 42 N m of engine torque; 125 N m at 49, the upper torque estimate for the modified engine | calculated from the torques in section 3 and the primary drive |
-| Clutch capacity to ask a supplier for | 187 N m or more | proposal: 1.5 times the higher torque (assumed factor) |
+| Clutch capacity to ask a supplier for | 180 N m or more | proposal. This is about 1.5 times the 122 N m that the custom engine reaches on the upper torque estimate, and 1.44 times the modified engine's 125 N m (calculated). The factor of 1.5 is assumed. The custom engine's clutch springs are sized for 180 N m (D-40), so the figure is kept |
 | Gearbox oil | 75W-90, kept apart from the engine oil | documented, reference data section 2 |
 
 A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect third and fifth gears first in any used gearbox: one owner reports wear there (failure record, failure 12). Bearing life is in section 6.
@@ -612,7 +612,7 @@ If one engine has to accept either tuning, each part needs the higher of the two
 | Pistons, rings, cam lobes, valve seats and shells, for wear | Adventure | 1,000 hours and about 260 million crank turns, against about 112 million |
 | Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain and 13.6 kN at the bearing, against 6.0 and 11.3. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with a chain pull that repeats from 0 to 8.3 kN ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765)), which is more than 7.2 kN. The lowest factors were 4.8 at the lower rear mount and 2.3 at the pivot, against 1.5 (calculated) |
 | Gearbox bearings, for life | Adventure | 1,000 hours, or renewal at 400 |
-| Clutch | Sport, because the adventure tuning limits the torque | 187 N m (section 10) |
+| Clutch | Sport, because the adventure tuning limits the torque | 180 N m (section 10) |
 | Radiators | Sport for short full-power bursts, adventure for steady running | 195 W/K at 70 mph |
 | Oil cooler | Adventure | 45 W/K at 70 mph |
 | Crank inertia | Adventure | The speed swings by 37% within a cycle on the loaded climb at 2,192 rpm, against 22% on the sport ride's soft climb. Half as much inertia again would leave about 25%, so the rider would also have to slip the clutch or climb faster |
