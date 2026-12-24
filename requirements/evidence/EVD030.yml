@@ -10,10 +10,10 @@ links:
 normative: true
 ref: ''
 result: against
-reviewed: OVPGRbouAcx0mecttkVKzUsK2XcLVVMi7EFf2Ar4bKg=
+reviewed: _cYR_2_CdNMZpgGhaWbqcZGcmZ9LC0kOZIUWpptwwSc=
 source: |
   https://github.com/rjbarbour/aprilia-450/issues/60#issuecomment-8013058137
 status: calculated
 text: |
-  Of 38 ways the engine could fail, 3 have a check that passes, 5 are partly checked, 10 fail a check as drawn and 20 have no check (judged by Claude, 2026-12-24, on calculated and assumed figures). No engine designer has reviewed the list.
+  Of 38 ways the engine could fail, 3 have a check that passes, 6 are partly checked, 9 fail a check as drawn and 20 have no check (judged by Claude, 2026-12-24, on calculated and assumed figures). No engine designer has reviewed the list.
 version: ''
