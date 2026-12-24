@@ -2,7 +2,8 @@
   "_note": "Inputs to tunings.py: two draft tunings, sport and adventure (issue #166). Each entry carries its evidence status; the script stops if one is missing. The sport tuning's limiters, sprockets, torque limit, ride and motorcycle mass are the ones other tools hold (tools/modified, tools/duty, tools/loadcases, model/source) and are read from there.",
   "adventure": {
     "limiter": {"value": 8000, "unit": "rpm, both engines", "status": "proposal, unconfirmed"},
-    "torque_cap": {"value": 36, "unit": "N m at the crank, both engines, at every speed", "status": "proposal, unconfirmed"},
+    "torque_cap": {"value": 42, "unit": "N m at the crank, both engines, at every speed", "status": "proposal, unconfirmed: working figure, chosen because it keeps the loss of power within the owner's allowance in INTENT.md"},
+    "torque_cap_lower": {"value": 36, "unit": "N m at the crank, both engines, at every speed", "status": "proposal, unconfirmed: compared with the working figure"},
     "sprockets": {"value": [15, 42], "status": "proposal, unconfirmed; one of the pairs compared in tools/modified"},
     "luggage": {"value": 30, "unit": "kg added to the motorcycle and rider", "status": "assumed; one rider reports 29 to 30 kg on a Honda CRF300 Rally on the Trans Euro Trail (reported, kriega.com/stories/2025/laramajateteurope)"},
     "drag_area": {"value": 0.7, "unit": "m2, drag coefficient times frontal area, with luggage", "status": "assumed: the sport ride's 0.6 with luggage and a screen or upright rider"},

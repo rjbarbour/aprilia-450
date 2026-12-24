@@ -29,6 +29,7 @@ SPEC = json.loads((HERE / "inputs.json").read_text())
 ADV = {k: bl.value(v, k) for k, v in SPEC["adventure"].items()}
 LIFE = bl.value(SPEC["life"], "life")
 CHART = bl.value(SPEC["chart"], "chart")
+LOWER = f"Adventure at {ADV['torque_cap_lower']:g} N m"
 WALLS = "model/checks/results-1798071962-5505/wall_by_speed.txt"
 HEAT = {k: bl.value(duty.BUD["heat"][k], k) for k in ("case_area", "tank_area", "air_film", "oil_to_air")}
 MOTORWAY = duty.STATES[0]
@@ -43,8 +44,10 @@ class Tuning:
         self.name, self.engine, self.train, self.rod_area = name, engine, train, rod_area
         self.build = copy.copy(build)
         self.road, self.states, self.cap = duty.ROAD, duty.STATES, lc.CAP
-        if name == "Adventure":
-            self.build.limit, self.cap, self.build.sprockets = ADV["limiter"], ADV["torque_cap"], ADV["sprockets"]
+        self.life = LIFE["Sport" if name == "Sport" else "Adventure"]
+        if name != "Sport":
+            self.build.limit, self.build.sprockets = ADV["limiter"], ADV["sprockets"]
+            self.cap = ADV["torque_cap"] if name == "Adventure" else ADV["torque_cap_lower"]
             self.road = duty.ROAD | {"mass": duty.ROAD["mass"] + ADV["luggage"], "drag_area": ADV["drag_area"]}
             self.states = [s | {"kmh": MOTORWAY["kmh"]} if "speed_from" in s else s for s in ADV["states"]]
         if abs(sum(s["share"] for s in self.states) - 1) > 1e-9:
@@ -121,12 +124,12 @@ def main():
     train, g = lc.custom_train()
     stand_in, _ = mod.train()
     engines = {"Modified original": (stand_in, g["pin_d"] * bl.value(lc.SPEC["modified_shell_width"], "modified_shell_width")), "Custom": (train, g["pin_d"] * g["rod_bearing_width"])}
-    tunings = [Tuning(name, e, duty.Build(specs[e], shared, tables, lean, raised), *engines[e]) for e in engines for name in LIFE]
+    tunings = [Tuning(name, e, duty.Build(specs[e], shared, tables, lean, raised), *engines[e]) for e in engines for name in ("Sport", "Adventure", LOWER)]
     custom = {t.name: t for t in tunings if t.engine == "Custom"}
-    label = [f"{t.engine}, {t.name.lower()}" for t in tunings]
+    label = [f"{t.engine}, {t.name[0].lower() + t.name[1:]}" for t in tunings]
     rides = [t.ride() for t in tunings]
     out = ["# Sport and adventure tunings: results", "", "Written by `tunings.py`; do not edit by hand. Every figure is calculated, from the uncalibrated cylinder model and inputs that are mostly assumed. "
-           "The adventure tuning is a proposal that the owner has not confirmed. Nothing has been built or tested.", ""]
+           "The adventure tuning is a proposal that the owner has not confirmed. It is shown with its working torque limit and with a lower one. Nothing has been built or tested.", ""]
     out += ["## Settings", ""]
     out += duty.table(["", *label], [["Limiter, rpm", *(f"{t.build.limit:,.0f}" for t in tunings)], ["Torque limit, N m", *(f"{t.cap:g}" for t in tunings)],
                                      ["Final drive", *("/".join(map(str, t.build.sprockets)) for t in tunings)], ["Compression ratio", *(f"{t.build.e.g['compression_ratio']:g}" for t in tunings)],
@@ -139,8 +142,8 @@ def main():
     fuel_tank = bl.value(SPEC["tank"], "tank")
     out += duty.table(["", *label], [["Average speed, km/h", *(f"{r['speed']:.0f}" for r in rides)], ["Average rpm", *(f"{r['rpm']:,.0f}" for r in rides)],
                                      ["Crank turns for each km", *(f"{r['rpm'] * 60 / r['speed']:,.0f}" for r in rides)],
-                                     ["Working life, h", *(f"{LIFE[t.name]:,}" for t in tunings)], ["The same, km", *(f"{LIFE[t.name] * r['speed']:,.0f}" for t, r in zip(tunings, rides))],
-                                     ["Firings of each cylinder in that life, millions", *(f"{LIFE[t.name] * r['rpm'] * 30 / 1e6:.0f}" for t, r in zip(tunings, rides))],
+                                     ["Working life, h", *(f"{t.life:,}" for t in tunings)], ["The same, km", *(f"{t.life * r['speed']:,.0f}" for t, r in zip(tunings, rides))],
+                                     ["Firings of each cylinder in that life, millions", *(f"{t.life * r['rpm'] * 30 / 1e6:.0f}" for t, r in zip(tunings, rides))],
                                      ["Gearbox bearings as a set, h", *(f"{r['set']:,.0f}" for r in rides)], ["Shortest of the four, h", *(f"{min(r['lives'].values()):,.0f}" for r in rides)],
                                      ["Mean heat to oil, kW", *(f"{r['oil']:.1f}" for r in rides)], ["Mean heat to coolant, kW", *(f"{r['coolant']:.1f}" for r in rides)],
                                      ["Fuel, l/100 km", *(f"{r['litres']:.1f}" for r in rides)], [f"Distance on {fuel_tank:g} litres, km", *(f"{fuel_tank / r['litres'] * 100:.0f}" for r in rides)]])

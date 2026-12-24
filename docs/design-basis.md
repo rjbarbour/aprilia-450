@@ -423,9 +423,9 @@ The owner said on 2026-12-24 that the motorcycles will not cover high mileages, 
 | 1,000 hours without a rebuild | Modified | The best reported life on major original parts is about 600 hours (reported, section 2), and new crankcases, cranks and heads are no longer listed (section 12) | Open and inspect the engine at 500 hours |
 | 2618 alloy for the piston | Custom, as drawn | It wears faster than 4032 (section 13) | 4032, if the pin bosses pass |
 | Exhaust cam lobe as drawn | Custom | Its contact stress is about 1,100 MPa at 9,000 rpm (section 5). A spring made for 8,000 rpm would lower it to about 980 MPa, still above the 600 to 750 MPa guide | Redraw it for either tuning (#11) |
-| Output bearing of the original's size | Custom | The hardest pull loads it to 11.6 kN, against a static rating of 7.8 kN (section 6) | A stronger bearing for either tuning |
+| Output bearing of the original's size | Custom | The hardest pull with luggage loads it to 13.6 kN, against 11.3 kN in the sport tuning and a static rating of 7.8 kN (section 6) | A stronger bearing for either tuning. The modified engine has the same size of bearing, so measure its position before using this tuning (section 6) |
 
-The adventure use does not rule out the crank, rods, bore, stroke, V angle, gearbox ratios or mounts of either engine. That is a result of the sums made so far, not proof that they will last.
+The adventure use does not rule out the crank, rods, bore, stroke, V angle or gearbox ratios of either engine. The mounts still have to be checked with its harder pull in first gear (last table below). That is a result of the sums made so far, not proof that they will last.
 
 Four other choices in the custom engine become more doubtful with a longer life. None is ruled out yet.
 
@@ -439,17 +439,31 @@ Four other choices in the custom engine become more doubtful with a longer life.
 | Setting | Sport | Adventure (proposal, unconfirmed) | What has to change between them |
 |---|---|---|---|
 | Limiter | 10,000 rpm modified, 9,000 custom (section 2) | 8,000 rpm, both | The engine computer's settings, if it accepts them (section 11) |
-| Torque limit | 42 N m, the load case of section 3 | 36 N m | The map, with a throttle that the computer controls or with later ignition. A fixed restrictor acts mainly at high speed (recalled), so it would not protect the engine at low speed |
-| Highest power | 54 hp modified, 52 hp custom | 40 hp, both | Follows from the two settings above |
+| Torque limit | 42 N m, the load case of section 3 | 42 N m as the working figure; 36 N m is compared below | Nothing at 42 N m. A limit of 36 N m needs a map with a throttle that the computer controls or with later ignition. A fixed restrictor acts mainly at high speed (recalled), so it would not protect the engine at low speed |
+| Highest power | 54 hp modified, 52 hp custom | 47 hp, both; 40 hp at 36 N m | Follows from the two settings above |
 | Final drive | 15/44 | 15/42 | Rear sprocket and chain length |
 | Camshafts | as section 5 | the same to begin with | Nothing. Cams with a shorter open period could help at low speed, and have not been studied |
 | Valve springs | made for 9,000 rpm in the custom engine; originals in the modified engine | the same to begin with | Nothing. A spring for 8,000 rpm needs 79% of the force |
-| Compression ratio | 12:1 modified, 11.8:1 custom | the same | Nothing. A different ratio needs different pistons. At 11:1 the custom engine's rod load falls by 3 to 4% and its fuel use at 70 mph rises by 1 to 2%, which does not justify a second piston |
+| Compression ratio | 12:1 modified, 11.8:1 custom | the same | Nothing. A different ratio needs different pistons. At 11:1 the custom engine's rod load falls by about 4% and its fuel use at 70 mph rises by 1 to 2%, which does not justify a second piston |
 | Oil at a change | 2.1 litres (D-15) | 2.1 litres modified; about 2.9 litres custom | A larger tank, if the frame has room. This has not been checked |
 | Oil cooler | required on the custom engine (owner); undecided on the modified one | required on both (proposal) | Cooler and hoses |
 | Crank inertia | as drawn, or up to half as much again (section 4) | the same crank | Nothing |
 
-**Power.** `INTENT.md` allows peak power to fall by 5 to 10 hp. The original's better published figure is 51.3 hp (documented as a claim, section 3). At 40 hp the adventure tuning is about 11 hp below it, slightly outside the allowance. With the limiter at 8,000 rpm but the torque limit left at 42 N m, the power would be about 47 hp (calculated), inside the allowance. The owner has to choose between them. The lower torque limit is reversible, because it changes no part.
+**Torque limit.** 42 N m is the working figure, because it keeps the loss of power within the owner's allowance. `INTENT.md` allows peak power to fall by 5 to 10 hp, and the original's better published figure is 51.3 hp (documented as a claim, section 3). At 42 N m the adventure tuning gives about 47 hp. At 36 N m it gives about 40 hp, which is about 11 hp less than the original. The choice changes no part, so it is easy to reverse. The owner has confirmed neither figure.
+
+| Adventure tuning | 42 N m (working figure) | 36 N m |
+|---|---|---|
+| Highest power | 47 hp | 40 hp |
+| Rod bearing, strongest cycles | 64 MPa custom, 67 modified | 56 MPa custom, 59 modified |
+| Rod shell rating to ask for, 10 to 15% above that | 71 to 74 MPa custom, 73 to 77 modified | 62 to 65 MPa custom, 65 to 68 modified |
+| Highest main bearing load, custom | 19.4 kN | 17.1 kN |
+| Bearing wall fatigue factor, custom; target 1.5 | 1.23 left, 1.47 right | 1.38 left, 1.67 right |
+| Chain pull, hardest in first gear | 7.2 kN | 6.2 kN |
+| Load on the output bearing in that pull | 13.6 kN | 11.6 kN |
+| Gearbox bearings as a set | about 410 hours | 480 hours |
+| Acceleration in reserve at 70 mph on 15/42 | 1.6 m/s² | 1.1 m/s² |
+
+The lower limit would therefore reduce the loads on the crank bearings and their walls by about 12%, and the hardest chain pull by 14%. It makes almost no difference to heat, fuel or engine speed. No difference in piston or ring life can be given, because no wear life has been calculated for them. At 42 N m the adventure tuning loads the crank bearings and their walls as hard as the sport tuning does, for twice as long.
 
 ### Adventure ride, life and service interval
 
@@ -461,7 +475,7 @@ All three are proposals that the owner has not confirmed. No ride has been logge
 |---|---|---|---|---|
 | Motorway, 70 mph | 20% | 5 | 6,676 | 15.9 |
 | Main road, 90 km/h | 20% | 5 | 5,333 | 8.6 |
-| Overtaking, full throttle | 2% | 4 | 7,145 | 26.9 |
+| Overtaking, full throttle | 2% | 4 | 7,145 | 31.4 |
 | Gravel track, 45 km/h | 30% | 3 | 3,903 | 2.5 |
 | Rough lane, 22 km/h | 12% | 2 | 2,393 | 1.0 |
 | Loaded climb, 15 km/h | 8% | 1 | 2,192 | 2.2 |
@@ -478,7 +492,7 @@ All three are proposals that the owner has not confirmed. No ride has been logge
 | Valve clearance | First check at 4,500 km, then every 9,000 km if nothing has moved | half of Aprilia's 9,000 km for the first check (assumed); 9,000 km documented for road use |
 | Pistons, modified engine | Inspect or renew at about 8,400 km | Aprilia's 9,000 km, scaled by crank turns |
 | Pistons, custom engine | No estimate | No wear figure exists for the piston as drawn |
-| Gearbox bearings, both | Renew at 500 hours, about 30,000 km | One of the four is calculated to have failed in 10% of engines at 480 hours |
+| Gearbox bearings, both | Renew at 400 hours, about 24,000 km | At least one of the four is calculated to have failed in 10% of engines at about 410 hours |
 
 **Neither engine is shown to reach the owner's oil interval target of about 6,500 km in this tuning.** Scaling Aprilia's road interval gives it with 2.9 litres of oil. If the interval is halved for off-road use, it would take 5.8 litres, which is not practical on this motorcycle (inferred). Oil analysis is therefore the only route shown here to 6,500 km.
 
@@ -493,7 +507,7 @@ The owner requires the adventure motorcycle to be able to use motorways. 70 mph 
 | Engine speed, rpm | 7,629 | 6,994 | 6,676 | 7,704 |
 | Share of the 8,000 rpm limiter | 95% | 87% | 83% | 96% |
 | Power needed, kW | 15.9 | 15.9 | 15.9 | 23.8 |
-| Acceleration in reserve, m/s² | 1.6 | 1.3 | 1.1 | 0.6 |
+| Acceleration in reserve, m/s² | 2.2 | 1.8 | 1.6 | 1.1 |
 | Mean piston speed, m/s | 12.6 | 11.5 | 11.0 | 12.7 |
 | Heat to coolant, kW | 10.8 | 10.2 | 10.0 | 13.3 |
 | Heat to oil, kW | 4.9 | 4.4 | 4.2 | 5.5 |
@@ -509,7 +523,7 @@ The modified engine is within 0.2 kW, 7 MPa and 1 hour of these figures.
 4. **Crank bearings.** The load on the rod bearing is about a third of the load at full throttle. No wear life can be given, because the rod bearing's oil film has not been calculated (section 6). Hours of hot, thin oil are the greater concern (inferred).
 5. **Pistons.** The mean piston speed is well below the 14.9 and 16.5 m/s that the engines reach at the sport limiters (section 3). No wear life has been calculated for the pistons or rings. Aprilia's 9,000 km on the standard sprockets has the same number of crank turns as 10,300 km at this speed on 15/42.
 6. **Gearbox bearings.** The input shaft's clutch-side bearing is the shortest-lived of the four. The shock factor is harsh for steady running (inferred), so the true life should lie nearer the longer figure. A taller final drive shortens these lives, because the gearbox has to carry more torque at the same speed.
-7. **130 km/h** leaves too little in reserve to be used as a steady speed: the engine runs at 96% of its limiter. In the calculation, the modified engine needs help from inlet tuning to hold it.
+7. **130 km/h** is too close to the limiter to be used as a steady speed, because the engine runs at 96% of it. In the calculation, the modified engine needs help from inlet tuning to hold it.
 
 ### Parts sized for the harder tuning
 
@@ -518,13 +532,13 @@ If one engine has to accept either tuning, each part needs the higher of the two
 | Part | Harder tuning | Size it for |
 |---|---|---|
 | Rods, caps, rod bolts, valves and springs | Sport | The sport limiter, and 10% over it. At 8,000 rpm the inertia load is 79% of the custom engine's sport load, and 64% of the modified engine's |
-| Crank, bearing walls, head studs and gasket | Sport | 42 N m from 2,000 rpm. The left bearing wall's fatigue factor is 1.23 in sport and 1.38 in adventure, so neither meets the 1.5 target |
-| Rod shells | Sport | 71 to 74 MPa custom, 73 to 77 modified (section 6), against 62 to 68 in adventure |
+| Crank, bearing walls, head studs and gasket | Equal at 42 N m | 42 N m from 2,000 rpm. The adventure tuning applies the same torque for a longer life. The left bearing wall's fatigue factor is 1.23 in both, against a target of 1.5 |
+| Rod shells | Equal at 42 N m | 71 to 74 MPa custom, 73 to 77 modified (section 6) |
 | Alternator rotor joint | Sport | 199 N m at 2% damping, against 182 below 8,000 rpm |
 | Pistons, rings, cam lobes, valve seats and shells, for wear | Adventure | 1,000 hours and about 260 million crank turns, against about 112 million |
-| Output bearing, chain and mounts, hardest pull in first gear | Adventure | 6.2 kN at the chain and 11.6 kN at the bearing, against 6.0 and 11.3. With luggage the tyre grips more, so the 36 N m limit sets the pull. Without that limit the chain pull would be 7.3 kN |
-| Gearbox bearings, for life | Adventure | 1,000 hours, or renewal at 500 |
-| Clutch | Sport | 180 N m (section 10) |
+| Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain and 13.6 kN at the bearing, against 6.0 and 11.3. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with the sport pull (section 9), so they have to be checked again with 7.2 kN |
+| Gearbox bearings, for life | Adventure | 1,000 hours, or renewal at 400 |
+| Clutch | Equal at 42 N m | 180 N m (section 10) |
 | Radiators | Sport for short full-power bursts, adventure for steady running | 195 W/K at 70 mph |
 | Oil cooler | Adventure | 45 W/K at 70 mph |
 | Crank inertia | Adventure | The speed swings by 37% within a cycle on the loaded climb at 2,192 rpm, against 22% on the sport ride's soft climb. Half as much inertia again would leave about 25%, so the rider would also have to slip the clutch or climb faster |

@@ -1,17 +1,17 @@
 # Sport and adventure tunings: results
 
-Written by `tunings.py`; do not edit by hand. Every figure is calculated, from the uncalibrated cylinder model and inputs that are mostly assumed. The adventure tuning is a proposal that the owner has not confirmed. Nothing has been built or tested.
+Written by `tunings.py`; do not edit by hand. Every figure is calculated, from the uncalibrated cylinder model and inputs that are mostly assumed. The adventure tuning is a proposal that the owner has not confirmed. It is shown with its working torque limit and with a lower one. Nothing has been built or tested.
 
 ## Settings
 
-|  | Modified original, sport | Modified original, adventure | Custom, sport | Custom, adventure |
-|---|---|---|---|---|
-| Limiter, rpm | 10,000 | 8,000 | 9,000 | 8,000 |
-| Torque limit, N m | 42 | 36 | 42 | 36 |
-| Final drive | 15/44 | 15/42 | 15/44 | 15/42 |
-| Compression ratio | 12 | 12 | 11.78 | 11.78 |
-| Motorcycle, rider and luggage, kg | 205 | 235 | 205 | 235 |
-| Drag area, m² | 0.6 | 0.7 | 0.6 | 0.7 |
+|  | Modified original, sport | Modified original, adventure | Modified original, adventure at 36 N m | Custom, sport | Custom, adventure | Custom, adventure at 36 N m |
+|---|---|---|---|---|---|---|
+| Limiter, rpm | 10,000 | 8,000 | 8,000 | 9,000 | 8,000 | 8,000 |
+| Torque limit, N m | 42 | 42 | 36 | 42 | 42 | 36 |
+| Final drive | 15/44 | 15/42 | 15/42 | 15/44 | 15/42 | 15/42 |
+| Compression ratio | 12 | 12 | 12 | 11.78 | 11.78 | 11.78 |
+| Motorcycle, rider and luggage, kg | 205 | 235 | 235 | 205 | 235 | 235 |
+| Drag area, m² | 0.6 | 0.7 | 0.7 | 0.6 | 0.7 | 0.7 |
 
 ## Adventure ride, custom engine
 
@@ -21,7 +21,7 @@ Average speed 60 km/h.
 |---|---|---|---|---|---|---|---|
 | Motorway, 70 mph | 20% | 113 | 5 | 6,676 | 15.9 | 10.0 | 4.2 |
 | Main road, 90 km/h | 20% | 90 | 5 | 5,333 | 8.6 | 6.6 | 2.8 |
-| Overtaking, full throttle | 2% | 100 | 4 | 7,145 | 26.9 | 13.9 | 5.2 |
+| Overtaking, full throttle | 2% | 100 | 4 | 7,145 | 31.4 | 15.2 | 5.4 |
 | Gravel track | 30% | 45 | 3 | 3,903 | 2.5 | 3.4 | 1.6 |
 | Rough lane | 12% | 22 | 2 | 2,393 | 1.0 | 2.0 | 0.8 |
 | Loaded climb, soft ground | 8% | 15 | 1 | 2,192 | 2.2 | 2.5 | 0.9 |
@@ -31,38 +31,38 @@ Average speed 60 km/h.
 
 Over the whole ride of that tuning. The gearbox figures carry the shock factor of `tools/duty`.
 
-|  | Modified original, sport | Modified original, adventure | Custom, sport | Custom, adventure |
-|---|---|---|---|---|
-| Average speed, km/h | 42 | 60 | 42 | 60 |
-| Average rpm | 3,743 | 4,330 | 3,743 | 4,330 |
-| Crank turns for each km | 5,343 | 4,340 | 5,343 | 4,340 |
-| Working life, h | 500 | 1,000 | 500 | 1,000 |
-| The same, km | 21,017 | 59,871 | 21,017 | 59,871 |
-| Firings of each cylinder in that life, millions | 56 | 130 | 56 | 130 |
-| Gearbox bearings as a set, h | 444 | 480 | 445 | 480 |
-| Shortest of the four, h | 815 | 947 | 815 | 947 |
-| Mean heat to oil, kW | 1.8 | 2.2 | 1.8 | 2.2 |
-| Mean heat to coolant, kW | 4.2 | 5.2 | 4.2 | 5.1 |
-| Fuel, l/100 km | 4.6 | 4.1 | 4.6 | 4.2 |
-| Distance on 7.8 litres, km | 169 | 189 | 168 | 188 |
+|  | Modified original, sport | Modified original, adventure | Modified original, adventure at 36 N m | Custom, sport | Custom, adventure | Custom, adventure at 36 N m |
+|---|---|---|---|---|---|---|
+| Average speed, km/h | 42 | 60 | 60 | 42 | 60 | 60 |
+| Average rpm | 3,743 | 4,330 | 4,330 | 3,743 | 4,330 | 4,330 |
+| Crank turns for each km | 5,343 | 4,340 | 4,340 | 5,343 | 4,340 | 4,340 |
+| Working life, h | 500 | 1,000 | 1,000 | 500 | 1,000 | 1,000 |
+| The same, km | 21,017 | 59,871 | 59,871 | 21,017 | 59,871 | 59,871 |
+| Firings of each cylinder in that life, millions | 56 | 130 | 130 | 56 | 130 | 130 |
+| Gearbox bearings as a set, h | 444 | 414 | 480 | 445 | 413 | 480 |
+| Shortest of the four, h | 815 | 841 | 947 | 815 | 840 | 947 |
+| Mean heat to oil, kW | 1.8 | 2.2 | 2.2 | 1.8 | 2.2 | 2.2 |
+| Mean heat to coolant, kW | 4.2 | 5.2 | 5.2 | 4.2 | 5.2 | 5.1 |
+| Fuel, l/100 km | 4.6 | 4.2 | 4.1 | 4.6 | 4.2 | 4.2 |
+| Distance on 7.8 litres, km | 169 | 187 | 189 | 168 | 186 | 188 |
 
 ## Highest loads in each tuning
 
 Full throttle from 2,000 rpm to the limiter, unless the row says otherwise.
 
-|  | Modified original, sport | Modified original, adventure | Custom, sport | Custom, adventure |
-|---|---|---|---|---|
-| Highest power, hp | 54 | 40 | 52 | 40 |
-| Rod bearing, strongest cycles, MPa | 67 | 59 | 64 | 56 |
-| Rod shell rating with 10 to 15% in hand, MPa | 73 to 77 | 65 to 68 | 71 to 74 | 62 to 65 |
-| Main bearing, highest, kN | not worked out | not worked out | 19.4 | 17.1 |
-| Bearing wall fatigue factor, left and right | not worked out | not worked out | 1.23 and 1.46 | 1.38 and 1.67 |
-| Inertia load at the limiter, against sport | 100% | 64% | 100% | 79% |
-| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | 199 | 182 |
-| Chain pull, hardest in first gear, kN | 6.0 | 6.2 | 6.0 | 6.2 |
-| Crank torque for it, N m | 35 | 36 | 35 | 36 |
-| The same if only the tyre limited it, kN | 6.0 at 35 N m | 7.3 at 42 N m | 6.0 at 35 N m | 7.3 at 42 N m |
-| Output bearing beside the sprocket, kN | 11.3 | 11.6 | 11.3 | 11.6 |
+|  | Modified original, sport | Modified original, adventure | Modified original, adventure at 36 N m | Custom, sport | Custom, adventure | Custom, adventure at 36 N m |
+|---|---|---|---|---|---|---|
+| Highest power, hp | 54 | 47 | 40 | 52 | 47 | 40 |
+| Rod bearing, strongest cycles, MPa | 67 | 67 | 59 | 64 | 64 | 56 |
+| Rod shell rating with 10 to 15% in hand, MPa | 73 to 77 | 73 to 77 | 65 to 68 | 71 to 74 | 71 to 74 | 62 to 65 |
+| Main bearing, highest, kN | not worked out | not worked out | not worked out | 19.4 | 19.4 | 17.1 |
+| Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.23 and 1.46 | 1.23 and 1.47 | 1.38 and 1.67 |
+| Inertia load at the limiter, against sport | 100% | 64% | 64% | 100% | 79% | 79% |
+| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 199 | 182 | 182 |
+| Chain pull, hardest in first gear, kN | 6.0 | 7.2 | 6.2 | 6.0 | 7.2 | 6.2 |
+| Crank torque for it, N m | 35 | 42 | 36 | 35 | 42 | 36 |
+| The same if only the tyre limited it, kN | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m |
+| Output bearing beside the sprocket, kN | 11.3 | 13.6 | 11.6 | 11.3 | 13.6 | 11.6 |
 
 ## Speed swing at low speed, custom engine
 
@@ -76,21 +76,24 @@ As in `tools/loadcases`: crank, rotor and gears alone, without the clutch basket
 | Adventure | Rough lane | 2,393 | 20% |
 | Adventure | Loaded climb, soft ground | 2,192 | 37% |
 | Adventure | Standing at idle | 1,900 | 18% |
+| Adventure at 36 N m | Rough lane | 2,393 | 20% |
+| Adventure at 36 N m | Loaded climb, soft ground | 2,192 | 37% |
+| Adventure at 36 N m | Standing at idle | 1,900 | 18% |
 
 ## Motorway held for hours, adventure tuning
 
-With luggage, in fifth gear. The spare acceleration is full throttle within the 36 N m limit. The oil's heat is what is left after the cases, covers and tank have shed their share, by the film figures of `tools/budgets`.
+With luggage, in fifth gear. The spare acceleration is full throttle within the 42 N m limit. The oil's heat is what is left after the cases, covers and tank have shed their share, by the film figures of `tools/budgets`.
 
 | Engine | Final drive and speed | rpm | Share of limiter | Power needed, kW | Spare acceleration, m/s² | Mean piston speed, m/s | Rod bearing, MPa | Heat to coolant, kW | Radiators needed, W/K | Heat to oil, kW | Left for an oil cooler, kW (range) | Fuel, l/100 km |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Modified original | 15/48, 113 km/h | 7,629 | 95% | 15.9 | 1.6 | 12.6 | 25 | 10.9 | 168 | 5.0 | 3.6 (2.9 to 4.3) | 5.2 |
-| Modified original | 15/44, 113 km/h | 6,994 | 87% | 15.9 | 1.3 | 11.5 | 21 | 10.3 | 159 | 4.5 | 3.1 (2.4 to 3.8) | 5.0 |
-| Modified original | 15/42, 113 km/h | 6,676 | 83% | 15.9 | 1.1 | 11.0 | 19 | 10.1 | 155 | 4.3 | 2.9 (2.2 to 3.6) | 4.9 |
-| Custom | 15/48, 113 km/h | 7,629 | 95% | 15.9 | 1.6 | 12.6 | 18 | 10.8 | 166 | 4.9 | 3.5 (2.8 to 4.2) | 5.2 |
-| Custom | 15/44, 113 km/h | 6,994 | 87% | 15.9 | 1.3 | 11.5 | 20 | 10.2 | 157 | 4.4 | 3.0 (2.3 to 3.7) | 5.0 |
-| Custom | 15/42, 113 km/h | 6,676 | 83% | 15.9 | 1.1 | 11.0 | 22 | 10.0 | 154 | 4.2 | 2.8 (2.1 to 3.5) | 4.9 |
-| Modified original | 15/42, 130 km/h | 7,704 | 96% | 23.8 | 0.6 | 12.7 | 25 | 13.2 | 203 | 5.5 | 4.1 (3.4 to 4.8) | 6.1 |
-| Custom | 15/42, 130 km/h | 7,704 | 96% | 23.8 | 0.6 | 12.7 | 26 | 13.3 | 205 | 5.5 | 4.1 (3.4 to 4.8) | 6.1 |
+| Modified original | 15/48, 113 km/h | 7,629 | 95% | 15.9 | 2.2 | 12.6 | 25 | 10.9 | 168 | 5.0 | 3.6 (2.9 to 4.3) | 5.2 |
+| Modified original | 15/44, 113 km/h | 6,994 | 87% | 15.9 | 1.8 | 11.5 | 21 | 10.3 | 159 | 4.5 | 3.1 (2.4 to 3.8) | 5.0 |
+| Modified original | 15/42, 113 km/h | 6,676 | 83% | 15.9 | 1.6 | 11.0 | 19 | 10.1 | 155 | 4.3 | 2.9 (2.2 to 3.6) | 4.9 |
+| Custom | 15/48, 113 km/h | 7,629 | 95% | 15.9 | 2.2 | 12.6 | 18 | 10.8 | 166 | 4.9 | 3.5 (2.8 to 4.2) | 5.2 |
+| Custom | 15/44, 113 km/h | 6,994 | 87% | 15.9 | 1.8 | 11.5 | 20 | 10.2 | 157 | 4.4 | 3.0 (2.3 to 3.7) | 5.0 |
+| Custom | 15/42, 113 km/h | 6,676 | 83% | 15.9 | 1.6 | 11.0 | 22 | 10.0 | 154 | 4.2 | 2.8 (2.1 to 3.5) | 4.9 |
+| Modified original | 15/42, 130 km/h | 7,704 | 96% | 23.8 | 1.1 | 12.7 | 25 | 13.2 | 203 | 5.5 | 4.1 (3.4 to 4.8) | 6.1 |
+| Custom | 15/42, 130 km/h | 7,704 | 96% | 23.8 | 1.1 | 12.7 | 26 | 13.3 | 205 | 5.5 | 4.1 (3.4 to 4.8) | 6.1 |
 
 An oil cooler would have to pass 26, 35, 44 W/K at 113 km/h on 15/42, for the low, middle and high share left over in the custom engine, with the oil 80 K hotter than the air.
 
@@ -118,12 +121,12 @@ With 2.1 litres of oil in place of 1.25, and the interval taken in proportion to
 
 ## Lower compression in the custom engine
 
-Adventure tuning, at the same 36 N m.
+Adventure tuning, at the same 42 N m.
 
 | Compression ratio | Peak pressure at 3,000 rpm, full throttle, MPa | Rod bearing, strongest cycles, MPa | Fuel on the motorway, l/100 km | Heat to coolant there, kW |
 |---|---|---|---|---|
-| 11.78:1 | 6.3 | 56 | 4.90 | 10.0 |
-| 11:1 | 6.0 | 54 | 4.97 | 10.0 |
+| 11.78:1 | 7.1 | 64 | 4.90 | 10.0 |
+| 11:1 | 6.7 | 61 | 4.97 | 10.0 |
 
 ## Valve springs in the custom engine
 
