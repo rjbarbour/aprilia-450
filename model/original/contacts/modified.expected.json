@@ -1,0 +1,76 @@
+{
+ "loose": [
+  {
+   "joined_by": "seals only",
+   "parts": [
+    "front_throttle"
+   ],
+   "reason": "The throttle body is held by its rubber, as on the original. The clamp and the airbox are not drawn."
+  },
+  {
+   "joined_by": "seals only",
+   "parts": [
+    "rear_throttle"
+   ],
+   "reason": "The throttle body is held by its rubber, as on the original. The clamp and the airbox are not drawn."
+  },
+  {
+   "joined_by": "nothing",
+   "parts": [
+    "oil_cooler"
+   ],
+   "reason": "A proposal (decision D-30). The cooler would hang on the frame, and its hoses are not drawn."
+  }
+ ],
+ "must_touch": [
+  {
+   "parts": [
+    "front_cam",
+    "front_cam_sprocket"
+   ],
+   "reason": "The sprocket sits on the camshaft flange."
+  },
+  {
+   "parts": [
+    "rear_cam",
+    "rear_cam_sprocket"
+   ],
+   "reason": "The sprocket sits on the camshaft flange."
+  },
+  {
+   "parts": [
+    "push_rod",
+    "pressure_plate"
+   ],
+   "reason": "The clutch lifter pushes the pressure plate."
+  },
+  {
+   "parts": [
+    "generator_gasket",
+    "generator_cover"
+   ],
+   "reason": "The gasket seals the generator cover."
+  },
+  {
+   "parts": [
+    "generator_gasket",
+    "case_left"
+   ],
+   "reason": "The gasket seals the generator cover."
+  },
+  {
+   "parts": [
+    "clutch_gasket",
+    "clutch_casing"
+   ],
+   "reason": "The gasket seals the clutch-side cover."
+  },
+  {
+   "parts": [
+    "clutch_gasket",
+    "case_right"
+   ],
+   "reason": "The gasket seals the clutch-side cover."
+  }
+ ]
+}

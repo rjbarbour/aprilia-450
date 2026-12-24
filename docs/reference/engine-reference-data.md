@@ -100,6 +100,8 @@ Axes in mm: origin at the midpoint of the rear 17 mm bore pair; "aft" negative i
 | Exhaust, front cylinder | −25.4 | −387.0 | +31.8 | 30.2 | |
 | Exhaust, rear cylinder | +26.0 | −76.5 | +94.7 | 30.3 | |
 
+**An RXV 450 probably differs in two places** (decision D-31). Its inlet and exhaust ports stand about 7.4 mm closer to the crank along each cylinder, because its case is lower than the 550's (inferred). Its sprocket seat stands about 8 mm further in, because its spacer is 14 mm long and the SXV's is 22 mm (calculated from the parts catalogue). The table keeps the scanned positions.
+
 Scanned envelope: 295 wide × 447 long × 387 tall. Engine-to-frame nut M10, 54 Nm; swingarm shaft nut M14, 100 Nm. Mount bolts in the parts catalogue: M10 × 1.25, lengths 202 mm and 102 mm.
 
 The rest of this section is a draft. It rests on an SXV 550 engine scan and an SXV 450 frame scan, and nothing in it has been checked on an RXV 450. The tape checks on [issue #2](https://github.com/rjbarbour/aprilia-450/issues/2) are still to be done.
