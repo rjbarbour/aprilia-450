@@ -1,0 +1,169 @@
+id,value,unit,status,what,source
+front_lean,49.9,deg,measured,"Front cylinder lean, forward of vertical",engine scan
+rear_lean,27.1,deg,measured,"Rear cylinder lean, behind vertical",engine scan
+cyl_offset,10.2,mm,scaled,Each cylinder axis from the centre plane,"technical course 2003, section drawing p. 13"
+deck,135,mm,scaled,"Case deck above the crank, along each cylinder",photographs of a bare RXV 450 case; the course drawing gives 133
+main_y,96.6,mm,measured,Mainshaft behind the crank,"engine scan, clutch cover centre"
+main_z,15.1,mm,measured,Mainshaft above the crank,"engine scan, clutch cover centre"
+out_y,150.2,mm,measured,Output shaft behind the crank,engine scan
+out_z,30.8,mm,measured,Output shaft above the crank,engine scan
+lay_y,-14.6,mm,scaled,"Timing lay shaft, fore and aft",case photographs fitted to the scan
+lay_z,76.1,mm,scaled,Timing lay shaft above the crank,case photographs fitted to the scan
+drum_y,136.0,mm,scaled,"Selector drum, fore and aft","case photographs fitted to the scan, within 2 mm"
+drum_z,-39.5,mm,scaled,"Selector drum, height","case photographs fitted to the scan, within 2 mm"
+fork_a_y,110.1,mm,scaled,"Front fork shaft, fore and aft","case photographs, within 5 mm"
+fork_a_z,-19.0,mm,scaled,"Front fork shaft, height","case photographs, within 5 mm"
+fork_b_y,160.0,mm,scaled,"Rear fork shaft, fore and aft","case photographs, within 5 mm"
+fork_b_z,-15.5,mm,scaled,"Rear fork shaft, height","case photographs, within 5 mm"
+sel_y,190.3,mm,measured,"Gear lever shaft, fore and aft",engine scan
+sel_z,-33.4,mm,measured,"Gear lever shaft, height",engine scan
+sel_end,75.7,mm,measured,Gear lever shaft end from the centre plane,engine scan
+start_y,-104.3,mm,measured,"Starter motor axis, fore and aft",engine scan
+start_z,-24.0,mm,measured,"Starter motor axis, height",engine scan
+nose_y,-100.5,mm,scaled,"Starter motor nose and pinion, fore and aft","case photographs fitted to the scan, within 2 to 3 mm"
+nose_z,-24.5,mm,scaled,"Starter motor nose and pinion, height","case photographs fitted to the scan, within 2 to 3 mm"
+start_post_a_y,-71.0,mm,scaled,"Post under the starter double gear, fore and aft","case photographs fitted to the scan, within 2 to 3 mm"
+start_post_a_z,-34.5,mm,scaled,"Post under the starter double gear, height","case photographs fitted to the scan, within 2 to 3 mm"
+start_post_b_y,-76.5,mm,scaled,"Post under the starter intermediate gear, fore and aft","case photographs fitted to the scan, within 2 to 3 mm"
+start_post_b_z,-4.5,mm,scaled,"Post under the starter intermediate gear, height","case photographs fitted to the scan, within 2 to 3 mm"
+oil_post_y,65.5,mm,scaled,"Post that carries the oil pump idler, fore and aft","case photographs fitted to the scan, within 1 to 2 mm; its use is inferred"
+oil_post_z,-18.0,mm,scaled,"Post that carries the oil pump idler, height","case photographs fitted to the scan, within 1 to 2 mm; its use is inferred"
+oil_pump_y,87.5,mm,scaled,"Oil pump, fore and aft",midway between two screw holes in the case photographs
+oil_pump_z,-48.0,mm,scaled,"Oil pump, height",midway between two screw holes in the case photographs
+bore,76,mm,documented,Bore,service manual
+stroke,49.5,mm,documented,Stroke,service manual
+main_d,38,mm,documented,Main journal diameter,service manual
+pin_d,35,mm,documented,Crankpin diameter,"parts catalogue 2006-07, shells 35x38x16.5"
+rod_shell_w,16.5,mm,documented,Rod shell width,parts catalogue 2006-07
+rod_bore,38,mm,documented,Rod big-end bore,parts catalogue 2006-07
+rod_len,90,mm,calculated,Rod length between centres,deck less half the stroke less the piston height; the section drawing agrees
+rod_w,20.2,mm,scaled,Rod width at the big end,"technical course 2003, section drawing p. 13"
+rod_bolt_d,8,mm,documented,"Rod screw thread, M8x1",parts catalogue 2006-07
+web_in,20.6,mm,calculated,Crank web inner face,two rods of 20.2 mm and 0.4 mm end float in each
+web_out,41.6,mm,scaled,Crank web outer face,"technical course 2003, section drawing p. 13 gives about 43; reduced to clear the case bosses"
+cw_r,53,mm,scaled,Counterweight radius,"technical course 2003, section drawing p. 13 gives 54; reduced to clear the barrels"
+crank_l,136.5,mm,scaled,Crank left end from the centre plane,"technical course 2003, section drawing p. 13"
+crank_r,93,mm,scaled,Crank right end from the centre plane,"technical course 2003, section drawing p. 13"
+nut_l_d,14,mm,documented,"Flywheel nut thread, M14x1",parts catalogue 2006-07
+nut_r_d,18,mm,documented,"Primary pinion nut thread, M18x1.25",parts catalogue 2006-07
+gudgeon_d,16,mm,documented,Piston pin diameter,service manual
+comp_h,19.9,mm,calculated,Piston pin to crown edge,"case deck, rod length and stroke; the section drawing gives 20.2 to the gasket"
+ratio,13,,documented,Compression ratio,service manual
+dish_d,50,mm,assumed,Diameter of the dish in the piston crown that sets a lower compression ratio,
+piston_alloy,Aluminium piston alloy,,assumed,Piston material,the grade is not known
+rings,2,,documented,"Piston rings: one compression, one oil",parts catalogue 2006-07
+skirt,17,mm,assumed,Piston skirt below the pin,
+liner_flange_d,99.9,mm,scaled,Barrel top flange diameter,"case photographs, less clearance"
+liner_spigot_d,89.9,mm,scaled,Barrel lower spigot diameter,"case photographs, less clearance"
+liner_step,94,mm,scaled,Barrel shoulder above the crank,case photographs
+liner_bottom,55.5,mm,scaled,Barrel bottom above the crank,"technical course 2003, section drawing p. 13 gives 51; raised to clear the crank webs"
+gasket_t,1.0,mm,assumed,Head gasket thickness,
+bolt_x,45.5,mm,scaled,"Head bolts from the cylinder axis, along the crank",case photographs
+bolt_y,40,mm,scaled,"Head bolts from the cylinder axis, across the crank",case photographs
+bolt_len,58.5,mm,documented,"Head bolt length, M10x1.25",parts catalogue 2006-07
+ex_x,15.5,mm,measured,"Exhaust port centre, sideways","engine scan, mean of the two heads"
+ex_y,61.2,mm,measured,"Exhaust port centre, outward from the cylinder axis","engine scan, mean of the two heads"
+ex_z,42.5,mm,measured,Exhaust port centre above the deck,"engine scan, mean of the two heads"
+ex_d,30.2,mm,measured,Exhaust port diameter,engine scan
+in_y,91.77,mm,measured,"Inlet port centre, inward from the cylinder axis","engine scan, mean of the two heads"
+in_z,87.47,mm,measured,Inlet port centre above the deck,"engine scan, mean of the two heads"
+in_d,36,mm,measured,Inlet port diameter,engine scan
+cam_y,-34.9,mm,measured,"Camshaft axis, across the head","engine scan, centre of the round boss on both covers"
+cam_z,116.0,mm,measured,Camshaft axis above the deck,"engine scan, centre of the round boss on both covers"
+joint_z,86,mm,measured,Head and cover joint above the deck,"engine scan, between 83 and 90"
+top_z,151,mm,measured,Head cover top above the deck,engine scan
+chain_off,67.2,mm,scaled,Cam chain centre from the cylinder axis,"technical course 2003, section drawing p. 13 gives 66; moved 1.2 mm out to clear the crank chamber wall"
+plug_x,66,mm,measured,"Spark plug boss, sideways",engine scan; that this boss is the spark plug is inferred
+plug_y,20,mm,measured,"Spark plug boss, across",engine scan; that this boss is the spark plug is inferred
+plug_z,28,mm,measured,Spark plug boss above the deck,engine scan; that this boss is the spark plug is inferred
+chamber_r,31.6,mm,calculated,Combustion chamber radius at the deck,set so that the model measures 13:1 (measure.py)
+chamber_h,5.4,mm,calculated,Combustion chamber roof above the deck,set so that the model measures 13:1 (measure.py)
+in_head_d,30,mm,scaled,Inlet valve head diameter,"technical course 2003, section drawing p. 13"
+ex_head_d,25,mm,assumed,Exhaust valve head diameter,
+stem_d,5,mm,documented,Valve stem diameter,parts catalogue 2006-07
+in_x,17.3,mm,scaled,"Inlet valves from the cylinder axis, sideways","technical course 2003, section drawing p. 13"
+in_seat_y,15,mm,assumed,"Inlet valve seats from the cylinder axis, inward",
+ex_x_v,14,mm,assumed,"Exhaust valves from the cylinder axis, sideways",
+ex_seat_y,15.5,mm,assumed,"Exhaust valve seats from the cylinder axis, outward",
+seat_z,4.5,mm,assumed,Valve faces above the deck,
+ex_angle,14.5,deg,assumed,Exhaust valve angle,
+ex_valve_len,90,mm,calculated,Exhaust valve length,rocker position under the measured cover
+bucket_d,26,mm,documented,Bucket tappet diameter,parts catalogue 2006-07
+bucket_finish,plain,,assumed,Bucket surface,
+in_lift,7.0,mm,assumed,Inlet valve lift,
+ex_lift,6.7,mm,assumed,Exhaust valve lift,
+cam_base,13,mm,calculated,Cam base circle radius,the largest that lets the lobes pass through the 42 mm bearing bore with the assumed lift
+in_open,18,deg,documented,"Inlet opens before top dead centre, RXV",service manual
+in_close,30,deg,documented,"Inlet closes after bottom dead centre, RXV",service manual
+ex_open,31,deg,documented,"Exhaust opens before bottom dead centre, RXV",service manual
+ex_close,19,deg,documented,"Exhaust closes after top dead centre, RXV",service manual
+timing_lift,1.0,mm,assumed,Valve lift at which the timing is quoted,
+in_lobe_w,8,mm,scaled,Inlet lobe width,"technical course 2003, section drawing p. 13"
+ex_lobe_w,8,mm,scaled,Exhaust lobe width,"technical course 2003, section drawing p. 13 gives about 12; reduced to pass between the buckets"
+rocker_pin_d,12,mm,documented,Exhaust rocker shaft diameter,parts catalogue 2006-07
+rocker_y,3,mm,assumed,"Exhaust rocker shaft, across the head",fits under the measured cover
+rocker_z,118,mm,assumed,Exhaust rocker shaft above the deck,fits under the measured cover
+pad_r,6,mm,assumed,Rocker pad radius,
+cam_brg_a,25x42x9,mm,documented,"Camshaft bearing, chain side",parts catalogue 2006-07
+cam_brg_b,25x37x7,mm,documented,"Camshaft bearing, far side",parts catalogue 2006-07
+cam_brg_a_x,-37.25,mm,scaled,"Camshaft bearing centre, chain side","technical course 2003, section drawing p. 13"
+cam_brg_b_x,35.7,mm,scaled,"Camshaft bearing centre, far side","technical course 2003, section drawing p. 13"
+cam_teeth,22,,documented,Cam sprocket teeth,parts catalogue 2006-07
+lay_teeth,20,,documented,Lay shaft sprocket teeth,service manual
+lay_gear_teeth,40,,documented,Lay shaft gear teeth,service manual
+pinion_teeth,22,,documented,Primary pinion teeth,service manual
+clutch_teeth,56,,documented,Clutch gear teeth,service manual
+primary_m,2.5,mm,calculated,Primary and timing gear module,fits both the 97.5 mm and the 77.5 mm shaft distances
+chain_pitch,6.35,mm,assumed,Cam chain pitch,the usual size; 82 links then fit with 2.7 mm of slack
+primary_x,-79.5,mm,scaled,"Primary gears, centre plane","technical course 2003, section drawing p. 13, moved 1.3 mm out to clear the case's seal boss"
+primary_w,9.4,mm,scaled,Primary pinion tooth width,"technical course 2003, section drawing p. 13 gives 11.6; narrowed to clear the case's seal boss"
+g1,12:31,,documented,First gear teeth,service manual
+g2,13:25,,documented,Second gear teeth,service manual
+g3,15:23,,documented,Third gear teeth,service manual
+g4,19:24,,documented,Fourth gear teeth,service manual
+g5,21:22,,documented,Fifth gear teeth,service manual
+gear_w,12,mm,assumed,Gear width,
+x1,-30.8,mm,assumed,First gear plane,order of the gears from the parts catalogue
+x5,-18.6,mm,assumed,Fifth gear plane,order of the gears from the parts catalogue
+x3,0,mm,assumed,Third gear plane,order of the gears from the parts catalogue
+x4,18,mm,assumed,Fourth gear plane,order of the gears from the parts catalogue
+x2,31.8,mm,assumed,Second gear plane,order of the gears from the parts catalogue
+out_end,115.4,mm,measured,Output shaft end from the centre plane,engine scan
+collar_end,98.9,mm,measured,Output shaft collar end,engine scan
+front_teeth,15,,documented,"Front sprocket teeth, RXV",service manual
+fork_len_a,93,mm,documented,Longer fork shaft,parts catalogue 2006-07
+fork_len_b,72.5,mm,documented,Shorter fork shaft,parts catalogue 2006-07
+drum_r,22,mm,assumed,Selector drum radius,
+friction_n,8,,documented,Friction plates,service manual
+friction_t,2.75,mm,documented,Friction plate thickness,service manual
+steel_n,7,,documented,Steel plates: two of 1.5 mm and five of 2 mm,service manual
+plate_od,126,mm,assumed,Friction plate outside diameter,fits inside the measured clutch cover
+plate_id,98,mm,assumed,Friction plate inside diameter,
+clutch_springs,6,,documented,Clutch springs,parts catalogue 2006-07
+fly_x,87,mm,scaled,Flywheel inner face,"technical course 2003, section drawing p. 13"
+fly_r,55,mm,scaled,Flywheel radius,"technical course 2003, section drawing p. 13"
+fly_len,42,mm,scaled,Flywheel length,"technical course 2003, section drawing p. 13"
+fly_added,0,g,calculated,Weight added to the flywheel rim,none in the original
+start_teeth,9:55:10:22:53,,documented,"Starter teeth: motor, double gear large and small, intermediate, crank",parts catalogue 2006-07
+start_x,70.5,mm,scaled,Starter gear plane on the crank,"technical course 2003, section drawing p. 13"
+stator_len,30.7,mm,scaled,Stator length,"technical course 2003, section drawing p. 13"
+oil_drive_teeth,18,,assumed,"Oil pump drive gear teeth, on the clutch housing",fits the photographed post with the documented 22 and 12 teeth
+oil_idler_teeth,22,,documented,Oil pump idler teeth,parts catalogue 2006-07
+oil_pump_teeth,12,,documented,Oil pump gear teeth,parts catalogue 2006-07
+oil_m,2.25,mm,calculated,Oil pump gear module,nearest standard size to the photographed distances
+gen_cover_x,144.5,mm,measured,Generator cover face from the centre plane,engine scan
+gen_cover_r,62,mm,measured,Generator cover dome radius,engine scan
+clu_cover_x,150,mm,measured,Clutch cover face from the centre plane,engine scan
+clu_cover_r,81,mm,measured,Clutch cover radius,engine scan
+gasket_left,83.4,mm,scaled,Generator-side gasket face from the centre plane,"case photographs, within 2 mm"
+gasket_right,79.6,mm,scaled,Clutch-side gasket face from the centre plane,"case photographs, within 1.5 mm"
+filter_y,-64.0,mm,measured,"Oil filter cap, fore and aft",engine scan
+filter_z,-2.6,mm,measured,"Oil filter cap, height",engine scan
+filter_r,32,mm,measured,Oil filter cap radius,engine scan
+filter_x,130,mm,measured,Oil filter cap end from the centre plane,engine scan
+pump_y,-16.0,mm,measured,"Water pump cover, fore and aft",engine scan
+pump_z,76.0,mm,measured,"Water pump cover, height",engine scan
+throttle_d,38,mm,documented,"Throttle body bore, RXV 450",service manual
+wall,3,mm,assumed,Cover and head walls,
+out_bearing,ball,,documented,Bearing beside the front sprocket,parts catalogue: 25 x 52 x 15 mm
+oil_cooler,none,,assumed,Engine oil cooler,none is described in the sources read
