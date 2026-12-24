@@ -49,6 +49,7 @@ run python3 tools/modified/modified.py --pressures
 run python3 tools/duty/duty.py
 run python3 tools/loadcases/loadcases.py
 run python3 tools/airflow/airflow.py
+run python3 tools/airflow/knock.py
 run python3 tools/tunings/tunings.py
 run python3 tools/budgets/budgets.py
 run python3 tools/rodfilm/rodfilm.py
