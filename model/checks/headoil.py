@@ -12,6 +12,7 @@ def text(part): return open('%s/%s.part.txt' % (root, part)).read()
 def num(src, pattern): return float(re.search(pattern, src).group(1))
 head, barrel, case, gasket = (text(p) for p in ('head', 'barrel', 'case_left', 'head_gasket'))
 def let(name): return num(head, r'let %s = (-?[\d.]+)' % name)
+TW, TL, TX, TY = map(float, re.search(r'tunnel = rect\(([\d.]+), ([\d.]+), center: \[(-?[\d.]+), (-?[\d.]+)\]', head).groups())          # the chain tunnel in the head
 DECK, HEIGHT, THICK = num(case, r'param deck: length = ([\d.]+)'), num(barrel, r'param height: length = ([\d.]+)'), num(gasket, r'extrude\(plan, ([\d.]+)\)')
 FACE = HEIGHT + THICK                                          # the head's gasket face above the deck
 OFF = -num(case, r'frame front_deck = place\(origin: \[(-?[\d.]+)')
@@ -77,7 +78,7 @@ for cy in ('front', 'rear'):
     p = engine(cy, grid + [0, 0, FACE]); well = np.hypot(grid[..., 0], grid[..., 1]) < num(head, r'plug_well = cut\(along: .*\], d: ([\d.]+)\)') / 2 + 1       # the spark plug's well is outside the cam box
     open_ = ~well & (probe(p, ','.join(cy + '.' + k for k in parts)) > 0).reshape(grid.shape[:3]); height = p[..., 2]
     level = np.full(open_.shape, np.inf); heap = []
-    tunnel = open_ & (abs(grid[..., 0] - 71.8) < 6) & (abs(grid[..., 1] + 44.5) < 31)          # oil that reaches the chain tunnel falls to the case
+    tunnel = open_ & (abs(grid[..., 0] - TX) < TW / 2 - 0.5) & (abs(grid[..., 1] - TY) < TL / 2 - 0.5)          # oil that reaches the chain tunnel falls to the case
     for i in np.argwhere(tunnel): i = tuple(i); level[i] = height[i]; heap.append((level[i], i))
     heapq.heapify(heap)
     while heap:
