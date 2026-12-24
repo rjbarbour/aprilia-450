@@ -1,0 +1,72 @@
+Temperature and fatigue of one cylinder head in AlSi7Cu0.5Mg0.3-T7, model version 1798137135-009c. Calculated 2026-12-24 by tools/strength/head
+(stress.py, fatigue.py and warmups.py). Nothing here has been tested.
+The mesh is 5 mm, with 0.8 mm at three places: the chamber's edge at (-30, -21, 0), the chamber roof at (25, 0, 7), and the drilling that
+leaves the roof of the coolant space at (0, 33, 41). tools/strength/README.md gives the command. The coolant's film is from the flow simulation of an older coolant space, so the wall of the new round pocket counts
+as uncooled. The bolts' clamp, its share on the gasket's bead (60%) and the target of 1.5 are assumed.
+
+Before the pocket was drawn, the same fine mesh gave 1.29 at (2.2, 32.9, 41), where the drilling broke through the edge of the coolant space, and
+1.10 with the tension test strengths. The coarser mesh of earlier records gave 1.55 as the lowest factor for this alloy, and did not show that place.
+The coarser mesh gave 1.24 and 1.36 for A356-T6 (results-1798126819-3b4d/head_strength.txt).
+
+1. With the strengths from bending tests
+
+full: heat stress up to 1.9 times the yield strength at [1, 14, 5], 259 C
+cruise: heat stress up to 0.8 times the yield strength at [1, 15, 7], 198 C
+60% of the clamping force on the bead, all metal at 100 C
+  1.63 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 15, mean 118 MPa
+  1.78 at [-24.7, -1.5, 6.6], chamber, 100 C, repeated 11, mean 117 MPa
+  1.88 at [-30.0, -21.8, 0.0], chamber, 100 C, repeated 10, mean 112 MPa
+  1.89 at [30.1, -21.6, 0.0], chamber, 100 C, repeated 12, mean 105 MPa
+  2.15 at [-33.0, 13.0, 46.0], outside, 100 C, repeated 15, mean 74 MPa
+  2.17 at [-24.0, 23.9, 0.0], chamber, 100 C, repeated 7, mean 104 MPa
+60% of the clamping force on the bead, 9,000 rpm, full throttle
+  1.56 at [-4.6, 32.9, 41.0], coolant wall, 121 C, repeated 15, mean 119 MPa
+  1.62 at [-30.3, -21.5, 0.7], outside, 138 C, repeated 8, mean 131 MPa
+  1.67 at [30.1, -21.6, 0.0], chamber, 144 C, repeated 12, mean 113 MPa
+  1.83 at [-23.0, 13.0, 46.0], outside, 104 C, repeated 13, mean 106 MPa
+  1.86 at [-36.0, -18.9, 0.0], outside, 140 C, repeated 8, mean 110 MPa
+  1.88 at [23.0, 13.0, 46.0], outside, 108 C, repeated 12, mean 101 MPa
+
+2. With the strengths from plain tension tests of the same alloy
+
+full: heat stress up to 1.9 times the yield strength at [1, 14, 5], 259 C
+cruise: heat stress up to 0.8 times the yield strength at [1, 15, 7], 198 C
+60% of the clamping force on the bead, all metal at 100 C
+  1.39 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 15, mean 118 MPa
+  1.50 at [-24.7, -1.5, 6.6], chamber, 100 C, repeated 11, mean 117 MPa
+  1.59 at [-30.0, -21.8, 0.0], chamber, 100 C, repeated 10, mean 112 MPa
+  1.60 at [30.1, -21.6, 0.0], chamber, 100 C, repeated 12, mean 105 MPa
+  1.83 at [-24.0, 23.9, 0.0], chamber, 100 C, repeated 7, mean 104 MPa
+  1.84 at [-33.0, 13.0, 46.0], outside, 100 C, repeated 15, mean 74 MPa
+60% of the clamping force on the bead, 9,000 rpm, full throttle
+  1.33 at [-4.6, 32.9, 41.0], coolant wall, 121 C, repeated 15, mean 119 MPa
+  1.36 at [-30.3, -21.5, 0.7], outside, 138 C, repeated 8, mean 131 MPa
+  1.41 at [30.1, -21.6, 0.0], chamber, 144 C, repeated 12, mean 113 MPa
+  1.55 at [-23.0, 13.0, 46.0], outside, 104 C, repeated 13, mean 106 MPa
+  1.57 at [-36.0, -18.9, 0.0], outside, 140 C, repeated 8, mean 110 MPa
+  1.60 at [23.0, 13.0, 46.0], outside, 108 C, repeated 12, mean 101 MPa
+
+3. With the bending limit lowered by one standard deviation, from 83 to 65 MPa: 1.44 at full throttle, 1.50 at 100 C.
+
+4. With another share of the clamp on the gasket's bead, bending test strengths: with all of it 1.25 at full throttle and 1.20 at 100 C, with
+40% of it 1.60 and 1.72. The share has not been measured.
+
+5. How far the stress reaches into the metal, at the highest pulling stress under the clamp and the heat. Largest principal stress, MPa,
+median of the mesh points at each distance from the weakest place. Along the edge itself the stress stays near its highest for about 8 mm.
+
+distance, mm                      0     1.2 to 2   2 to 3   3 to 4   4 to 5
+coolant space, (-4.6, 32.9, 41)   106   54         46       43       35
+chamber's edge, (-30.3, -21.5, 0.7) 123 103        89       70       54
+
+The bending specimens had 128 mm3 of metal within 10% of their highest stress (documented, Koutiri). Here that metal lies within about 1 mm of an
+edge, so there is much less of it (estimated from the mesh points, not added up).
+
+6. Repeated full warm-ups
+
+9,000 rpm, full throttle: heat stress 253 MPa if the metal did not yield, 1.9 times its yield strength, at [1, 14, 5], 259 C; half the strain range 0.23%
+steady 70 mph: heat stress 156 MPa if the metal did not yield, 0.8 times its yield strength, at [1, 15, 7], 198 C; half the strain range 0.14%
+tests on sound A356 that were both hotter and more strained lasted 2200 cycles: 2.2 times the target of 1000 full warm-ups
+a test on porous A356, up to 280 C and 0.17%, lasted 350 to 600 cycles: below the target
+
+Test data: Koutiri and others 2013 (https://hal.science/hal-00809340); Natesan (https://research.chalmers.se/publication/507834); Azadi and
+Shirazabad 2013 (https://doi.org/10.1016/j.matdes.2012.08.066); Angeloni 2011 (https://theses.hal.science/tel-00661622).

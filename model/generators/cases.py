@@ -68,8 +68,11 @@ SCREWS = [(-108, 20, 6, 65), (-84, -12, 7, 65), (-66, -40, 7, 65), (-33, -66, 7,
           (207, -28, 6, 60), (212, 12, 6, 54.6), (204, 60, 6, 54.6), (180, 76, 6, 60), (131, 81.3, 6, 60), (87, 55, 7, 65), (60, -35, 7, 65), (-23, 112, 7, 65),
           (67.1, -13.6, 6, 65)]
 # why: the last screw stands beside the narrow strip of joint face between the crank chamber and the gearbox, whose nearest screws were 44 and 52 mm away. The rear cylinder's bore leaves no room for one on the strip's other side
-DOWELLED = (1, 11)   # joint screws with a ring dowel round them: far apart, so that a small gap at each turns one half very little on the other
+DOWELLED = (1, 11, 16)   # joint screws with a ring dowel round them: the first two are far apart, so that a small gap at each turns one half very little on the other. The third carries sliding force between the cylinders
 DOWEL_D, DOWEL_IN = 10, 6
+DOWEL_M7 = (11, 8)   # the ring dowel round an M7 screw: outside diameter and bore (assumed)
+def dowel_d(i): return DOWEL_M7[0] if SCREWS[i - 1][2] == 7 else DOWEL_D
+DOWEL_SETS = [(name, [i for i in DOWELLED if SCREWS[i - 1][2] == d]) for name, d in (('case_dowels', 6), ('case_dowels_m7', 7))]
 STOP_TURN = 80       # the main shells' stop pins, from the rear horizontal, over the top: clear of the oil channel and of the firing load
 CASE_PIN = (-35.5, -35.5)   # the pin that sets each barrel's angle, in the barrel's own axes
 STOP_PIN = '%.3f, %.3f' % (21 * math.cos(math.radians(STOP_TURN)), 21 * math.sin(math.radians(STOP_TURN)))
@@ -113,7 +116,7 @@ def cover_part(name, S, face, out, thick):
         t, n = _re.subn(r'(  // %s, written by cases.py\n).*?(  // end of %s\n)' % (mark, mark), lambda m: m[1] + body + '\n' + m[2], t, flags=_re.S)
         if n != 1: raise SystemExit('%s: the marked lines for its %s are missing' % (name, mark))
     open(q, 'w').write(t)
-SCREW_ISLANDS = ''.join(' - circle(r: 7.5, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
+SCREW_ISLANDS = ''.join(' - circle(r: %s, center: [%s, %s])' % (8.5 if i == 16 else 7.5, y, z) for i, (y, z, d, x) in enumerate(SCREWS, 1))   # 3 mm of metal round the dowel at screw 16, and no thin slot beside it in the right half
 def left_screws():
     L = ['  // why: seventeen screws hold the halves together, seven M7 and ten M6 (the original has fifteen). Each passes through a full-depth boss in this half, with its head on the outer face or the alternator chest floor, and screws into the right half. The seats are to be spot-faced when the case is machined; the spot faces are not drawn. Positions are assumed, not taken from the original',
          '  // rough: the clamp load and the sealing of the joint between screws are not calculated. The two screws on the swingarm pivot face stand 23 and 26 mm from the pivot centre; the swingarm is not drawn, so their room beside its boss is unchecked']
@@ -122,9 +125,9 @@ def left_screws():
         for d, clear, face in ((7, 7.6, 16), (6, 6.6, 13)):
             pts = ['[%s, %s]' % (y, z) for y, z, dd, x in SCREWS if dd == d and x == seat]
             if pts: L.append('  joint_holes_%s_m%d = hole(joint_seat_%s, at: [%s], d: %s)' % (name, d, name, ', '.join(pts), clear))
-    L.append('  // why: two ring dowels, round joint screws %d and %d, are meant to line the halves up. The shared bores are finished with the halves dowelled and bolted together' % DOWELLED)
+    L.append('  // why: two ring dowels, round joint screws %d and %d, are meant to line the halves up. The third, round screw %d between the cylinders, is meant to carry the sliding force there, because the friction under that screw is calculated to be about two thirds of it (#14). The shared bores are finished with the halves dowelled and bolted together' % DOWELLED)
     L.append('  frame dowel_face = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])')
-    L.append('  case_dowels = hole(dowel_face, at: [%s], d: %s, depth: %s)' % (', '.join('[%s, %s]' % (SCREWS[i - 1][0], -SCREWS[i - 1][1]) for i in DOWELLED), DOWEL_D, DOWEL_IN + 0.3))
+    for name, on in DOWEL_SETS: L.append('  %s = hole(dowel_face, at: [%s], d: %s, depth: %s)' % (name, ', '.join('[%s, %s]' % (SCREWS[i - 1][0], -SCREWS[i - 1][1]) for i in on), dowel_d(on[0]), DOWEL_IN + 0.3))
     for i in DOWELLED: L.append('  frame case_dowel_%d = place(origin: [0, %s, %s], z: [1, 0, 0], x: [0, 1, 0])' % (i, SCREWS[i - 1][0], SCREWS[i - 1][1]))
     for i, (y, z, d, x) in enumerate(SCREWS, 1):
         L.append('  frame joint_screw_%d = place(origin: [%s, %s, %s], z: [1, 0, 0], x: [0, 1, 0])' % (i, x, y, z))
@@ -135,10 +138,11 @@ def right_screws():
     for d, depth, td in ((7, 19, 17), (6, 17, 15)):
         pts = ['[%s, %s]' % (y, z) for i, (y, z, dd, x) in enumerate(SCREWS, 1) if dd == d and i not in DOWELLED]
         L.append('  joint_taps_m%d = hole(joint_taps, at: [%s], thread: "M%d", depth: %s, thread_depth: %s)' % (d, ', '.join(pts), d, depth, td))
-    L.append('  // why: the two dowelled holes are counterbored for the ring dowel and tapped 5 mm deeper, so that their screws keep the same length of thread')
-    pts = ', '.join('[%s, %s]' % SCREWS[i - 1][:2] for i in DOWELLED)
-    L.append('  case_dowels = hole(joint_taps, at: [%s], d: %s, depth: %s)' % (pts, DOWEL_D, DOWEL_IN + 0.3))
-    L.append('  joint_taps_dowelled = hole(joint_taps, at: [%s], thread: "M6", depth: 23, thread_depth: 21)' % pts)
+    L.append('  // why: the dowelled holes are counterbored for the ring dowel and tapped 5 mm deeper, so that their screws keep the same length of thread')
+    for (name, on), (d, depth, td) in zip(DOWEL_SETS, ((6, 23, 21), (7, 24, 22))):
+        pts = ', '.join('[%s, %s]' % SCREWS[i - 1][:2] for i in on)
+        L.append('  %s = hole(joint_taps, at: [%s], d: %s, depth: %s)' % (name, pts, dowel_d(on[0]), DOWEL_IN + 0.3))
+        L.append('  joint_taps_dowelled_m%d = hole(joint_taps, at: [%s], thread: "M%d", depth: %s, thread_depth: %s)' % (d, pts, d, depth, td))
     return '\n'.join(L) + '\n'
 COMMON='''  param deck: length = 116 in 105..119 "Deck height up each cylinder axis"
   let af = 49.9 deg
@@ -243,9 +247,9 @@ part "Crankcase, left half" {
   bolt_groove = cut(bolt_groove_plan, depth: 14)
   sketch box_plan on yz(38) { box = box_shape(1) }
   gearbox = cut(box_plan, depth: 38)
-  // why: the strip of joint face between the crank chamber and the gearbox was 3.5 mm wide, and it has to hold crankcase pressure and keep two oils apart. A land beside the joint widens it to about 5 mm. The land is limited in the right half by fifth gear, which has to pass it as the shafts go in
-  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: 61) }
-  joint_land = extrude(joint_land_plan, 8)
+  // why: the strip of joint face between the crank chamber and the gearbox was 3.5 mm wide, and it has to hold crankcase pressure and keep two oils apart. A land beside the joint widens it to about 5 mm. The land is limited in the right half by fifth gear, which has to pass it as the shafts go in. It runs 17.5 mm into each half, because the wall behind the groove for the rod's bolts was 2.0 mm thick; the land makes it 3.5 mm (#14)
+  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: 62.5) }
+  joint_land = extrude(joint_land_plan, 17.5)
 
   // why: the side walls are cored to about 5 mm. The crank chamber is deepened to the alternator chest floor round the main bearing boss, with three ribs, one of them carrying the bearing's oil drilling; the gearbox is deepened to 5 mm from the outer face, leaving a boss round the mainshaft bearing, the selector shaft and the guard screw; the output bearing sits in the outer boss
   // why: with only the 5 mm outer wall, each main bearing leaned about 40 micrometres over its 24 mm width under firing load and the wall fell below the fatigue target (calculated). A second wall, from 37 to 45 mm from the centre plane, is meant to hold the inner end of the bearing boss. It stands 2.5 mm clear of the crank webs, and three openings let oil drain back and the core be cleared
@@ -341,12 +345,16 @@ part "Crankcase, left half" {
   rear_mouth = cut(r_mouth_plan, depth: 48)
   sketch r_skirt_plan on rear_cut { m = circle(d: 78.5) }
   // why: the cylinder bore would cut the second wall and the rib beside it in a square corner, which fell far below the fatigue target. A wider opening with rounded corners is cut first, right through to the bore, so that the bore no longer touches the wall
-  // rough: one or two square corners in each wall have no casting radius, and the fatigue factor there is as low as 1.24 on a fine mesh, against a target of 1.5; it is 1.54 or more everywhere else (calculated on an assumed strength, D-44)
   sketch bearing_wall_notch_plan on yz(49) { notch = (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66)) }
   bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 14)
   // why: the oil tube for the rear cylinder head ends in a sharp corner on the bearing wall, where the first 8 mm wall had its highest stress (#14), so that corner and the tube's foot are rounded
   head_feed_end = fillet(edges(near: [53, 5, 58.7]), 3)
   tube_foot = fillet(edges(near: [49, -2, 45]), 2.5)
+  // why: a pocket 8 mm wide behind the wall, beside the notch, ended in a square corner with a fatigue factor of 1.24 on a fine mesh, against a target of 1.5 (calculated, #14). A radius of 2.5 mm there raised it only to 1.39, so the pocket is filled
+  sketch wall_pocket_fill_plan on yz(45) { fill = polygon([[-7, 26], [10, 26], [10, 46], [-1.5, 46]]) - ((round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66))) }
+  wall_pocket_fill = extrude(wall_pocket_fill_plan, 4)
+  wall_pocket_foot = fillet(edges(near: [49, -2.5, 37]), 2.5)
+  wall_pocket_tip = fillet(edges(near: [49, 0.2, 43.7]), 2)
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 2.5)
   front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
@@ -397,13 +405,15 @@ part "Crankcase, left half" {
   pivot_faces = cut(pivot_relief, depth: 5.4)
   pivot_bore = cut(along: [[-1, pivot_y, pivot_z], [61, pivot_y, pivot_z]], d: 17.2)
   // why: the frame's two mount lugs rise beside the case as they run back to the beam, so the recess for them climbs with them. A web across the empty lower corner of the gearbox keeps 5 mm of wall above the recess
-  sketch lug_web_plan on yz(26.5) { web = polygon([[172, -62], [172, -60.2], [198, -49.4], [198, -62]]) }
+  sketch lug_web_plan on yz(26.5) { web = polygon([[172, -63], [172, -60.2], [198, -49.4], [198, -57.5], [194.9, -63]]) }
   lug_web = extrude(lug_web_plan, 30.5)
   sketch rear_lug_plan on yz(half_w) { r = polygon([[158, -106], [158, -64], [176, -64], [200, -54], [214, -54], [214, -106]]) }
   rear_lug_faces = cut(rear_lug_plan, depth: 28.5)
   // why: on the scan the right frame lug joins the beam through a rounded corner, so the rear corners of this lug are taken off by 2 mm, which leaves 2 mm to the bolt hole. The corner is not checked on a real frame
-  sketch rear_lug_corner_plan on xy(-65) { corner = polygon([[31.5, 192.7], [29.5, 194.7], [29.5, 200], [33, 200], [33, 192.7]]) }
-  rear_lug_corner = cut(rear_lug_corner_plan, depth: 36)
+  // The cut runs out upwards on a radius of 8 mm. It used to stop in a square step, which had the highest stress in a landing (#14)
+  frame rear_lug_corner_side = place(origin: [30.5, 193.7, 0], z: [1, -1, 0], x: [1, 1, 0])
+  sketch rear_lug_corner_plan on rear_lug_corner_side { corner = rect(12, 34, center: [6, -83]) + (circle(r: 8, center: [8, -66]) & rect(12, 12, center: [6, -62])) }
+  rear_lug_corner = cut(rear_lug_corner_plan, depth: 12, both: true)
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
@@ -512,9 +522,9 @@ part "Crankcase, right half" {
   bolt_groove = cut(bolt_groove_plan, depth: 14)
   sketch box_plan on yz { box = box_shape(1) }
   gearbox = cut(box_plan, depth: 38)
-  // why: the strip of joint face between the crank chamber and the gearbox was 3.5 mm wide, and it has to hold crankcase pressure and keep two oils apart. A land beside the joint widens it to about 5 mm. The land is limited in the right half by fifth gear, which has to pass it as the shafts go in
-  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: 61) }
-  joint_land = extrude(joint_land_plan, 6, down: true)
+  // why: the strip of joint face between the crank chamber and the gearbox was 3.5 mm wide, and it has to hold crankcase pressure and keep two oils apart. A land beside the joint widens it to about 5 mm. The land is limited in the right half by fifth gear, which has to pass it as the shafts go in. It runs 17.5 mm into each half, because the wall behind the groove for the rod's bolts was 2.0 mm thick; the land makes it 3.5 mm (#14)
+  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: 62.5) }
+  joint_land = extrude(joint_land_plan, 17.5, down: true)
 
   // why: the side walls are cored to about 5 mm, as in the left half. Bosses stay round the main bearing, the oil pump, both gearbox bearings and the oil drillings
   // why: with only the 5 mm outer wall, each main bearing leaned about 40 micrometres over its 24 mm width under firing load and the wall fell below the fatigue target (calculated). A second wall, from 37 to 45 mm from the centre plane, is meant to hold the inner end of the bearing boss. It stands 2.5 mm clear of the crank webs, and three openings let oil drain back and the core be cleared
@@ -624,9 +634,11 @@ part "Crankcase, right half" {
   front_mouth = cut(f_mouth_plan, depth: 48)
   sketch f_skirt_plan on front_cut { m = circle(d: 78.5) }
   // why: the cylinder bore would cut the second wall and the rib beside it in a square corner, which fell far below the fatigue target. A wider opening with rounded corners is cut first, right through to the bore, so that the bore no longer touches the wall
-  // rough: one or two square corners in each wall have no casting radius, and the fatigue factor there is as low as 1.24 on a fine mesh, against a target of 1.5; it is 1.54 or more everywhere else (calculated on an assumed strength, D-44)
   sketch bearing_wall_notch_plan on yz(-35) { notch = (round(rect(60, 62, center: [-70 * sin(af), 70 * cos(af)], turn: af), 9) & circle(r: 66)) }
   bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 14)
+  // why: these two corners were square, and the first had a fatigue factor of 1.33 on a fine mesh against a target of 1.5 (calculated, #14). They are rounded for the casting and for fatigue
+  bearing_wall_rib_corner = fillet(edges(near: [-35, -5, 60.8]), 2)
+  bearing_wall_gap_corner = fillet(edges(near: [-37, 14, 59.37]), 2.5)
   front_skirt = cut(f_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 1.5)
   sketch r_mouth_plan on rear_cut { m = circle(d: 86.2) }
@@ -677,13 +689,15 @@ part "Crankcase, right half" {
   pivot_faces = cut(pivot_relief, depth: 5.4)
   pivot_bore = cut(along: [[1, pivot_y, pivot_z], [-61, pivot_y, pivot_z]], d: 17.2)
   // why: the frame's two mount lugs rise beside the case as they run back to the beam, so the recess for them climbs with them. A web across the empty lower corner of the gearbox keeps 5 mm of wall above the recess
-  sketch lug_web_plan on yz(-57) { web = polygon([[172, -62], [172, -60.2], [198, -49.4], [198, -62]]) }
+  sketch lug_web_plan on yz(-57) { web = polygon([[172, -63], [172, -60.2], [198, -49.4], [198, -57.5], [194.9, -63]]) }
   lug_web = extrude(lug_web_plan, 30.5)
   sketch rear_lug_plan on yz(-31.5) { r = polygon([[158, -106], [158, -64], [176, -64], [200, -54], [214, -54], [214, -106]]) }
   rear_lug_faces = cut(rear_lug_plan, depth: 28.5)
   // why: on the scan the right frame lug joins the beam through a rounded corner, so the rear corners of this lug are taken off by 2 mm, which leaves 2 mm to the bolt hole. The corner is not checked on a real frame
-  sketch rear_lug_corner_plan on xy(-65) { corner = polygon([[-31.5, 192.7], [-29.5, 194.7], [-29.5, 200], [-33, 200], [-33, 192.7]]) }
-  rear_lug_corner = cut(rear_lug_corner_plan, depth: 36)
+  // The cut runs out upwards on a radius of 8 mm. It used to stop in a square step, which had the highest stress in a landing (#14)
+  frame rear_lug_corner_side = place(origin: [-30.5, 193.7, 0], z: [1, 1, 0], x: [-1, 1, 0])
+  sketch rear_lug_corner_plan on rear_lug_corner_side { corner = rect(12, 34, center: [6, -83]) + (circle(r: 8, center: [8, -66]) & rect(12, 12, center: [6, -62])) }
+  rear_lug_corner = cut(rear_lug_corner_plan, depth: 12, both: true)
   rear_bore = cut(along: [[1, rear_y, rear_z], [-61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[-67, top_y, top_z], [-80, top_y, top_z]], d: 10.6)
 
@@ -751,7 +765,7 @@ part "Crankcase, right half" {
 open(P+'case_right.part.txt','w').write(right)
 import json
 json.dump(SCREWS, open(paths.GENERATORS / 'screws.json', 'w'))
-json.dump({'dowelled': list(DOWELLED), 'stop_turn': STOP_TURN, 'case_pin': list(CASE_PIN)}, open(paths.GENERATORS / 'fits.json', 'w'))
+json.dump({'dowelled': list(DOWELLED), 'dowel_d': [dowel_d(i) for i in DOWELLED], 'dowel_m7': list(DOWEL_M7), 'stop_turn': STOP_TURN, 'case_pin': list(CASE_PIN)}, open(paths.GENERATORS / 'fits.json', 'w'))
 json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)],
            'cooler': {'feed': [[PX, DY + 19 * PU[0], DZ + 19 * PU[1]], [0, *PU]], 'return': [[a + CR_L * d for a, d in zip(_cr, CR_D)], CR_D], 'bosses': CB_AT, 'boss_h': CB_H, 'inlet': [[TX + 7, DFY - NI[0], DFZ - NI[1]], [TX + 12, DY, DZ]], 'valve': [TVX, TVD], 'face': [-128.66, 27.30], 'down': CB_U, 'ahead': CB_N}}, open(paths.GENERATORS / 'oil.json', 'w'))
 print('ok')

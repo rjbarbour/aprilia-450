@@ -421,7 +421,7 @@ M.a('  // Joint screws, from the left: seven M7 and ten M6')
 for i, (y, z, d, seat) in enumerate(SCREWS, 1):
     length = {65: 80, 60: 75, 54.6: 70}[seat] + (5 if i in FITS['dowelled'] else 0)
     M.use('case_screw_%d' % i, 'case_screw_m%d' % d, length=length); M.fix('case_screw_%d_in' % i, 'case_left.joint_screw_%d' % i, 'case_screw_%d.seat' % i)
-for i in FITS['dowelled']: M.use('case_dowel_%d' % i, 'ring_dowel'); M.fix('case_dowel_%d_in' % i, 'case_left.case_dowel_%d' % i, 'case_dowel_%d.joint_face' % i)
+for i in FITS['dowelled']: M.use('case_dowel_%d' % i, 'ring_dowel', **(dict(zip(('outer', 'inner'), FITS['dowel_m7'])) if SCREWS[i - 1][2] == 7 else {})); M.fix('case_dowel_%d_in' % i, 'case_left.case_dowel_%d' % i, 'case_dowel_%d.joint_face' % i)
 def use_sub(inst, on='case_left.world_fix', to=None):
     M.a('  use %s = assembly("%s.asm")' % (inst, SUBS[inst].fname))
     M.fix(inst + '_in', on, to or inst + '.world')

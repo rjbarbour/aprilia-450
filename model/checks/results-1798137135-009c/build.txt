@@ -1,0 +1,10 @@
+Build of model version 1798137135-009c (model/README.md).
+463 bodies, 40.429 kg. No overlaps at the drawn pose, nor at ten crank angles over two turns: 0, 72, 144, 216, 283, 360, 432, 504, 576 and 643 degrees.
+The bodies that differ from version 1798126819-3b4d (results-1798126819-3b4d/build.txt), besides the water pump of version 1798129348-24b3:
+
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1677758 mm3, 4.496 kg
+"case_right": about x -95..0, y -127.6..228, z -102.9..186.79 mm, 1741730 mm3, 4.668 kg
+"case_screw_16": about x -20..72, y -30.25..-15.75, z 104.78..119.22 mm, 4075 mm3, 32 g
+"case_dowel_16": about x -6..6, y -28.49..-17.5, z 106.5..117.5 mm, 537 mm3, 4.2 g
+"front.head": about x -92..65.8, y -232.2..-69.78, z 44.81..225.58 mm, 843884 mm3, 2.262 kg
+The rear head is the same part as the front one.

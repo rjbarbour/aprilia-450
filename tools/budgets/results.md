@@ -4,11 +4,11 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798126819-3b4d. 462 bodies, **40.40 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798137135-009c. 463 bodies, **40.43 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 9.15 | 23% | case right 4.66, case left 4.49, case dowel 11 0.00 |
+| Cases | 9.18 | 23% | case right 4.67, case left 4.50, case dowel 16 0.00 |
 | Clutch and gearbox | 7.20 | 18% | mainshaft 1.06, shift drum 0.80, clutch pack 0.79 |
 | Rear cylinder, head and valve gear | 5.24 | 13% | head 2.26, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.24 | 13% | head 2.26, barrel 0.75, cam 0.32 |
@@ -17,7 +17,7 @@ Model version 1798126819-3b4d. 462 bodies, **40.40 kg as drawn**, against 32.4 k
 | Oil pump, filter and unions | 2.24 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
 | Covers, guard and spacer | 1.62 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
 | Timing drive | 0.87 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
-| Case screws | 0.43 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
+| Case screws | 0.43 | 1% | case screw 16 0.03, case screw 4 0.03, case screw 3 0.03 |
 | Water pump | 0.27 | 1% | water pump 0.10, water pump front 0.03, water pump shaft 0.03 |
 
 Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.
@@ -49,8 +49,8 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 | Engine | kg | Basis |
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.10 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.5 (39.1 to 40.2) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
-| **Difference** | **+6.6 (+5.6 to +7.8)** | 20% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+| Custom, as drawn and with the parts not drawn | 39.6 (39.1 to 40.3) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
+| **Difference** | **+6.6 (+5.6 to +7.9)** | 20% of the original; 5% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 

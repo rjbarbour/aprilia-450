@@ -1,6 +1,6 @@
 body,grams
-case_left,4486
-case_right,4659
+case_left,4496
+case_right,4668
 case_screw_1,23.6
 case_screw_2,30.5
 case_screw_3,30.5
@@ -16,10 +16,11 @@ case_screw_12,21.4
 case_screw_13,21.4
 case_screw_14,30.5
 case_screw_15,30.5
-case_screw_16,30.5
+case_screw_16,32
 case_screw_17,22.5
 case_dowel_1,3.8
 case_dowel_11,3.8
+case_dowel_16,4.2
 crank_train.crank,2718
 crank_train.balance_plug_1,61.5
 crank_train.balance_plug_2,61.5

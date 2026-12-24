@@ -54,8 +54,10 @@ python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz
 ```
 python3 $S/head/gas.py
 sh $ENGINE_CAD $M --only head.part --body front.head --step $W/head.step
-python3 $S/head/stress.py $W/head.step $W/head.npz
-python3 $S/head/fatigue.py $W/head.npz
+python3 $S/head/stress.py $W/head.step $W/head.npz --size 5 --fine=-30.2,-21.5,0,6,.8 --fine=0,33,41,9,.8 --fine=24.7,0,6.6,5,.8
+python3 $S/head/fatigue.py $W/head.npz .6
+python3 $S/head/fatigue.py $W/head.npz --tension .6
+python3 $S/head/warmups.py $W/head.npz
 ```
 
 `head/wall_film.npz` holds the coolant's film from one flow simulation, so that a change to the head does not need a new one. To run the simulation again, make `water.stl` with `head/water.py`, copy `head/flow` to a scratch folder with it, run `run.sh` there with OpenFOAM installed, and read the result with `head/wall_film.py`.
@@ -75,6 +77,8 @@ python3 $S/lug/lug.py $W/right.step right 1.6
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp and the friction are assumed.
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
+- **Head's mesh.** On a coarse mesh the head's lowest factor was 1.55, and it missed the weakest place, which read 1.29 on a mesh of 0.8 mm. Mesh the places with the lowest factors finely with `--fine`, and look again at what is then the lowest.
+- **Head's warm-ups.** `warmups.py` compares the strain between the exhaust valves with published tests that heat and strain a specimen together. The tests are on A356 and not on the head's own alloy.
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).
 - **Lugs.** The highest stress is at corners and still changes with the mesh, so use the range from several element sizes.
 - **Mesh.** The solvers were not compared with a second program. Each script was run again in this form on 24 December 2026 and gave the result that it had given before (the crank 1.75 at 2,000 rpm on the 42 N m curve, the head 1.23, the left lug 3.0 kN and the right 2.1 kN up and down). The force left over on each balanced part is printed, and it should be small beside the loads. `head/gas.py` then had its clearance volume corrected, which lowers the gas film from 575 to 571 W/m²K; the head's lowest factors stay at 1.23 and 1.31.
@@ -88,7 +92,7 @@ python3 $S/lug/lug.py $W/right.step right 1.6
 | `pressures.py` | Cylinder pressures for the wall, crank and rod scripts |
 | `case/` | Mesh, stress for a unit of each load, fatigue of the two main bearing walls on the whole-case mesh and on a finer one, and the load on each screw of the joint between the halves |
 | `crank/` | Mesh and fatigue of the crank, and of the rod with its cap |
-| `head/` | Gas film, coolant flow, temperature, stress and fatigue of the head |
+| `head/` | Gas film, coolant flow, temperature, stress and fatigue of the head, and how many full warm-ups the metal between its exhaust valves lasts |
 | `lug/` | Load that each upper mount lug carries at the target factor |
 | `head/gas.json` | Written by `head/gas.py` |
 | `head/wall_film.npz` | Written by `head/wall_film.py` |
