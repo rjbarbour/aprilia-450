@@ -143,9 +143,9 @@
    "status": "assumed"
   },
   "throttle_loss": {
-   "value": 0.15,
-   "unit": "share of the speed head",
-   "status": "assumed; the butterfly and its spindle at full throttle. See cfd/port_flow.csv for the calculated effect"
+   "value": 0.4,
+   "unit": "share of the speed head in the throttle bore",
+   "status": "calculated from cfd/port_flow.csv: the butterfly and its 8 mm spindle at full throttle lower the flow from 58.8 to 56.3 l/s at 6,974 Pa"
   },
   "cell": {
    "value": 12,
@@ -156,6 +156,14 @@
    "value": 283,
    "unit": "crank degrees, rear cylinder after front",
    "status": "documented, reference data section 4"
+  },
+  "pocket_gap": {
+   "value": [
+    0.35,
+    0.7
+   ],
+   "unit": "mm between the valve head and its straight pocket; discharge coefficient of that gap",
+   "status": "gap as drawn in model/source/head.part.txt (pocket 0.7 mm larger in diameter); coefficient assumed"
   }
  },
  "engines": {

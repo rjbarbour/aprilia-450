@@ -112,7 +112,7 @@ def solve(root):
 
 
 def port_flux(root):
-    """Flow through the port's end (m3/s) at each of the last five written steps. Read from the solver's own face fluxes, because
+    """Flow through the port's end (m3/s) at the last three written steps (200, 250 and 300). Read from the solver's own face fluxes, because
     the function objects that would report it stop with an error in Ubuntu's build of OpenFOAM."""
     flow = {}
     for f in root.glob("processor*/*/phi"):
@@ -120,7 +120,7 @@ def port_flux(root):
         block = re.search(r"^\s*port\s*\{(.*?)\}", text, re.S | re.M).group(1)
         m = re.search(r"nonuniform List<scalar>\s*(\d+)\s*\((.*?)\)", block, re.S)
         flow[int(f.parent.name)] = flow.get(int(f.parent.name), 0.0) + (sum(map(float, m.group(2).split())) if m else 0.0)
-    return np.array([abs(flow[k]) for k in sorted(flow) if k])
+    return np.array([abs(flow[k]) for k in sorted(flow) if k][-3:])
 
 
 def collect(work, cases):

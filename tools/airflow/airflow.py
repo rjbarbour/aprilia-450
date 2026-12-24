@@ -2,7 +2,8 @@
 """Torque and power of the original, modified and custom engines with pressure waves in their pipes. See README.md.
 
     python3 tools/airflow/airflow.py --check       numerical checks and the KTM comparison (about 20 seconds)
-    python3 tools/airflow/airflow.py --samples     every engine with every set of sampled inputs; writes samples.csv (long)
+    python3 tools/airflow/airflow.py --samples     every engine with every set of sampled inputs; writes samples.csv and inlet-length.csv (about 15 minutes).
+                                                   Engine names after it limit the run to those engines
     python3 tools/airflow/airflow.py               reads samples.csv; writes results.md, curves.csv and torque-power.png
 """
 import csv
@@ -37,8 +38,11 @@ def flow_curve(port, pocket="as drawn"):
     end = "-relieved" if pocket == "relieved" else ""
     rows = [r for r in csv.DictReader(open(HERE / "cfd/port_flow.csv")) if r["case"] == f"{port}-{float(r['lift_mm'])}{end}"]
     head = cyl.value(BASE["engines"]["custom"][f"{port}_valve"], port)
-    p = sorted((float(r["lift_mm"]) / head, float(r["valve_area_coefficient"])) for r in rows)
+    fine = {r["case"][:-5]: r for r in csv.DictReader(open(HERE / "cfd/port_flow.csv")) if r["case"].endswith("-fine")}      # use the finer mesh where there is one
+    p = sorted((float(r["lift_mm"]) / head, float(fine.get(r["case"], r)["valve_area_coefficient"])) for r in rows)
     x, c = np.array([(0, 0)] + p).T
+    if pocket != "relieved":        # the mesh is too coarse for the gap round the head at low lift, so the gap is taken as an orifice there
+        gap, cd = FIXED["pocket_gap"]; c[1:] = np.maximum(c[1:], cd * 4 * gap / head)
     return np.r_[x, 1.0], np.r_[c, c[-1]]
 
 
@@ -114,27 +118,31 @@ def one(job):
                 peak_pressure_MPa=round(max(x["pmax"] for x in c) / 1e6, 2), residual=round(max(x["residual"] for x in c), 3), cycles=r["cycles"], energy_error=round(max(abs(x["energy"]) for x in c), 4))
 
 
-def pool_csv(path, work, jobs, workers):
-    with ProcessPoolExecutor(workers) as pool, open(path, "w", newline="") as f:
-        w = None
-        for k, row in enumerate(pool.map(work, jobs, chunksize=4)):
-            if w is None: w = csv.DictWriter(f, row.keys()); w.writeheader()
-            w.writerow(row)
-            if k % 200 == 0: f.flush(); print(k, "of", len(jobs), flush=True)
+def pool_csv(path, work, jobs, workers, keep=()):
+    """Run the jobs and write their rows after the ones to keep."""
+    with ProcessPoolExecutor(workers) as pool: rows = list(keep) + list(pool.map(work, jobs, chunksize=4))
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
 
 
 LIMIT = {"original": 11000, "modified": 10000, "custom": 9000, "custom_relieved": 9000}
 
 
-def samples(workers):
-    pool_csv(HERE / "samples.csv", one, [(i, n, r) for i in range(SPEC["samples"]) for n in SPEC["engines"] for r in SPEC["speeds"] if r <= LIMIT[n]], workers)
+def lengths(workers):
     best = np.argsort(-weights(read_samples()))[:12]
     pool_csv(HERE / "inlet-length.csv", one_length, [(int(i), L, r) for i in best for L in SPEC["length_trial"]["value"] for r in SPEC["speeds"] if r <= 9000], workers)
 
 
+def samples(workers, engines):
+    """All engines, or only those named, keeping the others' rows. The inlet length trial needs every engine to be there."""
+    path = HERE / "samples.csv"; keep = [r for r in csv.DictReader(open(path)) if r["engine"] not in engines] if path.exists() and set(engines) != set(SPEC["engines"]) else []
+    pool_csv(path, one, [(i, n, r) for n in engines for i in range(SPEC["samples"]) for r in SPEC["speeds"] if r <= LIMIT[n]], workers, keep)
+    if {r["engine"] for r in csv.DictReader(open(path))} == set(SPEC["engines"]): lengths(workers)
+
+
 def one_length(job):
     i, L, rpm = job; q, joined = sample_sets()[i]
-    return dict(sample=i, length_mm=L, rpm=rpm, torque_Nm=round(run("custom", dict(q, inlet_outside_head=L), rpm, joined)["torque"], 2))
+    return dict(sample=i, length_mm=L, rpm=rpm, torque_Nm=round(run("custom_relieved", dict(q, inlet_outside_head=L), rpm, joined)["torque"], 2))
 
 
 def read_samples():
@@ -184,9 +192,9 @@ def write_curves(B):
         def put(tune, b, top, most=1e9):
             rpm = np.arange(2000, top + 1, 500)
             for r, t in zip(rpm, np.interp(rpm, b[:, 0], b[:, 2])): w.writerow([tune, r, 1.0, round(min(t, most), 1)])
-        put("Original, 13:1", B["original"], 11000)
+        put("Original 13:1", B["original"], 11000)
         for n, name in (("modified", "Modified"), ("custom", "Custom")):
-            put(f"{name}, sport", B[n], L[n][0]); put(f"{name}, adventure", B[n], L[n][1], cap)
+            put(f"{name} sport", B[n], L[n][0]); put(f"{name} adventure", B[n], L[n][1], cap)
 
 
 def chart(B):
@@ -203,6 +211,10 @@ def chart(B):
             for s in ax.spines.values(): s.set_visible(False)
             ax.fill_between(b[:, 0], f(b[:, 0], b[:, 1]), f(b[:, 0], b[:, 3]), color=c, alpha=0.2, lw=0)
             ax.plot(b[:, 0], f(b[:, 0], b[:, 2]), color=c, lw=2)
+            if n == "custom":
+                o = B["custom_relieved"]; ax.plot(o[:, 0], f(o[:, 0], o[:, 2]), color=c, lw=2, ls=(0, (4, 2)))
+                ax.annotate("valve pockets\nopened out", (9000, f(9000, o[-1, 2])), xytext=(8, 0), textcoords="offset points", va="center", color=soft, fontsize=9)
+                ax.annotate("as drawn", (9000, f(9000, b[-1, 2])), xytext=(8, 0), textcoords="offset points", va="center", color=soft, fontsize=9)
             if n == "original":
                 x, y = (P["torque"][1], P["torque"][0]) if row == 0 else (P["power_hp"][1], P["power_hp"][0])
                 ax.plot(x, y, "o", ms=8, color=ink, mec="#ffffff", mew=2); ax.annotate("published", (x, y), xytext=(0, -16), textcoords="offset points", ha="center", color=soft)
@@ -264,7 +276,7 @@ def report():
         for what, top, most in (("sport", L[n][0], 1e9), ("adventure", L[n][1], cap)):
             rpm = np.arange(2000, top + 1, 250); mid, lo, hi = (np.minimum(np.interp(rpm, B[n][:, 0], B[n][:, c]), most) for c in (2, 1, 3)); i, j = mid.argmax(), hp(rpm, mid).argmax()
             add(f"| {n.capitalize()}, {what} | {top:,} | {mid[i]:.1f} ({lo[i]:.0f} to {hi[i]:.0f}) at {rpm[i]:,} | {hp(rpm[j], mid[j]):.0f} ({hp(rpm[j], lo[j]):.0f} to {hp(rpm[j], hi[j]):.0f}) at {rpm[j]:,} | {hp(top, cap):.0f} |")
-    add("\n## Inlet length outside the head\n\nCustom engine as drawn. Mean torque of the 12 sets that match the published figures best, with only this length changed.\n")
+    add("\n## Inlet length outside the head\n\nCustom engine with the valve pockets opened out. Mean torque of the 12 sets that match the published figures best, with only this length changed.\n")
     X = {}
     for r in csv.DictReader(open(HERE / "inlet-length.csv")): X.setdefault((int(r["rpm"]), int(r["length_mm"])), []).append(float(r["torque_Nm"]))
     LL = SPEC["length_trial"]["value"]; add("| rpm | " + " | ".join(f"{x} mm" for x in LL) + " |\n|---|" + "---|" * len(LL))
@@ -275,7 +287,7 @@ def report():
 
 
 if __name__ == "__main__":
-    if "--samples" in sys.argv: samples(int(os.environ.get("WORKERS", os.cpu_count())))
+    if "--samples" in sys.argv: samples(int(os.environ.get("WORKERS", os.cpu_count())), sys.argv[sys.argv.index("--samples") + 1:] or list(SPEC["engines"]))
     elif "--check" in sys.argv:
         import checks
         done = checks.numerical()
