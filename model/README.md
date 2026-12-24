@@ -13,7 +13,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 | `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 43 scripts and three tests, with their recorded outputs for each version |
 | `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
 | `original/` | The source of two other models, the unmodified and the modified RXV 450 engine, which share their parts. [Its own README](original/README.md) describes them; nothing else in this file applies to them except the build tool | 13 files, without the case halves |
-| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 154 dimensions |
+| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 157 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
@@ -396,7 +396,7 @@ All the gaps are in [`bike_gaps.txt`](checks/results-1798087568-0cc2/bike_gaps.t
 
 **Checks.** The build has 358 bodies and no overlaps. `oilpath.py` finds every passage open, and `gearbox_flood.py` finds that the gearbox still opens only to its breather. The checks found three faults in the first drawing, which are corrected: the valve's bore broke out through the front of the case, the return port stopped short of the filter tower, and the plug's clearance cut the union's sealing face. [`headwater.py`](checks/results-1798087568-0cc2/headwater.txt) found a fourth, from the valve guides of issue #115. The exhaust guides' bores left about 0.6 mm of metal to the coolant. A sleeve in [`head.part.txt`](source/head.part.txt) now keeps 2.5 mm. That correction was saved in live version `1798088478-64d1`.
 
-The contact check found a fifth: the two hoses touched where they cross in front of the case. The 45 degree union is now 6 mm longer, and they cross 5 mm apart. The pull request's review found a sixth: the guard's feet stood 1.5 mm off the cooler's ears, and the rubber mounts' front studs ended 3 mm short of the outside of their self-locking nuts. The feet now sit on the ears and the studs are 3 mm longer. These last two corrections are not in the live design yet.
+The contact check found a fifth: the two hoses touched where they cross in front of the case. The 45 degree union is now 6 mm longer, and they cross 5 mm apart. The pull request's review found a sixth: the guard's feet stood 1.5 mm off the cooler's ears, and the rubber mounts' front studs ended 3 mm short of the outside of their self-locking nuts. The feet now sit on the ears and the studs are 3 mm longer. Live version `1798090887-3062` has the fifth correction and `1798093518-bb37` the sixth; both also hold work that is not in this folder yet.
 
 **Not settled**
 
