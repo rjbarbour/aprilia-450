@@ -69,6 +69,7 @@ These part files are edited by hand and have no generator: `piston`, `inlet_slee
 2. **Build tool.** The checks call the 3D Builds command (`--probe`, `--gap`, `--pose`). There is no way to run them without an open 3D Builds design.
 3. **Two sources of truth.** The 3D Builds design is the working copy. This folder is a snapshot and goes out of date at the design's next save. Issue #34 decides which one owns the model.
 4. **Shared dimensions.** The interface points and the engine parameters (bore, stroke, V angle, deck heights) are repeated across generators and part files instead of defined once.
+5. **Scan scripts.** The scripts in `tools/scan/` read the engine scan and the frame scan, which are third-party files and are not in this repository. `output_shaft.py` also needs the output of `an.py` and `cloud.py`, run in that order. [`tools/scan/README.md`](../tools/scan/README.md) gives the inputs and the commands, and [`MANIFEST.md`](../MANIFEST.md) says where to get the scans.
 
 Issues #33 (code quality review), #34 (architecture review) and #35 (refactor) cover these.
 
