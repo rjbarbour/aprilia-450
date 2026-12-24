@@ -30,6 +30,7 @@ SPEC = json.loads((HERE / "inputs.json").read_text())
 CYL = json.loads((ROOT / "tools/cylinder/inputs.json").read_text())
 MOD = json.loads((ROOT / "tools/modified/inputs.json").read_text())
 BUD = json.loads((ROOT / "tools/budgets/inputs.json").read_text())
+REFERENCE_DATA = (ROOT / REFERENCE).read_text(encoding="utf-8")
 G = 9.81
 
 
@@ -49,6 +50,14 @@ def drawn(part, pattern):
     return [float(x) for x in found.groups()]
 
 
+def scanned(feature):
+    """A position along the end of the output shaft, mm from the centre plane, from the reference data's table."""
+    found = re.findall(rf"^\| {feature} \| ([\d.]+) \| measured", REFERENCE_DATA, re.M)
+    if len(found) != 1:
+        raise SystemExit(f"{REFERENCE}: expected one measured row {feature!r}, found {len(found)}")
+    return float(found[0])
+
+
 def shaft_planes():
     """Middle planes along the gearbox shafts, mm from the centre plane, left positive. The bearings are drawn about their frames."""
     box, num = "gearbox.asm", r"(-?[\d.]+)"
@@ -58,7 +67,7 @@ def shaft_planes():
     thick, = drawn("output_sprocket.part", rf"sprocket = extrude\(plan, {num}\)")
     return dict(gears=[drawn(box, rf"joint output_gear_{i}_turn = .*offset_a: place\(origin: \[0, 0, {num}\]")[0] for i in range(1, 6)],
                 main=(at("left_main_bearing"), at("right_main_bearing")), out=(at("left_out_bearing"), at("right_out_bearing")),
-                sprocket=BOX["sprocket_shoulder"] + thick / 2, primary=start + width / 2)
+                sprocket=scanned("Collar, outer face") + thick / 2, primary=start + width / 2)
 
 
 ROAD = {k: get("road", k) for k in SPEC["road"]} | {"mass": get("bike", "mass", src=BUD)}
@@ -66,7 +75,7 @@ HEAT = dict(zip(("piston_to_oil", "exhaust_port", "friction_to_oil"), get("heat"
 COOL = {k: get("coolant", k) for k in SPEC["coolant"]} | {"rise": get("heat", "coolant_rise", src=BUD)}
 BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]} | {"chain_pitch": get("bike", "pitch", src=BUD)}
 PLANES = shaft_planes()
-SHAFT_END, *OUTPUT, _ = agreed((ROOT / REFERENCE).read_text(encoding="utf-8"))["output"]   # across, then aft and up from the swingarm pivot
+SHAFT_END, *OUTPUT, _ = agreed(REFERENCE_DATA)["output"]   # across, then aft and up from the swingarm pivot
 CRANK = [-drawn("case_left.part", rf"param {k}: length = ([\d.]+)")[0] for k in ("pivot_y", "pivot_z")]
 MAIN_FROM_CRANK = np.subtract(BOX["mainshaft"], CRANK)
 OUTPUT_FROM_MAIN = np.subtract(OUTPUT, BOX["mainshaft"])
@@ -307,9 +316,9 @@ def main():
     pull, torque, loads = hardest_pull(FINAL_DRIVES["chosen"])
     standard = hardest_pull(FINAL_DRIVES["standard"])
     # The two limits: the sprocket level with the end of the shaft, and the bearing directly behind the seal
-    furthest = SHAFT_END - (PLANES["sprocket"] - BOX["sprocket_shoulder"])
-    seal_face, seal, bearing = BOX["seal_and_bearing"]
-    closest = seal_face - seal - bearing / 2
+    furthest = SHAFT_END - (PLANES["sprocket"] - scanned("Collar, outer face"))
+    seal, bearing = BOX["seal_and_bearing"]
+    closest = scanned("Case face round the oil seal") - seal - bearing / 2
     outer, near = (hardest_pull(FINAL_DRIVES["chosen"], PLANES | change)[2]["Output shaft, sprocket side"] / 1000
                    for change in ({"sprocket": furthest}, {"out": (closest, PLANES["out"][1])}))
     out += ["## Gearbox bearings, hardest pull", "", f"First gear on {FINAL_DRIVES['chosen'][0]}/{FINAL_DRIVES['chosen'][1]}, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls {pull / 1000:.1f} kN, which takes {torque:.0f} N m at the crank. "
