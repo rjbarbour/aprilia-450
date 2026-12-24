@@ -55,10 +55,10 @@ Full throttle from 2,000 rpm to the limiter, unless the row says otherwise.
 | Highest power, hp | 54 | 47 | 40 | 51 | 47 | 40 |
 | Rod bearing, strongest cycles, MPa | 67 | 67 | 59 | 62 | 62 | 55 |
 | Rod shell rating with 10 to 15% in hand, MPa | 73 to 77 | 73 to 77 | 65 to 68 | 68 to 72 | 68 to 72 | 60 to 63 |
-| Main bearing, highest, kN | not worked out | not worked out | not worked out | 18.9 | 18.9 | 16.6 |
+| Main bearing, highest, kN | not worked out | not worked out | not worked out | 19.0 | 19.0 | 16.7 |
 | Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.23 and 1.46 | 1.23 and 1.47 | 1.38 and 1.67 |
 | Inertia load at the limiter, against sport | 100% | 64% | 64% | 100% | 79% | 79% |
-| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 193 | 177 | 177 |
+| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 185 | 171 | 171 |
 | Chain pull, hardest in first gear, kN | 6.0 | 7.2 | 6.2 | 6.0 | 7.2 | 6.2 |
 | Crank torque for it, N m | 35 | 42 | 36 | 35 | 42 | 36 |
 | The same if only the tyre limited it, kN | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m |
@@ -70,15 +70,15 @@ As in `tools/loadcases`: crank, rotor and gears alone, without the clutch basket
 
 | Tuning | State | rpm | Swing within one cycle |
 |---|---|---|---|
-| Sport | Lane, firm and level | 2,849 | 13% |
-| Sport | Lane, soft climb | 2,602 | 22% |
-| Sport | Standing at idle | 1,900 | 18% |
-| Adventure | Rough lane | 2,393 | 20% |
-| Adventure | Loaded climb, soft ground | 2,192 | 37% |
-| Adventure | Standing at idle | 1,900 | 18% |
-| Adventure at 36 N m | Rough lane | 2,393 | 20% |
-| Adventure at 36 N m | Loaded climb, soft ground | 2,192 | 37% |
-| Adventure at 36 N m | Standing at idle | 1,900 | 18% |
+| Sport | Lane, firm and level | 2,849 | 12% |
+| Sport | Lane, soft climb | 2,602 | 21% |
+| Sport | Standing at idle | 1,900 | 17% |
+| Adventure | Rough lane | 2,393 | 19% |
+| Adventure | Loaded climb, soft ground | 2,192 | 34% |
+| Adventure | Standing at idle | 1,900 | 17% |
+| Adventure at 36 N m | Rough lane | 2,393 | 19% |
+| Adventure at 36 N m | Loaded climb, soft ground | 2,192 | 34% |
+| Adventure at 36 N m | Standing at idle | 1,900 | 17% |
 
 ## Motorway held for hours, adventure tuning
 
@@ -89,11 +89,11 @@ With luggage, in fifth gear. The spare acceleration is full throttle within the 
 | Modified original | 15/48, 113 km/h | 7,629 | 95% | 15.9 | 2.2 | 12.6 | 25 | 10.9 | 168 | 5.0 | 3.6 (2.9 to 4.3) | 5.2 |
 | Modified original | 15/44, 113 km/h | 6,994 | 87% | 15.9 | 1.8 | 11.5 | 21 | 10.3 | 159 | 4.5 | 3.1 (2.4 to 3.8) | 5.0 |
 | Modified original | 15/42, 113 km/h | 6,676 | 83% | 15.9 | 1.6 | 11.0 | 19 | 10.1 | 155 | 4.3 | 2.9 (2.2 to 3.6) | 4.9 |
-| Custom | 15/48, 113 km/h | 7,629 | 95% | 15.9 | 2.2 | 12.6 | 18 | 10.8 | 166 | 4.9 | 3.5 (2.8 to 4.2) | 5.2 |
-| Custom | 15/44, 113 km/h | 6,994 | 87% | 15.9 | 1.8 | 11.5 | 19 | 10.2 | 158 | 4.4 | 3.0 (2.3 to 3.7) | 5.0 |
-| Custom | 15/42, 113 km/h | 6,676 | 83% | 15.9 | 1.6 | 11.0 | 21 | 10.0 | 154 | 4.2 | 2.8 (2.1 to 3.5) | 4.9 |
+| Custom | 15/48, 113 km/h | 7,629 | 95% | 15.9 | 2.2 | 12.6 | 19 | 10.8 | 166 | 4.9 | 3.5 (2.8 to 4.2) | 5.2 |
+| Custom | 15/44, 113 km/h | 6,994 | 87% | 15.9 | 1.8 | 11.5 | 18 | 10.2 | 158 | 4.4 | 3.0 (2.3 to 3.7) | 5.0 |
+| Custom | 15/42, 113 km/h | 6,676 | 83% | 15.9 | 1.6 | 11.0 | 20 | 10.0 | 154 | 4.2 | 2.8 (2.1 to 3.5) | 4.9 |
 | Modified original | 15/42, 130 km/h | 7,704 | 96% | 23.8 | 1.1 | 12.7 | 25 | 13.2 | 203 | 5.5 | 4.1 (3.4 to 4.8) | 6.1 |
-| Custom | 15/42, 130 km/h | 7,704 | 96% | 23.8 | 1.1 | 12.7 | 25 | 13.3 | 205 | 5.5 | 4.1 (3.4 to 4.8) | 6.1 |
+| Custom | 15/42, 130 km/h | 7,704 | 96% | 23.8 | 1.1 | 12.7 | 24 | 13.3 | 205 | 5.5 | 4.1 (3.4 to 4.8) | 6.1 |
 
 An oil cooler would have to pass 26, 35, 44 W/K at 113 km/h on 15/42, for the low, middle and high share left over in the custom engine, with the oil 80 K hotter than the air.
 
