@@ -44,16 +44,71 @@ The rating that leaves 10% to 15% over the strongest cycles.
 | Custom | 2,000 | 62 | 68 to 72 |
 | Modified original | 2,000 | 67 | 73 to 77 |
 
+## Upper estimate of the torque, from the pipe model
+
+The torque at each speed is the upper end of the 10 to 90% range in `tools/airflow`. For the custom engine it is the higher of the engine as drawn and the engine with its valve pockets opened out. The curve is uncalibrated, and it is an upper estimate and not the expected torque. The inlet pressure is set at each speed to reach it. The 42 N m case is beside it.
+
+### Custom
+
+| rpm | Torque, N m | Inlet pressure ratio | Peak pressure, MPa | The same at 42 N m | Rod bearing, average, MPa | The same at 42 N m | Rod bearing, strongest, MPa | The same at 42 N m | Highest main, average, kN | The same at 42 N m |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2,000 | 38.5 | 1.036 | 6.5 | 7.0 | 48 | 51 | 58 | 62 | 17.6 | 19.0 |
+| 3,000 | 42.7 | 1.077 | 7.0 | 6.9 | 50 | 49 | 60 | 60 | 18.7 | 18.5 |
+| 4,000 | 43.6 | 1.085 | 7.1 | 6.9 | 48 | 47 | 59 | 57 | 18.8 | 18.3 |
+| 5,000 | 46.0 | 1.130 | 7.5 | 6.9 | 48 | 44 | 60 | 55 | 19.6 | 18.1 |
+| 6,000 | 48.0 | 1.177 | 7.8 | 7.0 | 48 | 42 | 60 | 52 | 20.2 | 18.0 |
+| 7,000 | 48.0 | 1.198 | 7.9 | 7.1 | 45 | 39 | 57 | 50 | 20.1 | 17.9 |
+| 8,000 | 46.9 | 1.204 | 7.9 | 7.3 | 40 | 35 | 52 | 46 | 19.7 | 17.9 |
+| 9,000 | 44.8 | 1.203 | 7.8 | 7.3 | 34 | 30 | 46 | 41 | 18.8 | 17.3 |
+
+### Modified original
+
+| rpm | Torque, N m | Inlet pressure ratio | Peak pressure, MPa | The same at 42 N m | Rod bearing, average, MPa | The same at 42 N m | Rod bearing, strongest, MPa | The same at 42 N m |
+|---|---|---|---|---|---|---|---|---|
+| 2,000 | 38.1 | 1.017 | 6.8 | 7.3 | 51 | 55 | 61 | 67 |
+| 3,000 | 42.2 | 1.048 | 7.2 | 7.2 | 52 | 52 | 64 | 63 |
+| 4,000 | 43.5 | 1.064 | 7.4 | 7.2 | 51 | 49 | 63 | 61 |
+| 5,000 | 46.9 | 1.121 | 7.9 | 7.3 | 51 | 46 | 64 | 58 |
+| 6,000 | 49.1 | 1.170 | 8.3 | 7.3 | 50 | 42 | 63 | 54 |
+| 7,000 | 48.7 | 1.186 | 8.4 | 7.5 | 45 | 38 | 58 | 50 |
+| 8,000 | 47.2 | 1.189 | 8.3 | 7.6 | 39 | 33 | 52 | 45 |
+| 9,000 | 44.7 | 1.185 | 8.2 | 7.7 | 35 | 35 | 44 | 39 |
+| 10,000 | 41.1 | 1.175 | 7.9 | 7.5 | 43 | 43 | 43 | 43 |
+
+The rod shell rating that leaves 10% to 15% over the strongest cycles of this curve:
+
+| Engine | Worst speed | Strongest cycles, MPa | Rating needed, MPa | Highest torque on the curve, N m |
+|---|---|---|---|---|
+| Custom | 3,000 | 60 | 66 to 69 | 48 |
+| Modified original | 5,000 | 64 | 70 to 73 | 49 |
+
+## Gearbox bearings and clutch, by torque at full throttle
+
+Rating life over the reference ride of `tools/duty`, on the same method and shock factor. Only the ride's full-throttle state changes.
+
+| Engine | Torque used at full throttle | Torque in the ride's full-throttle state, N m | Shortest of the four, h | All four as a set, h |
+|---|---|---|---|---|
+| Custom | 42 N m limit | 42.0 | 1,012 | 814 |
+| Custom | Upper estimate | 47.5 | 806 | 649 |
+| Custom | Raised inlet, as in `tools/duty` | 44.0 | 934 | 751 |
+| Modified original | 42 N m limit | 42.0 | 815 | 444 |
+| Modified original | Upper estimate | 48.0 | 606 | 339 |
+| Modified original | Raised inlet, as in `tools/duty` | 45.0 | 701 | 387 |
+
+The upper estimate's highest torque puts 122 N m on the clutch (custom), 125 N m on the clutch (modified original), against 107 N m at 42 N m. The hardest pull in first gear does not change in the sport tuning: the tyre slips at 6.0 kN of chain pull, which needs only 35 N m at the crank.
+
 ## Force on the head
 
 Pressure acts out to the ring where the gasket seals. The gasket's opening as drawn is the smallest that ring can be; the real one comes from the gasket maker.
 
-| Case, custom engine, 3,000 rpm | Pressure, MPa | Force over the bore, kN | Force over the 77 mm opening, kN |
+| Case, custom engine | Pressure, MPa | Force over the bore, kN | Force over the 77 mm opening, kN |
 |---|---|---|---|
-| 42 N m, average | 6.9 | 31 | 32 |
-| 42 N m, strongest | 8.3 | 37 | 38 |
-| Raised set, average | 7.5 | 34 | 35 |
-| Raised set, strongest | 9.0 | 41 | 42 |
+| 42 N m, 3,000 rpm, average | 6.9 | 31 | 32 |
+| 42 N m, 3,000 rpm, strongest | 8.3 | 37 | 38 |
+| Raised set, 3,000 rpm, average | 7.5 | 34 | 35 |
+| Raised set, 3,000 rpm, strongest | 9.0 | 41 | 42 |
+| Upper torque estimate, 7,000 rpm, average | 7.9 | 36 | 37 |
+| Upper torque estimate, 7,000 rpm, strongest | 9.5 | 43 | 44 |
 
 ## Low-speed running
 
