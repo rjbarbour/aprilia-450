@@ -284,6 +284,6 @@
     {"in": ["valve_shim.part.txt"], "text": "param foot: length = {in_stem} in"},
     {"in": ["asm.py"], "text": "small_valve_parts(v, 47, {in_stem}, 2.7, {in_guide}, 28)"},
     {"in": ["asm.py"], "text": "small_valve_parts(v, 45, {ex_stem}, 2.1, {ex_guide}, 30)"},
-    {"in": ["asm.py"], "text": "head_d=25, length={ex_stem})"}
+    {"in": ["asm.py"], "text": "head_d={ex_valve}, length={ex_stem})"}
   ]
 }
