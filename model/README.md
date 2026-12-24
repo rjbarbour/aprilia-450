@@ -12,7 +12,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 | `generators/` | Python scripts that write some of the source files, a test of them, and the six data files they pass between them: `screws.json`, `oil.json` and `fits.json` (written by `cases.py`), `chainpath.json` (by `chainpath.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 16 files |
 | `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 41 scripts and three tests, with their recorded outputs for each version |
 | `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
-| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 102 dimensions |
+| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 108 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
