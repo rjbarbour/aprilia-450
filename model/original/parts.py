@@ -21,7 +21,7 @@ part('crank', 'Crankshaft', '#8f959c', STEEL, '''
   sketch right_half on xy { profile = polygon([[$-crank_r$, 0], [$-crank_r$, $nut_r_d / 2$], [-85, $nut_r_d / 2$], [-85, 13], [-64.6, 13], [-64.6, $main_d / 2$], [$-web_out + 1$, $main_d / 2$], [$-web_out + 1$, 0]]) }
   right_shaft = revolve(right_half, axis: x)
   // rough: the 26 mm seat under the starter gear and the flywheel taper of 1 in 12.5 are assumed; the key is not drawn
-  sketch left_half on xy { profile = polygon([[$web_out - 1$, 0], [$web_out - 1$, $main_d / 2$], [63.6, $main_d / 2$], [63.6, 13], [90, 13], [90, 12], [118, 9.76], [118, $nut_l_d / 2$], [$crank_l$, $nut_l_d / 2$], [$crank_l$, 0]]) }
+  sketch left_half on xy { profile = polygon([[$web_out - 1$, 0], [$web_out - 1$, $main_d / 2$], [63.6, $main_d / 2$], [63.6, $ring_brg_bore/2$], [90, $ring_brg_bore/2$], [90, 12], [118, 9.76], [118, $nut_l_d / 2$], [$crank_l$, $nut_l_d / 2$], [$crank_l$, 0]]) }
   left_shaft = revolve(left_half, axis: x)
   sketch pin_plan on yz($-web_in - 1$) { pin = circle(d: $pin_d$, center: [0, throw]) }
   crankpin = extrude(pin_plan, $2 * web_in + 2$)
@@ -177,10 +177,10 @@ part('head', 'Cylinder head', '#b9bdc1', CASE, '''
   guide_a = tube(along: [[$in_x$, $-in_seat_y - 44.6*sin(in_angle)$, $seat_z + 44.6*cos(in_angle)$], [$in_x$, $-in_seat_y - 78.6*sin(in_angle)$, $seat_z + 78.6*cos(in_angle)$]], d: 32)
   guide_b = tube(along: [[$-in_x$, $-in_seat_y - 44.6*sin(in_angle)$, $seat_z + 44.6*cos(in_angle)$], [$-in_x$, $-in_seat_y - 78.6*sin(in_angle)$, $seat_z + 78.6*cos(in_angle)$]], d: 32)
   // Bearing walls: the camshaft goes in from the chain side through the larger bearing. rough: how the original holds its bearings is assumed
-  sketch wall_a_plan on yz($cam_brg_a_x - 4.5$) { wall = polygon([[-66, 51], [-6, 51], [-9, $cam_z$], [-61, $cam_z$]]) + circle(r: 26, center: [$cam_y$, $cam_z$]) }
-  wall_a = extrude(wall_a_plan, 9)
-  sketch wall_b_plan on yz($cam_brg_b_x - 3.5$) { wall = polygon([[-64, 51], [-6, 51], [-11, $cam_z$], [-59, $cam_z$]]) + circle(r: 23.5, center: [$cam_y$, $cam_z$]) }
-  wall_b = extrude(wall_b_plan, 7)
+  sketch wall_a_plan on yz($cam_brg_a_x - cam_brg_a_w/2$) { wall = polygon([[-66, 51], [-6, 51], [-9, $cam_z$], [-61, $cam_z$]]) + circle(r: $cam_brg_a_od/2 + 5$, center: [$cam_y$, $cam_z$]) }
+  wall_a = extrude(wall_a_plan, $cam_brg_a_w$)
+  sketch wall_b_plan on yz($cam_brg_b_x - cam_brg_b_w/2$) { wall = polygon([[-64, 51], [-6, 51], [-11, $cam_z$], [-59, $cam_z$]]) + circle(r: $cam_brg_b_od/2 + 5$, center: [$cam_y$, $cam_z$]) }
+  wall_b = extrude(wall_b_plan, $cam_brg_b_w$)
   sketch rocker_post_plan on yz(24) { post = polygon([[-5, 51], [17, 51], [11, $rocker_z$], [-5, $rocker_z$]]) + circle(r: 8.5, center: [$rocker_y$, $rocker_z$]) }
   rocker_post_a = extrude(rocker_post_plan, 5)
   rocker_post_b = mirror(rocker_post_a, across: yz)
@@ -211,8 +211,8 @@ part('head', 'Cylinder head', '#b9bdc1', CASE, '''
   spring_well_b = cut(along: [[$-ex_x_v$, $ex_seat_y + ex_spring*sin(ex_angle)$, $seat_z + ex_spring*cos(ex_angle)$], [$-ex_x_v$, $ex_seat_y + 100*sin(ex_angle)$, $seat_z + 100*cos(ex_angle)$]], d: 24)
   sketch tunnel_plan on xy(100) { tunnel = polygon([[-57.5, -9.5], [-57.5, -74], [-75, -74], [-75, -9.5]], corner: 3) }
   tunnel = cut(tunnel_plan, depth: 100)
-  cam_seat_a = cut(along: [[-60, $cam_y$, $cam_z$], [-32, $cam_y$, $cam_z$]], d: 42)
-  cam_seat_b = cut(along: [[31, $cam_y$, $cam_z$], [45, $cam_y$, $cam_z$]], d: 37)
+  cam_seat_a = cut(along: [[-60, $cam_y$, $cam_z$], [-32, $cam_y$, $cam_z$]], d: $cam_brg_a_od$)
+  cam_seat_b = cut(along: [[31, $cam_y$, $cam_z$], [45, $cam_y$, $cam_z$]], d: $cam_brg_b_od$)
   rocker_bore = cut(along: [[-40, $rocker_y$, $rocker_z$], [40, $rocker_y$, $rocker_z$]], d: $rocker_pin_d + 0.02$)
   plug_well = cut(along: [[$plug_x + 5*plug_u$, $plug_y + 5*plug_v$, $plug_z + 5*plug_w$], [$plug_x - 26*plug_u$, $plug_y - 26*plug_v$, $plug_z - 26*plug_w$]], d: 19)
   plug_thread = cut(along: [[$plug_x - 25*plug_u$, $plug_y - 25*plug_v$, $plug_z - 25*plug_w$], [$plug_x - 47*plug_u$, $plug_y - 47*plug_v$, $plug_z - 47*plug_w$]], d: 9.05)
@@ -303,10 +303,10 @@ CAM = '''
   // RXV timing (documented). The front lobes stand apart and the rear lobes stand together (documented, course p. 30). rough: the lift curves, lifts and base circles are assumed. The decompressor carried on the camshaft (documented) is not drawn
   sketch shaft_plan on yz(-60) { shaft = circle(d: 20) }
   shaft = extrude(shaft_plan, 100)
-  sketch seat_plan on yz($cam_brg_a_x - 4.5$) { seat = circle(d: 25) }
-  seat_a = extrude(seat_plan, 9)
-  sketch seat_b_plan on yz($cam_brg_b_x - 3.5$) { seat = circle(d: 25) }
-  seat_b = extrude(seat_b_plan, 7)
+  sketch seat_plan on yz($cam_brg_a_x - cam_brg_a_w/2$) { seat = circle(d: $cam_brg_a_bore$) }
+  seat_a = extrude(seat_plan, $cam_brg_a_w$)
+  sketch seat_b_plan on yz($cam_brg_b_x - cam_brg_b_w/2$) { seat = circle(d: $cam_brg_b_bore$) }
+  seat_b = extrude(seat_b_plan, $cam_brg_b_w$)
   sketch flange_plan on yz(-70) { flange = circle(d: 17) }
   flange = extrude(flange_plan, 12)
   sketch in_a_plan on yz($in_x - in_lobe_w/2$) { lobe = $inlet_lobe(HAND)$ }
@@ -354,11 +354,11 @@ part('chain_guide', 'Cam chain guide', '#d8d2c0', 'material "PA66" (density: 0.0
 
 part('lay_shaft', 'Timing lay shaft', '#858b93', STEEL, '''
   // One 20-tooth sprocket is cut on the shaft at the generator end; the other and the 40-tooth gear are fitted (documented, parts catalogue)
-  sketch core_plan on yz($-chain_x - 60$) { c = circle(d: 12) }
+  sketch core_plan on yz($-chain_x - 60$) { c = circle(d: $lay_brg_right_bore$) }
   core = extrude(core_plan, $2*chain_x + 60 - 1$)
-  sketch left_end_plan on yz(29) { c = circle(d: 14) }
+  sketch left_end_plan on yz(29) { c = circle(d: $lay_brg_left_bore$) }
   left_end = extrude(left_end_plan, 14.5)
-  sketch neck_plan on yz(43) { c = circle(d: 14) }
+  sketch neck_plan on yz(43) { c = circle(d: $lay_brg_left_bore$) }
   neck = extrude(neck_plan, $chain_x - 43 + 2$)
   sketch tooth_plan on yz($chain_x - 1.4$) { s = gear($lay_teeth$, module: $chain_d(lay_teeth)/lay_teeth$) }
   sprocket = extrude(tooth_plan, 2.8)
@@ -367,14 +367,14 @@ part('lay_shaft', 'Timing lay shaft', '#858b93', STEEL, '''
   ''' + AXIS, 'made by forge then machine then heat_treat')
 
 part('lay_sprocket', 'Lay shaft sprocket', '#8a9098', STEEL, '''
-  sketch plan on yz(-1.4) { s = gear($lay_teeth$, module: $chain_d(lay_teeth)/lay_teeth$) - circle(d: 12.02) }
+  sketch plan on yz(-1.4) { s = gear($lay_teeth$, module: $chain_d(lay_teeth)/lay_teeth$) - circle(d: $lay_brg_right_bore + 0.02$) }
   sprocket = extrude(plan, 2.8)
-  sketch hub_plan on yz(-9) { hub = circle(d: 26) - circle(d: 12.02) }
+  sketch hub_plan on yz(-9) { hub = circle(d: 26) - circle(d: $lay_brg_right_bore + 0.02$) }
   hub = extrude(hub_plan, 7.7)
   ''' + AXIS, 'made by machine then heat_treat')
 
 part('lay_gear', 'Timing gear', '#8a9098', STEEL, '''
-  sketch plan on yz(-4) { g = gear($lay_gear_teeth$, module: $primary_m$, turn: $lay_gear_turn$ deg, arcs: true, backlash: 0.15) - circle(d: 12.02) - spin(circle(r: 8, center: [28, 0]), count: 6) }
+  sketch plan on yz(-4) { g = gear($lay_gear_teeth$, module: $primary_m$, turn: $lay_gear_turn$ deg, arcs: true, backlash: 0.15) - circle(d: $lay_brg_right_bore + 0.02$) - spin(circle(r: 8, center: [28, 0]), count: 6) }
   gear_body = extrude(plan, 8)
   ''' + AXIS, 'made by machine then heat_treat')
 
@@ -401,16 +401,16 @@ part('clutch_basket', 'Clutch housing with 56-tooth gear', '#a9adb3', 'material 
   sketch back_plan on yz(-88) { b = circle(d: $plate_od + 9$) - circle(d: 32) }
   back = extrude(back_plan, 4)
   // The oil pumps are driven by a gear behind the clutch (documented). rough: its teeth and place are inferred from the case
-  sketch oil_plan on yz(-70.5) { g = gear($oil_drive_teeth$, module: $oil_m$, turn: $oil_turn[0]$ deg) - circle(d: 25.08) }
+  sketch oil_plan on yz(-70.5) { g = gear($oil_drive_teeth$, module: $oil_m$, turn: $oil_turn[0]$ deg) - circle(d: $main_brg_right_bore + 0.08$) }
   oil_gear = extrude(oil_plan, 4.5)
-  sketch neck_plan on yz($primary_x - primary_w/2$) { neck = circle(d: 34) - circle(d: 25.08) }
+  sketch neck_plan on yz($primary_x - primary_w/2$) { neck = circle(d: 34) - circle(d: $main_brg_right_bore + 0.08$) }
   neck = extrude(neck_plan, $primary_w/2 - primary_x - 70.4$)
   sketch wall_plan on yz(-127) { wall = circle(d: $plate_od + 10$) - circle(d: $plate_od + 1$) - spin(rect(16, 13, center: [66, 0]), count: 12) }
   fingers = extrude(wall_plan, 39.5)
   ''' + AXIS, 'bought')
 
 part('clutch_hub', 'Clutch hub', '#9da2a8', 'material "Aluminium" (density: 0.0027 g/mm3)', '''
-  sketch plan on yz(-125) { hub = circle(d: $plate_id - 1$) - circle(d: 25.02) }
+  sketch plan on yz(-125) { hub = circle(d: $plate_id - 1$) - circle(d: $main_brg_right_bore + 0.02$) }
   hub = extrude(plan, 36.5)
   sketch relief on yz(-95) { r = circle(d: 86) - circle(d: 46) - spin(circle(r: 7, center: [32, 0]), count: $clutch_springs$) }
   lighten = cut(relief, depth: 30)
@@ -458,12 +458,12 @@ part('mainshaft', 'Gearbox primary shaft with gears', '#858b93', STEEL, '''
   // Order from the generator side: 2nd, 4th, 3rd, 5th (documented, manual p. 137), then 1st cut on the shaft. rough: gear planes, widths and modules are assumed or calculated; dogs, bushes and circlips are not drawn
   sketch core_plan on yz(-42.8) { c = circle(d: 21) }
   core = extrude(core_plan, 84.4)
-  sketch right on yz(-112) { c = circle(d: 25) }
+  sketch right on yz(-112) { c = circle(d: $main_brg_right_bore$) }
   right_end = extrude(right, 69.3)
   // Clutch nut thread M18 x 1.25 (documented)
   sketch nut_plan on yz(-119) { c = circle(d: 18) }
   nut_end = extrude(nut_plan, 7.1)
-  sketch left on yz(41.6) { c = circle(d: 17) }
+  sketch left on yz(41.6) { c = circle(d: $main_brg_left_bore$) }
   left_end = extrude(left, 12.3)
   $main_gears$
   frame clutch_nut_seat = place(origin: [-117.04, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
@@ -471,21 +471,21 @@ part('mainshaft', 'Gearbox primary shaft with gears', '#858b93', STEEL, '''
   ''' + AXIS, 'made by forge then machine then heat_treat')
 
 part('output_shaft', 'Gearbox secondary shaft', '#858b93', STEEL, '''
-  sketch core_plan on yz(-41.8) { c = circle(d: 25) }
+  sketch core_plan on yz(-41.8) { c = circle(d: $out_brg_left_bore$) }
   core = extrude(core_plan, 86.7)
-  sketch right on yz(-55.8) { c = circle(d: 17) }
+  sketch right on yz(-55.8) { c = circle(d: $out_brg_right_bore$) }
   right_end = extrude(right, 14.1)
-  sketch left on yz(44.8) { c = circle(d: 25) }
+  sketch left on yz(44.8) { c = circle(d: $out_brg_left_bore$) }
   left_end = extrude(left, $out_end - 44.8$)
   // The collar runs in the 32 x 40 x 5 seal and stops the sprocket (measured)
-  sketch collar_plan on yz(60.2) { c = circle(d: 32) - circle(d: 24.9) }
+  sketch collar_plan on yz(60.2) { c = circle(d: $out_seal_bore$) - circle(d: $out_brg_left_bore - 0.1$) }
   collar = extrude(collar_plan, $collar_end - 60.2$)
   frame sprocket_seat = place(origin: [$collar_end + 0.05$, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   end_hole = cut(along: [[$out_end + 1$, 0, 0], [$out_end - 22$, 0, 0]], d: 10)
   ''' + AXIS, 'made by forge then machine then heat_treat')
 
 part('output_gear', 'Gearbox secondary gear', '#8a9098', STEEL, '''
-  sketch plan on yz($-gear_w/2$) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) - circle(d: 25.06) }
+  sketch plan on yz($-gear_w/2$) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) - circle(d: $out_brg_left_bore + 0.06$) }
   gear_body = extrude(plan, $gear_w$)
   ''' + AXIS, 'made by machine then heat_treat', '''param teeth: count = 31 in 20..34 "Teeth"
   param pitch_size: length = 2.6 in 2..3.5 "Tooth module"
@@ -500,23 +500,25 @@ part('bearing', 'Ball or needle bearing', '#c8ccd1', 'material "Bearing steel" (
   param width: length = 15 in 4..30 "Width"''')
 
 part('roller_bearing', 'Proposed roller bearing, NUP 205 ECP', '#d08a3c', 'material "Bearing steel" (density: 0.0078 g/mm3)', '''
-  // In place of the ball bearing beside the sprocket. 25 x 52 x 15 mm is documented. rough: ring thickness, rollers and their number are assumed, and the cage is not drawn
-  sketch rings_plan on xy { rings = circle(d: 51.98) - circle(d: 46.5) + circle(d: 31.5) - circle(d: 25.02) }
-  rings = extrude(rings_plan, 15, both: true)
+  // In place of a ball bearing of the same documented size. rough: ring thickness, rollers and their number are assumed, and the cage is not drawn
+  sketch rings_plan on xy { rings = circle(d: $out_brg_left_od - 0.02$) - circle(d: 46.5) + circle(d: 31.5) - circle(d: $out_brg_left_bore + 0.02$) }
+  rings = extrude(rings_plan, $out_brg_left_w$, both: true)
   sketch rollers_plan on xy { rollers = spin(circle(r: 3.74, center: [19.5, 0]), count: 13) }
   rollers = extrude(rollers_plan, 11, both: true)
   // The lips that hold the shaft endways stand just clear of the rollers
-  sketch lip_plan on xy(5.55) { lip = circle(d: 51.98) - circle(d: 44) + circle(d: 34) - circle(d: 25.02) }
+  sketch lip_plan on xy(5.55) { lip = circle(d: $out_brg_left_od - 0.02$) - circle(d: 44) + circle(d: 34) - circle(d: $out_brg_left_bore + 0.02$) }
   lip = extrude(lip_plan, 1.95)
   lip_far = mirror(lip, across: xy)
   ''' + BASE, 'bought')
 
 part('shift_drum', 'Selector drum', '#70767e', 'material "Aluminium" (density: 0.0027 g/mm3)', '''
-  // Aluminium is documented (course p. 38). rough: the drum and the runs of its three tracks are assumed; the bearings, 25x42x9 and 25x37x7, are documented
+  // Aluminium is documented (course p. 38). rough: the drum and the runs of its three tracks are assumed; the bearing sizes are documented
   sketch plan on yz(-39.5) { d = circle(r: $drum_r$) }
   drum = extrude(plan, 81)
-  sketch ends_plan on yz(-51.8) { d = circle(d: 25) }
-  ends = extrude(ends_plan, 100.7)
+  sketch ends_plan on yz(-51.8) { d = circle(d: $drum_brg_right_bore$) }
+  right_end = extrude(ends_plan, 51.8)
+  sketch left_end_plan on yz(0) { d = circle(d: $drum_brg_left_bore$) }
+  left_end = extrude(left_end_plan, 48.9)
   sketch tracks on xy { a = rect(7, 8, center: [-19, $drum_r$])
     b = rect(7, 8, center: [0, $drum_r$])
     c = rect(7, 8, center: [22, $drum_r$]) }
@@ -540,9 +542,9 @@ part('selector_shaft', 'Gear lever shaft', '#a4a9af', STEEL, '''
 
 part('front_sprocket', 'Front sprocket', '#8a9098', STEEL, '''
   // 520 chain (assumed), 15.875 mm pitch
-  sketch plan on yz { s = gear($front_teeth$, module: $15.875/sin(180/front_teeth)/front_teeth$) - circle(d: 25.04) }
+  sketch plan on yz { s = gear($front_teeth$, module: $15.875/sin(180/front_teeth)/front_teeth$) - circle(d: $out_brg_left_bore + 0.04$) }
   sprocket = extrude(plan, 5.8)
-  sketch hub_plan on yz(5.7) { h = circle(d: 40) - circle(d: 25.04) }
+  sketch hub_plan on yz(5.7) { h = circle(d: 40) - circle(d: $out_brg_left_bore + 0.04$) }
   hub = extrude(hub_plan, 4)
   ''' + AXIS, 'bought')
 
@@ -576,9 +578,9 @@ part('starter_idler', 'Starter intermediate gear', '#8a9098', STEEL, '''
   gear_body = extrude(plan, 4.8)
   ''' + AXIS, 'bought')
 part('starter_ring', 'Starter gear on the crank', '#8a9098', STEEL, '''
-  sketch plan on yz($start_x - 3.5$) { g = gear($st[4]$, module: 2, turn: $st_turn[4]$ deg) - circle(d: 30) - spin(circle(r: 8, center: [35, 0]), count: 6) }
+  sketch plan on yz($start_x - 3.5$) { g = gear($st[4]$, module: 2, turn: $st_turn[4]$ deg) - circle(d: $ring_brg_od$) - spin(circle(r: 8, center: [35, 0]), count: 6) }
   gear_body = extrude(plan, 7)
-  sketch hub_plan on yz($start_x + 3.4$) { h = circle(d: 40) - circle(d: 30) }
+  sketch hub_plan on yz($start_x + 3.4$) { h = circle(d: 40) - circle(d: $ring_brg_od$) }
   hub = extrude(hub_plan, $fly_x - start_x - 4.4$)
   ''' + AXIS, 'bought')
 part('gear_pin', 'Starter gear shaft', '#a4a9af', STEEL, '''
@@ -593,7 +595,7 @@ part('one_way_clutch', 'Starter one-way clutch', '#c8ccd1', 'material "Bearing s
   ring = extrude(ring_plan, $fly_x - 74.6$)
   ''' + AXIS, 'bought')
 part('flywheel', 'Flywheel', '#44484e', 'material "Steel with magnets" (density: 0.0073 g/mm3)', '''
-  sketch half on xy { profile = polygon([[$fly_x$, 13.05], [90, 13.05], [90, 12.02], [115, 10.02], [115, 18], [96, 18], [96, $fly_r - 7$], [$fly_x + fly_len$, $fly_r - 7$], $rim$]) }
+  sketch half on xy { profile = polygon([[$fly_x$, $ring_brg_bore/2 + 0.05$], [90, $ring_brg_bore/2 + 0.05$], [90, 12.02], [115, 10.02], [115, 18], [96, 18], [96, $fly_r - 7$], [$fly_x + fly_len$, $fly_r - 7$], $rim$]) }
   flywheel = revolve(half, axis: x)
   ''' + AXIS, 'bought')
 part('stator', 'Stator', '#b06a2c', 'material "Copper and iron" (density: 0.0065 g/mm3)', '''
@@ -617,9 +619,9 @@ part('small_gear', 'Oil pump gear', '#8a9098', STEEL, '''
   param bore: length = 10 in 5..30 "Bore"''')
 part('impeller', 'Water pump impeller', '#9aa0a8', 'material "Aluminium" (density: 0.0027 g/mm3)', '''
   // Centrifugal, on the clutch end of the lay shaft. The manual gives a drive ratio of 44/22, which the 40-tooth gear does not match; this is not resolved
-  sketch disc_plan on yz(-108) { d = circle(d: 40) - circle(d: 12.02) }
+  sketch disc_plan on yz(-108) { d = circle(d: 40) - circle(d: $lay_brg_right_bore + 0.02$) }
   disc = extrude(disc_plan, 2)
-  sketch vanes_plan on yz(-117) { v = spin(rect(12, 2, center: [13, 0]), count: 6) + circle(d: 16) - circle(d: 12.02) }
+  sketch vanes_plan on yz(-117) { v = spin(rect(12, 2, center: [13, 0]), count: 6) + circle(d: 16) - circle(d: $lay_brg_right_bore + 0.02$) }
   vanes = extrude(vanes_plan, 9.1)
   ''' + AXIS, 'bought')
 part('oil_filter', 'Oil filter element', '#c9a24a', 'material "Filter paper and steel" (density: 0.0009 g/mm3)', '''

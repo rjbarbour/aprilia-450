@@ -3,6 +3,7 @@ ratio,12,assumed,decision D-15: chosen; a new forged piston
 piston_alloy,2618 aluminium,assumed,decision D-15 asks for a forged piston; the grade is Claude's choice
 bucket_finish,DLC coated,assumed,"decision D-18: proposed by Claude and not yet accepted by the owner; ask the rebuilder which buckets are fitted"
 fly_added,0,assumed,"decision D-30: proposed by Claude and not yet accepted by the owner; no added weight on the first build. Decision D-15 allows up to 250 g: put 250 here to draw it"
-out_bearing,roller,assumed,"decision D-30: proposed by Claude and not yet accepted by the owner; SKF NUP 205 ECP, 25 x 52 x 15 mm. Put ball here to leave it out"
+main_bearing,roller,assumed,"issue #178: proposed by Claude and not yet accepted by the owner; SKF NUP 205 ECP. Put ball here to leave it out"
+out_bearing,roller,assumed,"decision D-30: proposed by Claude and not yet accepted by the owner; SKF NUP 205 ECP. Put ball here to leave it out"
 oil_cooler,drawn,assumed,"decision D-30: proposed by Claude and not yet accepted by the owner; about 45 W/K at 70 mph. Put none here to leave it out"
 start_teeth,55:9:22:52,documented,"parts catalogue 2006-07, group 29.55; the later set, from RXV 450 engine 2439. Decision D-18: proposed by Claude and not yet accepted by the owner"

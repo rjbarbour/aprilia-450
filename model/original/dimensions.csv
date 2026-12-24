@@ -167,5 +167,16 @@ pump_y,-16.0,mm,measured,"Water pump cover, fore and aft",engine scan
 pump_z,76.0,mm,measured,"Water pump cover, height",engine scan
 throttle_d,38,mm,documented,"Throttle body bore, RXV 450",service manual
 wall,3,mm,assumed,Cover and head walls,
-out_bearing,ball,,documented,Bearing beside the front sprocket,parts catalogue: 25 x 52 x 15 mm
+main_brg_right,25x52x15,mm,documented,"Input shaft bearing, clutch end",parts catalogue 2006-07
+main_brg_left,17x40x12,mm,documented,"Input shaft bearing, generator end",parts catalogue 2006-07
+out_brg_right,17x47x14,mm,documented,"Output shaft bearing, far end",parts catalogue 2006-07
+out_brg_left,25x52x15,mm,documented,"Output shaft bearing, beside the front sprocket",parts catalogue 2006-07
+out_seal,32x40x5,mm,documented,Output shaft oil seal,parts catalogue 2006-07
+drum_brg_right,25x42x9,mm,documented,"Selector drum bearing, clutch side",parts catalogue 2006-07
+drum_brg_left,25x37x7,mm,documented,"Selector drum bearing, generator side",parts catalogue 2006-07
+lay_brg_right,12x28x8,mm,documented,"Timing lay shaft bearing, clutch side",parts catalogue 2006-07
+lay_brg_left,14x22x13,mm,documented,"Timing lay shaft needle bearing, generator side",parts catalogue 2006-07
+ring_brg,26x30x17,mm,documented,Needle bearing under the starter ring gear,"parts catalogue 2006-07, group 29.55, which lists two; one is drawn"
+main_bearing,ball,,documented,Kind of bearing at the clutch end of the input shaft,parts catalogue 2006-07
+out_bearing,ball,,documented,Kind of bearing beside the front sprocket,parts catalogue 2006-07
 oil_cooler,none,,assumed,Engine oil cooler,none is described in the sources read
