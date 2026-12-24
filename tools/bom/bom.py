@@ -67,13 +67,17 @@ def read_model(source):
 
     def walk(assembly, times):
         path = source / f"{assembly}.txt"
-        for line in path.read_text(encoding="utf-8").splitlines():
+        text = path.read_text(encoding="utf-8")
+        own = dict(PARAM.findall(text))
+        for line in text.splitlines():
             if not re.match(r"\s*use ", line):
                 continue
             found = USE.match(re.sub(r"\s*//.*$", "", line))
             if not found:
                 raise Problem(f"{path.name}: cannot read {line.strip()!r}")
             _, kind, name, rest = found.groups()
+            # An assembly may hand one of its own sizes on to a part; the drawn state has that size's default
+            rest = re.sub(r"(?<=: )(\w+)\b", lambda m: own.get(m[1], m[1]), rest)
             given = dict(OPTION.findall(rest))
             copies = int(given.pop("copies", 1))
             left = OPTION.sub("", rest).replace(",", "").strip()

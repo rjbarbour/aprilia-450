@@ -8,13 +8,13 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 57 | 91 |
-| Bodies counted in the model | no model | 171 |
+| Lines | 56 | 115 |
+| Bodies counted in the model | no model | 229 |
 | Standard XV part | 40 | 7 |
 | Aprilia parts bin | 0 | 0 |
-| Global parts bin | 0 | 24 |
-| Off the shelf | 12 | 31 |
-| Custom | 5 | 29 |
+| Global parts bin | 0 | 25 |
+| Off the shelf | 11 | 45 |
+| Custom | 5 | 38 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
@@ -33,7 +33,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Case joint screw M6 | 1 | Socket head cap screw M6 x 80 with captive washer, class 10.9 | Steel | bought | Off the shelf |  |  |
 | Case joint screw M7 | 1 | Flanged hexagon screw M7 x 1 x 75, class 10.9 | Steel | bought | Off the shelf |  |  |
 | Case joint screw M7 | 6 | Flanged hexagon screw M7 x 1 x 80, class 10.9 | Steel | bought | Off the shelf |  |  |
-| Main bearing half-shells, pair | 2 | Plain main half-shells, pair, 38 x 41 x 24, with an oil groove all round and a feed hole | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
+| Main bearing half-shells, pair | 2 | Plain main half-shells, pair, 38 x 41 x 24, with an oil groove in the upper half only and a feed hole | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
 | Upper mount spacer | 1 |  | 4130 steel | saw then turn | Custom |  |  |
 | Alternator cover | 1 |  | AZ91 magnesium | cast then machine then coat | Custom |  |  |
 | Clutch cover | 1 |  | AZ91 magnesium | cast then machine then coat | Custom |  |  |
@@ -71,13 +71,19 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Inlet valve | 4 | Poppet valve, head 29.5, stem 5, length 80 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
 | Exhaust valve | 4 | Poppet valve, head 25, stem 5, length 77.8 | 21-4N stainless | bought | Global parts bin |  | Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4 |
-| Valve spring | 8 | Valve spring, 3 mm wire, 18.5 mean diameter, 28 installed height | Chrome-silicon spring steel | bought | Global parts bin |  | Else custom |
+| Valve spring | 4 | Valve spring, 3 mm VDSiCrV wire, 17 mean diameter, 3.75 working coils, 28 installed height | Chrome-silicon-vanadium spring steel | bought | Global parts bin |  | Else custom |
+| Valve spring | 4 | Valve spring, 3.3 mm VDSiCrV wire, 18.5 mean diameter, 3.5 working coils, 28 installed height | Chrome-silicon-vanadium spring steel | bought | Global parts bin |  | Else custom |
 | Spring retainer and collets | 8 | Valve spring retainer with collets for a 5 mm stem | Titanium 6Al-4V | bought | Global parts bin |  |  |
 | Bucket tappet | 4 | Bucket tappet 26 x 24, DLC coated, with shim | Case-hardened steel | bought | Global parts bin |  |  |
 | Camshaft | 2 |  | 8620 steel | machine then heat_treat then grind | Custom |  |  |
 | Exhaust rocker | 2 |  | 8620 steel | cast then machine then heat_treat | Custom |  |  |
 | Rocker pin | 4 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Cam cap and rocker post | 4 |  | 6061-T6 | machine | Custom |  |  |
+| Decompressor shaft | 2 |  | Case-hardened steel | machine then heat_treat then grind | Custom |  |  |
+| Decompressor lift pin | 2 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
+| Decompressor weight | 2 |  | Steel | machine | Custom |  | Release speed calculated in model/checks/decompressor.py, not tested |
+| Decompressor pivot and stop pin | 4 |  | Case-hardened steel | turn then heat_treat | Custom |  |  |
+| Decompressor spring | 2 | Torsion spring, 0.5 mm wire, 6 mm mean diameter, 5 turns | Spring steel | bought | Off the shelf |  | Or wound to order. The preload is a draft value |
 
 ### Timing drive
 
@@ -88,7 +94,14 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Timing lay shaft | 1 |  | 8620 steel | machine then heat_treat then grind | Custom |  |  |
 | Lay shaft left sprocket and pump drive gear | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Cam sprocket | 2 |  | 8620 steel | machine then heat_treat | Custom |  |  |
-| Cam chain | 2 | Cam chain, 6.35 mm pitch, about 84 links | Steel | bought | Off the shelf |  | Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5 |
+| Cam chain | 2 | Cam chain, 6.35 mm pitch, 84 links | Steel | bought | Off the shelf |  | Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5 |
+| Cam chain guide | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each chain's tight run. A trimmed guide from another engine might serve; none has been checked |
+| Cam chain tensioner blade | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each chain's slack run. A blade from another engine might serve; none has been checked |
+| Shoulder screw for the chain guide and blade | 6 | Shoulder screw, 8 mm shoulder 16 long, M6 x 11, with sealing washer | Steel | bought | Off the shelf |  |  |
+| Cam chain tensioner | 2 | Cam chain tensioner, spring and one-way catch, two M6 screws 30 apart, 14 mm spigot | 6061-T6 | bought | Global parts bin |  | Needs 16.9 mm of reach at the front and 18.7 mm at the rear with a new chain, and 12.7 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen |
+| Tensioner plunger, front | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | Part of the tensioner. Drawn on its own so that it can stand at two lengths |
+| Tensioner plunger, rear | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | As the front |
+| Tensioner screw | 4 | Socket head cap screw M6 x 14 | Steel | bought | Off the shelf |  |  |
 | Lay shaft bearing, left | 1 | Deep-groove ball bearing 12 x 21 x 5 | Bearing steel | bought | Off the shelf |  |  |
 | Lay shaft bearing, right | 1 | Deep-groove ball bearing 15 x 32 x 9 | Bearing steel | bought | Off the shelf |  |  |
 | Lay shaft circlip | 1 | Internal circlip DIN 472, 21 x 1 | Spring steel | bought | Off the shelf |  |  |
@@ -97,15 +110,20 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Oil pump | 1 | Twin gerotor pump: feed and scavenge rotors on one shaft | Aluminium and steel | bought | Global parts bin |  | Bought rotors in a custom housing |
+| Oil pump | 1 | Gerotor pump with four rotor sets on one shaft: feed, crank scavenge and one scavenge set for each side chest | Aluminium and steel | bought | Global parts bin |  | Bought rotors in a custom housing. Four rotor sets: feed, crank scavenge and one for each side chest. No source has been looked for, and the widths are not worked out |
 | Oil pump drive gear and shaft | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Oil filter element | 1 | Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside | Filter paper and steel | bought | Global parts bin |  |  |
 | Oil filter cap | 1 |  | 6061-T6 | turn then mill | Custom |  |  |
 | Oil pressure relief valve | 1 | Screw-in oil pressure relief valve cartridge, M12 x 1, opening at 500 kPa, with sealing washer | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 1 | Straight hose union M14 x 1.5, neck 16, 12 mm hose tail, with bonded seal | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 1 | Straight hose union M14 x 1.5, neck 22, 12 mm hose tail, with bonded seal | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 1 | Straight hose union M14 x 1.5, neck 36, 12 mm hose tail, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 2 | Straight hose union M14 x 1.5, 8 mm bore, neck 16, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 1 | Straight hose union M14 x 1.5, 8 mm bore, neck 36, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 1 | Straight hose union M18 x 1.5, 12 mm bore, neck 26, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Crankcase breather reed valve | 1 | Reed valve, one petal, 12 mm port, on a 2 mm plate | Aluminium | bought | Off the shelf |  | One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out |
+| Crankcase breather reed valve screw | 2 | Low head screw M4 x 8, with thread-locker | Steel | bought | Off the shelf |  |  |
+| Oil jet to the cylinder head | 2 | Screw-in jet M5 x 0.8, 1.1 mm hole, 7 long, with a screwdriver slot | Brass | bought | Off the shelf |  | M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen |
+| O-ring, head oil riser | 2 | O-ring 4 x 1.5 mm, FKM 75 | FKM rubber | bought | Off the shelf |  |  |
 | Oilway plug | 1 | Tapered screw plug M10 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
+| Oilway plug | 2 | Tapered screw plug M6 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
 | Oilway plug | 1 | Tapered screw plug M8 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
 | Water pump housing | 1 |  | A380 aluminium | cast then machine | Custom |  |  |
 | Water pump gear and shaft | 1 |  | Stainless steel | machine | Custom |  |  |
@@ -125,7 +143,8 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Selector drum and shaft | 1 | Original selector drum, forks, fork shafts, selector shaft and detent, carried over | Steel | bought | Standard XV part |  | Carried over for a prototype. A product would need its own gearbox |
 | Gearbox bearing, 25 mm bore | 2 | Deep-groove ball bearing 25 x 52 x 15 | Bearing steel | bought | Off the shelf |  |  |
 | Gearbox bearing, 17 mm bore | 2 | Deep-groove ball bearing 17 x 40 x 12 | Bearing steel | bought | Off the shelf |  |  |
-| Output shaft oil seal | 1 | Oil seal 25 x 40 x 7 | Nitrile rubber on steel | bought | Off the shelf |  |  |
+| Oil seal, 25 x 40 x 7 | 2 | Oil seal 25 x 40 x 7 | Nitrile rubber on steel | bought | Off the shelf |  | One on the output shaft and one on the input shaft |
+| Selector shaft oil seal, 15 x 21 x 3 | 1 | Oil seal 15 x 21 x 3 | Nitrile rubber on steel | bought | Off the shelf |  | The size of the original's AP9150393 (documented) |
 | Output bearing retaining plate | 1 |  | Steel | laser | Custom |  |  |
 | Retaining plate screw | 3 | Button head screw M5 x 12, class 10.9, with thread-locker | Steel | bought | Off the shelf |  |  |
 | Front sprocket | 1 | Front sprocket, 520 chain, 15 teeth, 25 mm spline | Steel | bought | Off the shelf |  |  |
@@ -143,9 +162,18 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Alternator rotor | 1 | Permanent-magnet flywheel rotor, 350 W class, taper bore | Steel with magnets | bought | Global parts bin |  |  |
 | Alternator stator | 1 | Stator, 12 V 350 W | Copper and iron | bought | Global parts bin |  |  |
 | Starter motor | 1 | Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion | Starter motor | bought | Global parts bin |  | Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5 |
-| Starter gear with one-way clutch | 1 | Starter driven gear and sprag clutch, 53 teeth, module 1.5 | 8620 steel | bought | Global parts bin |  | Complete starter drive from one engine |
+| Starter gear with one-way clutch | 1 | Starter driven gear, 53 teeth, module 1.5, with a 38.09 mm hub for a sprag clutch and a 30 mm bore for needles | 8620 steel | bought | Global parts bin |  | Complete starter drive from one engine |
 | Starter double idler | 1 | Starter double idler, 60 teeth module 1 with 11 teeth module 1.5 | Steel | bought | Global parts bin |  | Complete starter drive from one engine |
 | Starter idler | 1 | Starter idler, 42 teeth module 1 | Steel | bought | Global parts bin |  | Complete starter drive from one engine |
+| One-way clutch sprag cage | 1 | Sprag cage for a 38.09 mm inner and a 54.75 mm outer track, 10 wide | Bearing steel | bought | Off the shelf |  | Track sizes recalled, not checked against a maker's table. Its torque rating has to be read there |
+| One-way clutch ring | 1 |  | 8620 steel | turn then heat_treat then grind | Custom |  | From the donor if a complete starter drive is used |
+| One-way clutch screw | 6 | Countersunk socket screw M6 x 10, class 10.9 | Steel | bought | Off the shelf |  |  |
+| Needle cage for the starter gear | 1 | Needle roller cage 26 x 30 x 13 | Bearing steel | bought | Off the shelf |  |  |
+| Thrust washer for the starter gear | 2 | Thrust washer 28.2 x 35.6 x 0.9 | Hardened steel | bought | Off the shelf |  |  |
+| Rotor nut and washer | 1 | Nut M14 x 1, 22 across the flats, with washer 15 x 28 x 2.5 | Steel | bought | Off the shelf |  | The original's thread and size (documented) |
+| Starter double idler pin | 1 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
+| Starter idler pin | 1 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
+| Starter idler circlip | 2 | External circlip for a 9 mm shaft, 1 mm | Spring steel | bought | Off the shelf |  |  |
 
 ## Custom engine: parts not drawn
 
@@ -156,8 +184,6 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Engine mount bolts with nuts | Cases | 2 | documented | Standard XV part |  | Reuse the bike's. Sizes in the reference data, section 6 |
 | Valve guide | Valve gear | 8 | assumed | Off the shelf |  | One per valve |
 | Valve seat | Valve gear | 8 | assumed | Off the shelf |  | One per valve |
-| Cam chain guides | Timing drive | 2 | assumed | Global parts bin |  | Sets, one per chain |
-| Cam chain tensioner | Timing drive | 2 | assumed | Global parts bin |  | One per chain |
 | Selector forks, shafts and detent | Clutch, gearbox and final drive | 1 | assumed | Standard XV part |  | One set, carried over |
 | Clutch spring | Clutch, gearbox and final drive | 6 | assumed | Global parts bin |  | The number follows the clutch chosen |
 | Clutch release mechanism and hub nut | Clutch, gearbox and final drive | 1 | assumed | Standard XV part |  | One set, carried over. Would change with a clutch from another engine |
@@ -176,14 +202,13 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Crankcase, pair | 1 | documented | keep | Standard XV part | CM155401 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | The Enduro 450 number in the 2009-2011 RXV catalogue. CM155402 is Motard 450. Two dealers price the Enduro 550 pair, AP9150239 (read 2026-12-23): EUR 1399.29 with 3-6 days at oemmotorparts.com, and USD 1653.80 at motorcyclespareparts.eu. Stock is not confirmed, and whether 450 parts fit those cases is not known |
 | Engine gasket kit | 1 | assumed | renew | Off the shelf | Athena P400010850027 | [brixiamoto.com](https://www.brixiamoto.com/en/athena-complete-engine-gasket-kit-p400010850027-294735.html): shipped within 5 days, EUR 240.00 | Listed for the RXV 450. Contents not itemised, so it may repeat the head and cover gaskets listed below. No oil seals. P400010850028 is the 550 kit |
 | Engine oil seal kit | 1 | assumed | renew | Off the shelf | Athena P400010400027 | [brixiamoto.com](https://www.brixiamoto.com/en/athena-engine-oil-seal-kit-p400010400027-278304.html): shipped within 5 days, EUR 130.30 | Listed for the RXV 450. Contents not itemised, so whether it includes the pump seals is not known |
-| Crankcase joint sealant | 1 | assumed | renew | Off the shelf | Loctite 5188 |  | Draft choice, decision D-18. Used only if the cases are split. No supplier or price read |
 | Main bearing half-shells | 4 | documented | keep | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i): no longer available | Selected by class mark: AP9150457 yellow, AP9150456 blue, AP9150324 green. A second dealer, oemmotorparts.com, prices the blue one at EUR 54.45, with no stock shown; motorcyclespareparts.eu lists all three as no longer available (read 2026-12-23). Custom if worn. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12 |
 
 ### Crank train
 
 | Part | Qty | Quantity is | Action | Source | Maker's number | Supply | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Crankshaft | 1 | assumed | keep | Standard XV part | 8910375 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): no longer available | Measure before anything else. The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550 |
+| Crankshaft | 1 | assumed | keep | Standard XV part | 8910375 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): no longer available | The owner's crank was sprayed with new metal and reground to size in a rebuild (recalled by the owner, decision D-18). The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550 |
 | Connecting rod | 2 | documented | keep | Standard XV part | 855530 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): backorder, EUR 480.70 | Renew if out of limits. Length estimated for the 450 and documented for the 550: docs/reference/donor-parts.md, section 1 |
 | Rod bolt | 4 | documented | renew | Off the shelf |  |  | Genuine AP9150127 is no longer available at aprilia-parts.nl (read 2026-12-23). Match a bought bolt to the rod. Thread: reference data section 4. Owners report cutting down Volkswagen bolts, with no strength check (reference data section 12). Tightening: decision D-18 |
 | Big-end half-shells | 4 | documented | renew | Standard XV part |  | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft): available | Selected by class mark: AP9150323 green EUR 36.86, AP9150455 yellow EUR 26.31, AP9150454 blue no longer available. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12 |
@@ -215,7 +240,7 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Lower spring seat | 8 | documented | keep | Standard XV part | AP9150028 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): no longer available |  |
 | Upper spring retainer | 8 | documented | keep | Standard XV part | 891170 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 24.27 |  |
 | Valve collet, half | 16 | documented | keep | Standard XV part | AP9150106 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): no longer available |  |
-| Inlet bucket, DLC-coated | 4 | documented | renew | Standard XV part | 855632 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 69.41 | Draft choice, decision D-18. 855632 replaces AP9150107; whether it is the DLC-coated part was not confirmed, so ask before ordering. If not, have new ones coated |
+| Inlet bucket, DLC-coated | 4 | documented | renew | Standard XV part | 855632 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/valves): available, EUR 69.41 | Draft choice, decision D-18: only if the rebuild did not fit coated ones. 855632 replaces AP9150107; whether it is the DLC-coated part was not confirmed, so ask before ordering. If not, have new ones coated |
 | Front camshaft | 1 | documented | keep | Standard XV part | 8510025 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | The page marks this number 450 Enduro and 550 Motard. 8510005 is offered instead at EUR 587.26; its cam timing was not read |
 | Rear camshaft | 1 | documented | keep | Standard XV part | 8510035 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/rear-cylinder-timing-system): no longer available | The page marks this number 450 Enduro. 8510015 (550 Motard) is offered at EUR 524.79 |
 | Exhaust rocker | 2 | documented | keep | Standard XV part | AP9150096 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/front-cylinder-timing-system): no longer available | One per head |
@@ -272,7 +297,7 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | --- | --- | --- |
 | Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Stator screw M5; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
-| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Cam chain; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Output shaft oil seal; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Cam chain guides; Cam chain tensioner; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
+| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Crankcase breather reed valve; Crankcase breather reed valve screw; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Oil seal, 25 x 40 x 7; Selector shaft oil seal, 15 x 21 x 3; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |
 | Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
 | Custom engine | Model says made, source says bought | Piston |

@@ -1,9 +1,10 @@
 # Pictures of the depth grid from thick.py: one yz slice per x, coloured by depth below the nearest surface
-import sys, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import pathlib, sys, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 body = sys.argv[1]; tag = sys.argv[2]; out = sys.argv[3]; step = 2.5
 sgn = 1 if body == 'case_left' else -1
 xs = np.arange(step/2, 96, step)*sgn; ys = np.arange(-152 + step/2, 230, step); zs = np.arange(-102 + step/2, 188, step)
-d = np.load('/home/claude/gen/q/thick_%s_%s.txt.npy' % (body, tag)); depth = np.where(d < 0, -d, np.nan)
+d = np.load(paths.scratch('thick_%s_%s.txt.npy' % (body, tag))); depth = np.where(d < 0, -d, np.nan)
 want = [6, 16, 26, 36, 46, 54, 59, 66, 76]
 fig, axs = plt.subplots(3, 3, figsize=(21, 15))
 for a, xv in zip(axs.ravel(), want):

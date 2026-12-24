@@ -16,10 +16,10 @@
     "oil_feed": {"from": "model/source/crank_train.asm.txt", "match": "use main_shell_left = .*feed_turn: (-?[\\d.]+) deg", "note": "Main bearing feed hole, degrees from the rearward axis, up positive"}
   },
   "masses": {
-    "piston_group": {"value": 282.84, "status": "measured in the model", "note": "Piston 210.5, pin 51.2, rings 20.2, clips 0.94"},
+    "piston_group": {"value": 283.84, "status": "measured in the model", "note": "Piston 211.5, pin 51.2, rings 20.2, clips 0.94"},
     "rod_parts": {"value": [["rod half", 195.54, 53.488, 288.43], ["cap", 71.96, -16.395, 27.92], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model, titanium rod and cap; shell inertia calculated as a thin ring", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
-    "crank_mass": {"value": 2815.14, "status": "measured in the model"},
-    "crank_unbalance": {"value": 14254, "unit": "g mm", "status": "measured in the model: mass centre 5.063 mm from the axis, on the side away from the crankpin", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
+    "crank_mass": {"value": 2820.0, "status": "measured in the model"},
+    "crank_unbalance": {"value": 14182, "unit": "g mm", "status": "measured in the model: mass centre 5.029 mm from the axis, on the side away from the crankpin", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
     "crank_inertia": {"value": 2800, "status": "measured in the model, about the crank's axis"},
     "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced"}
   },
@@ -33,6 +33,29 @@
     },
     "scale": {"value": [0.75, 1.0], "status": "assumed: the original's piston and rod masses are not held. Its loads are run with the stand-in masses and with three quarters of them"},
     "crank_unbalance": {"value": "best", "status": "assumed: the original's counterweight is not held, so it is taken at the value that gives the smallest peak shaking force"}
+  },
+  "twist": {
+    "_note": "Inputs to twist.py. Diameters and places along the shaft are read from the crank's drawn outline",
+    "web_in": {"from": "model/source/crank.part.txt", "match": "let web_in = ([\\d.]+)"},
+    "web_t": {"from": "model/source/crank.part.txt", "param": "web_t"},
+    "web_width": {"from": "model/source/crank.part.txt", "match": "to: \\[0, throw\\], width: ([\\d.]+),"},
+    "timing_gear_x": {"from": "model/source/crank.part.txt", "match": "frame timing_seat = place\\(origin: \\[-([\\d.]+),"},
+    "pinion_x": {"from": "model/source/crank.part.txt", "match": "frame pinion_seat = place\\(origin: \\[-([\\d.]+),", "note": "Outer face of the pinion; its middle is half a face width nearer"},
+    "taper_grip": {"value": 10, "status": "assumed: length of the rotor's taper from its large end that still twists with the crank before the rotor takes the torque"},
+    "shear_modulus": {"value": 80000, "unit": "MPa", "status": "recalled, steel; to be checked against the crank steel's data sheet"},
+    "rotor_side": {"value": 2183, "status": "measured in the model: alternator rotor 1,991; calculated from drawn masses: starter clutch ring 170, its screws 20, nut 2"},
+    "timing_gear": {"value": 110, "status": "measured in the model"},
+    "primary_pinion": {"value": 76, "status": "measured in the model"},
+    "clutch_basket": {"value": 3040, "status": "calculated from the drawn stand-in: basket and primary gear 1,990, the half of the plates that turns with them 1,050; about the clutch's own axis. No clutch is chosen"},
+    "pinion_teeth": {"from": "model/source/primary_pinion.part.txt", "match": "g = gear\\(([\\d.]+), module"},
+    "basket_teeth": {"from": "model/source/clutch_basket.part.txt", "match": "g = gear\\(([\\d.]+), module"},
+    "gear_module": {"from": "model/source/primary_pinion.part.txt", "match": "g = gear\\([\\d.]+, module: ([\\d.]+)"},
+    "mesh_stiffness": {"value": 14, "unit": "N/mm for each micrometre and each mm of face width", "status": "recalled, usual figure for steel gears; the drawn gear on the clutch is aluminium, so the range below goes down to 0.3 of it"},
+    "face_width": {"from": "model/source/primary_pinion.part.txt", "match": "gear_body = extrude\\(plan, ([\\d.]+)\\)"},
+    "damping": {"value": [0.01, 0.02, 0.04], "status": "assumed: share of critical damping. Not measured on any engine of this kind"},
+    "ranges": {"value": {"left shaft 30% softer": {"left": 0.7}, "left shaft 30% stiffer": {"left": 1.3}, "gear contact 0.3 as stiff": {"mesh": 0.3}, "clutch basket twice as heavy": {"basket": 2.0}}, "status": "assumed range of the uncertain inputs"},
+    "stress_factor": {"value": 2.0, "status": "assumed, for the keyway and the edge of the rotor's grip"},
+    "shear_fatigue": {"value": 300, "unit": "MPa", "status": "assumed: 0.58 of half the 1,300 MPa tensile strength in crank.part.txt, taken down by a fifth for surface and size"}
   },
   "pressures": {
     "strong_cycle": {"from": "tools/cylinder/inputs.json", "key": "shared.single_cycle_peak", "note": "Strongest single cycles against the mean cycle"},

@@ -1,0 +1,11 @@
+partdown 2
+part "O-ring, head oil riser" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring 4 x 1.5 mm, FKM 75"
+  // why: seals the oil riser where the barrel stands on the case. Drawn as squeezed into its 1.1 mm deep recess, from 1.5 mm
+  sketch half on xz { profile = polygon([[2.05, 0], [3.65, 0], [3.65, 1.1], [2.05, 1.1]], corner: 0.3) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

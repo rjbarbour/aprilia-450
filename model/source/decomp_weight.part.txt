@@ -1,0 +1,22 @@
+partdown 2
+part "Decompressor weight" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#9aa0a8"
+  made by machine
+  or made by laser
+  // why: swings out as the camshaft speeds up and turns the decompressor shaft through a pin in its slot. It has to beat a light spring, so the lift pin is out while the starter turns the engine and in from before idling speed. The speeds are worked out in model/checks/decompressor.py
+  // Drawn as when running, swung out toward +Y. The slot runs on a stop pin and sets both ends of the swing, 28.2 degrees apart
+  param outer_r: length = 19.5 in 15..20 "Outer radius"
+  param inner_r: length = 8.5 in 7..12 "Inner radius"
+  param thick: length = 4.8 in 3..7 "Thickness"
+  sketch plan on yz(-46) {
+    crescent = (circle(r: outer_r) - circle(r: inner_r)) & rect(40, 50, center: [23.5, 0])
+    outline = crescent + circle(r: 4, center: [0, 12]) + circle(r: 3.2, center: [4.141, -4.488])
+    stop_slot = stroke([8.500, 6.000], arc([10.326, 10.729], through: [9.705, 8.252]), width: 4.2) + circle(d: 4.2, center: [8.500, 6.000]) + circle(d: 4.2, center: [10.326, 10.729])
+    shape = outline - stop_slot - circle(d: 4.06, center: [0, 12])
+  }
+  weight = extrude(plan, thick)
+  sketch drive_plan on yz(-41.4) { d = circle(d: 3, center: [4.141, -4.488]) }
+  drive_pin = extrude(drive_plan, 3)
+  frame pivot = place(origin: [0, 0, 12], z: [1, 0, 0], x: [0, 1, 0])
+}

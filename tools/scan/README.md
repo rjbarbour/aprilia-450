@@ -18,6 +18,7 @@ From the repository root, with Python 3, numpy and matplotlib:
 python3 tools/scan/an.py      # needs the engine scan
 python3 tools/scan/cloud.py   # uses whichever scans are present
 python3 tools/scan/plot.py    # plots whatever cloud.py wrote
+python3 tools/scan/output_shaft.py   # needs the engine scan, after an.py and cloud.py
 ```
 
 Outputs go to `sources/scan-output/`, because they are derived from the scans and must not be committed. `cloud.py` and `plot.py` use every output already there, so empty that folder after changing or removing a scan.
@@ -27,7 +28,8 @@ Outputs go to `sources/scan-output/`, because they are derived from the scans an
 | Script | Prints | Writes |
 |---|---|---|
 | `an.py` | The lateral, fore-aft and up axes, then one line per circle: position from the middle of the CIR3 and CIR4 pair, diameter and normal | `basis.npy` |
-| `cloud.py` | For the engine, the point count and extents before and after the change of axes. For the frame, `tris 375660 18783084 18783084` and extents of (-172.05, -330.71, -318.16) to (160.01, 493.01, 239.90) | `cloud.npy`, `frame.npy` |
+| `cloud.py` | For the engine, the point count and extents before and after the change of axes: 183,325 points, spanning 295.2 × 446.9 × 387.0 mm after it. For the frame, `tris 375660 18783084 18783084` and extents of (-172.05, -330.71, -318.16) to (160.01, 493.01, 239.90) | `cloud.npy`, `frame.npy` |
 | `plot.py` | Nothing | `engine_side.png`, `frame_views.png` |
+| `output_shaft.py` | Collar diameter 31.9, collar outer face at 98.9, splines about 25.1, shaft end at 115.4 and case face round the seal at 81.1, in mm (measured, 2026-12-24) | Nothing |
 
-The frame figures were measured on 2026-12-23 by running `cloud.py` on the GrabCAD "SXV 450 Frame scan". The engine scan paths have been run only on made-up input, not on the scan itself. On the real scan, `an.py` is expected to give the positions in section 6 of the [engine reference data](../../docs/reference/engine-reference-data.md) (assumed until run).
+The figures above were measured by running the scripts on the two GrabCAD scans: the frame scan ("SXV 450 Frame scan") on 2026-12-23 and the engine scan on 2026-12-24. On the engine scan, the positions and diameters `an.py` prints agree with the table in section 6 of the [engine reference data](../../docs/reference/engine-reference-data.md) to its rounding (measured).

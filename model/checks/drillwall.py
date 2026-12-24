@@ -1,7 +1,8 @@
 # For each straight drilling in a case half: sample rings just outside its wall and report where there is no metal (a break-out, or a junction with another void).
-import re, sys, subprocess, math, numpy as np
+import pathlib, re, sys, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 body = sys.argv[1]; margin = float(sys.argv[2]) if len(sys.argv) > 2 else 1.5
-root = sys.argv[3] if len(sys.argv) > 3 else '/home/claude/cad-54f0/project'
+root = sys.argv[3] if len(sys.argv) > 3 else str(paths.PROJECT)
 new = open('%s/%s.part.txt' % (root, body)).read()
 lets = dict(re.findall(r'let (\w+) = ([-\d.]+)\n', new)); lets.update(dict(re.findall(r'param (\w+): length = ([-\d.]+)', new)))
 def val(e):
@@ -18,9 +19,9 @@ for name, a, b, d in segs:
     for t in np.arange(0.5, L, 1.0):
         for k in range(16):
             an = math.radians(22.5*k); rows.append(a + u*t + (d/2 + margin)*(math.cos(an)*e1 + math.sin(an)*e2)); idx.append(name); ts.append(t)
-f = '/home/claude/gen/q/dw_%s.txt' % body
+f = paths.scratch('dw_%s.txt' % body)
 np.savetxt(f, np.array(rows), fmt='%.3f')
-subprocess.run(['/home/claude/gen/cad', root, '--only', body + '.part', '--probe', f], capture_output=True)
+paths.probe(f, root, '--only', body + '.part')
 dist = np.loadtxt(f + '.out', usecols=0); idx = np.array(idx); ts = np.array(ts); P = np.array(rows)
 for name, a, b, d in segs:
     m = idx == name; out = m & (dist > 0)

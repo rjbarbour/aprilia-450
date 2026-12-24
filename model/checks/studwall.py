@@ -1,6 +1,7 @@
 # Metal between each side pocket and the head stud hole above it: probes down each stud's axis from inside the hole, every 0.1 mm, and reports the run of metal below the hole's end
-import sys, subprocess, numpy as np, math
-P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
+import pathlib, sys, numpy as np, math
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+P = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
 import re
 _src = open(P + '/case_left.part.txt').read()                       # cylinder angles and offsets are read from the case source, not repeated here
 _af, _ar = (float(re.search(r'let %s = ([\d.]+) deg' % k, _src).group(1)) for k in ('af', 'ar'))
@@ -17,8 +18,8 @@ for body, sgn in (('case_left', 1), ('case_right', -1)):
                 for off in (0.0, 3.0, -3.0):        # on the axis, and 3 mm either side across the bore, to catch a pocket corner beside the hole
                     al = np.arange(100, 70, -0.1)
                     pts.append(np.c_[np.full(al.size, xs), al * ax[0] + (c + off) * ac[0], al * ax[1] + (c + off) * ac[1]]); rows.append((name, xs, c, off))
-    f = '/home/claude/gen/q/studwall_%s.txt' % body; np.savetxt(f, np.vstack(pts), fmt='%.3f')
-    subprocess.run(['/home/claude/gen/cad', P, '--only', body + '.part', '--probe', f], capture_output=True)
+    f = paths.scratch('studwall_%s.txt' % body); np.savetxt(f, np.vstack(pts), fmt='%.3f')
+    paths.probe(f, P, '--only', body + '.part')
     d = np.loadtxt(f + '.out', usecols=0).reshape(len(rows), -1)
     for (name, xs, c, off), line in zip(rows, d):
         ins = line < 0; i = 0

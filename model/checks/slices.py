@@ -1,6 +1,7 @@
-import sys, numpy as np
+import pathlib, sys, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 body=sys.argv[1]; tag=sys.argv[2]; step=2.5
-d=np.load('/home/claude/gen/q/thick_%s_%s.txt.npy'%(body,tag))
+d=np.load(paths.scratch('thick_%s_%s.txt.npy'%(body,tag)))
 xs=np.arange(step/2,96,step); ys=np.arange(-152+step/2,230,step); zs=np.arange(-102+step/2,188,step)
 for xv in [float(a) for a in sys.argv[3:]]:
     i=int(np.argmin(abs(xs-xv))); sl=-d[i]; n=3

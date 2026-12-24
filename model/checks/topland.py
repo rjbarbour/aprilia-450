@@ -3,10 +3,11 @@
 # Each hit is on the crown or a pocket floor. Two figures come out for each quarter of the crown (one pocket in each):
 #   straight up: least height of metal between the groove's top face and the surface above it;
 #   shortest: least distance from any hit point to the groove (its top face or its inner wall), which can be less than the straight-up figure near the groove's inner corner.
-# Run:  python3 gen/topland.py front|rear <crank_train.spin at that cylinder's top dead centre> [project folder]
-import math, sys, subprocess, numpy as np
-cyl = sys.argv[1]; spin = sys.argv[2]; proj = sys.argv[3] if len(sys.argv) > 3 else '/home/claude/cad-54f0/project'
-sys.path.insert(0, '/home/claude/gen'); import dims                     # the cylinder, crank and piston figures are read from the model source
+# Run:  python3 model/checks/topland.py front|rear <crank_train.spin at that cylinder's top dead centre> [project folder]
+import pathlib, math, sys, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+cyl = sys.argv[1]; spin = sys.argv[2]; proj = sys.argv[3] if len(sys.argv) > 3 else str(paths.PROJECT)
+import dims                     # the cylinder, crank and piston figures are read from the model source
 B = dims.banks(proj)[cyl]; D = dims.piston(proj); C = dims.crank_train(proj); lean = math.radians(B['lean'])
 if cyl == 'front': X = np.array([-1., 0, 0]); Z = np.array([0, -math.sin(lean), math.cos(lean)])
 else: X = np.array([1., 0, 0]); Z = np.array([0, math.sin(lean), math.cos(lean)])
@@ -18,10 +19,10 @@ R, T = np.meshgrid(rho, th, indexing='ij')
 px, py = R*np.cos(T), R*np.sin(T)
 start = 12.0  # mm above the flat crown
 S = O + px[..., None]*X + py[..., None]*Y + (pin + comp_h + start)*Z
-f = '/home/claude/gen/q/topland_%s.txt' % cyl
+f = paths.scratch('topland_%s.txt' % cyl)
 with open(f, 'w') as fh:
     for p in S.reshape(-1, 3): fh.write('%.4f %.4f %.4f %.6f %.6f %.6f\n' % (*p, *(-Z)))
-out = dims.probe([proj, '--pose', 'crank_train.spin=' + spin, '--fine', '--probe', 'crank_train.%s_piston:%s' % (cyl, f)], f)     # stops if the probe fails
+out = paths.probe(f, proj, '--pose', 'crank_train.spin=' + spin, '--fine', of='crank_train.%s_piston' % cyl)     # stops if the probe fails
 d = np.array([float(l.split()[0]) for l in open(out) if not l.startswith('#')]).reshape(R.shape)
 z = comp_h + start - d   # height of the hit above the pin
 up = np.where(R >= g_in, z - g_top, np.nan)

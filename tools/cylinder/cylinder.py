@@ -66,7 +66,7 @@ def drawn_lobe(kind):
     angle, lift = ("theta_deg", "lift_curve") if kind == "inlet" else ("alpha_deg", "valve_lift_curve")
     shared = json.loads((HERE / "inputs.json").read_text())["shared"]
     clearance = value(shared[f"{kind}_clearance"], f"{kind}_clearance")
-    centre = float(re.search(r"param centre: angle = ([\d.]+)", cam).group(1))
+    centre = float(re.search(rf"param {kind}_centre: angle = ([\d.]+)", cam).group(1))
     return np.array(curve[angle]), np.maximum(np.array(curve[lift]) - clearance, 0.0), centre
 
 
@@ -177,9 +177,9 @@ def run(n, vol, dvol, ain, aex, burn, p_up, T_in, p_ex, port, geo, wall, wos, bu
     # inlet port between throttle and valve: mass, burned share, energy, state
     pm_ = p_up * v_port / (ru * T_in); py = 0.0; pU = pm_ * u_in; pT = T_in; pp = p_up
     P, TT, Q, M = np.zeros(N + 1), np.zeros(N + 1), np.zeros(N + 1), np.zeros(N + 1)
-    acc = np.zeros(8); prev = 0.0; done = 0
+    acc = np.zeros(9); prev = 0.0; done = 0
     for c in range(cycles):
-        acc[:] = 0; pr = 0.0; Tr = 1.0; Vr = 1.0; mf = 0.0
+        acc[:] = 0; acc[8] = y; pr = 0.0; Tr = 1.0; Vr = 1.0; mf = 0.0
         T, p = solve_state(m, y, U, vol[0], T, uu, ru, ub, rb)
         U0 = U; ex_m = 0.0; ex_h = 0.0
         for k in range(N):
@@ -319,7 +319,7 @@ class Engine:
         ambient = s["ambient_pressure"] / (tables[1] * 298.15) * self.vd
         return dict(p=unroll(P), T=unroll(T), imep=imep, fmep=fmep, bmep=imep - fmep, pmax=pmax,
                     pmax_deg=(self.deg[unroll(P)[:-1].argmax()] + 180) % 720 - 180, tmax=T.max(),
-                    heat=acc[1], fuel=fuel, work=acc[0], fresh=acc[4], ve=acc[4] / ambient, cycles=done,
+                    heat=acc[1], fuel=fuel, work=acc[0], fresh=acc[4], ve=acc[4] / ambient, cycles=done, burned_at_closing=acc[8],
                     torque=(imep - fmep) * 2 * self.vd / (4 * math.pi), dq=dq,
                     power=(imep - fmep) * 2 * self.vd * rpm / 120,
                     imbalance=(acc[2] + acc[3] - acc[1] - acc[0] - acc[6]) / fuel if fuel else 0.0,

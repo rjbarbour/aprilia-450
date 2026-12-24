@@ -1,6 +1,7 @@
 # Least gap from each rod, its cap and bolts, and each piston, to the parts round them, through one crank turn.
-# Run:  python3 gen/rodsweep.py [step in degrees]
-import sys, subprocess, re, collections
+# Run:  python3 model/checks/rodsweep.py [step in degrees]
+import pathlib, sys, re, collections
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 step = int(sys.argv[1]) if len(sys.argv) > 1 else 30
 pairs = []
 for cy, other in (('front', 'rear'), ('rear', 'front')):
@@ -11,9 +12,9 @@ for cy, other in (('front', 'rear'), ('rear', 'front')):
               'crank_train.%s_piston:crank_train.crank,case_left,case_right' % cy]
 least = collections.defaultdict(lambda: (1e9, None))
 for a in range(0, 360, step):
-    cmd = ['/home/claude/gen/cad', '/home/claude/cad-54f0/project', '--pose', 'crank_train.spin=%d' % a]
+    cmd = [paths.PROJECT, '--pose', 'crank_train.spin=%d' % a]
     for p in pairs: cmd += ['--gap', p]
-    out = subprocess.run(cmd, capture_output=True, text=True).stdout
+    out = paths.cad(*cmd)
     cur = None
     for line in out.split('\n'):
         m = re.match(r'GAP to (\S+) \(body \d+\): (-?[\d.]+) mm', line)
@@ -22,6 +23,6 @@ for a in range(0, 360, step):
             if v < least[k][0]: least[k] = (v, a)
         m = re.match(r'(?:Gaps? (?:from|of)|GAPS? (?:from|of)|From) (\S+)', line)
         if m: cur = m.group(1).rstrip(':,')
-    if a == 0: open('/home/claude/gen/q/rodsweep_raw0.txt', 'w').write(out)
+    if a == 0: open(paths.scratch('rodsweep_raw0.txt'), 'w').write(out)
 for (a, b), (v, ang) in sorted(least.items(), key=lambda kv: kv[1][0]):
     print('%-28s to %-28s least %7.2f mm at %3d deg' % (a, b, v, ang))

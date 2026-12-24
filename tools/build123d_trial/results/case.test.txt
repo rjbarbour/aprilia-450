@@ -1,0 +1,3 @@
+{"title": "Main bearing pull", "format": "3.0", "target": 1.5, "down": [0, 0, -1], "body": "case_left",
+ "clamps": [{"name": "Upper mount", "faces": [[73, -32.3, 179.1]]}, {"name": "Rear mount", "faces": [[30, 185.4, -73.4]]}, {"name": "Pivot", "faces": [[30, 211.5, 44.1]]}],
+ "forces": [{"name": "Main bearing", "faces": [[52, 0, 20.5]], "newtons": [0, 0, 20000], "supports": false}], "inputs": []}
