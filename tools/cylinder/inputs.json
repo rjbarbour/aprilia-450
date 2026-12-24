@@ -28,7 +28,7 @@
       "bore": {"from": "model/source/barrel.part.txt", "param": "bore"},
       "stroke": {"from": "model/source/crank.part.txt", "param": "stroke"},
       "rod": {"from": "model/source/rod.part.txt", "param": "length"},
-      "compression_ratio": {"value": 11.60, "status": "calculated from chamber volumes measured in the model", "note": "Both cylinders, 11.45 to 11.75 with the grid error; model/checks/results-1798042194-40a8/chamber_after.txt. The 11.98 used before did not repeat when re-measured, and the piston pockets are deeper since"},
+      "compression_ratio": {"value": 11.78, "status": "calculated from chamber volumes measured in the model", "note": "Both cylinders, 11.62 to 11.94 with the grid error; model/checks/results-1798072148-e299/chamber_after.txt. It was 11.60 with the deeper piston pockets that moving the lobe centres apart made needless"},
       "inlet_valve": {"from": "model/source/head.part.txt", "param": "in_valve"},
       "exhaust_valve": {"from": "model/source/head.part.txt", "param": "ex_valve"},
       "inlet_throat": {"value": 25, "status": "as drawn", "note": "Port bore in model/source/head.part.txt"},

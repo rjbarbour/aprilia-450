@@ -1,0 +1,4 @@
+  This design has files in an older format, which still work. Before you edit it, download all its text files and run --migrate. If you've already edited it, do that now and check your lines, since it rewrites those too.
+No overlaps were found in a quick look at the meshes.
+CHECK no_collisions(sweep: []): passes.
+WARNING This design has files in an older format, which still work. Before you edit it, download all its text files and run --migrate. If you've already edited it, do that now and check your lines, since it rewrites those too.
