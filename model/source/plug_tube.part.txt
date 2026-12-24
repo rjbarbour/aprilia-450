@@ -1,0 +1,14 @@
+partdown 2
+part "Spark plug tube" {
+  material "Stainless steel" (density: 0.0079 g/mm3)
+  color "#c3c7cb"
+  made by turn
+  // why: keeps the cam box's oil out of the spark plug's well (#239). It is pressed into the head with retaining compound, and an O-ring in the valve cover seals its upper end. Cut from seamless tube, 22 x 1 mm
+  // A 14 mm plug socket, 19.25 mm outside, passes it with 0.37 mm all round
+  param outer: length = 22 in 20..26 "Outside diameter"
+  param inner: length = 20 in 19.5..24 "Bore"
+  param tall: length = 47 in 30..60 "Length"
+  sketch half on xz { profile = polygon([[inner / 2, 0], [outer / 2 - 0.4, 0], [outer / 2, 1], [outer / 2, tall - 1], [outer / 2 - 0.4, tall], [inner / 2, tall]]) }
+  tube = revolve(half, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

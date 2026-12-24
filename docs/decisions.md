@@ -430,3 +430,19 @@ The full comparison is on [issue #243](https://github.com/rjbarbour/aprilia-450/
 **Interface.** No frame mount, output shaft or port face changes.
 
 Reversal: a sample joint that slips below 450 N m; a maker who does not allow 120 N m; or a rotor with enough electrical output and less inertia, once there is somewhere to put the difference.
+
+## D-46 Closed cam boxes, a sealed spark plug tube and thicker port walls in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #238, #239, #240, #242 and #244. The repeat review of the custom engine (issue #186) found the faults. Nothing has been built or tested. Sizes and records are in [`model/README.md`](../model/README.md#cam-boxes-spark-plug-tube-and-port-walls-issues-238-239-and-240).
+
+- **Cam boxes.** Three openings let oil out of each cam box. The cut for the camshaft stops inside the chain tunnel, a screw plug closes the hole in the exhaust-side wall, and the valve cover's rear boss is solid up to the roof. The hole in the wall stays because one of the coolant drillings between the exhaust valves can only be made through it.
+- **Spark plug tube.** A separate steel tube is pressed into the head and sealed in the valve cover with an O-ring. A steel tube needs only 1 mm of wall, and the rocker leaves no room for the thicker wall of a casting.
+- **Spark plug.** The plug changes from the NGK CR8EB to the NGK MAR8B-JDS, because its 14 mm hexagon lets a thinner socket fit inside the tube. The new plug has the same thread, reach and heat range number (documented, except the heat range number, which is recalled). Whether that heat range suits this engine has not been checked.
+- **Exhaust rocker.** It is cut away for the tube and its pins are shorter. **It does not meet the fatigue target of 1.5.** The recorded test gives 1.59, but it holds the pin bore still. With the loose pin that is drawn, the factor is calculated at 0.67 to 0.69, and it was 0.74 before the cut. The 1.57 in D-41 has the same fault. Issue #248 holds the correction.
+- **Port walls.** The least metal between a port and the coolant rises from 1.16 to 4.09 mm, and between the inlet port and the cam box from 1.31 to 3.37 mm (measured on the model). The smallest flow area does not fall: 940 mm² inlet and 689 mm² exhaust.
+- **Head, result.** The lowest fatigue factor is 1.24 at full throttle and 1.36 at 100 °C (calculated). Both are slightly higher than before and still below the target of 1.5. The metal between the exhaust valves is 5 K hotter at full throttle, at 263 °C. A simpler conduction sum makes it 6 to 22 K hotter, depending on the running condition, because the coolant space is smaller. Issue #249 holds this work.
+- **Small corrections.** Each piston has drain holes behind its oil ring. Dowels fix the cam caps. The clutch release's bush has 2.5 mm of metal round it. The water pump's drain lies midway between the two seals, one cover screw is shorter, and the balance plugs have a calculated press fit.
+
+**Interface.** No frame mount, output shaft or port face moves. The clutch cover stands out 2 mm further, and the bike mock-up still shows 9.8 mm to the frame.
+
+Reversal: a plug maker's drawing whose upper part does not fit the tube; a heat range test that asks for a plug with a larger hexagon; or a foundry that cannot cast the higher port floor. The 3D Builds version to go back to is `1798116223-cf5a`.

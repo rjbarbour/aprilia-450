@@ -1,0 +1,3 @@
+Made with camboxleak.py on a working copy whose cam boxes differ from version 1798126819-3b4d only in the cam caps' dowel holes, which are blind.
+front cam box: closed. The fill took 903 cm3 and found no way out except the chain tunnel
+rear cam box: closed. The fill took 902 cm3 and found no way out except the chain tunnel

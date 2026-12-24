@@ -1,0 +1,4 @@
+Build of model version 1798129348-24b3 (model/README.md).
+462 bodies, 40.406 kg. No overlaps at the drawn pose. The only body that differs from version 1798126819-3b4d (results-1798126819-3b4d/build.txt) is the water pump's:
+
+"cooling.water_pump": about x 94..135, y -53.13..8.95, z 80.55..148.34 mm, 38937 mm3, 104.4 g

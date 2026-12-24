@@ -93,6 +93,8 @@ head-stud,custom,Head stud,Cylinders and heads,,off-the-shelf,,,,,,,,stud.part,,
 head-washer,custom,Head stud washer,Cylinders and heads,,off-the-shelf,,,,,,,,head_washer.part,,,,
 head-gasket,custom,Head gasket,Cylinders and heads,,custom,,,,,,,,head_gasket.part,,,,
 valve-cover,custom,Valve cover,Cylinders and heads,,custom,,,,,,,,valve_cover.part,,,,
+plug-tube,custom,"Spark plug tube, 22 x 1",Cylinders and heads,,custom,,,,,,,,plug_tube.part,,,,Cut from seamless stainless steel tube
+plug-o-ring,custom,"O-ring, spark plug tube, 21.95 x 1.78",Cylinders and heads,,off-the-shelf,,,,,,,,plug_o_ring.part,,,,AS568 size 020 (recalled). Fluorocarbon rubber (assumed)
 valve-inlet,custom,Inlet valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=29.5,,,"Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4"
 valve-exhaust,custom,Exhaust valve,Valve gear,,global-bin,,,,,,,,valve.part,head_d=25,,,"Lead, not chosen: Honda CRF250R. See docs/reference/donor-parts.md, section 4"
 valve-seat-inlet,custom,Inlet valve seat,Valve gear,,off-the-shelf,,,,,,,,valve_seat.part,head_d=29.5,,,
@@ -116,6 +118,7 @@ roller-pin,custom,Pin for the exhaust rocker roller,Valve gear,,custom,,,,,,,,ro
 rocker-pin,custom,Rocker pin,Valve gear,,custom,,,,,,,,rocker_pin.part,,,,
 cam-cap,custom,Cam cap and rocker post,Valve gear,,custom,,,,,,,,cam_cap.part,,,,
 cam-cap-screw,custom,Cam cap screw,Valve gear,,off-the-shelf,,,,,,,,cam_cap_screw.part,,,,
+cam-cap-dowel,custom,"Dowel pin, cam cap",Valve gear,,off-the-shelf,,,,,,,,dowel_pin.part,d=4,,,Two in each cap
 decompressor-shaft,custom,Decompressor shaft,Valve gear,,custom,,,,,,,,decomp_shaft.part,,,,
 decompressor-lift-pin,custom,Decompressor lift pin,Valve gear,,custom,,,,,,,,decomp_lift_pin.part,,,,
 decompressor-weight,custom,Decompressor weight,Valve gear,,custom,,,,,,,,decomp_weight.part,,,,"Release speed calculated in model/checks/decompressor.py, not tested"
@@ -207,7 +210,7 @@ inlet-screw,custom,"Throttle body screw, M6 x 25","Fuel, ignition and electrical
 injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,injector.part,,,,"Lead, not chosen: Bosch EV14; the maker publishes a model. See docs/reference/donor-parts.md, section 6"
 fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,,fuel_cap.part,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
-spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK CR8EB,,,,,,,spark_plug.part,,,,
+spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range not checked for this engine"
 alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,global-bin,,,,,,,,rotor.part,,,,
 alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,
 stator-screw-custom,custom,"Stator screw, M5 x 25","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_screw.part,,,,The number and circle of the screws are assumed; they follow the alternator chosen
@@ -224,7 +227,7 @@ rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-s
 starter-idler-pin-a,custom,Starter double idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=16,,,
 starter-idler-pin-b,custom,Starter idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=5.5,,,
 starter-idler-clip,custom,Starter idler circlip,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,idler_clip.part,,,,
-cover-screw-16,custom,Starter screw M6 x 16,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,cover_screw.part,length=16,,,
+cover-screw-16,custom,Starter and cover screw M6 x 16,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,cover_screw.part,length=16,,,Two for the starter and one for the alternator cover
 cover-screw-20,custom,Valve cover screw M6 x 20,Cylinders and heads,,off-the-shelf,,,,,,,,cover_screw.part,length=20,,,
 cover-screw-50,custom,Valve cover screw M6 x 50,Cylinders and heads,,off-the-shelf,,,,,,,,cover_screw.part,length=50,,,Reaches through the column inside the cover
 cover-screw-25,custom,Alternator cover screw M6 x 25,Cases,,off-the-shelf,,,,,,,,cover_screw.part,length=25,,,

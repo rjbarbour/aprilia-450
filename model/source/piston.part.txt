@@ -31,6 +31,16 @@ part "Piston" {
     oil = rect(3.2, 2.0, center: [r - 1.5, comp_h - 15])
   }
   ring_grooves = cut(grooves, axis: y)
+  // why: the oil that the lowest ring scrapes off the bore had no way out of its groove (#242). Four holes on each thrust side take it back inside the piston, clear of the pin bosses
+  // rough: 1.6 mm holes in a 2 mm groove are usual (recalled), not calculated
+  oil_drain_1 = cut(along: [[8.83, 35.42, comp_h - 15], [7.02, 28.14, comp_h - 15]], d: 1.6)
+  oil_drain_2 = cut(along: [[22.47, 28.76, comp_h - 15], [17.85, 22.85, comp_h - 15]], d: 1.6)
+  oil_drain_3 = cut(along: [[-8.83, 35.42, comp_h - 15], [-7.02, 28.14, comp_h - 15]], d: 1.6)
+  oil_drain_4 = cut(along: [[-22.47, 28.76, comp_h - 15], [-17.85, 22.85, comp_h - 15]], d: 1.6)
+  oil_drain_5 = cut(along: [[8.83, -35.42, comp_h - 15], [7.02, -28.14, comp_h - 15]], d: 1.6)
+  oil_drain_6 = cut(along: [[22.47, -28.76, comp_h - 15], [17.85, -22.85, comp_h - 15]], d: 1.6)
+  oil_drain_7 = cut(along: [[-8.83, -35.42, comp_h - 15], [-7.02, -28.14, comp_h - 15]], d: 1.6)
+  oil_drain_8 = cut(along: [[-22.47, -28.76, comp_h - 15], [-17.85, -22.85, comp_h - 15]], d: 1.6)
   // Pin bosses hang from the crown, 20.6 apart for the rod
   sketch boss_plan on yz(10.3) {
     boss = circle(r: pin_d / 2 + 5.5) + rect(pin_d + 9, comp_h - 7, center: [0, (comp_h - 7) / 2])

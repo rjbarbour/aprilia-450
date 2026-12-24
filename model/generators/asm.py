@@ -172,6 +172,7 @@ def cylinder(cy):
     s.use('oil_jet', 'oil_jet'); s.fix('oil_jet_in', 'head.oil_jet_seat', 'oil_jet.seat')
     s.use('oil_plug', 'oil_plug_flush', d=6); s.fix('oil_plug_in', 'head.oil_plug_seat', 'oil_plug.seat'); s.a('  fit oil_plug_thread = threaded(oil_plug, head, pitch: 1)')
     for k in 'ab': s.use('bridge_plug_' + k, 'oil_plug_flush', d=6); s.fix('bridge_plug_%s_in' % k, 'head.bridge_plug_' + k, 'bridge_plug_%s.seat' % k); s.a('  fit bridge_plug_%s_thread = threaded(bridge_plug_%s, head, pitch: 1)' % (k, k))
+    s.use('wall_plug', 'oil_plug_flush', d=6); s.fix('wall_plug_in', 'head.wall_plug', 'wall_plug.seat'); s.a('  fit wall_plug_thread = threaded(wall_plug, head, pitch: 1)')
     i = 0
     for sx in (44, -44):
         for sy in (40.5, -40.5):
@@ -234,6 +235,7 @@ def cylinder(cy):
     for sd, nm in ((1, 'a'), (-1, 'b')):
         s.use('rocker_pin_' + nm, 'rocker_pin', side=sd); s.fix('rocker_pin_%s_in' % nm, 'head.base', 'rocker_pin_%s.base' % nm)
         s.use('cam_cap_' + nm, 'cam_cap', side=sd); s.fix('cam_cap_%s_on' % nm, 'head.base', 'cam_cap_%s.base' % nm)
+        for k in 'ab': s.use('cap_dowel_%s_%s' % (nm, k), 'dowel_pin', d=4); s.fix('cap_dowel_%s_%s_in' % (nm, k), 'cam_cap_%s.dowel_%s' % (nm, k), 'cap_dowel_%s_%s.joint_face' % (nm, k))
         for end in ('front', 'rear'):
             s.use('cap_screw_%s_%s' % (nm, end), 'cam_cap_screw'); s.fix('cap_screw_%s_%s_in' % (nm, end), 'cam_cap_%s.screw_%s' % (nm, end), 'cap_screw_%s_%s.seat' % (nm, end))
     s.use('cover', 'valve_cover'); s.fix('cover_on', 'head.base', 'cover.base')
@@ -241,6 +243,7 @@ def cylinder(cy):
     s.use('cover_screw_6', 'low_head_screw')     # M6 x 16, under the low roof
     for i in range(1, 7): s.fix('cover_screw_%d_in' % i, 'cover.screw_%d' % i, 'cover_screw_%d.seat' % i); s.a('  fit cover_screw_%d_thread = threaded(cover_screw_%d, head, pitch: 1)' % (i, i))
     s.use('plug', 'spark_plug'); s.fix('plug_in', 'head.plug', 'plug.base')
+    s.use('plug_tube', 'plug_tube'); s.fix('plug_tube_in', 'head.plug_tube', 'plug_tube.foot'); s.use('plug_o_ring', 'plug_o_ring'); s.fix('plug_o_ring_in', 'cover.plug_ring', 'plug_o_ring.base')
     turn, side = INJ[cy]
     s.use('throttle', 'throttle_body', injector_turn='%s deg' % turn, plug_side=side); s.fix('throttle_on', 'head.inlet_face', 'throttle.base')
     # the spacer between head and throttle body takes its two bores from those parts, so each size is written in one place
@@ -397,9 +400,9 @@ k.use('release_bearing_top', 'bearing', bore=12, outer=16, width=10); k.fix('rel
 k.use('release_seal', 'oil_seal', inner=12, outer=19, width=5); k.fix('release_seal_in', 'right_cover.release_seal_seat', 'release_seal.base')
 k.use('left_cover', 'left_cover'); k.fix('left_cover_on', 'world', 'left_cover.joint_face')
 COVERS = json.load(open(paths.GENERATORS / 'cover_screws.json'))     # how many screws and ring dowels each side cover has, written by cases.py
-for side, length in (('right', 30), ('left', 25)):
+for side, length in (('right', 30), ('left', 25)):     # the left cover's screw 3 has 6 mm of metal behind it, then the way for the front cam chain
     for i in range(1, COVERS[side]['screws'] + 1):
-        k.use('%s_screw_%d' % (side, i), 'cover_screw', length=length); k.fix('%s_screw_%d_in' % (side, i), '%s_cover.screw_%d' % (side, i), '%s_screw_%d.seat' % (side, i))
+        k.use('%s_screw_%d' % (side, i), 'cover_screw', length=16 if (side, i) == ('left', 3) else length); k.fix('%s_screw_%d_in' % (side, i), '%s_cover.screw_%d' % (side, i), '%s_screw_%d.seat' % (side, i))
     for i in range(1, COVERS[side]['dowels'] + 1):
         k.use('%s_dowel_%d' % (side, i), 'ring_dowel', outer=9, inner=7, length=10); k.fix('%s_dowel_%d_in' % (side, i), '%s_cover.dowel_%d' % (side, i), '%s_dowel_%d.joint_face' % (side, i))
 k.use('sprocket_guard', 'sprocket_guard'); k.fix('guard_on', 'world', 'sprocket_guard.joint_face')

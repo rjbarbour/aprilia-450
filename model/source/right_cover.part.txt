@@ -16,12 +16,13 @@ part "Clutch cover" {
   plate = extrude(plate_plan, 16, down: true)
   sketch dome_plan on yz(face - 16) { dome_ring = circle(r: 80, center: [main_y, main_z]) }
   dome = extrude(dome_plan, 39, down: true)
-  let release_x = -147
+  // why: the shaft lay at x = -147, and the boss round its bush was then only 0.34 to 0.50 mm thick, because the lifter plate is close inside it (#242). It lies 2 mm further out now
+  let release_x = -149
   // why: the shaft stands to one side of the clutch's axis, about as far as its nose stands off its own axis, so that the nose presses on the middle of the release piece
   let release_aside = 3.4
   let release_y = main_y - release_aside * cos(30 deg)
   let release_z = main_z + release_aside * sin(30 deg)
-  // The clutch release shaft lies across the clutch at x = -147 and leaves the cover at the top, leaning 30 degrees back, between two of the cover's screws. Its rib stands out from the dome
+  // The clutch release shaft lies across the clutch and leaves the cover at the top, leaning 30 degrees back, between two of the cover's screws. Its rib stands out from the dome
   release_rib = tube(along: [[release_x, release_y - 13.7500, release_z - 23.8157], [release_x, release_y + 38.0000, release_z + 65.8179]], d: 20)
   release_top = tube(along: [[release_x, release_y + 34.0000, release_z + 58.8897], [release_x, release_y + 43.0000, release_z + 74.4782]], d: 25)
   // why: a stop for the clutch cable's adjuster, in line with the arm's eye
@@ -32,9 +33,12 @@ part "Clutch cover" {
   sketch well_plan on yz(face) { well_shape = circle(r: 76, center: [main_y, main_z]) }
   clutch_well = cut(well_plan, depth: 51)
   // why: a needle bearing below the release piece and a plain bush above it take the push of the springs, close to it so that the shaft bends little. They stand clear of the lifter plate. A second needle bearing beside the basket steadies the arm's end
-  release_foot = tube(along: [[release_x, release_y - 13.5000, release_z - 23.3827], [release_x, release_y - 6.7500, release_z - 11.6913]], d: 15)
+  release_foot = tube(along: [[release_x, release_y - 13.5000, release_z - 23.3827], [release_x, release_y - 6.7500, release_z - 11.6913]], d: 17)
   release_shoulder = tube(along: [[release_x, release_y + 34.7500, release_z + 60.1888], [release_x, release_y + 39.0000, release_z + 67.5500]], d: 19)
-  release_collar = tube(along: [[release_x, release_y + 6.7500, release_z + 11.6913], [release_x, release_y + 12.5000, release_z + 21.6506]], d: 15)
+  release_collar = tube(along: [[release_x, release_y + 6.7500, release_z + 11.6913], [release_x, release_y + 12.5000, release_z + 21.6506]], d: 19)
+  // why: the end of the release piece's blade reaches the floor of the clutch's well now that the shaft lies further out. This recess gives it room, also when worn plates let it come out by another 1 mm
+  sketch blade_room_plan on yz(face - 51) { room = rect(13.4, 11.2, center: [main_y, main_z], turn: 60 deg, corner: 1) }
+  blade_room = cut(blade_room_plan, depth: 2.3)
   release_bore = cut(along: [[release_x, release_y - 7.2500, release_z - 12.5574], [release_x, release_y + 43.5000, release_z + 75.3442]], d: 12.6)
   // why: wide enough for the bush to go down to its place from the top
   release_way = cut(along: [[release_x, release_y + 11.7000, release_z + 20.2650], [release_x, release_y + 43.5000, release_z + 75.3442]], d: 14.3)

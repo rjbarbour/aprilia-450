@@ -5,7 +5,7 @@ import concurrent.futures, os, pathlib, re, shutil, sys, tempfile
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths, compare
 STEP = float(sys.argv[1])
-ROUND = 'head cover cam cam_cap_a cam_cap_b in_a_bucket in_b_bucket plug cap_screw_a_front cap_screw_a_rear cap_screw_b_front cap_screw_b_rear'
+ROUND = 'head cover cam cam_cap_a cam_cap_b in_a_bucket in_b_bucket plug plug_tube cap_screw_a_front cap_screw_a_rear cap_screw_b_front cap_screw_b_rear'
 FROM = 'rocker rocker_roller roller_pin'
 
 def sweep(project, cylinders=('front', 'rear')):

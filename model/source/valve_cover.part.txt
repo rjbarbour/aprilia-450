@@ -10,7 +10,7 @@ part "Valve cover" {
   }
   lid = extrude(plan, height)
   // why: the roof follows the exhaust rocker at full lift, so that it is meant to pass under the bottom of the oil tank, and the front slopes over the camshaft caps to keep off the front tyre. The camshaft end keeps its full height
-  // rough: the joint is sealed by a film of sealant, which is not drawn. The seal round the spark plug is not drawn. The room between the frame and the lugs has not been measured
+  // rough: the joint is sealed by a film of sealant, which is not drawn. The room between the frame and the lugs has not been measured
   sketch slope_plan on yz(90) { slope = polygon([[60, 101], [56, 101], [14.2, 127.4], [-12, 127.4], [-40, 136.65], [-40, 145], [60, 145]]) }
   slope = cut(slope_plan, depth: 160)
   crown = chamfer(edges(lid.end, lid.sides), 2)
@@ -20,16 +20,23 @@ part "Valve cover" {
   lugs = extrude(lug_plan, 10)
   sketch column_plan on xy(top) { column = circle(r: 6, center: [48, -64]) }
   column = extrude(column_plan, height - 1)
-  sketch rear_boss_plan on xy(top) { boss = circle(r: 6, center: [0, 50]) }
-  rear_boss = extrude(rear_boss_plan, 5)
+  // why: the recess for the rear screw's head cut into the sloping roof and left a slot above the boss (#238). The boss now rises to the roof on every side of the recess
+  sketch rear_boss_plan on yz(-8) { boss = polygon([[42, top], [55, top], [55, 101.4], [42, 109.6]]) }
+  rear_boss = extrude(rear_boss_plan, 16)
   frame lug_face = place(origin: [0, 0, top + 10], z: [0, 0, 1], x: [1, 0, 0])
   lug_holes = hole(lug_face, at: [[-64.5, -48], [-64.5, 30], [64.5, -3.5], [64.5, 30]], d: 6.6)
   column_hole = cut(along: [[48, -64, top - 1], [48, -64, top + height + 1]], d: 6.6)
   column_seat = cut(along: [[48, -64, top + height - 2.5], [48, -64, top + height + 1]], d: 11)
   rear_hole = cut(along: [[0, 50, top - 1], [0, 50, top + 20]], d: 6.6)
   rear_seat = cut(along: [[0, 50, top + 3], [0, 50, top + 20]], d: 11)
-  frame plug_top = place(origin: [0, 0, top + height], z: [0, 0, 1], x: [1, 0, 0])
-  plug_hole = hole(plug_top, at: [0, 0], d: 24)
+  // why: the hole over the spark plug was open to the cam box (#239). A boss under the roof now holds an O-ring against the plug's tube. The roof's outside stays where it was, because the oil tank is just above it. The boss's lower edge is bevelled to clear the exhaust rocker at full lift
+  let plug_roof = 127.4
+  sketch plug_boss_half on xz { half = polygon([[11.1, plug_roof - 4.2], [12.77, plug_roof - 4.2], [14.4, plug_roof - 2.57], [14.4, plug_roof - 1], [11.1, plug_roof - 1]]) }
+  plug_boss = revolve(plug_boss_half, axis: y)
+  plug_hole = cut(along: [[0, 0, top + 1], [0, 0, top + height + 1]], d: 22.2)
+  sketch plug_groove_plan on xy(plug_roof - 0.9) { groove = circle(d: 24.8) }
+  plug_groove = cut(plug_groove_plan, depth: 2.4)
+  frame plug_ring = place(origin: [0, 0, plug_roof - 3.3], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_1 = place(origin: [-64.5, -48, top + 10], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_2 = place(origin: [-64.5, 30, top + 10], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_3 = place(origin: [64.5, -3.5, top + 10], z: [0, 0, 1], x: [1, 0, 0])
