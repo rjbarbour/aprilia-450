@@ -72,7 +72,7 @@ part "Crankshaft" {
   pin_oil_r = cut(along: [[-10.2, -pin_d / 2 - 1, throw + feed_rise], [-10.2, pin_d / 2 + 1, throw + feed_rise]], d: 4)
   pin_oil_l = cut(along: [[10.2, -pin_d / 2 - 1, throw + feed_rise], [10.2, pin_d / 2 + 1, throw + feed_rise]], d: 4)
 
-  // why: one parallel key sets the position of the pinion and the timing gear, and a Woodruff key that of the flywheel. The original has a 4 x 6.5 key at its pinion and a 3 x 4.8 key at its flywheel (documented). A 4 x 6.5 Woodruff key is 15 mm long and does not fit within the 12 mm pinion, so a 4 x 4 key runs through both gears; the flywheel's is drawn 3 x 5, the standard size. The clamped faces and the taper are meant to carry the torque
+  // why: one parallel key sets the position of the pinion and the timing gear, and a Woodruff key that of the flywheel. The original has a 4 x 6.5 key at its pinion and a 3 x 4.8 key at its flywheel (documented). A 4 x 6.5 Woodruff key is about 16 mm long and does not fit within the 12 mm pinion, so a 4 x 4 key runs through both gears; the flywheel's is drawn 3 x 5, the standard size. The clamped faces and the taper are meant to carry the torque
   // rough: the stress at the ends of the slots is not calculated
   sketch pinion_key_plan on xy(16) { slot_a = rect(21.1, 4.02, center: [-79, 0]) }
   pinion_key_slot = cut(pinion_key_plan, depth: 3.5)
