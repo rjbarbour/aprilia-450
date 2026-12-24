@@ -75,4 +75,4 @@ A dyno curve of the original engine would improve this most. The next best are t
 
 ## What it leaves out
 
-Part throttle curves, cycle-to-cycle variation, the front cylinder's different exhaust path inside the join, heat picked up by the airbox, and any change of ignition with speed. The exhaust ports are solved with the same pressure drop as the inlet, although the real drop is far larger at first. The flow is treated as incompressible, which is less accurate at the narrowest point of the valve opening.
+Part throttle curves, cycle-to-cycle variation, the front cylinder's different exhaust path inside the join, heat picked up by the airbox, and any change of ignition with speed. The ends of the valve guides, which were drawn after these cases were run, are not in the port shapes either. The exhaust ports are solved with the same pressure drop as the inlet, although the real drop is far larger at first. The flow is treated as incompressible, which is less accurate at the narrowest point of the valve opening.
