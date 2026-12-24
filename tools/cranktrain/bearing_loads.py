@@ -285,7 +285,10 @@ def report(spec, g, m, t, rows, lines, kept):
         out.append(f"| {rpm:,} | {a['shake_N']:,} | {b['shake_N']:,} | {a['rock_Nm']} |")
     short = best - m["crank_unbalance"]
     dens = value(spec["limits"]["heavy_metal_density"], "heavy_metal_density") - 1e3 * value(spec["limits"]["steel_density"], "steel_density")
-    out += ["", f"The crank is short by {short:,.0f} g mm. Heavy-metal plugs centred 45 mm from the axis would need {short / 45 / dens:,.1f} cm³ in all, replacing steel, and would add {short / 45:,.0f} g (calculated from a recalled density).", ""]
+    if short > 0.02 * best:
+        out += ["", f"The crank is short by {short:,.0f} g mm. Heavy-metal plugs centred 45 mm from the axis would need {short / 45 / dens:,.1f} cm³ in all, replacing steel, and would add {short / 45:,.0f} g (calculated from a recalled density).", ""]
+    else:
+        out += ["", f"The counterweight, with its balance plugs, is within {abs(short) / best:.1%} of the best value.", ""]
     shown = ("full throttle, untuned", "full throttle, raised inlet", "full throttle, raised inlet, fast early burn", "strongest cycle, raised inlet", "no gas load")
     cols = ("Rod bearing", "Left main", "Right main")
     for engine, build, speeds in (("custom", "as drawn", (3000, 5000, 7600, 9000)), ("custom", "best counterweight", (3000, 5000, 7600, 9000)),

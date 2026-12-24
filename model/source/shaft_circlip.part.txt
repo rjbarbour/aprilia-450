@@ -1,0 +1,12 @@
+partdown 2
+part "External circlip" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#3a3d42"
+  bought
+  designation "External circlip DIN 471, {shaft} x 1"
+  param shaft: length = 10 in 6..40 "Shaft that it fits"
+  // rough: the lugs and their plier holes are not drawn
+  sketch plan on xy { ring = circle(d: shaft + 4) - circle(d: shaft - 0.36) - rect(3, 5, center: [0, shaft / 2 + 1.5]) }
+  ring = extrude(plan, 0.96)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

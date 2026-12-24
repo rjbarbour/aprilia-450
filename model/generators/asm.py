@@ -4,7 +4,9 @@
 import pathlib, re, json, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 CHAIN = json.load(open(paths.GENERATORS / 'chainpath.json'))   # written by chainpath.py
+FITS = json.load(open(paths.GENERATORS / 'fits.json'))   # written by cases.py
 OIL = json.load(open(paths.GENERATORS / 'oil.json'))   # written by cases.py
+COOLER = json.load(open(paths.GENERATORS / 'cooler.json'))   # written by cooler.py
 P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
 
 def read_frames(fname):
@@ -24,11 +26,12 @@ LETS = dict(LL); LETS.update(LR)
 FRAMES = dict(FL)
 for k, v in FRt.items():
     FRAMES[k if k not in FL or FL[k] == v else 'right_' + k] = v
-for k in ('main_shell', 'main_bearing', 'out_bearing'):
+for k in ('main_shell', 'main_bearing', 'out_bearing', 'shell_pin'):
     FRAMES['left_' + k] = FL[k]
 FRAMES['right_lay_bearing'] = 'place(origin: [-101.5, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])'   # in the clutch cover: its face is at -95, bearing 6.5 in
 FRAMES['rotor_seat'] = 'place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'                     # as crank.rotor_seat and left_cover.stator_seat
 for k in ('feed_union', 'return_union', 'guard_screw_a', 'guard_screw_b'): FRAMES[k + '_seat'] = FRAMES.pop(k)   # these names are bodies
+FRAMES['cooler_seat'] = COOLER['seat']; FRAMES['world'] = 'place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])'
 FRAMES['sprag_seat'] = 'place(origin: [79.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'
 
 def _size(part, name):
@@ -67,18 +70,29 @@ def sub(inst, fname, title, note=None, frames=()):
 # ---------------------------------------------------------------- crank train
 c = sub('crank_train', 'crank_train', 'Crank train',
         'spin is crank angle and drives everything else; the crankpin is straight up at 0. Front piston is at top dead centre at 49.9 deg, rear at 332.9 deg',
-        ('crank_axis', 'front_deck', 'rear_deck', 'left_main_shell', 'right_main_shell'))
+        ('crank_axis', 'front_deck', 'rear_deck', 'left_main_shell', 'right_main_shell', 'left_shell_pin', 'right_shell_pin', 'thrust_inner', 'thrust_outer'))
 c.use('crank', 'crank', feed_x=OIL['feed_x'])   # the journal oil hole follows the case feeds: one definition, in cases.py
 c.a('  joint spin = revolute(crank_axis, crank.axis, same_way: true, at: 0 deg)')
-c.use('main_shell_left', 'main_shell', groove_at=OIL['feed_x'] - 47, feed_turn='%s deg' % OIL['shell_turn']); c.fix('main_shell_left_in', 'left_main_shell', 'main_shell_left.base')
-c.use('main_shell_right', 'main_shell', groove_at=47 - OIL['feed_x'], feed_turn='%s deg' % OIL['shell_turn']); c.fix('main_shell_right_in', 'right_main_shell', 'main_shell_right.base')
+for i in (1, 2, 3, 4): c.use('balance_plug_%d' % i, 'balance_plug'); c.fix('balance_plug_%d_in' % i, 'crank.plug_%d' % i, 'balance_plug_%d.base' % i)
+c.use('main_shell_left', 'main_shell', groove_at=OIL['feed_x'] - 47, feed_turn='%s deg' % OIL['shell_turn'], stop_side=1, stop_turn='%s deg' % FITS['stop_turn']); c.fix('main_shell_left_in', 'left_main_shell', 'main_shell_left.base')
+c.use('main_shell_right', 'main_shell', groove_at=47 - OIL['feed_x'], feed_turn='%s deg' % OIL['shell_turn'], stop_side=-1, stop_turn='%s deg' % FITS['stop_turn']); c.fix('main_shell_right_in', 'right_main_shell', 'main_shell_right.base')
 c.use('timing_gear', 'timing_gear'); c.fix('timing_gear_on', 'crank.timing_seat', 'timing_gear.axis')
 c.use('primary_pinion', 'primary_pinion'); c.fix('pinion_on', 'crank.pinion_seat', 'primary_pinion.axis')
+for sd in ('left', 'right'): c.use('shell_pin_' + sd, 'shell_pin'); c.fix('shell_pin_%s_in' % sd, sd + '_shell_pin', 'shell_pin_%s.base' % sd)
+# The crank is held endways by two washers, one each side of the right main bearing. They stand against the case, with the running clearance on the crank's side
+c.use('thrust_washer_inner', 'thrust_washer', inner=44, outer=53, thick=2); c.fix('thrust_washer_inner_in', 'thrust_inner', 'thrust_washer_inner.axis')
+c.use('thrust_washer_outer', 'thrust_washer', inner=36, outer=50, thick=1.4); c.fix('thrust_washer_outer_in', 'thrust_outer', 'thrust_washer_outer.axis')
+c.use('primary_shim', 'thrust_washer', inner=33.4, outer=44, thick=1); c.fix('primary_shim_on', 'crank.pinion_seat', 'primary_shim.axis', off='0, 0, 12')
+c.use('primary_key', 'parallel_key', length=21); c.fix('primary_key_in', 'crank.pinion_key', 'primary_key.base')
+c.use('rotor_key', 'woodruff_key', width=3, height=5, disc=13); c.fix('rotor_key_in', 'crank.rotor_key', 'rotor_key.top')
+c.use('primary_nut', 'primary_nut'); c.fix('primary_nut_on', 'crank.nut_seat', 'primary_nut.axis')
+c.a('  fit primary_nut_thread = threaded(primary_nut, crank, pitch: 1.25)')
 for cy, deck, rod_at, pis_at, same in (('front', 'front_deck', 60.39, 2.2, False), ('rear', 'rear_deck', -33.27, 9.42, True)):
     c.a('')
     c.use(cy + '_rod', 'rod'); c.use(cy + '_cap', 'rod', piece=1)
     c.a('  joint %s_big_end = revolute(crank.pin_%s, %s_rod.big, same_way: true, free: true, at: %s deg)' % (cy, cy, cy, rod_at))
     c.fix(cy + '_cap_on', cy + '_rod.base', cy + '_cap.base')
+    c.use(cy + '_bush', 'small_end_bush', outer=19); c.fix(cy + '_bush_in', cy + '_rod.small', cy + '_bush.axis')
     c.use(cy + '_rod_shell', 'shell', inner=35, outer=38, width=17); c.fix(cy + '_rod_shell_in', cy + '_rod.big', cy + '_rod_shell.base')
     c.use(cy + '_bolt_a', 'rod_bolt'); c.fix(cy + '_bolt_a_in', cy + '_cap.bolt_a', cy + '_bolt_a.head', same=False)
     c.use(cy + '_bolt_b', 'rod_bolt'); c.fix(cy + '_bolt_b_in', cy + '_cap.bolt_b', cy + '_bolt_b.head', same=False)
@@ -103,6 +117,12 @@ t.use('lay_shaft', 'lay_shaft')
 t.a('  joint lay_turn = revolute(lay_axis, lay_shaft.axis, same_way: true, free: true, at: 0 deg)')
 t.use('lay_gear', 'lay_gear'); t.fix('lay_gear_on', 'lay_shaft.axis', 'lay_gear.axis', off='0, 0, -77')
 t.use('lay_sprocket_left', 'lay_sprocket_left'); t.fix('lay_sprocket_left_on', 'lay_shaft.axis', 'lay_sprocket_left.axis')
+t.use('lay_gear_key', 'parallel_key'); t.fix('lay_gear_key_in', 'lay_shaft.gear_key', 'lay_gear_key.base')
+# The lay shaft is held endways by a bronze washer between its gear and the right case, and by a spacer between the left sprocket and the left bearing, 0.1 mm of clearance in all
+t.use('lay_washer', 'bronze_washer'); t.fix('lay_washer_on', 'lay_axis', 'lay_washer.axis', off='0, 0, -66.9')
+t.use('lay_spacer', 'thrust_washer', inner=12.1, outer=16, thick=4.5); t.fix('lay_spacer_on', 'lay_shaft.axis', 'lay_spacer.axis', off='0, 0, 73.5')
+t.use('lay_screw', 'low_head_screw'); t.fix('lay_screw_in', 'lay_sprocket_left.screw_seat', 'lay_screw.seat')
+t.a('  fit lay_screw_thread = threaded(lay_screw, lay_shaft, pitch: 1)')
 t.use('lay_bearing_left', 'bearing', bore=12, outer=21, width=5); t.fix('lay_bearing_left_in', 'lay_bearing', 'lay_bearing_left.base')
 t.use('lay_circlip', 'circlip', bore=21); t.fix('lay_circlip_in', 'lay_circlip_seat', 'lay_circlip.base')
 t.use('lay_bearing_right', 'bearing', bore=15, outer=32, width=9); t.fix('lay_bearing_right_in', 'right_lay_bearing', 'lay_bearing_right.base')
@@ -130,6 +150,9 @@ EX_BASE = camgeom.ex_base()       # the lift pin and the outline that the rocker
 for part in ('camshaft', 'decomp_lift_pin'):
     drawn = float(re.search(r'param ex_base: length = ([\d.]+)', camgeom.read(part)).group(1))
     if drawn != EX_BASE: raise SystemExit('%s.part.txt has %s mm for the exhaust base circle, and the head and rocker leave %s mm: change param ex_base there' % (part, drawn, EX_BASE))
+PAD_AT = camgeom.pad_at()         # the lift pin meets the roller from this direction
+drawn = float(re.search(r'param pad_at: angle = ([\d.]+)', camgeom.read('camshaft')).group(1))
+if drawn != PAD_AT: raise SystemExit('camshaft.part.txt has the roller at %s degrees, and the head and rocker put it at %s: change param pad_at there' % (drawn, PAD_AT))
 INJ = {'front': (20, 1), 'rear': (20, 1)}   # injector boss angle about the bore, and connector side
 def _let(part, name): return re.search(r'let %s = (-?[\d.]+)' % name, open(P + part + '.part.txt').read()).group(1)
 FACE = float(_size('barrel', 'height')) + float(re.search(r'gasket = extrude\(plan, ([\d.]+)\)', open(P + 'head_gasket.part.txt').read()).group(1))     # the head's gasket face above the case deck
@@ -140,6 +163,9 @@ def cylinder(cy):
     s.a('  param held: count = 0 in 0..1 "Decompressor: 1 as when starting, 0 as when running"')
     s.a('  param proud: length = 0.9 in 0.4..1.2 "Decompressor lift pin, height above the exhaust lobe\'s base circle when starting"')     # one figure for the pin and for the outline that the rocker follows
     s.use('barrel', 'barrel', hand=hand); s.fix('barrel_on', 'world', 'barrel.base')
+    s.use('spigot_ring', 'spigot_ring'); s.fix('spigot_ring_in', 'barrel.ring_seat', 'spigot_ring.base')
+    s.use('case_pin', 'dowel_pin'); s.fix('case_pin_in', 'barrel.case_pin', 'case_pin.joint_face')
+    for nm, at in (('a', '44, 40.5'), ('b', '-44, -40.5')): s.use('head_dowel_' + nm, 'ring_dowel', outer=14, inner=10.6); s.fix('head_dowel_%s_in' % nm, 'barrel.top', 'head_dowel_%s.joint_face' % nm, off=at + ', 0.375')
     s.use('gasket', 'head_gasket'); s.fix('gasket_on', 'barrel.top', 'gasket.base')
     s.use('head', 'head', hand=hand); s.fix('head_on', 'barrel.top', 'head.base', off='0, 0, 0.75')
     s.use('oil_ring', 'oil_ring'); s.fix('oil_ring_in', 'barrel.oil_ring_seat', 'oil_ring.base')
@@ -154,6 +180,12 @@ def cylinder(cy):
             seat = FACE + float(_let('head', 'ex_nut_seat' if sy > 0 else 'in_nut_seat'))
             s.use('washer_%d' % i, 'head_washer'); s.fix('washer_%d_on' % i, 'barrel.base', 'washer_%d.seat' % i, off='%s, %s, %g' % (sx, sy, seat))
             s.use('stud_%d' % i, 'stud', nut_at=round(seat + float(_size('head_washer', 'thick')), 3)); s.fix('stud_%d_in' % i, 'barrel.base', 'stud_%d.base' % i, off='%s, %s, 0' % (sx, sy))
+    def small_valve_parts(v, seat, tip, shim, guide, tall):
+        # lengths along the valve, in mm above its face: spring seat, end of the stem, shim thickness, guide's lower end and length
+        s.use(v + '_collets', 'valve_collets', seat=seat); s.fix(v + '_collets_on', v + '_valve.base', v + '_collets.base')
+        s.use(v + '_shim', 'valve_shim', foot=tip, thick=shim); s.fix(v + '_shim_on', v + '_valve.base', v + '_shim.base')
+        s.use(v + '_guide', 'valve_guide', foot=guide, tall=tall); s.fix(v + '_guide_in', 'head.' + v, v + '_guide.base')
+        s.use(v + '_seal', 'stem_seal', top=guide + tall); s.fix(v + '_seal_on', 'head.' + v, v + '_seal.base')
     for v in ('in_a', 'in_b'):
         s.use(v + '_bucket', 'bucket')
         s.a('  joint %s_lift = prismatic(head.%s, %s_bucket.base, same_way: true, free: true, limit: -9..1, at: 0)' % (v, v, v))
@@ -161,19 +193,28 @@ def cylinder(cy):
         s.use(v + '_seat', 'valve_seat'); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
         s.use(v + '_retainer', 'retainer'); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
         s.use(v + '_spring', 'valve_spring'); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
+        small_valve_parts(v, 47, 77.7, 2.7, 28, 28)
     s.use('rocker', 'rocker')
     s.a('  joint rocker_swing = revolute(head.rocker_axis, rocker.pivot, same_way: true, free: true, limit: -14..2 deg, at: %s deg)' % ROCK[cy])
+    s.use('rocker_roller', 'rocker_roller'); s.fix('rocker_roller_on', 'rocker.pad', 'rocker_roller.axis')
+    s.use('roller_pin', 'roller_pin'); s.fix('roller_pin_in', 'rocker.pad', 'roller_pin.axis')
     for v in ('ex_a', 'ex_b'):
         s.use(v + '_seat', 'valve_seat', head_d=25, od=27, bore=21); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
-        s.use(v + '_valve', 'valve', head_d=25, length=77.8)
+        s.use(v + '_valve', 'valve', head_d=25, length=75.7)
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
-        s.use(v + '_spring', 'valve_spring', seat=45, wire=3, coil_d=17, coils=3.75, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
-    s.use('cam', 'camshaft', hand=hand, held='held', proud='proud', ex_base=EX_BASE)
+        s.use(v + '_spring', 'valve_spring', seat=45, wire=3.2, coil_d=17, coils=4, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
+        small_valve_parts(v, 45, 75.7, 2.1, 22, 30)
+    s.use('cam', 'camshaft', hand=hand, held='held', proud='proud', ex_base=EX_BASE, pad_at='%g deg' % PAD_AT)
     s.a('  joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: %s deg)' % cam_at)
     for v in ('in_a', 'in_b'): s.a('  close %s_ride = rides(%s_bucket.axle, cam.rim_%s, radius: 3000)' % (v, v, v))
-    s.a('  close rocker_ride = rides(rocker.pad, cam.rim_ex, radius: 6)')
+    s.a('  close rocker_ride = rides(rocker.pad, cam.rim_ex, radius: 7)')
     s.use('cam_sprocket', 'cam_sprocket'); s.fix('cam_sprocket_on', 'cam.sprocket_seat', 'cam_sprocket.axis')
+    s.use('cam_screw', 'low_head_screw', d=10, length=20, head_d=16, head_h=5.8); s.fix('cam_screw_in', 'cam_sprocket.screw_seat', 'cam_screw.seat')
+    s.a('  fit cam_screw_thread = threaded(cam_screw, cam, pitch: 1)')
+    s.use('cam_pin', 'dowel_pin', d=3, length=5); s.fix('cam_pin_in', 'cam.timing_pin', 'cam_pin.joint_face')
+    # Washers each side of the rocker take up the 1.5 mm by which it could slide along its pins
+    for nm, at in (('a', 21.55), ('b', -22.95)): s.use('rocker_washer_' + nm, 'thrust_washer', inner=12.1, outer=18, thick=1.4); s.fix('rocker_washer_%s_on' % nm, 'head.rocker_axis', 'rocker_washer_%s.axis' % nm, off='0, 0, %s' % at)
     for nm, at in (('blade_pivot', 'blade_pivot'), ('guide_screw_a', 'guide_screw_a'), ('guide_screw_b', 'guide_screw_b')):
         s.use(nm, 'chain_screw'); s.fix(nm + '_in', 'barrel.' + at, nm + '.seat')
     s.use('tensioner', 'chain_tensioner'); s.fix('tensioner_on', 'head.tensioner_seat', 'tensioner.seat')
@@ -196,11 +237,19 @@ def cylinder(cy):
         for end in ('front', 'rear'):
             s.use('cap_screw_%s_%s' % (nm, end), 'cam_cap_screw'); s.fix('cap_screw_%s_%s_in' % (nm, end), 'cam_cap_%s.screw_%s' % (nm, end), 'cap_screw_%s_%s.seat' % (nm, end))
     s.use('cover', 'valve_cover'); s.fix('cover_on', 'head.base', 'cover.base')
+    for i, length in enumerate((20, 20, 20, 20, 50), 1): s.use('cover_screw_%d' % i, 'cover_screw', length=length)
+    s.use('cover_screw_6', 'low_head_screw')     # M6 x 16, under the low roof
+    for i in range(1, 7): s.fix('cover_screw_%d_in' % i, 'cover.screw_%d' % i, 'cover_screw_%d.seat' % i); s.a('  fit cover_screw_%d_thread = threaded(cover_screw_%d, head, pitch: 1)' % (i, i))
     s.use('plug', 'spark_plug'); s.fix('plug_in', 'head.plug', 'plug.base')
     turn, side = INJ[cy]
     s.use('throttle', 'throttle_body', injector_turn='%s deg' % turn, plug_side=side); s.fix('throttle_on', 'head.inlet_face', 'throttle.base')
-    # the sleeve between head and throttle body takes its two bores from those parts, so each size is written in one place
-    s.use('inlet_sleeve', 'inlet_sleeve', head_bore=_size('head', 'inlet_d'), throttle_bore=_size('throttle_body', 'bore')); s.fix('inlet_sleeve_on', 'head.inlet_face', 'inlet_sleeve.base')
+    # the spacer between head and throttle body takes its two bores from those parts, so each size is written in one place
+    s.use('inlet_spacer', 'inlet_spacer', head_bore=_size('head', 'inlet_d'), throttle_bore=_size('throttle_body', 'bore')); s.fix('inlet_spacer_on', 'head.inlet_face', 'inlet_spacer.base')
+    s.use('inlet_o_ring_head', 'inlet_o_ring'); s.fix('inlet_o_ring_head_in', 'inlet_spacer.base', 'inlet_o_ring_head.base')
+    s.use('inlet_o_ring_throttle', 'inlet_o_ring'); s.fix('inlet_o_ring_throttle_in', 'inlet_spacer.throttle_face', 'inlet_o_ring_throttle.base')
+    for nm in ('a', 'b'):
+        s.use('inlet_screw_' + nm, 'inlet_screw'); s.fix('inlet_screw_%s_in' % nm, 'throttle.screw_' + nm, 'inlet_screw_%s.seat' % nm)
+        s.a('  fit inlet_screw_%s_thread = threaded(inlet_screw_%s, head, pitch: 1)' % (nm, nm))
     s.use('injector', 'injector'); s.fix('injector_in', 'throttle.injector_seat', 'injector.seat')
     s.use('fuel_cap', 'fuel_cap'); s.fix('fuel_cap_on', 'throttle.injector_seat', 'fuel_cap.seat')
     s.use('fuel_cap_screw', 'fuel_cap_screw'); s.fix('fuel_cap_screw_in', 'fuel_cap.screw_seat', 'fuel_cap_screw.seat')
@@ -225,33 +274,45 @@ g.a('  joint output_turn = revolute(out_axis, output_shaft.axis, same_way: true,
 for n, (tt, m, ph, x, r) in enumerate(((31, 2.616, 0.526, 30, 0.1520737), (25, 2.9602, 11.628, 16, 0.2042857), (23, 2.9602, 12.639, 2, 0.2562112), (24, 2.616, 8.18, -12, 0.3110119), (22, 2.616, 8.924, -26, 0.375)), 1):
     g.use('output_gear_%d' % n, 'output_gear', teeth=tt, pitch_size=m, phase=ph)
     g.a('  joint output_gear_%d_turn = revolute(out_axis, output_gear_%d.axis, same_way: true, follows: main_turn, ratio: %.7f, at: 0 deg, offset_a: place(origin: [0, 0, %s], z: [0, 0, 1]))' % (n, n, r / R_MAIN, x))
+g.use('output_collar', 'output_collar'); g.fix('output_collar_on', 'output_shaft.axis', 'output_collar.axis')
 g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.axis', 'output_sprocket.axis')
-for n in ('clutch_basket', 'clutch_hub', 'clutch_pack', 'pressure_plate'):
+for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
     g.use(n, n); g.fix(n + '_on', 'mainshaft.axis', n + '.axis')
+g.use('pressure_plate', 'pressure_plate')
+g.a('  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: 7.3 deg where it meets new plates, -17.6 deg released')
+g.a('  joint clutch_lift = prismatic(mainshaft.axis, pressure_plate.axis, same_way: true, limit: -1..1.6, at: 0)')
+g.use('lifter_plate', 'lifter_plate'); g.fix('lifter_plate_on', 'pressure_plate.axis', 'lifter_plate.axis')
+for i in range(1, 7):
+    g.use('clutch_spring_%d' % i, 'clutch_spring'); g.fix('clutch_spring_%d_on' % i, 'clutch_hub.spring_%d' % i, 'clutch_spring_%d.base' % i)
+    g.use('clutch_screw_%d' % i, 'countersunk_screw'); g.fix('clutch_screw_%d_in' % i, 'lifter_plate.screw_%d' % i, 'clutch_screw_%d.seat' % i)
+    g.a('  fit clutch_screw_%d_thread = threaded(clutch_screw_%d, pressure_plate, pitch: 1)' % (i, i))
+g.use('release_bearing', 'release_bearing'); g.fix('release_bearing_in', 'lifter_plate.bearing_seat', 'release_bearing.base')
+g.use('release_piece', 'release_piece')
+g.a('  joint release_piece_turn = revolute(release_bearing.outer, release_piece.base, same_way: true, follows: main_turn, ratio: 1, at: 0 deg)')
 g.use('main_bearing_left', 'bearing', bore=17, outer=40, width=12); g.fix('main_bearing_left_in', 'left_main_bearing', 'main_bearing_left.base')
 g.use('main_bearing_right', 'bearing', bore=25, outer=52, width=15); g.fix('main_bearing_right_in', 'right_main_bearing', 'main_bearing_right.base')
-g.use('out_bearing_left', 'bearing', bore=25, outer=52, width=15); g.fix('out_bearing_left_in', 'left_out_bearing', 'out_bearing_left.base')
-g.use('out_bearing_right', 'bearing', bore=17, outer=40, width=12); g.fix('out_bearing_right_in', 'right_out_bearing', 'out_bearing_right.base')
+g.use('out_bearing_left', 'roller_bearing'); g.fix('out_bearing_left_in', 'left_out_bearing', 'out_bearing_left.base')
+g.use('out_bearing_right', 'bearing', bore=17, outer=47, width=14); g.fix('out_bearing_right_in', 'right_out_bearing', 'out_bearing_right.base')
 g.use('bearing_plate', 'bearing_plate'); g.fix('bearing_plate_on', 'plate_seat', 'bearing_plate.seat')
 for i in (1, 2, 3):
     g.use('plate_screw_%d' % i, 'plate_screw'); g.fix('plate_screw_%d_in' % i, 'plate_tap_%d' % i, 'plate_screw_%d.seat' % i)
-g.use('out_seal', 'oil_seal'); g.fix('out_seal_in', 'out_seal_seat', 'out_seal.base')
+g.use('out_seal', 'oil_seal', inner=32, outer=40, width=5); g.fix('out_seal_in', 'out_seal_seat', 'out_seal.base')
 g.use('input_seal', 'oil_seal'); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
 g.use('shifter_seal', 'oil_seal', inner=15, outer=21, width=3); g.fix('shifter_seal_in', 'shifter_seal_seat', 'shifter_seal.base')
 g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.base')
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
-        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'pressure_plug_seat', 'main_plug_seat', 'relief_seat', 'crank_breather_seat', 'reed_seat'))
+        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'crank_breather_seat', 'reed_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'world'))
 o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.axis')
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
 o.use('filter_element', 'filter_element'); o.fix('filter_element_in', 'filter_seat', 'filter_element.base')
+o.use('filter_bypass', 'filter_bypass'); o.fix('filter_bypass_in', 'filter_element.outer_end', 'filter_bypass.seat')
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
 o.use('feed_union', 'oil_spigot', reach=26, thread=18, bore=12); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
 o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
-o.use('pressure_plug', 'oil_plug_flush', d=10); o.fix('pressure_plug_in', 'pressure_plug_seat', 'pressure_plug.seat')
-o.use('main_feed_plug', 'oil_plug_flush'); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')
+o.use('main_feed_plug', 'oil_plug_flush', d=6); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')
 o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', 'relief_valve.seat')
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
 o.a('  // The crank chamber breathes through its own valve into the hollow between the cylinders, and out of the roof of that hollow')
@@ -260,11 +321,42 @@ o.use('reed_valve', 'reed_valve', port=OIL['reed_port'], screw_at=OIL['reed_scre
 o.use('reed_screw_a', 'reed_screw'); o.fix('reed_screw_a_in', 'reed_valve.screw_a', 'reed_screw_a.seat')
 o.use('reed_screw_b', 'reed_screw'); o.fix('reed_screw_b_in', 'reed_valve.screw_b', 'reed_screw_b.seat')
 
+o.a('  // Oil cooler: out from the pump after the relief valve, back into the filter tower ahead of the element. The thermostat valve closes the short way between the two')
+o.use('thermostat', 'oil_thermostat'); o.fix('thermostat_in', 'thermostat_seat', 'thermostat.seat')
+o.use('cooler_feed_union', 'oil_elbow_45'); o.fix('cooler_feed_union_in', 'cooler_feed_seat', 'cooler_feed_union.seat')
+o.use('cooler_return_union', 'oil_spigot', reach=16, bore=7); o.fix('cooler_return_union_in', 'cooler_return_seat', 'cooler_return_union.base')
+o.use('cooler_bracket', 'cooler_bracket'); o.fix('cooler_bracket_on', 'world', 'cooler_bracket.world')
+o.use('cooler', 'oil_cooler'); o.fix('cooler_on', 'cooler_seat', 'cooler.base')
+o.use('cooler_guard', 'cooler_guard'); o.fix('cooler_guard_on', 'cooler_seat', 'cooler_guard.base')
+for i in (1, 2, 3, 4):
+    o.use('cooler_screw_%d' % i, 'cooler_screw'); o.fix('cooler_screw_%d_in' % i, 'cooler_bracket.seat_%d' % i, 'cooler_screw_%d.seat' % i)
+    o.use('cooler_mount_%d' % i, 'rubber_mount'); o.fix('cooler_mount_%d_on' % i, 'cooler.ear_%d' % i, 'cooler_mount_%d.base' % i)
+    o.use('cooler_back_nut_%d' % i, 'flange_nut_m6'); o.fix('cooler_back_nut_%d_on' % i, 'cooler_mount_%d.stud' % i, 'cooler_back_nut_%d.seat' % i)
+    o.use('cooler_front_nut_%d' % i, 'flange_nut_m6'); o.fix('cooler_front_nut_%d_on' % i, 'cooler_guard.nut_%d' % i, 'cooler_front_nut_%d.seat' % i)
+o.use('cooler_shield', 'cooler_shield'); o.fix('cooler_shield_on', 'cooler_seat', 'cooler_shield.base')
+o.use('cooler_elbow_in', 'cooler_elbow'); o.fix('cooler_elbow_in_on', 'cooler.left_port', 'cooler_elbow_in.seat')
+o.use('cooler_elbow_out', 'cooler_elbow'); o.fix('cooler_elbow_out_on', 'cooler.right_port', 'cooler_elbow_out.seat')
+o.use('cooler_hose_in', 'cooler_hose_in'); o.fix('cooler_hose_in_on', 'world', 'cooler_hose_in.world')
+o.use('cooler_hose_out', 'cooler_hose_out'); o.fix('cooler_hose_out_on', 'world', 'cooler_hose_out.world')
+
 # ---------------------------------------------------------------- cooling
+PUMP_SCREWS = ((0.00, 25), (-23.78, 7.73), (-14.69, -20.23), (7.73, -23.78), (23.78, -7.73))          # behind and above the pump's axis; uneven, to clear a cover screw and the two outlets
 w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis',))
 w.use('water_pump', 'water_pump'); w.fix('water_pump_on', 'pump_axis', 'water_pump.axis')
 w.use('water_pump_shaft', 'water_pump_shaft')
 w.a('  joint pump_turn = revolute(pump_axis, water_pump_shaft.axis, same_way: true, free: true, at: 0 deg)')
+w.use('water_pump_gear', 'water_pump_gear'); w.fix('water_pump_gear_on', 'water_pump_shaft.axis', 'water_pump_gear.axis')
+w.use('water_pump_front', 'water_pump_front'); w.fix('water_pump_front_on', 'water_pump.axis', 'water_pump_front.axis')
+w.use('water_pump_impeller', 'water_pump_impeller'); w.fix('water_pump_impeller_on', 'water_pump_shaft.axis', 'water_pump_impeller.axis')
+w.a('  // why: two 61900 ball bearings in the pump body carry the shaft, so the gear no longer hangs on a bushless hole in the cover')
+for k, x in (('a', 98.5), ('b', 108.5)): w.use('water_pump_bearing_' + k, 'bearing', bore=10, outer=22, width=6); w.fix('water_pump_bearing_%s_in' % k, 'water_pump.axis', 'water_pump_bearing_%s.base' % k, off='0, 0, %g' % x)
+w.use('water_pump_spacer', 'water_pump_spacer'); w.fix('water_pump_spacer_in', 'water_pump.axis', 'water_pump_spacer.axis')
+w.use('water_pump_bore_clip', 'circlip', bore=22); w.fix('water_pump_bore_clip_in', 'water_pump.axis', 'water_pump_bore_clip.base', off='0, 0, 94.47')
+w.use('water_pump_shaft_clip', 'shaft_circlip'); w.fix('water_pump_shaft_clip_in', 'water_pump_shaft.axis', 'water_pump_shaft_clip.base', off='0, 0, 111.57')
+w.a('  // why: one seal for the oil and one for the coolant, with an open drain between them')
+w.use('water_pump_oil_seal', 'oil_seal', inner=10, outer=17, width=3); w.fix('water_pump_oil_seal_in', 'water_pump.axis', 'water_pump_oil_seal.base', off='0, 0, 113')
+w.use('water_pump_seal', 'water_pump_seal'); w.fix('water_pump_seal_in', 'water_pump.axis', 'water_pump_seal.axis')
+for i, at in enumerate(PUMP_SCREWS, 1): w.use('water_pump_screw_%d' % i, 'water_pump_screw'); w.fix('water_pump_screw_%d_in' % i, 'water_pump.axis', 'water_pump_screw_%d.seat' % i, off='%g, %g, 139' % at)
 
 # ---------------------------------------------------------------- starting and charging
 e = sub('starting', 'starting_charging', 'Starting and charging',
@@ -273,6 +365,8 @@ e = sub('starting', 'starting_charging', 'Starting and charging',
 e.use('rotor', 'rotor')
 e.a('  joint rotor_turn = revolute(rotor_seat, rotor.axis, same_way: true, free: true, at: 0 deg)')
 e.use('stator', 'stator'); e.fix('stator_on', 'rotor_seat', 'stator.axis')
+for i in range(3):
+    e.use('stator_screw_%d' % (i + 1), 'stator_screw'); e.fix('stator_screw_%d_in' % (i + 1), 'stator.seat_face', 'stator_screw_%d.seat' % (i + 1), off='27 * cos(%d deg), 27 * sin(%d deg), 0' % (120 * i, 120 * i))
 e.use('sprag_gear', 'sprag_gear'); e.fix('sprag_gear_on', 'sprag_seat', 'sprag_gear.axis')
 e.use('sprag_cage', 'sprag_cage'); e.fix('sprag_cage_in', 'rotor.axis', 'sprag_cage.axis', off='0, 0, -10.2')
 e.use('sprag_ring', 'sprag_ring'); e.fix('sprag_ring_on', 'rotor.axis', 'sprag_ring.axis', off='0, 0, -11')
@@ -283,17 +377,31 @@ e.use('starter_needles', 'needle_cage'); e.fix('starter_needles_in', 'sprag_seat
 e.use('thrust_inner', 'thrust_washer'); e.fix('thrust_inner_on', 'sprag_seat', 'thrust_inner.axis', off='0, 0, -1')
 e.use('thrust_outer', 'thrust_washer'); e.fix('thrust_outer_on', 'sprag_seat', 'thrust_outer.axis', off='0, 0, 14.5')
 e.use('rotor_nut', 'rotor_nut'); e.fix('rotor_nut_on', 'rotor.nut_seat', 'rotor_nut.axis')
-for nm, run, press, tail in (('a', 16, 19, 1.2), ('b', 5.5, 6, 20)):
+for nm, run, press, tail in (('a', 16, 19, 1.2), ('b', 5.5, 5, 20)):
     e.use('idler_pin_' + nm, 'idler_pin', run=run, press=press, tail=tail); e.fix('idler_pin_%s_in' % nm, 'idler_' + nm, 'idler_pin_%s.axis' % nm)
     e.use('idler_clip_' + nm, 'idler_clip'); e.fix('idler_clip_%s_on' % nm, 'idler_pin_%s.clip' % nm, 'idler_clip_%s.axis' % nm)
 e.use('starter_idler_a', 'starter_idler_a'); e.fix('idler_a_on', 'idler_a', 'starter_idler_a.axis')
 e.use('starter_idler_b', 'starter_idler_b'); e.fix('idler_b_on', 'idler_b', 'starter_idler_b.axis')
 e.use('starter', 'starter'); e.fix('starter_on', 'starter_seat', 'starter.axis')
+e.use('starter_o_ring', 'starter_o_ring'); e.fix('starter_o_ring_in', 'starter.o_ring_seat', 'starter_o_ring.base')
+for s in 'ab': e.use('starter_screw_' + s, 'cover_screw', length=16); e.fix('starter_screw_%s_in' % s, 'starter.screw_' + s, 'starter_screw_%s.seat' % s)
 
 # ---------------------------------------------------------------- covers and guards
 k = sub('covers', 'covers_guards', 'Covers and guards', None, ('guard_screw_a_seat', 'guard_screw_b_seat', 'top_mount'))
 k.use('right_cover', 'right_cover'); k.fix('right_cover_on', 'world', 'right_cover.joint_face')
+k.use('release_shaft', 'release_shaft')
+k.a('  joint release_turn = revolute(right_cover.release_axis, release_shaft.axis, same_way: true, limit: -40 deg..30 deg, at: 7.3 deg)')
+k.use('release_bearing_foot', 'bearing', bore=8, outer=12, width=10); k.fix('release_bearing_foot_in', 'right_cover.release_foot_seat', 'release_bearing_foot.base')
+k.use('release_bush', 'bearing', bore=12, outer=14, width=10); k.fix('release_bush_in', 'right_cover.release_bush_seat', 'release_bush.base')
+k.use('release_bearing_top', 'bearing', bore=12, outer=16, width=10); k.fix('release_bearing_top_in', 'right_cover.release_top_seat', 'release_bearing_top.base')
+k.use('release_seal', 'oil_seal', inner=12, outer=19, width=5); k.fix('release_seal_in', 'right_cover.release_seal_seat', 'release_seal.base')
 k.use('left_cover', 'left_cover'); k.fix('left_cover_on', 'world', 'left_cover.joint_face')
+COVERS = json.load(open(paths.GENERATORS / 'cover_screws.json'))     # how many screws and ring dowels each side cover has, written by cases.py
+for side, length in (('right', 30), ('left', 25)):
+    for i in range(1, COVERS[side]['screws'] + 1):
+        k.use('%s_screw_%d' % (side, i), 'cover_screw', length=length); k.fix('%s_screw_%d_in' % (side, i), '%s_cover.screw_%d' % (side, i), '%s_screw_%d.seat' % (side, i))
+    for i in range(1, COVERS[side]['dowels'] + 1):
+        k.use('%s_dowel_%d' % (side, i), 'ring_dowel', outer=9, inner=7, length=10); k.fix('%s_dowel_%d_in' % (side, i), '%s_cover.dowel_%d' % (side, i), '%s_dowel_%d.joint_face' % (side, i))
 k.use('sprocket_guard', 'sprocket_guard'); k.fix('guard_on', 'world', 'sprocket_guard.joint_face')
 k.use('guard_screw_a', 'guard_screw'); k.fix('guard_screw_a_in', 'guard_screw_a_seat', 'guard_screw_a.seat')
 k.use('guard_screw_b', 'guard_screw'); k.fix('guard_screw_b_in', 'guard_screw_b_seat', 'guard_screw_b.seat')
@@ -306,10 +414,11 @@ M.use('case_left', 'case_left'); M.use('case_right', 'case_right')
 M.fix('case_joint', 'case_left.world_fix', 'case_right.joint_face')
 # Joint screws: positions and sizes come from cases.py. Length is chosen so that about two diameters of thread are in the right half
 SCREWS = json.load(open(paths.GENERATORS / 'screws.json'))
-M.a('  // Joint screws, from the left: seven M7 and nine M6')
+M.a('  // Joint screws, from the left: seven M7 and ten M6')
 for i, (y, z, d, seat) in enumerate(SCREWS, 1):
-    length = {65: 80, 60: 75, 54.6: 70}[seat]
+    length = {65: 80, 60: 75, 54.6: 70}[seat] + (5 if i in FITS['dowelled'] else 0)
     M.use('case_screw_%d' % i, 'case_screw_m%d' % d, length=length); M.fix('case_screw_%d_in' % i, 'case_left.joint_screw_%d' % i, 'case_screw_%d.seat' % i)
+for i in FITS['dowelled']: M.use('case_dowel_%d' % i, 'ring_dowel'); M.fix('case_dowel_%d_in' % i, 'case_left.case_dowel_%d' % i, 'case_dowel_%d.joint_face' % i)
 def use_sub(inst, on='case_left.world_fix', to=None):
     M.a('  use %s = assembly("%s.asm")' % (inst, SUBS[inst].fname))
     M.fix(inst + '_in', on, to or inst + '.world')
@@ -337,15 +446,24 @@ for cy, r, l in (('front', (1, 2), (3, 4)), ('rear', (3, 4), (1, 2))):
     for i in l: M.a('  fit %s_stud_%d_thread = threaded(%s.stud_%d, case_left, pitch: 1.25)' % (cy, i, cy, i))
 M.a('  fit feed_union_thread = threaded(lube.feed_union, case_right, pitch: 1.5)')
 M.a('  fit return_union_thread = threaded(lube.return_union, case_right, pitch: 1.5)')
-M.a('  fit pressure_plug_thread = threaded(lube.pressure_plug, case_right, pitch: 1)')
+M.a('  fit cooler_feed_union_thread = threaded(lube.cooler_feed_union, case_right, pitch: 1.5)')
+M.a('  fit cooler_return_union_thread = threaded(lube.cooler_return_union, case_left, pitch: 1.5)')
+for k in ('in', 'out'): M.a('  fit cooler_elbow_%s_thread = threaded(lube.cooler_elbow_%s, lube.cooler, pitch: 1.5)' % (k, k))
+M.a('  fit thermostat_thread = threaded(lube.thermostat, case_left, pitch: 1.5)')
+for i in (1, 2, 3, 4): M.a('  fit cooler_screw_%d_thread = threaded(lube.cooler_screw_%d, case_right, pitch: 1)' % (i, i))
 M.a('  fit main_feed_plug_thread = threaded(lube.main_feed_plug, case_right, pitch: 1)')
 M.a('  fit relief_valve_thread = threaded(lube.relief_valve, case_right, pitch: 1)')
 M.a('  fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)')
 M.a('  fit crank_breather_union_thread = threaded(lube.crank_breather_union, case_right, pitch: 1.5)')
 for k in 'ab': M.a('  fit reed_screw_%s_thread = threaded(lube.reed_screw_%s, case_right, pitch: 0.7)' % (k, k))
+for i in range(1, len(PUMP_SCREWS) + 1): M.a('  fit water_pump_screw_%d_thread = threaded(cooling.water_pump_screw_%d, covers.left_cover, pitch: 0.8)' % (i, i))
 M.a('  fit filter_cap_thread = threaded(lube.oil_filter, case_left, pitch: 1.5)')
 for i in range(1, len(SCREWS) + 1): M.a('  fit case_screw_%d_thread = threaded(case_screw_%d, case_right, pitch: 1)' % (i, i))
+for i in (1, 2, 3): M.a('  fit stator_screw_%d_thread = threaded(starting.stator_screw_%d, covers.left_cover, pitch: 0.8)' % (i, i))
 for i in (1, 2, 3): M.a('  fit plate_screw_%d_thread = threaded(gearbox.plate_screw_%d, case_left, pitch: 0.8)' % (i, i))
+for s in 'ab': M.a('  fit starter_screw_%s_thread = threaded(starting.starter_screw_%s, case_left, pitch: 1)' % (s, s))
+for side in ('left', 'right'):
+    for i in range(1, COVERS[side]['screws'] + 1): M.a('  fit %s_cover_screw_%d_thread = threaded(covers.%s_screw_%d, case_%s, pitch: 1)' % (side, i, side, i, side))
 M.a('  fit guard_screw_a_thread = threaded(covers.guard_screw_a, case_left, pitch: 1)')
 M.a('  fit guard_screw_b_thread = threaded(covers.guard_screw_b, case_left, pitch: 1)')
 M.a('  pose front_top = [crank_train.spin: 49.9 deg]')

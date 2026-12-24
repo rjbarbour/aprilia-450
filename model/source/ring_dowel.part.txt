@@ -1,0 +1,14 @@
+partdown 2
+part "Ring dowel" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#b08a3c"
+  bought
+  designation "Hollow dowel {outer} x {inner} x {length}"
+  param outer: length = 10 in 8..18 "Outside diameter"
+  param inner: length = 7 in 5..14 "Bore"
+  param length: length = 12 in 8..20 "Length"
+  // Half its length stands each side of the joint, which is at the origin
+  sketch plan on xy(-length / 2) { r = circle(d: outer) - circle(d: inner) }
+  dowel = extrude(plan, length)
+  frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

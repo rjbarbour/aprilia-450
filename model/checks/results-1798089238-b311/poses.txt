@@ -1,0 +1,30 @@
+== 0
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 20
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 49.9
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 90
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 130
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 170
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 210
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 250
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 290
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.
+== 332.9
+423 bodies, 39.919 kg
+No overlaps were found in a quick look at the meshes.

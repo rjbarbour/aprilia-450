@@ -1,0 +1,13 @@
+partdown 2
+part "Balance plug, crank" {
+  material "Tungsten alloy, 90% W" (density: 0.017 g/mm3)
+  color "#5d636b"
+  bought
+  designation "Tungsten heavy alloy bar, class 1 of ASTM B777, {d} x {long}, ground to fit"
+  // why: heavier than the steel it replaces, so the counterweight reaches its best value inside the same crank chamber
+  param d: length = 18.2 in 12..19 "Diameter"
+  param long: length = 13.9 in 10..16 "Length, the thickness of the web"
+  sketch plan on xy { bar = circle(d: d) }
+  plug = extrude(plan, long)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

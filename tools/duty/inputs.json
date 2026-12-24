@@ -47,6 +47,7 @@
     "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},
     "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
     "static_rating": {"value": 7.8, "unit": "kN, the 25 x 52 x 15 bearings: input shaft clutch side and output shaft sprocket side", "status": "documented: SKF 6205 (uk.rs-online.com, 1440840); that Aprilia's bearings match is inferred"},
+    "custom_output": {"value": {"dynamic": 32.5, "static": 27, "exponent": 3.3333}, "unit": "kN, and the exponent of the life sum: the roller bearing beside the sprocket in the custom engine, 25 x 52 x 15", "status": "ratings documented: SKF NUP 205 ECP (uk.rs-online.com, 2101450); chosen on issue #116; exponent recalled: 10/3, the usual figure in ISO 281 for roller bearings"},
     "life_slope": {"value": 1.1111, "unit": "Weibull slope for the life of a set of ball bearings", "status": "recalled: 10/9, the usual figure in ISO 281's life theory"},
     "shock": {"value": 1.5, "unit": "ratio on every load", "status": "assumed: firing pulses, chain snatch and landings"}
   }

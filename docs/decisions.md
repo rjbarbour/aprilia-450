@@ -56,7 +56,7 @@ Drafting choices made by Claude within the current pass, for issues #73 to #77. 
 - **Compression 12:1** (chosen), with a new piston up to 15% heavier than the original (chosen limit) and a second compression ring only if the crown height allows it. Reversal: sound original pistons, which would stay in for a first build. D-18 proposes a limit on this.
 - **Original valve springs kept for a first build**, if they measure within limits. Softer springs, at 72% of the original force (calculated, on an inferred original margin), wait for a measured original. Reversal: springs out of limits.
 - **Final drive 15/44** (chosen), about 7,000 rpm at 70 mph (calculated, tyre assumed), in place of 15/48 (documented). A 16-tooth front sprocket is set aside: it is standard on the SXV 550, where one owner reports no clearance to the swingarm (reported, https://www.apriliaforum.com/forums/archive/index.php/t-118816.html). Reversal: slow running in first gear unacceptable, or 70 mph still too busy; 15/45 or 15/42 is then the next step.
-- **Flywheel weight no more than 250 g at 55 mm radius** (chosen), and only after the crank taper is measured. With the taper as assumed, the peak torque through it is already near what it can pass (calculated). Idle of 1,400 rpm is dropped: it would need about 1.3 kg (calculated). Reversal: a measured taper with margin.
+- **Flywheel weight no more than 250 g at 55 mm radius** (chosen), and only after the crank taper is measured. With the taper as assumed, the peak torque through it is already near what it can pass (calculated). Idle of 1,400 rpm is dropped: it would need about 1.3 kg (calculated). Reversal: a measured taper with margin. D-30 proposes no weight for the first build.
 - **Engine oil 2.1 litres** at a change (chosen), against 1.25 (documented). Interval to start from: 25 hours, about 1,000 km at an assumed 40 km/h (calculated: 15 hours from the unrestricted version's chart, scaled by oil volume, and not halved for off-road use). That 15 hours is the repeat change is inferred, on evidence read after the owner accepted this draft: the chart's other heading, "every 3 hours", repeats the run-in list, and Aprilia's course gives nothing shorter than 15 hours (reference data section 8). The 5-hour interval that a literal reading would give is dropped. Halved for off-road use, as the handbook asks, the same sum gives about 12 hours (calculated), so take an oil sample by then, before running to 25. Oil analysis would have to support each longer step: 2,500 km, then about 5,000 km for road use (calculated: the restricted version's 3,000 km scaled the same way, and half of it off road). The 6,500 km that a literal reading of D-10 gives is not supported. Reversal: analysis results, or evidence that the 3-hour heading is meant literally after all.
 
 D-10 withdrew a 3,000 km road interval because it had no source. The SXV handbook of 2008 now gives it, for the restricted road version, with half that off road (documented, reference data section 8). The owner's 7 to 15 hours is close to the 15 hours of the unrestricted version's chart.
@@ -122,7 +122,7 @@ Two draft choices made by Claude, not by the owner, for issues #98 and #11. They
 - **Gentler inlet lobe**: same lift, base circle, open period and ramps. The deceleration builds over half of each side, so it is lower where the lift is lower and the spring weaker. No spring tried met every target with the lobe it replaces; one does with this lobe, at about 25% less force at full lift. The least radius of curvature is 5.23 mm (was 3.19). The area under the lift curve is about 1% smaller. Reversal: a cam grinder's advice, or valve gear measured to be much lighter or heavier than the 82 g used here. To reverse, set `hold_share` to 0.04, `fall_share` to 0.16 and leave out `nose_build_share` in `tools/cam/inputs.json`.
 - **Draft springs**: inlet 3.3 mm wire, 18.5 mm mean diameter and 3.5 working coils; exhaust 3.0, 17.0 and 3.75. Seat and full-lift forces are 70 and 464 N, and 120 and 404 N. The targets are 1.3 times the force needed at 9,000 rpm, a fatigue factor of 1.2, and a natural frequency 13 times the camshaft's (all assumed or recalled). Reversal: a spring maker's advice, or a different rev limit.
 
-The exhaust lobe stays overloaded: 1,096 MPa on its 6 mm width against 600 to 750 MPa from a teaching source (documented). A 14 mm roller drawn on a copy of the model fits and gives the same lift, but its contact stress is also about 1,100 MPa. It is not adopted, because no published limit for a rolling steel cam contact has been found ([#11](https://github.com/rjbarbour/aprilia-450/issues/11#issuecomment-8014333448)). No mount, output shaft or port face moves. Sums: [`tools/cylinder/lobe-centres.md`](../tools/cylinder/lobe-centres.md) and [`tools/valvetrain/results.md`](../tools/valvetrain/results.md); the comparison with the replaced lobe is in `model/checks/results-1798072148-e299/valve_springs_before.md`. Saved in model version `1798072148-e299`.
+The exhaust lobe stays overloaded: 1,096 MPa on its 6 mm width against 600 to 750 MPa from a teaching source (documented). A 14 mm roller drawn on a copy of the model fits and gives the same lift, but its contact stress is also about 1,100 MPa. It is not adopted, because no published limit for a rolling steel cam contact has been found ([#11](https://github.com/rjbarbour/aprilia-450/issues/11#issuecomment-8014333448)). D-41 later adopted a roller. No mount, output shaft or port face moves. Sums: [`tools/cylinder/lobe-centres.md`](../tools/cylinder/lobe-centres.md) and [`tools/valvetrain/results.md`](../tools/valvetrain/results.md); the comparison with the replaced lobe is in `model/checks/results-1798072148-e299/valve_springs_before.md`. Saved in model version `1798072148-e299`.
 
 ## D-22 Chain guides, decompressor, starter clutch, separate oils and frame clearance in the custom engine (2026-12-24)
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #15 and #138. Nothing has been built. The figures and their sources are in [`model/README.md`](../model/README.md) and [`model/checks/results-1798075416-7866/`](../model/checks/results-1798075416-7866/).
@@ -196,14 +196,197 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a heat test or a better heat estimate that shows the metal between the exhaust valves too hot for A356; a gasket maker who cannot hold the holes; or a foundry that cannot cast the coolant space.
 
-## D-28 Working mass target of 37 kg for the custom engine (2026-12-24)
-Chosen by Claude as a working figure, for issue #185. **The owner has not confirmed it.** `INTENT.md` lets the custom engine be heavier than the original, "but not by much", and gives no figure. It also asks for a recorded decision when mass grows beyond the original, and this entry records that growth.
+## D-28 Joints that hold the throttle bodies, exhaust pipes, stator and clutch basket in the custom engine (2026-12-24)
 
-- **Target.** The custom engine should weigh no more than 37 kg, complete and dry with its oil cooler. The figure leaves out oil, coolant, hoses, the oil tank and the radiators.
-- **Where it stands.** The forecast is 38.6 kg, and the original is about 32.9 kg without an oil cooler (32.4 to 33.4). Both are calculated in [`tools/budgets/results.md`](../tools/budgets/results.md) with assumed allowances. The 32.4 kg is Aprilia's claim (documented), and what it includes is not known.
-- **How to meet it.** Changes 1 to 5 in that file would bring the forecast to 36.6 kg. Each has its own issue: thick metal in the case halves (#207), solid metal in the heads (#208), the starter (#209), the oil hose unions (#210) and the camshaft bore (#211). None has been drawn. Titanium studs and screws and a thinner clutch cover are held in reserve.
-- **Strength comes first.** The target does not justify thinner metal in the main bearing walls, which are below their fatigue target of 1.5 (issue #14). No strength target is lowered to save mass. The stress work on issue #14 has to check every thinner case section before it is adopted.
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #173. Nothing has been built. The scan figures come from [`tools/scan/port_faces.py`](../tools/scan/port_faces.py) and are listed in [section 6 of the reference data](reference/engine-reference-data.md#6-interface-measured-from-the-engine-scan-sxv-550).
+
+- **Throttle body joint.** Each throttle body is held to its head by two M6 screws through a flat spacer, with an O-ring on each side. The spacer is 4 mm of cotton-phenolic laminate (assumed), which is meant to slow the heat passing from the head to the throttle body. The rubber ring drawn before had nothing to hold it, and neither did the throttle body. A rubber boot with two clips was not chosen, because it needs a spigot on each side and a longer inlet tract.
+- **Exhaust outlet.** Each exhaust face gains the original's socket (about 38 mm across and 6.4 mm deep) and two threaded lugs 49.5 mm apart, all measured on the scan. The M6 thread is assumed from the size of the holes. The outlet was a bare hole before, so a pipe could not be fixed to it.
+- **Alternator stator.** Three M5 screws hold the stator to three pads inside the alternator cover, and a ring on the cover centres it. The number and circle of the screws are assumed and follow the alternator chosen.
+- **Clutch basket.** A bearing and a thrust washer carry the basket on the input shaft. The bearing is drawn as a plain sleeve that stands for a needle bearing.
+
+**Interface.** The position, angle and bore of all four port faces stay the same. The outline of the exhaust faces changes from a plain ring to a socket with two lugs, whose faces stand 11 mm above the port face. The inlet outline is the one in D-27. No frame mount or output shaft changes.
+
+Reversal: a throttle body chosen with a different flange, an original exhaust pipe that does not fit the socket when it is tried, or a heat calculation that shows the spacer is not needed.
+
+## D-29 Press-fitted main shells, dowels, end location and shims in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #181 and #115. Nothing has been built. Sizes, fits and gear backlash are in [`model/README.md`](../model/README.md#shells-dowels-keys-and-end-location-issues-181-and-115).
+
+- **Main shells.** They are pressed in with 0.070 mm of interference, and a pin is a second stop against turning. A tab on the shell alone was not chosen, because it holds nothing once the case is warm.
+- **Crank end location.** Two washers in the original's sizes stand on each side of the right main bearing. The left bearing was not used, because its inner face is close to the most highly stressed corner of the bearing wall.
+- **One key for the primary pinion and the timing gear.** The original has a 4 x 6.5 mm Woodruff key at its pinion (documented). That key is about 16 mm long (calculated) and does not fit within this pinion's 12 mm width.
+- **Dowels.** Hollow dowels round existing screws and studs need no extra room in the castings.
+- **Valve adjustment.** A shim sits on the end of each valve stem, under the tappet or the rocker, as in the original (documented).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
+
+## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, two roller gearbox bearings and an oil cooler (2026-12-24)
+Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+
+**Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
+
+- **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
+- **Two cylindrical roller bearings, SKF NUP 205 ECP**, in place of the two ball bearings of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open. The loads are those of the hardest first-gear pull on 15/44, against a ball bearing's static rating of 7.8 kN and a roller bearing's 27 kN (documented). The targets are 1 for a ball bearing and 1.5 for a roller bearing (documented).
+  - *Output shaft, beside the sprocket:* 9.2 kN, or 13.8 kN with the shock factor. The factor with shock is 0.57 for the ball bearing and 1.96 for the roller bearing (calculated). This takes the bearing at 52.5 mm from the centre plane, where the case model has its seat (assumed). The spacer's length would put it at about 69 mm, where the load is 7.9 kN and the factors are 0.66 and 2.28 (calculated).
+  - *Input shaft, clutch end:* 6.2 kN, or 9.3 kN with the shock factor. The factor with shock is 0.84 for the ball bearing and 2.90 for the roller bearing (calculated).
+  - The original on 15/48 also misses the target at both places, at 0.62 and 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
+  - Without the shock factor, the bearing beside the sprocket reaches 2.94 against the maker's figure of 3 for impact loads (documented).
+  - What holds each shaft endways has to be settled before a roller bearing is bought. Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
+- **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
+
+No mount, output shaft or port face moves.
+
+## D-31 The RXV 450 models place the ports lower and the sprocket further in than the scanned SXV 550 (2026-12-24)
+Drafting choices made by Claude, not by the owner, for issues #175 and #177. They change only the unmodified and modified RXV 450 models in [`model/original/`](../model/original/README.md). The custom engine's model and the table in reference data section 6 keep the scanned positions. Nothing has been measured on an RXV 450, and nothing has been built.
+
+- **The heads and ports stand 7.4 mm closer to the crank along each cylinder than in the scan.** The scan is of an SXV 550. Its case deck is taken to be 142.4 mm above the crank (inferred from a lug on both scanned heads), against 135 mm on the 450 (scaled from photographs of an RXV 450 case). Three other sources agree that the 550 is taller: the parts catalogue lists different barrels and cam chains and a chain guide plate of 177 mm for the 450 against 186 mm for the 550 (documented), and the technical course's section drawing puts the camshaft 110.5 mm above a 135 mm deck, against 108.6 mm drawn here and 116 mm before (calculated). Reversal: a measurement from the case deck to the head cover joint on an RXV 450. The model has 78.6 mm.
+- **The sprocket seat stands 90.9 mm from the centre plane, not 98.9 mm.** The parts catalogue gives a spacer of 25 x 32 x 14 mm for the RXV and 25 x 32 x 22 mm for the SXV (documented), so the seat moves 8 mm inwards (calculated, if the bearing and seal stand in the same place on both). The end of the shaft is moved by the same 8 mm, to 107.4 mm (assumed). Reversal: a measurement of either on an RXV 450.
+
+The custom engine has to fit an RXV frame, so its output shaft and ports need the same check before they are fixed. This entry does not change them.
+
+## D-32 Narrower coolant jacket and thicker bore wall in the custom engine's barrels (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #182. Nothing has been built. The figures are calculated by [`barreljacket.py`](../model/checks/barreljacket.py) and set out in [`model/README.md`](../model/README.md#barrel-jacket-issue-182).
+
+- **A 3.5 mm jacket in place of 5.5 mm.** The coolant moves faster in the narrower gap, so the bore wall runs closer to the coolant's temperature.
+- **A 6.5 mm bore wall in place of 4.5 mm.** The 2 mm taken from the jacket goes to the wall, so the barrel's outside stays the same. The top of the wall still stands free, as in many open-deck barrels (recalled), and is calculated to move and strain less.
+- **No ties between the bore wall and the outer wall.** Eight ties would lower the movement, but not the stress in the bore wall. The bore wall runs hotter than the outer wall, and with ties that alone would put about 94 MPa into the ties and 123 MPa into the outer wall at a difference of 50 K (assumed).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stress that shows the free top edge moving enough to hurt the gasket.
+
+## D-33 Output shaft bearings, collar and sprocket place in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #116. Nothing has been built.
+
+- **Bearing beside the sprocket.** A cylindrical roller bearing, SKF NUP 205 ECP, takes the place of the ball bearing of the same size (25 x 52 x 15). Its static rating is 27 kN (documented, [RS 2101450](https://uk.rs-online.com/web/p/roller-bearings/2101450)) against 11.3 kN in the hardest first-gear pull (calculated, `tools/duty`). The ball bearing's is 7.8 kN. The type with ribs on both sides (NUP) was chosen because this bearing also holds the shaft endways.
+- **Right output bearing.** It returns to the original's size, 17 x 47 x 14 (documented). The shaft's shoulder stands 0.5 mm from it (assumed), so that the shaft can grow with heat.
+- **Collar, seal and sprocket.** The sprocket seats against a collar 32 mm across whose outer face stands 98.9 mm from the centre plane (measured on the engine scan). The oil seal is the original's 32 x 40 x 5 (documented) and runs on the collar. That the collar is a separate sleeve is assumed.
+
+**Interface.** The output shaft does not move. The sprocket's middle moves from a placeholder at 97 mm to 102.4 mm, where the original shaft would carry it (calculated from the scan).
+
+Reversal: a measurement of the original shaft that shows a different collar or shoulder, or a roller bearing that the original shaft's journal does not fit.
+
+## D-34 Screws and seals of the side covers, valve covers, starter and water pump in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #173. Nothing has been built. Sizes are assumed unless marked.
+
+- **Side covers.** Eleven M6 screws hold the alternator cover and twelve hold the clutch cover. The gaps between neighbouring screws are 40 to 85 mm (calculated). Two hollow dowels centre each cover. The spacing has not been checked against the clamp load that the joint needs.
+- **Valve covers.** Six M6 screws hold each cover. Four pass through lugs outside the cover, and one passes through a column at the front. The one at the rear has a low head, because the roof there is only 6 mm above the joint.
+- **Sealing.** The covers are sealed by a film of liquid sealant, which is not drawn. A gasket or a rubber cord was not chosen, because a gasket changes the height of the side covers and a cord needs a wider joint face. The cost is that the joint faces must be cleaned and sealed again each time a cover comes off, and the valve covers come off for each valve check.
+- **Starter.** Two M6 screws and a flange face hold it to the left case half. Its nose centres it in the case, and an O-ring seals the nose. The starter is a stand-in until a motor is chosen, and the screws will follow that motor.
+- **Water pump.** Three M5 screws hold it to the alternator cover. The shaft now reaches 13 mm into the pump body, in a plain bore. The impeller, bearing and seal are issue #13.
+
+**Interface.** No frame mount, output shaft or port face changes. The room between the frame and the new lugs on the valve covers has not been measured.
+
+Reversal: a clamp load calculation that asks for more screws; a frame measurement that leaves no room for a lug; a starter or water pump with other fixings; or a choice of a reusable valve cover gasket, for shorter valve checks.
+
+## D-35 Balance plugs, rod bushes, inertia and rotor joint of the custom crank (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #12. They complete D-16. Nothing has been built, and every strength is assumed or recalled.
+
+- **Balance.** Two tungsten alloy plugs in each web, 18.2 mm across and as long as the web is thick, add 246 g. The counterweight reaches 99% of its best value (it was 72%), and the shaking force at 9,000 rpm falls from 8.5 to 3.9 kN ([`tools/cranktrain`](../tools/cranktrain/results.md)). A larger counterweight was not chosen, because the crank chamber has no room for it. The lowest fatigue factor of the crank is 1.57 on the average full-throttle cycle and 1.30 on the strongest cycles, against a target of 1.5 on the average cycle (assumed; [record](../model/checks/results-1798089238-b311/crank_fatigue.txt)).
+- **Inertia.** The crank with its rotor and gears should have no less than the 0.0050 kg m² it had before the plugs. The plugs add 298 kg mm² (0.0003 kg m²). A rotor lighter by the same amount keeps the total. More inertia is left until riding, or a chosen clutch, shows that it is needed, because section 4 of the [design basis](design-basis.md) asks for up to half as much again and every added gram works against the mass target.
+- **Rotor joint.** Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
+- **Rods.** A copper alloy bush 1 mm thick is pressed into each small end, because titanium wears badly against a steel pin. The big ends guide the rods sideways, with 0.5 mm of movement. The small ends stand 1.0 mm clear of the piston on each side. The rods' side faces are to be coated with sprayed molybdenum or chromium nitride.
+- **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm.
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a supplier's price or fatigue figure that rules out the plugs or the nitrided steel; a plug that cannot be held against moving endways; or an alternator whose rotor or nut cannot meet the figures above. The 3D Builds version to go back to is `1798088480-efc2`; the change was saved in `1798089238-b311`.
+
+## D-36 Water pump with its own bearings and seals, and a filter bypass, in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built.
+
+- **Water pump.** The body carries its own shaft in two 61900 ball bearings (10 x 22 x 6), with a 28 mm impeller, one seal for the coolant, one for the oil and an open drain between them. The original has a documented fault at this seal (bulletin 2006-Q04). A leak from either seal is meant to show below the pump before one fluid reaches the other. Five M5 screws hold the pump to the alternator cover.
+- **Filter bypass.** A valve in the outer end of the filter element opens at 100 kPa (proposed), so that a blocked element should not stop the oil to the bearings. Its 6 mm port is larger than the 5.1 mm that the flow needs (calculated, [`tools/budgets`](../tools/budgets/results.md)).
+- **Not drawn yet.** The relief valve should spill into the pump's inlet and not into the clutch chest, and the oil pump's body has to grow. The reasons and figures are in `tools/budgets/results.md`.
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a bought pump cartridge or pump that fits the same drive, a real radiator and hose circuit that needs more pressure than this impeller gives, or a filter element with its own bypass.
+
+## D-37 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
+
+The owner requires oil cooling on this engine (2026-12-24). The type, size and place are drafting choices made by Claude under section 6 of `INTENT.md`, for issue #156. Nothing has been built. Figures and what is not settled are in [`model/README.md`](../model/README.md#oil-cooler-issue-156).
+
+- **Air, not coolant.** A coolant exchanger would add about 3.3 kW to the radiators at a steady 70 mph and take them past their 12 kW design point (calculated on [issue #13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8016115575)). It would also need 110 to 165 W/K, against about 41 W/K for an air cooler. The cost is that the core stands in the open, behind the front wheel.
+- **Sixteen rows, lying across the engine ahead of the case.** It lies within the width of the radiators. The same core upright on the right stood further out than the radiators, where a fall would reach it first. A 19-row core was not chosen, because it needs more room and 16 rows are calculated to be enough if air reaches the core at 5 m/s. That speed is assumed.
+- **Hung on the engine, on rubber.** The frame has no tube near this place. The rubber mounts are meant to keep the engine's shaking from cracking the core.
+- **A thermostat valve in the case, not a block in the hoses.** The blocks that were found are too large for the space. One valve in the case also saves four hose joints. The cost is that no bought valve of this size has been found.
+- **Return ahead of the filter.** The filter element is meant to catch anything the cooler sheds.
+
+**Interface.** No frame mount, output shaft or port face changes. The tank's oil hoses would have to run about 10 mm further out than they are sketched in the bike mock-up.
+
+Reversal: a measured air speed behind the front wheel well under 5 m/s; an oil temperature on a running engine that shows the cooler is too small or not needed; no thermostat valve that fits, which would send the design back to a block in the hoses; or a frame scan that offers a safer place.
+
+## D-40 A cable-worked release in the clutch cover, and draft clutch springs, in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #183. Nothing has been built. The clutch itself is still to be bought, and the one drawn stands in for it. Figures are in [`model/README.md`](../model/README.md#clutch-release-and-springs-issue-183).
+
+- **The pressure plate stands on the inner side of the plates.** Its six posts pass out through the hub, and the springs pull it against the plates. Pushing the posts inward releases the clutch, so the push can come from the cover. This completes the choice in D-22 of no pushrod through the input shaft.
+- **A turning shaft, worked by a cable.** A shaft across the cover turns and pushes the release piece in. As first drawn, a flat on the shaft pushed the piece's rounded edge. The flat leaned by up to 38.5 degrees, which pushed the piece sideways with 1.8 kN (calculated). Since issue #227 the shaft has a round nose and the piece has a flat end, square to the clutch's axis, so that only friction is meant to push sideways: up to about 230 N at an assumed coefficient of 0.10 (calculated). The original also has a release shaft, and the bearings and the seal here are its sizes (documented, reference data section 11). A hydraulic cylinder on the clutch's axis would take up plate wear by itself, but needs a new master cylinder on the handlebar and more parts.
+- **Springs for a low-friction oil.** The six springs are sized so that new plates hold 180 N m, the figure in section 10 of the design basis, even in an engine oil of low friction. Worn plates are calculated to hold 174 N m in that oil. The cost was a heavy lever, about 86 N with the first release and 57 N with the one drawn for issue #227 (calculated, with an assumed lever ratio and cable).
+
+**Interface.** No frame mount, output shaft or port face changes. The cover stands out 159.5 mm from the engine's centre plane at the release shaft, where it was 150.
+
+Reversal: a bought clutch that is released another way or brings its own release; an engine oil fixed at a high-friction grade, which would allow springs about a quarter weaker; a lever that proves too heavy; or a Rekluse automatic clutch, whose maker would have to confirm that it accepts this release.
+
+## D-41 A roller on the exhaust rocker of the custom engine (2026-12-24)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #11. It replaces the solid pad that slid on the exhaust lobe. Nothing has been built or tested. Figures are calculated in [`tools/valvetrain/results.md`](../tools/valvetrain/results.md) unless marked.
+
+- **Fault.** The exhaust lobe is 6 mm wide, because its nose passes between the two inlet buckets. It works both exhaust valves. The pad pressed on it at 1,096 MPa, before cylinder pressure was counted. A teaching source gives 600 to 750 MPa as the limit for a sliding follower (documented).
+- **Change.** A roller of 14 mm diameter and 7 mm width turns on a 6 mm pin in a fork at the end of the rocker. The lobe is redrawn for the roller and gives the valves the same lift. Its base circle is 12.4 mm in radius (was 14.0), so that the roller clears the sloped valve cover. The exhaust springs change to 3.2 mm wire, 17.0 mm mean diameter and 4 working coils, because the rocker is heavier: 189 g with its roller and pin, against 145 g.
+- **Rocker arm.** The arm that reaches the lobe was 5 mm deep, and its fatigue factor was about 0.5 against a target of 1.5 ([finding 7 on issue #32](https://github.com/rjbarbour/aprilia-450/issues/32#issuecomment-8018110036)). Version `1798089238-b311` made it 10 mm deep, still with the sliding pad. It is now about 12 mm deep and joins both side arms across its whole width. The factor is 1.57, for a force of 1,400 N at the roller on every cam turn. One sharp inside corner beside the pivot is left, where the real stress may be higher than the test shows (calculated in the build tool's stress test; the yield strength of 650 MPa and the fatigue allowance of 0.33 are assumed).
+- **Limit.** RBC Bearings gives 2,055 MPa as the greatest contact stress for unlimited life of a cam follower's track at a hardness of HRC 58 ([technical data](https://www.rbcbearings.com/literature/pdfs/rbc-cf.pdf), documented). Ford reported 1,627 MPa at the nose of a production roller camshaft ([Virginia Tech thesis](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/c14619ba-91b5-4cc9-9d6f-6a438cadadad/content), documented).
+- **Result.** The greatest stress is about 1,360 MPa, with the highest calculated cylinder pressure at exhaust opening. The limit is 1.5 times that.
+- **Hardness.** The lobes and the roller must be at least HRC 58. Chilled cast iron is dropped as an alternative material for the camshaft, because no limit was found for it under a roller.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A 10 mm wide lobe with a sliding pad | It would still reach about 850 MPa from the springs alone. It does not fit between the inlet buckets |
+| A roller of 12 mm diameter | It keeps the old lobe, but the smaller bearing would last about half as long (estimated from recalled catalogue ratings) |
+| A 14 mm roller on the old 14 mm base circle | It overlapped the valve cover by about 0.2 mm at full lift (measured on a copy of the model) |
+
+**Not settled.** No supplier's roller is chosen. It needs a dynamic rating of at least 2,800 N, because RBC keeps the load within half the rating. With 2,510 N, the rating of a slightly larger catalogue roller, the bearing is calculated to last about 590 hours over the reference ride and about 90 hours at 9,000 rpm and full throttle. The roller slips when the valve clearance unloads it, and that wear is not calculated. Oil reaches the roller only as spray from the holes over the lobes. The staked ends that are meant to hold the pin are not drawn.
+
+**Clearances.** Through two crank turns, with the decompressor pin in and out, the rocker keeps at least 0.8 mm from the inlet lobes, 1.3 mm from the spring retainers and 1.5 mm from the head, the cam caps and their screws. The roller keeps 1.5 mm from the valve cover. No parts overlap. These are measured on a copy of the model, every 20 degrees of crank with the pin in and every 40 with it out, and the rocker's own bending is not included.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-Reversal: the owner sets another figure; a weighed original engine that differs much from 32.9 kg; loads that need the metal; or half as much crank inertia again, which would add about 1.0 kg (calculated).
+Reversal: no roller of this size with a high enough rating; a cam grinder who cannot reach HRC 58 on the lobe; or a head test that shows wear or slip marks on the lobe.
+
+## D-42 Wider feet on the upper mount lugs and a reshaped coolant space in the head of the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #14 and #170. Nothing has been built or tested. The figures are calculated on assumed material strengths and are in [`model/checks/results-1798103462-e7ac/`](../model/checks/results-1798103462-e7ac/).
+
+- **Lugs, fault.** An upper lug should see 2.4 to 2.5 kN up and down on a stiff frame. At a fatigue factor of 1.5, the right lug carried 1.6 kN on the same meshes.
+- **Lugs, change.** The left lug gains a wedge under its rear corner and a 6 mm radius there. The wedge stops 4.5 mm short of the rear cam chain. The right lug's foot reaches 10 mm further back, its rib is about half as long again, and a wedge fills its front corner. The two halves gain 25 g together.
+- **Lugs, result.** Up and down, the left lug carries 2.7 to 3.1 kN and the right lug 1.8 to 2.4 kN. The left lug meets the need on a stiff frame, and the right lug is not shown to. The nearest barrel is 2.8 mm from the left lug and 1.4 mm from the right.
+- **Head, fault.** The coolant space over the exhaust ports had a square upper edge, and the edge of the chamber roof was sharp. The lowest fatigue factors there were 0.98 and 1.08.
+- **Head, change.** The narrow place on the centre line moves out by 3.5 mm and has 8 mm corners. The top 2.5 mm of the space slopes in. The edge of the chamber roof has a 5 mm radius, which changes the chamber by less than 0.02 cm³ (measured on the model).
+- **Head, result.** The factors there are 1.24 and 1.31, and the lowest in the head is 1.23. All are still below the target of 1.5. About 15% less coolant should pass through the drilling between the exhaust valves (estimate; the flow was not simulated again).
+
+**Interface.** The mounts do not move. The bolt holes, their diameters and the outer faces of the lugs are unchanged. No port face changes.
+
+Reversal: a frame measurement that needs a stronger right lug, which would need a different mount and the owner's decision; a barrel that needs the 1.4 mm gap; or a flow test that shows too little coolant between the exhaust valves.
+
+## D-43 Working mass target of 39 kg for the custom engine (2026-12-24)
+
+Chosen by Claude as a working figure, for issue #185. **The owner has not confirmed it.** `INTENT.md` lets the custom engine be heavier than the original, "but not by much", and gives no figure. It also asks for a recorded decision when mass grows beyond the original, and this entry records that growth.
+
+- **Target.** The custom engine should weigh no more than 39 kg, complete and dry with its oil cooler. The figure leaves out oil, coolant, the oil tank and the radiators.
+- **Where it stands.** The forecast is 41.1 kg, of which 1.7 kg is the oil cooler and its parts. On the same list of parts, without the cooler, the custom engine is 39.4 kg (38.9 to 40.1) and the original about 32.9 kg (32.4 to 33.5). All are calculated in [`tools/budgets/results.md`](../tools/budgets/results.md) with assumed allowances. The 32.4 kg is Aprilia's claim (documented), and what it includes is not known.
+- **Why not 37 kg.** Claude first proposed 37 kg on issue #185, when the forecast was 38.6 kg. Parts that had only been estimated were then drawn, and the crank's balance plugs were added, so the forecast rose by 2.5 kg. Every saving in the list except magnesium case halves now reaches about 38.6 kg.
+- **How to meet it.** The six proposed changes would bring the forecast to about 39.4 kg (38.9 to 39.8), and some of the reserve would have to make up the rest. The proposed changes are thick metal in the case halves (#207), solid metal in the heads (#208), the starter (#209), the oil hose unions (#210), the camshaft bore (#211) and the lighter alternator rotor that D-35 asks for. None has been drawn. Titanium studs and screws and a thinner clutch cover are the reserve.
+- **Strength comes first.** The target does not justify thinner metal in the main bearing walls. Their lowest fatigue factor is 1.35 at 42 N m with the case 100 K warmer, against a target of 1.5 (calculated, [record](../model/checks/results-1798103462-e7ac/wall_crank_upper_torque.txt)). No strength target is lowered to save mass. The stress work on issue #14 has to check every thinner case section before it is adopted.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: the owner sets another figure; a weighed original engine that differs much from 32.9 kg; loads that need the metal; or half as much crank inertia again, which would add about 1.1 kg (calculated).

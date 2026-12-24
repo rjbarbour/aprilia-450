@@ -5,10 +5,19 @@ part "Clutch pressure plate" {
   // why: comes with the complete clutch, which the basket lists
   bought
   designation ""
-  // rough: the six springs and their screws are not drawn
-  sketch plan on yz(-137) { plate = circle(d: 122) - circle(d: 30) }
-  plate = extrude(plan, 6)
-  sketch posts on yz(-142) { p = spin(circle(d: 15, center: [36, 0]), count: 6) }
-  spring_posts = extrude(posts, 5)
+  // why: it stands on the inner side of the plates, so that pushing its posts inward releases the clutch. The push then comes from the cover and nothing passes through the input shaft (decision D-22)
+  sketch plan on yz(-99.5) { plate = circle(d: 122) - circle(d: 50) }
+  plate = extrude(plan, 4.5)
+  let post_r = 31.5
+  sketch post_plan on yz(-134) { p = spin(circle(d: 10, center: [post_r, 0]), count: 6) }
+  posts = extrude(post_plan, 35)
+  sketch tap_plan on yz(-120) { t = spin(circle(d: 5, center: [post_r, 0]), count: 6) }
+  taps = cut(tap_plan, depth: 14)
+  frame post_1 = place(origin: [-134, post_r, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame post_2 = place(origin: [-134, post_r / 2, post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame post_3 = place(origin: [-134, -post_r / 2, post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame post_4 = place(origin: [-134, -post_r, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame post_5 = place(origin: [-134, -post_r / 2, -post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame post_6 = place(origin: [-134, post_r / 2, -post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -16,10 +16,60 @@ part "Clutch cover" {
   plate = extrude(plate_plan, 16, down: true)
   sketch dome_plan on yz(face - 16) { dome_ring = circle(r: 80, center: [main_y, main_z]) }
   dome = extrude(dome_plan, 39, down: true)
+  let release_x = -147
+  // why: the shaft stands to one side of the clutch's axis, about as far as its nose stands off its own axis, so that the nose presses on the middle of the release piece
+  let release_aside = 3.4
+  let release_y = main_y - release_aside * cos(30 deg)
+  let release_z = main_z + release_aside * sin(30 deg)
+  // The clutch release shaft lies across the clutch at x = -147 and leaves the cover at the top, leaning 30 degrees back, between two of the cover's screws. Its rib stands out from the dome
+  release_rib = tube(along: [[release_x, release_y - 13.7500, release_z - 23.8157], [release_x, release_y + 38.0000, release_z + 65.8179]], d: 20)
+  release_top = tube(along: [[release_x, release_y + 34.0000, release_z + 58.8897], [release_x, release_y + 43.0000, release_z + 74.4782]], d: 25)
+  // why: a stop for the clutch cable's adjuster, in line with the arm's eye
+  cable_lug = tube(along: [[release_x + 30, 84, 82], [release_x + 30, 94, 120.2]], d: 15)
+  cable_hole = cut(along: [[release_x + 30, 102.7, 115.2], [release_x + 30, 85.3, 125.2]], d: 8.4)
   sketch pocket_plan on yz(face) { pocket_shape = offset(chest_shape(1), -4) }
   pocket = cut(pocket_plan, depth: 12)
   sketch well_plan on yz(face) { well_shape = circle(r: 76, center: [main_y, main_z]) }
   clutch_well = cut(well_plan, depth: 51)
+  // why: a needle bearing below the release piece and a plain bush above it take the push of the springs, close to it so that the shaft bends little. They stand clear of the lifter plate. A second needle bearing beside the basket steadies the arm's end
+  release_foot = tube(along: [[release_x, release_y - 13.5000, release_z - 23.3827], [release_x, release_y - 6.7500, release_z - 11.6913]], d: 15)
+  release_shoulder = tube(along: [[release_x, release_y + 34.7500, release_z + 60.1888], [release_x, release_y + 39.0000, release_z + 67.5500]], d: 19)
+  release_collar = tube(along: [[release_x, release_y + 6.7500, release_z + 11.6913], [release_x, release_y + 12.5000, release_z + 21.6506]], d: 15)
+  release_bore = cut(along: [[release_x, release_y - 7.2500, release_z - 12.5574], [release_x, release_y + 43.5000, release_z + 75.3442]], d: 12.6)
+  // why: wide enough for the bush to go down to its place from the top
+  release_way = cut(along: [[release_x, release_y + 11.7000, release_z + 20.2650], [release_x, release_y + 43.5000, release_z + 75.3442]], d: 14.3)
+  release_foot_bore = cut(along: [[release_x, release_y - 12.3000, release_z - 21.3042], [release_x, release_y - 7.0000, release_z - 12.1244]], d: 12)
+  release_bush_bore = cut(along: [[release_x, release_y + 6.7500, release_z + 11.6913], [release_x, release_y + 11.7500, release_z + 20.3516]], d: 14)
+  release_bearing_bore = cut(along: [[release_x, release_y + 35.0000, release_z + 60.6218], [release_x, release_y + 43.5000, release_z + 75.3442]], d: 16)
+  release_seal_bore = cut(along: [[release_x, release_y + 40.2500, release_z + 69.7150], [release_x, release_y + 43.5000, release_z + 75.3442]], d: 19)
+  frame release_foot_seat = place(origin: [release_x, release_y - 9.7500, release_z - 16.8875], z: [0, 0.50000, 0.86603], x: [1, 0, 0])
+  frame release_bush_seat = place(origin: [release_x, release_y + 9.2500, release_z + 16.0215], z: [0, 0.50000, 0.86603], x: [1, 0, 0])
+  frame release_top_seat = place(origin: [release_x, release_y + 37.5000, release_z + 64.9519], z: [0, 0.50000, 0.86603], x: [1, 0, 0])
+  frame release_seal_seat = place(origin: [release_x, release_y + 40.5000, release_z + 70.1481], z: [0, 0.50000, 0.86603], x: [1, 0, 0])
+  frame release_axis = place(origin: [release_x, release_y, release_z], z: [0, 0.50000, 0.86603], x: [1, 0, 0])
+  // screw bosses, written by cases.py
+  sketch screw_boss_plan on yz(-95) { bosses = circle(r: 6.5, center: [79, -72.2]) + circle(r: 6.5, center: [22.2, -96.4]) + circle(r: 6.5, center: [-40.2, -72]) + circle(r: 6.5, center: [-87.5, -22.1]) + circle(r: 6.5, center: [-121.1, 30.1]) + circle(r: 6.5, center: [-76.5, 79.3]) + circle(r: 6.5, center: [-27.3, 136.8]) + (slot(from: [31.4, 117.6], to: [28.9, 112.7], width: 13) + slot(from: [151.73, -51.64], to: [146.27, -45.13], width: 13) + slot(from: [182.12, 6.74], to: [173.66, 7.49], width: 13) + slot(from: [162.33, 69.52], to: [155.82, 64.06], width: 13) + slot(from: [103.95, 99.91], to: [103.2, 91.45], width: 13) - offset(chest_shape(1), -5)) }
+  screw_bosses = extrude(screw_boss_plan, 16, down: true)
+  // end of screw bosses
+  // screw holes, written by cases.py
+  frame screw_face = place(origin: [-95, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(screw_face, at: [[79, -72.2], [22.2, -96.4], [-40.2, -72], [-87.5, -22.1], [-121.1, 30.1], [-76.5, 79.3], [-27.3, 136.8], [31.4, 117.6], [151.73, -51.64], [182.12, 6.74], [162.33, 69.52], [103.95, 99.91]], d: 6.6)
+  dowel_holes = hole(screw_face, at: [[-121.1, 30.1], [151.73, -51.64]], d: 9, depth: 5.25)
+  frame screw_1 = place(origin: [-111, 79, -72.2], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_2 = place(origin: [-111, 22.2, -96.4], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_3 = place(origin: [-111, -40.2, -72], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_4 = place(origin: [-111, -87.5, -22.1], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_5 = place(origin: [-111, -121.1, 30.1], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_6 = place(origin: [-111, -76.5, 79.3], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_7 = place(origin: [-111, -27.3, 136.8], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_8 = place(origin: [-111, 31.4, 117.6], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_9 = place(origin: [-111, 151.73, -51.64], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_10 = place(origin: [-111, 182.12, 6.74], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_11 = place(origin: [-111, 162.33, 69.52], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_12 = place(origin: [-111, 103.95, 99.91], z: [-1, 0, 0], x: [0, 1, 0])
+  frame dowel_1 = place(origin: [-95, -121.1, 30.1], z: [1, 0, 0], x: [0, 1, 0])
+  frame dowel_2 = place(origin: [-95, 151.73, -51.64], z: [1, 0, 0], x: [0, 1, 0])
+  // end of screw holes
   // Outboard bearing for the lay shaft, so the front chain sprocket is carried on both sides
   sketch boss_plan on yz(face - 12) { boss_shape = circle(d: 42, center: [lay_y, lay_z]) }
   lay_boss = extrude(boss_plan, 11)

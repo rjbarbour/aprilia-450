@@ -10,14 +10,14 @@ At each speed the inlet pressure ratio is the raised set's 1.144, or the lower o
 
 | rpm | Inlet pressure ratio | Torque, N m | Power, hp | Peak pressure, MPa | Rod bearing, average, kN (MPa) | Rod bearing, strongest, kN (MPa) | Left main, kN | Right main, kN | Highest main, MPa |
 |---|---|---|---|---|---|---|---|---|---|
-| 2,000 | 1.100 | 42.0 | 12 | 7.0 | 30.7 (52) | 37.0 (62) | 18.9 | 18.9 | 21 |
-| 3,000 | 1.066 | 42.0 | 18 | 6.9 | 29.2 (49) | 35.5 (60) | 18.2 | 18.2 | 20 |
-| 4,000 | 1.061 | 42.0 | 24 | 6.9 | 28.0 (47) | 34.2 (58) | 17.8 | 17.8 | 20 |
-| 5,000 | 1.070 | 42.0 | 29 | 6.9 | 26.6 (45) | 32.9 (55) | 17.5 | 17.5 | 19 |
-| 6,000 | 1.086 | 42.0 | 35 | 7.0 | 25.1 (42) | 31.4 (53) | 17.1 | 17.1 | 19 |
-| 7,000 | 1.107 | 42.0 | 41 | 7.1 | 23.3 (39) | 29.8 (50) | 16.6 | 16.6 | 18 |
-| 8,000 | 1.133 | 42.0 | 47 | 7.3 | 21.3 (36) | 27.9 (47) | 16.2 | 16.2 | 18 |
-| 9,000 | 1.144 | 40.6 | 51 | 7.3 | 18.2 (31) | 24.8 (42) | 15.2 | 15.1 | 17 |
+| 2,000 | 1.100 | 42.0 | 12 | 7.0 | 30.6 (51) | 37.0 (62) | 19.0 | 19.0 | 21 |
+| 3,000 | 1.066 | 42.0 | 18 | 6.9 | 29.2 (49) | 35.4 (60) | 18.5 | 18.5 | 20 |
+| 4,000 | 1.061 | 42.0 | 24 | 6.9 | 27.9 (47) | 34.1 (57) | 18.3 | 18.3 | 20 |
+| 5,000 | 1.070 | 42.0 | 29 | 6.9 | 26.5 (44) | 32.8 (55) | 18.1 | 18.1 | 20 |
+| 6,000 | 1.086 | 42.0 | 35 | 7.0 | 24.8 (42) | 31.2 (52) | 18.0 | 18.0 | 20 |
+| 7,000 | 1.107 | 42.0 | 41 | 7.1 | 23.0 (39) | 29.5 (50) | 17.9 | 17.9 | 20 |
+| 8,000 | 1.133 | 42.0 | 47 | 7.3 | 20.9 (35) | 27.5 (46) | 17.9 | 17.9 | 20 |
+| 9,000 | 1.144 | 40.6 | 51 | 7.3 | 17.7 (30) | 24.3 (41) | 17.3 | 17.3 | 19 |
 
 ### Modified original, 12:1
 
@@ -44,26 +44,81 @@ The rating that leaves 10% to 15% over the strongest cycles.
 | Custom | 2,000 | 62 | 68 to 72 |
 | Modified original | 2,000 | 67 | 73 to 77 |
 
+## Upper estimate of the torque, from the pipe model
+
+The torque at each speed is the upper end of the 10 to 90% range in `tools/airflow`. For the custom engine it is the higher of the engine as drawn and the engine with its valve pockets opened out. The curve is uncalibrated, and it is an upper estimate and not the expected torque. The inlet pressure is set at each speed to reach it. The 42 N m case is beside it.
+
+### Custom
+
+| rpm | Torque, N m | Inlet pressure ratio | Peak pressure, MPa | The same at 42 N m | Rod bearing, average, MPa | The same at 42 N m | Rod bearing, strongest, MPa | The same at 42 N m | Highest main, average, kN | The same at 42 N m |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2,000 | 38.5 | 1.036 | 6.5 | 7.0 | 48 | 51 | 58 | 62 | 17.6 | 19.0 |
+| 3,000 | 42.7 | 1.077 | 7.0 | 6.9 | 50 | 49 | 60 | 60 | 18.7 | 18.5 |
+| 4,000 | 43.6 | 1.085 | 7.1 | 6.9 | 48 | 47 | 59 | 57 | 18.8 | 18.3 |
+| 5,000 | 46.0 | 1.130 | 7.5 | 6.9 | 48 | 44 | 60 | 55 | 19.6 | 18.1 |
+| 6,000 | 48.0 | 1.177 | 7.8 | 7.0 | 48 | 42 | 60 | 52 | 20.2 | 18.0 |
+| 7,000 | 48.0 | 1.198 | 7.9 | 7.1 | 45 | 39 | 57 | 50 | 20.1 | 17.9 |
+| 8,000 | 46.9 | 1.204 | 7.9 | 7.3 | 40 | 35 | 52 | 46 | 19.7 | 17.9 |
+| 9,000 | 44.8 | 1.203 | 7.8 | 7.3 | 34 | 30 | 46 | 41 | 18.8 | 17.3 |
+
+### Modified original
+
+| rpm | Torque, N m | Inlet pressure ratio | Peak pressure, MPa | The same at 42 N m | Rod bearing, average, MPa | The same at 42 N m | Rod bearing, strongest, MPa | The same at 42 N m |
+|---|---|---|---|---|---|---|---|---|
+| 2,000 | 38.1 | 1.017 | 6.8 | 7.3 | 51 | 55 | 61 | 67 |
+| 3,000 | 42.2 | 1.048 | 7.2 | 7.2 | 52 | 52 | 64 | 63 |
+| 4,000 | 43.5 | 1.064 | 7.4 | 7.2 | 51 | 49 | 63 | 61 |
+| 5,000 | 46.9 | 1.121 | 7.9 | 7.3 | 51 | 46 | 64 | 58 |
+| 6,000 | 49.1 | 1.170 | 8.3 | 7.3 | 50 | 42 | 63 | 54 |
+| 7,000 | 48.7 | 1.186 | 8.4 | 7.5 | 45 | 38 | 58 | 50 |
+| 8,000 | 47.2 | 1.189 | 8.3 | 7.6 | 39 | 33 | 52 | 45 |
+| 9,000 | 44.7 | 1.185 | 8.2 | 7.7 | 35 | 35 | 44 | 39 |
+| 10,000 | 41.1 | 1.175 | 7.9 | 7.5 | 43 | 43 | 43 | 43 |
+
+The rod shell rating that leaves 10% to 15% over the strongest cycles of this curve:
+
+| Engine | Worst speed | Strongest cycles, MPa | Rating needed, MPa | Highest torque on the curve, N m |
+|---|---|---|---|---|
+| Custom | 3,000 | 60 | 66 to 69 | 48 |
+| Modified original | 5,000 | 64 | 70 to 73 | 49 |
+
+## Gearbox bearings and clutch, by torque at full throttle
+
+Rating life over the reference ride of `tools/duty`, on the same method and shock factor. Only the ride's full-throttle state changes.
+
+| Engine | Torque used at full throttle | Torque in the ride's full-throttle state, N m | Shortest of the four, h | All four as a set, h |
+|---|---|---|---|---|
+| Custom | 42 N m limit | 42.0 | 1,012 | 814 |
+| Custom | Upper estimate | 47.5 | 806 | 649 |
+| Custom | Raised inlet, as in `tools/duty` | 44.0 | 934 | 751 |
+| Modified original | 42 N m limit | 42.0 | 815 | 444 |
+| Modified original | Upper estimate | 48.0 | 606 | 339 |
+| Modified original | Raised inlet, as in `tools/duty` | 45.0 | 701 | 387 |
+
+The upper estimate's highest torque puts 122 N m on the clutch (custom), 125 N m on the clutch (modified original), against 107 N m at 42 N m. The hardest pull in first gear does not change in the sport tuning: the tyre slips at 6.0 kN of chain pull, which needs only 35 N m at the crank.
+
 ## Force on the head
 
 Pressure acts out to the ring where the gasket seals. The gasket's opening as drawn is the smallest that ring can be; the real one comes from the gasket maker.
 
-| Case, custom engine, 3,000 rpm | Pressure, MPa | Force over the bore, kN | Force over the 77 mm opening, kN |
+| Case, custom engine | Pressure, MPa | Force over the bore, kN | Force over the 77 mm opening, kN |
 |---|---|---|---|
-| 42 N m, average | 6.9 | 31 | 32 |
-| 42 N m, strongest | 8.3 | 37 | 38 |
-| Raised set, average | 7.5 | 34 | 35 |
-| Raised set, strongest | 9.0 | 41 | 42 |
+| 42 N m, 3,000 rpm, average | 6.9 | 31 | 32 |
+| 42 N m, 3,000 rpm, strongest | 8.3 | 37 | 38 |
+| Raised set, 3,000 rpm, average | 7.5 | 34 | 35 |
+| Raised set, 3,000 rpm, strongest | 9.0 | 41 | 42 |
+| Upper torque estimate, 7,000 rpm, average | 7.9 | 36 | 37 |
+| Upper torque estimate, 7,000 rpm, strongest | 9.5 | 43 | 44 |
 
 ## Low-speed running
 
-Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00498 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
+Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00527 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
 
 | Custom engine, state | rpm | Peak pressure, MPa | Speed swing |
 |---|---|---|---|
-| Lane, firm and level | 2,849 | 1.5 | 13% |
-| Lane, soft climb | 2,602 | 2.0 | 22% |
-| Standing at idle | 1,900 | 1.1 | 18% |
+| Lane, firm and level | 2,849 | 1.5 | 12% |
+| Lane, soft climb | 2,602 | 2.0 | 21% |
+| Standing at idle | 1,900 | 1.1 | 17% |
 
 ## Heavier pistons in the modified engine
 

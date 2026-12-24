@@ -11,8 +11,9 @@ part "Cylinder barrel" {
   param spigot: length = 46 in 30..50 "Spigot depth into the case"
   param stud_x: length = 44 in 40..48 "Stud spacing across, half"
   param stud_y: length = 40.5 in 38..44 "Stud spacing along, half"
-  let wall_r = bore / 2 + 4.5
-  let jacket_r = wall_r + 5.5
+  // why: the jacket was 5.5 wide and the bore wall 4.5 thick with a free top edge. A narrower jacket makes the coolant move faster, and the metal it gives up goes to the bore wall. Ties across the jacket were calculated and left out: they hold the wall where they stand, but it bends as much between them, and they stop it growing when it is hot (decision D-32)
+  let wall_r = bore / 2 + 6.5
+  let jacket_r = wall_r + 3.5
   let outer_r = jacket_r + 4
 
   // why: a separate barrel on a low case deck, so the piston and pin go on in the open and the barrel then slides over the rings
@@ -22,6 +23,11 @@ part "Cylinder barrel" {
   body = extrude(plan, height)
   sketch spigot_plan on xy { ring = circle(d: bore + 10) }
   spigot_body = extrude(spigot_plan, spigot, down: true)
+  // why: the spigot had 0.1 mm of clearance all round in the case, too loose to place the bore over the crank. A band at its top, 14 mm deep and 0.025 mm clear all round, now centres it, and a pin at the edge of the joint sets its angle. The O-ring groove is in the band
+  sketch band_plan on xy { band_ring = circle(d: bore + 10.15) - circle(d: bore) }
+  spigot_band = extrude(band_plan, 14, down: true)
+  sketch ring_groove_plan on xy(-5.4) { groove_ring = circle(d: bore + 12) - circle(d: bore + 6.2) }
+  ring_groove = cut(ring_groove_plan, depth: 3.6)
   // Plated bore, no separate liner
   bore_cut = cut(along: [[0, 0, -spigot - 1], [0, 0, height + 1]], d: bore)
   // Open-deck water jacket
@@ -33,6 +39,11 @@ part "Cylinder barrel" {
   tunnel = cut(tunnel_plan)
   frame deck = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
   studs = hole(deck, at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]], d: 10.5)
+  // why: two ring dowels round head studs, at opposite corners, line the head up with the bore
+  head_dowels = hole(deck, at: [[stud_x, stud_y], [-stud_x, -stud_y]], d: 14, depth: 6.3)
+  case_pin_hole = cut(along: [[-35.5, -35.5, -1], [-35.5, -35.5, 5.3]], d: 5)
+  frame case_pin = place(origin: [-35.5, -35.5, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_seat = place(origin: [0, 0, -9], z: [0, 0, 1], x: [1, 0, 0])
   // Screws for the chain guide and the pivot of the tensioner blade. Both cylinders use one casting; each is drilled on the sides its chain needs, because the slack run is on the exhaust side at the front and on the valley side at the rear
   // The lines from here to the end of this block are written by model/generators/chainpath.py
   let blade_pivot_y = -46.847 + 21.303 * hand

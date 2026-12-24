@@ -6,5 +6,9 @@ part "Alternator stator" {
   designation "Stator, 12 V 350 W"
   sketch plan on yz(10) { s = circle(d: 94) - circle(d: 40) }
   stator = extrude(plan, 24)
+  // why: three screws hold the stator to a raised ring inside the alternator cover. Their heads are sunk 7 mm, clear of the rotor. Before this the stator touched nothing
+  frame screw_face = place(origin: [10, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(screw_face, at: ring(center: [0, 0], d: 54, count: 3), d: 5.5, counterbore_d: 9.5, counterbore_depth: 7)
+  frame seat_face = place(origin: [17, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

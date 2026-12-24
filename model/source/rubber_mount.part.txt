@@ -1,0 +1,14 @@
+partdown 2
+part "Rubber mount" {
+  material "Natural rubber and steel" (density: 0.0025 g/mm3)
+  color "#26282b"
+  bought
+  designation "Rubber mount 15 x {tall}, M6 stud both ends"
+  // rough: the rubber's grade and stiffness are not chosen. Heat from the oil and the pipe above may call for silicone or EPDM
+  param tall: length = 12 in 8..20 "Rubber height"
+  sketch half on xz { profile = polygon([[0, -13], [2.95, -13], [2.95, 0], [7.5, 0], [7.5, tall], [2.95, tall], [2.95, tall + 13], [0, tall + 13]]) }
+  mount = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The far stud passes through the 4 mm frame of the bracket
+  frame stud = place(origin: [0, 0, tall + 4], z: [0, 0, 1], x: [1, 0, 0])
+}

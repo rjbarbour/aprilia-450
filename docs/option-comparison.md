@@ -1,6 +1,6 @@
 # Comparison of the three engine options
 
-This document compares three ways to rework or replace the engine of the owner's Aprilia RXV 450, and recommends which one to work on first. It is a provisional comparison for issue #7, dated 2026-12-23 and updated on 2026-12-24 with the owner's account of the existing engine and a corrected gearbox measurement. The owner makes the choice ([`INTENT.md`](../INTENT.md), section 6), and the choice is recorded under issue #30.
+This document compares three ways to rework or replace the engine of the owner's Aprilia RXV 450, and recommends which one to work on first. It is a provisional comparison for issue #7, dated 2026-12-23 and updated on 2026-12-24 with the owner's account of the existing engine, a corrected gearbox measurement, and new power estimates. The owner makes the choice ([`INTENT.md`](../INTENT.md), section 6), and the choice is recorded under issue #30.
 
 **Recommendation:** start by reworking the original engine (option 1). Treat fitting new internal parts (option 2) as the second stage of the same work. Keep the custom engine (option 3) as a design study, and as the fallback if the original engine cannot be saved. Nothing found so far rules out any of the three options.
 
@@ -126,25 +126,25 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
 
   | Load on the bearing wall | Fatigue factor (calculated) | Meets the target of 1.5? |
   |---|---|---|
-  | At 3,000 rpm with the raised inlet pressure | 1.13 | No |
-  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.23 | No |
-  | At 3,000 rpm without the raised inlet pressure | 1.55 | Yes |
+  | At 3,000 rpm with the raised inlet pressure | 1.14 | No |
+  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.21 | No |
+  | At 3,000 rpm without the raised inlet pressure | 1.51 | Yes |
 
-  These are the lowest factors for the weaker wall, in the left case half ([wall results by load](../model/checks/results-1798071962-5505/wall_fatigue.txt) and [by speed](../model/checks/results-1798071962-5505/wall_by_speed.txt)).
+  These are the lowest factors for the weaker wall, in the left case half ([wall results by speed](../model/checks/results-1798085895-1e16/wall_by_speed.txt)).
 
   The load with the raised inlet pressure is too severe, for the reason given under option 1.
 
 ### K4. Sustained road speed
 
-Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105)). The table gives the engine speed at 70 mph in fifth gear and the power at full throttle at that speed. The speeds are calculated in the [modified engine results](../tools/modified/results.md) and the powers in the [cylinder model results](../tools/cylinder/results.md). The low figure in each range leaves out pipe tuning, and the high figure uses the raised inlet pressure. These figures suggest that each engine has power in reserve. They must not be used to rank the engines, for the reasons given under rule K6.
+Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105)). In fifth gear that is about 7,600 rpm with the standard 15/48 sprockets, and about 7,000 rpm with the 15/44 sprockets proposed in [D-15](decisions.md) (calculated, [modified engine results](../tools/modified/results.md)). The table gives the power at full throttle at 7,000 and 8,000 rpm, which cover those speeds (calculated, [torque and power results](../tools/airflow/results.md)). Each cell gives the middle estimate and the 10 to 90% range. On these estimates, every option has at least about twice the power that 70 mph needs.
 
-| Sprockets | Engine speed at 70 mph | Options 1 and 2 | Option 3 |
+| Engine speed | 1. Reworked original | 2. New internals in the original cases | 3. Custom engine |
 |---|---|---|---|
-| Standard, 15/48 | about 7,600 rpm | 31 to 49 hp | 33 to 47 hp |
-| Proposed for options 1 and 2, 15/44 ([D-15](decisions.md)) | about 7,000 rpm | 29 to 46 hp | 31 to 44 hp |
+| 7,000 rpm | 43 hp (37 to 49) | 42 hp (36 to 48) | 42 hp (36 to 46) |
+| 8,000 rpm | 48 hp (41 to 54) | 47 hp (40 to 53) | 45 hp (40 to 50) |
 
-- **Options 1 and 2 (open).** Heat has not been worked out, so the result for oil and coolant temperatures is not known. The powers are for the original 13:1 pistons. The 12:1 pistons of option 2 would lower them slightly.
-- **Option 3 (open).** No oil cooler is drawn, although the owner has said that oil cooling is needed (2026-12-24), and the cooling capacity of the radiators is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)).
+- **Options 1 and 2 (open).** Without an oil cooler, the oil of the modified engine would settle at about 162 °C at a steady 70 mph, against an assumed limit of 130 °C (calculated, [D-30](decisions.md)). With the oil cooler that D-30 proposes, it would settle at about 102 °C (calculated). An oil cooler is therefore needed for this use, and none has been chosen. The coolant temperature has not been measured.
+- **Option 3 (open).** The owner requires an oil cooler (2026-12-24), and one is now drawn ([D-37](decisions.md)). Its cooling rate is calculated from an assumed air speed. The cooling capacity of the radiators is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)).
 
 ### K5. Oil change interval
 
@@ -164,10 +164,18 @@ Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/
 
 All three options are compared with both thresholds: the 45 hp set before scoring, and the 41 hp that follows from the lower published figure.
 
-**The power figures for the options are not comparable, and they must not be used to rank the engines.** Both ranges below come from the same cylinder model. The low figure leaves out pipe tuning. The high figure uses the inlet pressure that makes the model match the claimed 55 hp of the original engine. The custom engine was given the same rise in pressure, although its own pipe tuning has not been worked out. Separate work is estimating both engines on the same basis, and its results will replace these figures.
+The estimates below come from one model of the air and gas flow, with the same assumed inputs for every engine ([torque and power results](../tools/airflow/results.md)). They replace the earlier figures, which were not comparable. Nothing has been measured. The model is matched to the original engine's published 51.3 hp and 42 Nm, so its figure for the original engine is not a prediction.
 
-- **Options 1 and 2 (open).** At the proposed limit of 10,000 rpm, the model gives 37 to 55 hp (calculated, [modified engine results](../tools/modified/results.md)). Both thresholds fall inside that range. An earlier version of this comparison gave 49 to 54 hp, which assumed that the engine makes its claimed 55 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-8007872385)). The published figures of 51.3 and 55 hp for the standard engine are above both thresholds (documented). They apply to the standard engine, and the owner's engine has not been tested.
-- **Option 3 (open).** At 9,000 rpm, the highest speed calculated, the model gives 37 to 51 hp (calculated, [cylinder model results](../tools/cylinder/results.md)). Both thresholds fall inside that range too. The model has not been matched to a real engine.
+| Option | Speed at the rev limit | Highest power, middle estimate (calculated) | 10 to 90% range (calculated) |
+|---|---|---|---|
+| 1. Reworked original | 10,000 rpm | 53 hp | 47 to 59 hp |
+| 2. New internals in the original cases | 10,000 rpm | 52 hp | 46 to 58 hp |
+| 3. Custom engine | 9,000 rpm | 47 hp | 41 to 52 hp |
+
+The differences between the engines are more reliable than the figures themselves, because an error in an input that the engines share largely cancels. At 9,000 rpm the custom engine gives about 2.9 Nm less torque than option 2, with a range of 1.4 to 5.0 Nm (calculated). That is about 4 hp less. Option 2 also gains power by running to a higher speed.
+
+- **Options 1 and 2 (open).** The whole range is above both thresholds. The result stays open because the estimate rests on the published figures, and the owner's engine has not been tested.
+- **Option 3 (open).** The middle estimate is above both thresholds, but the 45 hp threshold falls inside the range. The straight pockets round the inlet valves hold the engine back at high speed. Opening them out would raise the estimate at 9,000 rpm to about 51 hp and lower the compression ratio, which costs torque at low speed (calculated).
 
 ### K7. Known failures of the original engine
 
@@ -180,9 +188,7 @@ In the original engine as first built, coolant could get into the oil at the joi
 ### K8. Original gearbox
 
 - **Options 1 and 2 (clear).** No evidence against either option was found.
-- **Option 3 (open).** The distance between the gearbox shafts agrees with the original within about 1 mm. It is 56.2 mm in the custom engine (calculated from the shaft positions in [`gearbox.asm.txt`](../model/source/gearbox.asm.txt); issue #17 gives it as 56.3 mm) and 55.9 mm in the original (measured on the engine scan, [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483)). An earlier finding that the custom distance was wrong has been withdrawn. Two points keep the result open:
-  - No gearbox or bare case has been measured.
-  - The right output bearing is drawn as 17 x 40 x 12 mm, but the original is 17 x 47 x 14 mm (documented, [#116](https://github.com/rjbarbour/aprilia-450/issues/116)). The cases can be redrawn to suit.
+- **Option 3 (open).** The distance between the gearbox shafts agrees with the original within about 1 mm. It is 56.2 mm in the custom engine (calculated from the shaft positions in [`gearbox.asm.txt`](../model/source/gearbox.asm.txt); issue #17 gives it as 56.3 mm) and 55.9 mm in the original (measured on the engine scan, [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483)). An earlier finding that the custom distance was wrong has been withdrawn. The right output bearing is now drawn at the original's size, 17 x 47 x 14 mm (documented, [#116](https://github.com/rjbarbour/aprilia-450/issues/116)). One point keeps the result open: no gearbox or bare case has been measured.
 
 ### K9. Quotation
 
@@ -191,13 +197,13 @@ In the original engine as first built, coolant could get into the oil at the joi
 
 ## 5. Scores
 
-Options 1 and 2 score 69% and 64%, and the custom engine scores 31%. Before the changes of 2026-12-24, they scored 67%, 64% and 29%. The owner's account raised option 1. The corrected gearbox measurement raised the custom engine.
+Options 1 and 2 score 69% and 64%, and the custom engine scores 32%. Before the changes of 2026-12-24, they scored 67%, 64% and 29%. The owner's account raised option 1. The corrected gearbox measurement and the new power estimate raised the custom engine.
 
 | Share of the highest total possible | 1. Reworked original | 2. New internals in the original cases | 3. Custom engine |
 |---|---|---|---|
-| With the weights in section 3 | 69% | 64% | 31% |
-| With all outcomes weighted equally | 72% | 67% | 33% |
-| With cost and risk left out | 67% | 63% | 37% |
+| With the weights in section 3 | 69% | 64% | 32% |
+| With all outcomes weighted equally | 72% | 67% | 36% |
+| With cost and risk left out | 67% | 63% | 38% |
 | With dependability and service interval only | 33% | 33% | 33% |
 | With the weights in section 3, and every score at the low end of its range | 36% | 31% | 3% |
 | With the weights in section 3, and every score at the high end of its range | 94% | 92% | 81% |
@@ -216,7 +222,7 @@ Each cell gives the score, followed by its range in brackets.
 | Cost | 2 | 3 (2–3) | 2 (1–3) | 0 (0–1) |
 | Risk of ending without a running engine | 2 | 2 (1–3) | 2 (1–2) | 0 (0–1) |
 | Mass | 1 | 3 (2–3) | 3 (2–3) | 1 (0–2) |
-| Peak power | 1 | 2 (1–3) | 2 (1–3) | 1 (0–3) |
+| Peak power | 1 | 2 (1–3) | 2 (1–3) | 2 (0–3) |
 | Power-to-weight and response | 1 | 2 (1–3) | 2 (1–3) | 1 (0–3) |
 | Cruising efficiency | 1 | 1 (0–3) | 1 (0–3) | 1 (0–3) |
 | Bought parts | 1 | 2 (1–2) | 2 (1–2) | 2 (1–3) |
@@ -239,10 +245,10 @@ These reasons are judgements. They draw on the evidence in section 4 and on the 
 - **Realistic to manufacture.** Option 1 needs repair work of a kind that a specialist has already done on this engine, so its score rises from 2 to 3. Option 2 also needs new pistons, which nobody has yet agreed to make. By contrast, the custom engine needs a full set of castings. The walls of the custom cases are as thin as 2.0 mm (measured in the [model](../model/README.md)), and no foundry has seen the design.
 - **Cost.** Parts and outside services for option 2 are put at £3,000 to £5,000 (assumed; the breakdown is below). Option 1 leaves out the made-to-order pistons, and the rebuild may already have covered some of the listed work. The score for option 3 uses the owner's estimate given under rule K9.
 - **Risk of ending without a running engine.** Options 1 and 2 start from an engine that has run since its rebuild, although it does not start at present. Every custom part would be new and untested.
-- **Mass.** Options 1 and 2 add about 0.7 kg of oil and a larger oil tank (calculated, [modified engine results](../tools/modified/results.md)). The custom engine is 36.9 kg as drawn (measured in the [model](../model/README.md), with assumed densities), and about 39 kg with the parts that are not yet drawn (assumed, [budgets](../tools/budgets/results.md)). The claimed mass of the original engine is 32.4 kg (documented, [reference data, section 14](reference/engine-reference-data.md)).
-- **Peak power.** Rule K6 in section 4 gives the evidence. The calculated ranges do not separate the options. Options 1 and 2 score one point more because published figures exist for the original engine, whereas no custom engine has been run.
-- **Power-to-weight and response.** This score follows from the scores for mass and peak power. Response has not been calculated.
-- **Cruising efficiency.** No fuel consumption figure exists for any option.
+- **Mass.** Options 1 and 2 add about 0.7 kg of oil and a larger oil tank (calculated, [modified engine results](../tools/modified/results.md)). The custom engine is 40.2 kg as drawn (measured in the [model](../model/README.md), with assumed densities), and about 41.1 kg with the parts that are not yet drawn (assumed, [budgets](../tools/budgets/results.md)). The claimed mass of the original engine is 32.4 kg (documented, [reference data, section 14](reference/engine-reference-data.md)).
+- **Peak power.** Rule K6 in section 4 gives the evidence. The score of the custom engine rises from 1 to 2, because its middle estimate is now above both thresholds on the same basis as the other options. The low end of its range stays at 0, because no custom engine has been run and part of the estimated range is below 45 hp.
+- **Power-to-weight and response.** The custom engine is estimated to make about 5 hp less than option 2 and to be about 8.6 kg heavier than the claimed mass of the original engine, so its score stays at 1. Response has not been calculated.
+- **Cruising efficiency.** At a steady 70 mph with 15/44 sprockets, option 2 is estimated to use 4.4 litres per 100 km and the custom engine 4.5 (calculated, [design basis](design-basis.md)). The difference is small against the uncertainty of the model, and no fuel consumption has been measured.
 - **Bought parts.** For the modified engine, 51 of the 56 lines in the parts list are standard or off the shelf, but some of those parts are no longer sold. For the custom engine, 77 of 115 lines are bought or carried over, and none has been confirmed to fit ([`data/bom.md`](../data/bom.md)).
 - **Gearbox carried over.** Rule K8 in section 4 gives the evidence.
 
@@ -266,8 +272,8 @@ The allowance leaves out labour, repairs to the cases or crank, and dyno time. I
 The comparison shows which engine would cost less to try and would carry less risk of ending without a running engine. It does not show which engine would be the most dependable.
 
 - **Options 1 and 2 are not separated.** The difference of five percentage points is well inside the uncertainty. The two options are also two stages of the same engine.
-- **The lead of options 1 and 2 over option 3 does not depend on the weights that were tried.** They still lead when all the weights are equal, and when cost and risk are left out. They would also still lead if the power estimates now being made gave the custom engine the same scores as options 1 and 2 for peak power and for power-to-weight and response. Its total would rise from 31% to 33%.
-- **Their lead does depend on the missing evidence.** If everything unknown went against options 1 and 2, they would fall to 36% and 31%. The custom engine scores 31% today, so option 1 would be a little above it and option 2 level with it. If everything unknown also went in favour of the custom engine, the custom engine would lead by a wide margin.
+- **The lead of options 1 and 2 over option 3 does not depend on the weights that were tried.** They still lead when all the weights are equal, and when cost and risk are left out.
+- **Their lead does depend on the missing evidence.** If everything unknown went against options 1 and 2, they would fall to 36% and 31%. The custom engine scores 32% today, so option 1 would be a little above it and option 2 a little below it. If everything unknown also went in favour of the custom engine, the custom engine would lead by a wide margin.
 - **Dependability and service interval do not separate the options.** Both are among the four outcomes with the highest weight.
 - **The comparison may be biased.** Claude recommended starting with the modified original engine earlier the same day (D-12), then wrote these rules and gave the scores. The evidence on the custom engine is also harsher, because more has been calculated for it.
 - **An independent review has checked the comparison.** The evidence review ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)) recalculated the totals. It lowered the best case for options 1 and 2 on dependability, and the owner's account has since raised it again. The order of the options did not change. The changes made on 2026-12-24 have not had an independent review.
@@ -297,7 +303,7 @@ Agreeing to this decides which engine the design work puts first. Building an en
 | The gearbox is worn beyond use and no replacement can be found | This counts against all three options |
 | Oil analysis does not support an interval longer than that of the original engine | Options 1 and 2 are excluded under rule K5, unless the oil system can be changed further |
 | The 30 hours in Aprilia's 2003 course proves to be an oil change interval for the same use | Options 1 and 2 need an interval longer than 30 hours to pass rule K5, and the 25 hours proposed in D-15 has to be worked out again |
-| The new power estimates show that an option cannot reach the threshold in rule K6 | That option is excluded, if the estimate rests on inputs confirmed on a real part. Otherwise its power scores change |
+| A power measurement on the owner's engine differs from the published figures | The model has to be matched again, and the power estimates for all three options change |
 | The owner decides that a product with long-term production matters more than the existing motorcycle | The outcomes and weights change, and the comparison has to be done again. Options 1 and 2 cannot be produced in number, because one dealer lists their main parts as no longer available |
-| A foundry and a machinist quote well below the owner's estimate | The scores of option 3 rise for cost and for being realistic to manufacture. Option 3 would still trail, because full marks on both would raise its total only to 44% |
+| A foundry and a machinist quote well below the owner's estimate | The scores of option 3 rise for cost and for being realistic to manufacture. Option 3 would still trail, because full marks on both would raise its total only to 46% |
 | A measurement or a later correction changes a figure used here | The score concerned is revised, and the change is recorded on issue #7 |

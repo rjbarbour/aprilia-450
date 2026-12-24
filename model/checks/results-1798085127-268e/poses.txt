@@ -1,0 +1,24 @@
+== 45
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg
+== 137
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg
+== 230
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg
+== 320
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg
+== 409.9
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg
+== 415
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg
+== 600
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg
+== 692.9
+No overlaps were found in a quick look at the meshes.
+269 bodies, 36.894 kg

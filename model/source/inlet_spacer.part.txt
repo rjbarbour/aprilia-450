@@ -1,0 +1,21 @@
+partdown 2
+part "Inlet spacer" {
+  material "Phenolic-cotton laminate" (density: 0.00136 g/mm3)
+  color "#6b4a2b"
+  made by machine
+  param head_bore: length = 36 in 32..40 "Bore at the head"
+  param throttle_bore: length = 38 in 36..42 "Bore at the throttle body"
+  param gap: length = 4 in 3..12 "Thickness, the distance from the head to the throttle body"
+  // why: a rigid spacer between two flat faces. It keeps the head's heat from the throttle body, and tapers from one bore to the other, so the air meets a slope of 14 degrees and not a 1 mm ledge. The cylinder assemblies set both bores from the head and the throttle body
+  // why: the two lugs copy the screw positions measured on the scan of the original head: 27.9 and 16.25 mm from the port's axis, on a diagonal. The head and the throttle body have the same outline
+  // rough: the laminate's grade is not chosen. It has to stand fuel, 120 degrees C and the screws' clamp load; the density is recalled
+  sketch plan on xy { outline = slot(from: [0, 0], to: [27.9, 16.25], width: 52, end_width: 17) + slot(from: [0, 0], to: [-27.9, -16.25], width: 52, end_width: 17) - circle(d: 6.6, center: [27.9, 16.25]) - circle(d: 6.6, center: [-27.9, -16.25]) }
+  plate = extrude(plan, gap)
+  sketch bore_half on xz { taper = polygon([[0, 0], [head_bore / 2, 0], [throttle_bore / 2, gap], [0, gap]]) }
+  bore = cut(bore_half, axis: y)
+  // The O-ring against the head sits in a groove 1.5 mm deep
+  sketch groove_plan on xy(1.5) { groove = circle(r: 23.6) - circle(r: 20.9) }
+  groove = cut(groove_plan, depth: 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame throttle_face = place(origin: [0, 0, gap], z: [0, 0, 1], x: [1, 0, 0])
+}

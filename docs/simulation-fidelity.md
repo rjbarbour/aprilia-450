@@ -6,7 +6,10 @@ Which level of simulation answers which question about the draft engine, what ea
 
 1. **Dyno pull and throttle control in Try it (issue #19): level 1**, a torque-map replay. It is labelled in the scene as illustrated, because the torque map is assumed.
 2. **Load checks on the engine models (issues #11, #12, #14, #170 and #178): level 2**, a crank-angle cylinder model run as a script outside the 3D Builds design. It supplies cylinder pressure against crank angle, which level 1 cannot.
-3. **Levels 3 and 4 wait.** Level 3 needs intake and exhaust dimensions that the project does not have. Level 4 is commissioned work and belongs after the option decision (issue #7).
+3. **Torque, power and knock margin (issues #172 and #197): level 3**, in [`tools/airflow`](../tools/airflow/README.md). The project does not hold the motorcycle's intake and exhaust dimensions, so they are drawn from assumed ranges and weighted by how well the original then matches its published torque and power. The result is a curve with a range, not a prediction.
+4. **Port flow of the custom head (issue #172): a limited level 4 calculation**, steady flow through the drawn ports in OpenFOAM, in [`tools/airflow/cfd`](../tools/airflow/cfd/port_flow.py). It supplies the valve flow that level 3 needs. A wider level 4 study of combustion or cooling is commissioned work and belongs after the option decision (issue #7).
+
+This recommendation was changed on 2026-12-24. Before that, levels 3 and 4 were to wait.
 
 The reason for the split is in the guide's fourth test: two pressure curves with the same mean indicated torque, 35.78 N·m, gave peak big-end reactions of 16.22 kN and 37.92 kN (calculated, synthetic single cylinder). A torque curve can drive a dyno display. It cannot size a rod or a bearing.
 
@@ -32,15 +35,15 @@ Status of each input in this project: held, assumed or missing.
 | Valve timing | 2 up | Held for the original (documented): [`engine-reference-data.md`](reference/engine-reference-data.md) §2. The model's cams have no ramps yet (issue #11) |
 | Valve lift against cam angle | 2 up | Held as drawn; changes with #11 |
 | Valve head and seat diameters | 2 up | Held as drawn; the original's are not yet read from a source |
-| Discharge coefficient against lift | 2 up | Assumed from textbook ranges until a flow bench or level 4 supplies it |
+| Discharge coefficient against lift | 2 up | Calculated for the custom head by steady port flow ([`tools/airflow`](../tools/airflow/README.md)); level 2 still uses values assumed from textbook ranges. No flow bench test exists |
 | Burn rate (start, duration, shape) | 2 up | Assumed; a family of curves, not one |
 | Wall heat-loss correlation | 2 up | Assumed (a published correlation at its default constants) |
-| Brake torque or power of the original | 1 up | Missing: no figure has been read from a source in this project |
+| Brake torque or power of the original | 1 up | Held as published claims only (documented): [`engine-reference-data.md`](reference/engine-reference-data.md) §2. No dyno curve is held |
 | Friction against speed | 1 up | Assumed |
 | Throttle body bore | 1 up | Held for the original (documented): [`engine-reference-data.md`](reference/engine-reference-data.md) §2. The model's value is a parameter of `model/source/throttle_body.part.txt` |
 | Inlet face diameter at the head | 2 up | Held (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6. Port geometry, separate from the throttle bore |
-| Intake tract and airbox dimensions | 3 | Missing |
-| Exhaust pipe lengths and diameters | 3 | Missing; only the exhaust face diameter is held (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6 |
+| Intake tract and airbox dimensions | 3 | Missing; assumed ranges in `tools/airflow/inputs.json` |
+| Exhaust pipe lengths and diameters | 3 | Missing; assumed ranges in `tools/airflow/inputs.json`. Only the exhaust face diameter is held (measured, engine scan): [`engine-reference-data.md`](reference/engine-reference-data.md) §6 |
 | Measured cylinder pressure | calibration of 2 up | Missing; needs a running original engine with a pressure transducer |
 
 ## How the levels connect

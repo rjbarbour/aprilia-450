@@ -1,0 +1,11 @@
+partdown 2
+part "Oil hose, pump to cooler" {
+  // why: from the union on the pump's pressure drilling, up between the arms of the bracket and over the starter motor to the cooler's left port
+  // rough: a route, not a made hose. The bend radius, 36 mm, is about what a convoluted PTFE hose of this bore allows (recalled); the hose's ends are plain, with no ferrules
+  material "PTFE hose with steel braid" (density: 0.0021 g/mm3)
+  color "#5b5f66"
+  bought
+  designation "Oil hose, 11 mm bore, PTFE with steel braid, for 1 MPa and 150 C, made to length"
+  route = tube(along: [[-54.00, -111.73, -65.01], [-54.00, -137.12, -48.10], [-58.00, -152.50, -17.40], [-43.00, -187.20, -0.62], [1.00, -187.20, -0.62]], d: 17, bend: 36, wall: 3)
+  frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

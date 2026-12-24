@@ -30,8 +30,8 @@ def num(src, pat): return float(re.search(pat, src).group(1))
 LAY = np.array([num(case, r'let lay_y = ([-\d.]+)'), num(case, r'let lay_z = ([-\d.]+)')])
 DECK = num(case, r'param deck: length = ([\d.]+)')
 HEAD_Z = num(text('barrel.part.txt'), r'param height: length = ([\d.]+)') + num(text('head_gasket.part.txt'), r'gasket = extrude\(plan, ([\d.]+)\)')   # the head's gasket face above the deck
-TEETH = tuple(int(num(text(part + '.part.txt'), r's = gear\((\d+), module')) for part in ('lay_shaft', 'cam_sprocket'))       # lay shaft's sprocket, camshaft's sprocket
-assert TEETH[0] == int(num(text('lay_sprocket_left.part.txt'), r's = gear\((\d+), module')), 'the two sprockets on the lay shaft differ, so the two camshafts would turn at different speeds'
+TEETH = tuple(int(num(text(part + '.part.txt'), r'\bs = gear\((\d+), module')) for part in ('lay_shaft', 'cam_sprocket'))       # lay shaft's sprocket, camshaft's sprocket
+assert TEETH[0] == int(num(text('lay_sprocket_left.part.txt'), r'\bs = gear\((\d+), module')), 'the two sprockets on the lay shaft differ, so the two camshafts would turn at different speeds'
 TIP_R = num(text('tensioner_plunger.part.txt'), r'\[0, -reach\], \[([\d.]+), -reach\]')       # radius of the plunger's round tip
 AF, AR = (math.radians(num(case, r'let %s = ([\d.]+) deg' % k)) for k in ('af', 'ar'))
 CAM = camgeom.head_geom()['cam'] + [0, HEAD_Z]     # the camshaft in the cylinder's own y, z

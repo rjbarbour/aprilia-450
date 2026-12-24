@@ -1,0 +1,7 @@
+Rod bolt M8 x 1, 18 mm under the head to the thread, 14 mm of thread in titanium. By hand; strengths recalled.
+  Preload 32.3 kN, 75% of yield. The bolt is then 75 micrometres longer.
+  Lost as the joint beds in (6 micrometres) 1.9 kN; lost when 100 K warmer 1.9 kN; left 28.5 kN
+  Pressure under the head 514 MPa, against 830 MPa yield of the titanium
+  Load that would strip the titanium thread about 101 kN, 3.1 times the preload
+  9,000 rpm: pull on the joint 13.1 kN, on each bolt with bending 8.5 kN. Factor against the joint opening 3.8; stress in the bolt swings 29 MPa either side of its mean, factor 1.7
+  9,900 rpm: pull on the joint 15.8 kN, on each bolt with bending 10.3 kN. Factor against the joint opening 3.1; stress in the bolt swings 35 MPa either side of its mean, factor 1.4

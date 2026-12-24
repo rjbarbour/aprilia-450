@@ -1,0 +1,16 @@
+partdown 2
+part "Water pump impeller" {
+  material "Stainless steel" (density: 0.0079 g/mm3)
+  color "#b7bcc2"
+  made by cast then machine as "Investment casting"
+  // why: 28 mm across. At 9,000 rpm of the crank its rim turns at 17 m/s, which is estimated to push 39 l/min against more pressure than the circuit asks for (calculated, tools/budgets)
+  // rough: six straight vanes stand in for curved ones; it is a press fit on the shaft, and the fit is not worked out
+  sketch disc_plan on yz(127.5) { disc = circle(d: 28) }
+  disc = extrude(disc_plan, 1.5)
+  sketch vane_plan on yz(129) { vanes = spin(rect(8, 1.4, center: [9.8, 0]), count: 6) + circle(d: 13) }
+  vanes = extrude(vane_plan, 5.5)
+  sketch nose_plan on xy { nose = polygon([[131, 5.2], [131, 8], [136, 8], [134.5, 5.2]]) }
+  nose = cut(nose_plan, axis: x)
+  shaft_bore = cut(along: [[120, 0, 0], [140, 0, 0]], d: 8)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
