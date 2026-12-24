@@ -1018,7 +1018,7 @@
   "starting.thrust_outer": ["starting.rotor", 0.1]
  },
  "sources": {
-  "barrel.part.txt": "35a7fbbf15673731",
+  "barrel.part.txt": "f13aae6d68504c30",
   "bearing.part.txt": "8d30eadec01afc3d",
   "bearing_plate.part.txt": "d05e2037d3017a79",
   "bronze_washer.part.txt": "e4758ba57659921a",
@@ -1059,7 +1059,7 @@
   "gearbox.asm.txt": "9233c7b7a22e3cbd",
   "guard_screw.part.txt": "bc70c57b52c31914",
   "head.part.txt": "811977331243b86c",
-  "head_gasket.part.txt": "3311c1f8a0abe623",
+  "head_gasket.part.txt": "e1112e8199b0a846",
   "head_washer.part.txt": "c0fe79b0c6cc7ae8",
   "idler_clip.part.txt": "c9c616d270df0662",
   "idler_pin.part.txt": "64a45176cacc0269",

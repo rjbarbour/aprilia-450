@@ -11,8 +11,9 @@ part "Cylinder barrel" {
   param spigot: length = 46 in 30..50 "Spigot depth into the case"
   param stud_x: length = 44 in 40..48 "Stud spacing across, half"
   param stud_y: length = 40.5 in 38..44 "Stud spacing along, half"
-  let wall_r = bore / 2 + 4.5
-  let jacket_r = wall_r + 5.5
+  // why: the jacket was 5.5 wide and the bore wall 4.5 thick with a free top edge. A narrower jacket makes the coolant move faster, and the metal it gives up goes to the bore wall. Ties across the jacket were calculated and left out: they hold the wall where they stand, but it bends as much between them, and they stop it growing when it is hot (decision D-32)
+  let wall_r = bore / 2 + 6.5
+  let jacket_r = wall_r + 3.5
   let outer_r = jacket_r + 4
 
   // why: a separate barrel on a low case deck, so the piston and pin go on in the open and the barrel then slides over the rings
