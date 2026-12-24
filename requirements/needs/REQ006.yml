@@ -1,7 +1,7 @@
 active: true
 derived: false
 gap: |
-  A failure-mode list traced to checks (#60), the failure record of the original (#5), and a starting torque calculation.
+  Checks for the failure modes that have none (#60), and a starting torque calculation.
 header: |
   Starts and runs dependably
 level: 1.6
