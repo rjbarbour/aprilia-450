@@ -1,6 +1,6 @@
 # Stress and fatigue of the custom engine's main parts
 
-These scripts work out the stress in the custom engine's main bearing walls, crank, rods, cylinder head and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14 and #170). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the piston, the exhaust rocker, the studs, the gears and the rod bolts.
+These scripts work out the stress in the custom engine's main bearing walls, crank, rods, cylinder head, exhaust rocker and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14 and #170). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the piston, the studs, the gears and the rod bolts.
 
 Every result is calculated, most of it from assumed strengths and an uncalibrated cylinder model. Nothing has been built or tested. A result above the target does not show that a part is safe.
 
@@ -67,6 +67,15 @@ python3 $S/lug/lug.py $W/left.step left 1.6
 python3 $S/lug/lug.py $W/right.step right 1.6
 ```
 
+**Exhaust rocker**
+
+```
+sh $ENGINE_CAD $M --only rocker.part --step $W/rocker.step
+python3 $S/rocker/rocker.py $W/rocker.step
+```
+
+`--finest 0.65` gives a finer mesh, and `--pin held` holds the bore still, as the build tool's own stress test does.
+
 ## Method and limits
 
 - **Fatigue.** Goodman's line on the worst plane at each point, with no credit for mean compression. The target factor is 1.5 (assumed). The strengths are at the head of each script with their evidence status.
@@ -76,6 +85,7 @@ python3 $S/lug/lug.py $W/right.step right 1.6
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp and the friction are assumed.
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).
+- **Rocker.** The bore bears on the pin only where the two touch, without friction. The pin bends as a beam that the cam cap holds rigidly. The stress close to the roller's pin and the valves is left out, because it depends on how the load is spread. The allowance is 0.33 of an assumed yield strength of 650 MPa, as in decision D-41.
 - **Lugs.** The highest stress is at corners and still changes with the mesh, so use the range from several element sizes.
 - **Mesh.** The solvers were not compared with a second program. Each script was run again in this form on 24 December 2026 and gave the result that it had given before (the crank 1.75 at 2,000 rpm on the 42 N m curve, the head 1.23, the left lug 3.0 kN and the right 2.1 kN up and down). The force left over on each balanced part is printed, and it should be small beside the loads. `head/gas.py` then had its clearance volume corrected, which lowers the gas film from 575 to 571 W/m²K; the head's lowest factors stay at 1.23 and 1.31.
 
@@ -89,6 +99,7 @@ python3 $S/lug/lug.py $W/right.step right 1.6
 | `case/` | Mesh, stress for a unit of each load, fatigue of the two main bearing walls on the whole-case mesh and on a finer one, and the load on each screw of the joint between the halves |
 | `crank/` | Mesh and fatigue of the crank, and of the rod with its cap |
 | `head/` | Gas film, coolant flow, temperature, stress and fatigue of the head |
+| `rocker/` | Stress and fatigue factor of the exhaust rocker on a loose pin |
 | `lug/` | Load that each upper mount lug carries at the target factor |
 | `head/gas.json` | Written by `head/gas.py` |
 | `head/wall_film.npz` | Written by `head/wall_film.py` |

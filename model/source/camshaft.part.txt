@@ -32,7 +32,7 @@ part "Camshaft" {
   inlet_lobe_a = extrude(in_a_plan, 12)
   sketch in_b_plan on yz(-22.5) { lobe = turn(inlet_shape(1), inlet_at) }
   inlet_lobe_b = extrude(in_b_plan, 12)
-  // why: 6 mm wide so its nose passes between the two inlet buckets, which stand 7.04 mm apart; the rocker's roller is 7 mm wide, so the lobe bears on 6 mm of it. A wider lobe needs the buckets further apart or the exhaust lobe moved outside them
+  // why: 6 mm wide so its nose passes between the two inlet buckets, which stand 7.04 mm apart; the rocker's roller is 8 mm wide, so the lobe bears on 6 mm of it. A wider lobe needs the buckets further apart or the exhaust lobe moved outside them
   sketch ex_plan on yz(-3) { lobe = turn(exhaust_shape(1), exhaust_at) }
   exhaust_lobe = extrude(ex_plan, 6)
   // why: nothing held the shaft endways but its lobes. A thin collar beside the lobe and the end flange now bear on the two sides of the far bearing, with 0.1 mm of clearance at each. The bearing's own oil runs out over both faces
