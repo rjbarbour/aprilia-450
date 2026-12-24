@@ -179,6 +179,10 @@ part "Cylinder head" {
   frame floor = place(origin: [0, 0, 50], z: [0, 0, 1], x: [1, 0, 0])
   studs = hole(floor, at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]], d: 10.5)
 
+  // why: ring dowels in the gasket face, round the two studs at opposite corners, line the head up with the barrel
+  frame dowel_face = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  head_dowels = hole(dowel_face, at: [[44, -40.5], [-44, 40.5]], d: 14, depth: 6.3)
+
   // Water: kidneys rise from the barrel's open deck at each side, joined over the exhaust ports by a cored gallery, out through the spigot
   // rough: cores are simplified; the gallery does not pass round the inlet side
   sketch kidney_plan on xy(36) {

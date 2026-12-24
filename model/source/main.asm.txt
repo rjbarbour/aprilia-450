@@ -4,8 +4,8 @@ assembly "77 degree V-twin engine, second pass" {
   use case_left = part("case_left.part")
   use case_right = part("case_right.part")
   joint case_joint = fixed(case_left.world_fix, case_right.joint_face, same_way: true)
-  // Joint screws, from the left: seven M7 and nine M6
-  use case_screw_1 = part("case_screw_m6.part", length: 80)
+  // Joint screws, from the left: seven M7 and ten M6
+  use case_screw_1 = part("case_screw_m6.part", length: 85)
   joint case_screw_1_in = fixed(case_left.joint_screw_1, case_screw_1.seat, same_way: true)
   use case_screw_2 = part("case_screw_m7.part", length: 80)
   joint case_screw_2_in = fixed(case_left.joint_screw_2, case_screw_2.seat, same_way: true)
@@ -25,7 +25,7 @@ assembly "77 degree V-twin engine, second pass" {
   joint case_screw_9_in = fixed(case_left.joint_screw_9, case_screw_9.seat, same_way: true)
   use case_screw_10 = part("case_screw_m6.part", length: 70)
   joint case_screw_10_in = fixed(case_left.joint_screw_10, case_screw_10.seat, same_way: true)
-  use case_screw_11 = part("case_screw_m6.part", length: 70)
+  use case_screw_11 = part("case_screw_m6.part", length: 75)
   joint case_screw_11_in = fixed(case_left.joint_screw_11, case_screw_11.seat, same_way: true)
   use case_screw_12 = part("case_screw_m6.part", length: 75)
   joint case_screw_12_in = fixed(case_left.joint_screw_12, case_screw_12.seat, same_way: true)
@@ -37,6 +37,12 @@ assembly "77 degree V-twin engine, second pass" {
   joint case_screw_15_in = fixed(case_left.joint_screw_15, case_screw_15.seat, same_way: true)
   use case_screw_16 = part("case_screw_m7.part", length: 80)
   joint case_screw_16_in = fixed(case_left.joint_screw_16, case_screw_16.seat, same_way: true)
+  use case_screw_17 = part("case_screw_m6.part", length: 80)
+  joint case_screw_17_in = fixed(case_left.joint_screw_17, case_screw_17.seat, same_way: true)
+  use case_dowel_1 = part("ring_dowel.part")
+  joint case_dowel_1_in = fixed(case_left.case_dowel_1, case_dowel_1.joint_face, same_way: true)
+  use case_dowel_11 = part("ring_dowel.part")
+  joint case_dowel_11_in = fixed(case_left.case_dowel_11, case_dowel_11.joint_face, same_way: true)
 
   // Crank train: its spin joint is the one that drives every other motion
   use crank_train = assembly("crank_train.asm")
@@ -113,6 +119,7 @@ assembly "77 degree V-twin engine, second pass" {
   fit case_screw_14_thread = threaded(case_screw_14, case_right, pitch: 1)
   fit case_screw_15_thread = threaded(case_screw_15, case_right, pitch: 1)
   fit case_screw_16_thread = threaded(case_screw_16, case_right, pitch: 1)
+  fit case_screw_17_thread = threaded(case_screw_17, case_right, pitch: 1)
   fit plate_screw_1_thread = threaded(gearbox.plate_screw_1, case_left, pitch: 0.8)
   fit plate_screw_2_thread = threaded(gearbox.plate_screw_2, case_left, pitch: 0.8)
   fit plate_screw_3_thread = threaded(gearbox.plate_screw_3, case_left, pitch: 0.8)

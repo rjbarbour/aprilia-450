@@ -6,7 +6,7 @@ part "Primary pinion, 22 teeth" {
   bought
   designation "Primary pinion, 22 teeth, from the same engine as the clutch"
   // why: 22 to 56 primary reduction, carried over from the original
-  sketch plan on yz { g = gear(22, module: 2.5, arcs: true) - circle(d: 30) }
+  sketch plan on yz { g = gear(22, module: 2.5, arcs: true) - circle(d: 30) - rect(4.02, 3.8, center: [0, 14.9]) }
   gear_body = extrude(plan, 12)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

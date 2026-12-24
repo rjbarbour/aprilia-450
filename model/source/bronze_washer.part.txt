@@ -1,0 +1,13 @@
+partdown 2
+part "Bronze thrust washer" {
+  material "Phosphor bronze" (density: 0.0088 g/mm3)
+  color "#b5763a"
+  bought
+  designation "Bronze thrust washer {inner} x {outer} x {thick}"
+  param inner: length = 12.2 in 8..40 "Bore"
+  param outer: length = 26 in 12..60 "Outside diameter"
+  param thick: length = 1.3 in 0.5..3 "Thickness"
+  sketch plan on yz { r = circle(d: outer) - circle(d: inner) }
+  washer = extrude(plan, thick)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

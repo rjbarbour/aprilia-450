@@ -1,0 +1,13 @@
+partdown 2
+part "Primary gear nut and washer" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Nut M18 x 1.25, left-hand thread, 27 across the flats, with washer 18.5 x 36 x 2"
+  // why: the original's thread and its 160 Nm (documented). The nut clamps the pinion, the shim and the timing gear against the crank's shoulder, and the friction of those faces is meant to carry the drive; the keys set the position
+  sketch washer_plan on yz(-2) { w = circle(d: 36) - circle(d: 18.5) }
+  washer = extrude(washer_plan, 2)
+  sketch nut_plan on yz(-10) { n = ngon(6, across: 27) - circle(d: 18) }
+  nut = extrude(nut_plan, 8)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

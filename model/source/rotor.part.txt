@@ -8,9 +8,11 @@ part "Alternator rotor" {
   // why: the bore follows the crank's taper (13 to 10 mm radius over 38 mm), drawn 0.01 mm clear. It was a plain 24 mm bore, which cut 0.05 mm into the taper
   // why: the rotor gripped only 6 mm of the taper; a hub now carries the taper to its end, inside the stator
   // why: the starter clutch's ring sits in a 1 mm recess in the inner face and is held by six countersunk M6 screws, as the original's ring is held by M6 screws. Their heads lie flush, clear of the stator
-  // rough: the key and its slot are not drawn
+  // why: the slot takes the 3 mm Woodruff key in the crank. The key sets the rotor's position for the ignition; the taper carries the torque
   sketch half on xy { profile = polygon([[1, 13], [2.1, 11.898], [26.5, 9.971], [26.5, 17], [6, 17], [6, 50], [38, 50], [38, 56], [0, 56], [0, 39.02], [1, 39.02]], corner: [0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0, 0]) }
   rotor = revolve(half, axis: x)
+  sketch key_plan on yz(28) { slot = rect(4.55, 3.02, center: [10.275, 0]) }
+  key_slot = cut(key_plan, depth: 29)
   frame outer_face = place(origin: [6, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   ring_screws = hole(outer_face, at: ring(center: [0, 0], d: 68, count: 6), d: 6.4, countersink_d: 12)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

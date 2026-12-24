@@ -25,8 +25,9 @@ part "Camshaft" {
   journal_far = extrude(journal_plan, 10)
   sketch journal2_plan on yz(23) { journal = circle(d: 24) }
   journal_near = extrude(journal2_plan, 10)
+  // why: the sprocket sits on the last 2.5 mm of the stub and is clamped to its end face by one M10 x 1 screw in the shaft's own 9 mm bore. A 3 mm pin sets the timing. The original uses a taper and one M16 x 1 screw (documented); there is no room for that screw here
   sketch drive_plan on yz(33) { stub = circle(d: 18) }
-  drive_stub = extrude(drive_plan, 44)
+  drive_stub = extrude(drive_plan, 35.3)
   sketch in_a_plan on yz(10.5) { lobe = turn(inlet_shape(1), inlet_at) }
   inlet_lobe_a = extrude(in_a_plan, 12)
   sketch in_b_plan on yz(-22.5) { lobe = turn(inlet_shape(1), inlet_at) }
@@ -34,13 +35,20 @@ part "Camshaft" {
   // why: 6 mm wide so its nose passes between the two inlet buckets, which stand 7.04 mm apart; the rocker pad is 10 mm wide, so the lobe bears on 6 mm of it. A wider lobe needs the buckets further apart or the exhaust lobe moved outside them
   sketch ex_plan on yz(-3) { lobe = turn(exhaust_shape(1), exhaust_at) }
   exhaust_lobe = extrude(ex_plan, 6)
-  oil_bore = cut(along: [[-39, 0, 0], [78, 0, 0]], d: 9)
+  // why: nothing held the shaft endways but its lobes. A thin collar beside the lobe and the end flange now bear on the two sides of the far bearing, with 0.1 mm of clearance at each. The bearing's own oil runs out over both faces
+  sketch collar_plan on yz(-22.9) { collar = circle(d: 27) }
+  thrust_collar = extrude(collar_plan, 1)
+  oil_bore = cut(along: [[-39, 0, 0], [69, 0, 0]], d: 9)
+  frame drive_end = place(origin: [68.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sprocket_tap = hole(drive_end, at: [0, 0], thread: "M10x1", depth: 20, thread_depth: 18)
+  timing_pin_hole = cut(along: [[64.8, 7, 0], [69, 7, 0]], d: 3)
+  frame timing_pin = place(origin: [68.3, 7, 0], z: [1, 0, 0], x: [0, 1, 0])
   // why: the decompressor. A pin comes out of the exhaust lobe's base circle and holds the exhaust valves a little open while the starter turns the engine, so that it has less compression to push against. The original carries its decompressor inside a hollow camshaft too. The pin meets the rocker pad hold_at crank degrees before top dead centre on the compression stroke
   // why: the flange on the end carries the weight that draws the pin in once the engine runs. The weight swings about a pin 12 mm off the shaft's axis; a weight on the axis itself would feel no pull from the speed
   param hold_at: angle = 105 in 70..140 "Decompressor pin meets the rocker, crank degrees before top dead centre"
   let pin_at = 90 deg - hand * (180 deg - hold_at / 2)
   sketch flange_plan on yz(-38) { flange = circle(r: 15) - circle(d: 9) }
-  end_flange = extrude(flange_plan, 3)
+  end_flange = extrude(flange_plan, 4.9)
   lift_pin_hole = cut(along: [[0, 0, 0], [0, 16 * cos(pin_at), 16 * sin(pin_at)]], d: 4.02)
   pivot_pin_hole = cut(along: [[-39, 12 * cos(pin_at + 90 deg), 12 * sin(pin_at + 90 deg)], [-34, 12 * cos(pin_at + 90 deg), 12 * sin(pin_at + 90 deg)]], d: 4)
   stop_pin_hole = cut(along: [[-39, 10.404 * cos(pin_at + 35.218 deg), 10.404 * sin(pin_at + 35.218 deg)], [-34, 10.404 * cos(pin_at + 35.218 deg), 10.404 * sin(pin_at + 35.218 deg)]], d: 4)
