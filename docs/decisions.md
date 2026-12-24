@@ -232,6 +232,32 @@ Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #17
 
 No mount, output shaft or port face moves.
 
+## D-31 An oil-to-air cooler below the front exhaust pipe in the custom engine (2026-12-24)
+
+The owner requires oil cooling on this engine (2026-12-24). The type, size and place are drafting choices made by Claude under section 6 of `INTENT.md`, for issue #156. Nothing has been built. Figures and what is not settled are in [`model/README.md`](../model/README.md#oil-cooler-issue-156).
+
+- **Air, not coolant.** A coolant exchanger would add about 3.3 kW to the radiators at a steady 70 mph and take them past their 12 kW design point (calculated on [issue #13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8016115575)). It would also need 110 to 165 W/K, against about 41 W/K for an air cooler. The cost is that the core stands in the open, behind the front wheel.
+- **Sixteen rows, lying across the engine ahead of the case.** It lies within the width of the radiators. The same core upright on the right stood further out than the radiators, where a fall would reach it first. A 19-row core was not chosen, because it needs more room and 16 rows are calculated to be enough if air reaches the core at 5 m/s. That speed is assumed.
+- **Hung on the engine, on rubber.** The frame has no tube near this place. The rubber mounts are meant to keep the engine's shaking from cracking the core.
+- **A thermostat valve in the case, not a block in the hoses.** The blocks that were found are too large for the space. One valve in the case also saves four hose joints. The cost is that no bought valve of this size has been found.
+- **Return ahead of the filter.** The filter element is meant to catch anything the cooler sheds.
+
+**Interface.** No frame mount, output shaft or port face changes. The tank's oil hoses would have to run about 10 mm further out than they are sketched in the bike mock-up.
+
+Reversal: a measured air speed behind the front wheel well under 5 m/s; an oil temperature on a running engine that shows the cooler is too small or not needed; no thermostat valve that fits, which would send the design back to a block in the hoses; or a frame scan that offers a safer place.
+
+## D-32 Narrower coolant jacket and thicker bore wall in the custom engine's barrels (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #182. Nothing has been built. The figures are calculated by [`barreljacket.py`](../model/checks/barreljacket.py) and set out in [`model/README.md`](../model/README.md#barrel-jacket-issue-182).
+
+- **A 3.5 mm jacket in place of 5.5 mm.** The coolant moves faster in the narrower gap, so the bore wall runs closer to the coolant's temperature.
+- **A 6.5 mm bore wall in place of 4.5 mm.** The 2 mm taken from the jacket goes to the wall, so the barrel's outside stays the same. The top of the wall still stands free, as in many open-deck barrels (recalled), and is calculated to move and strain less.
+- **No ties between the bore wall and the outer wall.** Eight ties would lower the movement, but not the stress in the bore wall. The bore wall runs hotter than the outer wall, and with ties that alone would put about 94 MPa into the ties and 123 MPa into the outer wall at a difference of 50 K (assumed).
+
+**Interface.** No frame mount, output shaft or port face changes.
+
+Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stress that shows the free top edge moving enough to hurt the gasket.
+
 ## D-33 Output shaft bearings, collar and sprocket place in the custom engine (2026-12-24)
 
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #116. Nothing has been built.

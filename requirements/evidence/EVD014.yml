@@ -11,16 +11,16 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 269 bodies, 36.90 kg
+- keyword: 358 bodies, 38.93 kg
   path: model/README.md
   type: file
 result: unclear
-reviewed: K0ziyy8gGxld5pJKTaX5E2vW8dBZgkH4qVMfQJ_rl40=
+reviewed: 9dye89LfOAgVtS01TLrpCryehG3Lk43UumgSnpmIUd0=
 source: |
   tools/budgets/results.md
   model/README.md
   https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105
 status: calculated
 text: |
-  36.9 kg from the model's volumes and assumed densities, 14% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 4 kg (assumed), including an oil cooler, which would make it about 39 kg. The outline has not been compared.
-version: 1798085895-1e16
+  38.9 kg from the model's volumes and assumed densities, 20% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 3 kg (assumed), which would make it about 40.5 kg. The outline has not been compared.
+version: 1798087568-0cc2
