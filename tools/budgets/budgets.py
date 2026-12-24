@@ -79,7 +79,7 @@ def mass():
         ["As drawn", f"{drawn / 1000:.1f}", f"{drawn / 1000 - c:+.1f} kg, {100 * (drawn / claim - 1):+.0f}%"],
         ["And with the parts not drawn", f"{est[1]:.1f} ({est[0]:.1f} to {est[2]:.1f})", f"{est[1] - c:+.1f} kg ({est[0] - c:+.1f} to {est[2] - c:+.1f}), {100 * (est[1] / c - 1):+.0f}%"],
         ["The same, less parts the claim may leave out", f"{est[1] - out_of_claim / 1000:.1f}", f"{est[1] - out_of_claim / 1000 - c:+.1f} kg"]])
-    lines += [f"The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to {out_of_claim / 1000:.2f} kg. "
+    lines += [f"The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to {out_of_claim / 1000:.2f} kg. "
               "Oil, coolant and hoses are in none of these figures.", ""]
     return lines
 
