@@ -1,0 +1,15 @@
+partdown 2
+part "Oil jet, cylinder head" {
+  material "Brass" (density: 0.0085 g/mm3)
+  color "#c8a84b"
+  bought
+  designation "Screw-in jet M5 x 0.8, {jet} mm hole, 7 long, with a screwdriver slot"
+  param jet: length = 1.1 in 0.8..2 "Hole"
+  // why: the jet sets how much oil each head takes, so that the crank's bearings keep their pressure. It screws in from the gasket face, so it can be changed when the head is off. It must sit below the face
+  // rough: a carburettor main jet with this thread may serve (recalled); none is chosen. It is meant to be held with thread-lock (assumed)
+  sketch half on xz { profile = polygon([[jet / 2, -7], [2.05, -7], [2.05, 0], [jet / 2, 0]]) }
+  jet_body = revolve(half, axis: y)
+  sketch slot_plan on xy(1) { s = rect(5, 0.8) }
+  slot = cut(slot_plan, depth: 2.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

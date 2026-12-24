@@ -109,7 +109,7 @@ tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensio
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
 lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,,,,
-oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.part,,,,Bought rotors in a custom housing
+oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.part,,,,"Bought rotors in a custom housing. Four rotor sets: feed, crank scavenge and one for each side chest. No source has been looked for, and the widths are not worked out"
 oil-pump-gear,custom,Oil pump drive gear and shaft,Lubrication and cooling,,custom,,,,,,,,oil_pump_gear.part,,,,
 oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,filter_element.part,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
@@ -117,6 +117,8 @@ relief-valve,custom,Oil pressure relief valve,Lubrication and cooling,,off-the-s
 oil-union,custom,Oil hose union,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_spigot.part,,,,
 breather-valve,custom,Crankcase breather reed valve,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_valve.part,,,,"One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out"
 breather-valve-screw,custom,Crankcase breather reed valve screw,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_screw.part,,,,
+head-oil-jet,custom,Oil jet to the cylinder head,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_jet.part,,,,"M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen"
+head-oil-ring,custom,"O-ring, head oil riser",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_ring.part,,,,
 oil-plug,custom,Oilway plug,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_plug_flush.part,,,,
 water-pump,custom,Water pump housing,Lubrication and cooling,,custom,,,,,,,,water_pump.part,,,,
 water-pump-shaft,custom,Water pump gear and shaft,Lubrication and cooling,,custom,,,,,,,,water_pump_shaft.part,,,,

@@ -55,6 +55,13 @@ part "Cylinder barrel" {
   inlet_spigot = tube(along: [[-22, -44, 17], [-22, -70, 17]], d: 16)
   inlet_bore = cut(along: [[-22, -40, 17], [-22, -71, 17]], d: 11)
 
+  // why: oil for the head rises through the barrel outside its water jacket. An O-ring in a recess in the lower face seals it at the case; the head gasket seals it at the top
+  let oil_x = 52
+  let oil_y = -32
+  oil_riser = cut(along: [[oil_x, oil_y, -1], [oil_x, oil_y, height + 1]], d: 4)
+  oil_ring_recess = cut(along: [[oil_x, oil_y, -1], [oil_x, oil_y, 1.1]], d: 7.4)
+  frame oil_ring_seat = place(origin: [oil_x, oil_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame top = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -148,3 +148,15 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** The mount does not move. The bolt holes, their diameters and the outer faces of the lugs are unchanged. The added metal is on the inner side, where the frame has no part.
 
 Reversal: a measured or calculated frame stiffness that puts the load on a lug above 1.0 kN; a barrel or chain tunnel that needs the space of a rib; or a casting supplier who cannot make the ribs.
+
+## D-24 Oil feeds to both cylinder heads, chest drains and a larger tank feed in the custom engine (2026-12-24)
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #160. They answer the failure "camshafts and rockers run dry" from the review on issue #60. Nothing has been built. The figures and their basis are in [`model/README.md`](../model/README.md).
+
+- **Internal feed.** Filtered oil reaches each head through drillings in the case, barrel and head. The original uses a pipe inside the flywheel cover (documented, Aprilia's 2003 technical course, page 35). An internal feed needs no pipe or joint that can be knocked. It adds a sealed joint at each end of each barrel.
+- **Jet in the head.** A removable jet of 1.1 mm bore limits each feed, so that the main bearings keep their pressure at idle (calculated).
+- **Drains.** Each cam box drains to its chain tunnel. The two side chests are joined by a drilling and emptied by a second pair of scavenge rotors, so that the crankcase breather valve of D-20 is not bypassed. This settles the first open point of D-20.
+- **Tank feed.** A union of 12 mm bore and a 17 x 7 mm cored slot replace the 7 mm drilling.
+
+**Interface.** No frame mount, output shaft or port face moves. The tank feed hose becomes 12 mm in bore.
+
+Reversal: a bearing wall that fails its target with the new drillings; a gasket maker who cannot seal the oil hole; a flow test that shows too little oil at the camshafts or too little pressure left at the main bearings; or a scavenge pump that cannot empty the chests. The 3D Builds version to go back to is `1798080941-3543`; the change was saved in `1798081553-3c7a`.
