@@ -243,3 +243,17 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** The output shaft does not move. The sprocket's middle moves from a placeholder at 97 mm to 102.4 mm, where the original shaft would carry it (calculated from the scan).
 
 Reversal: a measurement of the original shaft that shows a different collar or shoulder, or a roller bearing that the original shaft's journal does not fit.
+
+## D-34 Screws and seals of the side covers, valve covers, starter and water pump in the custom engine (2026-12-24)
+
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #173. Nothing has been built. Sizes are assumed unless marked.
+
+- **Side covers.** Eleven M6 screws hold the alternator cover and twelve hold the clutch cover. The gaps between neighbouring screws are 40 to 85 mm (calculated). Two hollow dowels centre each cover. The spacing has not been checked against the clamp load that the joint needs.
+- **Valve covers.** Six M6 screws hold each cover. Four pass through lugs outside the cover, and one passes through a column at the front. The one at the rear has a low head, because the roof there is only 6 mm above the joint.
+- **Sealing.** The covers are sealed by a film of liquid sealant, which is not drawn. A gasket or a rubber cord was not chosen, because a gasket changes the height of the side covers and a cord needs a wider joint face. The cost is that the joint faces must be cleaned and sealed again each time a cover comes off, and the valve covers come off for each valve check.
+- **Starter.** Two M6 screws and a flange face hold it to the left case half. Its nose centres it in the case, and an O-ring seals the nose. The starter is a stand-in until a motor is chosen, and the screws will follow that motor.
+- **Water pump.** Three M5 screws hold it to the alternator cover. The shaft now reaches 13 mm into the pump body, in a plain bore. The impeller, bearing and seal are issue #13.
+
+**Interface.** No frame mount, output shaft or port face changes. The room between the frame and the new lugs on the valve covers has not been measured.
+
+Reversal: a clamp load calculation that asks for more screws; a frame measurement that leaves no room for a lug; a starter or water pump with other fixings; or a choice of a reusable valve cover gasket, for shorter valve checks.

@@ -1,7 +1,8 @@
 {
  "loose": [
   {"parts": ["starting.thrust_inner"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
-  {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."}
+  {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
+  {"parts": ["lube.cooler_front_nut_1", "lube.cooler_front_nut_2", "lube.cooler_front_nut_3", "lube.cooler_front_nut_4", "lube.cooler_guard", "lube.cooler_shield"], "joined_by": "seals only", "reason": "Deliberate: the guard and the heat shield hang with the oil cooler on four rubber mounts, whose steel studs are bonded to the rubber."}
  ],
  "must_touch": [
   {"parts": ["case_left", "case_right"], "reason": "The case halves bolt together on the joint face."},
@@ -15,8 +16,14 @@
   {"parts": ["rear.gasket", "rear.barrel"], "reason": "The head gasket seals on the barrel."},
   {"parts": ["rear.gasket", "rear.head"], "reason": "The head gasket seals on the head."},
   {"parts": ["rear.cover", "rear.head"], "reason": "The valve cover seals on the head."},
-  {"parts": ["starting.starter", "case_left"], "reason": "The case carries the starter motor.", "fault": "Fault, issue #173: the starter touches only its gear."},
-  {"parts": ["cooling.water_pump_shaft", "cooling.water_pump"], "reason": "The pump carries its shaft.", "fault": "Fault, issues #13 and #173: the shaft stops short of the pump body and no bearing is drawn."},
+  {"parts": ["lube.cooler_bracket", "case_right"], "reason": "The case carries the oil cooler's bracket."},
+  {"parts": ["starting.starter", "case_left"], "reason": "The case carries the starter motor."},
+  {"parts": ["covers.left_cover", "case_left"], "reason": "The alternator cover seals on the left case half."},
+  {"parts": ["covers.right_cover", "case_right"], "reason": "The clutch cover seals on the right case half."},
+  {"parts": ["cooling.water_pump", "covers.left_cover"], "reason": "The alternator cover carries the water pump."},
+  {"parts": ["starting.starter_screw_a", "starting.starter"], "reason": "The screw clamps the starter motor."},
+  {"parts": ["starting.starter_screw_b", "starting.starter"], "reason": "The screw clamps the starter motor."},
+  {"parts": ["cooling.water_pump_shaft", "cooling.water_pump"], "reason": "The pump carries its shaft."},
   {"parts": ["gearbox.clutch_basket", "gearbox.clutch_bush"], "reason": "The clutch basket runs on a bearing on the input shaft."},
   {"parts": ["gearbox.clutch_bush", "gearbox.mainshaft"], "reason": "The input shaft carries the clutch basket's bearing."},
   {"parts": ["gearbox.clutch_pack", "gearbox.clutch_hub"], "reason": "The inner plates drive the hub."},

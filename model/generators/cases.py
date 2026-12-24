@@ -81,7 +81,7 @@ def round_clutch(deg, r): return tuple(round(c + r * f(math.radians(deg)), 2) fo
 RIGHT_COVER = [(79, -72.2, 0, None), (22.2, -96.4, 0, None), (-40.2, -72, 0, None), (-87.5, -22.1, 0, None), (-121.1, 30.1, 1, None), (-76.5, 79.3, 0, None),
                (-27.3, 136.8, 0, None), (31.4, 117.6, 0, (28.9, 112.7))]
 RIGHT_COVER += [round_clutch(d, 86) + (int(d == -50), round_clutch(d, 77.5)) for d in (-50, -5, 40, 85)]
-STARTER_SCREWS = [(round(-121.43 + 33 * math.cos(math.radians(d)), 2), round(-33.6 + 33 * math.sin(math.radians(d)), 2)) for d in (130, 340)]
+STARTER_SCREWS = [(-142.64, -8.32), (-90.42, -44.89)]
 def spots(S, r): return ' + '.join('circle(r: %s, center: [%s, %s])' % (r, y, z) for y, z, *_ in S)
 def webs(S): return ' + '.join('slot(from: [%s, %s], to: [%s, %s], width: 13)' % (y, z, *w) for y, z, _, w in S if w)
 def at(S): return '[%s]' % ', '.join('[%s, %s]' % (y, z) for y, z, *_ in S)

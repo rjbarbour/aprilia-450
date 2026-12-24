@@ -277,7 +277,20 @@ The build has no overlapping bodies at the drawn pose and at eight crank angles 
 
 **Not calculated.** The clamp load on the inlet spacer, the squeeze of each O-ring, the torque on the stator screws, and the load on the clutch basket's bearing.
 
-**Still open on issue #173.** The starter touches only its gear and nothing fastens it. The water pump shaft stops 1.0 mm short of the pump body, and no screws hold the pump. The side covers and valve covers have no screws or gaskets drawn.
+Water pump bearings, seal and impeller are not drawn (issue #13).
+
+## Screws and seals of the covers, starter and water pump (issue #173)
+
+Draft choices by Claude, recorded as decision D-34. Nothing here has been built or tested. Live version `1798088478-64d1`. Sizes are chosen in drafting (assumed).
+
+1. **Side covers.** Eleven M6 x 25 screws hold the alternator cover, and twelve M6 x 30 screws hold the clutch cover. Each goes into a boss in the case's wall. `cases.py` holds the two lists of screws, `LEFT_COVER` and `RIGHT_COVER`, and writes the case bosses, the case threads and the cover holes from them. Two ring dowels, 9 x 7 x 10, centre each cover.
+2. **Valve covers.** Four M6 x 20 screws, one M6 x 50 and one low-head M6 x 16 hold each cover. The head has a lug, boss or column foot under each.
+3. **Starter.** Its flange stands on the left case half at 60 mm from the centre plane, and two M6 x 16 screws hold it. The nose fits a 26.1 mm bore with an O-ring, 22 x 2. Before, only the pinion touched anything.
+4. **Water pump.** Three M5 x 12 screws hold it to the alternator cover, in blind holes. The shaft is 28 mm long and reaches 13 mm into the pump. Before, it stopped 1.0 mm short.
+
+The build has no overlapping bodies at the drawn pose and at eight crank angles ([`poses.txt`](checks/results-1798088478-64d1/poses.txt)). [`compare_1798087568-0cc2.txt`](checks/results-1798088478-64d1/compare_1798087568-0cc2.txt) lists every body and gap that changed. The case drillings were sampled again ([`drillwall_left.txt`](checks/results-1798088478-64d1/drillwall_left.txt), [`drillwall_right.txt`](checks/results-1798088478-64d1/drillwall_right.txt)): no new screw hole breaks into an oil drilling.
+
+**Not calculated or not measured.** The clamp load and spacing of the cover screws, the sealing of the joints, the starter's reaction on its two screws, and the room between the frame and the valve cover lugs. The sealant is not drawn.
 
 ## Corrected cylinder head (issue #162)
 
