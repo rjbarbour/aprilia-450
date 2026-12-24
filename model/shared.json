@@ -530,7 +530,10 @@
     {"in": ["asm.py"], "text": "'small_end_bush', outer={small_bush})"},
     {"in": ["crank.part.txt"], "text": "param plug_d: length = {plug_d} in"},
     {"in": ["balance_plug.part.txt"], "text": "param d: length = {plug_d} in"},
-    {"in": ["water_pump_shaft.part.txt"], "text": "[95.5, {water_shaft / 2}], [111.55, {water_shaft / 2}]"},
+    {"in": ["water_pump_shaft.part.txt"], "text": "[95.5, {water_shaft / 2}], [111.55, {water_shaft / 2}], [111.55, {water_shaft / 2 - 0.2}], [112.55, {water_shaft / 2 - 0.2}], [112.55, {water_shaft / 2}], [127.5, {water_shaft / 2}]", "why": "the bearings' journal, the groove for the circlip, 0.2 deep, and the journal for the two seals"},
+    {"in": ["shaft_circlip.part.txt"], "text": "param shaft: length = {water_shaft} in", "why": "the pump shaft is the only one that uses this circlip"},
+    {"in": ["water_pump_spacer.part.txt"], "text": "circle(d: {water_shaft + 0.1})) + (circle(d: 21.9)", "why": "the inner tube slides on the shaft"},
+    {"in": ["water_pump_seal.part.txt"], "text": "[[119, {water_shaft / 2}], [119, 13], [122, 13], [122, 10], [126.8, 10], [126.8, {water_shaft / 2}]]"},
     {"in": ["asm.py"], "text": "'bearing', bore={water_shaft}, outer=22"},
     {"in": ["asm.py"], "text": "'oil_seal', inner={water_shaft}, outer=17"}
   ]
