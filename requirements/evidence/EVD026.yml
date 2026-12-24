@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 6,000 | 1360 | 1358
+- keyword: 6,000 | 1351 | 1353
   path: tools/valvetrain/results.md
   type: file
 result: partial
-reviewed: bFkIzIsbeC9Xl_NGcCLQZ-dv1ccvQggXCkm86espNio=
+reviewed: vlzAMVx23hszRCDiRXkBmEZ099En2BUFvZQoMpw9PPU=
 source: tools/valvetrain/results.md
 status: calculated
 text: |
-  At 9,000 rpm the draft inlet and exhaust springs now drawn meet every target set for them (targets partly assumed). A roller on the exhaust rocker presses on its 6 mm wide lobe at up to 1,358 MPa, cylinder pressure included, against a documented limit of 2,055 MPa for rolling contact at HRC 58. The roller's bearing is calculated to last about 590 hours over the reference ride, with an assumed rating; no supplier's roller is chosen. Valve gear taken as rigid.
-version: 1798093259-9dc0
+  At 9,000 rpm the draft inlet and exhaust springs now drawn meet every target set for them (targets partly assumed). A roller on the exhaust rocker presses on its 6 mm wide lobe at up to 1,353 MPa, cylinder pressure included, against a documented limit of 2,055 MPa for rolling contact at HRC 58. The roller's bearing is calculated to last about 1,090 hours over the reference ride, with a calculated rating; no maker is chosen for its ring. Valve gear taken as rigid.
+version: 1798138273-d8d2

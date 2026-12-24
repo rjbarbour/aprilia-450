@@ -114,7 +114,7 @@ rocker-washer,custom,"Thrust washer, exhaust rocker",Valve gear,,off-the-shelf,,
 bucket,custom,Bucket tappet,Valve gear,,global-bin,,,,,,,,bucket.part,,,,
 camshaft,custom,Camshaft,Valve gear,,custom,,,,,,,,camshaft.part,,,,
 rocker,custom,Exhaust rocker,Valve gear,,custom,,,,,,,,rocker.part,,,,
-rocker-roller,custom,Exhaust rocker roller,Valve gear,,off-the-shelf,,,,,,,,rocker_roller.part,,,,"Not chosen. Needs a dynamic rating of 2,800 N or more in 14 x 6 x 7 mm, calculated in tools/valvetrain"
+rocker-roller,custom,Exhaust rocker roller,Valve gear,,custom,,,,,,,,rocker_roller.part,,,,"Ring made to order, on 12 bought needles of 2 x 6.8 mm. No maker chosen. Needs a dynamic rating of 2,800 N or more, and 2,970 N is calculated for it in tools/valvetrain"
 roller-pin,custom,Pin for the exhaust rocker roller,Valve gear,,custom,,,,,,,,roller_pin.part,,,,
 rocker-pin,custom,Rocker pin,Valve gear,,custom,,,,,,,,rocker_pin.part,,,,
 cam-cap,custom,Cam cap and rocker post,Valve gear,,custom,,,,,,,,cam_cap.part,,,,

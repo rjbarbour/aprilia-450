@@ -114,20 +114,29 @@ def rocker_inertia():
             inside |= (np.abs(y - float(a)) < float(wide) / 2) & (np.abs(z - float(b)) < float(tall) / 2)
         return inside
 
-    arm = shape(find(r"\{ ?\n?\s*(arm = .*)", "rocker").group(1))
-    spar = shape(find(r"(spar = polygon.*)", "rocker").group(1))
+    body = shape(find(r"(body = circle.*)", "rocker").group(1))
     slot = shape(find(r"(fork = circle.*)", "rocker").group(1))
-    # the spar's sides are cut away in plan, from its full width at the side arms to the fork: half its width at each y
-    sides = [tuple(map(float, q)) for q in re.findall(num, find(r"sides = polygon\(\[(.*?\])\]", "rocker").group(1))]
-    half = np.interp(y, [q[1] for q in sides if q[0] < 30], [q[0] for q in sides if q[0] < 30], right=np.inf)
+
+    def side(name):
+        """Half the rocker's width at each y, left by the cut of this name, from the corners of its first polygon."""
+        corners = find(rf"{name} = polygon\(\[(.*?\])\]", "rocker").group(1)
+        return sorted((float(b), float(a)) for a, b in re.findall(num, corners) if float(a) < 30)
+
+    whole = float(find(r"body = extrude\(body_plan, ([\d.]+)\)", "rocker").group(1)) / 2
+    lobe_side, valve_side = side("sides"), side("tips")
+    outer = np.full_like(y, whole)
+    for points, there in ((lobe_side, y < lobe_side[-1][0]), (valve_side, y > valve_side[0][0])):
+        outer = np.where(there, np.interp(y, *zip(*points)), outer)
+    # the two valve arms stand apart, and the spark plug's tube passes between them. The cut at full lift takes a little more, which is left out
+    gap = float(find(r"between = rect\(([\d.]+),", "rocker").group(1)) / 2
+    tube = float(find(r"tube_way = cut\(.*d: ([\d.]+)\)", "rocker").group(1)) / 2
+    inner = np.maximum(np.where(y > 0, gap, 0), np.sqrt(np.maximum(tube ** 2 - y ** 2, 0)))
     slot_width = float(find(r"fork = cut\(fork_plan, depth: ([\d.]+)\)", "rocker").group(1))
     pin_r = float(find(r"roller_bore = cut\(.*d: ([\d.]+)\)", "rocker").group(1)) / 2
     pad = geom["pad"]
     bore = float(find(r"pin_bore = .*d: ([\d.]+)\)", "rocker").group(1)) / 2
-    arm &= np.hypot(y - pivot[0], z - pivot[1]) > bore
-    thick = float(find(r"arm_a = extrude\(arm_plan, ([\d.]+)\)", "rocker").group(1))
-    spar_width = float(find(r"spar = extrude\(spar_plan, ([\d.]+)\)", "rocker").group(1))
-    width = np.maximum(2 * thick * arm, (np.minimum(spar_width, 2 * half) - slot_width * slot) * spar)
+    body &= np.hypot(y - pivot[0], z - pivot[1]) > bore
+    width = (2 * np.maximum(outer - inner, 0) - slot_width * slot) * body
     width = np.where(np.hypot(y - pad[0], z - pad[1]) < pin_r, 0, width)
     element = density("rocker") * width * 0.01
     ring = density("rocker_roller") * math.pi * (geom["pad_r"] ** 2 - pin_r ** 2) * geom["pad_width"]
@@ -343,9 +352,9 @@ def roller_report(curve, line, sp, clearance, width, v, ceiling):
     bend = peak * (across + slot) / 2 / 4 / (math.pi * pin_d ** 3 / 32)
     L += ["", f"The lowest speed uses the cylinder model's pressures at its own lowest speed, 2,000 rpm.", "",
           f"**Bearing life over the reference ride: about {round(1 / used, -1):.0f} hours** (`tools/duty/results.md`), against a working life of {v['working_life']} hours for the engine. "
-          f"One roller in ten is expected to fail by then. The rating used is {rating:,} N, that of a catalogue roller of nearly the same size, because no supplier part is chosen. "
+          f"One roller in ten is expected to fail by then. The rating used is {rating:,} N, calculated for the drawn roller with the bending of its ring included (`inputs.json`). "
           f"Its static rating is {v['roller_static_rating']:,} N, {v['roller_static_rating'] / peak:.1f} times the greatest force. "
-          f"RBC also keeps the load within half the dynamic rating, so the roller that is chosen has to be rated at {math.ceil(2 * peak / 100) * 100:,} N or more, which this one is not. "
+          f"RBC also keeps the load within half the dynamic rating, so the roller has to be rated at {math.ceil(2 * peak / 100) * 100:,} N or more, which this one is{'' if rating >= 2 * peak else ' not'}. "
           "The lives assume clean oil and no slip. The roller will slip on the base circle, where the valve clearance takes the load off it; the effect is not calculated.", "",
           f"The roller's pin, {pin_d:g} mm in diameter, bends to about {round(bend, -1):.0f} MPa under the greatest force, taken at the middle of the pin."]
     return L
