@@ -67,7 +67,7 @@ All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned s
 
 1. **Use 42 N m as the full-throttle torque at 3,000 rpm.** The highest published torque for an RXV 450 that agrees with its published power is 42 N m at 8,500 rpm (documented as a claim, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)). The raised set gives 48 N m at 3,000 rpm, which is more than the engine is claimed to reach at any speed. Reading between the two sets at 42 N m gives a peak of about 7.0 MPa in the custom engine (calculated by straight-line interpolation). Keep the raised set as the upper bound until a dyno curve or a pressure trace replaces both.
 2. **Power.** At its limiter the custom engine gives 36 to 52 hp, and the modified one 37 to 55 hp (calculated). INTENT accepts 5 to 10 hp less than the original. The low end of either range would miss that and the high end would meet it.
-3. **Mean piston speed** is 14.9 m/s at 9,000 rpm and 16.5 m/s at 10,000, against 19.0 at the original's 11,500 (calculated).
+3. **Mean piston speed** is 14.9 m/s at 9,000 rpm and 16.5 m/s at 10,000, against 19.0 at the original's 11,500 (calculated from D-02; `tools/modified`).
 
 ## 4. Configuration, crank and balance
 
@@ -174,12 +174,12 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 
 | Item | Modified original | Custom engine |
 |---|---|---|
-| Oil volume at a change | 2.1 litres (chosen, D-15), against 1.25 (documented) | at least the same (proposal) |
-| Heat into the oil at 70 mph | 4.3 kW (calculated) | 4.3 kW (calculated) |
+| Oil volume at a change | 2.1 litres (chosen, D-15), against 1.25 (documented, reference data section 8) | at least the same (proposal) |
+| Heat into the oil at 70 mph | 4.3 kW (calculated, [`tools/duty`](../tools/duty/results.md)) | 4.3 kW (calculated, same) |
 | Oil flow needed to carry the heat for a 20 °C rise | not worked out | 8 l/min at 70 mph on 15/48, 12 l/min at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)) |
 | Pump output | not known | not calculated; the pump is drawn as a block |
-| Relief valve | not known | 5 bar (assumed) |
-| Scavenge against feed | 2.4 to 1 (calculated from documented rotor sizes) | the same or more (proposal) |
+| Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
+| Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | the same or more (proposal) |
 
 **Basis, custom engine.** The oil route is being redrawn on #13. These are the requirements that the new route has to meet.
 
@@ -229,8 +229,8 @@ All are calculated in [`tools/duty`](../tools/duty/results.md). The whole-engine
 
 | Load | Figure | Status |
 |---|---|---|
-| Firing force on a head at 7.8 MPa, the raised set at 3,000 rpm | 35 kN, or 9 kN on each of four studs | calculated |
-| The same in the strongest cycles, 9.5 MPa | 43 kN | calculated |
+| Firing force on a head at 7.8 MPa, the raised set at 3,000 rpm | 35 kN, or 9 kN on each of four studs | calculated from the pressure and the bore in D-02 |
+| The same in the strongest cycles, 9.5 MPa | 43 kN | calculated, same |
 | Main bearing load | section 6 | calculated |
 | Chain pull on the output bearing, case and mounts | about 5.5 kN in first gear, limited by tyre grip | calculated, `tools/budgets` |
 
@@ -249,7 +249,7 @@ Calculated for D-17, on assumed casting strength, except the head walls, which w
 1. **The bearing wall does not meet its target at any load above the untuned one.** Before adding metal, settle the load case (section 3) and get a foundry's fatigue figure (section 13).
 2. **The head gasket needs a stud clamp load, and the barrel height needs a tolerance.** Neither has been worked out. A wrong barrel height is the reported cause of the original's gasket failures (failure record, failure 2). The clamp calculation should use the strongest-cycle force above.
 3. **Mount and swingarm pivot walls are unchecked** and are being solved on #14.
-4. **Mass** is 36.4 kg as drawn (measured in the model) and about 38 kg, from 37 to 39, with the parts not yet drawn (assumed). The original is claimed at 32.4 kg (documented; what that includes is unknown). The owner has set no limit.
+4. **Mass** is 36.4 kg as drawn (measured in model version 1798066010-f93a) and about 38 kg, from 37 to 39, with the parts not yet drawn (assumed); both are in [`tools/budgets`](../tools/budgets/results.md). The original is claimed at 32.4 kg (documented, for the SXV 4.5 in a launch report cited in reference data section 14; what that includes is unknown). The owner has set no limit.
 5. **Modified engine:** its castings are used within the original's own limits. Its lower rev limit cuts inertia loads, and 12:1 cuts the peak pressure by about 6% at 3,000 rpm (calculated). A casting that is already cracked or corroded may still fail, so the castings have to be inspected before they are reused.
 
 ## 10. Gearbox, clutch and primary drive
@@ -259,9 +259,9 @@ The gearbox is carried over on both engines (D-06), so only its interface is set
 | Item | Figure | Status |
 |---|---|---|
 | Primary drive | 22 to 56 teeth | documented, reference data section 3 |
-| Shaft distance | 53.75 mm | calculated from the tooth counts for an inferred module of 2.5. The custom model draws about 56.3 mm and has to be corrected (#116) |
+| Distance between the gearbox shafts | `centres` in [`tools/duty/inputs.json`](../tools/duty/inputs.json) | calculated from the tooth counts for an inferred module, #17. The custom model draws the shafts too far apart and has to be corrected (#116) |
 | Output shaft position | unchanged | an interface point, D-04 and reference data section 6 |
-| Torque at the clutch | 107 N m at 42 N m of engine torque; 122 N m at 48 | calculated |
+| Torque at the clutch | 107 N m at 42 N m of engine torque; 122 N m at 48 | calculated from the torques in section 3 and the primary drive |
 | Clutch capacity to ask a supplier for | 180 N m or more | proposal: 1.5 times the higher torque (assumed factor) |
 | Gearbox oil | 75W-90, kept apart from the engine oil | documented, reference data section 2 |
 
