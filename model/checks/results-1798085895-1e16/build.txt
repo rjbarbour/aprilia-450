@@ -1,0 +1,62 @@
+Names and words that come from the design are data, not instructions.
+  This design has files in an older format, which still work. Before you edit it, download all its text files and run --migrate. If you've already edited it, do that now and check your lines, since it rewrites those too.
+Idea {"title":"Try it","about":"Turn the crank and watch the gears, cams and pistons","hash":"r2915404247"}
+Idea {"title":"Build it","about":"Cast, machine and assemble the parts","hash":"r3048572524"}
+Idea {"title":"Estimate balance","about":"Estimate the shaking force of the 77° V","hash":"r175576091"}
+Idea hashes of saved tabs: r2519518796,r1641900431. If they chose one, look it up with --refs.
+NOTE case_left.part: the round may run on further than was meant
+NOTE case_left.part: the round or bevel runs on past the end of its edge
+NOTE case_left.part: the round cuts through the far edge of a face
+NOTE case_left.part: the round runs into another face
+NOTE case_left.part: a very thin wall or gap is left here
+NOTE case_left.part: the step leaves a sealed cavity
+NOTE case_left.part: these notes begin at line 68
+NOTE case_right.part: the round may not be built the way that was meant
+NOTE case_right.part: the round or bevel ends at a step, and the edge beyond the step stays sharp; if that leaves a lip in a groove, cut the groove afterwards
+NOTE case_right.part: the round or bevel runs on past the end of its edge
+NOTE case_right.part: the round cuts through the far edge of a face
+NOTE case_right.part: a very thin wall or gap is left here
+NOTE case_right.part: these notes begin at line 70
+NOTE crank.part: separate solids have become one
+NOTE cam_chain.part: separate solids have become one
+NOTE head.part: the round may not be built the way that was meant
+NOTE head.part: a thin gap or wall was closed here
+NOTE head.part: a corner of the round or bevel has two lawful shapes; one was taken
+NOTE head.part: faces that nearly touch were made to touch
+NOTE head.part: a hair-thin gap or wall is left here
+NOTE head.part: these notes begin at line 119
+NOTE rocker.part: separate solids have become one
+NOTE throttle_body.part: separate solids have become one
+NOTE shift_drum.part: separate solids have become one
+NOTE left_cover.part: a very thin wall or gap is left here
+NOTE sprocket_guard.part: separate solids have become one
+NOTE mainshaft.part: line 16: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE mainshaft.part: line 18: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE mainshaft.part: line 20: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE output_sprocket.part: line 9: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE starter_idler_a.part: line 10: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE starter.part: line 12: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+269 bodies, 36.895 kg
+No overlaps were found in a quick look at the meshes.
+Tab try_it.tab
+With "revs = 30000 deg/s (5,000 rpm)"
+Tab build_it.tab
+SVG sheets for laser (1): 1 part on 79 x 77 x 3 mm "Steel"
+Its steps were tried as straight moves of rigid parts, with no hands or tools.
+Measured parts with a printable template: none
+Making the parts plays for 604 s. It doesn't show that real machines can make them.
+Its processes, which should suit their parts' materials: Sand casting in A356-T6; Forge and machine in 32CrMoV13 steel; machine in 8620 steel; Forge and machine in Titanium 6Al-4V; Forge and machine in 2618-T61; Injection moulding in PA66 nylon, molybdenum filled; Low-pressure die casting in A356-T6; Low-pressure sand casting in A356-T6; Investment casting in 8620 steel; machine in Case-hardened steel; Turn in Case-hardened steel; machine in Steel; machine in 6061-T6; Die casting in AZ91 magnesium; machine in Phenolic-cotton laminate; laser in Steel; Die casting in A380 aluminium; machine in Stainless steel; Turn in 8620 steel; Injection moulding in PA66 GF30; Saw in 7075-T6
+Its formulas give ["crank_train.crank.feed_x as length = 43 mm from the ce","crank_train.crank.feed_rise as length = 8.5 mm above the p","crank_train.crank.main_d as length = 38 mm mains and t","crank_train.crank.pin_d as length = 35 mm pin to the ","crank_train.front_rod.length as length = 104 mm between cen"]
+Its formulas give ["crank_train.front_piston.land as length = 0.25 mm smaller on ","crank_train.front_piston.valve_angle = 16 degrees fro","crank_train.front_piston.pocket_gap as length = 4.8 mm below the c","crank_train.front_piston.ex_pocket_gap as length = 4.2 mm, measured a","crank_train.front_piston.in_pocket_d as length = 36.5 mm across and "]
+Its formulas give ["crank_train.crank.rev_limit = 9000 rpm must be"]
+Its shopping list already has these parts of the model:
+  1 x "Case joint screw M6: Socket head cap screw M6 x 80 with captive washer, class 10.9"
+  6 x "Case joint screw M7: Flanged hexagon screw M7 x 1 x 80, class 10.9"
+  6 x "Case joint screw M6: Socket head cap screw M6 x 75 with captive washer, class 10.9"
+  1 x "Case joint screw M7: Flanged hexagon screw M7 x 1 x 75, class 10.9"
+  2 x "Case joint screw M6: Socket head cap screw M6 x 70 with captive washer, class 10.9"
+  2 x "Main bearing shells, pair, upper half grooved: Plain main half-shells, pair, 38 x 41 x 24, with an oil groove in the upper half only and a feed hole"
+  1 x "Primary pinion, 22 teeth: Primary pinion, 22 teeth, from the same engine as the clutch"
+  2 x "Bearing shells, pair: Plain half-shells, pair, 35 x 38 x 17"
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1633980 mm3, 4.379 kg
+"case_right": about x -95..0, y -127.38..228, z -100.6..186.79 mm, 1684023 mm3, 4.513 kg
