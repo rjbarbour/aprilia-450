@@ -4,17 +4,17 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798084603-bdfc. 257 bodies, **36.56 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798085127-268e. 269 bodies, **36.89 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
 | Cases | 8.89 | 24% | case right 4.51, case left 4.38 |
-| Clutch and gearbox | 6.78 | 19% | mainshaft 1.12, shift drum 0.80, clutch pack 0.71 |
-| Rear cylinder, head and valve gear | 4.86 | 13% | head 2.22, barrel 0.70, cam 0.34 |
-| Front cylinder, head and valve gear | 4.85 | 13% | head 2.22, barrel 0.70, cam 0.34 |
+| Clutch and gearbox | 6.95 | 19% | mainshaft 1.12, shift drum 0.80, clutch pack 0.79 |
+| Rear cylinder, head and valve gear | 4.93 | 13% | head 2.24, barrel 0.70, cam 0.34 |
+| Front cylinder, head and valve gear | 4.93 | 13% | head 2.24, barrel 0.70, cam 0.34 |
 | Crank, rods and pistons | 4.44 | 12% | crank 2.82, rear piston 0.21, front piston 0.21 |
-| Starter and generator | 3.41 | 9% | rotor 0.92, stator 0.89, starter 0.88 |
-| Covers, guard and spacer | 1.22 | 3% | right cover 0.57, left cover 0.45, mount spacer 0.11 |
+| Starter and generator | 3.41 | 9% | rotor 0.92, starter 0.88, stator 0.87 |
+| Covers, guard and spacer | 1.23 | 3% | right cover 0.57, left cover 0.47, mount spacer 0.11 |
 | Timing drive | 0.85 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
 | Oil pump, filter and unions | 0.66 | 2% | oil pump 0.19, oil pump gear 0.14, feed union 0.08 |
 | Case screws | 0.40 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
@@ -34,17 +34,17 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Oil cooler with its bracket and guard, without hoses | 400 | 600 | 900 |
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Water pump impeller and seals | 40 | 60 | 90 |
-| Sensors, switches, stator screws and leads | 80 | 130 | 200 |
+| Sensors, switches and leads | 80 | 130 | 200 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
 | **Sum** | **1,150** | **2,040** | **3,400** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 36.6 | +4.2 kg, +13% |
-| And with the parts not drawn | 38.6 (37.7 to 40.0) | +6.2 kg (+5.3 to +7.6), +19% |
-| The same, less parts the claim may leave out | 37.6 | +5.2 kg |
+| As drawn | 36.9 | +4.5 kg, +14% |
+| And with the parts not drawn | 38.9 (38.0 to 40.3) | +6.5 kg (+5.6 to +7.9), +20% |
+| The same, less parts the claim may leave out | 37.8 | +5.4 kg |
 
-The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 1.00 kg. Oil, coolant and hoses are in none of these figures.
+The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
 ## Heat
 
