@@ -20,13 +20,13 @@ for k in range(4):
 # what each lift should be, from the curves the lobes were drawn from (inlet: tools/cam/candidate-lift.csv; exhaust: model/generators/camlobes.json)
 import json
 csv = np.loadtxt(paths.REPO / 'tools/cam/candidate-lift.csv', delimiter=',', skiprows=1); ex = json.load(open(paths.GENERATORS / 'camlobes.json'))['exhaust']
-centre = float(re.search(r'param centre: angle = ([\d.]+)', open(root + '/camshaft.part.txt').read()).group(1))
+centre = {k: float(re.search(r'param %s_centre: angle = ([\d.]+)' % k, open(root + '/camshaft.part.txt').read()).group(1)) for k in ('inlet', 'exhaust')}
 sys.path.insert(0, str(paths.GENERATORS)); import camgeom
 CAM = camgeom.CAM          # hand, cam turns per crank turn, cam angle at crank 0: defined once in model/generators/camgeom.py
 def want(n, a):
     hand, ratio, at = CAM[n.split('.')[0]]; beta = at + ratio * a
-    if '.in_' in n: al = (beta - hand * centre + 180) % 360 - 180; return float(np.interp(abs(al), csv[:, 0], csv[:, 1], right=0))
-    al = (beta + hand * centre + 180) % 360 - 180; return float(np.interp(abs(al), ex['alpha_deg'], ex['valve_lift_curve'], right=0))
+    if '.in_' in n: al = (beta - hand * centre['inlet'] + 180) % 360 - 180; return float(np.interp(abs(al), csv[:, 0], csv[:, 1], right=0))
+    al = (beta + hand * centre['exhaust'] + 180) % 360 - 180; return float(np.interp(abs(al), ex['alpha_deg'], ex['valve_lift_curve'], right=0))
 worst = [0, 0, 0, 0]
 for t, a in enumerate(ang):
     got = [np.linalg.norm(rows[t, k] - ref[k]) for k in range(4)]; exp = [want(n, a) for n in names]
