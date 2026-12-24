@@ -367,7 +367,7 @@ cooling.water_pump_front,28.7
 cooling.water_pump_impeller,11.3
 cooling.water_pump_bearing_a,14.1
 cooling.water_pump_bearing_b,14.1
-cooling.water_pump_spacer,1
+cooling.water_pump_spacer,1.6
 cooling.water_pump_bore_clip,0.98
 cooling.water_pump_shaft_clip,0.56
 cooling.water_pump_oil_seal,1.1
