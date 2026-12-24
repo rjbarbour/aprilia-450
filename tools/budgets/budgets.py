@@ -206,11 +206,11 @@ def clearance(which, drawn, hot):
     return drawn + (growth - get("oil", "journal_growth")) * 1e-6 * get("oil", "warming") * radius if hot else drawn
 
 
-def demand(pressure, viscosity, half, rpm, hot=True):
+def demand(pressure, viscosity, half, rpm, hot=True, main_clearance=None):
     e, rho, w = get("oil", "eccentricity"), get("oil", "density"), rpm * math.pi / 30
     pumped = lambda d, width, c, turns: 60000 * get("oil", "pumped") * d / 2 * c * width * 1e-9 * turns
     d, width, groove, c = get("oil", "main")
-    c = clearance("main", c, hot)
+    c = clearance("main", main_clearance or c, hot)
     mains = 2 * (bearing_flow(d, (width - groove) / 2, 2, c, pressure, viscosity, e, half) + pumped(d, width - groove, c, rpm / 60))
     spin = rho * w ** 2 / 2 / 1000 * 1e-6       # kPa for each mm2 of radius squared
     at_pin = pressure + spin * (get("oil", "throw") ** 2 - (d / 2) ** 2)
@@ -241,10 +241,11 @@ def oil(engine, shared, tables, full):
     thin, thick = (sum(demand(pressures[end], v, True, speeds[end]).values()) for v in (visc[0], visc[2]))
     ring = demand(pressures[end], visc[1], False, speeds[end])["mains"]
     cold_c, hot_c = (1000 * clearance("main", get("oil", "main")[3], h) for h in (False, True))
+    tight = demand(pressures[end], visc[1], True, speeds[end], main_clearance=get("oil", "tighter"))["mains"]
     drawn = demand(pressures[end], visc[1], True, speeds[end], hot=False)["mains"]
     lines += [f"The piston jets are taken to have a sprung ball that shuts them below {get('oil', 'jet_opens')} kPa, so they take nothing at idle.", ""]
     lines += [f"At the rev limit the sum is {thin:.1f} l/min with thin oil ({visc[0]} mPa s) and {thick:.1f} with thick ({visc[2]}). With the groove all round, as first drawn, the main bearings would take {ring:.1f} l/min instead of {use[end]["mains"]:.1f}.", "",
-              f"**The main bearing clearance nearly doubles as the engine warms**, from {cold_c:.0f} µm as drawn to about {hot_c:.0f} µm on the radius, because the aluminium case grows more than the steel crank. That takes their oil from {drawn:.1f} to {use[end]['mains']:.1f} l/min. The same growth loosens the shells in the case.", "",
+              f"**The main bearing clearance nearly doubles as the engine warms**, from {cold_c:.0f} µm as drawn to about {hot_c:.0f} µm on the radius, because the aluminium case grows more than the steel crank. That takes their oil from {drawn:.1f} to {use[end]['mains']:.1f} l/min. The same growth loosens the shells in the case. The tighter cold fit proposed on issue #13, {1000 * get('oil', 'tighter'):.0f} µm, would bring it back to {tight:.1f} l/min.", "",
               f"If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by {rise * heat_flow[1] / total[end]:.0f} K on its way through instead of {rise}.", ""]
     ratio, eff = get("oil", "pump_ratio"), get("oil", "pump_efficiency")
     need = max(heat_flow[1] / speeds[end], heat_flow[0] / speeds[2], *(t / n for t, n in zip(total, speeds)))

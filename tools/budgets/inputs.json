@@ -47,6 +47,7 @@
     "density": {"value": 820, "unit": "kg/m3", "status": "recalled: engine oil near 100 C"},
     "eccentricity": {"value": 0.85, "unit": "ratio: how far the shaft sits from the middle of its clearance", "status": "assumed: loaded bearings run at 0.7 to 0.95"},
     "main": {"value": [38, 24, 4, 0.025], "unit": "mm: journal, width, groove, clearance on the radius", "status": "measured in the model: main_shell.part.txt"},
+    "tighter": {"value": 0.010, "unit": "mm: main bearing clearance on the radius, cold", "status": "proposed on issue #13, not in the model"},
     "rod": {"value": [35, 17, 0.025], "unit": "mm: crankpin, width, clearance on the radius", "status": "measured in the model: shell.part.txt"},
     "cam": {"value": [24, 10, 0.010], "unit": "mm: journal, width, clearance on the radius; two journals in each head", "status": "measured in the model: camshaft.part.txt, head.part.txt"},
     "housing": {"value": {"main": [20.5, 22], "rod": [19, 8.6], "cam": [12, 22]}, "unit": "mm: radius of the housing bore; then its growth in millionths for each K", "status": "radii measured in the model; growth recalled: cast aluminium 22, titanium alloy 8.6"},

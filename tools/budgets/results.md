@@ -104,7 +104,7 @@ The piston jets are taken to have a sprung ball that shuts them below 200 kPa, s
 
 At the rev limit the sum is 11.4 l/min with thin oil (4.5 mPa s) and 8.4 with thick (10). With the groove all round, as first drawn, the main bearings would take 4.0 l/min instead of 3.9.
 
-**The main bearing clearance nearly doubles as the engine warms**, from 25 µm as drawn to about 46 µm on the radius, because the aluminium case grows more than the steel crank. That takes their oil from 1.2 to 3.9 l/min. The same growth loosens the shells in the case.
+**The main bearing clearance nearly doubles as the engine warms**, from 25 µm as drawn to about 46 µm on the radius, because the aluminium case grows more than the steel crank. That takes their oil from 1.2 to 3.9 l/min. The same growth loosens the shells in the case. The tighter cold fit proposed on issue #13, 10 µm, would bring it back to 1.7 l/min.
 
 If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 26 K on its way through instead of 20.
 

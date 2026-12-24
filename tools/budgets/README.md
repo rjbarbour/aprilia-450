@@ -1,6 +1,6 @@
 # Whole-engine budgets
 
-`budgets.py` adds up the custom engine's mass, the heat it hands to its coolant and oil, its fuel, its electrical loads and its chain pull, and compares each with what is there to carry it. It was written for issue #60. The review that uses these figures, and the list of failure modes, are on that issue.
+`budgets.py` adds up the custom engine's mass, the heat it hands to its coolant and oil, the oil its bearings and jets need, its fuel, its electrical loads and its chain pull, and compares each with what is there to carry it. It was written for issue #60. The review that uses these figures, and the list of failure modes, are on that issue.
 
 Every result is calculated from assumed inputs. The cylinder pressures behind the heat and fuel figures are uncalibrated.
 
@@ -17,7 +17,7 @@ It takes a few seconds. It stops and writes nothing if an input has no evidence 
 
 | File | What it is |
 |---|---|
-| `inputs.json` | What is not held elsewhere: allowances for parts that are not drawn, the split of heat between coolant and oil, electrical loads. Each has its evidence status |
+| `inputs.json` | What is not held elsewhere: allowances for parts that are not drawn, the split of heat between coolant and oil, oil pressures and jet sizes, electrical loads. Each has its evidence status |
 | `masses.csv` | The mass of every body, from a local build of `model/source/`. List them again when the model changes |
 | `results.md` | Written by the script |
 
@@ -25,7 +25,8 @@ Gearing and cruise power are read from `tools/modified/inputs.json`. The engines
 
 ## What it leaves out
 
-- The oil flow account: pump delivery against what the bearings, jets and cams take. It waits for the oil route on issue #13.
+- How the oil pressure falls along the passages. The bearings are given an assumed pressure. The flow through each bearing is the slot flow out of its sides at a fixed offset of the shaft, plus an amount dragged out by the turning shaft, so it is an average and not a film calculation. The film is on issue #13.
+- The needle and ball bearings, the timing gears, the chains and the clutch, which are taken to live on splash and on oil that has already been used.
 - What the original radiators can carry. No figure for them has been found.
 - Heat that leaves the engine's outside surfaces direct to the air is counted for the oil only, so the coolant figures should be a little high.
 - The generator's output at each speed. Only its rated 350 W is documented.

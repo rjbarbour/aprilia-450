@@ -1,0 +1,24 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Oil supply to the bearings and heads
+level: 1.32
+links:
+- REQ006: E0yKK25oR0KO-SdbLIGTa3MtrK7Uvse1BswCbYzn76Q=
+- REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
+normative: true
+ref: ''
+references:
+- keyword: Feed displacement **1.7 cm³ a turn**
+  path: tools/budgets/results.md
+  type: file
+result: against
+reviewed: Gcu4PGdr8BJX3orQCfrChjOUt7Dv3gV1tY4CRALsXDI=
+source: |
+  tools/budgets/results.md
+  https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8014647378
+status: calculated
+text: |
+  The bearings and jets are calculated to need about 9 l/min at 70 mph, and a pump of 1.7 cm³ a turn would cover that and the heat. As drawn no oil reaches either head, the tank feed drilling is too small for cold oil, and the main bearing clearance nearly doubles when warm. Pressures, jet sizes and oil thickness are assumed.
+version: ''
