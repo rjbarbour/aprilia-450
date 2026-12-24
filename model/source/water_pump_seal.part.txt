@@ -1,0 +1,11 @@
+partdown 2
+part "Water pump coolant seal" {
+  material "Carbon, ceramic and steel" (density: 0.003 g/mm3)
+  color "#4a4d52"
+  bought
+  designation "Unit pump seal for a 10 mm shaft, 26 mm bore, 7.5 mm long, carbon face on ceramic"
+  // rough: a stand-in for a bought unit; a maker's size must be found before the bore is fixed
+  sketch half on xy { profile = polygon([[119, 5], [119, 13], [122, 13], [122, 10], [126.8, 10], [126.8, 5]]) }
+  seal = revolve(half, axis: x)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

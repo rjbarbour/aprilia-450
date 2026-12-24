@@ -1,0 +1,14 @@
+partdown 2
+part "Water pump front" {
+  material "A356-T6" (density: 0.00268 g/mm3)
+  color "#9a9ea4"
+  made by cast then heat_treat then machine as "Sand casting"
+  // why: closes the impeller chamber 0.5 mm in front of the vanes and carries the inlet, which turns forward and down at once to keep the hose close to the engine, midway between two screws so that both can be reached
+  sketch plate_plan on yz(135) { plate = circle(r: 23) + (circle(d: 9.5, center: [0.00, 25.00]) + circle(d: 9.5, center: [-23.78, 7.73]) + circle(d: 9.5, center: [-14.69, -20.23]) + circle(d: 9.5, center: [7.73, -23.78]) + circle(d: 9.5, center: [23.78, -7.73])) }
+  plate = extrude(plate_plan, 4)
+  inlet = tube(along: [[136, 0, 0], [150, 0, 0], [150, -31.9, -10.4]], d: 19, bend: 13)
+  inlet_bore = cut(along: [[134, 0, 0], [150, 0, 0], [150, -33, -10.7]], d: 15, bend: 13)
+  frame screw_top = place(origin: [139, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(screw_top, at: [[0.00, 25.00], [-23.78, 7.73], [-14.69, -20.23], [7.73, -23.78], [23.78, -7.73]], d: 5.5, depth: 5)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

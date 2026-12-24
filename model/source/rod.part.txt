@@ -1,7 +1,8 @@
 partdown 2
 part "Connecting rod" {
   // why: titanium takes 43% off the mass of the rod and its cap, which cuts the load on the bearings at speed and the counterweight the crank needs
-  // rough: titanium wears badly against steel. The two side faces that run against the crank webs need a hard coating, and the small end needs a bush or a coated piston pin; neither is drawn. The threads and the bolt preload are not checked in titanium
+  // why: titanium wears badly against steel, so the side faces that run against the crank webs and the other rod are to be coated, with sprayed molybdenum or chromium nitride, and the small end has a copper alloy bush
+  // rough: the coating's thickness is not drawn; the coating firm must confirm it
   material "Titanium 6Al-4V" (density: 0.00443 g/mm3, modulus: 113800 MPa, yield: 830 MPa)
   color "#7d848c"
   made by forge then heat_treat then machine then thread then coat
@@ -11,13 +12,15 @@ part "Connecting rod" {
   param big_d: length = 38 in 36..42 "Big-end bore"
   param small_d: length = 17 in 15..20 "Small-end bore"
   param width: length = 19.6 in 16..22 "Width"
-  param small_clear: length = 0.02 in 0.01..0.04 "Small-end running clearance on diameter"
+  param bush_wall: length = 1 in 0.75..1.5 "Wall of the bush in the small end"
   param piece: count = 0 in 0..1 "0 rod, 1 cap"
   param cap_crown: length = 12 in 6.5..14 "Cap thickness at its crown"
   // why: the bolts stand 25.5 mm from the centre, which leaves 2.5 mm of metal between each bolt hole and the big-end bore (it was 1.5 mm at 24.5). The bolt heads seat 14 mm below the joint and run in a groove 62.5 mm in radius in the crank chamber; further out or lower and they would come closer than 1.5 mm to the case
   let bolt_y = 25.5
   let seat_z = -14
-  param small_wall: length = 7 in 4..9 "Metal round the small-end bore"
+  param small_wall: length = 7.5 in 4..9 "Metal and bush round the pin"
+  param small_width: length = 18.6 in 16..20 "Width of the small end"
+  param big_width: length = 20.35 in 19..20.5 "Width of the big end over its side faces"
   let ear = bolt_y + 6
   let cap_shift = 2.5
 
@@ -27,10 +30,16 @@ part "Connecting rod" {
     blank = round(circle(r: big_d / 2 + 6.5) + circle(r: small_d / 2 + small_wall, center: [0, length]) + slot(from: [0, 20], to: [0, length - 6], width: 24, end_width: 21) + polygon([[-16, 16], [16, 16], [10.83, 46], [-10.83, 46]]), 8) + polygon([[-ear, seat_z], [ear, seat_z], [ear, 18], [-ear, 18]], corner: [0.5, 0.5, 5, 5]) + (circle(r: big_d / 2 + cap_crown - cap_shift, center: [0, -cap_shift]) & rect(70, 40, center: [0, -20]))
   }
   body = extrude(side, width, both: true)
+  // why: the rods are guided sideways at the crankpin, where the faces are larger and get more oil. The two big ends together have 0.5 mm of float between the webs. It was 2.0 mm, and the small ends then touched the piston first, titanium on aluminium. Each small end now clears its piston by 1.0 mm on each side
+  sketch guide_plan on yz { guide = circle(r: big_d / 2 + 5) }
+  guide = extrude(guide_plan, big_width, both: true)
+  sketch small_near_plan on yz(width / 2 + 0.2) { trim = rect(40, 40, center: [0, length + 4]) }
+  small_near = cut(small_near_plan, depth: (width - small_width) / 2 + 0.2)
+  sketch small_far_plan on yz(-small_width / 2) { trim = rect(40, 40, center: [0, length + 4]) }
+  small_far = cut(small_far_plan, depth: (width - small_width) / 2 + 0.2)
   big_bore = cut(along: [[-20, 0, 0], [20, 0, 0]], d: big_d)
-  // why: the pin turns in the small end, so the bore is larger than the pin by a running clearance. 0.02 mm is assumed for a 17 mm coated pin in a steel rod; confirm it with the pin and rod makers. The pin is drawn 0.01 under its nominal size
   // why: the small end is oiled by splash and by the oil thrown off the crankpin, through a hole in its top
-  small_bore = cut(along: [[-20, 0, length], [20, 0, length]], d: small_d - 0.01 + small_clear)
+  small_bore = cut(along: [[-20, 0, length], [20, 0, length]], d: small_d + 2 * bush_wall)
   // I-section shank
   sketch pocket_plan on yz(width / 2) {
     pocket = slot(from: [0, 36], to: [0, length - 20], width: 13, end_width: 11)

@@ -73,6 +73,7 @@ c = sub('crank_train', 'crank_train', 'Crank train',
         ('crank_axis', 'front_deck', 'rear_deck', 'left_main_shell', 'right_main_shell', 'left_shell_pin', 'right_shell_pin', 'thrust_inner', 'thrust_outer'))
 c.use('crank', 'crank', feed_x=OIL['feed_x'])   # the journal oil hole follows the case feeds: one definition, in cases.py
 c.a('  joint spin = revolute(crank_axis, crank.axis, same_way: true, at: 0 deg)')
+for i in (1, 2, 3, 4): c.use('balance_plug_%d' % i, 'balance_plug'); c.fix('balance_plug_%d_in' % i, 'crank.plug_%d' % i, 'balance_plug_%d.base' % i)
 c.use('main_shell_left', 'main_shell', groove_at=OIL['feed_x'] - 47, feed_turn='%s deg' % OIL['shell_turn'], stop_side=1, stop_turn='%s deg' % FITS['stop_turn']); c.fix('main_shell_left_in', 'left_main_shell', 'main_shell_left.base')
 c.use('main_shell_right', 'main_shell', groove_at=47 - OIL['feed_x'], feed_turn='%s deg' % OIL['shell_turn'], stop_side=-1, stop_turn='%s deg' % FITS['stop_turn']); c.fix('main_shell_right_in', 'right_main_shell', 'main_shell_right.base')
 c.use('timing_gear', 'timing_gear'); c.fix('timing_gear_on', 'crank.timing_seat', 'timing_gear.axis')
@@ -91,6 +92,7 @@ for cy, deck, rod_at, pis_at, same in (('front', 'front_deck', 60.39, 2.2, False
     c.use(cy + '_rod', 'rod'); c.use(cy + '_cap', 'rod', piece=1)
     c.a('  joint %s_big_end = revolute(crank.pin_%s, %s_rod.big, same_way: true, free: true, at: %s deg)' % (cy, cy, cy, rod_at))
     c.fix(cy + '_cap_on', cy + '_rod.base', cy + '_cap.base')
+    c.use(cy + '_bush', 'small_end_bush', outer=19); c.fix(cy + '_bush_in', cy + '_rod.small', cy + '_bush.axis')
     c.use(cy + '_rod_shell', 'shell', inner=35, outer=38, width=17); c.fix(cy + '_rod_shell_in', cy + '_rod.big', cy + '_rod_shell.base')
     c.use(cy + '_bolt_a', 'rod_bolt'); c.fix(cy + '_bolt_a_in', cy + '_cap.bolt_a', cy + '_bolt_a.head', same=False)
     c.use(cy + '_bolt_b', 'rod_bolt'); c.fix(cy + '_bolt_b_in', cy + '_cap.bolt_b', cy + '_bolt_b.head', same=False)
@@ -290,6 +292,7 @@ o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.a
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
 o.use('filter_element', 'filter_element'); o.fix('filter_element_in', 'filter_seat', 'filter_element.base')
+o.use('filter_bypass', 'filter_bypass'); o.fix('filter_bypass_in', 'filter_element.outer_end', 'filter_bypass.seat')
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
 o.use('feed_union', 'oil_spigot', reach=26, thread=18, bore=12); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
 o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
@@ -321,11 +324,23 @@ o.use('cooler_hose_in', 'cooler_hose_in'); o.fix('cooler_hose_in_on', 'world', '
 o.use('cooler_hose_out', 'cooler_hose_out'); o.fix('cooler_hose_out_on', 'world', 'cooler_hose_out.world')
 
 # ---------------------------------------------------------------- cooling
+PUMP_SCREWS = (90, 162, 234, 288, 342)          # degrees round the pump; uneven, to clear a cover screw and the two outlets
 w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis',))
 w.use('water_pump', 'water_pump'); w.fix('water_pump_on', 'pump_axis', 'water_pump.axis')
-for i in (1, 2, 3): w.use('pump_screw_%d' % i, 'plate_screw'); w.fix('pump_screw_%d_in' % i, 'water_pump.screw_%d' % i, 'pump_screw_%d.seat' % i)
 w.use('water_pump_shaft', 'water_pump_shaft')
 w.a('  joint pump_turn = revolute(pump_axis, water_pump_shaft.axis, same_way: true, free: true, at: 0 deg)')
+w.use('water_pump_gear', 'water_pump_gear'); w.fix('water_pump_gear_on', 'water_pump_shaft.axis', 'water_pump_gear.axis')
+w.use('water_pump_front', 'water_pump_front'); w.fix('water_pump_front_on', 'water_pump.axis', 'water_pump_front.axis')
+w.use('water_pump_impeller', 'water_pump_impeller'); w.fix('water_pump_impeller_on', 'water_pump_shaft.axis', 'water_pump_impeller.axis')
+w.a('  // why: two 61900 ball bearings in the pump body carry the shaft, so the gear no longer hangs on a bushless hole in the cover')
+for k, x in (('a', 98.5), ('b', 108.5)): w.use('water_pump_bearing_' + k, 'bearing', bore=10, outer=22, width=6); w.fix('water_pump_bearing_%s_in' % k, 'water_pump.axis', 'water_pump_bearing_%s.base' % k, off='0, 0, %g' % x)
+w.use('water_pump_spacer', 'water_pump_spacer'); w.fix('water_pump_spacer_in', 'water_pump.axis', 'water_pump_spacer.axis')
+w.use('water_pump_bore_clip', 'circlip', bore=22); w.fix('water_pump_bore_clip_in', 'water_pump.axis', 'water_pump_bore_clip.base', off='0, 0, 94.47')
+w.use('water_pump_shaft_clip', 'shaft_circlip'); w.fix('water_pump_shaft_clip_in', 'water_pump_shaft.axis', 'water_pump_shaft_clip.base', off='0, 0, 111.57')
+w.a('  // why: one seal for the oil and one for the coolant, with an open drain between them')
+w.use('water_pump_oil_seal', 'oil_seal', inner=10, outer=17, width=3); w.fix('water_pump_oil_seal_in', 'water_pump.axis', 'water_pump_oil_seal.base', off='0, 0, 113')
+w.use('water_pump_seal', 'water_pump_seal'); w.fix('water_pump_seal_in', 'water_pump.axis', 'water_pump_seal.axis')
+for i, turn in enumerate(PUMP_SCREWS, 1): w.use('water_pump_screw_%d' % i, 'water_pump_screw'); w.fix('water_pump_screw_%d_in' % i, 'water_pump.axis', 'water_pump_screw_%d.seat' % i, off='25 * cos(%d deg), 25 * sin(%d deg), 139' % (turn, turn))
 
 # ---------------------------------------------------------------- starting and charging
 e = sub('starting', 'starting_charging', 'Starting and charging',
@@ -419,11 +434,11 @@ M.a('  fit relief_valve_thread = threaded(lube.relief_valve, case_right, pitch: 
 M.a('  fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)')
 M.a('  fit crank_breather_union_thread = threaded(lube.crank_breather_union, case_right, pitch: 1.5)')
 for k in 'ab': M.a('  fit reed_screw_%s_thread = threaded(lube.reed_screw_%s, case_right, pitch: 0.7)' % (k, k))
+for i in range(1, len(PUMP_SCREWS) + 1): M.a('  fit water_pump_screw_%d_thread = threaded(cooling.water_pump_screw_%d, covers.left_cover, pitch: 0.8)' % (i, i))
 M.a('  fit filter_cap_thread = threaded(lube.oil_filter, case_left, pitch: 1.5)')
 for i in range(1, len(SCREWS) + 1): M.a('  fit case_screw_%d_thread = threaded(case_screw_%d, case_right, pitch: 1)' % (i, i))
 for i in (1, 2, 3): M.a('  fit stator_screw_%d_thread = threaded(starting.stator_screw_%d, covers.left_cover, pitch: 0.8)' % (i, i))
 for i in (1, 2, 3): M.a('  fit plate_screw_%d_thread = threaded(gearbox.plate_screw_%d, case_left, pitch: 0.8)' % (i, i))
-for i in (1, 2, 3): M.a('  fit pump_screw_%d_thread = threaded(cooling.pump_screw_%d, covers.left_cover, pitch: 0.8)' % (i, i))
 for s in 'ab': M.a('  fit starter_screw_%s_thread = threaded(starting.starter_screw_%s, case_left, pitch: 1)' % (s, s))
 for side in ('left', 'right'):
     for i in range(1, COVERS[side]['screws'] + 1): M.a('  fit %s_cover_screw_%d_thread = threaded(covers.%s_screw_%d, case_%s, pitch: 1)' % (side, i, side, i, side))

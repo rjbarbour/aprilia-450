@@ -1,0 +1,10 @@
+partdown 2
+part "Water pump bearing spacers" {
+  material "Aluminium 6061-T6" (density: 0.0027 g/mm3)
+  color "#b9bdc3"
+  made by turn
+  // why: a pair of tubes keeps the two bearings 4 mm apart, one between the inner rings and one between the outer rings
+  sketch plan on yz(101.5) { tubes = circle(d: 13) - circle(d: 10.1) + circle(d: 21.9) - circle(d: 19) }
+  spacers = extrude(plan, 4)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
