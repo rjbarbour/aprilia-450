@@ -367,6 +367,8 @@ def build(log):
     cut(rod((39, -67.30, -60.04), (39, -89.96, -81.19), 32), rod((39, -81.92, -73.68), (39, -89.96, -81.19), 34.6))
     add(rod((39, -66.57, -59.36), (39, -70.22, -62.77), 14))
     cut(shaft(-1, 44, (-62.0, -55.31), 8))
+    # Known fault: this end only touches the side of the inlet drilling cut below,
+    # and the STEP file comes out wrong where they meet (see README.md)
     cut(shaft(-1, 42, (-54.83, -62.99), 6))
     cut(rod((39, -71.03, -63.37), (44.10, 0, 0), 5))
     cut(rod((39, -60.75, -68.52), (39, -54.83, -62.99), 6))

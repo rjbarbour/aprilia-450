@@ -10,7 +10,7 @@ Stay on the 3D Builds design language (D-07). build123d can draw this part, but 
 
 1. Built the model snapshot in `model/source/` with the 3D Builds command line tool, on a private copy. It gave 171 bodies and 36.355 kg, as `model/README.md` records (measured).
 2. Ported `case_left.part.txt` by hand to [`case_left.py`](case_left.py), and exported STEP.
-3. Compared that with the STEP that 3D Builds exports for the same part, using [`compare.py`](compare.py).
+3. Compared that with the STEP that 3D Builds exports for the same part, using [`compare.py`](compare.py) and [`deviation.py`](deviation.py).
 4. Replaced the part in the copy with an imported STEP plus the joint frames copied from the source, then ran the build, a quick overlap check, Try it, Build it and one stress test. The same was done with the 3D Builds STEP where that helped to tell the two causes apart.
 
 ## Evidence
@@ -20,7 +20,8 @@ The figures below are measured on the files with the tool named, except the stre
 | File | What it holds |
 |---|---|
 | `port.txt` | the port's own report: fillets, volume, faces |
-| `compare.txt` | the two STEP files compared |
+| `compare.txt` | volumes, faces and the Boolean differences of the two STEP files |
+| `deviation.txt` | how far points on each STEP file's surface are from the other's |
 | `native-part.txt`, `3dbuilds-step.txt`, `build123d-step.txt` | build, stress test, overlap check and Try it, with each kind of left half in the design |
 | `case.test.txt` | the stress test's set-up. Copy it into a copy of the design's files and run the command line tool with `--test case` |
 
@@ -37,9 +38,12 @@ Measured with OpenCASCADE in build123d 0.15.0.
 | STEP file size | 0.9 MB | 2.9 MB |
 | Time to build this part | not timed alone | about 18 s |
 
-The only difference in volume over 20 mm³ is one rounding, the 4 mm fillet `gap_corner`. build123d's kernel call failed at 4, 3.9, 3 and 2 mm and worked at 1.9 mm, so the port uses 1.9 mm. 3D Builds builds it at 4 mm and notes that it cuts through the far edge of a face.
+The Boolean comparison in `compare.txt` cannot settle where the two differ: it hands back a piece nearly the size of the whole solid in both directions. So `deviation.py` sampled about 360,000 points on each surface, 3 mm apart, and measured each against the other (measured, `deviation.txt`). Every point more than 0.01 mm away is in one of two places. A difference smaller than the spacing could be missed.
 
-The self-intersection is where the end of one 6 mm oil drilling (`dirty_gallery`) only touches the side of another (`filter_inlet`). The shape passes the check in memory and fails after the STEP round trip. Lengthening the drilling by 0.02 mm and changing the order of the two cuts did not clear it. 3D Builds' own STEP of the same geometry passes.
+1. **The rounding `gap_corner`**, between x = 33.3 and 37 mm, up to 0.87 mm apart. The source asks for 4 mm. build123d's kernel call failed at 4, 3.9, 3 and 2 mm and worked at 1.9 mm, so the port uses 1.9 mm. 3D Builds builds it at 4 mm and notes that it cuts through the far edge of a face.
+2. **One oil drilling junction**, between x = 36 and 41.9, y = -57.8 and -53.4, z = -66 and -61.4 mm, up to 3 mm apart. **The STEP file that build123d wrote is wrong here.** The end of one 6 mm drilling (`dirty_gallery`) only touches the side of another (`filter_inlet`).
+
+For the second, a test with only those two drillings in a plain block gave the right cross-section in memory and the wrong one after writing and reading the STEP file. The file fails the self-intersection check, while 3D Builds' own STEP of the same geometry passes. Lengthening the drilling, changing the order of the two cuts, and exporting without surface curves did not clear the check. The cause inside build123d or its kernel was not found.
 
 ## In the design, with the STEP part in place
 
@@ -72,7 +76,7 @@ The exact collision check over all motion was not run.
 - It is ordinary Python: it can be tested, reviewed and run from a fresh clone, with no design open.
 - 2D offset needed a workaround of about 40 lines. `offset()` raised an error where an offset split a face, and the first direct kernel call silently lost holes.
 - A circle placed with `.moved()` and then offset by a direct kernel call came out in the wrong place. The port builds circles in place.
-- Both of those faults gave a solid that the validity check passed. Only comparison with the 3D Builds STEP found them. A part written in build123d alone would need its own checks.
+- Those two faults, and the STEP fault above, all gave a solid that the validity check passed. Comparison with the 3D Builds STEP found them. A part written in build123d alone would need its own checks.
 
 ## Running it
 
@@ -80,6 +84,7 @@ The exact collision check over all motion was not run.
 pip install build123d==0.15.0
 python tools/build123d_trial/case_left.py /tmp/case_left.step
 python tools/build123d_trial/compare.py REFERENCE.step /tmp/case_left.step
+python tools/build123d_trial/deviation.py REFERENCE.step /tmp/case_left.step 3   # about 20 minutes
 ```
 
 `REFERENCE.step` comes from 3D Builds (`--step FILE --body case_left`, or Share, Export in the page). STEP files are not committed. `case_left.py` reads the dimensions it shares with the model from the source file; feature outlines are copied, so it goes out of date when the case changes.
