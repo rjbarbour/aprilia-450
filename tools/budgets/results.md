@@ -4,20 +4,20 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798085127-268e. 269 bodies, **36.89 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798086468-c6b7. 332 bodies, **37.23 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.89 | 24% | case right 4.51, case left 4.38 |
+| Cases | 8.91 | 24% | case right 4.52, case left 4.38, case dowel 11 0.00 |
 | Clutch and gearbox | 6.95 | 19% | mainshaft 1.12, shift drum 0.80, clutch pack 0.79 |
-| Rear cylinder, head and valve gear | 4.93 | 13% | head 2.24, barrel 0.70, cam 0.34 |
-| Front cylinder, head and valve gear | 4.93 | 13% | head 2.24, barrel 0.70, cam 0.34 |
-| Crank, rods and pistons | 4.44 | 12% | crank 2.82, rear piston 0.21, front piston 0.21 |
+| Rear cylinder, head and valve gear | 5.03 | 14% | head 2.23, barrel 0.70, cam 0.33 |
+| Front cylinder, head and valve gear | 5.03 | 14% | head 2.23, barrel 0.70, cam 0.33 |
+| Crank, rods and pistons | 4.51 | 12% | crank 2.83, rear piston 0.21, front piston 0.21 |
 | Starter and generator | 3.41 | 9% | rotor 0.92, starter 0.88, stator 0.87 |
 | Covers, guard and spacer | 1.23 | 3% | right cover 0.57, left cover 0.47, mount spacer 0.11 |
-| Timing drive | 0.85 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
+| Timing drive | 0.87 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
 | Oil pump, filter and unions | 0.66 | 2% | oil pump 0.19, oil pump gear 0.14, feed union 0.08 |
-| Case screws | 0.40 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
+| Case screws | 0.43 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
 | Water pump | 0.20 | 1% | water pump 0.18, water pump shaft 0.02 |
 
 Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.
@@ -40,9 +40,9 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 36.9 | +4.5 kg, +14% |
-| And with the parts not drawn | 38.9 (38.0 to 40.3) | +6.5 kg (+5.6 to +7.9), +20% |
-| The same, less parts the claim may leave out | 37.8 | +5.4 kg |
+| As drawn | 37.2 | +4.8 kg, +15% |
+| And with the parts not drawn | 39.3 (38.4 to 40.6) | +6.9 kg (+6.0 to +8.2), +21% |
+| The same, less parts the claim may leave out | 38.2 | +5.8 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
@@ -90,34 +90,32 @@ What the bearings and jets would take from the pump, with the oil hot. Litres a 
 
 | Where it goes | Idle, 1,900 rpm, 150 kPa | Middle, 5,000 rpm, 300 kPa | 70 mph, 7,629 rpm, 400 kPa | Rev limit, 9,000 rpm, 400 kPa |
 |---|---|---|---|---|
-| Two main bearings, groove in the upper half | 0.9 | 2.0 | 2.8 | 3.0 |
+| Two main bearings, groove in the upper half | 0.5 | 1.0 | 1.5 | 1.6 |
 | Two rod bearings | 0.2 | 0.5 | 0.8 | 1.0 |
 | Two cylinder heads, each through its jet | 1.3 | 1.8 | 2.1 | 2.1 |
 | Two piston jets (not drawn) | 0.0 | 2.4 | 2.8 | 2.8 |
-| **Sum** | **2.4** | **6.8** | **8.5** | **8.8** |
+| **Sum** | **1.9** | **5.8** | **7.2** | **7.4** |
 | Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.3 |
 
 In each head the oil passes a 1.1 mm jet, then feeds two camshaft bearings and 3 spray holes of 0.9 mm. The pressure left behind the jet is 26, 48, 62 and 60 kPa at the four speeds.
 
 The piston jets are taken to have a sprung ball that shuts them below 200 kPa, so they take nothing at idle.
 
-At the rev limit the sum is 10.2 l/min with thin oil (4.5 mPa s) and 8.1 with thick (10). With the groove all round, as first drawn, the main bearings would take 3.1 l/min instead of 3.0.
+At the rev limit the sum is 8.2 l/min with thin oil (4.5 mPa s) and 7.1 with thick (10). With the groove all round, as first drawn, the main bearings would take 1.6 l/min instead of 1.6.
 
-**The main bearing clearance grows as the engine warms**, from 25 µm as drawn to about 39 µm on the radius, because the aluminium case grows more than the steel shells and crank. That takes their oil from 1.2 to 3.0 l/min. These sums take the shells to be pressed in tightly enough to stay held. As drawn they are not: they have no interference, and would be loose in the case by 20 µm on the radius when warm.
+**The main bearing clearance grows as the engine warms**, from 15 µm as drawn to about 29 µm on the radius, because the aluminium case grows more than the steel shells and crank. That takes their oil from 0.5 to 1.6 l/min. The shells are drawn 0.070 mm larger than their bore, which is meant to keep them held when the case is warm: without that they would be loose by 20 µm on the radius.
 
-With the fit proposed on issue #59, 15 µm cold, the clearance would be about 29 µm warm. The main bearings would take 1.6 l/min at the rev limit, and the sums in the table would be 1.9, 5.8, 7.2 and 7.4 l/min.
-
-If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 28 K on its way through instead of 20.
+If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 33 K on its way through instead of 20.
 
 Pump that covers both the heat and the bearings at every speed above:
 
 | Item | Idle | Middle | 70 mph | Rev limit |
 |---|---|---|---|---|
 | Feed pump delivery, l/min | 2.6 | 6.8 | 10.4 | 12.3 |
-| Taken by the bearings and jets | 2.4 | 6.8 | 8.5 | 8.8 |
-| Left to go over the relief valve or through a cooler | 0.2 | 0.1 | 1.9 | 3.5 |
+| Taken by the bearings and jets | 1.9 | 5.8 | 7.2 | 7.4 |
+| Left to go over the relief valve or through a cooler | 0.7 | 1.1 | 3.3 | 4.9 |
 
-Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The pump is drawn as a plain block, so neither is drawn. With the bearing fit proposed on issue #59 the feed figure would be 1.7 cm³.
+Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The pump is drawn as a plain block, so neither is drawn.
 
 Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:
 

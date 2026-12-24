@@ -377,7 +377,7 @@ part "Crankcase, left half" {
   // why: the rear cylinder head's oil. The channel runs on past the shell's hole and widens outward at its end, so that the drilling clears the notch in the second wall. A 4 mm drilling made from the deck meets it there and carries oil up to the barrel. The gallery in the floor cannot reach this deck, because the starter idler's pin stands in the way. The jet that measures the oil is in the head
   sketch feed_channel_end_plan on yz(51.5) { channel_end = '''+CHANNEL_END+''' }
   feed_channel_end = cut(feed_channel_end_plan, depth: 9)
-  // rough: a 4 mm drilling about 115 mm long needs a gun drill. Its effect on the strength of the bearing wall is not yet calculated
+  // rough: a 4 mm drilling about 115 mm long needs a gun drill. With it, the bearing wall's lowest fatigue factor is in model/README.md
   rear_head_feed = cut(along: [['''+on_line(FEED_R, DECK_R, 0)+'''], ['''+on_line(FEED_R, DECK_R, -2)+''']], d: 4)
   // why: oil that falls into the alternator chest, from the rear cam chain tunnel, had no way out. One of the pump's four rotor sets draws it from the chest's lowest corner through this drilling, made from the joint face. It is a suction line with its own rotors, so it is meant not to let crankcase gas past the breather valve (not tested)
   // rough: sealed at the joint only by the joint sealant

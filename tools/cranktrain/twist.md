@@ -12,22 +12,22 @@ Written by `twist.py`; do not edit by hand. Every figure is calculated. The pres
 
 ## Natural frequencies
 
-The lowest is 1,035 Hz, in which the rotor twists against the crank. The next is 1,968 Hz, in which the clutch basket and the crank move against each other. The gas pressure drives the crank at every multiple of half its speed. A resonance falls where such a multiple meets a natural frequency.
+The lowest is 1,036 Hz, in which the rotor twists against the crank. The next is 1,972 Hz, in which the clutch basket and the crank move against each other. The gas pressure drives the crank at every multiple of half its speed. A resonance falls where such a multiple meets a natural frequency.
 
 | Pulses in each turn | Speed at which it meets the lowest frequency, rpm |
 |---|---|
-| 12 | 5,177 |
-| 11.5 | 5,402 |
-| 11 | 5,648 |
-| 10.5 | 5,917 |
-| 10 | 6,213 |
-| 9.5 | 6,540 |
-| 9 | 6,903 |
-| 8.5 | 7,309 |
-| 8 | 7,766 |
-| 7.5 | 8,284 |
-| 7 | 8,875 |
-| 6.5 | 9,558 |
+| 12 | 5,178 |
+| 11.5 | 5,403 |
+| 11 | 5,649 |
+| 10.5 | 5,918 |
+| 10 | 6,214 |
+| 9.5 | 6,541 |
+| 9 | 6,904 |
+| 8.5 | 7,310 |
+| 8 | 7,767 |
+| 7.5 | 8,285 |
+| 7 | 8,877 |
+| 6.5 | 9,560 |
 
 ## Torque between the rotor and the crank
 
@@ -35,11 +35,11 @@ Highest over 2,000 to 9,000 rpm at full throttle, average cycle. The untuned eng
 
 | Engine | Damping | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| untuned | 1% | 194 at 8,250 rpm | 79 at 8,350 rpm |
+| untuned | 1% | 194 at 8,250 rpm | 78 at 8,350 rpm |
 | untuned | 2% | 150 at 8,250 rpm | 70 at 8,400 rpm |
-| untuned | 4% | 128 at 8,150 rpm | 64 at 8,450 rpm |
-| raised inlet | 1% | 250 at 8,250 rpm | 103 at 8,350 rpm |
-| raised inlet | 2% | 193 at 8,250 rpm | 92 at 8,350 rpm |
+| untuned | 4% | 129 at 8,150 rpm | 64 at 8,450 rpm |
+| raised inlet | 1% | 250 at 8,300 rpm | 103 at 8,350 rpm |
+| raised inlet | 2% | 193 at 8,250 rpm | 92 at 8,400 rpm |
 | raised inlet | 4% | 165 at 8,150 rpm | 84 at 8,450 rpm |
 
 With a rigid shaft and the raised inlet the rotor's torque would be at most 110 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
@@ -55,11 +55,11 @@ Raised inlet, 2% damping. The design basis asks for up to half as much inertia a
 
 | Change | Lowest frequency, Hz | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| As drawn | 1,035 | 193 at 8,250 rpm | 92 |
+| As drawn | 1,036 | 193 at 8,250 rpm | 92 |
 | 250 g ring on the rotor at 55 mm radius | 951 | 282 at 8,800 rpm | 90 |
-| Half as much again, all on the rotor | 847 | 377 at 7,850 rpm | 97 |
+| Half as much again, all on the rotor | 848 | 377 at 7,850 rpm | 97 |
 | Half as much again, all on the crank webs | 969 | 165 at 8,950 rpm | 77 |
-| Half as much again, all on the clutch side | 763 | 133 at 7,700 rpm | 252 |
+| Half as much again, all on the clutch side | 764 | 133 at 7,750 rpm | 251 |
 
 ## How far the answer moves with the uncertain inputs
 
@@ -70,7 +70,7 @@ Raised inlet, 2% damping.
 | Left shaft 30% softer | 895 | 243 at 8,250 rpm | 98 |
 | Left shaft 30% stiffer | 1,140 | 177 at 9,000 rpm | 85 |
 | Gear contact 0.3 as stiff | 995 | 183 at 7,950 rpm | 102 |
-| Clutch basket twice as heavy | 969 | 182 at 8,900 rpm | 127 |
+| Clutch basket twice as heavy | 969 | 183 at 8,900 rpm | 127 |
 
 ## Limits
 

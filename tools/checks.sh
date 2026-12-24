@@ -32,6 +32,7 @@ run python3 -m unittest discover -s model/generators
 run python3 -m unittest discover -s tools/viewer
 run python3 tools/interface/check_interface.py
 run python3 model/generators/shared.py --check
+run python3 model/checks/contacts.py check
 run python3 tools/bom/bom.py --check
 run python3 tools/requirements/matrix.py --check
 
@@ -48,6 +49,7 @@ run python3 tools/loadcases/loadcases.py
 run python3 tools/tunings/tunings.py
 run python3 tools/budgets/budgets.py
 run python3 tools/rodfilm/rodfilm.py
+run python3 tools/modified/loads.py
 
 echo
 echo "=== generated results against the committed ones"
