@@ -87,8 +87,10 @@ def valve_mass(head_d, length):
 
 
 def rocker_inertia():
-    """About its pin, kg mm2, summed on a grid from the shapes in rocker.part.txt."""
-    pivot = camgeom.rocker_geom()["pivot"]
+    """The rocker with its roller and the roller's pin: about the rocker pin, kg mm2, and the mass, kg.
+    Summed on a grid from the shapes in rocker.part.txt; the roller and its pin are added at the roller's centre."""
+    geom = camgeom.rocker_geom()
+    pivot = geom["pivot"]
     y, z = np.meshgrid(np.arange(-55, 50, 0.1), np.arange(75, 135, 0.1))
     num = r"\[(-?[\d.]+), (-?[\d.]+)\]"
 
@@ -104,6 +106,12 @@ def rocker_inertia():
 
     arm = shape(find(r"\{ ?\n?\s*(arm = .*)", "rocker").group(1))
     spar = shape(find(r"(spar = slot.*)", "rocker").group(1))
+    r, a, b = map(float, find(rf"fork = circle\(r: ([\d.]+), center: {num}\)", "rocker").groups())
+    wide_x, wide_y, a2, b2 = map(float, find(rf"rect\(([\d.]+), ([\d.]+), center: {num}\) \}}\n  fork = cut", "rocker").groups())
+    slot = (np.hypot(y - a, z - b) < r) | ((np.abs(y - a2) < wide_x / 2) & (np.abs(z - b2) < wide_y / 2))
+    slot_width = float(find(r"fork = cut\(fork_plan, depth: ([\d.]+)\)", "rocker").group(1))
+    pin_r = float(find(r"roller_bore = cut\(.*d: ([\d.]+)\)", "rocker").group(1)) / 2
+    pad = geom["pad"]
     bore = float(find(r"pin_bore = .*d: ([\d.]+)\)", "rocker").group(1)) / 2
     arm &= np.hypot(y - pivot[0], z - pivot[1]) > bore
     b = find(r"on xy\(([\d.]+)\) \{ bridge = rect\(([\d.]+), ([\d.]+), center: \[0, (-?[\d.]+)\]\)", "rocker")
@@ -111,9 +119,16 @@ def rocker_inertia():
     tall = float(find(r"bridge = extrude\(bridge_plan, ([\d.]+)\)", "rocker").group(1))
     bridge = (np.abs(y - mid) < deep / 2) & (z > z0) & (z < z0 + tall)
     thick = float(find(r"arm_a = extrude\(arm_plan, ([\d.]+)\)", "rocker").group(1))
-    width = np.maximum(np.maximum(2 * thick * arm, float(find(r"spar = extrude\(spar_plan, ([\d.]+)\)", "rocker").group(1)) * spar), wide * bridge)
+    spar_width = float(find(r"spar = extrude\(spar_plan, ([\d.]+)\)", "rocker").group(1))
+    width = np.maximum(np.maximum(2 * thick * arm, (spar_width - slot_width * slot) * spar), wide * bridge)
+    width = np.where(np.hypot(y - pad[0], z - pad[1]) < pin_r, 0, width)
     element = density("rocker") * width * 0.01
-    return float(np.sum(element * ((y - pivot[0]) ** 2 + (z - pivot[1]) ** 2))), float(element.sum())
+    ring = density("rocker_roller") * math.pi * (geom["pad_r"] ** 2 - pin_r ** 2) * geom["pad_width"]
+    pin = density("roller_pin") * math.pi * pin_r ** 2 * float(find(r"pin = extrude\(plan, ([\d.]+), both: true\)", "roller_pin").group(1))
+    reach = float(np.sum((pad - pivot) ** 2))
+    inertia = float(np.sum(element * ((y - pivot[0]) ** 2 + (z - pivot[1]) ** 2)))
+    inertia += (ring + pin) * reach + ring * (geom["pad_r"] ** 2 + pin_r ** 2) / 2 + pin * pin_r ** 2 / 2
+    return inertia, float(element.sum()) + ring + pin
 
 
 def masses(v):

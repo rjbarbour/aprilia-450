@@ -12,10 +12,15 @@ part "Exhaust rocker" {
   arm_b = mirror(arm_a, across: yz)
   sketch bridge_plan on xy(108.5) { bridge = rect(43, 5.5, center: [0, -15.25]) }
   bridge = extrude(bridge_plan, 9)
-  sketch spar_plan on yz(-5) { spar = slot(from: [-14, 117.5], to: [-42.23, 121.65], width: 5) + circle(r: 6, center: [-42.23, 118.65]) }
-  spar = extrude(spar_plan, 10)
+  // why: a roller in the end of the arm rolls on the exhaust lobe. The solid pad slid on it, and the lobe is only 6 mm wide between the inlet buckets
+  // why: the roller stands 15 degrees off the vertical, toward the rocker pin, so that at full lift it keeps the pad's 1.5 mm to the valve cover
+  sketch spar_plan on yz(-7) { spar = slot(from: [-14, 117.5], to: [-26, 119.4], width: 6) + slot(from: [-26, 119.4], to: [-36.8, 118.93], width: 9) + circle(r: 5, center: [-36.8, 118.93]) }
+  spar = extrude(spar_plan, 14)
+  sketch fork_plan on yz(3.8) { fork = circle(r: 8, center: [-36.8, 118.93]) + rect(20, 30, center: [-46.8, 118.93]) }
+  fork = cut(fork_plan, depth: 7.6)
+  roller_bore = cut(along: [[-10, -36.8, 118.93], [10, -36.8, 118.93]], d: 6)
   pin_bore = cut(along: [[-23, 2, 111], [23, 2, 111]], d: 12.02)
   frame pivot = place(origin: [0, 2, 111], z: [1, 0, 0], x: [0, 1, 0])
-  frame pad = place(origin: [0, -42.23, 118.65], z: [1, 0, 0], x: [0, 1, 0])
+  frame pad = place(origin: [0, -36.8, 118.93], z: [1, 0, 0], x: [0, 1, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

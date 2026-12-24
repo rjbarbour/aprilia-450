@@ -14,9 +14,10 @@ def rocker_geom():
     r = read('rocker')
     piv = np.array([float(x) for x in re.search(r'frame pivot = place\(origin: \[0, (-?[\d.]+), (-?[\d.]+)\]', r).groups()])
     pad = np.array([float(x) for x in re.search(r'frame pad = place\(origin: \[0, (-?[\d.]+), (-?[\d.]+)\]', r).groups()])
-    pad_r = float(re.search(r'circle\(r: ([\d.]+), center: \[%g, %g\]\)' % (pad[0], pad[1]), r).group(1))
-    spar_w = float(re.search(r'spar = extrude\(spar_plan, ([\d.]+)\)', r).group(1))
-    return dict(pivot=piv, pad=pad, pad_r=pad_r, pad_width=spar_w)
+    roller = read('rocker_roller')                                                # the roller that runs on the lobe, on a pin at the pad frame
+    pad_r = float(re.search(r'param d: length = ([\d.]+)', roller).group(1)) / 2
+    width = float(re.search(r'roller = extrude\(plan, ([\d.]+), both: true\)', roller).group(1))
+    return dict(pivot=piv, pad=pad, pad_r=pad_r, pad_width=width)
 # Each camshaft's hand, its turns per crank turn and its angle with the crank at 0 (design choices). Defined here only: gen/asm.py and gen/liftsweep.py read it.
 CAM = {'front': (1, 0.5, -24.95), 'rear': (-1, -0.5, 166.45)}
 PER_TURN = 255.0          # mm of exhaust valve travel per turn of the rocker (assumed). Defined here only: gen/asm.py reads it for the valve joints and the rocker's starting angle

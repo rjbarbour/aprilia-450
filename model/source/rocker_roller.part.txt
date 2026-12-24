@@ -1,0 +1,11 @@
+partdown 2
+part "Rocker roller" {
+  material "52100 bearing steel" (density: 0.00785 g/mm3)
+  color "#a9b0b8"
+  bought "Roller with needle bearing"
+  // rough: the outer ring and its needles are drawn as one body. No supplier part is chosen; the sizes are assumed
+  param d: length = 14 in 12..18 "Outside diameter"
+  sketch plan on xy { ring = circle(d: d) - circle(d: 6.02) }
+  roller = extrude(plan, 7, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
