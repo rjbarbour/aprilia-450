@@ -122,7 +122,7 @@ def gas(P, side, lift, inlet=None, relief=0.0):
         fields.append(cylinder(P, face - 1 * n, face + 45 * n, S["face_d"] / 2))
         end = face + 45 * n
     else:
-        gap, bore, joint = inlet["gap"], inlet["bore"], inlet["joint"]
+        gap, bore, joint = inlet.get("gap", param("inlet_spacer", "gap")), param("inlet_spacer", "throttle_bore"), inlet["joint"]
         g0, g1 = face, face + gap * n
         if joint == "taper":
             fields.append(cylinder(P, g0 - 0.2 * n, g1 + 0.2 * n, S["face_d"] / 2, bore / 2))
