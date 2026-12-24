@@ -353,7 +353,6 @@
     {"in": ["low_head_screw.part.txt"], "text": "param d: length = {lay_screw_d} in"},
     {"in": ["lay_shaft.part.txt"], "text": "left_tap = hole(left_end, at: [0, 0], thread: \"M{lay_screw_d}\""},
     {"in": ["lay_sprocket_left.part.txt"], "text": "screw_hole = cut(along: [[87, 0, 0], [94, 0, 0]], d: {lay_screw_d + 0.4})"},
-    {"in": ["valve.part.txt"], "text": "[3.6, 11], [{stem_d / 2}, 20]]), line([{stem_d / 2}, length - 3.5]), line([2.1, length - 3]), line([2.1, length - 2]), line([{stem_d / 2}, length - 1.5]), line([{stem_d / 2}, length])"},
     {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt", "cooler_shield.part.txt"], "text": "param deep: length = {cooler_deep} in"},
     {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt"], "text": "param ear_x: length = {cooler_ear_x} in"},
     {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt"], "text": "param ear_z: length = {cooler_ear_z} in"},
