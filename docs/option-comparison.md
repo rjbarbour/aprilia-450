@@ -1,12 +1,13 @@
 # Comparison of the three engine options
 
-This document compares three ways to rework or replace the engine of the owner's Aprilia RXV 450, and recommends which one to work on first. It is a provisional comparison for issue #7, dated 2026-12-23. The owner makes the choice ([`INTENT.md`](../INTENT.md), section 6), and the choice is recorded under issue #30.
+This document compares three ways to rework or replace the engine of the owner's Aprilia RXV 450, and recommends which one to work on first. It is a provisional comparison for issue #7, dated 2026-12-23 and updated on 2026-12-24 with the owner's account of the existing engine and a corrected gearbox measurement. The owner makes the choice ([`INTENT.md`](../INTENT.md), section 6), and the choice is recorded under issue #30.
 
 **Recommendation:** start by reworking the original engine (option 1). Treat fitting new internal parts (option 2) as the second stage of the same work. Keep the custom engine (option 3) as a design study, and as the fallback if the original engine cannot be saved. Nothing found so far rules out any of the three options.
 
 - **Why options 1 and 2 score higher:** they already fit the motorcycle and they cost far less. They do not score higher on dependability or on service interval. All three options have the same score on both.
-- **What could overturn the recommendation:** the owner's original cases might turn out to be impossible to seal, or the original crank might be impossible to reuse. One dealer lists both parts for the RXV 450 as no longer available (documented).
-- **Why the result is provisional:** no part of the owner's engine has been measured. The [evidence review](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225) (#29) found that the evidence is good enough for provisional scores, but not for the final choice. This comparison includes the findings of that review.
+- **What the owner's account changes:** a specialist has rebuilt the engine and repaired its crank, and seals the case joint with a proven technique (recalled by the owner, 2026-12-24). This removes the two main doubts about options 1 and 2.
+- **What could still overturn the recommendation:** the engine cranks but does not start, and the cause has not been found. The owner suspects an electrical fault. If the cause were in the original engine and could not be cured, the case for options 1 and 2 would be much weaker.
+- **Why the result is provisional:** the owner's account has not been checked against the specialist's records, and this project has no measurement of the engine. The [evidence review](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225) (#29) found that the evidence is good enough for provisional scores, but not for the final choice. This comparison includes the findings of that review.
 
 ## 1. The three options
 
@@ -17,6 +18,16 @@ This document compares three ways to rework or replace the engine of the owner's
 | 3. Custom engine | This is the engine drawn in [`model/`](../model/README.md). It has new cases, crank, barrels and heads, and it uses the original gearbox. `INTENT.md` calls this option the "clean-sheet replacement". |
 
 The draft specification of the modified engine (decision [D-15](decisions.md)) covers parts of both option 1 and option 2. If the original pistons are sound, the work starts as option 1. It becomes option 2 when the new pistons are fitted.
+
+### What the owner reports about the existing engine
+
+The owner gave this account on 2026-12-24. All of it is recalled.
+
+- An oil leak or a lack of maintenance damaged the crank and the big end. Metal was lost from the crank.
+- The specialist who rebuilt the engine had metal sprayed back onto the crank and had the crank ground to its specified size.
+- The specialist has a proven technique for sealing the joint between the case halves, and uses it on every engine serviced. The owner regards this fault as solved and does not want it treated as a risk. The other known rebuilder can also cure it.
+- The engine now cranks but does not start. It may be firing on one cylinder. The same symptoms have come back before: the engine worked when it returned from the specialist, ran for a few months and then stopped again.
+- The owner thinks that the cause is probably electrical, such as a ground or a contact. This has not been confirmed.
 
 ## 2. Rules for excluding an option
 
@@ -76,16 +87,16 @@ No rule excludes any option on present evidence.
 | Rule | 1. Reworked original | 2. New internals in the original cases | 3. Custom engine |
 |---|---|---|---|
 | K1. Fit in the frame | Clear | Clear | Open |
-| K2. Supply of essential parts | **Open** | **Open** | Open, for the gearbox only |
+| K2. Supply of essential parts | Clear, on the owner's account | Clear, on the owner's account | Open, for the gearbox only |
 | K3. Strength | Open | Open | Open |
 | K4. Sustained road speed | Open | Open | Open |
 | K5. Oil change interval | Open | Open | Open |
 | K6. Peak power | Open | Open | Open |
-| K7. Known failures of the original engine | Open | Open | Open |
+| K7. Known failures of the original engine | Clear, on the owner's account | Clear, on the owner's account | Open |
 | K8. Original gearbox | Clear | Clear | Open |
 | K9. Quotation | Open | Open | Open |
 
-Rule K2, on the supply of essential parts, is the one most likely to decide the result for option 1. The custom engine does not remove the need for an original engine, because it still takes its gearbox from one.
+Before the owner's account, rules K2 and K7 were open for options 1 and 2. The custom engine does not remove the need for an original engine, because it still takes its gearbox from one.
 
 Some of the calculations below use a **raised inlet pressure**. The cylinder model leaves out the tuning effect of the intake and exhaust pipes. To stand in for that effect, the model raises the inlet pressure until the original engine makes its claimed power. It applies the same rise at every engine speed, so the loads it gives are an upper estimate ([cylinder model results](../tools/cylinder/results.md)).
 
@@ -100,13 +111,13 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
 
 ### K2. Supply of essential parts
 
-- **Option 1 (open).** This option needs sound original parts or used ones. One dealer lists the RXV 450 cases, crank, heads and both gearbox shafts as no longer available (documented, [`data/bom.md`](../data/bom.md)). Two other dealers list the pair of cases for the RXV 550 for sale. It has not been confirmed that they have the cases in stock, or that RXV 450 parts fit them ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
-- **Option 2 (open).** A new crank could be made. The original cases, heads and gearbox are still needed.
+- **Option 1 (clear, on the owner's account).** The engine has been rebuilt with its crank repaired, so it does not need another set of cases or another crank now. A later failure would be harder to repair, because new parts are scarce. One dealer lists the RXV 450 cases, crank, heads and both gearbox shafts as no longer available (documented, [`data/bom.md`](../data/bom.md)). Two other dealers list the pair of cases for the RXV 550 for sale. It has not been confirmed that they have the cases in stock, or that RXV 450 parts fit them ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
+- **Option 2 (clear, on the owner's account).** The position is the same as in option 1. A new crank could also be made if one were ever needed.
 - **Option 3 (open).** The only essential part in doubt is the gearbox, because it too comes from the original engine.
 
 ### K3. Strength
 
-- **Option 1 (open).** No stress check of the original parts exists.
+- **Option 1 (open).** No stress check of the original parts exists. The crank has been built up with sprayed metal and reground, and the owner reports no further problem with it. The specialist's record of its final size has not been seen.
   - Lowering the rev limit from 11,500 to 10,000 rpm cuts the inertia load to 76% of its former value.
   - The lower rev limit does not reduce the largest load on the rod bearings, because that load occurs at 3,000 rpm. It is calculated as 36 kN ([modified engine results](../tools/modified/results.md)).
   - The 36 kN figure is too high. It was calculated with the raised inlet pressure, which gives a torque of about 48 Nm at 3,000 rpm (calculated). The published maximum torque is 42 Nm at any speed (documented, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
@@ -126,7 +137,7 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
 Holding 70 mph needs about 18 hp (calculated, [#8](https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105)). The power figures below are for full throttle at 7,600 rpm (calculated, [cylinder model results](../tools/cylinder/results.md)).
 
 - **Options 1 and 2 (open).** Full throttle gives 31 to 49 hp. Heat has not been worked out, so the result for oil and coolant temperatures is not known.
-- **Option 3 (open).** Full throttle gives 32 to 48 hp. No oil cooler is drawn, and the cooling capacity of the radiators is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)).
+- **Option 3 (open).** Full throttle gives 32 to 48 hp. No oil cooler is drawn, although the owner has said that oil cooling is needed (2026-12-24), and the cooling capacity of the radiators is not known ([#13](https://github.com/rjbarbour/aprilia-450/issues/13)).
 
 ### K5. Oil change interval
 
@@ -149,34 +160,36 @@ All three options are compared with both thresholds: the 45 hp set before scorin
 
 ### K7. Known failures of the original engine
 
-In the original engine, coolant can get into the oil at the joint between the two case halves. This is the failure reported most often ([failure record](reference/failure-record.md)). The head gasket also crosses that joint (documented, Aprilia's 2003 course, p. 31).
+In the original engine as first built, coolant could get into the oil at the joint between the two case halves. This is the failure reported most often ([failure record](reference/failure-record.md)). The head gasket also crosses that joint (documented, Aprilia's 2003 course, p. 31).
 
-- **Option 1 (open).** The case joint and the head gasket can both be resealed and checked. The split between the case halves cannot be removed ([failure record](reference/failure-record.md), [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
-- **Option 2 (open).** The new pistons are meant to deal with the weakness of the early original pistons, once the area around the pin has been checked. They do nothing for the case joint.
+- **Option 1 (clear, on the owner's account).** The owner reports that the case joint is reliably sealed by the specialist's technique, and that the fault is solved. The other failures in the failure record can be guarded against at a rebuild or by inspection (inferred from its last column). The failure of the owner's own crank followed an oil leak or missed maintenance, so checking the oil level matters. The current starting fault is not one of the failures that this rule covers, because it is not known to damage the engine. It is counted under dependability.
+- **Option 2 (clear, on the owner's account).** The position is the same as in option 1. The new pistons are also meant to deal with the weakness of the early original pistons, once the area around the pin has been checked.
 - **Option 3 (open).** No coolant passage was found in the custom cases, so coolant should not get into the oil in that way. Nothing has been built to confirm it. The custom engine's oil passages cross its own case joint, and sealant alone seals them there.
 
 ### K8. Original gearbox
 
 - **Options 1 and 2 (clear).** No evidence against either option was found.
-- **Option 3 (open).** The gearbox shafts are drawn 56.3 mm apart, but the original gears need 53.75 mm (calculated from an inferred tooth size, [#17](https://github.com/rjbarbour/aprilia-450/issues/17)). The cases can be redrawn.
+- **Option 3 (open).** The distance between the gearbox shafts agrees with the original within about 1 mm. It is 56.2 mm in the custom engine (calculated from the shaft positions in [`gearbox.asm.txt`](../model/source/gearbox.asm.txt); issue #17 gives it as 56.3 mm) and 55.9 mm in the original (measured on the engine scan, [#17](https://github.com/rjbarbour/aprilia-450/issues/17#issuecomment-7994973483)). An earlier finding that the custom distance was wrong has been withdrawn. Two points keep the result open:
+  - No gearbox or bare case has been measured.
+  - The right output bearing is drawn as 17 x 40 x 12 mm, but the original is 17 x 47 x 14 mm (documented, [#116](https://github.com/rjbarbour/aprilia-450/issues/116)). The cases can be redrawn to suit.
 
 ### K9. Quotation
 
-- **Options 1 and 2 (open).** No quotation has been asked for.
+- **Options 1 and 2 (open).** No quotation has been asked for. A specialist has already rebuilt this engine, so the skills exist. The owner knows of only one specialist in Europe who will work on these engines (recalled by the owner, 2026-12-24), so both options depend on that person.
 - **Option 3 (open).** This option is the hardest of the three to get quoted. The owner's own estimate is "tens of thousands of pounds" for one engine (recalled, in the project conversation, 2026-12-23). No quotation supports that estimate.
 
 ## 5. Scores
 
-Options 1 and 2 score 67% and 64%, and the custom engine scores 29%.
+Options 1 and 2 score 69% and 64%, and the custom engine scores 31%. Before the changes of 2026-12-24, they scored 67%, 64% and 29%. The owner's account raised option 1. The corrected gearbox measurement raised the custom engine.
 
 | Share of the highest total possible | 1. Reworked original | 2. New internals in the original cases | 3. Custom engine |
 |---|---|---|---|
-| With the weights in section 3 | 67% | 64% | 29% |
-| With all outcomes weighted equally | 69% | 67% | 31% |
-| With cost and risk left out | 63% | 63% | 35% |
+| With the weights in section 3 | 69% | 64% | 31% |
+| With all outcomes weighted equally | 72% | 67% | 33% |
+| With cost and risk left out | 67% | 63% | 37% |
 | With dependability and service interval only | 33% | 33% | 33% |
-| With the weights in section 3, and every score at the low end of its range | 28% | 28% | 1% |
-| With the weights in section 3, and every score at the high end of its range | 90% | 88% | 81% |
+| With the weights in section 3, and every score at the low end of its range | 36% | 31% | 3% |
+| With the weights in section 3, and every score at the high end of its range | 94% | 92% | 81% |
 
 ### Score for each outcome
 
@@ -186,17 +199,17 @@ Each cell gives the score, followed by its range in brackets.
 |---|---|---|---|---|
 | Fit in the frame and connections | 3 | 3 (2–3) | 3 (2–3) | 1 (0–3) |
 | Use on road and lane | 3 | 2 (1–3) | 2 (1–3) | 1 (0–3) |
-| Dependability | 3 | 1 (0–2) | 1 (0–2) | 1 (0–2) |
+| Dependability | 3 | 1 (0–3) | 1 (0–3) | 1 (0–2) |
 | Service interval | 3 | 1 (0–2) | 1 (0–2) | 1 (0–3) |
-| Realistic to manufacture | 2 | 2 (0–3) | 2 (0–3) | 1 (0–2) |
-| Cost | 2 | 3 (1–3) | 2 (1–3) | 0 (0–1) |
+| Realistic to manufacture | 2 | 3 (2–3) | 2 (1–3) | 1 (0–2) |
+| Cost | 2 | 3 (2–3) | 2 (1–3) | 0 (0–1) |
 | Risk of ending without a running engine | 2 | 2 (1–3) | 2 (1–2) | 0 (0–1) |
 | Mass | 1 | 3 (2–3) | 3 (2–3) | 1 (0–2) |
 | Peak power | 1 | 2 (1–3) | 2 (1–3) | 1 (0–3) |
 | Power-to-weight and response | 1 | 2 (1–3) | 2 (1–3) | 1 (0–3) |
 | Cruising efficiency | 1 | 1 (0–3) | 1 (0–3) | 1 (0–3) |
 | Bought parts | 1 | 2 (1–2) | 2 (1–2) | 2 (1–3) |
-| Gearbox carried over | 1 | 3 (2–3) | 3 (2–3) | 1 (0–3) |
+| Gearbox carried over | 1 | 3 (2–3) | 3 (2–3) | 2 (1–3) |
 
 ### Reasons for the scores
 
@@ -207,12 +220,14 @@ These reasons are judgements. They draw on the evidence in section 4 and on the 
   - Slow running is unsolved in the custom engine. At 2,000 rpm, one firing carries more energy than the engine's rotating parts store (calculated, [#12](https://github.com/rjbarbour/aprilia-450/issues/12)).
   - Owners and one magazine test report vibration on the original RXV 450. The cause is unknown ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)).
 - **Dependability.** The evidence differs between the original engine and the custom engine.
-  - The worst failures of the original engine are known, but rebuilding it has no proven record. One engine locked up 60 hours after it had been resealed and given inlet buckets with a hard carbon (DLC) coating. The cause was not found (recalled by its owner on a forum, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)). The project owner's engine kept failing after a full rebuild ([`INTENT.md`](../INTENT.md)).
+  - The owner's account answers the earlier doubts about the crank and the case joint. The engine still does not start, however, and the fault has come back after earlier visits to the specialist. The score therefore stays at 1 until the cause is found. It should rise to 2 when the fault has been cured and the engine has kept running for longer than the few months it managed before. The top of the range rises from 2 to 3.
+  - If the fault is in the wiring, the engine computer or another part that stays on the motorcycle, a custom engine that uses the same part would inherit it.
+  - Reports from other owners are mixed. One engine locked up 60 hours after it had been resealed and given inlet buckets with a hard carbon (DLC) coating, and the cause was not found (recalled by its owner on a forum, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)). One 2007 RXV 450 passed 20,000 km without being rebuilt first (recalled by its owner on a forum, [#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013297900)).
   - The custom engine is meant to avoid some of the original engine's worst failures. It also has unresolved faults of its own. No custom engine has been run, so any further faults have not been found.
 - **Service interval.** No option has evidence that it can reach an interval halfway to that of a CRF300L. The custom engine has more freedom to carry extra oil.
-- **Realistic to manufacture.** Options 1 and 2 need repair work, whereas the custom engine needs a full set of castings. The walls of the custom cases are as thin as 2.0 mm (measured in the [model](../model/README.md)), and no foundry has seen the design.
-- **Cost.** Parts and outside services for option 2 are put at £3,000 to £5,000 (assumed; the breakdown is below). Option 1 leaves out the made-to-order pistons. The score for option 3 uses the owner's estimate given under rule K9.
-- **Risk of ending without a running engine.** Options 1 and 2 start from an engine that has run. Every custom part would be new and untested.
+- **Realistic to manufacture.** Option 1 needs repair work of a kind that a specialist has already done on this engine, so its score rises from 2 to 3. Option 2 also needs new pistons, which nobody has yet agreed to make. By contrast, the custom engine needs a full set of castings. The walls of the custom cases are as thin as 2.0 mm (measured in the [model](../model/README.md)), and no foundry has seen the design.
+- **Cost.** Parts and outside services for option 2 are put at £3,000 to £5,000 (assumed; the breakdown is below). Option 1 leaves out the made-to-order pistons, and the rebuild may already have covered some of the listed work. The score for option 3 uses the owner's estimate given under rule K9.
+- **Risk of ending without a running engine.** Options 1 and 2 start from an engine that has run since its rebuild, although it does not start at present. Every custom part would be new and untested.
 - **Mass.** Options 1 and 2 add about 0.7 kg of oil and a larger oil tank (calculated, [modified engine results](../tools/modified/results.md)). The custom engine is 36.4 kg as drawn (measured in the [model](../model/README.md), with assumed densities). The claimed mass of the original engine is 32.4 kg (documented, [reference data, section 14](reference/engine-reference-data.md)).
 - **Peak power.** Rule K6 in section 4 gives the evidence.
 - **Power-to-weight and response.** This score follows from the scores for mass and peak power. Response has not been calculated.
@@ -239,25 +254,24 @@ The allowance leaves out labour, repairs to the cases or crank, and dyno time. I
 
 The comparison shows which engine would cost less to try and would carry less risk of ending without a running engine. It does not show which engine would be the most dependable.
 
-- **Options 1 and 2 are not separated.** The difference of three percentage points is well inside the uncertainty. The two options are also two stages of the same engine.
+- **Options 1 and 2 are not separated.** The difference of five percentage points is well inside the uncertainty. The two options are also two stages of the same engine.
 - **The lead of options 1 and 2 over option 3 does not depend on the weights that were tried.** They still lead when all the weights are equal, and when cost and risk are left out.
-- **Their lead does depend on the missing evidence.** If everything unknown went against options 1 and 2, they would fall to 28%. That is level with the 29% that the custom engine scores today. If everything unknown also went in favour of the custom engine, the custom engine would lead by a wide margin.
+- **Their lead does depend on the missing evidence.** If everything unknown went against options 1 and 2, they would fall to 36% and 31%. The custom engine scores 31% today, so option 1 would be a little above it and option 2 level with it. If everything unknown also went in favour of the custom engine, the custom engine would lead by a wide margin.
 - **Dependability and service interval do not separate the options.** Both are among the four outcomes with the highest weight.
 - **The comparison may be biased.** Claude recommended starting with the modified original engine earlier the same day (D-12), then wrote these rules and gave the scores. The evidence on the custom engine is also harsher, because more has been calculated for it.
-- **An independent review has checked the comparison.** The evidence review ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)) recalculated the totals. It lowered the best case for options 1 and 2 on dependability. The order of the options did not change.
+- **An independent review has checked the comparison.** The evidence review ([#29](https://github.com/rjbarbour/aprilia-450/issues/29#issuecomment-8013063225)) recalculated the totals. It lowered the best case for options 1 and 2 on dependability, and the owner's account has since raised it again. The order of the options did not change. The changes made on 2026-12-24 have not had an independent review.
+- **The owner's account carries much of the weight.** The clear results for K2 and K7 rest on it. The specialist's record of the rebuild would confirm it.
 
 ## 7. Proposed next steps if the owner agrees
 
 These are proposals. The choice is still open.
 
 1. **First stage: rework the original engine (option 1).**
-   1. Find out what failed on the owner's engine and what its rebuild included.
-   2. Inspect the engine.
-   3. Seal the cases.
-   4. Measure the height of the barrels.
-   5. Fit DLC-coated buckets, new rod screws and the later type of seals.
-   6. Set the rev limit to 10,000 rpm, and fit the 15/44 sprockets and the larger oil fill described in D-15.
-   7. Keep the original pistons if they are sound and of the later type.
+   1. Find out why the engine does not start, and cure the fault, before any design change.
+   2. Ask the specialist for the record of the rebuild: the crank and bearing sizes, the type of pistons and buckets, the height of the barrels, and which seals and rod screws were fitted. The owner would make this request. It could replace several measurements that need the engine opened.
+   3. Set the rev limit to 10,000 rpm, and fit the 15/44 sprockets and the larger oil fill described in D-15.
+   4. At the next time the engine is opened, fit any of these that the rebuild did not include: DLC-coated buckets and the later type of seals. Fit new rod screws every time a rod is opened, whatever the rebuild included ([D-18](decisions.md)).
+   5. Keep the original pistons if they are sound and of the later type.
 2. **Second stage: fit new internal parts (option 2).** Fit the 12:1 pistons. Fit other new internal parts only where a measurement shows that they are needed.
 3. **Custom engine (option 3).** Carry on with the design without spending money outside the project. Do not ask for castings or quotations until the first stage has shown what the original engine can do, or has shown that it cannot be saved.
 
@@ -267,10 +281,11 @@ Agreeing to this decides which engine the design work puts first. Building an en
 
 | Finding | Effect |
 |---|---|
-| The cases cannot be sealed, or the crank is outside its limits, and no used 450 part can be found | Option 1 is excluded. If only the crank is bad, option 2 remains, with a new crank. If the cases are bad, the remaining choices are option 3 or a complete used engine |
-| The owner's engine failed again for the same reason after its cases had been properly resealed | This counts heavily against options 1 and 2 under rule K7, because resealing is the main cure that they offer |
+| The starting fault is traced to the wiring, a sensor or another electrical part, and is cured | The dependability score of options 1 and 2 rises to 2 once the engine has kept running |
+| The starting fault is inside the original engine and cannot be cured | This counts heavily against options 1 and 2 |
+| The specialist stops working on these engines | Options 1 and 2 lose their main source of repair, and rule K9 becomes the most serious one for them |
 | The gearbox is worn beyond use and no replacement can be found | This counts against all three options |
 | Oil analysis does not support an interval longer than that of the original engine | Options 1 and 2 are excluded under rule K5, unless the oil system can be changed further |
 | The owner decides that a product with long-term production matters more than the existing motorcycle | The outcomes and weights change, and the comparison has to be done again. Options 1 and 2 cannot be produced in number, because one dealer lists their main parts as no longer available |
-| A foundry and a machinist quote well below the owner's estimate | The scores of option 3 rise for cost and for being realistic to manufacture. Option 3 would still trail, because full marks on both would raise its total only to 43% |
+| A foundry and a machinist quote well below the owner's estimate | The scores of option 3 rise for cost and for being realistic to manufacture. Option 3 would still trail, because full marks on both would raise its total only to 44% |
 | A measurement or a later correction changes a figure used here | The score concerned is revised, and the change is recorded on issue #7 |
