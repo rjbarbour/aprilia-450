@@ -1,0 +1,11 @@
+partdown 2
+part "Water pump screw M5 x 45" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8f949b"
+  bought
+  designation "Socket head cap screw M5 x 45, class 8.8, zinc plated"
+  // why: clamps the front, the body and the alternator cover together, with 8 mm of thread in the cover
+  sketch half on xz { profile = polygon([[0, -44], [2.5, -44], [2.5, 0], [4.25, 0], [4.25, 5], [2, 5], [2, 2.5], [0, 2.5]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

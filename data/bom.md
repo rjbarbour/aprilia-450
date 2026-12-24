@@ -8,19 +8,43 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 56 | 171 |
-| Bodies counted in the model | no model | 404 |
+| Lines | 56 | 184 |
+| Bodies counted in the model | no model | 423 |
 | Standard XV part | 40 | 10 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 27 |
-| Off the shelf | 11 | 91 |
-| Custom | 5 | 43 |
+| Off the shelf | 11 | 99 |
+| Custom | 5 | 48 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
 ## Custom engine: drawn parts
 
 Quantity is calculated: the script counts the bodies in the model. Material, process and every size in a description are assumed: they are draft values in the model, not checked against a supplier or a maker's drawing.
+
+### Crank train
+
+| Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Crank balance plug | 4 | Tungsten heavy alloy bar, class 1 of ASTM B777, 18.2 x 13.9, ground to fit | Tungsten alloy, 90% W | bought | Custom |  | Tungsten alloy bar, 18.2 x 13.9, ground to fit. No supplier chosen |
+| Crankshaft | 1 |  | 32CrMoV13 steel | forge then heat_treat then machine then grind then nitriding | Custom |  |  |
+| Connecting rod | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  | Lead, not chosen: Suzuki GSX-R1000 rod. See docs/reference/donor-parts.md, section 3 |
+| Connecting rod cap | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  | Made as one with the rod |
+| Small-end bush | 2 | Bush 17 x 19 x 18.6, copper-nickel-tin alloy, pressed in and finished to size in the rod | Copper alloy bush | bought | Off the shelf |  | Copper alloy, 17 x 19 x 18.6. No maker chosen |
+| Rod bolt | 4 | Connecting-rod bolt M8 x 1 x 32, fitted shank 8 h6 for 18 mm under the head, 12-point head 12 mm across its flange and 5 mm high | 4340 steel | bought | Off the shelf |  |  |
+| Big-end half-shells, pair | 2 | Plain half-shells, pair, 35 x 38 x 17 | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
+| Piston | 2 |  | 2618-T61 | forge then machine then coat | Global parts bin |  | Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. More leads: docs/reference/donor-parts.md, section 2. [Referenced page](https://powersports.jepistons.com/pistons-284718), read 2026-12-23 |
+| Gudgeon pin | 2 | Gudgeon pin 17 x 44, DLC coated | Case-hardened steel | bought | Global parts bin |  | Follows the piston |
+| Gudgeon pin circlip | 4 | Wire circlip for a 17 mm gudgeon pin, 1.2 mm round wire | Spring steel | bought | Off the shelf |  |  |
+| Stop pin, main shell | 2 | Dowel pin 2.5 x 5, m6 | Hardened steel | bought | Off the shelf |  |  |
+| Crank thrust washer, inner | 1 | Thrust washer 44 x 53 x 2 | Hardened steel | bought | Standard XV part |  | The original's size, 44 x 53 x 2 (documented). Its use as a thrust washer is inferred |
+| Crank thrust washer, outer | 1 | Thrust washer 36 x 50 x 1.4 | Hardened steel | bought | Standard XV part |  | The original's size, 36 x 50 x 1.4 (documented). Its use as a thrust washer is inferred |
+| Shim between the primary pinion and the timing gear | 1 | Thrust washer 33.4 x 44 x 1 | Hardened steel | bought | Off the shelf |  |  |
+| Key, primary pinion and timing gear | 1 | Parallel key 4 x 4 x 21 | Steel | bought | Off the shelf |  |  |
+| Primary nut and washer | 1 | Nut M18 x 1.25, left-hand thread, 27 across the flats, with washer 18.5 x 36 x 2 | Steel | bought | Off the shelf |  | The original's thread and torque (documented). The nut's outside sizes are assumed |
+| Key, alternator rotor | 1 | Woodruff key 3 x 5, from a 13 mm disc | Steel | bought | Off the shelf |  | The original is 3 x 4.8 (documented); drawn 3 x 5, the standard size |
+| Piston ring | 4 | Piston ring 76 x 0.97 | Nitrided steel | bought | Off the shelf |  |  |
+| Piston ring | 2 | Piston ring 76 x 1.97 | Nitrided steel | bought | Off the shelf |  |  |
 
 ### Cases
 
@@ -47,28 +71,6 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Alternator cover screw M6 x 25 | 11 | Socket head cap screw M6 x 25, ISO 4762, class 8.8, zinc plated | Steel | bought | Off the shelf |  |  |
 | Clutch cover screw M6 x 30 | 12 | Socket head cap screw M6 x 30, ISO 4762, class 8.8, zinc plated | Steel | bought | Off the shelf |  |  |
 | Ring dowel, side covers | 4 | Hollow dowel 9 x 7 x 10 | Steel | bought | Off the shelf |  |  |
-
-### Crank train
-
-| Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Crankshaft | 1 |  | 32CrMoV13 steel | forge then heat_treat then machine then grind then nitriding | Custom |  |  |
-| Connecting rod | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  | Lead, not chosen: Suzuki GSX-R1000 rod. See docs/reference/donor-parts.md, section 3 |
-| Connecting rod cap | 2 |  | Titanium 6Al-4V | forge then heat_treat then machine then thread then coat | Custom |  | Made as one with the rod |
-| Rod bolt | 4 | Connecting-rod bolt M8 x 1 x 32, fitted shank 8 h6 for 18 mm under the head, 12-point head 12 mm across its flange and 5 mm high | 4340 steel | bought | Off the shelf |  |  |
-| Big-end half-shells, pair | 2 | Plain half-shells, pair, 35 x 38 x 17 | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
-| Piston | 2 |  | 2618-T61 | forge then machine then coat | Global parts bin |  | Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. More leads: docs/reference/donor-parts.md, section 2. [Referenced page](https://powersports.jepistons.com/pistons-284718), read 2026-12-23 |
-| Gudgeon pin | 2 | Gudgeon pin 17 x 44, DLC coated | Case-hardened steel | bought | Global parts bin |  | Follows the piston |
-| Gudgeon pin circlip | 4 | Wire circlip for a 17 mm gudgeon pin, 1.2 mm round wire | Spring steel | bought | Off the shelf |  |  |
-| Stop pin, main shell | 2 | Dowel pin 2.5 x 5, m6 | Hardened steel | bought | Off the shelf |  |  |
-| Crank thrust washer, inner | 1 | Thrust washer 44 x 53 x 2 | Hardened steel | bought | Standard XV part |  | The original's size, 44 x 53 x 2 (documented). Its use as a thrust washer is inferred |
-| Crank thrust washer, outer | 1 | Thrust washer 36 x 50 x 1.4 | Hardened steel | bought | Standard XV part |  | The original's size, 36 x 50 x 1.4 (documented). Its use as a thrust washer is inferred |
-| Shim between the primary pinion and the timing gear | 1 | Thrust washer 33.4 x 44 x 1 | Hardened steel | bought | Off the shelf |  |  |
-| Key, primary pinion and timing gear | 1 | Parallel key 4 x 4 x 21 | Steel | bought | Off the shelf |  |  |
-| Primary nut and washer | 1 | Nut M18 x 1.25, left-hand thread, 27 across the flats, with washer 18.5 x 36 x 2 | Steel | bought | Off the shelf |  | The original's thread and torque (documented). The nut's outside sizes are assumed |
-| Key, alternator rotor | 1 | Woodruff key 3 x 5, from a 13 mm disc | Steel | bought | Off the shelf |  | The original is 3 x 4.8 (documented); drawn 3 x 5, the standard size |
-| Piston ring | 4 | Piston ring 76 x 0.97 | Nitrided steel | bought | Off the shelf |  |  |
-| Piston ring | 2 | Piston ring 76 x 1.97 | Nitrided steel | bought | Off the shelf |  |  |
 
 ### Cylinders and heads
 
@@ -151,6 +153,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Oil pump drive gear and shaft | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Oil filter element | 1 | Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside | Filter paper and steel | bought | Global parts bin |  |  |
 | Oil filter cap | 1 |  | 6061-T6 | turn then mill | Custom |  |  |
+| Oil filter bypass valve | 1 | Spring-loaded bypass valve for a 12 mm filter bore, opening at 100 kPa, 6 mm port | Steel | bought | Off the shelf |  | Opens at 100 kPa (proposed). No valve chosen |
 | Oil pressure relief valve | 1 | Screw-in oil pressure relief valve cartridge, M12 x 1, opening at 500 kPa, with sealing washer | Steel | bought | Off the shelf |  |  |
 | Oil hose union | 1 | Straight hose union M14 x 1.5, 7 mm bore, neck 16, tail for a 11 mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
 | Oil hose union | 2 | Straight hose union M14 x 1.5, 8 mm bore, neck 16, tail for a 12 mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
@@ -173,8 +176,18 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Oil jet to the cylinder head | 2 | Screw-in jet M5 x 0.8, 1.1 mm hole, 7 long, with a screwdriver slot | Brass | bought | Off the shelf |  | M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen |
 | O-ring, head oil riser | 2 | O-ring 4 x 1.5 mm, FKM 75 | FKM rubber | bought | Off the shelf |  |  |
 | Oilway plug | 7 | Tapered screw plug M6 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
-| Water pump housing | 1 |  | A380 aluminium | cast then machine | Custom |  |  |
-| Water pump gear and shaft | 1 |  | Stainless steel | machine | Custom |  |  |
+| Water pump housing | 1 |  | A356-T6 | cast then heat_treat then machine | Custom |  |  |
+| Water pump shaft | 1 |  | Stainless steel | machine | Custom |  |  |
+| Water pump gear | 1 |  | Case-hardening steel | machine | Custom |  |  |
+| Water pump impeller | 1 |  | Stainless steel | cast then machine | Custom |  | The impeller of a production pump may fit; none chosen |
+| Water pump front cover | 1 |  | A356-T6 | cast then heat_treat then machine | Custom |  |  |
+| Water pump bearing, 61900, 10 x 22 x 6 | 2 | Deep-groove ball bearing 10 x 22 x 6 | Bearing steel | bought | Off the shelf |  |  |
+| Water pump bearing spacers | 1 |  | Aluminium 6061-T6 | turn | Custom |  |  |
+| Water pump circlip, 22 mm bore | 1 | Internal circlip DIN 472, 22 x 1 | Spring steel | bought | Off the shelf |  |  |
+| Water pump circlip, 10 mm shaft | 1 | External circlip DIN 471, 10 x 1 | Spring steel | bought | Off the shelf |  |  |
+| Water pump oil seal, 10 x 17 x 3 | 1 | Oil seal 10 x 17 x 3 | Nitrile rubber on steel | bought | Off the shelf |  |  |
+| Water pump coolant seal | 1 | Unit pump seal for a 10 mm shaft, 26 mm bore, 7.5 mm long, carbon face on ceramic | Carbon, ceramic and steel | bought | Off the shelf |  | A stand-in. The size must come from a chosen seal |
+| Water pump screw, M5 x 45 | 5 | Socket head cap screw M5 x 45, class 8.8, zinc plated | Steel | bought | Off the shelf |  |  |
 
 ### Clutch, gearbox and final drive
 
@@ -199,7 +212,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Output shaft oil seal, 32 x 40 x 5 | 1 | Oil seal 32 x 40 x 5 | Nitrile rubber on steel | bought | Off the shelf |  | The size of the original (documented). It runs on the collar |
 | Selector shaft oil seal, 15 x 21 x 3 | 1 | Oil seal 15 x 21 x 3 | Nitrile rubber on steel | bought | Off the shelf |  | The size of the original's AP9150393 (documented) |
 | Output bearing retaining plate | 1 |  | Steel | laser | Custom |  |  |
-| Screw M5 x 12, retaining plate and water pump | 6 | Button head screw M5 x 12, class 10.9, with thread-locker | Steel | bought | Off the shelf |  |  |
+| Screw M5 x 12, retaining plate and water pump | 3 | Button head screw M5 x 12, class 10.9, with thread-locker | Steel | bought | Off the shelf |  |  |
 | Front sprocket | 1 | Front sprocket, 520 chain, 15 teeth, 25 mm spline | Steel | bought | Off the shelf |  |  |
 
 ### Fuel, ignition and electrical
@@ -354,8 +367,8 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | --- | --- | --- |
 | Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Stator screw M5; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
-| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Ring dowel, case joint; Ring dowel, cylinder head; Dowel pin, barrel to case; O-ring, barrel spigot; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Stop pin, main shell; Crank thrust washer, inner; Crank thrust washer, outer; Shim between the primary pinion and the timing gear; Key, primary pinion and timing gear; Primary nut and washer; Key, alternator rotor; Piston ring; Head stud; Head stud washer; Inlet valve; Exhaust valve; Inlet valve seat; Exhaust valve seat; Valve spring; Spring retainer; Collets, inlet valve; Collets, exhaust valve; Shim, inlet valve; Shim, exhaust valve; Guide, inlet valve; Guide, exhaust valve; Stem seal, inlet valve; Stem seal, exhaust valve; Thrust washer, exhaust rocker; Bucket tappet; Cam cap screw; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Key, lay shaft gear; Thrust washer, lay shaft; Screw M6 with a low head, lay shaft left sprocket and valve covers; Screw, cam sprocket; Timing pin, cam sprocket; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Elbow on the oil cooler; 45 degree union, pump to cooler; Oil hose, pump to cooler; Oil hose, cooler to filter; Oil thermostat valve; Rubber mount, oil cooler; Flange nut M6, oil cooler; Screw M6, oil cooler bracket; Crankcase breather reed valve; Crankcase breather reed valve screw; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch basket bearing and thrust washer; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Output shaft collar; Gearbox output gear; Selector drum and shaft; Input shaft bearing, clutch side, 25 x 52 x 15; Input shaft bearing, left, 17 x 40 x 12; Output shaft bearing, right, 17 x 47 x 14; Output shaft bearing, sprocket side, NUP 205 ECP; Input shaft oil seal, 25 x 40 x 7; Output shaft oil seal, 32 x 40 x 5; Selector shaft oil seal, 15 x 21 x 3; Screw M5 x 12, retaining plate and water pump; Front sprocket; Throttle body; Inlet O-ring, 42 x 2; Throttle body screw, M6 x 25; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Stator screw, M5 x 25; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Starter screw M6 x 16; Valve cover screw M6 x 20; Valve cover screw M6 x 50; Alternator cover screw M6 x 25; Clutch cover screw M6 x 30; Ring dowel, side covers; O-ring, starter nose, 22 x 2; Clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
+| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Ring dowel, case joint; Ring dowel, cylinder head; Dowel pin, barrel to case; O-ring, barrel spigot; Main bearing half-shells, pair; Guard screw; Small-end bush; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Stop pin, main shell; Crank thrust washer, inner; Crank thrust washer, outer; Shim between the primary pinion and the timing gear; Key, primary pinion and timing gear; Primary nut and washer; Key, alternator rotor; Piston ring; Head stud; Head stud washer; Inlet valve; Exhaust valve; Inlet valve seat; Exhaust valve seat; Valve spring; Spring retainer; Collets, inlet valve; Collets, exhaust valve; Shim, inlet valve; Shim, exhaust valve; Guide, inlet valve; Guide, exhaust valve; Stem seal, inlet valve; Stem seal, exhaust valve; Thrust washer, exhaust rocker; Bucket tappet; Cam cap screw; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Key, lay shaft gear; Thrust washer, lay shaft; Screw M6 with a low head, lay shaft left sprocket and valve covers; Screw, cam sprocket; Timing pin, cam sprocket; Oil pump; Oil filter element; Oil filter bypass valve; Oil pressure relief valve; Oil hose union; Elbow on the oil cooler; 45 degree union, pump to cooler; Oil hose, pump to cooler; Oil hose, cooler to filter; Oil thermostat valve; Rubber mount, oil cooler; Flange nut M6, oil cooler; Screw M6, oil cooler bracket; Crankcase breather reed valve; Crankcase breather reed valve screw; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Water pump bearing, 61900, 10 x 22 x 6; Water pump circlip, 22 mm bore; Water pump circlip, 10 mm shaft; Water pump oil seal, 10 x 17 x 3; Water pump coolant seal; Water pump screw, M5 x 45; Primary pinion; Clutch basket with primary gear; Clutch basket bearing and thrust washer; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Output shaft collar; Gearbox output gear; Selector drum and shaft; Input shaft bearing, clutch side, 25 x 52 x 15; Input shaft bearing, left, 17 x 40 x 12; Output shaft bearing, right, 17 x 47 x 14; Output shaft bearing, sprocket side, NUP 205 ECP; Input shaft oil seal, 25 x 40 x 7; Output shaft oil seal, 32 x 40 x 5; Selector shaft oil seal, 15 x 21 x 3; Screw M5 x 12, retaining plate and water pump; Front sprocket; Throttle body; Inlet O-ring, 42 x 2; Throttle body screw, M6 x 25; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Stator screw, M5 x 25; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Starter screw M6 x 16; Valve cover screw M6 x 20; Valve cover screw M6 x 50; Alternator cover screw M6 x 25; Clutch cover screw M6 x 30; Ring dowel, side covers; O-ring, starter nose, 22 x 2; Clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Clutch spring screws; Gaskets, O-rings and seals |
 | Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
 | Custom engine | Model says made, source says bought | Piston |
-| Custom engine | Model says bought, source says custom | Head gasket; Spacer, lay shaft bearing to left sprocket |
+| Custom engine | Model says bought, source says custom | Crank balance plug; Head gasket; Spacer, lay shaft bearing to left sprocket |

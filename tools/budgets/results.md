@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798088478-64d1. 404 bodies, **39.69 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798089238-b311. 423 bodies, **39.92 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
@@ -12,13 +12,13 @@ Model version 1798088478-64d1. 404 bodies, **39.69 kg as drawn**, against 32.4 k
 | Clutch and gearbox | 7.12 | 18% | mainshaft 1.12, shift drum 0.80, clutch pack 0.79 |
 | Rear cylinder, head and valve gear | 5.17 | 13% | head 2.25, barrel 0.75, cam 0.33 |
 | Front cylinder, head and valve gear | 5.17 | 13% | head 2.25, barrel 0.75, cam 0.33 |
-| Crank, rods and pistons | 4.51 | 11% | crank 2.83, rear piston 0.21, front piston 0.21 |
+| Crank, rods and pistons | 4.69 | 12% | crank 2.72, rear piston 0.22, front piston 0.22 |
 | Starter and generator | 3.45 | 9% | rotor 0.92, starter 0.90, stator 0.87 |
-| Oil pump, filter and unions | 2.23 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
-| Covers, guard and spacer | 1.49 | 4% | right cover 0.59, left cover 0.47, mount spacer 0.11 |
+| Oil pump, filter and unions | 2.24 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
+| Covers, guard and spacer | 1.47 | 4% | right cover 0.59, left cover 0.46, mount spacer 0.11 |
 | Timing drive | 0.87 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
 | Case screws | 0.43 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
-| Water pump | 0.22 | 1% | water pump 0.18, water pump shaft 0.03, pump screw 3 0.00 |
+| Water pump | 0.27 | 1% | water pump 0.10, water pump front 0.03, water pump shaft 0.03 |
 
 Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.
 
@@ -31,16 +31,15 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
 | End fittings of the oil cooler's hoses, not drawn | 60 | 100 | 160 |
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
-| Water pump impeller and seals | 40 | 60 | 90 |
 | Sensors, switches and leads | 80 | 130 | 200 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **555** | **1,190** | **2,130** |
+| **Sum** | **515** | **1,130** | **2,040** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 39.7 | +7.3 kg, +22% |
-| And with the parts not drawn | 40.9 (40.2 to 41.8) | +8.5 kg (+7.8 to +9.4), +26% |
-| The same, less parts the claim may leave out | 39.8 | +7.4 kg |
+| As drawn | 39.9 | +7.5 kg, +23% |
+| And with the parts not drawn | 41.1 (40.4 to 42.0) | +8.7 kg (+8.0 to +9.6), +27% |
+| The same, less parts the claim may leave out | 40.0 | +7.6 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
@@ -71,6 +70,8 @@ What that asks of the radiators, with coolant 60 K above the air, and of the wat
 | Custom, 70 mph, final drive 15/48 | 173 | 21 |
 | Custom, 70 mph, final drive 15/44 | 164 | 20 |
 | Custom, slow running, 3,000 rpm | 58 | 7 |
+
+**Water pump.** It turns at 11,842 rpm when the crank turns at 9,000 rpm. The rim of its 28 mm impeller then moves at 17.4 m/s. With 6 straight vanes it could raise 212 kPa without losses, and between 74 and 117 kPa at a hydraulic efficiency of 35% to 55% (assumed). The circuit is assumed to need 60 kPa to pass 39 l/min. The coolant enters through the 15 mm inlet at 3.7 m/s. The impeller gives the coolant 139 W, which takes 0.11 N m, before friction. The circuit's loss has to be calculated or measured with the real radiators and hoses.
 
 Oil account at 70 mph on the standard final drive, before the oil cooler. The cooler drawn gives its heat to the air, so it adds nothing to the coolant.
 
