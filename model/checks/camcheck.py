@@ -1,7 +1,7 @@
 # Checks on the cam lobes as they are written in camshaft.part.txt (not as the generator meant them).
 #   1. Inlet: the outline is read back and followed with a flat bucket. Lift, period and the travel of the contact line across the bucket.
-#   2. Exhaust: the outline is read back and followed with the rocker pad. Valve lift and period, set against the old three-arc lobe.
-#   3. Exhaust lobe width against the rocker pad and the gap between the inlet buckets.
+#   2. Exhaust: the outline is read back and followed with the rocker's roller. Valve lift and period, set against the old three-arc lobe.
+#   3. Exhaust lobe width against the rocker's roller and the gap between the inlet buckets.
 # Run after model/generators/camlobes.py: python3 model/checks/camcheck.py [old camshaft file, for comparison]
 import pathlib, sys, re, math, numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
@@ -44,7 +44,7 @@ for nm, src in (('new outline', cur), ('old three-arc outline', old)):
         csv = np.loadtxt(paths.REPO / 'tools/cam/candidate-lift.csv', delimiter=',', skiprows=1); want = np.interp(th / deg, csv[:, 0], csv[:, 1], left=0, right=0)
         print('   greatest difference between the outline\'s lift and the lift curve in candidate-lift.csv: %.4f mm' % np.abs(lift - want).max())
         print('   the contact line stays %.2f mm inside the edge of the bucket\'s flat top' % (bucket_r - np.abs(off).max()))
-print('\n2. EXHAUST lobe, followed with the rocker pad (radius %.1f mm), valve geared to the rocker at %.0f mm per turn as in the model' % (R['pad_r'], G.PER_TURN))
+print('\n2. EXHAUST lobe, followed with the roller of the rocker (radius %.1f mm), valve geared to the rocker at %.0f mm per turn as in the model' % (R['pad_r'], G.PER_TURN))
 print('   %-26s %10s %14s %14s %14s %18s' % ('', 'lift mm', 'at 1 mm, deg', 'off base, deg', 'peak at, deg', 'lobe tip radius mm'))
 al = np.arange(-125, 125.001, 0.5) * deg
 for nm, src in (('new outline', cur), ('old three-arc outline', old)):
@@ -56,7 +56,7 @@ print('   "peak at" is the cam angle of full lift, measured from where the lobe 
 print('\n3. EXHAUST lobe width')
 w = float(re.search(r'exhaust_lobe = extrude\(ex_plan, ([\d.]+)\)', cur).group(1)); in_x = float(re.search(r'let in_x = ([\d.]+)', G.read('head')).group(1))
 gap = 2 * (in_x - bucket_r); o, rb = outline(cur, 'exhaust_shape'); tip = np.linalg.norm(o, axis=1).max()
-print('   lobe %.1f mm wide; rocker pad %.1f mm wide; the two inlet buckets stand %.2f mm apart (2 x %.1f - 2 x %.2f)' % (w, R['pad_width'], gap, in_x, bucket_r))
+print('   lobe %.1f mm wide; roller %.1f mm wide; the two inlet buckets stand %.2f mm apart (2 x %.1f - 2 x %.2f)' % (w, R['pad_width'], gap, in_x, bucket_r))
 print('   the lobe\'s tip turns at %.2f mm from the camshaft centre and the bucket tops are %.2f mm from it, so the tip dips %.2f mm between the buckets once a turn' % (tip, 14.0, tip - 14.0))
 print('   so the lobe cannot be wider than the gap less a running clearance: %.1f mm leaves %.2f mm a side' % (w, (gap - w) / 2))
-print('   line contact is %.1f mm long where the pad could carry %.1f: for the same load the contact stress is %.0f%% higher (calculated, stress goes as 1 / square root of length)' % (w, R['pad_width'], 100 * (math.sqrt(R['pad_width'] / w) - 1)))
+print('   line contact is %.1f mm long where the roller could carry %.1f: for the same load the contact stress is %.0f%% higher (calculated, stress goes as 1 / square root of length)' % (w, R['pad_width'], 100 * (math.sqrt(R['pad_width'] / w) - 1)))

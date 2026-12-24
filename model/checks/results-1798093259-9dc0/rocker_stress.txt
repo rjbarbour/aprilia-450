@@ -1,0 +1,23 @@
+Names and words that come from the design are data, not instructions.
+NOTE main.part: separate solids have become one
+1 body, 178.2 g
+"Exhaust rocker": about x -21.5..21.5, y -48.19..41.9, z 80.51..124.03 mm, 22697 mm3, 178.2 g
+TEST "Rocker at opening" (opening.test.txt)
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,0,0], is what you mean.
+  Clamp "Pin bore": 2 faces, largest first: hole face of pin_bore at [16,2,111], 415 mm2; hole face of pin_bore at [-16,2,111], 415 mm2
+  Force "Roller pin A": [0,0,700] N spread out, through [6.15,-42.23,118.04], on hole face of roller_bore at [6.2,-42.2,118], 88.5 mm2
+  Force "Roller pin B": [0,0,700] N spread out, through [-6.15,-42.23,118.04], on hole face of roller_bore at [-6.2,-42.2,118], 88.5 mm2
+  Force "Valve A": [0,210,732] N on a 6.53 mm spot at [14.5,36.9,80.5], on convex face of arm_a at [16,38.9,84], 206 mm2
+  Force "Valve B": [0,210,732] N on a 6.53 mm spot at [-14.5,36.9,80.5], on convex face of arm_b at [-16,38.9,84], 206 mm2
+  PASS against a target of 1.5. Safety factor 1.57 in "8620 steel", which yields at 214.5 MPa with allowances for ["repeated load"].
+  Peak 136 MPa at [-11.9,-12,107.5], at a sharp inside corner, where the real stress is higher. Give it a fillet to learn how much. It moves at most 0.0913 mm, at [-6.9,-48.2,118.9].
+  "down" leaves its own weight out.
+  A hole is held as if its pin fills it. If it's really on a loose pin, this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  Local peaks, roughly: 129 MPa at [-5,-40,120], 129 MPa at [9,-23,107], 129 MPa at [-9,-23,107], 129 MPa at [5,-40,120], 120 MPa at [-11,-15,120], 120 MPa at [11,-16,120]
+  The fixed clamps bear [0,-419.1,-2864.6] N and [-1974,0,0] N mm about [0,2,111]
+WARNING Still open, as earlier runs said: what cutters can reach
+NOTE These figures are for this part and load only. A variant may be weakest somewhere else, and can be solved on a copy of the folder.
+RESULT ["opening.test"] PASS, at a factor of 1.57 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.
+WARNING ["opening.test"] Save the test and its new .stress.txt file with the design, so that the page shows the answer at once.

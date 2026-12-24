@@ -1,6 +1,6 @@
 # Airflow, torque and power
 
-This folder estimates how much air, torque and power the original RXV 450, the modified original and the custom engine make at full throttle, for issue #172. It supplies the torque curves for the simulated dyno pull in the 3D model.
+This folder estimates how much air, torque and power the original RXV 450, the modified original and the custom engine make at full throttle, for issue #172. It also estimates the margin against knock, for issue #197. It supplies the torque curves for the simulated dyno pull in the 3D model.
 
 Every result is calculated, mostly from assumed inputs. No engine, head or exhaust has been measured. The inlet and exhaust pipe dimensions of the motorcycle are not held, so the shape of each curve is less certain than its general level.
 
@@ -31,6 +31,8 @@ The script finds the Ubuntu package by itself. For another installation, set `WM
 | `airflow.py` | The three engines, the sampling and the report |
 | `checks.py` | The numerical checks and the comparison with the published engine |
 | `cfd/` | Shapes, cases and results of the port flow |
+| `knock.py`, `knock.json` | The knock calculation, its inputs and the published test-engine cases |
+| `knock.csv`, `knock.md` | Written by `knock.py` |
 | `samples.csv`, `inlet-length.csv` | Written by `airflow.py --samples` |
 | `results.md`, `curves.csv`, `torque-power.png` | Written by `airflow.py` |
 
@@ -78,3 +80,33 @@ A dyno curve of the original engine would improve this most. The next best are t
 ## What it leaves out
 
 Part throttle curves, cycle-to-cycle variation, the front cylinder's different exhaust path inside the join, heat picked up by the airbox, and any change of ignition with speed. The ends of the valve guides, which were drawn after these cases were run, are not in the port shapes either. The exhaust ports are solved with the same pressure drop as the inlet, although the real drop is far larger at first. The flow is treated as incompressible, which is less accurate at the narrowest point of the valve opening.
+
+## Knock margin
+
+`knock.py` estimates the octane number that each engine needs at full throttle and at a steady 70 mph (issue #197). It writes [`knock.md`](knock.md). **The result is not adjusted to any measurement of these engines, and no constant was changed to fit one.**
+
+```
+python3 tools/airflow/knock.py --engines   # every engine case, about 6 minutes on four cores
+python3 tools/airflow/knock.py             # rewrites knock.md from knock.csv, in seconds
+```
+
+**Method.** The gas that has not burned yet is heated by the rising pressure. The time it takes to ignite by itself comes from Douaud and Eyzat's formula (SAE paper 780080; constants documented in the [Fluent theory guide](https://www.afs.enea.it/project/neptunius/docs/fluent/html/th/node203.htm), equation 12.2-2; the paper itself was not read). The share of that time used up is added over the cycle until 90% of the fuel has burned (assumed). The octane number at which the sum reaches one is the fuel that the cycle needs. Pressures and temperatures come from the pipe model, with the six sets of inputs that match the original's published figures best.
+
+**What it says about the tunings.** The sport and adventure tunings have the same pistons and cams, so they need the same fuel up to the adventure tuning's 8,000 rpm limiter. The adventure tuning's 42 N m limit is above or close to the calculated torque, so it does not lower the need by a useful amount.
+
+| Engine, 45 °C air, 95 RON | Where the margin is missing | Proposed change |
+|---|---|---|
+| Modified, 12:1 | 2,000 to 5,000 rpm. It needs 114, 104, 100 and 96 octane at 2,000, 3,000, 4,000 and 5,000 rpm with the earliest burn tried | Later ignition, so that half the fuel has burned at about 21°, 14°, 11° and 9° after top dead centre at those speeds instead of 8° |
+| Custom as drawn, 11.3:1 | 2,000 to 4,000 rpm. It needs 110, 100 and 96 | The same, with half the fuel burned at about 18°, 12° and 9° |
+
+These are proposals for issue #197. They cost up to about 2% of the torque at 2,000 rpm and 1% or less above it (calculated), so neither a lower compression ratio nor a torque limit is proposed. With 98 RON the burn can be about 2° earlier. At a steady 70 mph both engines have a margin of 24 octane numbers or more.
+
+**Uncertainty.**
+
+1. The six sets of inputs spread the result by about 2 to 6 octane numbers either way.
+2. Against nine published test-engine results, the method asks for between 0.3 too little and 11.9 too much. For the eight cases on gasoline the largest excess is 4.7. It therefore tends to overstate knock.
+3. Those tests ran at 600 and 900 rpm, on a slow engine with a different chamber. The method is unchecked at the speeds used here.
+4. Hot spots, deposits, uneven mixture, differences between cycles and heat lost by the last of the unburned gas are left out. The strongest cycles knock first, so an average cycle with no margin to spare can still knock now and then.
+5. The original at 13:1 needs 120 octane at 2,000 rpm in the same sum, unless it also burns later. That is consistent with an ignition map that is later at low speed, but its map is not held.
+
+The modified engine's margin is smallest where the calculation is least certain, so ignition should be set on a dyno with knock detection, starting later than the angles above.

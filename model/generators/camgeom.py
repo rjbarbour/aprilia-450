@@ -15,9 +15,10 @@ def rocker_geom():
     r = read('rocker')
     piv = np.array([float(x) for x in re.search(r'frame pivot = place\(origin: \[0, (-?[\d.]+), (-?[\d.]+)\]', r).groups()])
     pad = np.array([float(x) for x in re.search(r'frame pad = place\(origin: \[0, (-?[\d.]+), (-?[\d.]+)\]', r).groups()])
-    pad_r = float(re.search(r'circle\(r: ([\d.]+), center: \[%g, %g\]\)' % (pad[0], pad[1]), r).group(1))
-    spar_w = float(re.search(r'spar = extrude\(spar_plan, ([\d.]+)\)', r).group(1))
-    return dict(pivot=piv, pad=pad, pad_r=pad_r, pad_width=spar_w)
+    roller = read('rocker_roller')                                                # the roller that runs on the lobe, on a pin at the pad frame
+    pad_r = float(re.search(r'param d: length = ([\d.]+)', roller).group(1)) / 2
+    width = float(re.search(r'roller = extrude\(plan, ([\d.]+), both: true\)', roller).group(1))
+    return dict(pivot=piv, pad=pad, pad_r=pad_r, pad_width=width)
 # Each camshaft's hand, its turns per crank turn and its angle with the crank at 0 (design choices). Defined here only: model/generators/asm.py and model/checks/liftsweep.py read it.
 CAM = {'front': (1, 0.5, -24.95), 'rear': (-1, -0.5, 166.45)}
 PER_TURN = 255.0          # mm of exhaust valve travel per turn of the rocker (assumed). Defined here only: model/generators/asm.py reads it for the valve joints and the rocker's starting angle
@@ -32,6 +33,10 @@ def pad_centre(valve_lift, R=None, H=None):
 def ex_base():
     """Radius of the exhaust lobe's base circle, mm: what the camshaft's and the rocker's places leave for it. camlobes.py cuts the lobe to it, and the decompressor's lift pin stands on it."""
     return round(float(np.linalg.norm(pad_centre(0.0))) - rocker_geom()['pad_r'], 2)
+def pad_at():
+    """Direction from the camshaft to the centre of the rocker's roller with the exhaust valves shut, degrees from +Y toward +Z. The decompressor's lift pin is placed from it."""
+    c = pad_centre(0.0)
+    return round(math.degrees(math.atan2(c[1], c[0])), 1)
 def rot(pts, a):
     c, s = np.cos(a), np.sin(a); x, y = pts[..., 0], pts[..., 1]
     return np.stack([c * x - s * y, s * x + c * y], axis=-1)

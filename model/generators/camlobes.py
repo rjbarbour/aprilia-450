@@ -1,6 +1,6 @@
 # Cam lobes. Rewrites the two lobe outlines in camshaft.part.txt:
 #   inlet: from the lift curve in the repository, tools/cam/candidate-lift.csv (cam angle from the nose, lift on a flat bucket);
-#   exhaust: from a valve lift curve of the same construction (tools/cam/cam_lift.py), carried through the rocker to its round pad.
+#   exhaust: from a valve lift curve of the same construction (tools/cam/cam_lift.py), carried through the rocker to its roller.
 # Also writes model/generators/camlobes.json (the curves and figures, for model/checks/camcheck.py) and prints the figures.
 # Run:  python3 model/generators/camlobes.py        then a plain build
 import pathlib, sys, re, json, math, numpy as np
@@ -58,7 +58,7 @@ def shape(pts, rb):
     # the base circle first, from the lobe's last point round the back to its first, then the lobe as one smooth curve
     return 'formula(k, is: path(%s, arc(%s, through: [%.4f, 0]), spline([%s], smooth: both)))' % (F(pts[-1]), F(pts[0]), -rb, ', '.join(F(q) for q in pts[1:]))
 why = ('  // why: the lobes were three arcs, with steps in acceleration and no ramps. The inlet lobe is now drawn from the lift curve tools/cam/candidate-lift.csv on a flat bucket and a %.0f mm base circle: lift %.2f mm, of which the ramp is 0.18 mm; open for %.0f cam degrees at 1 mm lift; the contact line moves %.2f mm from the bucket centre, inside its %.2f mm radius (calculated)\n'
-       '  // why: the exhaust lobe is drawn for the rocker pad, a %.0f mm radius on an arm that swings about the rocker pin. It gives the valve a lift curve of the same construction: %.1f mm (assumed, as the old lobe gave), open for %.0f cam degrees at 1 mm (calculated from the documented RXV timing), with ramps %.2f mm high at the valve, above the 0.17 to 0.22 mm clearance. Its outline is not symmetrical, because the pad swings on an arc; the lift it gives is\n'
+       '  // why: the exhaust lobe is drawn for the rocker\'s roller, a %.0f mm radius on an arm that swings about the rocker pin. It gives the valve a lift curve of the same construction: %.1f mm (assumed, as the old lobe gave), open for %.0f cam degrees at 1 mm (calculated from the documented RXV timing), with ramps %.2f mm high at the valve, above the 0.17 to 0.22 mm clearance. Its outline is not symmetrical, because the roller swings on an arc; the lift it gives is\n'
        '  // rough: the valve gear is taken as rigid and the rocker turns the valves at a fixed %.0f mm per turn; valve clearance is not drawn, so each follower sits on the base circle; ramp sizes and the shares of the lift curve are assumed, and nothing is built or run\n'
        '  // These three comments and the two shapes below are written by gen/camlobes.py. Change the inputs there, not the numbers here\n'
        % (RB, fig_in['lift'], fig_in['at_1mm_deg'], fig_in['contact_travel'], bucket_r, R['pad_r'], fig_ex['valve_lift'], fig_ex['at_1mm_deg'], fig_ex['ramp_height'], G.PER_TURN))
@@ -69,5 +69,5 @@ open(path, 'w').write(src[:i0] + new + src[i1:])
 json.dump(dict(inlet=dict(theta_deg=(th_i / deg).tolist(), lift_curve=s_i.tolist(), outline=G.flat_profile(th_i, s_i, ds_i, RB).tolist(), **fig_in),
                exhaust=dict(alpha_deg=(al / deg).tolist(), valve_lift_curve=Lv.tolist(), outline=prof.tolist(), **fig_ex)), open(paths.GENERATORS / 'camlobes.json', 'w'))
 print('INLET lobe, from tools/cam/candidate-lift.csv'); [print('  %-28s %s' % (k, ('%.3f' % x) if isinstance(x, float) else x)) for k, x in fig_in.items()]
-print('EXHAUST lobe, for the rocker pad'); [print('  %-28s %s' % (k, ('%.3f' % x) if isinstance(x, float) else x)) for k, x in fig_ex.items()]
+print('EXHAUST lobe, for the rocker roller'); [print('  %-28s %s' % (k, ('%.3f' % x) if isinstance(x, float) else x)) for k, x in fig_ex.items()]
 print('outline points: inlet %d, exhaust %d' % (len(inlet), len(exhaust)))

@@ -50,7 +50,7 @@ These come after section 3 where they can, because better inputs matter more tha
 | Id | Engine | Claim to show | Method | Limit | State on 2026-12-23 |
 |---|---|---|---|---|---|
 | S1 | Both | Torque suits slow lanes and 70 mph | One-dimensional gas flow with the real intake and exhaust lengths | Beats or matches the original below 6,000 rpm (proposed) | Not started. Pipe dimensions missing |
-| S2 | Both | The mixture does not knock on pump fuel | Knock model fitted to M1 | No knock at full load with the hottest expected intake air (proposed) | Not started |
+| S2 | Both | The mixture does not knock on pump fuel | Knock model fitted to M1 | No knock at full load with the hottest expected intake air (proposed) | First estimate made, not fitted to M1 ([`tools/airflow`](../tools/airflow/README.md#knock-margin), #197) |
 | S3 | Cust | Crank fatigue at the crankpin and drillings | Stress over the whole cycle, two mesh sizes | 1.5 (project) | Being redrawn, #13 |
 | S4 | Cust | Case walls round the main bearings | As S3, with the casting strength from B1 | 1.5 (project) | Lowest 1.11 at the raised inlet loads (calculated from assumed strengths, [`model/README.md`](../model/README.md)) |
 | S5 | Cust | Mounts and output bearing under chain pull | Stress with about 6.0 kN of chain pull (calculated from an assumed limit of tyre grip, [`tools/budgets/results.md`](../tools/budgets/results.md)), and a shock case the designer sets | 1.5 (project) | Being solved, #14 |
