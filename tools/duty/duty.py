@@ -297,8 +297,10 @@ def main():
     sets = {b.name: [float(row[3].replace(",", "")) for row in lives if row[0] == b.name] for b in builds if any(row[0] == b.name for row in lives)}
     out += ["The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:", ""]
     out += table(["Engine", "Life of the set, h"], [[name, f"{set_life(hours_each):,.0f}"] for name, hours_each in sets.items()])
-    pull, torque, loads = hardest_pull(FINAL_DRIVES["standard"])
-    out += ["## Gearbox bearings, hardest pull", "", f"First gear on {FINAL_DRIVES['standard'][0]}/{FINAL_DRIVES['standard'][1]}, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls {pull / 1000:.1f} kN, which takes {torque:.0f} N m at the crank. "
+    pull, torque, loads = hardest_pull(FINAL_DRIVES["chosen"])
+    standard = hardest_pull(FINAL_DRIVES["standard"])
+    out += ["## Gearbox bearings, hardest pull", "", f"First gear on {FINAL_DRIVES['chosen'][0]}/{FINAL_DRIVES['chosen'][1]}, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls {pull / 1000:.1f} kN, which takes {torque:.0f} N m at the crank. "
+            f"On {FINAL_DRIVES['standard'][0]}/{FINAL_DRIVES['standard'][1]} it would pull {standard[0] / 1000:.1f} kN at {standard[1]:.0f} N m. "
             "The sprocket's position is a placeholder in the model, and the load on the bearing beside it depends on that position.", ""]
     out += table(["Bearing", "Load, kN", f"With the shock factor of {BOX['shock']:g}, kN", "Static rating, kN", "Rating over load, without and with shock"],
                  [[n, f"{v / 1000:.1f}", f"{v * BOX['shock'] / 1000:.1f}", f"{BOX['static_rating']:g}", f"{BOX['static_rating'] * 1000 / v:.2f} and {BOX['static_rating'] * 1000 / v / BOX['shock']:.2f}"] for n, v in loads.items()])

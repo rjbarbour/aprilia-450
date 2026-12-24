@@ -206,7 +206,7 @@ def electrical():
 # ---------------------------------------------------------------- forces across the interface
 def chain():
     radius = lambda teeth: get("bike", "pitch") / 2 / math.sin(math.pi / teeth)
-    front, rear = 15, 48
+    front, rear = get("gearing", "chosen", MOD)
     primary, first = get("gearing", "primary", MOD), get("gearing", "first", MOD)
     rows = list(csv.DictReader((ROOT / "tools/cylinder/cases.csv").open()))
     torque = max(float(r["torque_Nm"]) for r in rows if r["engine"] == "custom" and float(r["throttle_area"]) == 1.0 and r["burn_deg"] == str(int(cy.value(CYL["shared"]["burn_family"], "burn_family")[1])))
@@ -214,7 +214,7 @@ def chain():
     wheel = get("gearing", "circumference", MOD) / 2 / math.pi
     grip = get("bike", "mass") * 9.81 * get("bike", "grip") * wheel / radius(rear)
     return ["## Chain pull on the output shaft", "", f"First gear at {torque:.0f} N m, the highest average torque of the raised inlet set, would pull the chain with {pull:.1f} kN. With the "
-            f"whole weight of bike and rider on the rear wheel the tyre lets go at {grip:.1f} kN on 15/48. So the load that the output bearing, the case and the mounts must take steadily is about "
+            f"whole weight of bike and rider on the rear wheel the tyre lets go at {grip:.1f} kN on {front}/{rear}, the final drive chosen for the modified engine and assumed for the custom one. So the load that the output bearing, the case and the mounts must take steadily is about "
             f"**{min(pull, grip):.1f} kN**, before shocks from landing with the throttle open.", ""]
 
 
