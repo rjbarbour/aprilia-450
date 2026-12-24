@@ -1,0 +1,2 @@
+old: volume 358617 mm3, mass 2815.1 g at 7.85, unbalance 14254 g mm toward -z, cg [2.76, 0.0, -5.0634]
+new: volume 359230 mm3, mass 2820.0 g at 7.85, unbalance 14182 g mm toward -z, cg [2.7553, -0.0, -5.029]
