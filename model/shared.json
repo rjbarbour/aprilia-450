@@ -365,6 +365,7 @@
     {"in": ["cooler_elbow.part.txt"], "text": "[reach, 0, z0]], d: {cooler_hose})"},
     {"in": ["oil_elbow_45.part.txt"], "text": "rise + reach * k]], d: {cooler_hose})"},
     {"in": ["cooler.py"], "text": "d: {cooler_hose + 6}, bend: %g, wall: 3)"},
+    {"in": ["asm.py"], "text": "'cooler_return_union', 'oil_spigot', reach=16, bore={cooler_hose - 4})", "why": "oil_spigot makes its tail 4 mm wider than its bore, so the tail fits the hose"},
     {"in": ["cases.py"], "text": "TVX, TVD = 65, {thermostat_depth} "},
     {"in": ["oil_thermostat.part.txt"], "text": "param bore: length = {thermostat_depth} in"},
     {"in": ["cases.py"], "text": "thermostat_tap = hole(thermostat_seat, at: [0, 0], thread: \"M{thermostat_thread}x1.5\""},
