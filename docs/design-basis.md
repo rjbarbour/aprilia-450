@@ -89,9 +89,9 @@ All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned s
 |---|---|---|---|---|---|
 | Torque, N m | 42 | 42 | 42 | 42 | 41 |
 | Peak pressure, average cycle, MPa | 7.0 | 6.9 | 6.9 | 7.1 | 7.3 |
-| Rod bearing, average cycle, MPa | 52 | 49 | 45 | 39 | 31 |
-| Rod bearing, strongest cycles, MPa | 62 | 60 | 55 | 50 | 42 |
-| Higher main bearing load, kN | 18.9 | 18.2 | 17.5 | 16.7 | 15.2 |
+| Rod bearing, average cycle, MPa | 51 | 49 | 44 | 39 | 30 |
+| Rod bearing, strongest cycles, MPa | 62 | 60 | 55 | 50 | 41 |
+| Higher main bearing load, kN | 19.0 | 18.5 | 18.1 | 17.9 | 17.3 |
 
 **Upper torque estimate (#226).** The table below uses the upper end of the calculated range at each speed. It is uncalibrated, and it is not the torque to expect. For the custom engine it is the higher of the engine as drawn and a trial with the valve pockets opened out.
 
@@ -99,16 +99,16 @@ All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned s
 |---|---|---|---|---|---|---|
 | Torque, N m | 38 | 43 | 46 | 48 | 48 | 45 |
 | Peak pressure, average cycle, MPa | 6.5 | 7.0 | 7.5 | 7.8 | 7.9 | 7.8 |
-| Rod bearing, average cycle, MPa | 48 | 50 | 49 | 48 | 45 | 35 |
-| Rod bearing, strongest cycles, MPa | 58 | 60 | 60 | 60 | 57 | 47 |
-| Higher main bearing load, kN | 17.5 | 18.5 | 18.9 | 19.2 | 18.8 | 16.7 |
+| Rod bearing, average cycle, MPa | 48 | 50 | 48 | 48 | 45 | 34 |
+| Rod bearing, strongest cycles, MPa | 58 | 60 | 60 | 60 | 57 | 46 |
+| Higher main bearing load, kN | 17.6 | 18.7 | 19.6 | 20.2 | 20.1 | 18.8 |
 
 Use the case that loads each part more:
 
 | Part | 42 N m case | Upper torque estimate | Case to use |
 |---|---|---|---|
 | Rod bearing, strongest cycles | 62 MPa custom, 67 modified, at 2,000 rpm | 60 MPa custom, 64 modified, from 3,000 to 6,000 rpm | 42 N m |
-| Highest main bearing load, custom | 18.9 kN at 2,000 rpm | 19.2 kN at 6,000 rpm | Upper estimate, by 2% |
+| Highest main bearing load, custom | 19.0 kN at 2,000 rpm | 20.2 kN at 6,000 rpm | Upper estimate, by about 6% |
 | Highest peak pressure, average cycle | 7.3 MPa custom, 7.7 modified | 7.9 MPa custom, 8.4 modified, near 7,000 rpm | Upper estimate |
 | Torque at the clutch | 107 N m | 122 N m custom, 125 modified | Upper estimate |
 | Gearbox bearings as a set, reference ride | 814 hours custom, 444 modified | 649 hours custom, 339 modified | Upper estimate |
@@ -203,8 +203,8 @@ Both engines use plain shells on a 35 mm crankpin and 38 mm main journals (docum
 
 | Quantity | Rod bearing | Main bearing | Source |
 |---|---|---|---|
-| Highest load, custom, full throttle, raised inlet, average cycle, 3,000 rpm | 31.9 kN, 54 MPa | 19.9 kN, 22 MPa | calculated, [`cranktrain`](../tools/cranktrain/results.md) |
-| The same, strongest single cycles | 38.7 kN, 65 MPa | 24.0 kN, 26 MPa | calculated, same |
+| Highest load, custom, full throttle, raised inlet, average cycle, 3,000 rpm | 31.8 kN, 54 MPa | 20.1 kN, 22 MPa | calculated, [`cranktrain`](../tools/cranktrain/results.md) |
+| The same, strongest single cycles | 38.6 kN, 65 MPa | 24.2 kN, 27 MPa | calculated, same |
 | Modified original, 12:1, average cycle, 3,000 rpm | 33.7 kN, 58 MPa over 16.5 mm | not worked out; about 23 kN, 25 MPa for the original at 5,000 rpm | calculated, [`modified`](../tools/modified/results.md) and `cranktrain` |
 | Highest load on the 42 N m curve, strongest cycles, 2,000 rpm | 62 MPa custom, 67 MPa modified | not worked out | calculated, [`tools/loadcases`](../tools/loadcases/results.md) |
 | Least oil film, custom, 3,000 rpm, oil at 7 mPa·s (assumed for the main bearing; from a heat balance for the rod bearing) | 0.9 µm, and 0.7 µm in the strongest cycles ([`tools/rodfilm`](../tools/rodfilm/results.md)) | 2.0 to 2.2 µm with the half groove now drawn (D-20); 1.0 µm with the full groove drawn before. At the clearance of a warm case, 46 µm on the radius, 1.1 to 1.2 µm | calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075) |
@@ -225,9 +225,9 @@ Pressures are load over projected area. The shell's oil groove, feed hole and ch
 
 Basis for either engine:
 
-1. **Rod shells:** rated at 72 MPa or more in the custom engine and 77 MPa or more in the modified one. That leaves 15% over the strongest cycles on the 42 N m curve; 10% would need 68 and 73 MPa (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). The upper torque estimate asks for less, 67 to 70 MPa and 70 to 73 MPa, because its torque is lower at 2,000 rpm. If the raised set stays as the load, the strongest cycles at 3,000 rpm reach 65 MPa and about 71 MPa, and 15% over them needs 75 and 82 MPa (calculated). The strength of Aprilia's own shells is not known. The Kawasaki shells that owners fit (reported, reference data) need their rating found before they are recommended.
+1. **Rod shells:** rated at 72 MPa or more in the custom engine and 77 MPa or more in the modified one. That leaves 15% over the strongest cycles on the 42 N m curve; 10% would need 68 and 73 MPa (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). The upper torque estimate asks for less, 66 to 69 MPa and 70 to 73 MPa, because its torque is lower at 2,000 rpm. If the raised set stays as the load, the strongest cycles at 3,000 rpm reach 65 MPa and about 71 MPa, and 15% over them needs 75 and 82 MPa (calculated). The strength of Aprilia's own shells is not known. The Kawasaki shells that owners fit (reported, reference data) need their rating found before they are recommended.
 2. **Main shells:** every material in the table carries the load. The film decides. The same source prefers aluminium-silicon to tri-metal shells with a thin overlay where the film is often 1.5 µm or less, and the custom engine's film was 1.0 µm with the full groove. The half groove of D-20 brings it to 2.0 to 2.2 µm (section 7).
-3. **A lower limiter does not relieve the rod bearing, and limiting torque at low speed barely does.** Its worst load is full throttle at the lowest speed. On the 42 N m curve its average-cycle load is 52 MPa at 2,000 rpm and still 45 MPa at 5,000 (calculated, custom). On the upper torque estimate the load stays between 48 and 50 MPa from 2,000 to 6,000 rpm. The shell has to be strong enough. The reference ride never uses full throttle that low.
+3. **A lower limiter does not relieve the rod bearing, and limiting torque at low speed barely does.** Its worst load is full throttle at the lowest speed. On the 42 N m curve its average-cycle load is 51 MPa at 2,000 rpm and still 44 MPa at 5,000 (calculated, custom). On the upper torque estimate the load stays between 48 and 50 MPa from 2,000 to 6,000 rpm. The shell has to be strong enough. The reference ride never uses full throttle that low.
 4. **Clearance.** The custom mains are drawn with 50 µm on diameter. The original's grading gives 9 to 32 µm (calculated from sizes reported by an owner, reference data section 10). A tighter bearing usually carries a thicker film at low speed and runs hotter at high speed (recalled). An aluminium case that warms by 100 K (assumed) adds about 21 µm on the radius to the 25 µm drawn, which halves the film at 3,000 rpm to 1.1 to 1.2 µm. At 31 µm warm it is 1.7 to 1.8 µm (calculated, [film at each clearance](../model/checks/results-1798071962-5505/oil_film_warm.txt)). **Proposal:** draw about 10 µm on the radius cold, inside the original's range, and check that it still turns freely in frost.
 5. **Dirt.** Coolant in the oil is the commonest route to bearing failure in the owners' accounts (failure record, failure 1). No figure above allows for it.
 6. **Rod bearing oil film.** It is thinner than wanted in both engines over most of the full-throttle curve (calculated, [`tools/rodfilm`](../tools/rodfilm/results.md), #196). The next part gives the figures and what follows from them.
@@ -376,16 +376,16 @@ The scripts in [`tools/resonance`](../tools/resonance/results.md) work out how t
 
 | Spring at each lug (assumed range) | Lowest frequency | Engine speed at which the shaking force meets it | Largest repeated force on one upper lug, to 9,000 rpm |
 |---|---|---|---|
-| 10 kN/mm | 97 Hz | 5,800 rpm; the next frequency at 8,810 rpm | 65 kN |
-| 20 kN/mm | 130 Hz | 7,770 rpm | 8.1 kN |
-| 30 kN/mm | 152 Hz | 9,120 rpm, just above the limiter | 7.7 kN |
-| 50 kN/mm | 182 Hz | above the limiter | 9.8 kN |
-| 100 kN/mm | 223 Hz | above the limiter | 5.7 kN |
-| 300 kN/mm | 276 Hz | above the limiter | 4.0 kN |
+| 10 kN/mm | 97 Hz | 5,800 rpm; the next frequency at 8,810 rpm | 27 kN |
+| 20 kN/mm | 130 Hz | 7,770 rpm | 8.0 kN |
+| 30 kN/mm | 152 Hz | 9,120 rpm, just above the limiter | 5.9 kN |
+| 50 kN/mm | 182 Hz | above the limiter | 8.7 kN |
+| 100 kN/mm | 223 Hz | above the limiter | 4.1 kN |
+| 300 kN/mm | 276 Hz | above the limiter | 2.5 kN |
 
-1. **The frame has to hold the engine stiffly.** Below about 30 kN/mm at each lug, the shaking force meets a natural frequency of the engine on its mounts inside the speed range. The figure of 65 kN shows a resonance and is not a load to design for, because it depends on the assumed damping. Nobody has measured the frame's stiffness. **Proposal:** aim for a lowest frequency of at least 180 Hz, a fifth above the 150 Hz of the shaking force at 9,000 rpm (assumed margin). That needs about 50 kN/mm at each lug. If the frame is only a fifth as stiff sideways, the lowest frequency falls to 131 Hz, which the shaking force meets near 7,900 rpm. The shaking force acts mostly fore and aft and up and down. The lug forces for that case have not been calculated. Measure the frequency on the owner's motorcycle with a tap test when measurements resume.
-2. **The upper mount lugs are not shown to be strong enough on any frame in the range.** With 200 to 300 kN/mm at each lug, an upper lug still sees 3.8 to 4.0 kN, nearly all of it up and down. At the 1.5 target the left lug carries 2.8 kN up and down and the right lug 1.5 kN ([calculated](../model/checks/results-1798080941-3543/lug_load.txt)). A limiter of 8,000 rpm lowers the force to between 3.1 and 5.0 kN for springs of 50 kN/mm and more. The best counterweight, in place of 72% of it, lowers it to between 2.3 and 8.2 kN for the same springs up to 9,000 rpm. Neither change is enough alone. **Proposal:** solve the upper lugs again for at least 4 kN up and down, and settle the frame's stiffness first.
-3. **On the stiffest frame, vibration adds little stress to the castings.** With 300 kN/mm at each lug it raises the largest repeated stress in the left bearing wall by up to 4 MPa, from 48 to 52 MPa, and in the heads by less than 1 MPa. With 100 kN/mm a frequency near 440 Hz meets the gas pulses at 8,750 rpm. The largest repeated stress then moves to the front barrel's foot. It rises from 30 to 48 MPa in the right case half and from 12 to 26 MPa in the barrel, against an assumed fatigue strength of 52.5 MPa. The mesh is too coarse at corners to settle the strength there, so the fatigue sums need that load added once the frame's stiffness is known.
+1. **The frame has to hold the engine stiffly.** Below about 30 kN/mm at each lug, the shaking force meets a natural frequency of the engine on its mounts inside the speed range. The figure of 27 kN shows a resonance and is not a load to design for, because it depends on the assumed damping. Nobody has measured the frame's stiffness. **Proposal:** aim for a lowest frequency of at least 180 Hz, a fifth above the 150 Hz of the shaking force at 9,000 rpm (assumed margin). That needs about 50 kN/mm at each lug. If the frame is only a fifth as stiff sideways, the lowest frequency falls to 131 Hz, which the shaking force meets near 7,900 rpm. The shaking force acts mostly fore and aft and up and down. The lug forces for that case have not been calculated. Measure the frequency on the owner's motorcycle with a tap test when measurements resume.
+2. **The right upper mount lug is not shown to be strong enough on any frame in the range, and the left one only on a stiff frame.** The crank's balance plugs (D-35) lower the force. With 200 to 300 kN/mm at each lug, an upper lug now sees 2.4 to 2.5 kN, nearly all of it up and down; it was 3.8 to 4.0 kN before the plugs. At the 1.5 target the left lug carries 2.8 kN up and down and the right lug 1.5 kN ([calculated](../model/checks/results-1798080941-3543/lug_load.txt)). The left lug is therefore strong enough on a frame of that stiffness, and the right lug is not. A limiter of 8,000 rpm lowers the force to between 2.3 and 3.7 kN for springs of 50 kN/mm and more. **Proposal:** solve the upper lugs again for at least 4 kN up and down, and settle the frame's stiffness first.
+3. **On the stiffest frame, vibration adds little stress to the castings.** The stresses in this item were worked out before the balance plugs. With 300 kN/mm at each lug it raises the largest repeated stress in the left bearing wall by up to 4 MPa, from 48 to 52 MPa, and in the heads by less than 1 MPa. With 100 kN/mm a frequency near 440 Hz meets the gas pulses at 8,750 rpm. The largest repeated stress then moves to the front barrel's foot. It rises from 30 to 48 MPa in the right case half and from 12 to 26 MPa in the barrel, against an assumed fatigue strength of 52.5 MPa. The mesh is too coarse at corners to settle the strength there, so the fatigue sums need that load added once the frame's stiffness is known.
 4. **The stator's weight sets the alternator cover's lowest frequency.** On the engine it is about 440 Hz, or about 400 Hz if the joints hold only near their screws. Gas pulses meet it at several speeds, for example at three times crank speed near 8,700 rpm. Thinning the cover's plate (#167) hardly changes it: the cover alone gives 546 Hz with either plate. The repeated stress in either side cover stays below 11 MPa even with 1% damping, so the frequency can stay in the speed range as far as the cover's strength is concerned (judgement). **Alternative:** an end wall of 6 mm in place of 4 mm raises the cover alone from 546 to 794 Hz and adds 47 g.
 
 The engine's parts are joined all over their joint faces in this sum, and bolts that slip would add damping. The frame's own mass, the chain pull and shocks from the road are left out.
@@ -530,7 +530,7 @@ Four other choices in the custom engine become more doubtful with a longer life.
 | Highest power | 47 hp | 40 hp |
 | Rod bearing, strongest cycles | 62 MPa custom, 67 modified | 55 MPa custom, 59 modified |
 | Rod shell rating to ask for, 10 to 15% above that | 68 to 72 MPa custom, 73 to 77 modified | 60 to 63 MPa custom, 65 to 68 modified |
-| Highest main bearing load, custom | 18.9 kN | 16.6 kN |
+| Highest main bearing load, custom | 19.0 kN | 16.7 kN |
 | Bearing wall fatigue factor, custom; target 1.5 | 1.21 left, 1.45 right | 1.41 left, 1.65 right |
 | Chain pull, hardest in first gear | 7.2 kN | 6.2 kN |
 | Load on the output bearing in that pull | 13.6 kN | 11.6 kN |
@@ -608,9 +608,9 @@ If one engine has to accept either tuning, each part needs the higher of the two
 | Rods, caps, rod bolts, valves and springs | Sport | The sport limiter, and 10% over it. At 8,000 rpm the inertia load is 79% of the custom engine's sport load, and 64% of the modified engine's |
 | Crank, bearing walls, head studs and gasket | Equal at 42 N m | 42 N m from 2,000 rpm. The adventure tuning applies the same torque for a longer life. The left bearing wall's fatigue factor is 1.21 in both, against a target of 1.5 |
 | Rod shells | Equal at 42 N m | 68 to 72 MPa custom, 73 to 77 modified (section 6) |
-| Alternator rotor joint | Sport | 193 N m at 2% damping, against 177 below 8,000 rpm |
+| Alternator rotor joint | Sport | 185 N m at 2% damping, against 171 below 8,000 rpm |
 | Pistons, rings, cam lobes, valve seats and shells, for wear | Adventure | 1,000 hours and about 260 million crank turns, against about 112 million |
-| Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain and 13.6 kN at the bearing, against 6.0 and 11.3. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with the sport pull (section 9), so they have to be checked again with 7.2 kN |
+| Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain and 13.6 kN at the bearing, against 6.0 and 11.3. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with a chain pull that repeats from 0 to 8.3 kN ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765)), which is more than 7.2 kN. The lowest factors were 4.8 at the lower rear mount and 2.3 at the pivot, against 1.5 (calculated) |
 | Gearbox bearings, for life | Adventure | 1,000 hours, or renewal at 400 |
 | Clutch | Sport, because the adventure tuning limits the torque | 187 N m (section 10) |
 | Radiators | Sport for short full-power bursts, adventure for steady running | 195 W/K at 70 mph |

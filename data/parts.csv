@@ -4,6 +4,7 @@ gasket-kit,modified,Engine gasket kit,Cases,renew,off-the-shelf,Athena P40001085
 seal-kit,modified,Engine oil seal kit,Cases,renew,off-the-shelf,Athena P400010400027,brixiamoto.com,130.30,EUR,2026-12-23,shipped within 5 days,https://www.brixiamoto.com/en/athena-engine-oil-seal-kit-p400010400027-278304.html,,,1,assumed,"Listed for the RXV 450. Contents not itemised, so whether it includes the pump seals is not known"
 main-shell,modified,Main bearing half-shells,Cases,keep,xv,,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/crankcase-i,,,4,documented,"Selected by class mark: AP9150457 yellow, AP9150456 blue, AP9150324 green. A second dealer, oemmotorparts.com, prices the blue one at EUR 54.45, with no stock shown; motorcyclespareparts.eu lists all three as no longer available (read 2026-12-23). Custom if worn. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12"
 crank,modified,Crankshaft,Crank train,keep,xv,8910375,aprilia-parts.nl,,,2026-12-23,no longer available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,1,assumed,"The owner's crank was sprayed with new metal and reground to size in a rebuild (recalled by the owner, decision D-18). The 2009-2011 RXV catalogue gives 8551015 for the 450; 8910375 is the number the dealer lists, taken as its replacement (inferred). 8553745 is the 550"
+balance-plug,custom,Crank balance plug,Crank train,,custom,,,,,,,,balance_plug.part,,,,"Tungsten alloy bar, 18.2 x 13.9, ground to fit. No supplier chosen"
 rod,modified,Connecting rod,Crank train,keep,xv,855530,aprilia-parts.nl,480.70,EUR,2026-12-23,backorder,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,2,documented,"Renew if out of limits. Length estimated for the 450 and documented for the 550: docs/reference/donor-parts.md, section 1"
 rod-bolt,modified,Rod bolt,Crank train,renew,off-the-shelf,,,,,,,,,,4,documented,"Genuine AP9150127 is no longer available at aprilia-parts.nl (read 2026-12-23). Match a bought bolt to the rod. Thread: reference data section 4. Owners report cutting down Volkswagen bolts, with no strength check (reference data section 12). Tightening: decision D-18"
 rod-shell,modified,Big-end half-shells,Crank train,renew,xv,,aprilia-parts.nl,,,2026-12-23,available,https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/drive-shaft,,,4,documented,"Selected by class mark: AP9150323 green EUR 36.86, AP9150455 yellow EUR 26.31, AP9150454 blue no longer available. Kawasaki shells are reported as substitutes, all needing machining: numbers in reference data section 12"
@@ -72,6 +73,7 @@ guard-screw,custom,Guard screw,Cases,,off-the-shelf,,,,,,,,guard_screw.part,,,,
 crank,custom,Crankshaft,Crank train,,custom,,,,,,,,crank.part,,,,
 rod,custom,Connecting rod,Crank train,,custom,,,,,,,,rod.part,piece=0,,,"Lead, not chosen: Suzuki GSX-R1000 rod. See docs/reference/donor-parts.md, section 3"
 rod-cap,custom,Connecting rod cap,Crank train,,custom,,,,,,,,rod.part,piece=1,,,Made as one with the rod
+small-end-bush,custom,Small-end bush,Crank train,,off-the-shelf,,,,,,,,small_end_bush.part,,,,"Copper alloy, 17 x 19 x 18.6. No maker chosen"
 rod-bolt,custom,Rod bolt,Crank train,,off-the-shelf,,,,,,,,rod_bolt.part,,,,
 rod-shell,custom,"Big-end half-shells, pair",Crank train,,off-the-shelf,,,,,,,,shell.part,,,,Size the crank to suit a bought shell
 piston,custom,Piston,Crank train,,global-bin,,,,,2026-12-23,,https://powersports.jepistons.com/pistons-284718,piston.part,,,,"Lead: Honda CRF300L, from the comparison document; its pin size and crown height were not found. Second lead: JE 284718 for the Kawasaki ZX-10R. Documented on the referenced page: 76.00 mm bore, crown height 0.894 in. Calculated: 22.7 mm, about 5 mm less than the model draws, so the rod would be longer. Its pin diameter was not read. Valve pockets not checked for either. Else custom. More leads: docs/reference/donor-parts.md, section 2"
@@ -132,7 +134,7 @@ tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin
 tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensioner_screw.part,,,,
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
-lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,,,,
+lay-circlip,custom,Lay shaft circlip,Timing drive,,off-the-shelf,,,,,,,,circlip.part,bore=21,,,
 lay-gear-key,custom,"Key, lay shaft gear",Timing drive,,off-the-shelf,,,,,,,,parallel_key.part,length=8,,,
 lay-washer,custom,"Thrust washer, lay shaft",Timing drive,,off-the-shelf,,,,,,,,bronze_washer.part,,,,
 lay-spacer,custom,"Spacer, lay shaft bearing to left sprocket",Timing drive,,custom,,,,,,,,thrust_washer.part,inner=12.1 outer=16,,,
@@ -143,6 +145,7 @@ oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.par
 oil-pump-gear,custom,Oil pump drive gear and shaft,Lubrication and cooling,,custom,,,,,,,,oil_pump_gear.part,,,,
 oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,filter_element.part,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
+filter-bypass,custom,Oil filter bypass valve,Lubrication and cooling,,off-the-shelf,,,,,,,,filter_bypass.part,,,,Opens at 100 kPa (proposed). No valve chosen
 relief-valve,custom,Oil pressure relief valve,Lubrication and cooling,,off-the-shelf,,,,,,,,relief_valve.part,,,,
 oil-union,custom,Oil hose union,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_spigot.part,,,,
 oil-cooler,custom,"Oil cooler, 16 rows",Lubrication and cooling,,off-the-shelf,"Setrab ProLine Series 1, 16 rows, M22 x 1.5 ports",dcprestige.co.uk,,,2026-12-24,,https://dcprestige.co.uk/products/setrab-proline-16-row-oil-cooler-210mm-length-series-1-with-m22-ports-1,oil_cooler.part,,,,"Lead, not ordered. Overall size documented by the seller; the mounting holes and port heights are drawn to suit (assumed). Price not recorded"
@@ -163,7 +166,17 @@ head-oil-jet,custom,Oil jet to the cylinder head,Lubrication and cooling,,off-th
 head-oil-ring,custom,"O-ring, head oil riser",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_ring.part,,,,
 oil-plug,custom,Oilway plug,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_plug_flush.part,,,,
 water-pump,custom,Water pump housing,Lubrication and cooling,,custom,,,,,,,,water_pump.part,,,,
-water-pump-shaft,custom,Water pump gear and shaft,Lubrication and cooling,,custom,,,,,,,,water_pump_shaft.part,,,,
+water-pump-shaft,custom,Water pump shaft,Lubrication and cooling,,custom,,,,,,,,water_pump_shaft.part,,,,
+water-pump-gear,custom,Water pump gear,Lubrication and cooling,,custom,,,,,,,,water_pump_gear.part,,,,
+water-pump-impeller,custom,Water pump impeller,Lubrication and cooling,,custom,,,,,,,,water_pump_impeller.part,,,,The impeller of a production pump may fit; none chosen
+water-pump-front,custom,Water pump front cover,Lubrication and cooling,,custom,,,,,,,,water_pump_front.part,,,,
+water-pump-bearing,custom,"Water pump bearing, 61900, 10 x 22 x 6",Lubrication and cooling,,off-the-shelf,,,,,,,,bearing.part,bore=10,,,
+water-pump-spacer,custom,Water pump bearing spacers,Lubrication and cooling,,custom,,,,,,,,water_pump_spacer.part,,,,
+water-pump-bore-clip,custom,"Water pump circlip, 22 mm bore",Lubrication and cooling,,off-the-shelf,,,,,,,,circlip.part,bore=22,,,
+water-pump-shaft-clip,custom,"Water pump circlip, 10 mm shaft",Lubrication and cooling,,off-the-shelf,,,,,,,,shaft_circlip.part,,,,
+water-pump-oil-seal,custom,"Water pump oil seal, 10 x 17 x 3",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_seal.part,inner=10,,,
+water-pump-seal,custom,Water pump coolant seal,Lubrication and cooling,,off-the-shelf,,,,,,,,water_pump_seal.part,,,,A stand-in. The size must come from a chosen seal
+water-pump-screw,custom,"Water pump screw, M5 x 45",Lubrication and cooling,,off-the-shelf,,,,,,,,water_pump_screw.part,,,,
 primary-pinion,custom,Primary pinion,"Clutch, gearbox and final drive",,global-bin,,,,,,,,primary_pinion.part,,,,"With the clutch, else custom"
 clutch-basket,custom,Clutch basket with primary gear,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_basket.part,,,,"Complete clutch from one engine. Leads, not chosen: docs/reference/donor-parts.md, section 5"
 clutch-bush,custom,Clutch basket bearing and thrust washer,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_bush.part,,,,As the basket. Drawn as one plain sleeve that stands for a needle bearing

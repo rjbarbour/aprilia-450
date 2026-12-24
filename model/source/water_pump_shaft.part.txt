@@ -1,14 +1,10 @@
 partdown 2
-part "Water pump gear and shaft" {
+part "Water pump shaft" {
   material "Stainless steel" (density: 0.0079 g/mm3)
   color "#a9aeb4"
   made by machine
-  // 44 teeth on the lay shaft drive these 22, as on the original
-  // why: the shaft now reaches 13 mm into the pump's body. It stopped 1 mm short before
-  // rough: impeller, bearing and seal are not drawn (issue #13)
-  sketch gear_plan on yz(88) { g = gear(22, module: 1, turn: 1.473 deg) }
-  pump_gear = extrude(gear_plan, 5)
-  sketch shaft_plan on yz(88) { s = circle(d: 10) }
-  shaft = extrude(shaft_plan, 28)
+  // why: the shaft runs in two bearings in the pump body. The gear's hub holds it at one end of the pair and a circlip at the other
+  sketch half on xy { profile = polygon([[88, 0], [88, 4], [95.5, 4], [95.5, 5], [111.55, 5], [111.55, 4.8], [112.55, 4.8], [112.55, 5], [127.5, 5], [127.5, 4], [134.5, 4], [134.5, 0]]) }
+  shaft = revolve(half, axis: x)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

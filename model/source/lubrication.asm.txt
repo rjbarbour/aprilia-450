@@ -23,6 +23,8 @@ assembly "Lubrication" {
   joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)
   use filter_element = part("filter_element.part")
   joint filter_element_in = fixed(filter_seat, filter_element.base, same_way: true)
+  use filter_bypass = part("filter_bypass.part")
+  joint filter_bypass_in = fixed(filter_element.outer_end, filter_bypass.seat, same_way: true)
   use oil_filter = part("oil_filter.part")
   joint oil_filter_on = fixed(filter_seat, oil_filter.base, same_way: true)
   use feed_union = part("oil_spigot.part", reach: 26, thread: 18, bore: 12)

@@ -1,0 +1,34 @@
+Bearing walls with the main shells pressed in: lowest fatigue factor, target 1.5 (assumed).
+Case halves of version 1798089238-b311, bonded at the joint: 1,164,779 nodes, second-order tetrahedra. A356-T6: tensile 234 MPa (documented), fatigue 52.5 MPa (assumed).
+Loads: tools/loadcases and tools/cranktrain on branch claude/12-crank-plugs, with the crank's balance plugs. Unit-load solution plus the press fit's steady stress.
+'case N K warmer' is how much hotter the case is than when the shell was pressed in. The shell is taken as equally warm.
+
+case bore opens, um on the radius for each MPa {'L': 0.556, 'R': 0.549} shell closes 1.282
+points in the wall 88419 checked 25000
+no press, 42 N m 3,000 left 1.28 at [37.0, 50.0, 28.0] | right 1.40 at [-37.0, -8.0, 58.0]
+no press, 42 N m 9,000 left 1.28 at [37.0, 50.0, 28.0] | right 1.37 at [-37.0, -8.0, 58.0]
+no press, raised inlet 3,000 left 1.17 at [37.0, 50.0, 28.0] | right 1.29 at [-37.0, -8.0, 58.0]
+interference 0.070, case 0 K warmer: pressure left 19.0 right 19.1 MPa; greatest steady tension 50 MPa at [48.0, -1.0, 42.0]
+   42 N m 3,000 left 1.50 at [39.0, 44.0, 6.0] | right 1.61 at [-37.0, -8.0, 58.0]
+   42 N m 9,000 left 1.50 at [37.0, 50.0, 28.0] | right 1.57 at [-37.0, -8.0, 58.0]
+   raised inlet 3,000 left 1.36 at [37.0, 50.0, 28.0] | right 1.47 at [-37.0, -8.0, 58.0]
+interference 0.070, case 100 K warmer: pressure left 7.3 right 7.4 MPa; greatest steady tension 19 MPa at [48.0, -1.0, 42.0]
+   42 N m 3,000 left 1.35 at [37.0, 50.0, 28.0] | right 1.48 at [-37.0, -8.0, 58.0]
+   42 N m 9,000 left 1.36 at [37.0, 50.0, 28.0] | right 1.44 at [-37.0, -8.0, 58.0]
+   raised inlet 3,000 left 1.24 at [37.0, 50.0, 28.0] | right 1.35 at [-37.0, -8.0, 58.0]
+interference 0.080, case 0 K warmer: pressure left 21.8 right 21.8 MPa; greatest steady tension 58 MPa at [48.0, -1.0, 42.0]
+   42 N m 3,000 left 1.51 at [39.0, 44.0, 6.0] | right 1.65 at [-37.0, -8.0, 58.0]
+   42 N m 9,000 left 1.50 at [37.0, 50.0, 28.0] | right 1.60 at [-37.0, -8.0, 58.0]
+   raised inlet 3,000 left 1.38 at [39.0, 44.0, 6.0] | right 1.49 at [-37.0, -8.0, 58.0]
+interference 0.080, case 100 K warmer: pressure left 10.1 right 10.1 MPa; greatest steady tension 27 MPa at [48.0, -1.0, 42.0]
+   42 N m 3,000 left 1.39 at [37.0, 50.0, 28.0] | right 1.51 at [-37.0, -8.0, 58.0]
+   42 N m 9,000 left 1.39 at [37.0, 50.0, 28.0] | right 1.47 at [-37.0, -8.0, 58.0]
+   raised inlet 3,000 left 1.27 at [37.0, 50.0, 28.0] | right 1.38 at [-37.0, -8.0, 58.0]
+
+Edges of the shell stop pin holes and the thrust recess, 0.070 mm interference:
+0 K warmer, 42 N m 3,000: left pin hole 2.34 at [55.0, 3.9000000953674316, 21.899999618530273] (158 points); right pin hole 2.01 at [-58.099998474121094, 3.9000000953674316, 21.899999618530273] (156 points); right thrust recess corner 3.20 at [-35.5, -25.600000381469727, -13.699999809265137] (1169 points)
+0 K warmer, 42 N m 9,000: left pin hole 2.35 at [55.0, 3.9000000953674316, 21.899999618530273] (158 points); right pin hole 1.88 at [-58.099998474121094, 3.9000000953674316, 21.899999618530273] (156 points); right thrust recess corner 3.20 at [-35.5, -25.600000381469727, -13.699999809265137] (1169 points)
+0 K warmer, raised inlet 3,000: left pin hole 2.24 at [55.0, 3.9000000953674316, 21.899999618530273] (158 points); right pin hole 1.95 at [-58.099998474121094, 3.9000000953674316, 21.899999618530273] (156 points); right thrust recess corner 3.04 at [-36.0, -25.200000762939453, -14.399999618530273] (1169 points)
+100 K warmer, 42 N m 3,000: left pin hole 3.28 at [55.900001525878906, 4.900000095367432, 20.5] (158 points); right pin hole 2.74 at [-60.099998474121094, 4.400000095367432, 21.700000762939453] (156 points); right thrust recess corner 4.12 at [-36.0, -25.200000762939453, -14.399999618530273] (1169 points)
+100 K warmer, 42 N m 9,000: left pin hole 3.07 at [55.900001525878906, 4.900000095367432, 20.5] (158 points); right pin hole 2.55 at [-60.099998474121094, 4.400000095367432, 21.700000762939453] (156 points); right thrust recess corner 4.11 at [-36.0, -25.200000762939453, -14.399999618530273] (1169 points)
+100 K warmer, raised inlet 3,000: left pin hole 3.02 at [55.900001525878906, 4.900000095367432, 20.5] (158 points); right pin hole 2.56 at [-60.099998474121094, 4.400000095367432, 21.700000762939453] (156 points); right thrust recess corner 3.84 at [-36.0, -25.200000762939453, -14.399999618530273] (1169 points)

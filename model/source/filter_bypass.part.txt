@@ -1,0 +1,12 @@
+partdown 2
+part "Oil filter bypass valve" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8a6a35"
+  bought
+  designation "Spring-loaded bypass valve for a 12 mm filter bore, opening at 100 kPa, 6 mm port"
+  // why: a blocked element would stop the oil to every bearing. This valve is meant to open first, so that they get unfiltered oil and not none. The port passes the pump's whole delivery at the rev limit (calculated, tools/budgets)
+  // rough: a stand-in for a bought valve; the poppet and its spring are not drawn, and the opening pressure is proposed. Its own axes start on the outer end of the element, Z out along the tower
+  sketch half on xz { profile = polygon([[4.5, -12], [5.95, -12], [5.95, 0], [9, 0], [9, 0.6], [3, 0.6], [3, -2], [4.5, -2]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

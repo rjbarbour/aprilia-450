@@ -168,12 +168,17 @@ def gearbox_report(builds, upper):
     return out
 
 
-def main():
-    cyl, shared = duty.CYL, {k: cy.value(v, k) for k, v in duty.CYL["shared"].items()}
+def engine_builds():
+    """The builds in tools/duty, by name, with the shared inputs, the gas tables and the raised inlet pressure ratio."""
+    shared = {k: cy.value(v, k) for k, v in duty.CYL["shared"].items()}
     tables, lean = cy.gas_tables(shared["equivalence_ratio"]), cy.gas_tables(duty.get("part_load_mixture"))
-    base = cy.Engine("original_rxv", cyl, shared)
+    base = cy.Engine("original_rxv", duty.CYL, shared)
     raised = cy.match_power(base, *base.claim, shared["burn_family"][1], shared["burn_centre"], tables)
-    builds = {s["name"]: duty.Build(s, shared, tables, lean, raised) for s in duty.BUILDS}
+    return {s["name"]: duty.Build(s, shared, tables, lean, raised) for s in duty.BUILDS}, shared, tables, raised
+
+
+def main():
+    builds, shared, tables, raised = engine_builds()
     strong, margin = shared["single_cycle_peak"], bl.value(SPEC["shell_margin"], "shell_margin")
     train, g = custom_train()
     stand_in, _ = mod.train()
