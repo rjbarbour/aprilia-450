@@ -110,7 +110,12 @@
     "cooler_ear_z": {"value": 45, "status": "assumed", "about": "Oil cooler, mounting holes from its middle, up and down"},
     "cooler_hole": {"value": 6.6, "status": "assumed", "about": "Oil cooler, clearance holes for its M6 mounts and screws"},
     "cooler_guard_gap": {"value": 9, "status": "assumed", "about": "Oil cooler, room between the core and the stone guard"},
-    "cooler_hose": {"value": 11, "status": "assumed", "about": "Oil cooler, bore of its two hoses and size of the tails they fit"}
+    "cooler_hose": {"value": 11, "status": "assumed", "about": "Oil cooler, bore of its two hoses and size of the tails they fit"},
+    "thermostat_depth": {"value": 18, "status": "assumed", "about": "Oil thermostat valve, depth of its bore in the case; the valve closes the gallery's mouth at the bottom"},
+    "thermostat_thread": {"value": 18, "status": "assumed", "about": "Oil thermostat valve, thread, M size at 1.5 pitch"},
+    "cooler_feed_thread": {"value": 12, "status": "assumed", "about": "Union from the pump to the oil cooler, thread, M size at 1.5 pitch"},
+    "cooler_return_thread": {"value": 14, "status": "assumed", "about": "Oil hose unions, thread, M size at 1.5 pitch"},
+    "cooler_port_thread": {"value": 22, "status": "documented", "about": "Oil cooler's ports, thread, M size at 1.5 pitch (seller's page, linked in model/README.md)"}
   },
   "copies": [
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
@@ -352,6 +357,20 @@
     {"in": ["cooler_guard.part.txt", "cooler_shield.part.txt"], "text": "let front = -deep / 2 - {cooler_guard_gap}"},
     {"in": ["cooler_elbow.part.txt"], "text": "[reach, 0, z0]], d: {cooler_hose})"},
     {"in": ["oil_elbow_45.part.txt"], "text": "rise + reach * k]], d: {cooler_hose})"},
-    {"in": ["cooler.py"], "text": "d: {cooler_hose + 6}, bend: %g, wall: 3)"}
+    {"in": ["cooler.py"], "text": "d: {cooler_hose + 6}, bend: %g, wall: 3)"},
+    {"in": ["cases.py"], "text": "TVX, TVD = 65, {thermostat_depth} "},
+    {"in": ["oil_thermostat.part.txt"], "text": "param bore: length = {thermostat_depth} in"},
+    {"in": ["cases.py"], "text": "thermostat_tap = hole(thermostat_seat, at: [0, 0], thread: \"M{thermostat_thread}x1.5\""},
+    {"in": ["oil_thermostat.part.txt"], "text": "valve, M{thermostat_thread} x 1.5, wax"},
+    {"in": ["oil_thermostat.part.txt"], "text": "[{thermostat_thread / 2 - 0.9}, -9], [{thermostat_thread / 2 - 0.9}, 0], [11, 0]"},
+    {"in": ["cases.py"], "text": "pressure_tap = hole(cooler_feed_seat, at: [0, 0], thread: \"M{cooler_feed_thread}x1.5\""},
+    {"in": ["oil_elbow_45.part.txt"], "text": "hose fitting, M{cooler_feed_thread} x 1.5 with"},
+    {"in": ["oil_elbow_45.part.txt"], "text": "[{cooler_feed_thread / 2 - 0.9}, -9], [{cooler_feed_thread / 2 - 0.9}, 0], [7.5, 0]"},
+    {"in": ["cases.py"], "text": "cooler_return_tap = hole(cooler_return_seat, at: [0, 0], thread: \"M{cooler_return_thread}x1.5\""},
+    {"in": ["oil_spigot.part.txt"], "text": "param thread: length = {cooler_return_thread} in"},
+    {"in": ["oil_cooler.part.txt"], "times": 2, "text": "thread: \"M{cooler_port_thread}x1.5\", depth: 10.4"},
+    {"in": ["oil_cooler.part.txt"], "text": "overall, M{cooler_port_thread} x 1.5 ports"},
+    {"in": ["cooler_elbow.part.txt"], "text": "hose fitting, M{cooler_port_thread} x 1.5 with"},
+    {"in": ["cooler_elbow.part.txt"], "text": "[{cooler_port_thread / 2 - 0.1}, -11], [{cooler_port_thread / 2 - 0.1}, 0], [14.5, 0]"}
   ]
 }
