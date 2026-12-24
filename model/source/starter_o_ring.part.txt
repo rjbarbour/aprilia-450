@@ -1,0 +1,11 @@
+partdown 2
+part "O-ring, starter nose" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring 22 x 2 mm, FKM 75"
+  // why: keeps the oil of the alternator chest from passing the starter's nose. Drawn as squeezed into its 1.6 mm deep groove, from 2 mm
+  sketch half on xz { profile = polygon([[11.4, 0], [13.05, 0], [13.05, 2.4], [11.4, 2.4]], corner: 0.4) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

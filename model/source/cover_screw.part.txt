@@ -1,0 +1,13 @@
+partdown 2
+part "Cover screw M6 x {length}" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Socket head cap screw M6 x {length}, ISO 4762, class 8.8, zinc plated"
+  param length: length = 25 in 12..40 "Length under the head"
+  // why: holds the side covers, the starter motor and the valve covers
+  // rough: the tightening torque is not set
+  sketch half on xz { profile = polygon([[0, -length], [3, -length], [3, 0], [5, 0], [5, 6], [2.5, 6], [2.5, 3], [0, 3]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
