@@ -1,9 +1,10 @@
 # Port centre lines and forks for the head. Writes the block of head.part.txt between the lines "// Ports:" and "// Valve stems",
-# and gen/ports.json, which gen/portarea.py reads to place its stations. The face bores (in_bore, ex_bore) are not changed here:
+# and model/generators/ports.json, which model/checks/portarea.py reads to place its stations. The face bores (in_bore, ex_bore) are not changed here:
 # their positions are the measured port faces, which are part of the interface.
-# Run:  python3 gen/ports.py [project folder]        then a plain build, then  python3 gen/portarea.py new
-import sys, re, json, math, numpy as np
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
+# Run:  python3 model/generators/ports.py [project folder]        then a plain build, then  python3 model/checks/portarea.py new
+import pathlib, sys, re, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
 path = root + '/head.part.txt'; src = open(path).read()
 def par(name): return float(re.search(r'param %s: \w+ = ([\d.]+)' % name, src).group(1))
 def let(name): return float(re.search(r'let %s = (-?[\d.]+)' % name, src).group(1))
@@ -84,7 +85,9 @@ def port(key, tag, vx, vy, axis, d, c, L, way, bname, face):
     turn = math.degrees(math.acos(min(1, m.dot(n))))
     notes.append('%s fork: %.0f mm long; first outline is two %g mm circles %g mm apart, %.0f mm2 before its two corners are rounded (calculated); last outline is the face bore; it turns %.0f degrees%s' % (key, L, d, 2 * c, 2 * math.pi * (d / 2) ** 2 - lens, turn, '' if turn < 0.5 else ', centre-line radius about %.0f mm' % (L / math.radians(turn))))
     mid = bezier(f0, m, b0, n, L / 3, L / 3, 61)
-    out[key] = dict(a=dense['a'].tolist(), b=dense['b'].tolist(), fork=mid.tolist(), bore=[b0.tolist(), b1.tolist()], face=face, d=d)
+    # to a millionth of a millimetre, because the digits after that differ from one processor to another; + 0.0 turns -0 into 0
+    rounded = lambda points: (np.round(points, 6) + 0.0).tolist()
+    out[key] = dict(a=rounded(dense['a']), b=rounded(dense['b']), fork=rounded(mid), bore=rounded([b0, b1]), face=face, d=d)
 
 head = '''  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
@@ -98,5 +101,5 @@ m_in = re.search(r'\n(  in_bore = cut\(.*?\))\n', src).group(1); m_ex = re.searc
 block = '\n'.join([head] + lines[:k] + [m_in] + lines[k:] + [m_ex]) + '\n\n'
 i0 = src.index('  // Ports:'); i1 = src.index('  // Valve stems')
 open(path, 'w').write(src[:i0] + block + src[i1:])
-json.dump(out, open('/home/claude/gen/ports.json', 'w'))
+json.dump(out, open(paths.GENERATORS / 'ports.json', 'w'))
 print('\n'.join(notes))

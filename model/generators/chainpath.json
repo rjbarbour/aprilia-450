@@ -1,0 +1,17 @@
+{
+ "span": 194.88,
+ "links": 84,
+ "taut_length": 529.65,
+ "chain_length": 533.4,
+ "reach_front": 16.92,
+ "reach_rear": 18.74,
+ "travel_front": 12.65,
+ "travel_rear": 12.24,
+ "blade_turn_deg": 8.28,
+ "pivot": [
+  62.5,
+  21.315
+ ],
+ "gap_between_runs_worn": 7.31,
+ "tensioner_push_x_over_z": 149.74
+}

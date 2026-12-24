@@ -1,0 +1,26 @@
+partdown 2
+part "Cam chain tensioner blade" {
+  material "PA66 nylon, molybdenum filled" (density: 0.00115 g/mm3)
+  color "#8a5a2b"
+  made by mold as "Injection moulding"
+  or made by machine
+  // This file is written by model/generators/chainpath.py. Change the choices there, not the numbers here
+  // why: a pivoted blade on the slack run, pushed by the tensioner in the head, as the original's sliding shoe. It pivots in the barrel, where the original's pivots in the crankcase
+  // why: a new chain leaves the pin of the tensioner at rest; a chain worn by 1% lets the blade turn 8.3 degrees and asks 12.6 mm more of the tensioner (calculated; the wear allowance is assumed)
+  // rough: the grade of plastic is a common choice, not from Aprilia. A steel core may be needed; bending under the tensioner is not calculated
+  param width: length = 11 in 9..12 "Width"
+  sketch plan on xy {
+    span = polygon([[62.50, 0], [156.00, 0], [156.00, 60], [62.50, 60]])
+    band = (circle(r: 197.20, center: [98.00, 207.970]) - circle(r: 191.20, center: [98.00, 207.970])) & span
+    outline = band + circle(r: 6.2, center: [62.50, 21.315]) + circle(r: 3.00, center: [156.000, 22.633])
+  }
+  body = extrude(plan, width, both: true)
+  sketch lip_plan on xy {
+    lip_span = polygon([[70.50, -5], [155.00, -5], [155.00, 60], [70.50, 60]])
+    lip = (circle(r: 199.20, center: [98.00, 207.970]) - circle(r: 192.20, center: [98.00, 207.970])) & lip_span
+  }
+  lip_near = extrude(lip_plan, 1.7, from: 3.8)
+  lip_far = extrude(lip_plan, 1.7, from: 3.8, down: true)
+  pivot_bore = cut(along: [[62.50, 21.315, -10], [62.50, 21.315, 10]], d: 8.1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

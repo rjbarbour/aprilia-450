@@ -10,18 +10,18 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 9,000 | 5.8 | 5.6 to 6.2 | 7.1 | 28.4 | 26.7 (36
+- keyword: 9,000 | 6.0 | 5.8 to 6.4 | 7.3 | 29.9 | 28.2 (38
   path: tools/cylinder/results.md
   type: file
-- keyword: 9,000 | 7.5 | 7.2 to 8.1 | 9.2 | 41.4 | 39.0 (52
+- keyword: 9,000 | 7.5 | 7.2 to 8.1 | 9.2 | 41.1 | 38.7 (52
   path: tools/cylinder/results.md
   type: file
 result: unclear
-reviewed: _IsH4oWxYX25Bj1X1mMOVuFsNZ5OO6ekUSzTVKTHqEc=
+reviewed: 2TqsV5NzjNwofS6wAqr5_TOGe_4gp2D1LZURbKcj5Iw=
 source: |
   tools/cylinder/results.md
   https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105
 status: calculated
 text: |
-  36 to 52 hp at 9,000 rpm. The allowance is 45 to 50 hp, taking 5 to 10 hp from the claimed 55 (documented), so the range runs from below it to above it. The cylinder model is uncalibrated.
-version: 1798042194-40a8
+  38 to 52 hp at 9,000 rpm. The allowance is 45 to 50 hp, taking 5 to 10 hp from the claimed 55 (documented), so the range runs from below it to above it. The cylinder model is uncalibrated.
+version: 1798072148-e299

@@ -1,12 +1,13 @@
 # Where a crankcase half is thick: a grid of points inside the metal with the depth below the nearest surface (wall thickness there is at least twice that)
-import sys, subprocess, numpy as np
+import pathlib, sys, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 body = sys.argv[1]; step = float(sys.argv[2]) if len(sys.argv) > 2 else 2.5; tag = sys.argv[3] if len(sys.argv) > 3 else 'a'
 sgn = 1 if body == 'case_left' else -1
 xs = np.arange(step/2, 96, step)*sgn; ys = np.arange(-152 + step/2, 230, step); zs = np.arange(-102 + step/2, 188, step)
 gx, gy, gz = np.meshgrid(xs, ys, zs, indexing='ij')
-f = '/home/claude/gen/q/thick_%s_%s.txt' % (body, tag)
+f = paths.scratch('thick_%s_%s.txt' % (body, tag))
 np.savetxt(f, np.c_[gx.ravel(), gy.ravel(), gz.ravel()], fmt='%.2f')
-subprocess.run(['/home/claude/gen/cad', '/home/claude/cad-54f0/project', '--only', body + '.part', '--probe', f], capture_output=True)
+paths.probe(f, str(paths.PROJECT), '--only', body + '.part')
 d = np.loadtxt(f + '.out', usecols=0).reshape(gx.shape); np.save(f + '.npy', d)
 inside = d < 0; depth = np.where(inside, -d, 0)
 cell = step**3

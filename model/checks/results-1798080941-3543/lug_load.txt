@@ -1,0 +1,16 @@
+Upper frame mount lugs, load that each carries at a fatigue factor of 1.5. Calculated 2026-12-24.
+Method: linear elastic solve of the two case halves joined together, quadratic tetrahedra, 1.02 million nodes, with
+1 kN on one lug's bolt hole at a time. The rest of the case's mass balances that load, so no mount has to be held.
+Each figure is for a load that reverses
+fully, with an assumed fatigue strength of 52.5 MPa for cast A356-T6. The largest direct stress on any plane is used, on the
+surface within 45 mm of the bolt hole, but not at the edge of the hole. The peaks are at corners, so they depend on the mesh.
+The solve was made before the 0.6 mm skin under the right lug was removed (lay_gear_room in case_right).
+
+shape                                         left y   left z   right y   right z   (kN; y is fore and aft, z is vertical)
+first rib, old foot                            0.3      1.7      0.1       0.9
+foot carried into the roof                     0.4      2.3      0.5       1.2
+wider foot                                     0.6      2.2      1.0       1.5
+wider foot, full-width rib, 4 mm corners       1.0      2.8      1.0       1.5      (drawn in this version)
+
+The drawn lug before any rib was not solved again on this finer mesh. An earlier solve gave 0.6 to 0.9 kN fore and aft for it, but
+left out the foot, where the stress is highest, so those figures were too favourable.

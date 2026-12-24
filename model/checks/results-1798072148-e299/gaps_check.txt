@@ -1,0 +1,4 @@
+60 front in_a GAP to crank_train.front_piston (body 0): 2.168 mm at [-14.36, -107.49, 118.14] mm
+44 front ex_a GAP to crank_train.front_piston (body 0): 2.54 mm at [-27.39, -137.82, 82] mm
+343 rear in_a GAP to crank_train.rear_piston (body 0): 2.168 mm at [14.36, 53.31, 150.57] mm
+327 rear ex_a GAP to crank_train.rear_piston (body 0): 2.542 mm at [27.39, 95.27, 129] mm

@@ -1,0 +1,32 @@
+NOTE case_left.part: the round may run on further than was meant
+NOTE case_left.part: the round or bevel runs on past the end of its edge
+NOTE case_left.part: the round cuts through the far edge of a face
+NOTE case_left.part: the round runs into another face
+NOTE case_left.part: the step leaves a sealed cavity
+NOTE case_left.part: these notes begin at line 68
+NOTE case_right.part: the round may not be built the way that was meant
+NOTE case_right.part: the round or bevel ends at a step, and the edge beyond the step stays sharp; if that leaves a lip in a groove, cut the groove afterwards
+NOTE case_right.part: the round or bevel runs on past the end of its edge
+NOTE case_right.part: the round cuts through the far edge of a face
+NOTE case_right.part: a very thin wall or gap is left here
+NOTE case_right.part: these notes begin at line 70
+223 bodies, 36.817 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1627343 mm3, 4.361 kg
+"case_right": about x -95..0, y -127.38..228, z -100.6..186.79 mm, 1691511 mm3, 4.533 kg
+"case_screw_1": about x -13.4..72.6, y -114..-102, z 14..26 mm, 2869 mm3, 22.5 g
+"case_screw_2": about x -15..72, y -91.22..-76.75, z -19.24..-4.76 mm, 3883 mm3, 30.5 g
+"case_screw_3": about x -15..72, y -73.22..-58.75, z -47.24..-32.76 mm, 3883 mm3, 30.5 g
+"case_screw_4": about x -15..72, y -40.22..-25.75, z -73.24..-58.76 mm, 3883 mm3, 30.5 g
+"case_screw_5": about x -13.4..67.6, y 2.03..14, z -98.99..-87.01 mm, 2728 mm3, 21.4 g
+"case_screw_6": about x -15..67, y 50.75..65.25, z -95.25..-80.75 mm, 3690 mm3, 29 g
+"case_screw_7": about x -13.4..67.6, y 100.03..112, z -93.99..-82.01 mm, 2728 mm3, 21.4 g
+"case_screw_8": about x -13.4..67.6, y 142.03..154, z -90.99..-79.01 mm, 2728 mm3, 21.4 g
+"case_screw_9": about x -13.4..67.6, y 201.03..213, z -33.99..-22.01 mm, 2728 mm3, 21.4 g
+"case_screw_10": about x -13.8..62.2, y 206..218, z 6.03..17.97 mm, 2586 mm3, 20.3 g
+"case_screw_11": about x -13.8..62.2, y 198..210, z 54.03..65.97 mm, 2586 mm3, 20.3 g
+"case_screw_12": about x -13.4..67.6, y 174.03..186, z 70.01..81.99 mm, 2728 mm3, 21.4 g
+"case_screw_13": about x -13.4..67.6, y 125.03..137, z 75.31..87.29 mm, 2728 mm3, 21.4 g
+"case_screw_14": about x -15..72, y 79.78..94.25, z 47.76..62.24 mm, 3883 mm3, 30.5 g
+"case_screw_15": about x -15..72, y 52.78..67.25, z -42.24..-27.76 mm, 3883 mm3, 30.5 g
+"case_screw_16": about x -15..72, y -30.22..-15.75, z 104.76..119.24 mm, 3883 mm3, 30.5 g
+No overlaps were found in a quick look at the meshes.

@@ -1,0 +1,44 @@
+Least oil film in the main bearings with the half groove, by radial clearance. Left (L) and right (R).
+Method, loads and limits as in issue #13, comment 8011854075: finite-width mobility method; film viscosity 0.007 or 0.0045 Pa s (assumed); no housing tilt; loads from before D-16.
+25 um is as drawn. 46 um is an aluminium case 100 K warmer (assumed): 41 mm bore, 21.5 against 12 millionths per K (recalled), plus the drawn 25 um.
+
+25 um 3000 full throttle, raised inlet 0.007 L | groove in upper half only: 2.20 um at crank 343, film thinnest toward -105 deg
+25 um 3000 full throttle, raised inlet 0.007 R | groove in upper half only: 2.01 um at crank 55, film thinnest toward -27 deg
+25 um 5000 full throttle, raised inlet 0.007 L | groove in upper half only: 3.75 um at crank 345, film thinnest toward -105 deg
+25 um 5000 full throttle, raised inlet 0.007 R | groove in upper half only: 3.19 um at crank 56, film thinnest toward -24 deg
+25 um 9000 full throttle, raised inlet 0.007 L | groove in upper half only: 3.91 um at crank 697, film thinnest toward 73 deg
+25 um 9000 full throttle, raised inlet 0.007 R | groove in upper half only: 5.24 um at crank 258, film thinnest toward 3 deg
+25 um 9000 no gas load 0.007 L | groove in upper half only: 4.06 um at crank 355, film thinnest toward 100 deg
+25 um 9000 no gas load 0.007 R | groove in upper half only: 3.37 um at crank 64, film thinnest toward 163 deg
+25 um 3000 full throttle, raised inlet 0.0045 L | groove in upper half only: 1.44 um at crank 336, film thinnest toward -108 deg
+
+31 um 3000 full throttle, raised inlet 0.007 L | groove in upper half only: 1.81 um at crank 336, film thinnest toward -108 deg
+31 um 3000 full throttle, raised inlet 0.007 R | groove in upper half only: 1.70 um at crank 50, film thinnest toward -30 deg
+31 um 5000 full throttle, raised inlet 0.007 L | groove in upper half only: 3.19 um at crank 339, film thinnest toward -107 deg
+31 um 5000 full throttle, raised inlet 0.007 R | groove in upper half only: 2.83 um at crank 54, film thinnest toward -27 deg
+31 um 9000 full throttle, raised inlet 0.007 L | groove in upper half only: 3.64 um at crank 695, film thinnest toward 75 deg
+31 um 9000 full throttle, raised inlet 0.007 R | groove in upper half only: 4.82 um at crank 257, film thinnest toward 0 deg
+31 um 9000 no gas load 0.007 L | groove in upper half only: 3.56 um at crank 351, film thinnest toward 99 deg
+31 um 9000 no gas load 0.007 R | groove in upper half only: 2.96 um at crank 423, film thinnest toward 164 deg
+31 um 3000 full throttle, raised inlet 0.0045 L | groove in upper half only: 1.15 um at crank 330, film thinnest toward -110 deg
+
+36 um 3000 full throttle, raised inlet 0.007 L | groove in upper half only: 1.56 um at crank 332, film thinnest toward -110 deg
+36 um 3000 full throttle, raised inlet 0.007 R | groove in upper half only: 1.48 um at crank 47, film thinnest toward -32 deg
+36 um 5000 full throttle, raised inlet 0.007 L | groove in upper half only: 2.83 um at crank 336, film thinnest toward -109 deg
+36 um 5000 full throttle, raised inlet 0.007 R | groove in upper half only: 2.55 um at crank 52, film thinnest toward -29 deg
+36 um 9000 full throttle, raised inlet 0.007 L | groove in upper half only: 3.42 um at crank 693, film thinnest toward 76 deg
+36 um 9000 full throttle, raised inlet 0.007 R | groove in upper half only: 4.42 um at crank 258, film thinnest toward -1 deg
+36 um 9000 no gas load 0.007 L | groove in upper half only: 3.22 um at crank 349, film thinnest toward 98 deg
+36 um 9000 no gas load 0.007 R | groove in upper half only: 2.68 um at crank 423, film thinnest toward 164 deg
+36 um 3000 full throttle, raised inlet 0.0045 L | groove in upper half only: 0.97 um at crank 326, film thinnest toward -112 deg
+
+46 um 3000 full throttle, raised inlet 0.007 L | groove in upper half only: 1.18 um at crank 326, film thinnest toward -112 deg
+46 um 3000 full throttle, raised inlet 0.007 R | groove in upper half only: 1.14 um at crank 42, film thinnest toward -34 deg
+46 um 5000 full throttle, raised inlet 0.007 L | groove in upper half only: 2.24 um at crank 330, film thinnest toward -111 deg
+46 um 5000 full throttle, raised inlet 0.007 R | groove in upper half only: 2.08 um at crank 47, film thinnest toward -33 deg
+46 um 9000 full throttle, raised inlet 0.007 L | groove in upper half only: 2.95 um at crank 572, film thinnest toward -54 deg
+46 um 9000 full throttle, raised inlet 0.007 R | groove in upper half only: 3.70 um at crank 257, film thinnest toward -5 deg
+46 um 9000 no gas load 0.007 L | groove in upper half only: 2.70 um at crank 346, film thinnest toward 97 deg
+46 um 9000 no gas load 0.007 R | groove in upper half only: 2.25 um at crank 422, film thinnest toward 165 deg
+46 um 3000 full throttle, raised inlet 0.0045 L | groove in upper half only: 0.71 um at crank 320, film thinnest toward -113 deg
+

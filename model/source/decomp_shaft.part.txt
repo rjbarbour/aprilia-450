@@ -1,0 +1,16 @@
+partdown 2
+part "Decompressor shaft" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#7c838b"
+  made by machine then heat_treat then grind
+  // why: runs down the hollow camshaft. The weight turns it by its slotted end, and the small stud at its other end, 1.5 mm off centre, moves the lift pin out and in. The stud stands straight behind the pin when the engine is at rest, so the valve springs cannot turn the shaft
+  // Drawn as when starting, with the lift pin out along +Y
+  param throw: length = 1.5 in 1..1.5 "Stud's distance off centre"
+  sketch body_plan on yz(-38.3) { b = circle(d: 8.96) }
+  body = extrude(body_plan, 36.1)
+  sketch stud_plan on yz(-2.3) { s = circle(d: 3, center: [throw, 0]) }
+  stud = extrude(stud_plan, 2.2)
+  sketch lever_turned on yz(-41.1) { arm = turn((circle(r: 5) + slot(from: [0, 0], to: [6, 0], width: 8)) - slot(from: [5, 0], to: [14, 0], width: 3.05), 227.299 deg) }
+  lever = extrude(lever_turned, 2.8)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

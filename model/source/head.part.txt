@@ -4,6 +4,7 @@ part "Cylinder head" {
   color "#b9bcc0"
   made by cast then heat_treat then machine as "Low-pressure sand casting"
 
+  param hand: count = 1 in -1..1 "1 front, -1 rear: which side the cam chain tensioner goes on"
   param bore: length = 76 in 74..82 "Bore"
   param top: length = 98.65 in 90..110 "Camshaft centre above the gasket face"
   param in_valve: length = 29.5 in 26..32 "Inlet valve head"
@@ -32,6 +33,9 @@ part "Cylinder head" {
   inlet_runner = tube(along: [[0, -50, 36.4], [0, -92, 64.75]], d: inlet_d + 10)
   exhaust_stub = tube(along: [[7.6, 47.6, 17.35], [15.5, 61.3, 19.75]], d: exhaust_d + 12)
   coolant_out = tube(along: [[-52, 0, 39.5], [-76, 0, 39.5]], d: 16)
+
+  // why: a boss outside the wall carries the drain from the cam box's low corner to the chain tunnel
+  drain_boss = tube(along: [[54.5, 48, 51.5], [71.5, -22.193, -0.049]], d: 14)
 
   trim = cut(below: xy(0))
 
@@ -153,6 +157,16 @@ part "Cylinder head" {
   // Cam chain tunnel
   sketch tunnel_plan on xy(top) { tunnel = rect(13, 63, center: [71.8, -44.5], corner: 2) }
   tunnel = cut(tunnel_plan)
+  // why: the tensioner pushes the slack run of the chain, which is on the exhaust side at the front and on the valley side at the rear. A pad on that side carries it, held by two M6 screws, as the original's
+  // The lines from here to the end of this block are written by model/generators/chainpath.py
+  let tensioner_z = 52.00
+  let tensioner_face = -44.50 + 41.50 * hand
+  // End of the block written by chainpath.py
+  frame tensioner_seat = place(origin: [71.8, tensioner_face, tensioner_z], z: [0, hand, 0], x: [hand, 0, 0])
+  sketch tensioner_pad_plan on tensioner_seat { pad = rect(21, 44, center: [-0.5 * hand, 0], corner: 5) }
+  tensioner_pad = extrude(tensioner_pad_plan, 7.5, down: true)
+  tensioner_bore = hole(tensioner_seat, at: [0, 0], d: 14.02, depth: 12)
+  tensioner_taps = hole(tensioner_seat, at: [[0, 15], [0, -15]], thread: "M6", depth: 9, thread_depth: 8.5)
 
   // Spark plug well and thread
   plug_well = cut(along: [[0, 0, 22], [0, 0, top + 1]], d: 21)
@@ -176,6 +190,35 @@ part "Cylinder head" {
   }
   gallery = cut(gallery_plan, depth: 7)
   coolant_bore = cut(along: [[-45, 0, 39.5], [-77, 0, 39.5]], d: 11)
+
+  // why: the camshaft bearings, the lobes and the rocker pad had no oil. Filtered oil comes up through the barrel to a jet at the foot of a slanted drilling, which measures it. A gallery across the head takes it to a drilling into each camshaft bearing, and to three small holes in the cam box floor that spray up at the lobes. The camshaft carries the lobe's oil on to the rocker pad and the buckets
+  // rough: the jet is sized by a simple flow sum, not tested: about 1.1 l/min to each head with hot oil at 400 kPa (calculated, tools/budgets). The oil that leaves the camshaft bearings is taken as the rocker pivot's supply; it has no drilling of its own
+  let oil_x = 52
+  let oil_y = -32
+  let gallery_x = 60.5
+  let gallery_y = -55.5
+  let gallery_z = 67.6
+  let run_x = gallery_x - oil_x
+  let run_y = gallery_y - oil_y
+  let riser_l = sqrt(run_x * run_x + run_y * run_y + gallery_z * gallery_z)
+  let rx = run_x / riser_l
+  let ry = run_y / riser_l
+  let rz = gallery_z / riser_l
+  let rw = sqrt(rx * rx + rz * rz)
+  oil_riser = cut(along: [[oil_x - 2.4 * rx, oil_y - 2.4 * ry, -2.4 * rz], [gallery_x, gallery_y, gallery_z]], d: 4)
+  frame oil_jet_face = place(origin: [oil_x - 0.95 * rx, oil_y - 0.95 * ry, -0.95 * rz], z: [-rx, -ry, -rz], x: [rz / rw, 0, -rx / rw])
+  oil_jet_tap = hole(oil_jet_face, at: [0, 0], thread: "M5", depth: 10, thread_depth: 9.5)
+  frame oil_jet_seat = place(origin: [oil_x + 2 * rx, oil_y + 2 * ry, 2 * rz], z: [-rx, -ry, -rz], x: [rz / rw, 0, -rx / rw])
+  oil_gallery = cut(along: [[-59, gallery_y, gallery_z], [gallery_x, gallery_y, gallery_z]], d: 3.5)
+  frame oil_plug_seat = place(origin: [-58, gallery_y, gallery_z], z: [-1, 0, 0], x: [0, 1, 0])
+  oil_plug_tap = hole(oil_plug_seat, at: [0, 0], thread: "M6x1", depth: 8, thread_depth: 7.5)
+  cam_feed_a = cut(along: [[28, gallery_y, gallery_z], [28, -49.9, 92.7]], d: 3)
+  cam_feed_b = cut(along: [[-28, gallery_y, gallery_z], [-28, -49.9, 92.7]], d: 3)
+  spray_in_a = cut(along: [[in_x, gallery_y, gallery_z], [in_x, gallery_y, 74]], d: 0.9)
+  spray_in_b = cut(along: [[-in_x, gallery_y, gallery_z], [-in_x, gallery_y, 74]], d: 0.9)
+  spray_ex = cut(along: [[0, gallery_y, gallery_z], [0, gallery_y, 74]], d: 0.9)
+  // why: the cam box floor lies below the only way out, the camshaft's hole into the chain tunnel, so oil would have stood in it up to the valve springs. A drain from its low corner, drilled from the gasket face through the tunnel's mouth, lets the oil fall down the tunnel to the case
+  cam_box_drain = cut(along: [[54, 50.064, 53.016], [71.5, -22.193, -0.049]], d: 8)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame cam_axis = place(origin: [0, cam_y, cam_z], z: [1, 0, 0], x: [0, 1, 0])

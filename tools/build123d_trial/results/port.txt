@@ -1,0 +1,5 @@
+fillet gap_corner: 1 edges, r 1.9
+fillet bearing_wall_corners: 3 edges, r 2.5
+fillet side_wall_corners: 3 edges, r 2.5
+fillet bearing_wall_opening_edges: 6 edges, r 1.5
+volume 1635374 mm3, faces 668, valid True, solids 1

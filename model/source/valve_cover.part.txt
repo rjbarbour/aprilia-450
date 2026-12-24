@@ -9,8 +9,12 @@ part "Valve cover" {
     outline = rect(116, 126, center: [0, -7], corner: 10) + rect(27, 69, center: [67.8, -44.5], corner: 4)
   }
   lid = extrude(plan, height)
+  // why: the roof follows the exhaust rocker at full lift, so that it is meant to pass under the bottom of the oil tank, and the front slopes over the camshaft caps to keep off the front tyre. The camshaft end keeps its full height
+  // rough: the cover's screws, its gasket and the seal round the spark plug are not drawn
+  sketch slope_plan on yz(90) { slope = polygon([[60, 101], [56, 101], [14.2, 127.4], [-12, 127.4], [-40, 136.65], [-40, 145], [60, 145]]) }
+  slope = cut(slope_plan, depth: 160)
   crown = chamfer(edges(lid.end, lid.sides), 2)
-  hollow = shell(open: lid.start, wall: 3)
+  hollow = shell(open: lid.start, wall: 2.5)
   frame plug_top = place(origin: [0, 0, top + height], z: [0, 0, 1], x: [1, 0, 0])
   plug_hole = hole(plug_top, at: [0, 0], d: 24)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

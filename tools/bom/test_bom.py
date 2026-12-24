@@ -56,6 +56,11 @@ class BomTest(unittest.TestCase):
         self.assertIn("| pin-5 | 1 | Pin 5 mm |", text)
         self.assertIn("| case | 2 |  | A356 | cast then machine | Custom |", text)
 
+    def test_an_assembly_may_hand_its_own_size_to_a_part(self):
+        pair = "assembly Pair {\n  param size: length = 4 in 2..6 \"Pin\"\n" + PAIR.split("\n", 1)[1].replace("d: 4", "d: size")
+        (self.source / "pair.asm.txt").write_text(pair, encoding="utf-8")
+        self.build(DRAWN)
+
     def test_refuses_a_drawn_part_with_no_line(self):
         self.refuse(DRAWN[:2], "case.part .* matches 0 lines")
 

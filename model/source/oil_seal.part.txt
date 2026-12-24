@@ -1,12 +1,12 @@
 partdown 2
-part "Output shaft oil seal" {
+part "Shaft oil seal" {
   material "Nitrile rubber on steel" (density: 0.0025 g/mm3)
   color "#3a3d41"
   bought
   designation "Oil seal {inner} x {outer} x {width}"
-  param inner: length = 25 in 20..35 "Shaft diameter"
-  param outer: length = 40 in 35..52 "Bore diameter"
-  param width: length = 7 in 5..10 "Width"
+  param inner: length = 25 in 10..40 "Shaft diameter"
+  param outer: length = 40 in 16..52 "Bore diameter"
+  param width: length = 7 in 3..10 "Width"
   sketch plan on xy { ring = circle(d: outer) - circle(d: inner) }
   seal = extrude(plan, width)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
