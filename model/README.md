@@ -370,6 +370,20 @@ The mount spacer's wider ends spread the bolt's clamp load, so the pressure on t
 
 **Not checked.** Vibration of the thinner gear webs and cover plate, noise, distortion of the gears in heat treatment, and corrosion between the aluminium spacer and the steel bolt.
 
+## Crank balance plugs, bushed rods, piston, rocker and water pump (issues #12, #13 and #170)
+
+Draft choices by Claude, saved in version `1798089238-b311`. Nothing here has been built or tested. The reasons are in decisions D-35 and D-36. The records are in [`checks/results-1798089238-b311/`](checks/results-1798089238-b311/), and the strengths in them are assumed or recalled.
+
+1. **Crank.** Each web has two holes for tungsten alloy plugs. The lowest fatigue factor is 1.57 on the average full-throttle cycle at 3,000 rpm and 1.30 on the strongest cycles ([`crank_fatigue.txt`](checks/results-1798089238-b311/crank_fatigue.txt)). The same record shows that a mesh of 1.3 mm at the grooves reads about 11% too low.
+2. **Rods.** The small end is 1 mm larger all round and holds a copper alloy bush. The lowest fatigue factor of the rod and cap is REPLACEROD ([`rod_fatigue.txt`](checks/results-1798089238-b311/rod_fatigue.txt)). The bolts' preload and factors are in [`rod_bolts.txt`](checks/results-1798089238-b311/rod_bolts.txt).
+3. **Piston.** The pin bosses are stiffer, and the piston is 224.3 g (was 211.5). PISTONTEXT ([`piston_stress.txt`](checks/results-1798089238-b311/piston_stress.txt)).
+4. **Exhaust rocker.** Its arm is deeper, because the earlier one had a calculated fatigue factor of 0.64. ROCKERTEXT ([`rocker_stress.txt`](checks/results-1798089238-b311/rocker_stress.txt)).
+5. **Studs, barrel, gears and cam chains.** Hand sums are in [`hand_stress.txt`](checks/results-1798089238-b311/hand_stress.txt).
+6. **Water pump.** The body holds the shaft in two ball bearings, a coolant seal, an oil seal and a drain between them. The gear is pressed on last, because the circlip that holds the bearings cannot be reached once the gear is on.
+7. **Filter bypass.** A stand-in for a bought valve is drawn in the outer end of the filter element.
+
+`checks/small_solve.py` holds the solver that `piston_stress.py` and `rocker_stress.py` use.
+
 ## Changed in an earlier version (issue #67)
 
 1. Piston: the four valve pockets are deeper, and the inlet pockets are 2 mm narrower so that 3 mm of metal stays over the top ring groove. Deepening alone left 2.83 mm (`trial1_topland.txt`).
@@ -422,7 +436,7 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 
 1. Cases: the four ends of the bearing wall notches are below the 1.5 fatigue target at the raised inlet pressure (lowest 1.14, calculated) and pass it narrowly at the untuned pressure (lowest 1.50). The walls round the main bearings, the lower rear mount, the swingarm pivot wall and the upper mount lugs have been stress-tested, without landing loads or loads from the swingarm. The other pockets have not. The load that reaches the upper lugs from the frame is only a rough estimate. Pockets that open into the chests will hold oil, and no drains are drawn. Casting draft and core support are not considered (issue #14).
 2. Rod: fails the pull criterion at 10,500 rpm, so the rev ceiling stays at 9,000 rpm. Titanium wears against steel: a hard coating on the side faces and a small-end bush or coated pin are needed and not drawn. The big-end bore closes in by about 50 µm across the joint at 9,000 rpm (calculated; 35 µm in steel), and its effect on the oil film is not checked. The crank's wide grooves take away some of the face the rod runs against. The bolt head is drawn 5 mm high; a standard twelve-point head is about 8 mm (recalled) and would need the case groove about 3 mm deeper. Bolts, threads and preload are not tested; socket access to the bolt heads is not checked.
-3. Oil filter: the element is small (30 x 12 x 24 mm), its area against the pump's flow is not calculated, and no bypass valve is drawn.
+3. Oil filter: the element is small (30 x 12 x 24 mm) and works hard for its size (calculated, `tools/budgets/results.md`). Its bypass valve is a stand-in for a bought one.
 4. Both oil galleries cross the case joint, sealed only by the joint sealant.
 5. Crank: the stress at the edges of the oil drillings is not checked on a fine mesh. Each journal-to-pin drilling passes 2.34 mm from the groove round the crankpin (calculated), and the rim outside that groove is 0.5 mm wide and needs chamfering.
 6. Breathers: no oil separator. The gearbox union stands 4.75 mm behind the case's rear face; the frame scan comes no nearer than about 59 mm to the seat's centre (calculated from the scan match in reference data section 6). The swingarm, shock and hoses are not in that scan. The crankcase union's room is unchecked. The crankcase valve's petal has no worked-out natural frequency or life. Oil that collects in the side chests has no drawn way back to the crank chamber, because a plain drain hole there would let gas past the one-way valve.
@@ -433,8 +447,8 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 11. Head: 1.31 mm of metal under each inlet bucket bore; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
 12. Exhaust lobe: 6 mm wide on a 10 mm pad, because its tip passes between the two inlet buckets, which stand 7.04 mm apart; contact stress is 29% higher than on a 10 mm line for the same load (calculated). With the draft springs it reaches 1,096 MPa against 600 to 750 MPa from a teaching source, so it needs a roller or a wider contact (issue #11). The model gears the valve to the rocker at a fixed ratio.
 13. The front exhaust valves stand 0.29 mm further into the chamber than the rear at firing top dead centre. Not re-checked at this version, where both chambers measure the same volume.
-14. The crank as drawn has 72% of the counterweight that would make the shaking force smallest (calculated, `tools/cranktrain/results.md`; it was 31%). The rest needs heavy-metal plugs or a wider crank chamber.
-15. Crank: the fatigue estimate rests on assumed strengths and one mesh. Torsional vibration is not checked.
+14. Crank balance plugs: their press fit, and what keeps them from moving endways, are not worked out.
+15. Crank: the fatigue estimate rests on assumed strengths. The rotor's joint needs a lighter rotor, a tighter nut and retaining compound (decision D-35).
 16. `build_it.tab.txt` has no generator now, so a change to the build order has to be made in the tab by hand.
 
 Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, item 10 to #57, item 11 to #14, items 12 and 13 to #11, items 14 and 15 to #12, item 16 to #33.
