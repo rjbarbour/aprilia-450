@@ -309,7 +309,7 @@ def pressure_side(speeds, deliver):
             return first, min(element, bypass) if bypassed else element, last
 
         def taken(left):
-            return demand(left, 1000 * viscosity, True, speeds[i], hot=viscosity == hot, main_clearance=get("oil", "proposed"))
+            return demand(left, 1000 * viscosity, True, speeds[i], hot=viscosity == hot)
 
         def at_pump(pressure):
             left = halve(0.0, pressure, lambda x: x + sum(losses(sum(taken(x).values()))) < pressure)
