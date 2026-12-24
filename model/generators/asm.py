@@ -5,6 +5,7 @@ import pathlib, re, json, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 CHAIN = json.load(open(paths.GENERATORS / 'chainpath.json'))   # written by chainpath.py
 OIL = json.load(open(paths.GENERATORS / 'oil.json'))   # written by cases.py
+COOLER = json.load(open(paths.GENERATORS / 'cooler.json'))   # written by cooler.py
 P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
 
 def read_frames(fname):
@@ -29,6 +30,7 @@ for k in ('main_shell', 'main_bearing', 'out_bearing'):
 FRAMES['right_lay_bearing'] = 'place(origin: [-101.5, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])'   # in the clutch cover: its face is at -95, bearing 6.5 in
 FRAMES['rotor_seat'] = 'place(origin: [94, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'                     # as crank.rotor_seat and left_cover.stator_seat
 for k in ('feed_union', 'return_union', 'guard_screw_a', 'guard_screw_b'): FRAMES[k + '_seat'] = FRAMES.pop(k)   # these names are bodies
+FRAMES['cooler_seat'] = COOLER['seat']; FRAMES['world'] = 'place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])'
 FRAMES['sprag_seat'] = 'place(origin: [79.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])'
 
 def _size(part, name):
@@ -247,7 +249,7 @@ g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.b
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
-        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'pressure_plug_seat', 'main_plug_seat', 'relief_seat', 'crank_breather_seat', 'reed_seat'))
+        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'crank_breather_seat', 'reed_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'world'))
 o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.axis')
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
@@ -255,7 +257,6 @@ o.use('filter_element', 'filter_element'); o.fix('filter_element_in', 'filter_se
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
 o.use('feed_union', 'oil_spigot', reach=26, thread=18, bore=12); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
 o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
-o.use('pressure_plug', 'oil_plug_flush', d=10); o.fix('pressure_plug_in', 'pressure_plug_seat', 'pressure_plug.seat')
 o.use('main_feed_plug', 'oil_plug_flush'); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')
 o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', 'relief_valve.seat')
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
@@ -264,6 +265,24 @@ o.use('crank_breather_union', 'oil_spigot', reach=16); o.fix('crank_breather_uni
 o.use('reed_valve', 'reed_valve', port=OIL['reed_port'], screw_at=OIL['reed_screw'], drain_x=OIL['reed_drain'][0], drain_y=OIL['reed_drain'][1], drain=OIL['reed_drain'][2]); o.fix('reed_valve_on', 'reed_seat', 'reed_valve.base')
 o.use('reed_screw_a', 'reed_screw'); o.fix('reed_screw_a_in', 'reed_valve.screw_a', 'reed_screw_a.seat')
 o.use('reed_screw_b', 'reed_screw'); o.fix('reed_screw_b_in', 'reed_valve.screw_b', 'reed_screw_b.seat')
+
+o.a('  // Oil cooler: out from the pump after the relief valve, back into the filter tower ahead of the element. The thermostat valve closes the short way between the two')
+o.use('thermostat', 'oil_thermostat'); o.fix('thermostat_in', 'thermostat_seat', 'thermostat.seat')
+o.use('cooler_feed_union', 'oil_elbow_45'); o.fix('cooler_feed_union_in', 'cooler_feed_seat', 'cooler_feed_union.seat')
+o.use('cooler_return_union', 'oil_spigot', reach=16, bore=7); o.fix('cooler_return_union_in', 'cooler_return_seat', 'cooler_return_union.base')
+o.use('cooler_bracket', 'cooler_bracket'); o.fix('cooler_bracket_on', 'world', 'cooler_bracket.world')
+o.use('cooler', 'oil_cooler'); o.fix('cooler_on', 'cooler_seat', 'cooler.base')
+o.use('cooler_guard', 'cooler_guard'); o.fix('cooler_guard_on', 'cooler_seat', 'cooler_guard.base')
+for i in (1, 2, 3, 4):
+    o.use('cooler_screw_%d' % i, 'cooler_screw'); o.fix('cooler_screw_%d_in' % i, 'cooler_bracket.seat_%d' % i, 'cooler_screw_%d.seat' % i)
+    o.use('cooler_mount_%d' % i, 'rubber_mount'); o.fix('cooler_mount_%d_on' % i, 'cooler.ear_%d' % i, 'cooler_mount_%d.base' % i)
+    o.use('cooler_back_nut_%d' % i, 'flange_nut_m6'); o.fix('cooler_back_nut_%d_on' % i, 'cooler_mount_%d.stud' % i, 'cooler_back_nut_%d.seat' % i)
+    o.use('cooler_front_nut_%d' % i, 'flange_nut_m6'); o.fix('cooler_front_nut_%d_on' % i, 'cooler_guard.nut_%d' % i, 'cooler_front_nut_%d.seat' % i)
+o.use('cooler_shield', 'cooler_shield'); o.fix('cooler_shield_on', 'cooler_seat', 'cooler_shield.base')
+o.use('cooler_elbow_in', 'cooler_elbow'); o.fix('cooler_elbow_in_on', 'cooler.left_port', 'cooler_elbow_in.seat')
+o.use('cooler_elbow_out', 'cooler_elbow'); o.fix('cooler_elbow_out_on', 'cooler.right_port', 'cooler_elbow_out.seat')
+o.use('cooler_hose_in', 'cooler_hose_in'); o.fix('cooler_hose_in_on', 'world', 'cooler_hose_in.world')
+o.use('cooler_hose_out', 'cooler_hose_out'); o.fix('cooler_hose_out_on', 'world', 'cooler_hose_out.world')
 
 # ---------------------------------------------------------------- cooling
 w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis',))
@@ -344,7 +363,11 @@ for cy, r, l in (('front', (1, 2), (3, 4)), ('rear', (3, 4), (1, 2))):
     for i in l: M.a('  fit %s_stud_%d_thread = threaded(%s.stud_%d, case_left, pitch: 1.25)' % (cy, i, cy, i))
 M.a('  fit feed_union_thread = threaded(lube.feed_union, case_right, pitch: 1.5)')
 M.a('  fit return_union_thread = threaded(lube.return_union, case_right, pitch: 1.5)')
-M.a('  fit pressure_plug_thread = threaded(lube.pressure_plug, case_right, pitch: 1)')
+M.a('  fit cooler_feed_union_thread = threaded(lube.cooler_feed_union, case_right, pitch: 1.5)')
+M.a('  fit cooler_return_union_thread = threaded(lube.cooler_return_union, case_left, pitch: 1.5)')
+for k in ('in', 'out'): M.a('  fit cooler_elbow_%s_thread = threaded(lube.cooler_elbow_%s, lube.cooler, pitch: 1.5)' % (k, k))
+M.a('  fit thermostat_thread = threaded(lube.thermostat, case_left, pitch: 1.5)')
+for i in (1, 2, 3, 4): M.a('  fit cooler_screw_%d_thread = threaded(lube.cooler_screw_%d, case_right, pitch: 1)' % (i, i))
 M.a('  fit main_feed_plug_thread = threaded(lube.main_feed_plug, case_right, pitch: 1)')
 M.a('  fit relief_valve_thread = threaded(lube.relief_valve, case_right, pitch: 1)')
 M.a('  fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)')

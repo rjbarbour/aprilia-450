@@ -140,6 +140,8 @@ part "Crankcase, left half" {
 
   // why: the oil drilling for the rear cylinder head passes through the hollow behind the bearing wall, and the chest's drain passes through the hollow floor, so each has a cast tube of metal round it there
   head_feed_rib = tube(along: [[50.17, -15.09, 19.04], [61.30, 21.41, 110.46]], d: 9)
+  // why: beside the notch for the barrel this tube only just touched the rim behind the bearing wall, which left a sharp crevice where the calculated stress was high (#14). A short second tube, 3 mm nearer the wall, joins the two over their whole width there
+  head_feed_joint = tube(along: [[48.75, -9.93, 31.96], [51.67, -0.35, 55.95]], d: 9)
   head_feed_boss = tube(along: [[62.20, 24.35, 117.83], [62.20, 18.89, 107.16]], d: 11)
   chest_drain_rib = tube(along: [[6.27, 60.53, -78.62], [60.30, 17.73, -79.61]], d: 13)
   sketch chest_drain_foot_plan on yz(14) { foot = slot(from: [65.5, -78.5], to: [54.41, -78.76], width: 13) }
