@@ -37,7 +37,7 @@ print('Needed: %.0f N m to carry the engine, %.0f with the margin asked for\n' %
 
 half = param('release_piece', 'blade_w') / 2; corner = num('release_piece', r'corner: \[0, 0, ([\d.]+)'); reach = param('release_piece', 'end'); arm = param('release_shaft', 'arm'); flat = param('release_shaft', 'flat')
 seat = num('lifter_plate', r'bearing_seat = place\(origin: \[(-[\d.]+)'); thick = num('release_bearing', r'extrude\(plan, ([\d.]+)\)')
-cover = (root / 'right_cover.part.txt').read_text(); axis = float(re.search(r'release_axis = place\(origin: \[(-[\d.]+)', cover).group(1))
+cover = (root / 'right_cover.part.txt').read_text(); axis = float(re.search(r'let release_x = (-[\d.]+)', cover).group(1))
 gap = (seat - thick - reach) - axis - flat              # blade end to where the flat stands with the arm at rest, plates new and engaged
 def angle(g):                                           # the flat turns about the shaft's axis until it meets the blade's rounded corner
     lo, hi = -math.atan2(half - corner, g + flat + corner), math.pi / 2
@@ -55,7 +55,7 @@ print('  line contact between blade and flat: %.0f MPa (both hardened; limit not
 r = num('release_shaft', r'body = circle\(d: ([\d.]+)\)') / 2                    # the shaft at the notch: a round bar with a slice off it
 slices = [(x, 2 * math.sqrt(r * r - x * x)) for x in ((k + .5) * (r + flat) / 2000 - r for k in range(2000))]; dx = (r + flat) / 2000
 a0 = sum(w * dx for _, w in slices); xc = sum(x * w * dx for x, w in slices) / a0; second = sum((x - xc) ** 2 * w * dx for x, w in slices)
-def along(name): y, z = map(float, re.search(name + r' = place\(origin: \[-[\d.]+, main_y \+ (-?[\d.]+), main_z \+ (-?[\d.]+)', cover).groups()); return math.copysign(math.hypot(y, z), z)
+def along(name): y, z = map(float, (v.replace(' ', '') for v in re.search(name + r' = place\(origin: \[release_x, main_y ([-+] [\d.]+), main_z ([-+] [\d.]+)', cover).groups())); return math.copysign(math.hypot(y, z), z)
 below, above = -along('release_foot_seat'), along('release_bush_seat')
 moment = open_ * (below * above / (below + above) - length / 8)
 print('  bending stress in the shaft at the notch: %.0f MPa. Supports %.1f mm below and %.1f mm above the blade; the bush carries %.0f N' % (moment * max(flat - xc, r + xc) / second, below, above, open_ * below / (below + above)))
