@@ -23,8 +23,6 @@ From the repository root.
 | `inputs.json` | The candidate's design choices and the assumed figures, each with its evidence status |
 | `results.md` | Written by the script: shape, derivative peaks, and accelerations, spring force and contact stress at three speeds |
 | `cam-lift-derivatives.png` | Written by the script: the seven curves for both lobes |
-| `inlet_proposal.py`, `proposal.json` | A proposed inlet lobe with a gentler shape, and its assumed shares. Not used by the model |
-| [`inlet-proposal.md`](inlet-proposal.md), `proposed-lift.csv` | Written by `inlet_proposal.py`: the proposal against the present lobe, and its lift every 0.5 cam degrees |
 | `candidate-lift.csv` | Written by the script: the candidate's lift every 0.5 cam degrees |
 
 The lift and base circle are defined in `inputs.json`, because the model's lobe is generated from this tool. The lobe's width, the bucket radius and the rev ceiling are read from `model/source/`. The superseded three-arc lobe's radii are kept in `inputs.json` with their source.
@@ -38,7 +36,7 @@ The lift and base circle are defined in `inputs.json`, because the model's lobe 
 
 ## What it leaves out
 
-Spring choice and surge, bucket tilt and rotation, oil film, the exhaust rocker's geometry (the exhaust lobe runs on a curved pad, not a flat bucket), and the chain drive's effect on cam speed.
+Spring choice and surge (a draft spring is in [`tools/valvetrain/`](../valvetrain/)), bucket tilt and rotation, oil film, the exhaust rocker's geometry (the exhaust lobe runs on a curved pad, not a flat bucket), and the chain drive's effect on cam speed.
 
 ## Existing software
 

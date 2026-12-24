@@ -66,7 +66,7 @@ def drawn_lobe(kind):
     angle, lift = ("theta_deg", "lift_curve") if kind == "inlet" else ("alpha_deg", "valve_lift_curve")
     shared = json.loads((HERE / "inputs.json").read_text())["shared"]
     clearance = value(shared[f"{kind}_clearance"], f"{kind}_clearance")
-    centre = float(re.search(r"param centre: angle = ([\d.]+)", cam).group(1))
+    centre = float(re.search(rf"param {kind}_centre: angle = ([\d.]+)", cam).group(1))
     return np.array(curve[angle]), np.maximum(np.array(curve[lift]) - clearance, 0.0), centre
 
 
