@@ -14,7 +14,7 @@ python3 tools/modified/modified.py
 python3 tools/modified/loads.py
 ```
 
-`--pressures` first runs `tools/cylinder` again, and then needs what that tool needs. `loads.py` always needs it, and takes about 20 seconds.
+`--pressures` first runs `tools/cylinder` again, and then needs what that tool needs. `loads.py` always needs it.
 
 ## Files
 
