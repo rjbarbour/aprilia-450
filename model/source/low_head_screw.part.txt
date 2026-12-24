@@ -1,0 +1,16 @@
+partdown 2
+part "Low-head screw" {
+  material "Alloy steel 10.9" (density: 0.00785 g/mm3)
+  color "#3a3d42"
+  bought
+  designation "Low-head socket screw M{d} x {pitch} x {length}"
+  param d: length = 6 in 5..12 "Thread"
+  param pitch: length = 1 in 0.8..1.5 "Pitch"
+  param length: length = 16 in 10..40 "Length under the head"
+  param head_d: length = 10 in 8..18 "Head diameter"
+  param head_h: length = 4 in 3..7 "Head height"
+  // Seat of the head at the origin, shank along -Z
+  sketch half on xz { profile = polygon([[0, -length], [d / 2, -length], [d / 2, 0], [head_d / 2, 0], [head_d / 2, head_h], [d / 4, head_h], [d / 4, head_h / 2], [0, head_h / 2]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

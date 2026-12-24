@@ -1,0 +1,82 @@
+Built by --pose crank_train.spin=<angle> at version 1798086468-c6b7. Gaps in mm.
+== 60
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.597 mm at [99.68, 7.45, 9.9] mm
+GAP to front.ex_a_seal (body 1): 12.429 mm at [-22.99, -196.3, 124.52] mm
+GAP to front.head (body 2): 4.667 mm at [-25.16, -206.95, 113.69] mm
+GAP to front.in_a_seal (body 0): 8.413 mm at [-27.63, -150.28, 176.14] mm
+GAP to front.rocker (body 0): 1.306 mm at [-29.99, -202.87, 125.99] mm
+GAP to rear.rocker (body 0): 1.297 mm at [30.24, 139.05, 195.08] mm
+No overlaps were found in a quick look at the meshes.
+== 130
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.584 mm at [99.68, -9.06, 8.46] mm
+GAP to front.ex_a_seal (body 1): 13.324 mm at [-21.28, -198.11, 122.66] mm
+GAP to front.head (body 2): 4.421 mm at [-25.16, -207.76, 114.06] mm
+GAP to front.in_a_seal (body 0): 4.236 mm at [-30.46, -150.55, 170.93] mm
+GAP to front.rocker (body 0): 1.298 mm at [-30.2, -203.87, 125.95] mm
+GAP to rear.rocker (body 0): 1.316 mm at [20.7, 137.56, 194.54] mm
+No overlaps were found in a quick look at the meshes.
+== 200
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.58 mm at [99.68, -11.05, -5.62] mm
+GAP to front.ex_a_seal (body 1): 13.498 mm at [-22.12, -197.7, 124] mm
+GAP to front.head (body 2): 4.373 mm at [-25.16, -207.92, 114.13] mm
+GAP to front.in_a_seal (body 0): 5.3 mm at [-25.44, -154.67, 169.44] mm
+GAP to front.rocker (body 0): 1.298 mm at [-30.21, -204.06, 125.94] mm
+GAP to rear.rocker (body 0): 1.502 mm at [20.7, 133.44, 192.27] mm
+No overlaps were found in a quick look at the meshes.
+== 260
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.597 mm at [99.68, -3.61, -11.85] mm
+GAP to front.ex_a_seal (body 1): 13.498 mm at [-22.12, -197.7, 124] mm
+GAP to front.head (body 2): 4.373 mm at [-25.16, -207.92, 114.13] mm
+GAP to front.in_a_seal (body 0): 10.107 mm at [-28.7, -156.72, 173.85] mm
+GAP to front.rocker (body 0): 1.298 mm at [-30.21, -204.06, 125.94] mm
+GAP to rear.rocker (body 0): 1.502 mm at [20.7, 133.45, 192.27] mm
+No overlaps were found in a quick look at the meshes.
+== 330
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.584 mm at [99.68, 11.4, -4.85] mm
+GAP to front.ex_a_seal (body 1): 13.498 mm at [-22.09, -197.51, 124.43] mm
+GAP to front.head (body 2): 4.373 mm at [-25.16, -207.92, 114.13] mm
+GAP to front.in_a_seal (body 0): 11.5 mm at [-23.34, -156.24, 175.85] mm
+GAP to front.rocker (body 0): 1.298 mm at [-30.21, -204.06, 125.94] mm
+GAP to rear.rocker (body 0): 1.316 mm at [28.63, 137.57, 194.55] mm
+No overlaps were found in a quick look at the meshes.
+== 400
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.58 mm at [99.68, 8.46, 9.06] mm
+GAP to front.ex_a_seal (body 1): 13.498 mm at [-22.12, -197.7, 124] mm
+GAP to front.head (body 2): 4.373 mm at [-25.16, -207.92, 114.13] mm
+GAP to front.in_a_seal (body 0): 11.5 mm at [-23.12, -153.92, 177.41] mm
+GAP to front.rocker (body 0): 1.298 mm at [-30.21, -204.06, 125.94] mm
+GAP to rear.rocker (body 0): 1.297 mm at [28.92, 139.05, 195.08] mm
+No overlaps were found in a quick look at the meshes.
+== 480
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.58 mm at [99.68, -4.85, 11.4] mm
+GAP to front.ex_a_seal (body 1): 13.347 mm at [-22.09, -197.37, 124.37] mm
+GAP to front.head (body 2): 4.414 mm at [-25.16, -207.78, 114.07] mm
+GAP to front.in_a_seal (body 0): 11.5 mm at [-23.26, -153.32, 177.82] mm
+GAP to front.rocker (body 0): 1.298 mm at [-30.2, -203.89, 125.95] mm
+GAP to rear.rocker (body 0): 1.296 mm at [28.96, 139.32, 195.18] mm
+No overlaps were found in a quick look at the meshes.
+== 560
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.58 mm at [99.68, -11.05, -5.62] mm
+GAP to front.ex_a_seal (body 1): 12.175 mm at [-22.12, -196.49, 123.46] mm
+GAP to front.head (body 2): 4.738 mm at [-25.16, -206.71, 113.59] mm
+GAP to front.in_a_seal (body 0): 11.5 mm at [-26.7, -151.87, 178.79] mm
+GAP to front.rocker (body 0): 1.311 mm at [-29.96, -202.58, 126.01] mm
+GAP to rear.rocker (body 0): 1.296 mm at [29.07, 139.32, 195.18] mm
+No overlaps were found in a quick look at the meshes.
+== 640
+332 bodies, 37.236 kg
+GAP to case_left (body 0): 35.58 mm at [99.68, 0.66, -12.37] mm
+GAP to front.ex_a_seal (body 1): 7.251 mm at [-28.86, -192.85, 119.54] mm
+GAP to front.head (body 2): 6.095 mm at [-25.16, -202.22, 111.58] mm
+GAP to front.in_a_seal (body 0): 11.5 mm at [-30.25, -156.26, 175.84] mm
+GAP to front.rocker (body 0): 1.51 mm at [-26.98, -197.39, 125.55] mm
+GAP to rear.rocker (body 0): 1.296 mm at [29.07, 139.32, 195.18] mm
+No overlaps were found in a quick look at the meshes.

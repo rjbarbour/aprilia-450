@@ -4,9 +4,15 @@ part "Cam sprocket, 25 teeth" {
   color "#8a9098"
   made by machine then heat_treat
   // rough: sprocket tooth form is drawn as gear teeth
-  sketch hub_plan on yz { h = circle(d: 40) - circle(d: 18) }
-  hub = extrude(hub_plan, 8)
-  sketch plan on yz(2.6) { s = gear(25, module: 2.0268) - circle(d: 18) }
+  // why: the web inside the hub is clamped to the camshaft's end by one M10 x 1 screw, whose head lies inside the hub; the chain tunnel leaves no room for it outside
+  sketch hub_plan on yz(-2) { h = circle(d: 40) }
+  hub = extrude(hub_plan, 11.6)
+  sketch plan on yz(2.6) { s = gear(25, module: 2.0268) }
   sprocket = extrude(plan, 2.8)
+  shaft_bore = cut(along: [[-3, 0, 0], [0.5, 0, 0]], d: 18.02)
+  screw_hole = cut(along: [[0, 0, 0], [4, 0, 0]], d: 10.4)
+  head_recess = cut(along: [[3.5, 0, 0], [10, 0, 0]], d: 20)
+  pin_hole = cut(along: [[0, 7, 0], [3, 7, 0]], d: 3.02)
+  frame screw_seat = place(origin: [3.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
