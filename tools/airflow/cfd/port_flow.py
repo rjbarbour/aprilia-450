@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -25,7 +26,17 @@ import shapes
 
 HERE = Path(__file__).resolve().parent
 RHO, NU, DP = 1.2, 1.5e-5, 6974.0
-ENV = {"WM_PROJECT_DIR": "/usr/share/openfoam", **os.environ}        # where the Ubuntu package keeps its settings
+
+
+def openfoam():
+    """The folder that holds etc/controlDict: WM_PROJECT_DIR if it is set, otherwise where the Ubuntu package put it."""
+    if os.environ.get("WM_PROJECT_DIR"): return os.environ["WM_PROJECT_DIR"]
+    if not shutil.which("dpkg"): return ""
+    files = subprocess.run(["dpkg", "-L", "openfoam"], capture_output=True, text=True).stdout.splitlines()
+    return next((f.removesuffix("/etc/controlDict") for f in files if f.endswith("/etc/controlDict")), "")
+
+
+ENV = {**os.environ, "WM_PROJECT_DIR": openfoam()}
 HEAD = 'FoamFile {{ version 2.0; format ascii; class {}; object {}; }}\n'
 
 
