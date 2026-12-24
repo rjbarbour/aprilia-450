@@ -35,13 +35,16 @@ if __name__ == "__main__":
         s, t = mises(d["S_"+name].astype(float)), d["T_"+name]
         over = np.where(away, s/np.interp(t, DEGREES, YIELD), 0)
         j = over.argmax()
-        half = amplitudes[name] = YIELDING*s[j]/MODULUS*50
+        half = YIELDING*s[j]/MODULUS*50
+        most = np.where(away, s, 0).argmax()            # a cooler place can strain more and yet be further from yielding
+        amplitudes[name] = YIELDING*s[most]/MODULUS*50
         print(f"{words}: heat stress {s[j]:.0f} MPa if the metal did not yield, {over[j]:.1f} times its yield strength, at "
               f"{p[j].round(0).astype(int).tolist()}, {t[j]:.0f} C; half the strain range {half:.2f}%")
+        print(f"  largest half strain range anywhere: {amplitudes[name]:.2f}% at {p[most].round(0).astype(int).tolist()}, {t[most]:.0f} C")
     hot, half = d["T_full"][away].max(), amplitudes["full"]
     worse = [c for t, e, c in AS_CAST + HEAT_TREATED if t >= hot and e >= half]
     if not worse:
         raise SystemExit("no test is both hotter and more strained than this head")
-    print(f"tests on sound A356 that were both hotter and more strained lasted {min(worse)} cycles: "
+    print(f"tests on sound A356 that were hotter and more strained than any place in the head lasted {min(worse)} cycles: "
           f"{min(worse)/TARGET:.1f} times the target of {TARGET} full warm-ups")
     print(f"a test on porous A356, up to {POROUS[0]} C and {POROUS[1]}%, lasted {POROUS[2]} to {POROUS[3]} cycles: below the target")

@@ -64,8 +64,10 @@ edge, so there is much less of it (estimated from the mesh points, not added up)
 6. Repeated full warm-ups
 
 9,000 rpm, full throttle: heat stress 253 MPa if the metal did not yield, 1.9 times its yield strength, at [1, 14, 5], 259 C; half the strain range 0.23%
+  largest half strain range anywhere: 0.23% at [1, 15, 7], 255 C
 steady 70 mph: heat stress 156 MPa if the metal did not yield, 0.8 times its yield strength, at [1, 15, 7], 198 C; half the strain range 0.14%
-tests on sound A356 that were both hotter and more strained lasted 2200 cycles: 2.2 times the target of 1000 full warm-ups
+  largest half strain range anywhere: 0.14% at [1, 15, 7], 198 C
+tests on sound A356 that were hotter and more strained than any place in the head lasted 2200 cycles: 2.2 times the target of 1000 full warm-ups
 a test on porous A356, up to 280 C and 0.17%, lasted 350 to 600 cycles: below the target
 
 Test data: Koutiri and others 2013 (https://hal.science/hal-00809340); Natesan (https://research.chalmers.se/publication/507834); Azadi and
