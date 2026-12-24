@@ -128,11 +128,12 @@ def torque(level, rpm):
     return harmonics(p, rpm)
 
 
-def response(J, K, level, rpm, damping):
+def response(J, K, level, rpm, damping, F=None):
     """Greatest torque in N m between rotor and crank, and at the pinion, over one cycle at a steady speed.
 
+    `F` holds the harmonics of each rod's torque, if they are not those of this engine at pressure `level`.
     The rotor's torque only speeds it up and slows it down. The pinion also carries the mean torque to the gearbox."""
-    F = torque(level, rpm)
+    F = torque(level, rpm) if F is None else F
     share = 0.5 + G["rod_offset"] / (2 * (T["web_in"] + T["web_t"] / 2))
     drive = np.zeros((6, F.shape[1]), complex)
     drive[2], drive[1] = share * F[0] + (1 - share) * F[1], share * F[1] + (1 - share) * F[0]
