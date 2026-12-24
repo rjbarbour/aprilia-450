@@ -208,6 +208,10 @@ part "Cylinder head" {
   // why: the plug's thread is 19 mm long, so its seat stands that far above the chamber roof and the thread ends level with the roof
   let plug_z = roof_h + 19
   plug_well = cut(along: [[0, 0, plug_z], [0, 0, top + 1]], d: 21)
+  // why: the well was open to the cam box, with no seal round the plug (#239). A steel tube pressed into this seat with retaining compound now carries the well up through the valve cover
+  let tube_foot = 80
+  plug_tube_seat = cut(along: [[0, 0, tube_foot], [0, 0, top + 1]], d: 22)
+  frame plug_tube = place(origin: [0, 0, tube_foot], z: [0, 0, 1], x: [1, 0, 0])
   frame plug_seat = place(origin: [0, 0, plug_z], z: [0, 0, 1], x: [1, 0, 0])
   plug_thread = hole(plug_seat, at: [0, 0], thread: "M10x1", depth: 22)
 

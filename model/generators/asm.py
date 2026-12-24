@@ -242,6 +242,7 @@ def cylinder(cy):
     s.use('cover_screw_6', 'low_head_screw')     # M6 x 16, under the low roof
     for i in range(1, 7): s.fix('cover_screw_%d_in' % i, 'cover.screw_%d' % i, 'cover_screw_%d.seat' % i); s.a('  fit cover_screw_%d_thread = threaded(cover_screw_%d, head, pitch: 1)' % (i, i))
     s.use('plug', 'spark_plug'); s.fix('plug_in', 'head.plug', 'plug.base')
+    s.use('plug_tube', 'plug_tube'); s.fix('plug_tube_in', 'head.plug_tube', 'plug_tube.foot'); s.use('plug_o_ring', 'plug_o_ring'); s.fix('plug_o_ring_in', 'cover.plug_ring', 'plug_o_ring.base')
     turn, side = INJ[cy]
     s.use('throttle', 'throttle_body', injector_turn='%s deg' % turn, plug_side=side); s.fix('throttle_on', 'head.inlet_face', 'throttle.base')
     # the spacer between head and throttle body takes its two bores from those parts, so each size is written in one place
