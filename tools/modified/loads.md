@@ -13,19 +13,19 @@ Written by `loads.py`; do not edit by hand. Every figure is calculated unless ma
 
 ## Crank taper
 
-The torque between the alternator rotor and the crank, with the twisting vibration of the shaft included, at full throttle with the raised inlet on the average cycle. The flywheel, the starter clutch, the shaft and the taper are those drawn in the model of the original engine ([`model/original`](../../model/original/README.md)), mostly scaled from a drawing or assumed. The flywheel's moment of inertia is 2,416 kg mm² and the clutch ring's 592. The weight is drawn on the rim. The rest of the crank is the custom engine's, which stands in. The key is not counted.
+The torque between the alternator rotor and the crank, with the twisting vibration of the shaft included, at full throttle with the raised inlet on the average cycle. The flywheel, the starter clutch, the shaft and the taper are those drawn in the model of the original engine ([`model/original`](../../model/original/README.md)), mostly scaled from a drawing or assumed. The flywheel's moment of inertia is 2,383 kg mm² and the clutch ring's 592. The weight is drawn on the rim. The rest of the crank is the custom engine's, which stands in. The key is not counted.
 
 | Engine | Limiter, rpm | Peak torque at 2% damping, N m at rpm | Range over the damping and shaft stiffness, N m | What friction can hold, N m | Middle factor | Range of factor |
 |---|---|---|---|---|---|---|
-| Original | 11,500 | 404 at 11,400 | 238 to 720 | 215 to 315 | 0.66 | 0.30 to 1.32 |
-| Modified, no weight | 10,000 | 302 at 8,800 | 224 to 673 | 215 to 315 | 0.88 | 0.32 to 1.41 |
-| Modified, 250 g weight | 10,000 | 351 at 8,300 | 263 to 781 | 215 to 315 | 0.76 | 0.28 to 1.20 |
+| Original | 11,500 | 400 at 11,450 | 236 to 698 | 215 to 315 | 0.66 | 0.31 to 1.33 |
+| Modified, no weight | 10,000 | 299 at 8,800 | 223 to 652 | 215 to 315 | 0.89 | 0.33 to 1.42 |
+| Modified, 250 g weight | 10,000 | 350 at 8,300 | 262 to 756 | 215 to 315 | 0.76 | 0.28 to 1.20 |
 
 Target factor 1.5 (assumed). The damping runs from 1% to 4% of critical and the shaft from 0.7 to 1.3 times the stiffness of the shaft as drawn, both assumed.
 
-Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +15% to +17%. Against the original, the modified engine carries -34% to -6% without the weight and -24% to +11% with it.
+Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +16% to +18%. Against the original, the modified engine carries -34% to -6% without the weight and -23% to +11% with it.
 
-The shape of the starter clutch ring is assumed. Without the ring, the middle factors in the table would be 0.97, 1.04, 0.84, from top to bottom.
+The shape of the starter clutch ring is assumed. Without the ring, the middle factors in the table would be 0.99, 1.05, 0.85, from top to bottom.
 
 The levels are probably too high. They put the original's own joint short of its target, although the fault Aprilia records there is a nut that was not tight enough (documented, technical note 007-2006). Measuring the taper and the rotor would settle the level.
 
@@ -35,16 +35,16 @@ The two bearings of 25 x 52 x 15 mm in the hardest first-gear pull: all the weig
 
 | Bearing | Engine and sprockets | Kind | Chain pull, kN | Load, kN | Load with the shock factor of 1.5, kN | Static rating, kN | Factor with shock | Target | Factor without shock | Rating life over the ride, h |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Output shaft, sprocket side | Original, 15/48 | ball, as fitted | 5.5 | 8.9 | 13.3 | 7.8 | 0.59 | 1 | 0.88 | 363 |
-| Output shaft, sprocket side | Modified original, 15/44 | ball, as fitted | 6.0 | 9.7 | 14.5 | 7.8 | 0.54 | 1 | 0.81 | 364 |
-| Output shaft, sprocket side | Modified original, 15/44 | roller, NUP 205 ECP | 6.0 | 9.7 | 14.5 | 27 | 1.86 | 1.5 | 2.79 | 5,735 |
+| Output shaft, sprocket side | Original, 15/48 | ball, as fitted | 5.5 | 8.4 | 12.6 | 7.8 | 0.62 | 1 | 0.93 | 406 |
+| Output shaft, sprocket side | Modified original, 15/44 | ball, as fitted | 6.0 | 9.2 | 13.8 | 7.8 | 0.57 | 1 | 0.85 | 408 |
+| Output shaft, sprocket side | Modified original, 15/44 | roller, NUP 205 ECP | 6.0 | 9.2 | 13.8 | 27 | 1.96 | 1.5 | 2.94 | 6,488 |
 | Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.5 | 7.8 | 0.91 | 1 | 1.37 | 1,929 |
 | Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.2 | 9.3 | 7.8 | 0.84 | 1 | 1.26 | 1,775 |
 | Input shaft, clutch side | Modified original, 15/44 | roller, NUP 205 ECP | 6.0 | 6.2 | 9.3 | 27 | 2.90 | 1.5 | 4.35 | 38,788 |
 
 The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for 1.5 on a ball bearing and 3 on a roller bearing under impact load. Those compare with the factor without shock.
 
-With the sprocket at the far end of its shaft the load beside it is 10.3 kN, and the roller bearing's factor with shock is 1.75.
+With the sprocket at the far end of its shaft the load beside it is 9.8 kN, and the roller bearing's factor with shock is 1.83.
 
 The static rating marks the load that starts to dent the bearing's tracks, not the load that breaks it. A bearing past it runs rougher and wears out sooner.
 
@@ -52,12 +52,12 @@ Rating life of the ball bearings in the modified engine over the ride:
 
 | Bearing | Life, h |
 |---|---|
-| Output shaft, sprocket side | 364 |
-| Output shaft, right | 14,180 |
+| Output shaft, sprocket side | 408 |
+| Output shaft, right | 14,626 |
 | Input shaft, left | 1,766 |
 | Input shaft, clutch side | 1,775 |
-| The four as a set | 276 |
-| The set, with roller bearings beside the sprocket and at the clutch | 1,304 |
+| The four as a set | 299 |
+| The set, with roller bearings beside the sprocket and at the clutch | 1,336 |
 
 `tools/duty` gives other lives for the modified engine, because it uses the positions drawn in the custom engine, where first gear is at the sprocket end.
 
