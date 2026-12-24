@@ -1,8 +1,7 @@
 {
  "loose": [
   {"parts": ["starting.thrust_inner"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
-  {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
-  {"parts": ["lube.cooler_front_nut_1", "lube.cooler_front_nut_2", "lube.cooler_front_nut_3", "lube.cooler_front_nut_4", "lube.cooler_guard", "lube.cooler_shield"], "joined_by": "seals only", "reason": "Deliberate: the guard and the heat shield hang with the oil cooler on four rubber mounts, whose steel studs are bonded to the rubber."}
+  {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."}
  ],
  "must_touch": [
   {"parts": ["case_left", "case_right"], "reason": "The case halves bolt together on the joint face."},
@@ -65,6 +64,7 @@
   {"parts": ["rear.stud_3", "rear.washer_3"], "reason": "The stud's nut clamps the washer."},
   {"parts": ["rear.washer_3", "rear.head"], "reason": "The washer clamps the head."},
   {"parts": ["rear.stud_4", "rear.washer_4"], "reason": "The stud's nut clamps the washer."},
-  {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."}
+  {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."},
+  {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."}
  ]
 }
