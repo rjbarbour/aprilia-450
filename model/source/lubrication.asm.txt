@@ -36,7 +36,7 @@ assembly "Lubrication" {
   // The crank chamber breathes through its own valve into the hollow between the cylinders, and out of the roof of that hollow
   use crank_breather_union = part("oil_spigot.part", reach: 16)
   joint crank_breather_union_in = fixed(crank_breather_seat, crank_breather_union.base, same_way: true)
-  use reed_valve = part("reed_valve.part", screw_at: 13.5)
+  use reed_valve = part("reed_valve.part", port: 12, screw_at: 13.5, drain_x: -8.35, drain_y: -3.54, drain: 2)
   joint reed_valve_on = fixed(reed_seat, reed_valve.base, same_way: true)
   use reed_screw_a = part("reed_screw.part")
   joint reed_screw_a_in = fixed(reed_valve.screw_a, reed_screw_a.seat, same_way: true)
