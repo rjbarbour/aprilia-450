@@ -6,7 +6,8 @@ part "Clutch plates" {
   bought
   designation ""
   // The original's pack: 8 friction plates 2.75, 2 steel 1.5, 5 steel 2.0
-  sketch plan on yz(-130) { ring = circle(d: 124) - circle(d: 98) }
+  // why: the plates' tabs run in the basket's slots and their inner teeth on the hub's splines, 0.1 mm clear. Drawn with the clutch engaged
+  sketch plan on yz(-132) { ring = circle(d: 124) + spin(rect(8, 9.8, center: [62, 0]), count: 12) - circle(d: 96.2) - spin(rect(8, 8.2, center: [46.5, 0]), count: 12) }
   pack = extrude(plan, 35)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

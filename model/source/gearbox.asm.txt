@@ -34,6 +34,8 @@ assembly "Gearbox and clutch" {
   joint output_gear_5_turn = revolute(out_axis, output_gear_5.axis, same_way: true, follows: main_turn, ratio: -0.9545456, at: 0 deg, offset_a: place(origin: [0, 0, -26], z: [0, 0, 1]))
   use output_sprocket = part("output_sprocket.part")
   joint sprocket_on = fixed(output_shaft.axis, output_sprocket.axis, same_way: true)
+  use clutch_bush = part("clutch_bush.part")
+  joint clutch_bush_on = fixed(mainshaft.axis, clutch_bush.axis, same_way: true)
   use clutch_basket = part("clutch_basket.part")
   joint clutch_basket_on = fixed(mainshaft.axis, clutch_basket.axis, same_way: true)
   use clutch_hub = part("clutch_hub.part")

@@ -19,6 +19,14 @@ part "Alternator cover" {
   // why: the plate is pocketed from the inside to 4 mm, as on the clutch cover, with full thickness left at the joint, round the dome, behind the 58 mm water pump body for its screws and round the starter idler's pin
   sketch pocket_plan on yz(face + 4) { pocket_shape = offset(offset(offset(chest_shape(1), -5) - circle(r: 67) - circle(r: 10, center: [-95.41, -26.40]) - circle(r: 31, center: [pump_y, pump_z]), -3), 3) }
   pocket = cut(pocket_plan, depth: 5)
+  // why: three pads carry the stator, and a ring 9 mm long enters its bore to centre it in the rotor. The stator hung in space before
+  // rough: the hole for the stator's wires is not drawn
+  sketch stator_pad_plan on yz(face + 33) { pads = spin(circle(d: 14, center: [27, 0]), count: 3) }
+  stator_pads = extrude(stator_pad_plan, 8)
+  sketch stator_ring_plan on yz(face + 31) { ring = circle(r: 19.9) - circle(r: 17) }
+  stator_ring = extrude(stator_ring_plan, 10)
+  frame stator_face = place(origin: [face + 33, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  stator_taps = hole(stator_face, at: ring(center: [0, 0], d: 54, count: 3), thread: "M5", depth: 9.5, thread_depth: 9)
   pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 12)
   // why: holds the outer end of the second starter idler's pin
   idler_pin_hole = cut(along: [[face - 1, -95.41, -26.40], [face + 5, -95.41, -26.40]], d: 9.05)
