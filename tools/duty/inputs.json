@@ -1,0 +1,54 @@
+{
+  "_note": "Inputs to duty.py: the reference ride, the road load, the coolant and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. First and fifth gear, the final drives, the tyre and the cruising speed are read from tools/modified/inputs.json, the engines from tools/cylinder/inputs.json, and the heat split, coolant rise, petrol density, motorcycle mass and chain pitch from tools/budgets/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; they stand in for the original's positions, and the sprocket's is a placeholder there.",
+  "road": {
+    "drag_area": {"value": 0.6, "unit": "m2, drag coefficient times frontal area", "status": "assumed, issue #8"},
+    "rolling": {"value": 0.02, "unit": "ratio to weight, on tarmac", "status": "assumed, issue #8"},
+    "efficiency": {"value": 0.90, "unit": "ratio, crank to rear tyre", "status": "assumed, issue #8"},
+    "air_density": {"value": 1.2, "unit": "kg/m3", "status": "recalled, at about 20 C"}
+  },
+  "states": {
+    "value": [
+      {"name": "Dual carriageway, 70 mph", "share": 0.22, "speed_from": "cruise", "gear": 5, "rolling": 0.02, "climb": 0.0},
+      {"name": "Overtaking, full throttle", "share": 0.03, "kmh": 100.0, "gear": 4, "full": true},
+      {"name": "Lane, firm and level", "share": 0.40, "kmh": 25.0, "gear": 2, "rolling": 0.05, "climb": 0.0},
+      {"name": "Lane, soft climb", "share": 0.25, "kmh": 17.0, "gear": 1, "rolling": 0.08, "climb": 0.10},
+      {"name": "Standing at idle", "share": 0.10, "kmh": 0.0, "gear": 0}
+    ],
+    "unit": "share of running time; speed, or its place in tools/modified/inputs.json; gear; rolling resistance as a ratio to weight; climb as a ratio",
+    "status": "assumed: no ride of the owner's has been logged. Chosen to match the use in INTENT.md and the 40 km/h average that tools/modified assumes"
+  },
+  "builds": {
+    "value": [
+      {"name": "Original", "engine": "original_rxv", "sprockets_from": "standard", "limit_from": "limiter_now"},
+      {"name": "Modified original", "engine": "original_rxv", "ratio_from": "new_ratio", "sprockets_from": "chosen", "limit_from": "limiter_new"},
+      {"name": "Custom", "engine": "custom", "sprockets_from": "chosen", "limit_from": "model"},
+      {"name": "Custom, standard gearing", "engine": "custom", "sprockets_from": "standard", "limit_from": "model"}
+    ],
+    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json, or the rev ceiling in model/source/crank.part.txt for \"model\"; final drive in tools/modified/inputs.json, \"standard\" being the first of its pairs",
+    "status": "original as documented; modified original as chosen in D-15; the custom engine's ceiling is a draft (issue #23) and its final drive is not decided, so the modified engine's and the standard one are run"
+  },
+  "part_load_mixture": {"value": 1.0, "unit": "equivalence ratio below full throttle", "status": "assumed: a warm engine with an exhaust oxygen sensor; an engine mapped rich uses more"},
+  "service_hours": {"value": 25, "unit": "h", "status": "chosen in D-15 as the first oil interval"},
+  "idle_rpm": {"from": "tools/modified/inputs.json", "group": "flywheel", "key": "idle_now"},
+  "coolant": {
+    "specific_heat": {"value": 3.67, "unit": "kJ/(kg K)", "status": "documented: 0.877 kcal/(kg K) between 80 and 90 C for a 50% mixture by weight, engineeringtoolbox.com/ethylene-glycol-d_146.html"},
+    "density": {"value": 1.04, "unit": "kg/l", "status": "documented, same page"},
+    "volume": {"value": 1.1, "unit": "l", "status": "documented: SXV 450-550 handbook 2008, apriliasuperstore.com/pdf/179062; taken for the RXV (inferred)"},
+    "warm_metal": {"value": 12.0, "unit": "kg of aluminium that warms with the coolant", "status": "assumed: about the heads, barrels and the upper cases"},
+    "metal_heat": {"value": 0.96, "unit": "kJ/(kg K)", "status": "recalled, cast aluminium"},
+    "hot": {"value": 100, "unit": "C, coolant at the engine outlet", "status": "assumed limit for steady running"},
+    "air": {"value": 35, "unit": "C, hot day", "status": "assumed"},
+    "surplus": {"value": 0.5, "unit": "share of the heat the radiators fail to shed", "status": "assumed, to show how fast the coolant warms"}
+  },
+  "gearbox": {
+    "teeth_second_to_fourth": {"value": [[13, 25], [15, 23], [19, 24]], "status": "documented, reference data section 3, RXV; first and fifth are in tools/modified/inputs.json"},
+    "centres": {"value": 53.75, "unit": "mm between the gearbox shafts", "status": "calculated on issue #17 for module 2.5, which is inferred"},
+    "mainshaft_from_crank": {"value": [96.4, 19.7], "unit": "mm, aft and up", "status": "measured on photographs and the engine scan, issue #17: the original's. The custom model draws the shafts about 56.3 mm apart, which the carried-over gears cannot mesh at (EVD018, issue #116), so its shaft centres are not used"},
+    "output_from_mainshaft": {"value": [53.6, 10.9], "unit": "mm, aft and up; gives the direction only", "status": "measured on photographs and the engine scan, issue #17: the original's"},
+    "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},
+    "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
+    "static_rating": {"value": 7.8, "unit": "kN, the 25 x 52 x 15 bearings: input shaft clutch side and output shaft sprocket side", "status": "documented: SKF 6205 (uk.rs-online.com, 1440840); that Aprilia's bearings match is inferred"},
+    "life_slope": {"value": 1.1111, "unit": "Weibull slope for the life of a set of ball bearings", "status": "recalled: 10/9, the usual figure in ISO 281's life theory"},
+    "shock": {"value": 1.5, "unit": "ratio on every load", "status": "assumed: firing pulses, chain snatch and landings"}
+  }
+}

@@ -6,6 +6,7 @@ margin = float(sys.argv[1]) if len(sys.argv) > 1 else 1.5
 src = open(paths.PROJECT / 'crank.part.txt').read()
 par = {k: float(v) for k, v in re.findall(r'param (\w+): \w+ = ([-\d.]+)', src)}
 fx, main_d, pin_d, throw, rise = par['feed_x'], par['main_d'], par['pin_d'], par['stroke'] / 2, par['feed_rise']
+hole = lambda name: float(re.search(r'\b%s = cut\(.*\], d: ([\d.]+)\)' % name, src).group(1))    # a drilling's diameter, as the crank has it
 rows = []; tag = []
 def ring(name, a, b, d):
     a = np.array(a, float); b = np.array(b, float); L = np.linalg.norm(b - a); u = (b - a) / L
@@ -15,7 +16,8 @@ def ring(name, a, b, d):
         for k in range(16):
             an = math.radians(22.5 * k); rows.append(a + u * t + (d / 2 + margin) * (math.cos(an) * e1 + math.sin(an) * e2)); tag.append((name, 'ring', t))
 for s, nm in ((-1, 'front rod feed'), (1, 'rear rod feed')):
-    ring(nm, [s * fx, 0, -main_d / 2], [s * 10.2, 0, throw + rise], 5)
+    ring(nm, [s * fx, 0, -main_d / 2], [s * 10.2, 0, throw + rise], hole('feed_r'))
+    ring(nm + ', across the journal', [s * fx, 0, -main_d / 2], [s * fx, 0, main_d / 2], hole('cross_r'))
     h = math.sqrt(pin_d * pin_d / 4 - rise * rise)
     ring(nm + ', cross hole', [s * 10.2, -h, throw + rise], [s * 10.2, h, throw + rise], 4)
 f = paths.scratch('crankoil.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
