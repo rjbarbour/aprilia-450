@@ -4,12 +4,18 @@ part "Lay shaft left sprocket and pump drive gear" {
   color "#7c838b"
   made by machine then heat_treat
   // Fitted on the left end of the lay shaft after the cases are closed: 19-tooth sprocket for the rear cam chain and a 44-tooth gear for the water pump
-  // rough: sprocket tooth form is drawn as gear teeth; the spline or key to the shaft is not drawn
-  sketch hub_plan on yz(78) { h = circle(d: 30) - circle(d: 12) }
+  // rough: sprocket tooth form is drawn as gear teeth
+  // why: it had nothing to turn it or hold it. A splined bore drives it, and a web inside the pump gear is clamped to the shaft's end by an M6 screw. Its hub bears on a spacer against the left ball bearing, which stops the lay shaft moving to the right
+  sketch hub_plan on yz(78) { h = circle(d: 30) }
   hub = extrude(hub_plan, 10)
-  sketch sp_plan on yz(80.6) { s = gear(19, module: 2.0305) - circle(d: 12) }
+  sketch sp_plan on yz(80.6) { s = gear(19, module: 2.0305) }
   sprocket = extrude(sp_plan, 2.8)
-  sketch wp_plan on yz(88) { w = gear(44, module: 1) - circle(d: 12) }
+  sketch wp_plan on yz(88) { w = gear(44, module: 1) }
   pump_drive = extrude(wp_plan, 5)
+  sketch bore_plan on yz(88) { splines = offset(gear(22, module: 0.5), 0.03) }
+  spline_bore = cut(bore_plan, depth: 11)
+  screw_hole = cut(along: [[87, 0, 0], [94, 0, 0]], d: 6.4)
+  screw_recess = cut(along: [[90.5, 0, 0], [94, 0, 0]], d: 14)
+  frame screw_seat = place(origin: [90.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -18,8 +18,8 @@
   "masses": {
     "piston_group": {"value": 283.84, "status": "measured in the model", "note": "Piston 211.5, pin 51.2, rings 20.2, clips 0.94"},
     "rod_parts": {"value": [["rod half", 195.54, 53.488, 288.43], ["cap", 71.96, -16.395, 27.92], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model, titanium rod and cap; shell inertia calculated as a thin ring", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
-    "crank_mass": {"value": 2820.0, "status": "measured in the model"},
-    "crank_unbalance": {"value": 14182, "unit": "g mm", "status": "measured in the model: mass centre 5.029 mm from the axis, on the side away from the crankpin", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
+    "crank_mass": {"value": 2829.0, "status": "measured in the model"},
+    "crank_unbalance": {"value": 14204, "unit": "g mm", "status": "calculated: 14,182 measured in the model at version 1798071962-5505, with 22 added for the key slot cut on the crankpin's side", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
     "crank_inertia": {"value": 2800, "status": "measured in the model, about the crank's axis"},
     "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced"}
   },

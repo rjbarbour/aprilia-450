@@ -1,13 +1,14 @@
 partdown 2
-part "Spring retainer and collets" {
+part "Spring retainer" {
   material "Titanium 6Al-4V" (density: 0.00443 g/mm3)
   color "#9aa0a8"
   bought
-  designation "Valve spring retainer with collets for a 5 mm stem"
+  designation "Valve spring retainer, tapered bore for the collets of a 5 mm stem, recess for a 9 mm shim"
   param seat: length = 47 in 40..55 "Spring seat above the valve face"
   param installed: length = 28 in 24..34 "Installed height"
   // why: a flat seat at the installed height for the spring to bear on, and a boss inside it to hold it central. It was a cone, which the spring would have met below that height
-  sketch half on xz { profile = polygon([[2.52, seat + installed - 3], [6.6, seat + installed - 3], [6.6, seat + installed], [10.8, seat + installed], [10.8, seat + installed + 2.5], [2.52, seat + installed + 2.5]]) }
+  // why: the collets wedge in the tapered bore. The rim above holds the shim over the end of the stem; it stands below the shim's face, so that the tappet or the rocker never touches it
+  sketch half on xz { profile = polygon([[3.5, seat + installed - 3], [6.6, seat + installed - 3], [6.6, seat + installed], [10.8, seat + installed], [10.8, seat + installed + 2.3], [5.8, seat + installed + 2.3], [5.8, seat + installed + 3.6], [4.55, seat + installed + 3.6], [4.55, seat + installed + 2.3], [4.2, seat + installed + 2.3]]) }
   retainer = revolve(half, axis: y)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

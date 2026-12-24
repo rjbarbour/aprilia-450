@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to valve_springs.py. Lift curves, part shapes, densities, spring seat height, lobe widths and the rev ceiling are read from tools/cam/ and model/, not repeated here. Each entry carries its evidence status.",
   "force_margin": {"value": 1.3, "unit": "ratio", "status": "assumed", "note": "Spring force over the force needed at the rev ceiling, held at every point of the lift curve. The same figure as tools/cam/inputs.json, read there for the nose only. 1.3 on force is 14% on speed"},
-  "shim_and_collets": {"value": 0.002, "unit": "kg", "status": "assumed", "note": "Shim on an inlet valve, lash adjuster on an exhaust valve, and what the retainer drawing leaves out of the collets"},
+  "shim_and_collets": {"value": 0.002, "unit": "kg", "status": "assumed", "note": "Shim on an inlet valve, lash adjuster on an exhaust valve, and the collets. They are now drawn: 2.2 g on an inlet valve and 1.9 g on an exhaust valve, measured in the model"},
   "coil_gap": {"value": 1.0, "unit": "mm", "status": "assumed", "note": "Travel left before the coils touch, at full lift"},
   "retainer_gap": {"value": 0.5, "unit": "mm", "status": "assumed", "note": "Radial space between the spring and the inside of the bucket"},
   "guide_and_seal_diameter": {"value": 12.0, "unit": "mm", "status": "assumed", "note": "Outside diameter of the valve guide top and its seal, which the model does not draw. The spring's bore has to clear it by the gap below"},

@@ -20,7 +20,7 @@ part "Head gasket" {
     vents = repeat(circle(d: 3), at: [[-vent_r * cos(15deg), vent_r * sin(15deg)], [-vent_r * cos(15deg), -vent_r * sin(15deg)], [-vent_r * cos(66deg), -vent_r * sin(66deg)]])
   }
   sketch plan on xy {
-    outline = circle(r: 52) + repeat(circle(r: 9.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) + rect(37.3, 69, center: [62.65, -44.5], corner: 4) - rect(13, 63, center: [71.8, -44.5], corner: 2) - circle(d: bore + 1) - repeat(circle(d: 10.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) - circle(d: 5, center: [oil_x, oil_y])
+    outline = circle(r: 52) + repeat(circle(r: 9.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) + rect(37.3, 69, center: [62.65, -44.5], corner: 4) - rect(13, 63, center: [71.8, -44.5], corner: 2) - circle(d: bore + 1) - repeat(circle(d: 10.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) - repeat(circle(d: 14.3), at: [[44, 40.5], [-44, -40.5]]) - circle(d: 5, center: [oil_x, oil_y])
   }
   gasket = extrude(plan, 0.75)
   water = cut(water_plan)

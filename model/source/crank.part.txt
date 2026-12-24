@@ -20,12 +20,12 @@ part "Crankshaft" {
   let web_out = web_in + web_t
 
   // why: one piece on plain bearings, as the original, so the rods are split
+  // why: on the clutch side the timing gear now seats on a shoulder at x = -67, and an M18 x 1.25 left-hand nut, the original's (documented), clamps gear, shim and pinion against it. The gear's face and the right web bear on the two thrust washers, one each side of the right main bearing, which hold the crank endways
   sketch shaft_half on xy {
-    profile = polygon([[-100, 0], [-100, 8], [-90, 8], [-90, 15], [-66, 15], [-66, 17.5], [-60, 17.5], [-60, main_d / 2], [-web_out + 1, main_d / 2], [-web_out + 1, 0]])
+    profile = polygon([[-101, 0], [-101, 9], [-90, 9], [-90, 15], [-67, 15], [-67, 17.5], [-60, 17.5], [-60, main_d / 2], [-web_out + 1, main_d / 2], [-web_out + 1, 0]])
   }
   right_shaft = revolve(shaft_half, axis: x)
   // why: 26 mm under the starter gear, for the needle cage the original uses, then the flywheel's taper on the same line as before, from x = 95 to 120
-  // rough: the keyway for the flywheel is not drawn
   sketch left_half on xy {
     profile = polygon([[web_out - 1, 0], [web_out - 1, main_d / 2], [60, main_d / 2], [60, 15], [78.4, 15], [78.4, 13], [95, 13], [95, 11.9737], [120, 10], [120, 7], [132, 7], [132, 0]], corner: [0, 0, 0, 0, 0, 0.8, 0, 0.8, 0, 0.8, 0, 0])
   }
@@ -71,6 +71,16 @@ part "Crankshaft" {
   cross_l = cut(along: [[feed_x, 0, -main_d / 2 - 1], [feed_x, 0, main_d / 2 + 1]], d: 4)
   pin_oil_r = cut(along: [[-10.2, -pin_d / 2 - 1, throw + feed_rise], [-10.2, pin_d / 2 + 1, throw + feed_rise]], d: 4)
   pin_oil_l = cut(along: [[10.2, -pin_d / 2 - 1, throw + feed_rise], [10.2, pin_d / 2 + 1, throw + feed_rise]], d: 4)
+
+  // why: one parallel key sets the position of the pinion and the timing gear, and a Woodruff key that of the flywheel. The original has a 4 x 6.5 key at its pinion and a 3 x 4.8 key at its flywheel (documented). A 4 x 6.5 Woodruff key is about 16 mm long and does not fit within the 12 mm pinion, so a 4 x 4 key runs through both gears; the flywheel's is drawn 3 x 5, the standard size. The clamped faces and the taper are meant to carry the torque
+  // rough: the stress at the ends of the slots is not calculated
+  sketch pinion_key_plan on xy(16) { slot_a = rect(21.1, 4.02, center: [-79, 0]) }
+  pinion_key_slot = cut(pinion_key_plan, depth: 3.5)
+  sketch rotor_key_plan on xy(1.5) { slot_c = circle(d: 13, center: [106, 13.8]) }
+  rotor_key_slot = cut(rotor_key_plan, depth: 3)
+  frame pinion_key = place(origin: [-79, 0, 12.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame rotor_key = place(origin: [106, 12.3, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame nut_seat = place(origin: [-90, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame pin_front = place(origin: [-10.2, 0, throw], z: [1, 0, 0], x: [0, 1, 0])
