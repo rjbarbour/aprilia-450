@@ -18,7 +18,7 @@ pip install numpy numba cantera
 python3 tools/loadcases/loadcases.py
 ```
 
-It takes about 30 seconds. It stops if an input has no evidence status.
+It stops if an input has no evidence status.
 
 ## Files
 
