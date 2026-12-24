@@ -1,3 +1,4 @@
+CAUTION: this test holds the whole pin bore still. The rocker turns on a loose pin, and issue #248 calculates a factor of 0.67 to 0.69 for that. Do not use the 1.59 below as the rocker's strength.
 Exhaust rocker of version 1798126819-3b4d. The loads, holds and allowances are those of results-1798093259-9dc0/rocker_stress.txt, so the two results can be compared.
 NOTE main.part: separate solids have become one
 1 body, 176 g
