@@ -1,0 +1,14 @@
+Gas pressure 9.2 MPa (assumed). All stresses and movements calculated; the top edge is taken as free.
+                                                          gas down  top edge moves                   most stress, MPa fatigue   mass
+                                                                mm              um      bore wall / ties / outer wall  factor      g
+as drawn: wall 6.5, jacket 3.5, outer wall 4.0                   8        30 to 30                         49 / 0 / 1    1.74    345
+as drawn: wall 6.5, jacket 3.5, outer wall 4.0                  15        39 to 39                         66 / 0 / 1    1.29    345
+   heat alone, bore wall 50 K over the outer wall                         44 to 44                        26 / 0 / 58
+
+Coolant in one barrel. 40% of the cylinder's heat goes to the barrel (assumed)
+70 mph                   as drawn: wall 6.5, jacket 3.5, outer wall 4.0           14.8 l/min, 1.07 m/s, wall  45 K over the coolant, 0.43 kPa lost
+limiter, full throttle   as drawn: wall 6.5, jacket 3.5, outer wall 4.0           19.0 l/min, 1.37 m/s, wall  72 K over the coolant, 0.66 kPa lost
+
+The gasket is open from 6.5 to 10.0 mm outside the bore; the jacket runs from 6.5 to 10.0
+70 mph     through the two metering slots (151 mm2): 1.6 m/s, 2.0 kPa; into the barrel by its 11 mm inlet: 5.1 kPa (loss factors 1.5, recalled)
+9,000 rpm  through the two metering slots (151 mm2): 2.1 m/s, 3.4 kPa; into the barrel by its 11 mm inlet: 8.5 kPa (loss factors 1.5, recalled)

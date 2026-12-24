@@ -1,0 +1,92 @@
+before: 358 bodies, 38.929 kg, 543 gaps, 0 overlaps
+after:  404 bodies, 39.685 kg, 543 gaps, 0 overlaps
+source files that differ: case_left.part.txt, case_right.part.txt, cooling.asm.txt, cover_screw.part.txt, covers_guards.asm.txt, front_cylinder.asm.txt, gearbox.asm.txt, head.part.txt, left_cover.part.txt, main.asm.txt, output_collar.part.txt, output_shaft.part.txt, output_sprocket.part.txt, rear_cylinder.asm.txt, right_cover.part.txt, roller_bearing.part.txt, starter.part.txt, starter_o_ring.part.txt, starting_charging.asm.txt, valve_cover.part.txt, water_pump.part.txt, water_pump_shaft.part.txt
+only after: body front.cover_screw_1
+only after: body front.cover_screw_2
+only after: body front.cover_screw_3
+only after: body front.cover_screw_4
+only after: body front.cover_screw_5
+only after: body front.cover_screw_6
+only after: body rear.cover_screw_1
+only after: body rear.cover_screw_2
+only after: body rear.cover_screw_3
+only after: body rear.cover_screw_4
+only after: body rear.cover_screw_5
+only after: body rear.cover_screw_6
+only after: body gearbox.output_collar
+only after: body cooling.pump_screw_1
+only after: body cooling.pump_screw_2
+only after: body cooling.pump_screw_3
+only after: body starting.starter_o_ring
+only after: body starting.starter_screw_a
+only after: body starting.starter_screw_b
+only after: body covers.right_screw_1
+only after: body covers.right_screw_2
+only after: body covers.right_screw_3
+only after: body covers.right_screw_4
+only after: body covers.right_screw_5
+only after: body covers.right_screw_6
+only after: body covers.right_screw_7
+only after: body covers.right_screw_8
+only after: body covers.right_screw_9
+only after: body covers.right_screw_10
+only after: body covers.right_screw_11
+only after: body covers.right_screw_12
+only after: body covers.right_dowel_1
+only after: body covers.right_dowel_2
+only after: body covers.left_screw_1
+only after: body covers.left_screw_2
+only after: body covers.left_screw_3
+only after: body covers.left_screw_4
+only after: body covers.left_screw_5
+only after: body covers.left_screw_6
+only after: body covers.left_screw_7
+only after: body covers.left_screw_8
+only after: body covers.left_screw_9
+only after: body covers.left_screw_10
+only after: body covers.left_screw_11
+only after: body covers.left_dowel_1
+only after: body covers.left_dowel_2
+case_left: volume 1.64102e+06 before, 1.65586e+06 mm3 after
+case_left: mass 4398 before, 4438 g after
+case_right: extents differ by up to 2.30 mm
+case_right: volume 1.69111e+06 before, 1.71466e+06 mm3 after
+case_right: mass 4532 before, 4595 g after
+front.head: volume 830401 before, 840695 mm3 after
+front.head: mass 2225 before, 2253 g after
+front.cover: extents differ by up to 13.00 mm
+front.cover: volume 71998 before, 78447 mm3 after
+front.cover: mass 130.3 before, 142 g after
+rear.head: volume 830401 before, 840695 mm3 after
+rear.head: mass 2225 before, 2253 g after
+rear.cover: extents differ by up to 13.00 mm
+rear.cover: volume 71998 before, 78447 mm3 after
+rear.cover: mass 130.3 before, 142 g after
+gearbox.output_shaft: extents differ by up to 3.00 mm
+gearbox.output_shaft: volume 75553 before, 80265 mm3 after
+gearbox.output_shaft: mass 593.1 before, 630.1 g after
+gearbox.output_sprocket: extents differ by up to 5.40 mm
+gearbox.out_bearing_right: extents differ by up to 3.52 mm
+gearbox.out_bearing_right: volume 12349 before, 21104 mm3 after
+gearbox.out_bearing_right: mass 96.3 before, 164.6 g after
+gearbox.out_seal: extents differ by up to 3.00 mm
+gearbox.out_seal: volume 5360 before, 2262 mm3 after
+gearbox.out_seal: mass 13.4 before, 5.7 g after
+cooling.water_pump: extents differ by up to 10.83 mm
+cooling.water_pump: volume 67639 before, 67431 mm3 after
+cooling.water_pump: mass 182.6 before, 182.1 g after
+cooling.water_pump_shaft: extents differ by up to 14.00 mm
+cooling.water_pump_shaft: volume 2560 before, 3660 mm3 after
+cooling.water_pump_shaft: mass 20.2 before, 28.9 g after
+starting.idler_pin_b: extents differ by up to 1.00 mm
+starting.idler_pin_b: volume 3047 before, 2984 mm3 after
+starting.idler_pin_b: mass 23.9 before, 23.4 g after
+starting.starter: extents differ by up to 10.51 mm
+starting.starter: volume 209828 before, 214845 mm3 after
+starting.starter: mass 881.3 before, 902.3 g after
+covers.right_cover: extents differ by up to 12.17 mm
+covers.right_cover: volume 314046 before, 327054 mm3 after
+covers.right_cover: mass 568.4 before, 592 g after
+covers.left_cover: extents differ by up to 2.47 mm
+covers.left_cover: volume 257135 before, 259280 mm3 after
+covers.left_cover: mass 465.4 before, 469.3 g after

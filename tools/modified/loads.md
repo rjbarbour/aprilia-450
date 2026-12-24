@@ -16,13 +16,13 @@ The torque between the alternator rotor and the crank, with the twisting vibrati
 
 | Engine | Limiter, rpm | Peak torque at 2% damping, N m at rpm | Range over the damping and shaft stiffness, N m | What friction can hold, N m | Middle factor | Range of factor |
 |---|---|---|---|---|---|---|
-| Original | 11,500 | 253 at 9,550 | 186 to 611 | 158 to 237 | 0.78 | 0.26 to 1.28 |
+| Original | 11,500 | 254 at 9,550 | 186 to 611 | 158 to 237 | 0.78 | 0.26 to 1.28 |
 | Modified, no weight | 10,000 | 237 at 9,550 | 163 to 571 | 158 to 237 | 0.83 | 0.28 to 1.46 |
 | Modified, 250 g weight | 10,000 | 297 at 8,800 | 222 to 701 | 158 to 237 | 0.67 | 0.23 to 1.07 |
 
 Target factor 1.5 (assumed). The damping runs from 1% to 4% of critical and the shaft from 0.5 to 1.3 times the stand-in's stiffness, both assumed.
 
-Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +23% to +59%. Against the original, the modified engine carries -24% to -6% without the weight and +15% to +21% with it.
+Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +23% to +59%. Against the original, the modified engine carries -23% to -6% without the weight and +15% to +22% with it.
 
 The levels are probably too high. They put the original's own joint past what friction can hold, although the fault Aprilia records there is a nut that was not tight enough (documented, technical note 007-2006). Measuring the taper and the rotor would settle the level.
 
