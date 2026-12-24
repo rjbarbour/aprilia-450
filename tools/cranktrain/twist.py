@@ -12,6 +12,7 @@ Needs NumPy. Every result is calculated; nothing has been built or measured.
 import json
 import math
 import re
+import sys
 from functools import lru_cache
 
 import numpy as np
@@ -30,6 +31,7 @@ STRONG = bl.value(SPEC["pressures"]["strong_cycle"], "strong_cycle")
 BURN = SPEC["pressures"]
 MIDDLE, CENTRE = bl.value(BURN["burn_family"], "burn_family")[1], bl.value(BURN["burn_centre"], "burn_centre")
 LEVELS = sorted({k.split("|")[3] for k in PRESSURES.files if k.startswith("custom|") and k.split("|")[2] == "1.0"})
+HELD = "held"          # names the pressures with the torque held to the cap
 LIMIT = float(re.search(r"param rev_limit: ratio = (\d+)", CRANK).group(1))
 WEB_OUT = T["web_in"] + T["web_t"]
 
@@ -91,16 +93,39 @@ def modes(J, K):
     return np.sqrt(np.abs(lam)), V * s[:, None]
 
 
+def harmonics(p, rpm):
+    """Harmonics of each rod's torque about the crank for one cycle of cylinder pressure."""
+    return np.fft.rfft([bl.cross(TRAIN.r * TRAIN.pin, rod) for rod in TRAIN.loads(p, rpm)["rod"]], axis=1)
+
+
+@lru_cache(None)
+def held(rpm):
+    """As torque(), for the strongest cycles with the engine's torque held to the cap in tools/loadcases."""
+    r, _ = cases().capped(cases().custom, rpm)
+    return harmonics(cases().strongest(cases().history(r), STRONG), rpm)
+
+
+@lru_cache(None)
+def cases():
+    """tools/loadcases, with the custom engine at the raised inlet pressure."""
+    sys.path.insert(0, str(bl.ROOT / "tools/loadcases"))
+    import loadcases as lc
+    lc.custom = lc.engine_builds()[0]["Custom"]
+    return lc
+
+
 @lru_cache(None)
 def torque(level, rpm):
     """Harmonics of each rod's torque about the crank, pressures taken between the speeds in tools/cylinder."""
+    if level == HELD:
+        return held(rpm)
     name = lambda r: f"custom|{r}|1.0|{level}|{MIDDLE}|{CENTRE}"
     speeds = sorted(int(k.split("|")[1]) for k in PRESSURES.files if k.startswith("custom|") and k == name(k.split("|")[1]))
     high = next((s for s in speeds if s >= rpm), speeds[-1])
     low = max(s for s in speeds if s <= rpm)
     f = 0 if high == low else (rpm - low) / (high - low)
     p = (1 - f) * PRESSURES[name(low)][:bl.N].astype(float) + f * PRESSURES[name(high)][:bl.N]
-    return np.fft.rfft([bl.cross(TRAIN.r * TRAIN.pin, rod) for rod in TRAIN.loads(p, rpm)["rod"]], axis=1)
+    return harmonics(p, rpm)
 
 
 def response(J, K, level, rpm, damping):
@@ -124,9 +149,9 @@ def response(J, K, level, rpm, damping):
     return peak(J[0] * speed_up[0]), peak(through_gears)
 
 
-def sweep(level, damping, **change):
+def sweep(level, damping, speeds=None, **change):
     J, K, _ = model(**change)
-    rows = np.array([(r, *response(J, K, level, r, damping)) for r in range(2000, int(LIMIT) + 1, 50)])
+    rows = np.array([(r, *response(J, K, level, r, damping)) for r in speeds or range(2000, int(LIMIT) + 1, 50)])
     a, b = rows[rows[:, 1].argmax()], rows[rows[:, 2].argmax()]
     return dict(hz=modes(J, K)[0][1:3] / 2 / math.pi, rotor=a[1], rotor_rpm=a[0], gear=b[2], gear_rpm=b[0])
 
@@ -184,15 +209,28 @@ def main():
 
     (x1, big), (x2, small) = TAPER
     angle, mean = math.atan((big - small) / (x2 - x1)), (big + small) / 2e3
-    passes = []
-    for factor, mu in zip(sorted(FLY["nut_factor"], reverse=True), sorted(FLY["taper_friction"])):
-        clamp = FLY["nut_torque"] / (factor * FLY["nut_thread"] / 1e3)
-        passes.append(mu * clamp * mean / (math.sin(angle) + mu * math.cos(angle)))
+
+    def grip(nut):
+        """Torque that the taper passes by friction, N m, lowest and highest, for a torque on the nut."""
+        return [mu * nut / (factor * FLY["nut_thread"] / 1e3) * mean / (math.sin(angle) + mu * math.cos(angle))
+                for factor, mu in zip(sorted(FLY["nut_factor"], reverse=True), sorted(FLY["taper_friction"]))]
+    passes = grip(FLY["nut_torque"])
     ref = worst[LEVELS[-1], middle]["rotor"]
     tau = 16 * ref * 1e3 / (math.pi * (2 * big) ** 3) * T["stress_factor"]
     out.extend(["## What the joint and the shaft can carry", "",
-                f"1. The rotor's taper can pass about {passes[0]:.0f} to {passes[1]:.0f} N m by friction. That uses the drawn taper, the original's {FLY['nut_torque']} N m on the nut (documented) and an assumed range of friction. The key is not counted, and the model does not draw one.",
+                f"1. The rotor's taper can pass about {passes[0]:.0f} to {passes[1]:.0f} N m by friction. That uses the drawn taper, the original's {FLY['nut_torque']} N m on the nut (documented) and an assumed range of friction. The key is not counted, because it only sets the rotor's position.",
                 f"2. The shear stress at the taper's large end is {tau:.0f} MPa at {ref:.0f} N m, with an assumed stress factor of {T['stress_factor']:g} for the keyway and the edge of the rotor's grip. The fatigue factor is {T['shear_fatigue'] / tau:.1f} on an assumed shear fatigue strength of {T['shear_fatigue']} MPa. The target is 1.5 (assumed).", ""])
+
+    lighter, tighter = T["rotor_lighter"], T["nut_tighter"]
+    top = [r for r in range(7500, int(LIMIT) + 1, 100)]
+    joint = {n: [sweep(HELD, z, top, rotor=-cut) for z in (low, middle)] for n, cut in (("As drawn", 0), *((f"Rotor {c} kg mm² lighter", c) for c in lighter))}
+    more = grip(tighter)
+    out.extend(["## The rotor's joint on the strongest cycles", "",
+                f"The engine's torque is held to {cases().CAP:g} N m, as in `tools/loadcases`, and the pressures are those of the strongest single cycles, {STRONG - 1:.0%} above the mean cycle. Speeds from {top[0]:,} to {top[-1]:,} rpm, where the resonance is.", ""])
+    table(["Rotor", "Lowest frequency, Hz", f"Rotor to crank with {low:.0%} damping, N m", f"With {middle:.0%} damping, N m"],
+          [[n, f"{a['hz'][0]:,.0f}", f"{a['rotor']:.0f} at {a['rotor_rpm']:,.0f} rpm", f"{b['rotor']:.0f} at {b['rotor_rpm']:,.0f} rpm"] for n, (a, b) in joint.items()])
+    out.extend([f"With {FLY['nut_torque']} N m on the nut the taper passes {passes[0]:.0f} to {passes[1]:.0f} N m by friction, and with {tighter} N m it would pass {more[0]:.0f} to {more[1]:.0f} N m. "
+                f"The joint should not slip when the lowest of these is above the torque in the table.", ""])
 
     half = 0.5 * TRAIN.inertia * 1e6
     ring = FLY["ring_masses"][0] * FLY["ring_radius"] ** 2 / 1e3
