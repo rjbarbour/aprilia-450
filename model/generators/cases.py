@@ -26,8 +26,10 @@ VX, VX2 = -33, -25.5  # the passage's foot and its top, which leans toward the j
 VF = -17             # the face that the valve sits on, looking at the joint
 VA, VB = (8, 57), (-7.6, 105.9)          # the passage's foot in the chamber, and the valve port
 VL = math.hypot(VB[0] - VA[0], VB[1] - VA[1]); VT = math.degrees(math.atan2(VB[1] - VA[1], VB[0] - VA[0]))
-VW = (0.5488, 0.8360); VS = 13.5          # along the hollow's rear wall, and the valve's two screws either side of the port
+VW = (0.5488, 0.8360); VS = 13.5; VP = 12          # along the hollow's rear wall, the valve's two screws either side of the port, and the port's diameter
+VD, VDD = (-8.35, -3.54), 2          # the oil drain beside the port, measured on the valve's plate from the port's middle, and its diameter
 def on_valve(t): return '%.2f, %.2f' % (VB[0] + t * VW[0], VB[1] + t * VW[1])
+DRAIN = '%.2f, %.2f' % (VB[0] + VD[0] * VW[0] - VD[1] * VW[1], VB[1] + VD[0] * VW[1] + VD[1] * VW[0])
 PASSAGE = ' - rect(%.1f, 17, center: [%.2f, %.2f], turn: %.2f deg)' % (VL + 24, (VA[0] + VB[0]) / 2, (VA[1] + VB[1]) / 2, VT)
 RN = (-0.7660, 0.6428); RY, RZ, RX = -37.5, 135.6, -22    # on the front slope of the roof, below the ridge: it points forward and up, under the upper mount
 def on_roof(h): return '%s, %.2f, %.2f' % (RX, RY + h * RN[0], RZ + h * RN[1])
@@ -474,8 +476,8 @@ part "Crankcase, right half" {
   main_bore = cut(along: [[-30, 0, 0], [-66, 0, 0]], d: 41)
   lay_bore = cut(along: [[1, lay_y, lay_z], [-66, lay_y, lay_z]], d: 13)
   breather_passage = cut(along: [['''+'%s, %s, %s' % (VX, *VA)+'''], ['''+'%s, %s, %s' % (VX2, *VB)+''']], d: 12)
-  breather_port = cut(along: [['''+'%s, %s, %s' % (VF + 1, *VB)+'''], ['''+'%s, %s, %s' % (VX2 - 1, *VB)+''']], d: 12)
-  breather_drain = cut(along: [['''+str(VF + 1)+''', -9.22, 96.98], ['''+str(VX2 - 2)+''', -9.22, 96.98]], d: 2)
+  breather_port = cut(along: [['''+'%s, %s, %s' % (VF + 1, *VB)+'''], ['''+'%s, %s, %s' % (VX2 - 1, *VB)+''']], d: '''+str(VP)+''')
+  breather_drain = cut(along: [['''+str(VF + 1)+', '+DRAIN+'''], ['''+str(VX2 - 2)+', '+DRAIN+''']], d: '''+str(VDD)+''')
   sketch reed_room_plan on yz(1) { room = slot(from: ['''+on_valve(-VS)+'''], to: ['''+on_valve(VS)+'''], width: 16) }
   reed_room = cut(reed_room_plan, depth: '''+str(1 - VF)+''')
   frame reed_seat = place(origin: ['''+'%s, %s, %s' % (VF, *VB)+'''], z: [1, 0, 0], x: [0, '''+'%s, %s' % VW+'''])
@@ -547,5 +549,5 @@ part "Crankcase, right half" {
 open(P+'case_right.part.txt','w').write(right)
 import json
 json.dump(SCREWS, open('/home/claude/gen/screws.json', 'w'))
-json.dump({'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open('/home/claude/gen/oil.json', 'w'))
+json.dump({'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open('/home/claude/gen/oil.json', 'w'))
 print('ok')

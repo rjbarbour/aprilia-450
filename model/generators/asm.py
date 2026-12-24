@@ -212,7 +212,7 @@ o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', '
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
 o.a('  // The crank chamber breathes through its own valve into the hollow between the cylinders, and out of the roof of that hollow')
 o.use('crank_breather_union', 'oil_spigot', reach=16); o.fix('crank_breather_union_in', 'crank_breather_seat', 'crank_breather_union.base')
-o.use('reed_valve', 'reed_valve', screw_at=OIL['reed_screw']); o.fix('reed_valve_on', 'reed_seat', 'reed_valve.base')
+o.use('reed_valve', 'reed_valve', port=OIL['reed_port'], screw_at=OIL['reed_screw'], drain_x=OIL['reed_drain'][0], drain_y=OIL['reed_drain'][1], drain=OIL['reed_drain'][2]); o.fix('reed_valve_on', 'reed_seat', 'reed_valve.base')
 o.use('reed_screw_a', 'reed_screw'); o.fix('reed_screw_a_in', 'reed_valve.screw_a', 'reed_screw_a.seat')
 o.use('reed_screw_b', 'reed_screw'); o.fix('reed_screw_b_in', 'reed_valve.screw_b', 'reed_screw_b.seat')
 
