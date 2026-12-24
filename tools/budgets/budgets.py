@@ -223,8 +223,11 @@ def demand(pressure, viscosity, half, rpm, hot=True, main_clearance=None):
     c = clearance("main", hot, main_clearance)
     mains = 2 * (bearing_flow(d, lands, c, pressure, viscosity, e, half) + pumped(d, width - groove, c, rpm / 60))
     spin = rho * w ** 2 / 2 / 1000 * 1e-6       # kPa for each mm2 of radius squared
-    at_pin = pressure + spin * ((get("oil", "stroke") / 2) ** 2 - (d / 2) ** 2)
+    journal = d / 2
     d, width = get("oil", "crankpin"), get("oil", "rod_width")
+    out, rise = get("oil", "stroke") / 2, get("oil", "feed_rise")
+    outlet = (out + rise) ** 2 + (d / 2) ** 2 - rise ** 2      # square of the distance from the crank's axis to where the cross drilling leaves the pin
+    at_pin = pressure + spin * (outlet - journal ** 2)
     c = clearance("rod", hot)
     rods = 2 * (bearing_flow(d, [width / 2] * 2, c, at_pin, viscosity, e, True) + pumped(d, width, c, rpm / 60))
     d, width, c = get("oil", "cam_journal"), get("oil", "cam_width"), clearance("cam", hot)

@@ -14,11 +14,11 @@ references:
   path: tools/budgets/results.md
   type: file
 result: against
-reviewed: IVHOiX-L5a0MOXZgv_kjyMPcb6Txv3UiEkrDKXRqgGM=
+reviewed: AEd4vnXo85KHQLYnExhGKehabAtxmdKCGB0-_9Jjcf0=
 source: |
   tools/budgets/results.md
   https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8014647378
 status: calculated
 text: |
-  The bearings and jets are calculated to need about 9.6 l/min at 70 mph, and a pump of 1.8 cm³ a turn would cover that and the heat. As drawn no oil reaches either head, the tank feed drilling is too small for cold oil, and the main bearing clearance nearly doubles when warm. Pressures, jet sizes and oil thickness are assumed.
+  The bearings and jets are calculated to need about 9.7 l/min at 70 mph, and a pump of 1.8 cm³ a turn would cover that and the heat. As drawn no oil reaches either head, the tank feed drilling is too small for cold oil, and the main bearing clearance nearly doubles when warm. Pressures, jet sizes and oil thickness are assumed.
 version: ''
