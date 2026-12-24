@@ -55,27 +55,35 @@ class Solid:
         self.gradient = np.linalg.inv(corners)[:, 1:, :]
         self.volume = np.abs(np.linalg.det(corners)) / 6
         self.dof = (3 * self.tets[:, :, None] + np.arange(3)).reshape(len(self.tets), 30)
-        stiff = 0
-        for corner in range(4):
-            at = [0.13819660] * 4
-            at[corner] = 0.58541020
-            strain = self._strain(at)
-            stiff = stiff + np.einsum("eki,kl,elj,e->eij", strain, self.elastic, strain, self.volume / 4, optimize=True)
-        self.stiffness = sparse.csr_matrix((stiff.ravel(), (np.repeat(self.dof, 30, 1).ravel(), np.tile(self.dof, (1, 30)).ravel())), shape=(3 * self.count,) * 2)
+        self.stiffness = None                                # worked out by the first call of solve, because it needs most of the memory
         self._faces()
         self.solver = None
         self.held = np.zeros(3 * self.count, bool)
         if half == "x":
             self.held[3 * np.where(np.abs(self.points[:, 0]) < 1e-6)[0]] = True
 
-    def _strain(self, at):
+    def _assemble(self, together=20000):
+        """The stiffness matrix, from groups of elements so that the working memory stays small."""
+        total = sparse.csr_matrix((3 * self.count,) * 2)
+        for start in range(0, len(self.tets), together):
+            some = slice(start, start + together)
+            stiff, dof = 0, self.dof[some].astype(np.int32)
+            for corner in range(4):
+                at = [0.13819660] * 4
+                at[corner] = 0.58541020
+                strain = self._strain(at, some)
+                stiff = stiff + np.einsum("eki,kl,elj,e->eij", strain, self.elastic, strain, self.volume[some] / 4, optimize=True)
+            total = total + sparse.csr_matrix((stiff.ravel(), (np.repeat(dof, 30, 1).ravel(), np.tile(dof, (1, 30)).ravel())), shape=total.shape)
+        return total
+
+    def _strain(self, at, some=slice(None)):
         shape = np.zeros((10, 4))
         for i in range(4):
             shape[i, i] = 4 * at[i] - 1
         for k, (i, j) in enumerate(EDGES):
             shape[4 + k, i], shape[4 + k, j] = 4 * at[j], 4 * at[i]
-        g = np.einsum("eij,nj->eni", self.gradient, shape)
-        strain = np.zeros((len(self.tets), 6, 30))
+        g = np.einsum("eij,nj->eni", self.gradient[some], shape)
+        strain = np.zeros((len(g), 6, 30))
         for axis in range(3):
             strain[:, axis, axis::3] = g[:, :, axis]
         for row, (a, b) in zip((3, 4, 5), ((0, 1), (1, 2), (0, 2))):
@@ -125,6 +133,8 @@ class Solid:
     def solve(self, force):
         """Hold every node before the first call. Returns (movement of each node, stress tensor at each node, reaction on the held nodes). Mid-side nodes have no stress."""
         free = ~self.held
+        if self.stiffness is None:
+            self.stiffness = self._assemble()
         if self.solver is None:                              # the upper half is enough for a symmetric matrix, and takes half the memory
             matrix = sparse.triu(self.stiffness[free][:, free], format="csr")
             matrix.sort_indices()
