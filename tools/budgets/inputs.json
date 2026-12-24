@@ -1,19 +1,15 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798087568-0cc2", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
+    "model_version": {"value": "1798090887-3062", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
-      ["Cover and clutch spring screws, about 32", 180, 240, 360],
       ["Gaskets, O-rings and lip seals", 60, 100, 160],
-      ["Valve guides, less the metal they replace; the seats are now drawn", 20, 40, 70],
-      ["Clutch release mechanism, springs and hub nut", 200, 300, 450],
+      ["Clutch cable's adjuster and the release arm's return spring; the rest of the release is now drawn", 10, 20, 40],
       ["Primary gear in steel; it is drawn in aluminium with the basket", 200, 300, 450],
       ["Selector forks, shafts and detent, less the drum's surplus: it is drawn solid", -250, -100, 100],
-      ["Crank nut on the right, keys, cam sprocket screws", 60, 90, 140],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
-      ["Water pump impeller and seals", 40, 60, 90],
       ["Sensors, switches and leads", 80, 130, 200],
       ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
     ]},

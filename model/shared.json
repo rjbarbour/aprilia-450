@@ -122,7 +122,13 @@
     "collet_narrow": {"value": 3.52, "status": "assumed", "about": "Valve collets, outer radius at the bottom of the taper"},
     "cam_screw_d": {"value": 10, "status": "assumed", "about": "Screw that holds each cam sprocket, thread diameter"},
     "lay_screw_d": {"value": 6, "status": "assumed", "about": "Screw that holds the lay shaft's left sprocket, thread diameter"},
-    "rotor_key_h": {"value": 5, "status": "assumed", "about": "Woodruff key at the alternator rotor, height"}
+    "rotor_key_h": {"value": 5, "status": "assumed", "about": "Woodruff key at the alternator rotor, height"},
+    "cooler_deep": {"value": 50, "status": "documented", "about": "Oil cooler, thickness of the core (seller's page, linked in model/README.md)"},
+    "cooler_ear_x": {"value": 94, "status": "assumed", "about": "Oil cooler, mounting holes from its middle, across"},
+    "cooler_ear_z": {"value": 45, "status": "assumed", "about": "Oil cooler, mounting holes from its middle, up and down"},
+    "cooler_hole": {"value": 6.6, "status": "assumed", "about": "Oil cooler, clearance holes for its M6 mounts and screws"},
+    "cooler_guard_gap": {"value": 9, "status": "assumed", "about": "Oil cooler, room between the core and the stone guard"},
+    "cooler_hose": {"value": 11, "status": "assumed", "about": "Oil cooler, bore of its two hoses and size of the tails they fit"}
   },
   "copies": [
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
@@ -414,6 +420,18 @@
     {"in": ["low_head_screw.part.txt"], "text": "param d: length = {lay_screw_d} in"},
     {"in": ["lay_shaft.part.txt"], "text": "left_tap = hole(left_end, at: [0, 0], thread: \"M{lay_screw_d}\""},
     {"in": ["lay_sprocket_left.part.txt"], "text": "screw_hole = cut(along: [[87, 0, 0], [94, 0, 0]], d: {lay_screw_d + 0.4})"},
-    {"in": ["valve.part.txt"], "text": "[3.6, 11], [{stem_d / 2}, 20]]), line([{stem_d / 2}, length - 3.5]), line([2.1, length - 3]), line([2.1, length - 2]), line([{stem_d / 2}, length - 1.5]), line([{stem_d / 2}, length])"}
+    {"in": ["valve.part.txt"], "text": "[3.6, 11], [{stem_d / 2}, 20]]), line([{stem_d / 2}, length - 3.5]), line([2.1, length - 3]), line([2.1, length - 2]), line([{stem_d / 2}, length - 1.5]), line([{stem_d / 2}, length])"},
+    {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt", "cooler_shield.part.txt"], "text": "param deep: length = {cooler_deep} in"},
+    {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt"], "text": "param ear_x: length = {cooler_ear_x} in"},
+    {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt"], "text": "param ear_z: length = {cooler_ear_z} in"},
+    {"in": ["oil_cooler.part.txt"], "times": 2, "text": ", 40, ear_z]], d: {cooler_hole})"},
+    {"in": ["oil_cooler.part.txt"], "times": 2, "text": ", 40, -ear_z]], d: {cooler_hole})"},
+    {"in": ["cooler_guard.part.txt"], "times": 2, "text": "foot + 5, ear_z]], d: {cooler_hole})"},
+    {"in": ["cooler_guard.part.txt"], "times": 2, "text": "foot + 5, -ear_z]], d: {cooler_hole})"},
+    {"in": ["cooler.py"], "times": 2, "text": "repeat(circle(d: {cooler_hole}), at:"},
+    {"in": ["cooler_guard.part.txt", "cooler_shield.part.txt"], "text": "let front = -deep / 2 - {cooler_guard_gap}"},
+    {"in": ["cooler_elbow.part.txt"], "text": "[reach, 0, z0]], d: {cooler_hose})"},
+    {"in": ["oil_elbow_45.part.txt"], "text": "rise + reach * k]], d: {cooler_hose})"},
+    {"in": ["cooler.py"], "text": "d: {cooler_hose + 6}, bend: %g, wall: 3)"}
   ]
 }
