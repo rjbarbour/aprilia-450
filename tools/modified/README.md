@@ -2,6 +2,8 @@
 
 `modified.py` works out the figures behind the draft specification of the modified original engine: rev limit, piston, valve springs, final drive, flywheel and oil (issues #73 to #77, decision D-15 in [`docs/decisions.md`](../../docs/decisions.md)).
 
+`loads.py` sets three loads on that engine against their limits: the torque through the crank taper with a flywheel weight, the load on the gearbox output bearing with 15/44 sprockets, and the oil temperature with no cooler (issue #178). Its proposals are in decision D-30.
+
 Every result is calculated from inputs that are mostly assumed. The original's piston, rod, crank, rotor, springs and crank taper have not been measured. Nothing has been built or tested.
 
 ## Run
@@ -9,9 +11,10 @@ Every result is calculated from inputs that are mostly assumed. The original's p
 ```
 pip install numpy
 python3 tools/modified/modified.py
+python3 tools/modified/loads.py
 ```
 
-`--pressures` first runs `tools/cylinder` again, and then needs what that tool needs.
+`--pressures` first runs `tools/cylinder` again, and then needs what that tool needs. `loads.py` always needs it.
 
 ## Files
 
@@ -19,11 +22,12 @@ python3 tools/modified/modified.py
 |---|---|
 | `inputs.json` | Choices, documented figures and assumptions, each with its evidence status |
 | `results.md` | Written by the script |
+| `loads-inputs.json`, `loads.md` | The limits and assumptions of `loads.py`, and its results |
 | `pressures.npz`, `performance.csv` | Written by `--pressures` |
 
 ## What it leaves out
 
-Knock, valve bounce and spring surge, oil film thickness, oil temperature, blow-by, torsional vibration, and clutch and chain loads. The clutch basket turns with the crank and is left out of the inertia, as in `tools/cranktrain`. The oil interval sums scale Aprilia's own figures by volume. They are not a wear or oil-ageing model.
+Knock, valve bounce and spring surge, oil film thickness (in `tools/rodfilm`), blow-by and clutch loads. `modified.py` also leaves out oil temperature, chain load and the twisting vibration of the crank, which `loads.py` covers. The clutch basket turns with the crank and is left out of the inertia, as in `tools/cranktrain`. The oil interval sums scale Aprilia's own figures by volume. They are not a wear or oil-ageing model.
 
 ## What would improve it
 
