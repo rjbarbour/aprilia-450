@@ -13,12 +13,12 @@ before
   1.3 mm                  1.1      2.5      1.0       1.6
 this version
   2.0 mm                  1.4      3.1      1.7       2.4
-  1.6 mm                  1.4      2.9      1.6       2.1
-  1.3 mm                  1.3      2.8      1.5       2.0
+  1.6 mm                  1.4      3.0      1.6       2.1
+  1.3 mm                  1.3      2.7      1.5       2.0
 
 The right lug's figures fall as the mesh gets finer and have not settled. A second 1.3 mm mesh of the same shape gave 1.4 and 1.8 kN.
 Use 1.4 to 1.7 and 1.8 to 2.4 kN. Its lowest place vertically is on the wedge at (-70, -37, 136), beside the front barrel.
-The left lug's lowest place vertically is the outer corner of its foot, at (79, -30, 144).
+The left lug's lowest place vertically is the outer corner of its foot, at (79, -28, 144), or the end of the wedge at (65, -10, 118).
 Across the engine the left lug carries 0.6 to 0.7 kN and the right lug 0.4 to 0.5 kN. Both figures are about the same as before.
 
 Load to carry, from tools/resonance: 2.4 to 2.5 kN, nearly all of it vertical, on a frame of 200 to 300 kN/mm at each lug; 4.1 kN at

@@ -1,5 +1,5 @@
 Temperature and fatigue of one cylinder head by finite elements. Calculated 2026-12-24. Nothing here has been tested.
-Head: this version, with the coolant space over the exhaust ports reshaped. Before: version 1798093518-bb37 and earlier.
+Head: this version, with the coolant space over the exhaust ports reshaped and a 5 mm radius round the edge of the chamber roof. Before: version 1798093518-bb37 and earlier.
 
 How it was worked out
 - Mesh: quadratic tetrahedra, 0.24 million nodes, 1.5 mm at the finest. This is coarse, so the peaks at corners depend on the mesh.
@@ -16,7 +16,7 @@ How it was worked out
 - The valves, seats and guides are not in the calculation.
 
 Temperature                                  9,000 rpm, full throttle     steady 70 mph
-between the exhaust valves, highest           256 C                        200 C
+between the exhaust valves, highest           258 C                        201 C
 combustion chamber, mean                      188 C                        158 C
 coolant wall, highest                         157 C                        150 C
 heat from the chamber                         2.15 kW                      1.21 kW   per head
@@ -24,10 +24,11 @@ heat from the exhaust port                    1.46 kW                      0.60 
 
 Lowest fatigue factor, counting only places whose cycle reaches tension. A crack should not open where the metal stays in compression.
 clamp on the bead   all metal at 100 C                   9,000 rpm, full throttle
- 60%                1.08 at the ends of the chamber      1.23 at the chamber's edge beside the inlet seats, (-30, -21, 0)
-                    roof, (25, -1, 7)                    1.23 in the coolant space over the exhaust ports, (2, 33, 41); 0.98 before
- 40%                1.11 at the same place               1.25 in the coolant space
-100%                0.81 on the exhaust port's floor,    0.96 on the gasket face, (25, 23, 0)
+ 60%                1.31 at the ends of the chamber      1.23 at the chamber's edge beside the inlet seats, (-30, -21, 0)
+                    roof, (25, 1, 7); 1.08 before        1.24 in the coolant space over the exhaust ports, (2, 33, 41); 0.98 before
+                    the radius, 1.13 with 3 mm
+ 40%                1.35 at the same place               1.26 in the coolant space
+100%                0.81 on the exhaust port's floor,    0.99 on the gasket face, (25, 23, 0), and on the exhaust port's floor
                     (6, 45, 4)
 Positions are in the head's own axes, in mm: z is height above the gasket face, and the exhaust is towards +y.
 

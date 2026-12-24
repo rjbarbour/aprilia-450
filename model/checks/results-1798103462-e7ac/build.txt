@@ -1,5 +1,5 @@
-Build of model version 1798100390-4726 (model/README.md).
-448 bodies, 40.248 kg. No overlaps at the drawn pose, nor at ten crank angles over two turns: 0, 72, 144, 216, 283, 360, 432, 504, 576 and 643 degrees. Warnings:
+Build of model version 1798103462-e7ac (model/README.md).
+448 bodies, 40.241 kg. No overlaps at the drawn pose, nor at ten crank angles over two turns: 0, 72, 144, 216, 283, 360, 432, 504, 576 and 643 degrees. Warnings:
 
 WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
 WARNING camshaft.part:43 It removes nothing: there is no material where it cuts.
@@ -9,7 +9,7 @@ WARNING "decomp_weight.part" has places that no straight tool can reach from a s
 WARNING "decomp_weight.part" has sharp inside corners that a round cutter can't make: "weight" at [-44.2,3.5,10.06] (1 of 2).
 WARNING "lay_shaft.part" has sharp inside corners that a round cutter can't make: "key_slot" at [-76.03,-2.01,8.65] (1 of 4).
 
-"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1657928 mm3, 4.443 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1657480 mm3, 4.442 kg
 "case_right": about x -95..0, y -127.6..228, z -102.9..186.79 mm, 1722213 mm3, 4.616 kg
 "case_screw_1": about x -18.4..72.6, y -113.97..-102, z 14.01..25.99 mm, 3010 mm3, 23.6 g
 "case_screw_2": about x -15..72, y -91.22..-76.75, z -19.24..-4.76 mm, 3883 mm3, 30.5 g
@@ -95,7 +95,7 @@ WARNING "lay_shaft.part" has sharp inside corners that a round cutter can't make
 "front.head_dowel_a": about x -61.2..-47.2, y -155.56..-137.37, z 61.17..79.61 mm, 788 mm3, 6.2 g
 "front.head_dowel_b": about x 26.8..40.8, y -103.39..-85.19, z 123.13..141.57 mm, 788 mm3, 6.2 g
 "front.gasket": about x -91.5..43.3, y -154.16..-69.21, z 61.35..162.04 mm, 4182 mm3, 33 g
-"front.head": about x -92..65.8, y -232.2..-69.78, z 44.81..225.58 mm, 840136 mm3, 2.252 kg
+"front.head": about x -92..65.8, y -232.2..-69.78, z 44.81..225.58 mm, 840147 mm3, 2.252 kg
 "front.oil_ring": about x -65.85..-58.55, y -71.19..-65.89, z 96.53..102.57 mm, 30 mm3, 0.056 g
 "front.oil_jet": about x -65.3..-60.42, y -106.39..-99.3, z 126.73..134.84 mm, 83 mm3, 0.7 g
 "front.oil_plug": about x 40.8..47.8, y -139.58..-133.68, z 184.66..190.56 mm, 191 mm3, 1.5 g
@@ -196,7 +196,7 @@ WARNING "lay_shaft.part" has sharp inside corners that a round cutter can't make
 "rear.head_dowel_a": about x 47.2..61.2, y 98.78..116.71, z 113.12..130.18 mm, 788 mm3, 6.2 g
 "rear.head_dowel_b": about x -40.8..-26.8, y 26.67..44.6, z 150.02..167.08 mm, 788 mm3, 6.2 g
 "rear.gasket": about x -43.3..91.5, y 1.19..118.15, z 116.08..176.42 mm, 4182 mm3, 33 g
-"rear.head": about x -65.8..92, y -3.28..166.65, z 104.66..264.24 mm, 840136 mm3, 2.252 kg
+"rear.head": about x -65.8..92, y -3.28..166.65, z 104.66..264.24 mm, 840147 mm3, 2.252 kg
 "rear.oil_ring": about x 58.55..65.85, y 21.21..28, z 116.28..120.38 mm, 30 mm3, 0.056 g
 "rear.oil_jet": about x 60.42..65.3, y 41.62..46.64, z 156.61..164.23 mm, 83 mm3, 0.7 g
 "rear.oil_plug": about x -47.8..-40.8, y 50.3..56.2, z 222.94..228.84 mm, 191 mm3, 1.5 g
@@ -320,7 +320,7 @@ WARNING "lay_shaft.part" has sharp inside corners that a round cutter can't make
 "gearbox.clutch_spring_6": about x -132.4..-106.5, y 103.55..120.85, z -21.69..-4.39 mm, 2109 mm3, 16.6 g
 "gearbox.clutch_screw_6": about x -138..-124, y 106.71..117.7, z -18.54..-7.54 mm, 472 mm3, 3.7 g
 "gearbox.release_bearing": about x -137..-133, y 83.46..109.44, z 1.24..27.24 mm, 1664 mm3, 13 g
-"gearbox.release_piece": about x -144.8..-133.5, y 83.95..108.95, z 1.74..26.74 mm, 2213 mm3, 17.4 g
+"gearbox.release_piece": about x -143.95..-133.5, y 83.95..108.95, z 1.74..26.74 mm, 2152 mm3, 16.9 g
 "gearbox.main_bearing_left": about x 40..52, y 76.47..116.45, z -5.76..34.24 mm, 12349 mm3, 96.3 g
 "gearbox.main_bearing_right": about x -55..-40, y 70.45..122.45, z -11.76..40.24 mm, 24481 mm3, 191 g
 "gearbox.out_bearing_left": about x 55..70, y 124.2..176.2, z 4.8..56.8 mm, 24481 mm3, 191 g
@@ -419,12 +419,12 @@ WARNING "lay_shaft.part" has sharp inside corners that a round cutter can't make
 "starting.starter_o_ring": about x 61.3..63.7, y -134.48..-108.38, z -46.65..-20.55 mm, 294 mm3, 0.54 g
 "starting.starter_screw_a": about x 46..68, y -147.64..-137.64, z -13.31..-3.33 mm, 865 mm3, 6.8 g
 "starting.starter_screw_b": about x 46..68, y -95.42..-85.42, z -49.88..-39.9 mm, 865 mm3, 6.8 g
-"covers.right_cover": about x -159.36..-95, y -127.6..188.62, z -102.9..143.75 mm, 335532 mm3, 607.3 g
-"covers.release_shaft": about x -156.97..-97.44, y 80.74..153.38, z -8.96..100.38 mm, 15599 mm3, 122.5 g
-"covers.release_bearing_foot": about x -153..-141, y 79..94.4, z -9.98..4.68 mm, 626 mm3, 4.9 g
-"covers.release_bush": about x -153.99..-140, y 97.14..114.26, z 22.43..38.09 mm, 405 mm3, 3.2 g
-"covers.release_bearing_top": about x -155..-139, y 124.53..143.37, z 70.87..87.52 mm, 876 mm3, 6.8 g
-"covers.release_seal": about x -156.5..-137.5, y 128.72..147.68, z 79.64..93.47 mm, 852 mm3, 2.1 g
+"covers.right_cover": about x -159.36..-95, y -127.6..188.62, z -102.9..143.75 mm, 335546 mm3, 607.3 g
+"covers.release_shaft": about x -156.98..-111.28, y 77.79..148.66, z -7.28..102.08 mm, 14835 mm3, 116.5 g
+"covers.release_bearing_foot": about x -153..-141, y 76.06..91.45, z -8.28..6.38 mm, 626 mm3, 4.9 g
+"covers.release_bush": about x -153.99..-140, y 94.19..111.32, z 24.13..39.79 mm, 405 mm3, 3.2 g
+"covers.release_bearing_top": about x -155..-139, y 121.58..140.43, z 72.57..89.22 mm, 876 mm3, 6.8 g
+"covers.release_seal": about x -156.5..-137.5, y 125.78..144.73, z 81.34..95.17 mm, 852 mm3, 2.1 g
 "covers.left_cover": about x 95..139, y -150..106.8, z -88.47..143.78 mm, 253208 mm3, 458.3 g
 "covers.right_screw_1": about x -117..-81, y 74..84, z -77.2..-67.2 mm, 1261 mm3, 9.9 g
 "covers.right_screw_2": about x -117..-81, y 17.2..27.2, z -101.4..-91.4 mm, 1261 mm3, 9.9 g

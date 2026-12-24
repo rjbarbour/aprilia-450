@@ -74,6 +74,8 @@ part "Cylinder head" {
   sketch chamber_low on xy { rim = circle(d: bore - 2 * squish_w) }
   sketch chamber_high on xy(roof_h) { roof = rect(50, 16, corner: 7) }
   chamber = cut(loft: [chamber_low, chamber_high])
+  // why: the roof's edge was sharp, and the lowest calculated fatigue factor in the head was at its two ends (#170, decision D-42)
+  chamber_edge = fillet(edges(near: [25, 0, roof_h]), 5)
 
   // Pockets for the pressed-in valve seats, bored from the chamber along each valve
   // why: the valves had nothing to seat on. With seats 3 mm wide at the throat, 2 mm of metal is left between any two pockets (calculated from the centres). Wider seats would leave less

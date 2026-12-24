@@ -364,14 +364,14 @@ Reversal: no roller of this size with a high enough rating; a cam grinder who ca
 
 ## D-42 Wider feet on the upper mount lugs and a reshaped coolant space in the head of the custom engine (2026-12-24)
 
-Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #14 and #170. Nothing has been built or tested. The figures are calculated on assumed material strengths and are in [`model/checks/results-1798100390-4726/`](../model/checks/results-1798100390-4726/).
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #14 and #170. Nothing has been built or tested. The figures are calculated on assumed material strengths and are in [`model/checks/results-1798103462-e7ac/`](../model/checks/results-1798103462-e7ac/).
 
 - **Lugs, fault.** An upper lug should see 2.4 to 2.5 kN up and down on a stiff frame. At a fatigue factor of 1.5, the right lug carried 1.6 kN on the same meshes.
-- **Lugs, change.** The left lug gains a wedge under its rear corner and a 6 mm radius there. The right lug's foot reaches 10 mm further back, its rib is about half as long again, and a wedge fills its front corner. The two halves gain 26 g together.
-- **Lugs, result.** Up and down, the left lug carries 2.8 to 3.1 kN and the right lug 1.8 to 2.4 kN. The left lug meets the need on a stiff frame, and the right lug is not shown to. The nearest barrel is 2.8 mm from the left lug and 1.4 mm from the right.
-- **Head, fault.** The coolant space over the exhaust ports had a square upper edge. The lowest fatigue factor there was 0.98.
-- **Head, change.** The narrow place on the centre line moves out by 3.5 mm and has 8 mm corners. The top 2.5 mm of the space slopes in.
-- **Head, result.** The lowest factor there is 1.23, still below the target of 1.5. About 15% less coolant should pass through the drilling between the exhaust valves (estimate; the flow was not simulated again).
+- **Lugs, change.** The left lug gains a wedge under its rear corner and a 6 mm radius there. The wedge stops 4.5 mm short of the rear cam chain. The right lug's foot reaches 10 mm further back, its rib is about half as long again, and a wedge fills its front corner. The two halves gain 25 g together.
+- **Lugs, result.** Up and down, the left lug carries 2.7 to 3.1 kN and the right lug 1.8 to 2.4 kN. The left lug meets the need on a stiff frame, and the right lug is not shown to. The nearest barrel is 2.8 mm from the left lug and 1.4 mm from the right.
+- **Head, fault.** The coolant space over the exhaust ports had a square upper edge, and the edge of the chamber roof was sharp. The lowest fatigue factors there were 0.98 and 1.08.
+- **Head, change.** The narrow place on the centre line moves out by 3.5 mm and has 8 mm corners. The top 2.5 mm of the space slopes in. The edge of the chamber roof has a 5 mm radius, which changes the chamber by less than 0.02 cm³ (measured on the model).
+- **Head, result.** The factors there are 1.24 and 1.31, and the lowest in the head is 1.23. All are still below the target of 1.5. About 15% less coolant should pass through the drilling between the exhaust valves (estimate; the flow was not simulated again).
 
 **Interface.** The mounts do not move. The bolt holes, their diameters and the outer faces of the lugs are unchanged. No port face changes.
 

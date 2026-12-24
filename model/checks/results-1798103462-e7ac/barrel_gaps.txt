@@ -3,4 +3,7 @@ The barrels were placed by the engine's own angles and deck height; the placed b
 in their outside limits.
 left   2.8 mm to the rear barrel
 right  1.4 mm to the front barrel, at the wedge in the front corner of the foot
+The left wedge stops 4.5 mm from the side plate of the rear cam chain. The case's least gap to that chain is 2.1 mm, at (77, -28, 69),
+away from the wedge and as before.
+
 Before, in version 1798080941-3543: left 4.7 mm, right 2.4 mm.

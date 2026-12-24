@@ -1,3 +1,4 @@
+Made with version 1798100390-4726. The later rounded edge of the chamber roof does not touch the coolant space.
 coolant reaches the outlet: yes; it stays out of the bore, the chain tunnel, the cam box and the air outside: yes
 gasket openings: 155 mm2 on the chain side, 19 mm2 on the other side, 202 mm2 over the exhaust side of the barrel jacket
 way across the head on the centre line: 296 mm2

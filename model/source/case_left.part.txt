@@ -51,7 +51,8 @@ part "Crankcase, left half" {
   sketch lug_rib_plan on xz(37.8) { rib = polygon([[50, 125], [74, 123], [74, 160], [68, 160], [50, 144]]) }
   lug_rib = extrude(lug_rib_plan, 32.4, both: true)
   sketch lug_toe_plan on yz(50) { toe = polygon([[-34, 142], [-21.6, 142], [-10, 124], [-10, 117.5], [-34, 117.5]]) }
-  lug_toe = extrude(lug_toe_plan, 28.6)
+  // the wedge stops 4.5 mm short of the rear cam chain's side plate, which runs past it at x = 78.5
+  lug_toe = extrude(lug_toe_plan, 24)
   // the wedge passes over the head of case screw 16, at (-23, 112), so it is cut back to let the screw and its key in
   lug_key_way = cut(along: [[65, -23, 112], [80, -23, 112]], d: 16)
   lug_corner_rear = fillet(edges(near: [73, -21.6, 142]), 6)
