@@ -38,6 +38,7 @@ def held(entry):
 TUNING = {k: held(v) for k, v in SPEC["tunings"].items() if k != "_note"}
 CAP, FIRING = TUNING["torque_limit"], TUNING["firing"]
 LIMITER = {n: (int(TUNING[f"{n}_limiter"]), int(TUNING["adventure_limiter"])) for n in ("modified", "custom")}        # sport, adventure
+THROAT = json.loads((HERE.parents[1] / "model/shared.json").read_text())["dimensions"]
 _tables = {}
 
 
@@ -84,13 +85,13 @@ def twin(q, throttle, joined=True, cell=None, hotter=0.0, throttle_loss=None):
     """The two-cylinder network. q holds one value for each sampled input."""
     gi, ge = FIXED["gamma"]; pa, ta = FIXED["ambient"]; ta += hotter
     fresh = dict(gas="fresh", gamma=gi, start_temperature=ta); hot = dict(gas="burned", gamma=ge, wall=FIXED["exhaust_wall"], heat=FIXED["exhaust_heat"], start_temperature=900)
-    J = FIXED["join"]; din, dex = FIXED["inlet_face"], FIXED["exhaust_face"]; pipes = {"snorkel": dict(fresh, segments=[[80, q["snorkel_d"], q["snorkel_d"]]], ends=["air", "volume:airbox"], wall=ta)}
+    J = FIXED["join"]; din, dex = FIXED["inlet_face"], FIXED["exhaust_face"]; tin, tex = (math.sqrt(2) * THROAT[k]["value"] for k in ("in_throat", "ex_throat")); pipes = {"snorkel": dict(fresh, segments=[[80, q["snorkel_d"], q["snorkel_d"]]], ends=["air", "volume:airbox"], wall=ta)}
     for i in (0, 1):
         # 52 mm of twin branches (as one bore of the same area), 46 mm of face bore, then the throttle body and trumpet
-        pipes[f"inlet{i}"] = dict(fresh, segments=[[q["inlet_outside_head"], throttle, throttle], [46, din, din], [52, 35.3, 35.3]], ends=["volume:airbox", f"inlet:{i}"],
+        pipes[f"inlet{i}"] = dict(fresh, segments=[[q["inlet_outside_head"], throttle, throttle], [46, din, din], [52, tin, tin]], ends=["volume:airbox", f"inlet:{i}"],
                                   loss=[FIXED["throttle_loss"] if throttle_loss is None else throttle_loss, 0.0], wall=q["charge_wall"] + hotter, side_by_side=1.4)
         L = q["front_pipe"] if i == 0 else q["rear_pipe"]
-        pipes[f"exhaust{i}"] = dict(hot, segments=[[44, 29.7, dex], [30, dex, q["pipe_d"]], [L - 74, q["pipe_d"], q["pipe_d"]]], ends=[f"exhaust:{i}", "volume:join" if joined else f"volume:can{i}"])
+        pipes[f"exhaust{i}"] = dict(hot, segments=[[44, tex, dex], [30, dex, q["pipe_d"]], [L - 74, q["pipe_d"], q["pipe_d"]]], ends=[f"exhaust:{i}", "volume:join" if joined else f"volume:can{i}"])
     can = dict(gas="burned", gamma=ge, start_temperature=800)
     vols = {"airbox": dict(litres=q["airbox"], gas="fresh", gamma=gi, start_temperature=ta)}
     if joined:
