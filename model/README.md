@@ -13,7 +13,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 | `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 50 scripts and three tests, with their recorded outputs for each version |
 | `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
 | `original/` | The source of two other models, the unmodified and the modified RXV 450 engine, which share their parts. [Its own README](original/README.md) describes them; nothing else in this file applies to them except the build tool | 13 files, without the case halves |
-| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 182 dimensions |
+| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 193 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
