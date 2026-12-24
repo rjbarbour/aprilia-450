@@ -67,13 +67,14 @@ python3 $S/lug/lug.py $W/right.step right 1.6
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).
 - **Lugs.** The highest stress is at corners and still changes with the mesh, so use the range from several element sizes.
-- **Mesh.** The solvers were not compared with a second program. Each script was run again in this form on 24 December 2026 and gave the result that it had given before (the crank 1.75 at 2,000 rpm on the 42 N m curve, the head 1.23, the left lug 3.0 kN and the right 2.1 kN up and down). The force left over on each balanced part is printed, and it should be small beside the loads.
+- **Mesh.** The solvers were not compared with a second program. Each script was run again in this form on 24 December 2026 and gave the result that it had given before (the crank 1.75 at 2,000 rpm on the 42 N m curve, the head 1.23, the left lug 3.0 kN and the right 2.1 kN up and down). The force left over on each balanced part is printed, and it should be small beside the loads. `head/gas.py` then had its clearance volume corrected, which lowers the gas film from 575 to 571 W/m²K; the head's lowest factors stay at 1.23 and 1.31.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `fem.py` | The solver for the crank and the rod, and the fatigue calculation |
+| `sizes.py` | Reads the engine's sizes from the model, so that no script holds a copy |
 | `pressures.py` | Cylinder pressures for the wall, crank and rod scripts |
 | `case/` | Mesh, stress for a unit of each load, fatigue of the two main bearing walls on the whole-case mesh and on a finer one, and the load on each screw of the joint between the halves |
 | `crank/` | Mesh and fatigue of the crank, and of the rod with its cap |

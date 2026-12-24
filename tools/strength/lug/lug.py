@@ -7,7 +7,6 @@ The piece of the case half round the lug is cut out and held where it was cut. A
 taken to reverse fully, against an assumed fatigue strength. Solve every shape on several element sizes, because the highest
 stress is at a corner and depends on the mesh. Needs gmsh, numpy, scipy and pypardiso.
 """
-import re
 import sys
 from pathlib import Path
 
@@ -15,24 +14,19 @@ import gmsh
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "model/checks"))
+sys.path[:0] = [str(ROOT / "tools/strength"), str(ROOT / "model/checks")]
 import small_solve  # noqa: E402
+from sizes import parameter  # noqa: E402
 
 ALLOWED = 52.5/1.5                             # A356-T6 fatigue strength (assumed) over the target factor (assumed), MPa
 CUT = dict(x=8, front=-100, rear=25, low=85)   # the piece kept, mm in the engine's axes
 AROUND = 11                                    # stress within this of the hole's centre is left out, mm
 
 
-def mount(name):
-    """The hole's place, from the case half's own source."""
-    text = (ROOT / "model/source/case_left.part.txt").read_text()
-    return float(re.search(rf"param {name}: length = ([-\d.]+)", text).group(1))
-
-
 if __name__ == "__main__":
     step, side = sys.argv[1], {"left": 1, "right": -1}[sys.argv[2]]
     fine = float((sys.argv[3:] or [1.6])[0])
-    y0, z0 = mount("top_y"), mount("top_z")
+    y0, z0 = parameter("case_left", "top_y"), parameter("case_left", "top_z")
     read, occ = gmsh.model.occ.importShapes, gmsh.model.occ
 
     def cut(path):

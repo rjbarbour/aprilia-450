@@ -9,10 +9,14 @@ openings are those of model/source/head_gasket.part: two slots on one side and t
 """
 import math
 import sys
+from pathlib import Path
 
 import gmsh
 
-THICK = .75                                    # head gasket, mm
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sizes import SIZE  # noqa: E402
+
+THICK = SIZE["gasket"]
 SLOTS = ([(0, 0), (70, -36), (70, -3)], [(0, 0), (70, 3), (70, 42)])       # each cut from the ring from 44.5 to 48 mm radius
 VENTS, VENT_RADIUS, VENT_AT = ((-15, 1), (-15, -1), (-66, -1)), 1.5, 46.25  # degrees from the -x side, and which side
 

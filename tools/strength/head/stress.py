@@ -22,15 +22,17 @@ import scipy.sparse as sp
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "model/checks"))
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[2] / "model/checks")]
 from small_solve import EDGES, Solid  # noqa: E402
+from sizes import SIZE, parameter  # noqa: E402
 
 MODULUS, POISSON, EXPANSION, CONDUCTIVITY = 70000., .33, 22.5e-6, 150.
 COOLANT, BOILS, BOILING = 95., 129., 20.       # C; at 1.1 bar gauge; K over boiling that carries 1 MW/m2 (recalled)
 PORT = {"full": (400., 1150.), "cruise": (200., 1000.)}     # exhaust port film W/m2K and gas K: assumed
 PUMP = {"full": 9000, "cruise": 6994}          # rpm; the coolant's film follows its flow to the power 0.8
-STUD, NUTS = 26500., [(-40.5, 49.25), (40.5, 45.25)]        # N a stud (model/checks/studwall.py); y and seat height of the nuts
-STUD_X, SEAL, PRESSURE = 44., 38., 7.3         # mm, and the bore's radius over which the gas pushes; peak of the average cycle, MPa
+STUD, STUD_X, STUD_Y = 26500., SIZE["stud_x"], SIZE["stud_y"]         # N a stud (model/checks/studwall.py)
+NUTS = [(-STUD_Y, parameter("head", "in_nut_seat")), (STUD_Y, parameter("head", "ex_nut_seat"))]         # y and seat height
+SEAL, PRESSURE = SIZE["bore"]/2, 7.3           # the radius over which the gas pushes, mm; peak of the average cycle, MPa
 # The exhaust port's middle line, for telling its wall from the rest: x, y, z in mm. The other port mirrors it
 LINE = np.array([[14.5, 15.78, 6.36], [14.12, 17.63, 10.54], [13.3, 20.54, 13.79], [12.52, 24.48, 16.03], [12.24, 29.42, 17.16], [12.95, 35.36, 17.09], [7.6, 47.6, 17.35], [16.5, 63, 20.05]])
 START = time.time()
@@ -174,9 +176,9 @@ if __name__ == "__main__":
         loads["gas_"+k] = s.pressure(chamber) - on(where, push)
     for k, t in heat.items():
         loads[k], taken[k] = head.expansion(t)
-    s.hold((-STUD_X, 40.5, 45), "xyz")              # three points that only stop the head drifting
-    s.hold((STUD_X, 40.5, 45), "yz")
-    s.hold((-STUD_X, -40.5, 49), "z")
+    s.hold((-STUD_X, STUD_Y, 45), "xyz")              # three points that only stop the head drifting
+    s.hold((STUD_X, STUD_Y, 45), "yz")
+    s.hold((-STUD_X, -STUD_Y, 49), "z")
     result = {}
     for k, force in loads.items():
         _, stress, reaction = s.solve(force)

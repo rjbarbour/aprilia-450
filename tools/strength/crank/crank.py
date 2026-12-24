@@ -18,11 +18,13 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "loadcases")]
 import loadcases as lc  # noqa: E402
 from fem import Fem, fatigue, log, worst  # noqa: E402
+from sizes import SIZE, parameter  # noqa: E402
 
 ENDURANCE, ULTIMATE = 780., 1300.              # MPa, assumed
 DENSITY = 7.85e-9
-PLUG_Y, PLUG_Z, PLUG_D = 10.9, 45.2, 18.2      # balance plug holes, mm: crank.part
-PLUG_LENGTH, PLUG_DENSITY = 13.9, 17e-9        # tungsten alloy
+PLUG_Y, PLUG_Z, PLUG_D = parameter("crank", "plug_y"), parameter("crank", "plug_z"), SIZE["plug_d"]
+PLUG_LENGTH, PLUG_DENSITY = SIZE["web_t"], 17e-9      # tungsten alloy, recalled
+PIN, JOURNAL, OFFSET = SIZE["crankpin"]/2, SIZE["journal"]/2, SIZE["offset"]
 SIDES = {"y+": [0, 1, 0], "y-": [0, -1, 0], "z+": [0, 0, 1], "z-": [0, 0, -1]}
 
 if __name__ == "__main__":
@@ -37,9 +39,9 @@ if __name__ == "__main__":
     X, C = F.X, F.centre
     x, round_face = C[:, 0], np.abs(F.normal[:, 0]) < .25
     from_pin, from_axis = np.hypot(C[:, 1], C[:, 2]-throw), np.hypot(C[:, 1], C[:, 2])
-    pin, journal = np.abs(from_pin-17.5) < .45, np.abs(from_axis-19) < .45
+    pin, journal = np.abs(from_pin-PIN) < .45, np.abs(from_axis-JOURNAL) < .45
     # f and r: front and rear rod on the crankpin. L and R: main journals
-    faces = {"f": pin & (np.abs(x+10.2) < 8.5), "r": pin & (np.abs(x-10.2) < 8.5), "L": journal & (np.abs(x-47) < 12), "R": journal & (np.abs(x+47) < 12)}
+    faces = {"f": pin & (np.abs(x+OFFSET) < 8.5), "r": pin & (np.abs(x-OFFSET) < 8.5), "L": journal & (np.abs(x-47) < 12), "R": journal & (np.abs(x+47) < 12)}
     F.sign, cases = -1, {}
     for k, chosen in faces.items():
         for d, v in SIDES.items():

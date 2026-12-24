@@ -17,10 +17,11 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "loadcases")]
 import loadcases as lc  # noqa: E402
 from fem import Fem, fatigue, log, worst  # noqa: E402
+from sizes import SIZE  # noqa: E402
 
 MODULUS, POISSON, DENSITY = 114000., .33, 4.43e-9
 ENDURANCE, ULTIMATE = 350., 900.               # MPa, assumed
-BIG, SMALL = 19., 9.5                          # radii of the two bores as drawn, mm
+BIG, SMALL = SIZE["big_end"]/2, SIZE["small_bush"]/2        # radii of the two bores as drawn, mm
 
 
 def rate(f):

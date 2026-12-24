@@ -20,16 +20,16 @@ import loadcases as lc  # noqa: E402
 CRUISE_RPM, CRUISE_KW = 6994, 14.              # steady 70 mph in the sport tuning, tools/duty/results.md, rounded up
 CROWN, ROOF, LINER = 520., 480., 400.          # wall temperatures, K: assumed
 ROOF_AREA = 1.15                               # chamber roof over bore area: assumed
-VOLUME_RATIO, BURN_ANGLE = 11.3, 130           # swept over clearance volume; degrees each side of firing with the valves shut
+BURN_ANGLE = 130                               # degrees each side of firing with the valves shut
 
 
-def film(r, rpm, bore, stroke, rod):
+def film(r, rpm, bore, stroke, rod, compression):
     p, t = np.array(r["p"])[:2880], np.array(r["T"])[:2880]
     degrees = np.arange(2880)/4
     turn, throw, piston = np.radians(degrees), stroke/2, np.pi/4*bore**2
     down = throw*(1-np.cos(turn)) + rod - np.sqrt(rod**2 - (throw*np.sin(turn))**2)
     swept = piston*stroke
-    volume = swept/VOLUME_RATIO + piston*down
+    volume = swept/(compression-1) + piston*down
     speed = 2*stroke*rpm/60
     shut = (degrees < BURN_ANGLE) | (degrees > 720-BURN_ANGLE)
     start = int((720-BURN_ANGLE)*4)
@@ -44,7 +44,7 @@ def film(r, rpm, bore, stroke, rod):
 if __name__ == "__main__":
     build = lc.engine_builds()[0]["Custom"]
     _, size = lc.custom_train()
-    sizes = [size[k]/1e3 for k in ("bore", "stroke", "rod")]
+    sizes = [size[k]/1e3 for k in ("bore", "stroke", "rod")] + [build.e.g["compression_ratio"]]
     low, high = .03, 1.
     for _ in range(16):
         throttle = (low+high)/2

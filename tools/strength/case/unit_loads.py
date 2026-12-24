@@ -27,14 +27,14 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "cranktrain")]
 from bearing_loads import value  # noqa: E402
 from fem import EDGES, GAUSS, TRIANGLE, log, slope  # noqa: E402
+from sizes import SIZE, parameter  # noqa: E402
 
 MODULUS, POISSON = 72000., .33            # A356-T6
 MID, HALF = 47., 12.                      # main bearing bore: its middle from the centre plane, and half its length
 THREAD, DEPTH = 5.3, 24.                  # radius that takes in a stud thread's end face, and the thread's depth from the deck
-SIZE = {k: float(v["value"]) for k, v in json.loads((HERE.parents[2] / "model/shared.json").read_text())["dimensions"].items()}
 TRAIN = json.loads((HERE.parents[1] / "cranktrain/inputs.json").read_text())["geometry"]
 FRONT, REAR = (math.radians(value(TRAIN[k], k)) for k in ("front_axis", "rear_axis"))
-DECK = 116.                               # crank axis to the barrel's seat, as in model/generators/cases.py
+DECK = parameter("case_left", "deck")     # crank axis to the barrel's seat
 
 
 @numba.njit(parallel=True, fastmath=True, cache=True)

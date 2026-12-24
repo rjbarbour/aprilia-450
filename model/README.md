@@ -28,6 +28,8 @@ The scripts that measure the model run the 3D Builds command, which belongs to 3
 2. Set `ENGINE_CAD` to that script's path.
 3. To measure files other than `source/`, set `ENGINE_PROJECT` to their folder. Working files go in `model/scratch/`, which Git ignores, or in the folder named in `ENGINE_SCRATCH`.
 
+One absolute path is outside this arrangement. `tools/strength/head/flow/run.sh` looks for OpenFOAM in `/usr/share/openfoam`, where the Debian package puts it. Set `WM_PROJECT_DIR` if yours is elsewhere.
+
 Every script finds these through `paths.py` and runs from any folder. A script stops with the command's own message when a measurement fails, so it cannot report the last run's figures. The Python packages they need are in `.github/requirements-ci.txt`. Two runs of the same check at once need a scratch folder each, because a check's working files have fixed names.
 
 ## Before and after a change

@@ -9,13 +9,18 @@ should not open where the metal stays in compression. That argument fails if hot
 cools. Heat stress above the yield strength is cut down to it, and the highest ratio of the two is printed first.
 """
 import sys
+from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sizes import SIZE  # noqa: E402
 
 # A356-T6. 234 MPa when cold is documented; the rest is assumed from published hot tests
 DEGREES = [20, 150, 200, 250, 300, 350]
 ULTIMATE, YIELD, ENDURANCE = [234, 217, 180, 133, 84, 50], [165, 165, 158, 122, 73, 40], [52.5, 50, 47, 40, 26, 16]
-HELD = ((-44, 40.5, 45), (44, 40.5, 45), (-44, -40.5, 49))          # where stress.py holds the head
+X, Y = SIZE["stud_x"], SIZE["stud_y"]
+HELD = ((-X, Y, 45), (X, Y, 45), (-X, -Y, 49))          # where stress.py holds the head
 REGION = ["outside", "coolant wall", "exhaust port", "chamber"]
 
 

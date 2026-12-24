@@ -20,12 +20,13 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "loadcases")]
 import loadcases as lc  # noqa: E402
 from fem import directions  # noqa: E402
+from sizes import SIZE, parameter  # noqa: E402
 
 ULTIMATE, ENDURANCE = 234., 52.5          # A356-T6, MPa: documented, assumed
-SHELL_IN, SHELL_OUT = 19., 20.5           # main shell radii, mm
+SHELL_IN, SHELL_OUT = SIZE["journal"]/2, SIZE["main_housing"]/2          # main shell radii, mm
 STEEL, STEEL_POISSON = 206e3, .3
 EXPANSION = (22 - 11.5) * 1e-6            # aluminium less steel, per K: recalled
-PRESS = .070                              # interference on the diameter, mm: assumed
+PRESS = parameter("main_shell", "press")  # interference on the diameter, mm: assumed
 LOADS = ["mainLy", "mainLz", "mainRy", "mainRz", "gas_front", "gas_rear"]
 PLANES = directions(300)
 
