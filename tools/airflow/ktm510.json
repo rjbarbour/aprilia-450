@@ -1,0 +1,14 @@
+{
+ "_note": "A published engine to compare the pipe model with: KTM 510 single from a Formula SAE car, tested on a chassis dynamometer. Sources: P. Sawant, thesis, University of North Carolina at Charlotte (https://ninercommons.charlotte.edu/record/410/files/SAWANT_uncc_0694N_11704.pdf), pages 22 to 35; Energies 2018, 11(6), 1545, figure 5 (https://www.mdpi.com/1996-1073/11/6/1545).",
+ "bore": 95, "stroke": 72, "rod": 122.4, "compression_ratio": 11.9, "inlet_valve": 40, "exhaust_valve": 33,
+ "inlet_lift": [[347,0],[350,0.07],[363,0.72],[374,1.92],[385,3.13],[397,4.56],[408,5.81],[420,6.87],[431,7.87],[443,8.54],[454,9.12],[466,9.44],[477,9.58],[488,9.51],[500,9.26],[511,8.68],[523,7.9],[534,7.06],[547,5.81],[558,4.47],[570,3.15],[581,1.87],[593,0.81],[604,0.09],[610,0]],
+ "exhaust_lift": [[127,0],[131,0.08],[144,0.47],[155,1.13],[165,1.99],[175,2.86],[185,3.9],[195,4.91],[205,5.81],[216,6.66],[226,7.27],[236,7.76],[246,8.17],[256,8.4],[267,8.46],[277,8.4],[287,8.17],[297,7.73],[307,7.17],[318,6.43],[328,5.62],[338,4.72],[348,3.62],[358,2.52],[369,1.51],[379,0.75],[389,0.17],[395,0]],
+ "lift_status": "read from the thesis's figures 13 and 14, to about 0.1 mm and 2 degrees",
+ "inlet_runner": [460, 42.86], "exhaust_pipe": [573, 46.04], "plenum_litres": 3, "restrictor": [42, 20, 43],
+ "air_fuel_ratio": 14, "burn_10_90_deg": 31, "burn_centre": 8, "ambient": [100000, 300],
+ "friction_wave": [0.35, 0.005, 0.06, 0.00045],
+ "friction_note": "The thesis's Chen-Flynn constants, converted from Pa min/m to bar per m/s of mean piston speed",
+ "not_published": {"restrictor_lengths_mm": [60, 200], "expansion_chamber_litres": 5, "chamber_outlet_mm": 45, "chamber_outlet_length_mm": 200, "note": "assumed; the thesis does not give them"},
+ "measured_torque": [[5500,45.25],[5600,45.07],[5700,44.27],[5800,43.71],[5900,43.84],[6000,44.34],[6100,45.07],[6200,46.05],[6300,47.2],[6400,48.17],[6500,48.62],[6600,48.66],[6700,48.70],[6800,48.80],[6900,48.75],[7000,48.45],[7100,48.05],[7200,47.69]],
+ "measured_status": "read from figure 5 of the Energies paper, to about 0.05 N m; the losses between crankshaft and roller are in the measurement and were not removed"
+}
