@@ -12,7 +12,8 @@ part "Exhaust rocker" {
   arm_b = mirror(arm_a, across: yz)
   sketch bridge_plan on xy(108.5) { bridge = rect(43, 5.5, center: [0, -15.25]) }
   bridge = extrude(bridge_plan, 9)
-  sketch spar_plan on yz(-5) { spar = slot(from: [-14, 117.5], to: [-42.23, 121.65], width: 5) + circle(r: 6, center: [-42.23, 118.65]) }
+  // why: the arm was 5 mm deep with a sharp corner where it left the bridge, and the calculated stress there was about 1,070 MPa at full lift, twice what the steel can take over and over (assumed strength). It is now 10 mm deep at the bridge and tapers to the pad, with rounded corners. The upper edge follows the valve cover's roof at full lift, and the lower edge clears the largest cam lobe
+  sketch spar_plan on yz(-5) { spar = round(polygon([[-9, 111], [-9, 120.6], [-16, 120.9], [-42.23, 124.5], [-42.23, 119.6], [-31, 118.3], [-22, 111.2], [-17, 108.5], [-13, 108.5]]) + circle(r: 6, center: [-42.23, 118.65]), 2) }
   spar = extrude(spar_plan, 10)
   pin_bore = cut(along: [[-23, 2, 111], [23, 2, 111]], d: 12.02)
   frame pivot = place(origin: [0, 2, 111], z: [1, 0, 0], x: [0, 1, 0])
