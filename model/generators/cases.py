@@ -114,6 +114,22 @@ def _bore_rect(turn_deg, a0, a1, c0, c1):
 import re as _re
 _AF, _AR = (float(_re.search(r'let %s = ([\d.]+) deg' % k, COMMON).group(1)) for k in ('af', 'ar'))
 FRONT_T, REAR_T = float('%g' % (90 + _AF)), float('%g' % (90 - _AR))   # bore axes in the yz plane, from the one definition of the cylinder angles in COMMON
+# Oil to the cylinder heads: one drilling up through each deck, barrel, gasket and head, in a cylinder's own axes. The front head is fed from the clean gallery in the right half; the rear head from the channel behind the left main shell, which runs further round for it
+HX, HY = 52, -32
+def on_deck(hand, along):          # the riser at the deck, engine axes. along: distance up the bore axis from the crank
+    t, x, y = (-math.radians(_AF), -10.2 - HX, -HY) if hand > 0 else (math.radians(_AR), 10.2 + HX, HY)
+    return (x, along * math.sin(t) + y * math.cos(t), along * math.cos(t) - y * math.sin(t))
+FEED_F, FEED_R = (-51.5, GY, GZ), (49.5, -17.3, 13.5)          # where the drilling for the front head leaves the gallery, and the one for the rear head leaves the channel
+def on_line(a, b, t):              # t mm from a toward b; past b if t is negative
+    L = math.dist(a, b); t = t if t >= 0 else L - t
+    return '%.2f, %.2f, %.2f' % tuple(p + (q - p) * t / L for p, q in zip(a, b))
+DECK = float(_re.search(r'param deck: length = ([\d.]+)', COMMON).group(1))
+DECK_F, DECK_R = on_deck(1, DECK), on_deck(-1, DECK)
+CHANNEL_L = 'round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], %s, %s, %s, %s]), 1)' % (_arc(30, 137), _arc(36, SHELL_TURN - 8), _arc(36, 195), _arc(30, GA + 360 + 6))
+CHANNEL_END = 'round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], %s, %s]), 1)' % (_arc(30, 135), _arc(30, 151))
+# The drain from the alternator chest to the pump, in the floor: from the chest to a point on the joint face, and on to the inner end of the pump pocket
+DRAIN_L, DRAIN_J, DRAIN_R = (65, 14, -79.7), (0, 65.5, -78.5), (-52, 53, -79.5)
+FEED_UX, RETURN_UX = -45, -24      # the two hose unions on the front face
 KEEP = ' - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61)' + ''.join(' - circle(r: 10, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
 PIVOT_POCKET = 'offset(offset((offset(core_shape(1), -5) & rect(26, 27, center: [216.5, -23.5])) - circle(r: 8.3, center: [%s, %s]) - circle(r: 8, center: [212, 12]), -2.5), 2.5)' % SCREWS[8][:2]
 LUG_POCKET = 'offset(offset(offset(core_shape(1), -5) & rect(14, 33, center: [165, -80.5]), -3), 3)'
@@ -225,6 +241,13 @@ part "Crankcase, left half" {
   }
   well_side_core = cut(well_side_plan, depth: 25)
 
+  // why: the oil drilling for the rear cylinder head passes through the hollow behind the bearing wall, and the chest's drain passes through the hollow floor, so each has a cast tube of metal round it there
+  head_feed_rib = tube(along: [['''+on_line(FEED_R, DECK_R, 6)+'''], ['''+on_line(FEED_R, DECK_R, math.dist(FEED_R, DECK_R) - 8)+''']], d: 9)
+  head_feed_boss = tube(along: [['''+'%.2f, %.2f, %.2f' % on_deck(-1, DECK - 0.01)+'''], ['''+'%.2f, %.2f, %.2f' % on_deck(-1, DECK - 12)+''']], d: 11)
+  chest_drain_rib = tube(along: [['''+on_line(DRAIN_J, DRAIN_L, 8)+'''], ['''+on_line(DRAIN_L, DRAIN_J, 6)+''']], d: 13)
+  sketch chest_drain_foot_plan on yz(14) { foot = slot(from: ['''+'%s, %s' % DRAIN_J[1:]+'''], to: ['''+'%.2f, %.2f' % tuple(DRAIN_J[i] + (DRAIN_L[i] - DRAIN_J[i]) * 14 / DRAIN_L[0] for i in (1, 2))+'''], width: 13) }
+  chest_drain_foot = extrude(chest_drain_foot_plan, 14, down: true)
+
   // Cylinder mouths: barrel spigot, then clearance for the piston skirt
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
   front_mouth = cut(f_mouth_plan, depth: 48)
@@ -301,8 +324,16 @@ part "Crankcase, left half" {
   // why: one drilling, made down the middle of the open tower, is the filter's outlet and the left main bearing's feed, so it needs no plug. It slants 4 mm outward on its way, to reach the bearing at its oil groove
   main_feed = cut(along: [['''+str(TX)+''', '''+on_feed(FACE_R + 5)+'''], ['''+'%.2f' % (TX + (FEED_X - TX) * (FACE_R + 5) / (FACE_R + 5 - 20.5))+''', 0, 0]], d: 5)
   // why: a channel behind the shell, 5 mm wide and 3 mm deep, carries the oil from the drilling up to the shell's hole at the front of its upper half. The film there is under little pressure, and the lower half of the shell, which takes the firing load, stays plain (film calculated; not tested)
-  sketch feed_channel_plan on yz('''+str(FEED_X + 2.5)+''') { channel = '''+CHANNEL+''' }
+  sketch feed_channel_plan on yz('''+str(FEED_X + 2.5)+''') { channel = '''+CHANNEL_L+''' }
   feed_channel = cut(feed_channel_plan, depth: 5)
+  // why: the rear cylinder head's oil. The channel runs on past the shell's hole and widens outward at its end, so that the drilling clears the notch in the second wall. A 4 mm drilling made from the deck meets it there and carries oil up to the barrel. The gallery in the floor cannot reach this deck, because the starter idler's pin stands in the way. The jet that measures the oil is in the head
+  sketch feed_channel_end_plan on yz(51.5) { channel_end = '''+CHANNEL_END+''' }
+  feed_channel_end = cut(feed_channel_end_plan, depth: 9)
+  // rough: a 4 mm drilling about 115 mm long needs a gun drill. Its effect on the strength of the bearing wall is not yet calculated
+  rear_head_feed = cut(along: [['''+on_line(FEED_R, DECK_R, 0)+'''], ['''+on_line(FEED_R, DECK_R, -2)+''']], d: 4)
+  // why: oil that falls into the alternator chest, from the rear cam chain tunnel, had no way out. One of the pump's four rotor sets draws it from the chest's lowest corner through this drilling, made from the joint face. It is a suction line with its own rotors, so it is meant not to let crankcase gas past the breather valve (not tested)
+  // rough: sealed at the joint only by the joint sealant
+  chest_drain = cut(along: [['''+'%s, %s, %s' % DRAIN_J+'''], ['''+on_line(DRAIN_J, DRAIN_L, math.dist(DRAIN_J, DRAIN_L) + 5)+''']], d: 7)
   filter_inlet = cut(along: [['''+str(TX)+''', '''+'%.2f, %.2f' % (DFY - NI[0], DFZ - NI[1])+'''], ['''+str(TX)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
@@ -466,6 +497,11 @@ part "Crankcase, right half" {
   valve_seat = extrude(valve_seat_plan, 26, down: true)
   roof_boss = tube(along: [['''+on_roof(2)+'''], ['''+on_roof(-14)+''']], d: 21)
 
+  // why: the oil drilling for the front cylinder head passes through hollows on its way up, so it has a cast tube of metal round it
+  sketch chest_drain_foot_plan on yz { foot = slot(from: ['''+'%s, %s' % DRAIN_J[1:]+'''], to: ['''+'%.2f, %.2f' % tuple(DRAIN_J[i] + (DRAIN_R[i] - DRAIN_J[i]) * 20 / -DRAIN_R[0] for i in (1, 2))+'''], width: 13) }
+  chest_drain_foot = extrude(chest_drain_foot_plan, 20, down: true)
+  head_feed_rib = tube(along: [['''+on_line(FEED_F, DECK_F, 4)+'''], ['''+on_line(FEED_F, DECK_F, math.dist(FEED_F, DECK_F) - 6)+''']], d: 9)
+  head_feed_boss = tube(along: [['''+'%.2f, %.2f, %.2f' % on_deck(1, DECK - 0.01)+'''], ['''+'%.2f, %.2f, %.2f' % on_deck(1, DECK - 10)+''']], d: 11)
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
   front_mouth = cut(f_mouth_plan, depth: 48)
   sketch f_skirt_plan on front_cut { m = circle(d: 78.5) }
@@ -485,8 +521,8 @@ part "Crankcase, right half" {
   sketch chain_plan on front_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
 
-  // Room for the lay gear tips next to the front deck wall
-  lay_gear_room = cut(along: [[-78, lay_y, lay_z], [-64.9, lay_y, lay_z]], d: 102)
+  // why: room for the lay gear's tips next to the front deck wall, carried out to the mouth of the chest so that the gear can go in. The recess used to stop at x = -78, and the wall outside it stood 0.6 mm inside the gear's tips
+  lay_gear_room = cut(along: [[-chest_w - 1, lay_y, lay_z], [-65.6, lay_y, lay_z]], d: 102)
   main_bore = cut(along: [[-30, 0, 0], [-66, 0, 0]], d: 41)
   lay_bore = cut(along: [[1, lay_y, lay_z], [-66, lay_y, lay_z]], d: 13)
   breather_passage = cut(along: [['''+'%s, %s, %s' % (VX, *VA)+'''], ['''+'%s, %s, %s' % (VX2, *VB)+''']], d: 12)
@@ -531,6 +567,10 @@ part "Crankcase, right half" {
   // why: as in the left half, a channel behind the shell, 5 mm wide and 3 mm deep, carries the oil from the drilling up to the shell's hole at the front of its upper half. The film there is under little pressure, and the lower half of the shell, which takes the firing load, stays plain (film calculated; not tested)
   sketch feed_channel_plan on yz(-'''+str(FEED_X - 2.5)+''') { channel = '''+CHANNEL+''' }
   feed_channel = cut(feed_channel_plan, depth: 5)
+  // why: the front cylinder head's oil. The clean gallery runs on at 5 mm, and a 4 mm drilling made from the deck meets its end. The jet that measures the oil is in the head
+  // rough: the 4 mm drilling is about 155 mm long and needs a gun drill
+  gallery_end = cut(along: [[-'''+str(FEED_X + 3)+''', '''+str(GY)+''', '''+str(GZ)+'''], [-53.5, '''+str(GY)+''', '''+str(GZ)+''']], d: 5)
+  front_head_feed = cut(along: [['''+on_line(FEED_F, DECK_F, 0)+'''], ['''+on_line(FEED_F, DECK_F, -2)+''']], d: 4)
   frame main_plug_seat = place(origin: [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+'''], z: [0, '''+'%.5f, %.5f' % (GY / GR, GZ / GR)+'''], x: [1, 0, 0])
   main_plug_tap = hole(main_plug_seat, at: [0, 0], thread: "M8x1", depth: 7.5, thread_depth: 7)
   // why: this drilling can only be made from the front face, so it is drawn right through a boss there and closed by a screwed plug with a seal. The plug is a flush taper plug, so that it stands clear of the right main feed's plug beside it. It is meant to keep the drilling shut with sealant on its thread; a plug that backs out would empty the pump's delivery onto the road (assumed, not tested)
@@ -547,16 +587,20 @@ part "Crankcase, right half" {
   breather_thread = cut(along: [['''+on_breather(1)+'''], ['''+on_breather(-13)+''']], d: 12.5)
   breather = cut(along: [['''+on_breather(-12)+'''], ['''+on_breather(-33)+''']], d: 9)
   frame breather_seat = place(origin: ['''+on_breather(0)+'''], z: [0, '''+'%.5f, %.5f' % BN+'''], x: [1, 0, 0])
-  // why: the feed from the tank enters at a recessed seat on the front face beside the return union, above the sump floor, which is meant to keep it clear of a strike from below (not tested); a 7 mm drilling runs back under the pump, 3 mm below its pocket and 3 mm above the floor, and a short riser feeds the pump. A straight union is used so that the hose leaves forward, clear of the clutch chest
-  feed_seat = cut(along: [[-47, -80, -86], [-47, -32, -86]], d: 22)
-  feed_thread = cut(along: [[-47, -33, -86], [-47, -20, -86]], d: 12.5)
-  feed_gallery = cut(along: [[-47, -21, -86], [-51, pump_y, -93.2]], d: 7)
-  feed_port = cut(along: [[-51, pump_y, -93.2], [-51, pump_y, -80]], d: 9)
+  // why: the feed from the tank enters at a recessed seat on the front face beside the return union, above the sump floor, which is meant to keep it clear of a strike from below (not tested). A cored slot 7 mm high and 17 mm wide runs back under the pump, about 3 mm below its pocket and 3 mm above the floor, and a short riser feeds the pump. It was a 7 mm drilling behind an 8 mm union, and the pump's suction with hot oil was more than the 30 kPa allowed (calculated; the limit is assumed). A straight union is used so that the hose leaves forward, clear of the clutch chest
+  feed_seat = cut(along: [['''+str(FEED_UX)+''', -80, -86], ['''+str(FEED_UX)+''', -32, -86]], d: 25)
+  feed_thread = cut(along: [['''+str(FEED_UX)+''', -33, -86], ['''+str(FEED_UX)+''', -20, -86]], d: 16.5)
+  frame feed_slot_start = place(origin: ['''+str(FEED_UX)+''', -22, -86], z: [0.0932, -0.9893, 0.1125], x: [0.9957, 0.0925, -0.0113])
+  sketch feed_slot_plan on feed_slot_start { slot_shape = rect(17, 7, corner: 3.4) }
+  feed_slot = cut(feed_slot_plan, depth: 69)
+  feed_port = cut(along: [[-51, pump_y, -93.2], [-51, pump_y, -80]], d: 12)
   // why: the return union is a straight one too, with a longer neck so that the two hexagons do not stand side by side. The banjo drawn before pointed its hose tail down past the sump floor
-  return_seat = cut(along: [[-26, -80, -86], [-26, -32, -86]], d: 24)
-  return_thread = cut(along: [[-26, -33, -86], [-26, -20, -86]], d: 12.5)
-  tank_return = cut(along: [[-26, -21, -86], [-26, 47, -86]], d: 9)
-  return_cross = cut(along: [[-21, pump_y, -83], [-40.5, pump_y, -83]], d: 9)
+  return_seat = cut(along: [['''+str(RETURN_UX)+''', -80, -86], ['''+str(RETURN_UX)+''', -32, -86]], d: 24)
+  return_thread = cut(along: [['''+str(RETURN_UX)+''', -33, -86], ['''+str(RETURN_UX)+''', -20, -86]], d: 12.5)
+  tank_return = cut(along: [['''+str(RETURN_UX)+''', -21, -86], ['''+str(RETURN_UX)+''', 46.5, -86]], d: 9)
+  return_cross = cut(along: [['''+str(RETURN_UX + 4)+''', pump_y, -83], [-40.5, pump_y, -83]], d: 9)
+  // why: the second half of the alternator chest's drain, from the joint face to the inner end of the pump's pocket
+  chest_drain = cut(along: [['''+'%s, %s, %s' % DRAIN_J+'''], ['''+'%s, %s, %s' % DRAIN_R+''']], d: 7)
 
 '''+right_screws()+'''
   frame joint_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
@@ -565,12 +609,12 @@ part "Crankcase, right half" {
   frame out_bearing = place(origin: [-46, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   frame chain_front = place(origin: [-82, lay_y, lay_z], z: [1, 0, 0], x: [0, -0.7869, 0.6171])
   frame oil_pump_axis = place(origin: [0, pump_y, pump_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame feed_union = place(origin: [-47, -32, -86], z: [0, -1, 0], x: [1, 0, 0])
-  frame return_union = place(origin: [-26, -32, -86], z: [0, -1, 0], x: [1, 0, 0])
+  frame feed_union = place(origin: ['''+str(FEED_UX)+''', -32, -86], z: [0, -1, 0], x: [1, 0, 0])
+  frame return_union = place(origin: ['''+str(RETURN_UX)+''', -32, -86], z: [0, -1, 0], x: [1, 0, 0])
 }
 '''
 open(P+'case_right.part.txt','w').write(right)
 import json
 json.dump(SCREWS, open(paths.GENERATORS / 'screws.json', 'w'))
-json.dump({'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open(paths.GENERATORS / 'oil.json', 'w'))
+json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)]}, open(paths.GENERATORS / 'oil.json', 'w'))
 print('ok')

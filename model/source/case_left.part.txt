@@ -132,6 +132,13 @@ part "Crankcase, left half" {
   }
   well_side_core = cut(well_side_plan, depth: 25)
 
+  // why: the oil drilling for the rear cylinder head passes through the hollow behind the bearing wall, and the chest's drain passes through the hollow floor, so each has a cast tube of metal round it there
+  head_feed_rib = tube(along: [[50.17, -15.09, 19.04], [61.30, 21.41, 110.46]], d: 9)
+  head_feed_boss = tube(along: [[62.20, 24.35, 117.83], [62.20, 18.89, 107.16]], d: 11)
+  chest_drain_rib = tube(along: [[6.27, 60.53, -78.62], [60.30, 17.73, -79.61]], d: 13)
+  sketch chest_drain_foot_plan on yz(14) { foot = slot(from: [65.5, -78.5], to: [54.41, -78.76], width: 13) }
+  chest_drain_foot = extrude(chest_drain_foot_plan, 14, down: true)
+
   // Cylinder mouths: barrel spigot, then clearance for the piston skirt
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
   front_mouth = cut(f_mouth_plan, depth: 48)
@@ -234,8 +241,16 @@ part "Crankcase, left half" {
   // why: one drilling, made down the middle of the open tower, is the filter's outlet and the left main bearing's feed, so it needs no plug. It slants 4 mm outward on its way, to reach the bearing at its oil groove
   main_feed = cut(along: [[39, -71.03, -63.37], [44.10, 0, 0]], d: 5)
   // why: a channel behind the shell, 5 mm wide and 3 mm deep, carries the oil from the drilling up to the shell's hole at the front of its upper half. The film there is under little pressure, and the lower half of the shell, which takes the firing load, stays plain (film calculated; not tested)
-  sketch feed_channel_plan on yz(45.5) { channel = round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], [-28.84, 8.27], [-34.77, -9.32], [-20.18, -22.20]]), 1) }
+  sketch feed_channel_plan on yz(45.5) { channel = round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], [-21.94, 20.46], [-34.61, 9.92], [-34.77, -9.32], [-20.18, -22.20]]), 1) }
   feed_channel = cut(feed_channel_plan, depth: 5)
+  // why: the rear cylinder head's oil. The channel runs on past the shell's hole and widens outward at its end, so that the drilling clears the notch in the second wall. A 4 mm drilling made from the deck meets it there and carries oil up to the barrel. The gallery in the floor cannot reach this deck, because the starter idler's pin stands in the way. The jet that measures the oil is in the head
+  sketch feed_channel_end_plan on yz(51.5) { channel_end = round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], [-21.21, 21.21], [-26.24, 14.54]]), 1) }
+  feed_channel_end = cut(feed_channel_end_plan, depth: 9)
+  // rough: a 4 mm drilling about 115 mm long needs a gun drill. Its effect on the strength of the bearing wall is not yet calculated
+  rear_head_feed = cut(along: [[49.50, -17.30, 13.50], [62.42, 25.09, 119.69]], d: 4)
+  // why: oil that falls into the alternator chest, from the rear cam chain tunnel, had no way out. One of the pump's four rotor sets draws it from the chest's lowest corner through this drilling, made from the joint face. It is a suction line with its own rotors, so it is meant not to let crankcase gas past the breather valve (not tested)
+  // rough: sealed at the joint only by the joint sealant
+  chest_drain = cut(along: [[0, 65.5, -78.5], [68.92, 10.90, -79.77]], d: 7)
   filter_inlet = cut(along: [[39, -60.75, -68.52], [39, -54.83, -62.99]], d: 6)
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

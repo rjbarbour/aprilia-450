@@ -6,8 +6,11 @@ part "Head gasket" {
   designation "Multi-layer steel head gasket, {bore} bore, 0.75 thick"
   param bore: length = 76 in 74..82 "Bore"
   // why: the gasket also goes round the cam chain tunnel, so that the oil in the tunnel is sealed at this joint. It stopped at the cylinder before, which left the tunnel open by the gasket's thickness
+  // why: a hole lets the head's oil through; a pressed ring round it is meant to seal it (the ring is not drawn)
+  let oil_x = 52
+  let oil_y = -32
   sketch plan on xy {
-    outline = circle(r: 52) + repeat(circle(r: 9.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) + rect(37.3, 69, center: [62.65, -44.5], corner: 4) - rect(13, 63, center: [71.8, -44.5], corner: 2) - circle(d: bore + 1) - repeat(circle(d: 10.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]])
+    outline = circle(r: 52) + repeat(circle(r: 9.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) + rect(37.3, 69, center: [62.65, -44.5], corner: 4) - rect(13, 63, center: [71.8, -44.5], corner: 2) - circle(d: bore + 1) - repeat(circle(d: 10.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) - circle(d: 5, center: [oil_x, oil_y])
   }
   gasket = extrude(plan, 0.75)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -137,3 +137,15 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 **Interface.** No frame mount, output shaft or port face moves. The recess and the metal round the lower rear mount change shape: about 4 mm is left behind the bolt hole. The lowest fatigue factor there is 3.2, against a target of 1.5, under the chain and shaking loads ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765); calculated on assumed material strengths). Landing loads and swingarm loads are not included.
 
 Reversal: a check with landing and swingarm loads that finds the lower rear mount too weak; a real frame that differs from the scan by more than the 1.1 mm gap; a wet clutch that slips in the engine oil that is chosen; or a decompressor that comes back out above idle speed.
+
+## D-23 Oil feeds to both cylinder heads, chest drains and a larger tank feed in the custom engine (2026-12-24)
+Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #160. They answer the failure "camshafts and rockers run dry" from the review on issue #60. Nothing has been built. The figures and their basis are in [`model/README.md`](../model/README.md).
+
+- **Internal feed.** Filtered oil reaches each head through drillings in the case, barrel and head. The original uses a pipe inside the flywheel cover (documented, Aprilia's 2003 technical course, page 35). An internal feed needs no pipe or joint that can be knocked. It adds a sealed joint at each end of each barrel.
+- **Jet in the head.** A removable jet of 1.1 mm bore limits each feed, so that the main bearings keep their pressure at idle (calculated).
+- **Drains.** Each cam box drains to its chain tunnel. The two side chests are joined by a drilling and emptied by a second pair of scavenge rotors, so that the crankcase breather valve of D-20 is not bypassed. This settles the first open point of D-20.
+- **Tank feed.** A union of 12 mm bore and a 17 x 7 mm cored slot replace the 7 mm drilling.
+
+**Interface.** No frame mount, output shaft or port face moves. The tank feed hose becomes 12 mm in bore.
+
+Reversal: a bearing wall that fails its target with the new drillings; a gasket maker who cannot seal the oil hole; a flow test that shows too little oil at the camshafts or too little pressure left at the main bearings; or a scavenge pump that cannot empty the chests. The 3D Builds version to go back to is `@BACK@`; the change was saved in `@V@`.

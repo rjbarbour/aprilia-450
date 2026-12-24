@@ -8,12 +8,12 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 56 | 113 |
-| Bodies counted in the model | no model | 223 |
+| Lines | 56 | 115 |
+| Bodies counted in the model | no model | 229 |
 | Standard XV part | 40 | 7 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 25 |
-| Off the shelf | 11 | 43 |
+| Off the shelf | 11 | 45 |
 | Custom | 5 | 38 |
 
 The rows from "Standard XV part" down count lines, not pieces.
@@ -110,17 +110,20 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Qty | Description to order by | Material | Process in the model | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Oil pump | 1 | Twin gerotor pump: feed and scavenge rotors on one shaft | Aluminium and steel | bought | Global parts bin |  | Bought rotors in a custom housing |
+| Oil pump | 1 | Gerotor pump with four rotor sets on one shaft: feed, crank scavenge and one scavenge set for each side chest | Aluminium and steel | bought | Global parts bin |  | Bought rotors in a custom housing. Four rotor sets: feed, crank scavenge and one for each side chest. No source has been looked for, and the widths are not worked out |
 | Oil pump drive gear and shaft | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Oil filter element | 1 | Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside | Filter paper and steel | bought | Global parts bin |  |  |
 | Oil filter cap | 1 |  | 6061-T6 | turn then mill | Custom |  |  |
 | Oil pressure relief valve | 1 | Screw-in oil pressure relief valve cartridge, M12 x 1, opening at 500 kPa, with sealing washer | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 2 | Straight hose union M14 x 1.5, neck 16, 12 mm hose tail, with bonded seal | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 1 | Straight hose union M14 x 1.5, neck 22, 12 mm hose tail, with bonded seal | Steel | bought | Off the shelf |  |  |
-| Oil hose union | 1 | Straight hose union M14 x 1.5, neck 36, 12 mm hose tail, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 2 | Straight hose union M14 x 1.5, 8 mm bore, neck 16, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 1 | Straight hose union M14 x 1.5, 8 mm bore, neck 36, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
+| Oil hose union | 1 | Straight hose union M18 x 1.5, 12 mm bore, neck 26, tail for a {hose} mm hose, with bonded seal | Steel | bought | Off the shelf |  |  |
 | Crankcase breather reed valve | 1 | Reed valve, one petal, 12 mm port, on a 2 mm plate | Aluminium | bought | Off the shelf |  | One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out |
 | Crankcase breather reed valve screw | 2 | Low head screw M4 x 8, with thread-locker | Steel | bought | Off the shelf |  |  |
+| Oil jet to the cylinder head | 2 | Screw-in jet M5 x 0.8, 1.2 mm hole, 7 long, with a screwdriver slot | Brass | bought | Off the shelf |  | M5 x 0.8 with a 1.2 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen |
+| O-ring, head oil riser | 2 | O-ring 4 x 1.5 mm, FKM 75 | FKM rubber | bought | Off the shelf |  |  |
 | Oilway plug | 1 | Tapered screw plug M10 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
+| Oilway plug | 2 | Tapered screw plug M6 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
 | Oilway plug | 1 | Tapered screw plug M8 x 1 with hexagon socket, DIN 906, fitted flush with thread sealant | Steel | bought | Off the shelf |  |  |
 | Water pump housing | 1 |  | A380 aluminium | cast then machine | Custom |  |  |
 | Water pump gear and shaft | 1 |  | Stainless steel | machine | Custom |  |  |
@@ -294,7 +297,7 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | --- | --- | --- |
 | Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Stator screw M5; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
-| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Crankcase breather reed valve; Crankcase breather reed valve screw; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Oil seal, 25 x 40 x 7; Selector shaft oil seal, 15 x 21 x 3; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
+| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Main bearing half-shells, pair; Guard screw; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Piston ring; Head stud; Inlet valve; Exhaust valve; Valve spring; Spring retainer and collets; Bucket tappet; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Oil pump; Oil filter element; Oil pressure relief valve; Oil hose union; Crankcase breather reed valve; Crankcase breather reed valve screw; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Primary pinion; Clutch basket with primary gear; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Gearbox output gear; Selector drum and shaft; Gearbox bearing, 25 mm bore; Gearbox bearing, 17 mm bore; Oil seal, 25 x 40 x 7; Selector shaft oil seal, 15 x 21 x 3; Retaining plate screw; Front sprocket; Throttle body; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Valve guide; Valve seat; Selector forks, shafts and detent; Clutch spring; Clutch release mechanism and hub nut; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Cover, cam cap and clutch spring screws; Gaskets, O-rings and seals |
 | Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
 | Custom engine | Model says made, source says bought | Piston |

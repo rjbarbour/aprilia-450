@@ -140,6 +140,9 @@ def cylinder(cy):
     s.use('barrel', 'barrel', hand=hand); s.fix('barrel_on', 'world', 'barrel.base')
     s.use('gasket', 'head_gasket'); s.fix('gasket_on', 'barrel.top', 'gasket.base')
     s.use('head', 'head', hand=hand); s.fix('head_on', 'barrel.top', 'head.base', off='0, 0, 0.75')
+    s.use('oil_ring', 'oil_ring'); s.fix('oil_ring_in', 'barrel.oil_ring_seat', 'oil_ring.base')
+    s.use('oil_jet', 'oil_jet'); s.fix('oil_jet_in', 'head.oil_jet_seat', 'oil_jet.seat')
+    s.use('oil_plug', 'oil_plug_flush', d=6); s.fix('oil_plug_in', 'head.oil_plug_seat', 'oil_plug.seat'); s.a('  fit oil_plug_thread = threaded(oil_plug, head, pitch: 1)')
     i = 0
     for sx in (44, -44):
         for sy in (40.5, -40.5):
@@ -233,7 +236,7 @@ o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
 o.use('filter_element', 'filter_element'); o.fix('filter_element_in', 'filter_seat', 'filter_element.base')
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
-o.use('feed_union', 'oil_spigot'); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
+o.use('feed_union', 'oil_spigot', reach=26, thread=18, bore=12); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
 o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
 o.use('pressure_plug', 'oil_plug_flush', d=10); o.fix('pressure_plug_in', 'pressure_plug_seat', 'pressure_plug.seat')
 o.use('main_feed_plug', 'oil_plug_flush'); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')

@@ -198,6 +198,28 @@ Draft choices by Claude. Nothing here has been built or tested. Unless marked ot
 6. **Case rear edge.** The outline below the swingarm pivot is cut back, joint screw 9 moves from (201, -50) to (207, -28), and the recess for the frame's lugs slopes. In the mock-up the case overlapped the frame's lower beam by up to 9.1 mm; it now clears it by 1.1 mm (measured against the frame scan, which is lined up to within 1 to 4 mm). No mount moves. The thinnest wall is still 2.0 mm in both halves. About 4 mm of metal is left behind the lower rear mount's hole, and 2 mm at its two outer corners. The lowest fatigue factor at that mount is 3.2, against a target of 1.5, under the chain and shaking loads ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765), calculated on assumed material strengths). Landing loads and swingarm loads are not included.
 7. **Valve cover.** The roof and front slope, with 2.5 mm walls (chosen in drafting, set in [`valve_cover.part.txt`](source/valve_cover.part.txt); was 3 mm). In the mock-up it clears the oil tank by 3.4 mm, where it touched before, and the rear shock by 20 mm (measured in the mock-up, [`bike_gaps.txt`](checks/results-1798075416-7866/bike_gaps.txt); the oil tank's shape is assumed).
 
+## Oil to the cylinder heads and back, and a larger tank feed (issue #160)
+
+Draft choices by Claude. Nothing here has been built or tested. Sizes are chosen in drafting (assumed) and set in `generators/cases.py` and the part files, unless marked otherwise. Flows and pressures are calculated in [`tools/budgets`](../tools/budgets/results.md). Lengths and metal thicknesses are measured on the model by `checks/headoil.py`; its record is [`headoil.txt`](checks/results-@V@/headoil.txt).
+
+1. **Feed through the cases.** The front head is fed from the end of the clean gallery in the right half. The rear head is fed from the channel behind the left main bearing's shell. Each feed is a 4 mm drilling to the cylinder deck, in a rib on the outside of the chamber wall.
+2. **Feed through the barrel and head.** The oil rises through each barrel outside the coolant jacket. An O-ring in the barrel's lower face seals it at the case, and the head gasket at the top. The gasket needs a pressed ring round the hole, which is not drawn.
+3. **Jet.** A screwed jet of 1.1 mm bore at the foot of the head's drilling limits the flow. It can be reached with the head off. There is no strainer ahead of it: the oil has passed the filter. At 1.2 mm the two heads and the bearings would take all the oil that the pump delivers at 2,000 rpm (calculated).
+4. **Flow.** The two heads together take 1.3, 1.8, 2.1 and 2.1 l/min at 2,000 rpm, 5,000 rpm, 70 mph and the rev limit. The pressure left behind the jet is 26, 48, 62 and 60 kPa (calculated).
+5. **In the head.** A 3.5 mm gallery across the head feeds both camshaft bearings and three 0.9 mm holes that spray up at the lobes. The turning camshaft is meant to carry oil on to the rocker pad and the buckets. The rocker pivot has no drilling of its own.
+6. **Back to the case.** An 8 mm drain leads from the low corner of each cam box to the cam chain tunnel. About 31 cm³ of oil stays in the front cam box and 4 cm³ in the rear one with the bike upright (calculated).
+7. **Side chests.** A 7 mm drilling joins the floors of the two side chests, and the scavenge pump draws from it through its own pickup. It has no opening into the crank chamber, so gas should not pass the breather valve through it. The scavenge pump is drawn with a second pair of rotors for this, 26 mm long in all. Its flow has not been worked out.
+8. **Tank feed.** The union now has a 12 mm bore and an M18 thread, and a cored slot 17 mm wide and 7 mm high leads to the pump. The suction lost in the two is about 4 kPa with hot oil, where the 7 mm drilling lost 24, and about 24 kPa with oil near 0 °C at idle, where it lost 100 (calculated).
+9. **Metal left.** The least metal round a pressure drilling is 2.1 mm, in the front barrel. The left half's chest drain also has 2.1 mm.
+
+The same save corrects three faults from the assembly review ([issue #59](https://github.com/rjbarbour/aprilia-450/issues/59#issuecomment-8016983004)):
+
+- **F1.** The right half's clutch chest wall is cut back so that the lay shaft gear clears it, by 0.97 mm as measured. The wall is about 3.4 mm thick there (calculated).
+- **F2.** The Build it tab fits the first starter idler's circlip after the starter gear.
+- **F3.** The Build it tab fits the front piston's circlips from the correct sides.
+
+**Not checked.** The strength of the bearing walls with the new drillings. The flow with a worn pump or worn bearings. The return of oil at a steep lean, uphill or downhill.
+
 ## Changed in this version (issue #67)
 
 1. Piston: the four valve pockets are deeper, and the inlet pockets are 2 mm narrower so that 3 mm of metal stays over the top ring groove. Deepening alone left 2.83 mm (`trial1_topland.txt`).

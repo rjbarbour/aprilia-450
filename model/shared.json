@@ -35,6 +35,8 @@
     "guard_a_z": {"value": 78.42, "status": "assumed", "about": "Upper sprocket guard screw, above the crank"},
     "guard_b_y": {"value": 108.83, "status": "assumed", "about": "Lower sprocket guard screw, behind the crank"},
     "guard_b_z": {"value": -10.57, "status": "assumed", "about": "Lower sprocket guard screw, above the crank"},
+    "oil_x": {"value": 52, "status": "assumed", "about": "Oil riser to the head, from the bore's axis along the crank"},
+    "oil_y": {"value": -32, "status": "assumed", "about": "Oil riser to the head, from the bore's axis across the crank"},
     "pin_proud": {"value": 0.9, "status": "calculated", "about": "Decompressor lift pin, height above the exhaust lobe's base circle when starting (model/checks/decompressor.py)"}
   },
   "copies": [
@@ -128,6 +130,9 @@
     {"in": ["cases.py"], "text": "frame guard_screw_a = place(origin: [72, {guard_a_y}, {guard_a_z}]"},
     {"in": ["cases.py"], "text": "frame guard_screw_b = place(origin: [72, {guard_b_y}, {guard_b_z}]"},
     {"in": ["sprocket_guard.part.txt"], "text": "circle(r: 10, center: [{guard_a_y}, {guard_a_z}]) + circle(r: 10, center: [{guard_b_y}, {guard_b_z}])"},
-    {"in": ["camshaft.part.txt", "decomp_lift_pin.part.txt", "asm.py"], "text": "param proud: length = {pin_proud} in 0.4..1.2"}
+    {"in": ["camshaft.part.txt", "decomp_lift_pin.part.txt", "asm.py"], "text": "param proud: length = {pin_proud} in 0.4..1.2"},
+    {"in": ["cases.py"], "text": "HX, HY = {oil_x}, {oil_y}\n"},
+    {"in": ["barrel.part.txt", "head_gasket.part.txt", "head.part.txt"], "text": "let oil_x = {oil_x}\n"},
+    {"in": ["barrel.part.txt", "head_gasket.part.txt", "head.part.txt"], "text": "let oil_y = {oil_y}\n"}
   ]
 }
