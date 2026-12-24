@@ -310,6 +310,8 @@
     {"in": ["spigot_ring.part.txt"], "text": "polygon([[{bore / 2 + spigot_groove / 2}, 0.45], [{bore / 2 + 5.1}, 0.45], [{bore / 2 + 5.1}, 3.15], [{bore / 2 + spigot_groove / 2}, 3.15]]"},
     {"in": ["valve_guide.part.txt"], "text": "ring = circle(d: {guide_d}) - circle(d: {stem_d + 0.02})"},
     {"in": ["head.part.txt"], "times": 4, "text": "seat_z + 60 * cu]], d: {guide_d})"},
+    {"in": ["head.part.txt"], "times": 2, "text": "seat_z + 42 * cu]], d: {guide_d + 5}, wall: 2.5)", "why": "a sleeve 2.5 thick round each exhaust guide"},
+    {"in": ["valve_guide.part.txt"], "text": "Valve guide, {guide_d} outside, for a {stem_d} mm stem"},
     {"in": ["head.part.txt"], "text": "let in_guide = {in_guide}"},
     {"in": ["head.part.txt"], "text": "let ex_guide = {ex_guide}"},
     {"in": ["valve_guide.part.txt"], "text": "param foot: length = {in_guide} in"},
