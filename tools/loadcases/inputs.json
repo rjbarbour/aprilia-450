@@ -1,0 +1,8 @@
+{
+  "_note": "Inputs to loadcases.py. Everything another tool or the model already holds is read from there. Each entry carries its evidence status; the script stops if one is missing.",
+  "torque_cap": {"value": 42, "unit": "N m at the crank", "status": "documented as a claim: highest published torque for an RXV 450 that agrees with its published power, issue #29, comment 8013063225. Taken for both engines, at every speed (assumed)"},
+  "modified_shell_width": {"value": 16.5, "unit": "mm", "status": "documented, reference data section 11"},
+  "shell_margin": {"value": [1.10, 1.15], "unit": "rating over the largest load", "status": "documented: a maker, King, asks for at least 10 to 15%; source in docs/design-basis.md, section 6"},
+  "speeds": {"custom": {"value": [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000], "status": "chosen, up to the rev ceiling"},
+             "modified": {"value": [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000], "status": "chosen, up to the limiter of D-15"}}
+}
