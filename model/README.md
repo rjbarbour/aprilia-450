@@ -1,6 +1,6 @@
 # Model source
 
-Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-24 from the claude.ai 3D Builds design at version `1798075416-7866`. Every design file here is from that version, which adds the chain guides, decompressor, starter clutch and gearbox seals and clears the frame (issues #15 and #138, decision D-22).
+Snapshot of the second-pass draft of the 77° V-twin, taken on 2026-12-24 from the claude.ai 3D Builds design at version `1798076302-4671`. Every design file here is from that version. Version `1798075416-7866` added the chain guides, decompressor, starter clutch and gearbox seals and cleared the frame (issues #15 and #138, decision D-22). Version `1798076302-4671` differs from it only in the drain hole of the crankcase breather valve, which moves by about 0.06 mm to the place set in `cases.py` (issue #13). The checks on `1798075416-7866` were not all repeated for that; the build was, with the same bodies, mass and messages.
 
 Nothing here has been built. The model is a draft with known faults, listed at the end of this file. Someone qualified must check the design before anything is made or run.
 
