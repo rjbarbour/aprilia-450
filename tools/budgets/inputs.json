@@ -1,26 +1,21 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798072148-e299", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
+    "model_version": {"value": "1798075416-7866", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Cover, cam cap and clutch spring screws, about 40", 250, 320, 450],
       ["Gaskets, O-rings and lip seals", 60, 100, 160],
       ["Valve guides and seats, less the metal they replace", 60, 100, 150],
-      ["Chain guides and tensioners", 200, 300, 450],
-      ["Decompressors", 20, 40, 60],
       ["Clutch release mechanism, springs and hub nut", 200, 300, 450],
       ["Primary gear in steel; it is drawn in aluminium with the basket", 200, 300, 450],
       ["Selector forks, shafts and detent, less the drum's surplus: it is drawn solid", -250, -100, 100],
-      ["Crank thrust washers, nuts and keys, cam sprocket screws", 100, 150, 220],
+      ["Crank nut on the right, keys, cam sprocket screws", 60, 90, 140],
+      ["Oil cooler with its bracket and guard, without hoses", 400, 600, 900],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
       ["Water pump impeller and seals", 40, 60, 90],
       ["Sensors, switches, stator screws and leads", 80, 130, 200],
       ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
-    ]},
-    "proposed_savings": {"unit": "g", "status": "calculated from the model on issue #60; proposals, not in the model", "value": [
-      ["Case rear edge cut back for the frame beam", -148],
-      ["Two reshaped valve covers", -106]
     ]},
     "perhaps_excluded": {"value": ["throttle", "sleeve", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"}
   },

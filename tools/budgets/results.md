@@ -4,18 +4,18 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798072148-e299. 175 bodies, **36.46 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798075416-7866. 223 bodies, **36.73 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.96 | 25% | case right 4.58, case left 4.38 |
-| Clutch and gearbox | 6.75 | 19% | mainshaft 1.12, shift drum 0.79, clutch pack 0.71 |
-| Front cylinder, head and valve gear | 4.71 | 13% | head 2.27, barrel 0.70, cam 0.32 |
-| Rear cylinder, head and valve gear | 4.71 | 13% | head 2.27, barrel 0.70, cam 0.32 |
-| Crank, rods and pistons | 4.43 | 12% | crank 2.82, rear piston 0.21, front piston 0.21 |
-| Starter and generator | 3.27 | 9% | starter 0.90, stator 0.89, rotor 0.88 |
+| Cases | 8.81 | 24% | case right 4.50, case left 4.31 |
+| Clutch and gearbox | 6.78 | 18% | mainshaft 1.12, shift drum 0.80, clutch pack 0.71 |
+| Rear cylinder, head and valve gear | 4.82 | 13% | head 2.28, barrel 0.71, cam 0.34 |
+| Front cylinder, head and valve gear | 4.82 | 13% | head 2.28, barrel 0.71, cam 0.34 |
+| Crank, rods and pistons | 4.44 | 12% | crank 2.82, rear piston 0.21, front piston 0.21 |
+| Starter and generator | 3.41 | 9% | rotor 0.92, stator 0.89, starter 0.88 |
 | Covers, guard and spacer | 1.43 | 4% | left cover 0.59, right cover 0.57, mount spacer 0.18 |
-| Timing drive | 0.95 | 3% | lay gear 0.35, lay shaft 0.25, lay sprocket left 0.11 |
+| Timing drive | 1.00 | 3% | lay gear 0.35, lay shaft 0.25, lay sprocket left 0.11 |
 | Oil pump, filter and unions | 0.63 | 2% | oil pump gear 0.19, oil pump 0.13, return union 0.07 |
 | Case screws | 0.40 | 1% | case screw 4 0.03, case screw 3 0.03, case screw 2 0.03 |
 | Water pump | 0.20 | 1% | water pump 0.18, water pump shaft 0.02 |
@@ -27,24 +27,22 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Cover, cam cap and clutch spring screws, about 40 | 250 | 320 | 450 |
 | Gaskets, O-rings and lip seals | 60 | 100 | 160 |
 | Valve guides and seats, less the metal they replace | 60 | 100 | 150 |
-| Chain guides and tensioners | 200 | 300 | 450 |
-| Decompressors | 20 | 40 | 60 |
 | Clutch release mechanism, springs and hub nut | 200 | 300 | 450 |
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
 | Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
-| Crank thrust washers, nuts and keys, cam sprocket screws | 100 | 150 | 220 |
+| Crank nut on the right, keys, cam sprocket screws | 60 | 90 | 140 |
+| Oil cooler with its bracket and guard, without hoses | 400 | 600 | 900 |
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Water pump impeller and seals | 40 | 60 | 90 |
 | Sensors, switches, stator screws and leads | 80 | 130 | 200 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **1,120** | **1,980** | **3,260** |
+| **Sum** | **1,260** | **2,180** | **3,570** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 36.5 | +4.1 kg, +13% |
-| With the two proposed savings on issue #60 | 36.2 | +3.8 kg, +12% |
-| And with the parts not drawn | 38.2 (37.3 to 39.5) | +5.8 kg (+4.9 to +7.1), +18% |
-| The same, less parts the claim may leave out | 37.1 | +4.7 kg |
+| As drawn | 36.7 | +4.3 kg, +13% |
+| And with the parts not drawn | 38.9 (38.0 to 40.3) | +6.5 kg (+5.6 to +7.9), +20% |
+| The same, less parts the claim may leave out | 37.9 | +5.5 kg |
 
 The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 1.06 kg. Oil, coolant and hoses are in none of these figures.
 

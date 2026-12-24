@@ -1,0 +1,35 @@
+Gaps in the whole-bike mock-up, mm, from the build tool's --gap command. Points are in the bike's axes.
+The mock-up holds a scanned SXV 450 frame, lined up with the engine's mounts to within 1 to 4 mm. Hose, exhaust and air box shapes are guessed.
+"engine.cooler" is the box of 140 x 45 x 75 mm kept free for an oil cooler; it is not part of the engine model.
+
+from engine.lube.crank_breather_union
+GAP to services.coolant_cold (body 1): 16.309 mm at [-16.5, -35.05, 154.06] mm
+GAP to bodywork.air_box (body 3): 39.216 mm at [-27.5, -48.14, 176.76] mm
+GAP to chassis.castings (body 5): 47.658 mm at [-37.17, -32.53, 155.19] mm
+GAP to services.coolant_hot (body 0): 84.652 mm at [-30.28, -48.83, 176.11] mm
+GAP to engine.front.tensioner (body 7): 91.345 mm at [-31.06, -55.72, 169.66] mm
+GAP to chassis.tubes (body 4): 107.271 mm at [-33.69, -31.55, 162.15] mm
+GAP to services.exhaust_front (body 6): 124.011 mm at [-32.92, -51.78, 173.35] mm
+GAP to services.oil_hoses (body 2): 143.656 mm at [-22.27, -55.19, 170.15] mm
+from engine.cooler
+GAP to engine.case_left (body 0): 9.014 mm at [50, -157.51, 9.35] mm
+GAP to services.oil_hoses (body 2): 9.182 mm at [50, -164.13, -45.74] mm
+GAP to services.exhaust_front (body 3): 18.628 mm at [-35.61, -199.86, 34.1] mm
+GAP to engine.case_right (body 1): 34.016 mm at [-65, -155.18, 28.73] mm
+GAP to engine.lube.oil_filter (body 4): 51.828 mm at [33.56, -164.13, -45.74] mm
+from engine.front.cover
+GAP to services.oil_tank (body 0): 3.429 mm at [14.93, -171.72, 242.46] mm
+GAP to services.oil_hoses (body 1): 7.729 mm at [42.8, -181.49, 224.58] mm
+GAP to services.coolant_hot (body 2): 9.356 mm at [-92.74, -144.69, 267.7] mm
+GAP to engine.front.decomp_weight (body 4): 9.5 mm at [40.3, -158.02, 216.01] mm
+GAP to chassis.tubes (body 3): 64.998 mm at [-93.19, -137.76, 263.15] mm
+from engine.rear.cover
+GAP to chassis.tubes (body 1): 1.165 mm at [84.46, 115.82, 276.93] mm
+GAP to chassis.castings (body 2): 5.795 mm at [77.32, 100.57, 287.21] mm
+GAP to engine.rear.decomp_weight (body 3): 9.5 mm at [-50.3, 119.08, 237.93] mm
+GAP to rear_end.shock (body 0): 20.218 mm at [-1.62, 190.97, 183.35] mm
+
+Case halves to the frame castings, away from the bolted mount faces (sampled points, |x| more than 3 mm from a mount face): least 1.15 mm at [-30.5, 185.4, -98.6].
+Before the rear edge was cut back the same pair overlapped by up to 9.1 mm at [-20.8, 191.1, -100.4].
+Box to the front tyre with the fork moved through 300 mm along its own line: least 46.5 mm (calculated from the axle position and a tyre radius of 347 mm).
+Overlaps that remain and are not from this change: throttles, injectors, inlet sleeves and valve covers with the guessed air box; the sprocket guard with a frame casting by about 3 mm.
