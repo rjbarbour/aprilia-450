@@ -15,8 +15,8 @@
   {"parts": ["rear.gasket", "rear.barrel"], "reason": "The head gasket seals on the barrel."},
   {"parts": ["rear.gasket", "rear.head"], "reason": "The head gasket seals on the head."},
   {"parts": ["rear.cover", "rear.head"], "reason": "The valve cover seals on the head."},
-  {"parts": ["lube.cooler_bracket", "case_right"], "reason": "The case carries the oil cooler's bracket."},
   {"parts": ["starting.starter", "case_left"], "reason": "The case carries the starter motor."},
+  {"parts": ["lube.cooler_bracket", "case_right"], "reason": "The case carries the oil cooler's bracket."},
   {"parts": ["covers.left_cover", "case_left"], "reason": "The alternator cover seals on the left case half."},
   {"parts": ["covers.right_cover", "case_right"], "reason": "The clutch cover seals on the right case half."},
   {"parts": ["cooling.water_pump", "covers.left_cover"], "reason": "The alternator cover carries the water pump."},
@@ -30,6 +30,16 @@
   {"parts": ["gearbox.clutch_bush", "gearbox.mainshaft"], "reason": "The input shaft carries the clutch basket's bearing."},
   {"parts": ["gearbox.clutch_pack", "gearbox.clutch_hub"], "reason": "The inner plates drive the hub."},
   {"parts": ["gearbox.clutch_pack", "gearbox.pressure_plate"], "reason": "The pressure plate clamps the plates."},
+  {"parts": ["gearbox.clutch_nut", "gearbox.clutch_hub"], "reason": "The nut holds the clutch hub on the input shaft."},
+  {"parts": ["gearbox.clutch_nut", "gearbox.mainshaft"], "reason": "The nut screws onto the input shaft."},
+  {"parts": ["gearbox.lifter_plate", "gearbox.pressure_plate"], "reason": "The lifter plate is screwed to the pressure plate's posts."},
+  {"parts": ["gearbox.lifter_plate", "gearbox.release_bearing"], "reason": "The release bearing pushes the lifter plate."},
+  {"parts": ["gearbox.release_bearing", "gearbox.release_piece"], "reason": "The release piece pushes the bearing."},
+  {"parts": ["covers.release_shaft", "gearbox.release_piece"], "reason": "The shaft's flat pushes the release piece."},
+  {"parts": ["covers.release_shaft", "covers.release_bearing_foot"], "reason": "The bearing carries the release shaft."},
+  {"parts": ["covers.release_shaft", "covers.release_bush"], "reason": "The bush carries the release shaft beside the piece."},
+  {"parts": ["covers.release_shaft", "covers.release_bearing_top"], "reason": "The bearing carries the release shaft."},
+  {"parts": ["covers.release_bush", "covers.right_cover"], "reason": "The clutch cover carries the bush."},
   {"parts": ["starting.stator", "covers.left_cover"], "reason": "The alternator cover carries the stator."},
   {"parts": ["front.inlet_spacer", "front.head"], "reason": "The inlet screws clamp the spacer between the head and the throttle body."},
   {"parts": ["front.inlet_spacer", "front.throttle"], "reason": "The inlet screws clamp the spacer between the head and the throttle body."},
@@ -55,7 +65,6 @@
   {"parts": ["rear.washer_3", "rear.head"], "reason": "The washer clamps the head."},
   {"parts": ["rear.stud_4", "rear.washer_4"], "reason": "The stud's nut clamps the washer."},
   {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."},
-  {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."},
-  {"parts": ["lube.cooler_bracket", "case_right"], "reason": "The case carries the oil cooler's bracket."}
+  {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."}
  ]
 }

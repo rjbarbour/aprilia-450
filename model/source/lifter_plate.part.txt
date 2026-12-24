@@ -1,0 +1,28 @@
+partdown 2
+part "Clutch lifter plate" {
+  material "7075-T6"
+  color "#b3b8be"
+  // why: comes with the complete clutch, which the basket lists
+  bought
+  designation ""
+  // why: it holds the outer ends of the six springs and takes the push of the release bearing
+  sketch plan on yz(-138) { plate = circle(d: 79) - circle(d: 26.2) }
+  plate = extrude(plan, 4)
+  let post_r = 31.5
+  // why: the screw heads lie flush, because the plate turns with the engine and the release shaft crosses close outside it
+  frame outer_face = place(origin: [-138, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(outer_face, at: ring(center: [0, 0], d: 2 * post_r, count: 6), d: 6.4, countersink_d: 11.7)
+  // The bowl for the release bearing, sunk between the springs so that the cover needs less depth
+  sketch cup_plan on yz(-138) { cup = circle(d: 32) - circle(d: 26.2) }
+  cup = extrude(cup_plan, 7.5)
+  sketch floor_plan on yz(-133) { floor = circle(d: 32) }
+  floor = extrude(floor_plan, 2.5)
+  frame bearing_seat = place(origin: [-133, 0, 0], z: [-1, 0, 0], x: [0, 0.5, 0.86603])
+  frame screw_1 = place(origin: [-138, post_r, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_2 = place(origin: [-138, post_r / 2, post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_3 = place(origin: [-138, -post_r / 2, post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_4 = place(origin: [-138, -post_r, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_5 = place(origin: [-138, -post_r / 2, -post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_6 = place(origin: [-138, post_r / 2, -post_r * 0.866025], z: [-1, 0, 0], x: [0, 1, 0])
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

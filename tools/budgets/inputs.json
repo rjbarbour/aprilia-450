@@ -1,12 +1,11 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798089238-b311", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
+    "model_version": {"value": "1798090887-3062", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
-      ["Clutch spring screws, about 6", 25, 40, 60],
-      ["Gaskets, O-rings and lip seals, less the stem seals, spigot rings and starter ring now drawn", 40, 80, 140],
-      ["Clutch release mechanism, springs and hub nut", 200, 300, 450],
+      ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
+      ["Clutch cable's adjuster and the release arm's return spring; the rest of the release is now drawn", 10, 20, 40],
       ["Primary gear in steel; it is drawn in aluminium with the basket", 200, 300, 450],
       ["Selector forks, shafts and detent, less the drum's surplus: it is drawn solid", -250, -100, 100],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],

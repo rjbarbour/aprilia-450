@@ -4,8 +4,8 @@ part "Ball bearing" {
   color "#c8ccd1"
   bought
   designation "Deep-groove ball bearing {bore} x {outer} x {width}"
-  param bore: length = 25 in 10..40 "Bore"
-  param outer: length = 52 in 20..80 "Outside diameter"
+  param bore: length = 25 in 8..40 "Bore"
+  param outer: length = 52 in 12..80 "Outside diameter"
   param width: length = 15 in 4..20 "Width"
   sketch plan on xy { ring = circle(d: outer) - circle(d: bore + 0.02) }
   bearing = extrude(plan, width, both: true)
