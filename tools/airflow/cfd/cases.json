@@ -1,5 +1,5 @@
 {
- "_note": "Cases for port_flow.py. Lifts in mm; 7.4 and 6.5 are the drawn full lifts after the valve clearance. 'body' adds the 38 mm throttle body: joint 'taper' is the 4 mm spacer as drawn, 'open' an unfilled 4 mm gap, 'none' the body hard against the 36 mm head bore, leaving a 1 mm step all round. 'relief' opens the pocket in the chamber roof out from the valve seat at that angle, to show what the straight pocket as drawn costs. 'fine' repeats a case with smaller cells. At 1.5 mm lift the gap between the valve head and its straight pocket (0.75 mm inlet, 0.5 mm exhaust) is one or two cells wide, so that case reads low; see README.md.",
+ "_note": "Cases for port_flow.py. Lifts in mm; 7.4 and 6.5 are the drawn full lifts after the valve clearance. 'body' adds the throttle body, with the bore and joint length drawn in model/source/inlet_spacer.part.txt unless 'gap' is given: joint 'taper' is the 4 mm spacer as drawn, 'open' an unfilled 4 mm gap, 'none' the body hard against the 36 mm head bore, leaving a 1 mm step all round. 'relief' opens the pocket in the chamber roof out from the valve seat at that angle, to show what the straight pocket as drawn costs. 'fine' repeats a case with smaller cells. At 1.5 mm lift the gap between the valve head and its straight pocket (0.75 mm inlet, 0.5 mm exhaust) is one or two cells wide, so that case reads low; see README.md.",
  "cases": {
   "inlet-7.4": {
    "side": "inlet",
@@ -77,8 +77,6 @@
    "side": "inlet",
    "lift": 7.4,
    "body": {
-    "bore": 38,
-    "gap": 4,
     "joint": "taper"
    }
   },
@@ -86,8 +84,6 @@
    "side": "inlet",
    "lift": 7.4,
    "body": {
-    "bore": 38,
-    "gap": 4,
     "joint": "open"
    }
   },
@@ -95,7 +91,6 @@
    "side": "inlet",
    "lift": 7.4,
    "body": {
-    "bore": 38,
     "gap": 0,
     "joint": "none"
    }
@@ -104,8 +99,6 @@
    "side": "inlet",
    "lift": 7.4,
    "body": {
-    "bore": 38,
-    "gap": 4,
     "joint": "taper",
     "butterfly": false
    }
