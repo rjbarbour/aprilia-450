@@ -1,0 +1,20 @@
+passage                                  length   blocked least metal round it, mm
+front feed, gallery to deck             155.0     0 of 155  2.4, 23 mm from the first end
+rear feed, bearing channel to deck      113.1     0 of 113  2.4, 8 mm from the first end
+chest drain, left half                   82.9     0 of 83  2.1, 12 mm from the first end
+chest drain, right half, to the pump     41.1     0 of 41  2.4, 21 mm from the first end
+front barrel riser                       41.0     0 of 41  2.1, 7 mm from the first end
+front head riser                         72.1     0 of 72  3.4, 9 mm from the first end
+front cam box drain                      87.9     0 of 88  2.9, 18 mm from the first end
+front cross gallery                     110.5     0 of 110  2.1, 4 mm from the first end
+front feed to a camshaft bearing         25.7     0 of 26  2.9, 18 mm from the first end
+front feed to a camshaft bearing         25.7     0 of 26  2.9, 18 mm from the first end
+rear barrel riser                        41.0     0 of 41  2.9, 8 mm from the first end
+rear head riser                          72.1     0 of 72  3.4, 9 mm from the first end
+rear cam box drain                       87.9     0 of 88  2.9, 18 mm from the first end
+rear cross gallery                      110.5     0 of 110  2.1, 4 mm from the first end
+rear feed to a camshaft bearing          25.7     0 of 26  2.9, 18 mm from the first end
+rear feed to a camshaft bearing          25.7     0 of 26  2.9, 18 mm from the first end
+
+front cam box: 713 cm3 of open space, 32 cm3 of oil left standing, deepest 20 mm, at [-48.0, 51.0, 46.0] in the head's axes
+rear cam box: 711 cm3 of open space, 7 cm3 of oil left standing, deepest 20 mm, at [-48.0, -30.0, 50.0] in the head's axes

@@ -13,7 +13,7 @@ gx, gy, gz = np.meshgrid(xs, xs, zs, indexing='ij')
 pts = O + gx[..., None]*X + gy[..., None]*Y + gz[..., None]*Z
 f = paths.scratch('chamber_%s.txt' % cyl)
 np.savetxt(f, pts.reshape(-1, 3), fmt='%.3f')
-bodies = ','.join([cyl + '.' + b for b in ('head', 'barrel', 'gasket', 'in_a_valve', 'in_b_valve', 'ex_a_valve', 'ex_b_valve', 'plug')] + ['crank_train.%s_piston' % cyl, 'crank_train.%s_ring_top' % cyl])
+bodies = ','.join([cyl + '.' + b for b in ('head', 'barrel', 'gasket', 'in_a_valve', 'in_b_valve', 'ex_a_valve', 'ex_b_valve', 'in_a_seat', 'in_b_seat', 'ex_a_seat', 'ex_b_seat', 'plug')] + ['crank_train.%s_piston' % cyl, 'crank_train.%s_ring_top' % cyl])
 import os
 SAVE = f + '.npy'
 if len(sys.argv) > 4 and os.path.exists(SAVE): d = np.load(SAVE)

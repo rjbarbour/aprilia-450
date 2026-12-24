@@ -6,18 +6,18 @@ Written by `loadcases.py`; do not edit by hand. Every figure is calculated, from
 
 At each speed the inlet pressure ratio is the raised set's 1.144, or the lower one that brings the torque down to 42 N m. Loads are the highest over the cycle. "Strongest" is a single cycle at 1.2 times the average pressure.
 
-### Custom, 11.78:1
+### Custom, 11.32:1
 
 | rpm | Inlet pressure ratio | Torque, N m | Power, hp | Peak pressure, MPa | Rod bearing, average, kN (MPa) | Rod bearing, strongest, kN (MPa) | Left main, kN | Right main, kN | Highest main, MPa |
 |---|---|---|---|---|---|---|---|---|---|
-| 2,000 | 1.098 | 42.0 | 12 | 7.2 | 31.6 (53) | 38.1 (64) | 19.4 | 19.4 | 21 |
-| 3,000 | 1.062 | 42.0 | 18 | 7.1 | 30.1 (51) | 36.6 (61) | 18.8 | 18.8 | 21 |
-| 4,000 | 1.057 | 42.0 | 24 | 7.1 | 28.9 (49) | 35.3 (59) | 18.4 | 18.4 | 20 |
-| 5,000 | 1.067 | 42.0 | 29 | 7.1 | 27.5 (46) | 34.0 (57) | 18.0 | 18.0 | 20 |
-| 6,000 | 1.083 | 42.0 | 35 | 7.2 | 26.0 (44) | 32.5 (55) | 17.6 | 17.6 | 19 |
-| 7,000 | 1.103 | 42.0 | 41 | 7.4 | 24.2 (41) | 30.9 (52) | 17.2 | 17.2 | 19 |
-| 8,000 | 1.128 | 42.0 | 47 | 7.5 | 22.2 (37) | 29.0 (49) | 16.7 | 16.7 | 18 |
-| 9,000 | 1.144 | 41.1 | 52 | 7.5 | 19.4 (33) | 26.2 (44) | 15.9 | 15.8 | 17 |
+| 2,000 | 1.100 | 42.0 | 12 | 7.0 | 30.7 (52) | 37.0 (62) | 18.9 | 18.9 | 21 |
+| 3,000 | 1.066 | 42.0 | 18 | 6.9 | 29.2 (49) | 35.5 (60) | 18.2 | 18.2 | 20 |
+| 4,000 | 1.061 | 42.0 | 24 | 6.9 | 28.0 (47) | 34.2 (58) | 17.8 | 17.8 | 20 |
+| 5,000 | 1.070 | 42.0 | 29 | 6.9 | 26.6 (45) | 32.9 (55) | 17.5 | 17.5 | 19 |
+| 6,000 | 1.086 | 42.0 | 35 | 7.0 | 25.1 (42) | 31.4 (53) | 17.1 | 17.1 | 19 |
+| 7,000 | 1.107 | 42.0 | 41 | 7.1 | 23.3 (39) | 29.8 (50) | 16.6 | 16.6 | 18 |
+| 8,000 | 1.133 | 42.0 | 47 | 7.3 | 21.3 (36) | 27.9 (47) | 16.2 | 16.2 | 18 |
+| 9,000 | 1.144 | 40.6 | 51 | 7.3 | 18.2 (31) | 24.8 (42) | 15.2 | 15.1 | 17 |
 
 ### Modified original, 12:1
 
@@ -41,7 +41,7 @@ The rating that leaves 10% to 15% over the strongest cycles.
 
 | Engine | Worst speed | Strongest cycles, MPa | Rating needed, MPa |
 |---|---|---|---|
-| Custom | 2,000 | 64 | 71 to 74 |
+| Custom | 2,000 | 62 | 68 to 72 |
 | Modified original | 2,000 | 67 | 73 to 77 |
 
 ## Force on the head
@@ -50,10 +50,10 @@ Pressure acts out to the ring where the gasket seals. The gasket's opening as dr
 
 | Case, custom engine, 3,000 rpm | Pressure, MPa | Force over the bore, kN | Force over the 77 mm opening, kN |
 |---|---|---|---|
-| 42 N m, average | 7.1 | 32 | 33 |
-| 42 N m, strongest | 8.5 | 39 | 40 |
-| Raised set, average | 7.7 | 35 | 36 |
-| Raised set, strongest | 9.3 | 42 | 43 |
+| 42 N m, average | 6.9 | 31 | 32 |
+| 42 N m, strongest | 8.3 | 37 | 38 |
+| Raised set, average | 7.5 | 34 | 35 |
+| Raised set, strongest | 9.0 | 41 | 42 |
 
 ## Low-speed running
 
@@ -61,8 +61,8 @@ Speed swing over one cycle, highest to lowest, as a share of the mean, for the c
 
 | Custom engine, state | rpm | Peak pressure, MPa | Speed swing |
 |---|---|---|---|
-| Lane, firm and level | 2,849 | 1.6 | 13% |
-| Lane, soft climb | 2,602 | 2.1 | 22% |
+| Lane, firm and level | 2,849 | 1.5 | 13% |
+| Lane, soft climb | 2,602 | 2.0 | 22% |
 | Standing at idle | 1,900 | 1.1 | 18% |
 
 ## Heavier pistons in the modified engine
