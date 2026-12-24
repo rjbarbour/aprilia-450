@@ -18,8 +18,9 @@ def hose(name):
 drilling = num('case_right', r'pressure = cut\(along: .*\], d: ([\d.]+)\)'); reach = math.dist(feed[1:], oil['D'])
 spigot = float(re.search(r'use cooler_return_union = part\("oil_spigot.part".*bore: ([\d.]+)', (root / 'lubrication.asm.txt').read_text()).group(1))
 elbow45 = 2 * num('oil_elbow_45', r'stem = polygon\(\[\[([\d.]+),'); elbow = 2 * num('cooler_elbow', r'stem = polygon\(\[\[([\d.]+),')
+elbow_out = num('cooler_elbow', r'way = cut\(.*\], d: ([\d.]+)\)')
 (li, bi), (lo, bo) = hose('cooler_hose_in'), hose('cooler_hose_out')
-way = [('drilling on from the main gallery', drilling, reach, 1), ('45 degree union', elbow45, 40, 1), ('hose to the cooler', bi, li, 0), ('two elbows', elbow, 60, 2),
+way = [('drilling on from the main gallery', drilling, reach, 1), ('45 degree union', elbow45, 40, 1), ('hose to the cooler', bi, li, 0), ('two elbows, the part in the port', elbow, 2 * num('cooler_elbow', r'param rise: length = ([\d.]+)'), 0), ('two elbows, the turn and the tail', elbow_out, 2 * num('cooler_elbow', r'param reach: length = ([\d.]+)'), 2),
        ('hose from the cooler', bo, lo, 0), ('union on the filter tower', spigot, 45, 1)]
 print('Pressure lost on the way round the cooler, kPa, without the core itself. Calculated')
 print('%-36s %8s %8s %s' % ('', 'bore, mm', 'long, mm', ''.join('%26s' % n for n, _ in FLOWS)))

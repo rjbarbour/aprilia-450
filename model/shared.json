@@ -135,7 +135,13 @@
     "out_right_od": {"value": 47, "status": "documented", "about": "Output shaft bearing on the right, outside diameter"},
     "out_collar": {"value": 32, "status": "measured", "about": "Output shaft collar, outside diameter, which the oil seal runs on"},
     "out_collar_face": {"value": 98.9, "status": "measured", "about": "Output shaft collar, outer face, from the centre plane"},
-    "out_seal_od": {"value": 40, "status": "documented", "about": "Output shaft oil seal, outside diameter"}
+    "out_seal_od": {"value": 40, "status": "documented", "about": "Output shaft oil seal, outside diameter"},
+    "cooler_deep": {"value": 50, "status": "documented", "about": "Oil cooler, thickness of the core (seller's page, linked in model/README.md)"},
+    "cooler_ear_x": {"value": 94, "status": "assumed", "about": "Oil cooler, mounting holes from its middle, across"},
+    "cooler_ear_z": {"value": 45, "status": "assumed", "about": "Oil cooler, mounting holes from its middle, up and down"},
+    "cooler_hole": {"value": 6.6, "status": "assumed", "about": "Oil cooler, clearance holes for its M6 mounts and screws"},
+    "cooler_guard_gap": {"value": 9, "status": "assumed", "about": "Oil cooler, room between the core and the stone guard"},
+    "cooler_hose": {"value": 11, "status": "assumed", "about": "Oil cooler, bore of its two hoses and size of the tails they fit"}
   },
   "copies": [
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
@@ -417,6 +423,18 @@
     {"in": ["cases.py"], "text": "output_bore = cut(along: [[-37, out_y, out_z], [-53, out_y, out_z]], d: {out_right_od})"},
     {"in": ["cases.py"], "text": "seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: {out_seal_od})"},
     {"in": ["asm.py"], "text": "g.use('out_bearing_right', 'bearing', bore={out_right_id}, outer={out_right_od}, width=14)"},
-    {"in": ["asm.py"], "text": "g.use('out_seal', 'oil_seal', inner={out_collar}, outer={out_seal_od}, width=5)"}
+    {"in": ["asm.py"], "text": "g.use('out_seal', 'oil_seal', inner={out_collar}, outer={out_seal_od}, width=5)"},
+    {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt", "cooler_shield.part.txt"], "text": "param deep: length = {cooler_deep} in"},
+    {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt"], "text": "param ear_x: length = {cooler_ear_x} in"},
+    {"in": ["oil_cooler.part.txt", "cooler_guard.part.txt"], "text": "param ear_z: length = {cooler_ear_z} in"},
+    {"in": ["oil_cooler.part.txt"], "times": 2, "text": ", 40, ear_z]], d: {cooler_hole})"},
+    {"in": ["oil_cooler.part.txt"], "times": 2, "text": ", 40, -ear_z]], d: {cooler_hole})"},
+    {"in": ["cooler_guard.part.txt"], "times": 2, "text": "foot + 5, ear_z]], d: {cooler_hole})"},
+    {"in": ["cooler_guard.part.txt"], "times": 2, "text": "foot + 5, -ear_z]], d: {cooler_hole})"},
+    {"in": ["cooler.py"], "times": 2, "text": "repeat(circle(d: {cooler_hole}), at:"},
+    {"in": ["cooler_guard.part.txt", "cooler_shield.part.txt"], "text": "let front = -deep / 2 - {cooler_guard_gap}"},
+    {"in": ["cooler_elbow.part.txt"], "text": "[reach, 0, z0]], d: {cooler_hose})"},
+    {"in": ["oil_elbow_45.part.txt"], "text": "rise + reach * k]], d: {cooler_hose})"},
+    {"in": ["cooler.py"], "text": "d: {cooler_hose + 6}, bend: %g, wall: 3)"}
   ]
 }

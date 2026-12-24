@@ -12,7 +12,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 | `generators/` | Python scripts that write some of the source files, a test of them, and the eight data files they pass between them: `screws.json`, `oil.json`, `fits.json` and `cover_screws.json` (written by `cases.py`), `chainpath.json` (by `chainpath.py`), `cooler.json` (by `cooler.py`), `ports.json` (by `ports.py`) and `camlobes.json` (by `camlobes.py`) | 19 files |
 | `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 43 scripts and three tests, with their recorded outputs for each version |
 | `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
-| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 135 dimensions |
+| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 141 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
@@ -399,7 +399,7 @@ The contact check found a fifth: the two hoses touched where they cross in front
 
 **Not settled**
 
-1. The way round the cooler is calculated to lose 12 kPa at a steady 70 mph and 82 kPa at 9,000 rpm, without the core itself ([`coolerflow.txt`](checks/results-1798087568-0cc2/coolerflow.txt)). The allowance was 50 kPa (assumed). Most of the loss is in the 6 mm drilling and the two 7 mm unions, so those should be made larger.
+1. The way round the cooler is calculated to lose 15 kPa at a steady 70 mph and 98 kPa at 9,000 rpm, without the core itself ([`coolerflow.txt`](checks/results-1798087568-0cc2/coolerflow.txt)). The allowance was 50 kPa (assumed). Most of the loss is in the 6 mm drilling, the two 7 mm unions and the 8 mm tails of the elbows, so those should be made larger.
 2. No thermostat valve of this size has been found.
 3. The stress in the bracket and its natural frequency on the rubber have not been worked out.
 4. The tank's oil hoses need a new route in the mock-up, about 10 mm further out.
