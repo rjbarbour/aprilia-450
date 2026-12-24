@@ -181,6 +181,15 @@ def gearing(out):
     return keep
 
 
+def taper_capacity():
+    """Lowest and highest torque in N m that friction in the crank taper can hold, without the key."""
+    a, cap = math.radians(get("flywheel", "taper_half_angle")), []
+    for k, mu in zip(sorted(get("flywheel", "nut_factor"), reverse=True), sorted(get("flywheel", "taper_friction"))):
+        clamp = get("flywheel", "nut_torque") / (k * get("flywheel", "nut_thread") / 1000)
+        cap.append(mu * clamp * get("flywheel", "taper_radius") / 1000 / (math.sin(a) + mu * math.cos(a)))
+    return cap
+
+
 def flywheel(out, idle_wanted):
     t, m = train()
     p = np.load(HERE / "pressures.npz")
@@ -190,11 +199,7 @@ def flywheel(out, idle_wanted):
     e = np.ptp(np.cumsum(tq - tq.mean()) * math.radians(1))
     out += ["## Flywheel", "", f"Criterion: the energy taken from and given back to the crank within one idle cycle, {e:.0f} J at {rpm:,} rpm with no load, should be no larger a share of the stored energy than it is now. The inertia has to rise as the idle speed falls, by one over speed squared. The custom model's crank, rotor and gears ({own:.5f} kg m²) stand in for the original's.", ""]
     r = get("flywheel", "ring_radius") / 1000
-    cap = []
-    for k, mu in zip(sorted(get("flywheel", "nut_factor"), reverse=True), sorted(get("flywheel", "taper_friction"))):
-        clamp = get("flywheel", "nut_torque") / (k * get("flywheel", "nut_thread") / 1000)
-        a = math.radians(get("flywheel", "taper_half_angle"))
-        cap.append(mu * clamp * get("flywheel", "taper_radius") / 1000 / (math.sin(a) + mu * math.cos(a)))
+    cap = taper_capacity()
     strong = get("flywheel", "strong_cycle")
     peak = 0
     for n in (3000, 5000, 7600, 10000):
