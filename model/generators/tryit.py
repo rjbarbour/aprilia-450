@@ -5,7 +5,8 @@
 The torque map is read from tools/cylinder/cases.csv: the custom engine, middle
 burn, centred 8 degrees after top dead centre, atmospheric inlet. --curves gives
 other torque curves, with the columns tune, rpm, throttle_area and torque_Nm.
-throttle_area 1.0 is needed for each tune; where 0.1 or 0.2 is left out, the
+The throttle areas are 0.1, 0.2 and 1.0, and any other is refused. 1.0 is
+needed for each tune; where 0.1 or 0.2 is left out, the
 cylinder model's part-throttle figure is scaled by the tune's full-throttle one.
 Two or more tunes add a slider, in the order the file names them. Every other
 part of the tab is left as it is, so running it again changes nothing.
@@ -40,6 +41,8 @@ def tunes():
         area.append((int(r['rpm']), round(float(r['torque_Nm']), 2)))
     for name, areas in given.items():
         assert len(areas.get(1.0, ())) > 1, f'{name}: no full-throttle curve'
+        unused = sorted(set(areas) - {0.1, 0.2, 1.0})
+        assert not unused, f'{name}: the tab reads throttle_area 0.1, 0.2 and 1.0 only, not {unused}'
         for area in areas:
             areas[area].sort()
         for part in (0.1, 0.2):
