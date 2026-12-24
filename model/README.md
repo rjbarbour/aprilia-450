@@ -397,9 +397,10 @@ The engine needs 122 N m at the clutch, and the design basis asks for 180. The t
 
 1. The lever is heavy with new plates. If the engine oil is fixed at a high-friction grade, springs a quarter weaker would still hold 180 N m, even on worn plates (calculated).
 2. In cold oil the released clutch is calculated to drag with up to 41 N m at idle, as an upper bound with every gap full of oil. In hot oil the figure is 2.3 N m.
-3. The release piece and the shaft press on each other at about 1,500 MPa along a line. Both are hardened, but no limit for this contact was sourced.
-4. A Rekluse automatic clutch is still possible in principle. Whether one accepts this release has to be asked of the maker.
-5. The brake pedal and the rider's boot are not in the mock-up, and the cover now stands out 9.5 mm further at the release shaft.
+3. With new plates released, the shaft's flat leans 38.5 degrees. It then presses on the release piece with 2.9 kN, at about 1,700 MPa along a line (calculated, without friction). Both are hardened, but no limit for this contact was sourced.
+4. The leaning flat also pushes the release piece sideways with about 1.8 kN (calculated, without friction). The needle bearing passes that to the lifter plate, and the posts then rub on the edges of their holes in the hub. The wear and the extra pull at the lever have not been worked out. A shaft that turns less for the same lift would cut the side force.
+5. A Rekluse automatic clutch is still possible in principle. Whether one accepts this release has to be asked of the maker.
+6. The brake pedal and the rider's boot are not in the mock-up, and the cover now stands out 9.5 mm further at the release shaft.
 
 ## Oil cooler (issue #156)
 
