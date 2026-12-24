@@ -126,11 +126,11 @@ Some of the calculations below use a **raised inlet pressure**. The cylinder mod
 
   | Load on the bearing wall | Fatigue factor (calculated) | Meets the target of 1.5? |
   |---|---|---|
-  | At 3,000 rpm with the raised inlet pressure | 1.13 | No |
-  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.23 | No |
-  | At 3,000 rpm without the raised inlet pressure | 1.55 | Yes |
+  | At 3,000 rpm with the raised inlet pressure | 1.14 | No |
+  | At 2,000 rpm, with torque held to the published maximum of 42 Nm | 1.21 | No |
+  | At 3,000 rpm without the raised inlet pressure | 1.51 | Yes |
 
-  These are the lowest factors for the weaker wall, in the left case half ([wall results by load](../model/checks/results-1798071962-5505/wall_fatigue.txt) and [by speed](../model/checks/results-1798071962-5505/wall_by_speed.txt)).
+  These are the lowest factors for the weaker wall, in the left case half ([wall results by speed](../model/checks/results-1798085895-1e16/wall_by_speed.txt)).
 
   The load with the raised inlet pressure is too severe, for the reason given under option 1.
 
