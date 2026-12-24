@@ -40,6 +40,7 @@ limit = number("crank", r"param rev_limit: ratio = (\d+)")
 inputs = json.loads((ROOT / "tools/cranktrain/inputs.json").read_text())
 masses = {k: v["value"] for k, v in inputs["masses"].items() if isinstance(v, dict)}
 half = next(p for p in masses["rod_parts"] if p[0] == "rod half")
+bush = next(p for p in masses["rod_parts"] if p[0] == "small-end bush")
 stroke, rod = number("crank", r"param stroke: length = ([\d.]+)"), number("rod", r"param length: length = ([\d.]+)")
 crank, ratio = stroke / 2e3, stroke / 2 / rod
 
@@ -48,7 +49,7 @@ def pull(rpm):
     """Force that tries to open the joint at top dead centre with no gas load, N: everything above the joint, stopped by the cap."""
     w2 = (rpm * math.pi / 30) ** 2
     share = half[2] / rod
-    return w2 * crank * (masses["piston_group"] * (1 + ratio) + half[1] * (1 + ratio * share)) / 1000
+    return w2 * crank * ((masses["piston_group"] + bush[1]) * (1 + ratio) + half[1] * (1 + ratio * share)) / 1000
 
 
 preload = SHARE * YIELD * core

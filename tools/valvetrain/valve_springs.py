@@ -100,10 +100,17 @@ def rocker_inertia():
             a, b, c, d, w = map(float, (a, b, c, d, w))
             t = np.clip(((y - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2), 0, 1)
             inside |= np.hypot(y - a - t * (c - a), z - b - t * (d - b)) < w / 2
+        for corners in re.findall(r"polygon\(\[(\[.*?\])\]", line):     # rounded corners are taken as sharp
+            within = np.zeros_like(inside)
+            points = [tuple(map(float, point)) for point in re.findall(num, corners)]
+            for (a, b), (c, d) in zip(points, points[1:] + points[:1]):
+                crossed = (b > z) != (d > z)
+                within ^= crossed & (y < a + (z - b) * (c - a) / (d - b if d != b else 1))
+            inside |= within
         return inside
 
     arm = shape(find(r"\{ ?\n?\s*(arm = .*)", "rocker").group(1))
-    spar = shape(find(r"(spar = slot.*)", "rocker").group(1))
+    spar = shape(find(r"(spar = .*)", "rocker").group(1))
     bore = float(find(r"pin_bore = .*d: ([\d.]+)\)", "rocker").group(1)) / 2
     arm &= np.hypot(y - pivot[0], z - pivot[1]) > bore
     b = find(r"on xy\(([\d.]+)\) \{ bridge = rect\(([\d.]+), ([\d.]+), center: \[0, (-?[\d.]+)\]\)", "rocker")

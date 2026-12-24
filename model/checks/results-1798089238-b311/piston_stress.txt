@@ -1,0 +1,9 @@
+Gudgeon pin, by hand. Gas force on the average and the strongest cycle, inertia left out
+  average: 32.7 kN; pressure on the bosses 86 MPa, in the rod 98 MPa; bending 351 to 423 MPa, factor 1.87 at the higher figure
+  strongest: 39.2 kN; pressure on the bosses 103 MPa, in the rod 118 MPa; bending 422 to 508 MPa, factor 1.56 at the higher figure
+Piston, 102045 nodes in the half. Mass 225 g; pull at 9000 rpm 6.1 kN
+  tension, gas: 97 MPa at [16.0, -27.1, 13.7]; 88 MPa at [16.0, 27.1, 13.7]; 72 MPa at [10.3, 0.0, 8.5]; 67 MPa at [10.3, 4.2, 7.4]
+  compression, gas: 177 MPa at [10.3, 0.0, 8.5]; 153 MPa at [10.3, -4.3, 7.4]; 151 MPa at [10.3, 4.2, 7.4]; 123 MPa at [14.3, 2.0, 8.3]
+  tension, pull: 88 MPa at [10.3, -8.4, -1.5]; 87 MPa at [11.6, 8.5, -0.8]; 73 MPa at [14.4, -8.4, -1.5]; 64 MPa at [11.5, 7.0, -4.9]
+  lowest fatigue factors away from the pin bore, on recalled strengths: 1.20 at [10.3, -0.8, 9.5]; 1.27 at [16.0, -27.1, 13.7]; 1.31 at [10.0, -19.7, 21.0]; 1.37 at [10.2, 15.9, 17.6]; 1.38 at [10.3, 3.5, 9.6]
+  lowest fatigue factors in the pin bore, where the assumed spread of the pin's push decides the stress, on recalled strengths: 1.02 at [10.3, 0.0, 8.5]; 1.18 at [10.3, -4.3, 7.4]; 1.20 at [10.3, 4.2, 7.4]; 1.46 at [14.3, -2.0, 8.3]; 1.55 at [14.6, 3.2, 7.9]
