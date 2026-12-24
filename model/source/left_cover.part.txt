@@ -34,7 +34,7 @@ part "Alternator cover" {
   // why: the water pump's spigot passes through here with its gear, and its five screws are tapped into the full thickness round it
   pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 29.05)
   frame pump_face = place(origin: [face + 8, pump_y, pump_z], z: [1, 0, 0], x: [0, 1, 0])
-  pump_taps = hole(pump_face, at: [[0.00, 25.00], [-23.78, 7.73], [-14.69, -20.23], [7.73, -23.78], [23.78, -7.73]], thread: "M5", depth: 8, thread_depth: 8)
+  pump_taps = hole(pump_face, at: [[0.00, 25], [-23.78, 7.73], [-14.69, -20.23], [7.73, -23.78], [23.78, -7.73]], thread: "M5", depth: 8, thread_depth: 8)
   // screw holes, written by cases.py
   frame screw_face = place(origin: [95, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   screw_holes = hole(screw_face, at: [[-98.4, -57], [-61.8, -114.4], [7.7, -119.1], [52.9, -98.7], [99, -67.3], [83.2, 0.2], [51.8, 55.2], [-20, 82], [-84, 69.6], [-133.7, 50.1], [-139.7, -2.6]], d: 6.6)

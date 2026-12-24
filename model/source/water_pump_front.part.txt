@@ -9,6 +9,6 @@ part "Water pump front" {
   inlet = tube(along: [[136, 0, 0], [150, 0, 0], [150, -31.9, -10.4]], d: 19, bend: 13)
   inlet_bore = cut(along: [[134, 0, 0], [150, 0, 0], [150, -33, -10.7]], d: 15, bend: 13)
   frame screw_top = place(origin: [139, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  screw_holes = hole(screw_top, at: [[0.00, 25.00], [-23.78, 7.73], [-14.69, -20.23], [7.73, -23.78], [23.78, -7.73]], d: 5.5, depth: 5)
+  screw_holes = hole(screw_top, at: [[0.00, 25], [-23.78, 7.73], [-14.69, -20.23], [7.73, -23.78], [23.78, -7.73]], d: 5.5, depth: 5)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
