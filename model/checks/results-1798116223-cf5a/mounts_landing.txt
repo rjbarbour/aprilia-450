@@ -1,0 +1,24 @@
+Rear wheel force that the case halves of model version 1798116223-cf5a can carry at the swingarm pivot and the frame mounts.
+Calculated 2026-12-24 by tools/strength/case/mounts.py, then the weakest place on finer meshes by mounts_detail.py.
+No measured landing load was found, so these are limits and not factors at a known load. All assumptions stand at the head of
+mounts.py: the case takes the whole load of the pivot shaft, and the frame's side plates, which hold the same shaft, take none.
+
+two loads that should move each other equally differ by up to 5.2% of the largest movement
+Rear wheel force at which each place reaches its limit, kN, worst of the assumed cases. Calculated.
+  repeated, factor 1.5: pivot left 11.7 at [13, 204, -12]; shock 3.5 times, lean 0, heavier side 75% L, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  repeated, factor 1.5: pivot right 11.8 at [-7, 204, -11]; shock 3.5 times, lean 0, heavier side 75% R, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  repeated, factor 1.5: rear left 4.9 at [30, 195, -65]; shock 3.5 times, lean 0, heavier side 75% L, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  repeated, factor 1.5: rear right 5.4 at [-30, 195, -65]; shock 3.5 times, lean 0, heavier side 75% R, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  repeated, factor 1.5: top left 5.3 at [68, -20, 142]; shock 3.5 times, lean 0, heavier side 75% L, frame 50 kN/mm; rear mount carries 2.11 and upper mounts 0.86 times the wheel force
+  repeated, factor 1.5: top right 11.1 at [-70, -9, 161]; shock 3.5 times, lean 0, heavier side 75% L, frame 50 kN/mm; rear mount carries 2.11 and upper mounts 0.86 times the wheel force
+  once, at yield: pivot left 32.0 at [8, 204, -11]; shock 3.5 times, lean 0, heavier side 75% L, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  once, at yield: pivot right 31.0 at [-7, 204, -11]; shock 3.5 times, lean 0, heavier side 75% R, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  once, at yield: rear left 13.0 at [30, 195, -65]; shock 3.5 times, lean 0, heavier side 75% L, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  once, at yield: rear right 14.6 at [-30, 195, -65]; shock 3.5 times, lean 0, heavier side 75% R, frame 300 kN/mm; rear mount carries 2.25 and upper mounts 0.61 times the wheel force
+  once, at yield: top left 15.3 at [68, -20, 142]; shock 3.5 times, lean 0, heavier side 75% L, frame 50 kN/mm; rear mount carries 2.11 and upper mounts 0.86 times the wheel force
+  once, at yield: top right 31.3 at [-73, -28, 171]; shock 3.5 times, lean 0, heavier side 75% L, frame 50 kN/mm; rear mount carries 2.11 and upper mounts 0.86 times the wheel force
+
+Inside corner beside the left lower rear mount, which the model draws square
+elements down to 2 mm: rear wheel force 5.5 kN repeated at a factor of 1.5, 13.8 kN once at yield; at [29.5, 194.9, -65.5]
+elements down to 1 mm: rear wheel force 4.6 kN repeated at a factor of 1.5, 12.4 kN once at yield; at [29.5, 194.9, -65.0]
+elements down to 0.6 mm: rear wheel force 4.1 kN repeated at a factor of 1.5, 11.0 kN once at yield; at [29.8, 194.4, -65.2]

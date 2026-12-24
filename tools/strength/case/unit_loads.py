@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Stress in the two case halves, joined as one body, for a unit of each load on the crank chamber.
 
-    python3 tools/strength/case/unit_loads.py CASE.msh OUT.npz
+    python3 tools/strength/case/unit_loads.py CASE.msh OUT.npz [--mounts]
 
 Loads: 10 kN across and up on each main bearing, 10 kN pulling on the head studs of each cylinder, and 1 MPa inside each
-main bearing bore, for the pressed-in shell. The case is not held by its mounts: each load is balanced by the acceleration
+main bearing bore, for the pressed-in shell. With --mounts they are 10 kN on the swingarm pivot and on the frame mounts, for
+mounts.py. The case is not held by its mounts: each load is balanced by the acceleration
 of the case's own mass. Second-order tetrahedra, conjugate gradients with a direct solve on the corner nodes as the coarse
 level. A mesh of 1.2 million nodes takes about 45 minutes on four cores, and 11 GB. Each finished load is kept in OUT.npz.<load>.npz, so a
 stopped run carries on from there; delete those files after changing the mesh.
@@ -34,6 +35,7 @@ MID, HALF = 47., 12.                      # main bearing bore: its middle from t
 THREAD, DEPTH = 5.3, 24.                  # radius that takes in a stud thread's end face, and the thread's depth from the deck
 TRAIN = json.loads((HERE.parents[1] / "cranktrain/inputs.json").read_text())["geometry"]
 FRONT, REAR = (math.radians(value(TRAIN[k], k)) for k in ("front_axis", "rear_axis"))
+MOUNT = {k: (parameter("case_left", k + "_y"), parameter("case_left", k + "_z")) for k in ("pivot", "rear", "top")}
 DECK = parameter("case_left", "deck")     # crank axis to the barrel's seat
 
 
@@ -176,6 +178,32 @@ class Loads:
         return out
 
 
+    def mounts(self, size):
+        """A shaft or bolt pushing on one side of its hole. On the pivot each half alone, down or forward, since a swingarm's
+        push does that; on the lower rear mount both halves, each way; on the upper mounts both, shared round the hole."""
+        def hole(name, radius, side):
+            y, z = MOUNT[name]
+            to = self.centre - [0, y, z]
+            near = (np.hypot(to[:, 1], to[:, 2]) < radius + .5) & (side*self.centre[:, 0] > 0)
+            return near & (np.abs(self.normal[:, 0]) < .3*self.area)
+        out = {}
+        for name, radius, sides, ways in (("pivot", 8.6, ((1,), (-1,)), ("y-", "z-")), ("rear", 5.3, ((1, -1),), ("y+", "y-", "z+", "z-")), ("top", 5.3, ((1, -1),), ("y", "z"))):
+            for group in sides:
+                for way in ways:
+                    v = np.array({"y": [0., 1, 0], "z": [0., 0, 1]}[way[0]]) * (-1 if way.endswith("-") else 1)
+                    total = np.zeros(self.x.shape)
+                    for side in group:
+                        def push(p, v=v, name=name, both=len(way) == 1):
+                            n = (p - [0, *MOUNT[name]])*[0, 1, 1]
+                            n /= np.linalg.norm(n, axis=1)[:, None]
+                            along = n @ v
+                            return (along if both else along.clip(0))[:, None]*n
+                        f = self.surface(hole(name, radius, side), push)
+                        total += f*size/len(group)/(f.sum(0) @ v)
+                    out[name + {(1,): "L", (-1,): "R"}.get(group, "") + way] = self.balanced(total)
+        return out
+
+
 class Solver:
     def __init__(self, x, tets, starts, columns, data, unique):
         n = self.n = len(x)
@@ -256,16 +284,18 @@ class Solver:
         raise SystemExit("no convergence in 200 steps")
 
 
-def main(mesh, out):
+def main(mesh, out, mounts=False):
     lam, mu = MODULUS*POISSON/((1+POISSON)*(1-2*POISSON)), MODULUS/(2*(1+POISSON))
     x, tets, grad, weight = read(mesh)
     starts, columns, data, unique = stiffness(tets, grad, weight, lam, mu, len(x))
     loads = Loads(x, tets, weight)
-    forces = loads.all(1e4)
+    forces = loads.mounts(1e4) if mounts else loads.all(1e4)
     solver = Solver(x, tets, starts, columns, data, unique)
     skin = np.unique(loads.faces)
     r, across = np.hypot(x[skin, 1], x[skin, 2]), np.abs(x[skin, 0])
     keep = skin[(r < 62) & (np.abs(across - 50) < 17) & (r > 21)]     # the walls round the bearings; stress is kept only here
+    if mounts:
+        keep = skin[np.min([np.hypot(x[skin, 1]-y, x[skin, 2]-z) for y, z in MOUNT.values()], axis=0) < 70]
     volume = weight.sum(1)
     total = np.bincount(tets.ravel(), np.repeat(volume, 10), len(x))
     out_of = np.linalg.inv(np.array([[1-sum(g), *g] for g in GAUSS]))
@@ -297,4 +327,4 @@ def main(mesh, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:3], "--mounts" in sys.argv)

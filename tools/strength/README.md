@@ -28,6 +28,15 @@ python3 $S/case/wall_detail.py $W/right.step right $W/unit.npz $W/pressures.npz
 python3 $S/case/joint.py $W/case.msh $W/unit.npz $W/pressures.npz
 ```
 
+**Mounts, swingarm pivot and wall thickness**, on the same mesh and STEP files
+
+```
+python3 $S/case/unit_loads.py $W/case.msh $W/mounts.npz --mounts
+python3 $S/case/mounts.py $W/mounts.npz
+python3 $S/case/mounts_detail.py $W/left.step $W/mounts.npz
+python3 $S/case/wall_thickness.py $W/left.step
+```
+
 **Crank and rod**
 
 ```
@@ -63,6 +72,7 @@ python3 $S/lug/lug.py $W/right.step right 1.6
 - **Fatigue.** Goodman's line on the worst plane at each point, with no credit for mean compression. The target factor is 1.5 (assumed). The strengths are at the head of each script with their evidence status.
 - **Pressures.** Average cycles on the 42 N m curve and on the upper torque estimate, both from `tools/loadcases`. `--strongest 1.2` scales them for the strongest single cycles of the crank and rod.
 - **Bearing walls.** The two halves are one solid body: the joint and its screws are left out. The case is not held by its mounts, so each load is balanced by the case's own mass. The main shells are pressed in by 0.070 mm (assumed). The mesh of the whole case is too coarse at a sharp inside corner: it once gave 1.21 at a corner where a finer mesh gave 0.78. `wall_detail.py` therefore meshes the block round each wall again, more finely, and its result is the one to quote.
+- **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp and the friction are assumed.
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).
