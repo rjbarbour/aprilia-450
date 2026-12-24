@@ -1,6 +1,6 @@
 body,grams
-case_left,4438
-case_right,4595
+case_left,4442
+case_right,4616
 case_screw_1,23.6
 case_screw_2,30.5
 case_screw_3,30.5
@@ -85,7 +85,7 @@ front.case_pin,1.5
 front.head_dowel_a,6.2
 front.head_dowel_b,6.2
 front.gasket,33
-front.head,2253
+front.head,2252
 front.oil_ring,0.06
 front.oil_jet,0.7
 front.oil_plug,1.5
@@ -186,7 +186,7 @@ rear.case_pin,1.5
 rear.head_dowel_a,6.2
 rear.head_dowel_b,6.2
 rear.gasket,33
-rear.head,2253
+rear.head,2252
 rear.oil_ring,0.06
 rear.oil_jet,0.7
 rear.oil_plug,1.5

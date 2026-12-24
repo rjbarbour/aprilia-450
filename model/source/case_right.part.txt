@@ -39,14 +39,16 @@ part "Crankcase, right half" {
   sketch cover_boss_plan on yz(-95) { bosses = circle(r: 6.5, center: [79, -72.2]) + circle(r: 6.5, center: [22.2, -96.4]) + circle(r: 6.5, center: [-40.2, -72]) + circle(r: 6.5, center: [-87.5, -22.1]) + circle(r: 6.5, center: [-121.1, 30.1]) + circle(r: 6.5, center: [-76.5, 79.3]) + circle(r: 6.5, center: [-27.3, 136.8]) + (slot(from: [31.4, 117.6], to: [28.9, 112.7], width: 13) + slot(from: [151.73, -51.64], to: [146.27, -45.13], width: 13) + slot(from: [182.12, 6.74], to: [173.66, 7.49], width: 13) + slot(from: [162.33, 69.52], to: [155.82, 64.06], width: 13) + slot(from: [103.95, 99.91], to: [103.2, 91.45], width: 13) - offset(chest_shape(1), -5)) }
   cover_bosses = extrude(cover_boss_plan, 22)
   sketch lug_plan on yz(-68) {
-    lug = polygon([[-32.39, 114], [12, 114], [8, 131], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
+    lug = polygon([[-32.39, 114], [22, 114], [19, 122], [6, 140], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
   }
   top_lug = extrude(lug_plan, 10.6, down: true)
   // why: as in the left half, the lug's foot passes through the roof and is wider, here to the rear, with a rib on its inner side and rounded corners
-  sketch lug_rib_plan on xz(20) { rib = polygon([[-50, 128], [-74, 122], [-74, 160], [-68, 160], [-50, 146]]) }
-  lug_rib = extrude(lug_rib_plan, 26, both: true)
-  lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 4)
-  lug_corner_rear = fillet(edges(near: [-73, 9.4, 125.5]), 4)
+  // why: the foot reaches further back, the rib is wider and a wedge fills the front corner. That raises the load it is calculated to carry (#14, decision D-42). The weakest place is where the lug meets the deck beside the front barrel, and the wedge stands 1.4 mm from that barrel (calculated)
+  sketch lug_rib_plan on xz(14) { rib = polygon([[-50, 128], [-74, 122], [-74, 160], [-68, 160], [-50, 146]]) }
+  lug_rib = extrude(lug_rib_plan, 38, both: true)
+  sketch lug_toe_plan on yz(-50) { toe = polygon([[-26, 146], [-29, 146], [-34, 139.7], [-43, 129], [-43, 127], [-36, 123.5], [8, 123.5], [8, 130], [-26, 130]]) }
+  lug_toe = extrude(lug_toe_plan, 28.6, down: true)
+  lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 8)
   // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
   pressure_boss = tube(along: [[-54, -54.83, -62.99], [-54, -73.46, -66.72]], d: 18)
   main_feed_boss = tube(along: [[-43, -62.0, -55.31], [-43, -72.15, -64.36]], d: 13)

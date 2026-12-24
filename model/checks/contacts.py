@@ -198,7 +198,11 @@ def listed(expected, parts):
     for entry in expected["must_touch"]:
         if len(entry["parts"]) != 2 or not entry["reason"].strip():
             raise Problem(f"a required contact needs two parts and a reason: {entry}")
+    for entry in expected.get("keep_clear", []):
+        if not entry["part"] or not entry["reason"].strip():
+            raise Problem(f"a moving part needs its name, the parts it may run near and a reason: {entry}")
     named = {part for kind in ("loose", "must_touch") for entry in expected[kind] for part in entry["parts"]}
+    named |= {part for entry in expected.get("keep_clear", []) for part in [entry["part"], *entry["may_near"]]}
     return sorted(named - set(parts))
 
 
@@ -234,6 +238,12 @@ def judge(found, expected, now):
             known.append(f"{line}. {entry['fault']}")
         else:
             faults.append(line)
+
+    for entry in expected.get("keep_clear", []):
+        allowed_near = {pair(entry["part"], other) for other in entry["may_near"]}
+        for names, gap in found["gaps"].items():
+            if entry["part"] in names.split(" | ") and names not in allowed_near:
+                faults.append(f"{names} are {gap:g} mm apart, and a moving part should clear it by more than {NEAR:g} mm")
     return faults, known
 
 

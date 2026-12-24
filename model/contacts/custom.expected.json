@@ -66,5 +66,9 @@
   {"parts": ["rear.stud_4", "rear.washer_4"], "reason": "The stud's nut clamps the washer."},
   {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."},
   {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."}
+ ],
+ "keep_clear": [
+  {"part": "timing.front_chain", "may_near": ["front.cam_sprocket", "timing.lay_shaft", "timing.front_blade", "timing.front_guide"], "reason": "The cam chain runs on its sprockets and guides, and should clear everything else."},
+  {"part": "timing.rear_chain", "may_near": ["rear.cam_sprocket", "timing.lay_sprocket_left", "timing.rear_blade", "timing.rear_guide"], "reason": "The cam chain runs on its sprockets and guides, and should clear everything else."}
  ]
 }

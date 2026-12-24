@@ -222,10 +222,16 @@ part "Crankcase, left half" {
   }
   top_lug = extrude(lug_plan, 10.6)
   // why: the lug met the case only along part of its foot and had a sharp corner there, so the calculated stress was too high (#14). Its foot now passes through the roof and spreads forward, a rib ties its inner side to the ridge below the spacer, and the corners at the foot are rounded. The bolt hole and the outer face have not moved
+  // why: a wedge under the rear of the lug and a 6 mm radius there raise the load it is calculated to carry (#14, decision D-42)
   // rough: the loads that reach this mount from the frame are not known
   sketch lug_rib_plan on xz(37.8) { rib = polygon([[50, 125], [74, 123], [74, 160], [68, 160], [50, 144]]) }
   lug_rib = extrude(lug_rib_plan, 32.4, both: true)
-  lug_corner_rear = fillet(edges(near: [73, -21.6, 141.3]), 4)
+  sketch lug_toe_plan on yz(50) { toe = polygon([[-34, 142], [-21.6, 142], [-10, 124], [-10, 117.5], [-34, 117.5]]) }
+  // the wedge stops 4.5 mm short of the rear cam chain's side plate, which runs past it at x = 78.5
+  lug_toe = extrude(lug_toe_plan, 24)
+  // the wedge passes over the head of case screw 16, at (-23, 112), so it is cut back to let the screw and its key in
+  lug_key_way = cut(along: [[65, -23, 112], [80, -23, 112]], d: 16)
+  lug_corner_rear = fillet(edges(near: [73, -21.6, 142]), 6)
   lug_corner_front = fillet(edges(near: [73, -64.6, 104.5]), 4)
 
 '''+frames()+'''
@@ -481,14 +487,16 @@ part "Crankcase, right half" {
   sketch chest_pocket_plan on yz(-half_w - 5) { pocket = offset(chest_shape(1), -5) }
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
 '''+cover_bosses(RIGHT_COVER, -95, 1)+'''  sketch lug_plan on yz(-68) {
-    lug = polygon([[-32.39, 114], [12, 114], [8, 131], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
+    lug = polygon([[-32.39, 114], [22, 114], [19, 122], [6, 140], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
   }
   top_lug = extrude(lug_plan, 10.6, down: true)
   // why: as in the left half, the lug's foot passes through the roof and is wider, here to the rear, with a rib on its inner side and rounded corners
-  sketch lug_rib_plan on xz(20) { rib = polygon([[-50, 128], [-74, 122], [-74, 160], [-68, 160], [-50, 146]]) }
-  lug_rib = extrude(lug_rib_plan, 26, both: true)
-  lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 4)
-  lug_corner_rear = fillet(edges(near: [-73, 9.4, 125.5]), 4)
+  // why: the foot reaches further back, the rib is wider and a wedge fills the front corner. That raises the load it is calculated to carry (#14, decision D-42). The weakest place is where the lug meets the deck beside the front barrel, and the wedge stands 1.4 mm from that barrel (calculated)
+  sketch lug_rib_plan on xz(14) { rib = polygon([[-50, 128], [-74, 122], [-74, 160], [-68, 160], [-50, 146]]) }
+  lug_rib = extrude(lug_rib_plan, 38, both: true)
+  sketch lug_toe_plan on yz(-50) { toe = polygon([[-26, 146], [-29, 146], [-34, 139.7], [-43, 129], [-43, 127], [-36, 123.5], [8, 123.5], [8, 130], [-26, 130]]) }
+  lug_toe = extrude(lug_toe_plan, 28.6, down: true)
+  lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 8)
   // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
   pressure_boss = tube(along: [['''+on_pressure(0)+'''], ['''+on_pressure(19)+''']], d: 18)
   main_feed_boss = tube(along: [[-'''+str(FEED_X)+''', '''+str(GY)+''', '''+str(GZ)+'''], [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+''']], d: 13)

@@ -1,0 +1,23 @@
+Made with version 1798100390-4726. The later rounded edge of the chamber roof does not touch the coolant space.
+coolant reaches the outlet: yes; it stays out of the bore, the chain tunnel, the cam box and the air outside: yes
+gasket openings: 155 mm2 on the chain side, 19 mm2 on the other side, 202 mm2 over the exhaust side of the barrel jacket
+way across the head on the centre line: 296 mm2
+coolant in the head: 77 cm3
+least metal between the coolant and another space, to about 0.5 mm:
+   2.5 mm at (-14, 16, 36)
+   2.7 mm at (-8, 8, 18)
+   3.3 mm at (-2, 18, 23)
+   0.2 mm at (-2, 36, 46)
+   2.5 mm at (16, 16, 36)
+   2.9 mm at (14, 4, 18)
+head surface wetted by coolant: 184 cm2
+temperatures, C. Coolant at 95 C
+                                                           heat W between exhaust valves   between inlet valves          hottest alloy   round the plug, mean
+70 mph, 2.9 kW                                     film  5   2900                    366                    308                    390                    185
+70 mph, 2.9 kW                                     film 15   2900                    321                    284                    343                    153
+70 mph, heat falls as the metal warms              film  5   2804                    325                    286                    343                    179
+70 mph, heat falls as the metal warms              film 15   2947                    295                    268                    312                    151
+70 mph, half the heat, falling likewise            film  5   1543                    229                    203                    240                    142
+70 mph, half the heat, falling likewise            film 15   1585                    209                    192                    219                    126
+9,000 rpm full throttle, 6 kW, falling likewise    film  5   5070                    495                    436                    523                    247
+9,000 rpm full throttle, 6 kW, falling likewise    film 15   5416                    447                    408                    476                    198

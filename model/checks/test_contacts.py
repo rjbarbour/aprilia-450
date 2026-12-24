@@ -86,6 +86,13 @@ class Contacts(unittest.TestCase):
         self.found["gaps"]["case | cover"] = 0.0
         self.assertIn('case and cover now touch: remove the "fault" from their entry', self.faults())
 
+    def test_a_moving_part_keeps_clear_of_parts_that_are_not_listed(self):
+        self.expected["keep_clear"] = [{"part": "cover", "may_near": ["case"], "reason": "It turns."}]
+        self.assertEqual(self.faults(), [])
+        self.expected["keep_clear"][0]["may_near"] = []
+        self.assertEqual(len(self.faults()), 1)
+        self.assertIn("a moving part should clear it", self.faults()[0])
+
     def test_a_record_out_of_date_is_a_fault(self):
         for now in ({"case.part.txt": "ffffff"}, {}, {**FILES, "new.part.txt": "1"}):
             self.assertTrue(self.faults(now)[0].startswith("the model has changed since it was measured"))
