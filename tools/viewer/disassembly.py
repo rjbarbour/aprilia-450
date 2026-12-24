@@ -133,6 +133,14 @@ def fitted_pairs(solids, members):
     return fits
 
 
+def with_riders(unit, riders):
+    """The unit and every part built on to it, directly or through another part."""
+    out = list(unit)
+    for name in out:
+        out.extend(p for p in riders.get(name, ()) if p not in out)
+    return out
+
+
 def removal_order(solids, moves, members, fits, base=(), riders=None, log=None):
     """[(unit, direction, travel, blockers)] in the order the parts come off.
 
@@ -151,18 +159,19 @@ def removal_order(solids, moves, members, fits, base=(), riders=None, log=None):
     done = []
     stuck = {}  # (unit, direction) -> a part that was in the way; still is while that part is on
 
-    def whole(unit):
-        return [*unit, *(p for n in unit for p in riders.get(n, ()))]
+    def others(unit):
+        """What is still in the way: a rider stays fitted until its carrier has left."""
+        return sorted(set(with_riders(left, riders)) - set(with_riders(unit, riders)))
 
     def key(unit, d):
         return tuple(unit), tuple(np.round(d, 4))
 
     def attempt(unit, preferred):
-        rest = sorted(left - set(unit))
+        rest = others(unit)
         for d in directions(preferred, unit, solids):
             if stuck.get(key(unit, d)) in rest:
                 continue
-            found, travel = blockers(solids, whole(unit), rest, d, fits)
+            found, travel = blockers(solids, with_riders(unit, riders), rest, d, fits)
             if not found:
                 return d, travel
             stuck[key(unit, d)] = found[0]
@@ -197,9 +206,9 @@ def removal_order(solids, moves, members, fits, base=(), riders=None, log=None):
             # Only the next few are compared: a full search of every part takes hours.
             worst = []
             for k, (unit, preferred) in enumerate(pending[:6]):
-                rest = sorted(left - set(unit))
+                rest = others(unit)
                 for d in directions(preferred, unit, solids):
-                    found, travel = blockers(solids, whole(unit), rest, d, fits, stop_at_first=False)
+                    found, travel = blockers(solids, with_riders(unit, riders), rest, d, fits, stop_at_first=False)
                     worst.append((len(found), k, len(worst), d, travel, found))
             _, k, _, d, travel, found = min(worst)
             unit, _ = pending.pop(k)
@@ -215,7 +224,7 @@ def resting_distances(solids, order, riders, taken):
     out = [0.0] * len(order)
     for k in range(len(order) - 1, -1, -1):
         unit, d, travel, _ = order[k]
-        parts = [*unit, *(p for n in unit for p in riders.get(n, ()))]
+        parts = with_riders(unit, riders)
         distance = max(travel, 0.0) + GAP
         for _ in range(200):
             off = d * distance
@@ -257,7 +266,7 @@ def plan(meshes, moves, members, on, flexible, label=""):
         order = removal_order(solids, moves, group, fits | soft, base, inner, log)
         distances = resting_distances(solids, order, inner, taken)
         for (unit, d, _, found), distance in zip(order, distances):
-            parts = [*unit, *(p for n in unit for p in inner.get(n, ()))]
+            parts = with_riders(unit, inner)
             units.append({"parts": parts, "by": [round(float(v), 3) for v in d * distance]})
             if found:
                 blocked.append({"parts": unit, "meets": found})

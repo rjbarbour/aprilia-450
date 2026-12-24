@@ -161,11 +161,13 @@ def quantise(shape):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--poses", type=pathlib.Path, required=True)
+    ap.add_argument("--design", type=pathlib.Path, default=ROOT / "model" / "source",
+                    help="folder of design files the poses were built from")
     ap.add_argument("--out", type=pathlib.Path, default=HERE / "out" / "data.json")
     ap.add_argument("--version", default="unknown", help="3D Builds design version exported")
     args = ap.parse_args()
 
-    source = ROOT / "model" / "source"
+    source = args.design
     poses = [json.loads((args.poses / f"p{a}.json").read_text()) for a in range(0, 720, STEP)]
     base = poses[0]
     bodies = base["bodies"]

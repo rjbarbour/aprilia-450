@@ -83,6 +83,16 @@ class Planner(unittest.TestCase):
                    on={"valve": "head"})
         self.assertEqual([u["parts"] for u in out["units"]], [["head", "valve"], ["base"], ["valve"]])
 
+    def test_a_rider_still_fitted_is_in_the_way(self):
+        # The valve stands clear of the head's outline and is on the cap's stated way out.
+        meshes = {"base": box((-20, -10, -10), (0, 10, 10)), "head": box((0, -10, -10), (10, 10, 10)),
+                  "valve": box((10, 12, -2), (14, 16, 2)), "cap": box((20, 12, -2), (24, 16, 2))}
+        out = plan(meshes, [("a", ["base"], None), ("b", ["valve"], X), ("c", ["head"], X), ("d", ["cap"], -X)],
+                   on={"valve": "head"})
+        first = out["units"][0]
+        self.assertEqual(first["parts"], ["cap"])
+        self.assertGreaterEqual(first["by"][0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -18,6 +18,6 @@ while [ "$angle" -lt 720 ]; do
   angle=$((angle + 10))
 done
 rm -rf "$work"
-python3 "$here/export.py" --poses "$out/poses" --out "$out/site/data.json" --version "$version"
+python3 "$here/export.py" --poses "$out/poses" --design "$design" --out "$out/site/data.json" --version "$version"
 cp "$here"/page/* "$out/site/"
 echo "site written to $out/site"
