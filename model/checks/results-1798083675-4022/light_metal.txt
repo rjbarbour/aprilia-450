@@ -1,0 +1,44 @@
+Thick and lightly stressed metal in the custom engine's castings, model version 1798083675-4022, 24 December 2026 (issue #185)
+
+Every figure is calculated. Nothing has been built. This is a search for places to look at, not a strength check.
+
+METHOD
+Wall thickness: each part was turned into a grid of 1 mm cubes (0.8 mm for the heads, barrel and covers). The thickness at a point is the diameter of the largest ball that fits inside the metal and covers that point.
+Stress: both case halves as one bonded body, 515,394 nodes, solved to a residual of 0.1%. Aluminium, 72 GPa. The body's own mass balances each load.
+Load cases, each on its own:
+  firing        36.3 kN on either cylinder (8 MPa on a 76 mm bore), through the studs and main bearings
+  drive         8.3 kN of chain pull, with the gear and bearing reactions
+  shaking       8.5 kN at the main bearings; the fore-and-aft and vertical stresses are added
+  mounts        4.15 kN in each direction on each side of the swingarm pivot and the lower rear mount, stresses added
+  upper lugs    1.0 kN fore and aft on each; 2.8 kN vertical on the left, 1.5 kN on the right
+"Largest of any case" takes the highest of these at each point. "All at once" adds them, which is an upper limit, because the sum of von Mises stresses is never less than the stress of the sum.
+Metal within 9 mm of a joint screw axis or 11 mm of a stud axis is left out of the case figures below.
+
+NOT INCLUDED
+Landing loads, loads from the swingarm, press fits, screw and stud preload, heat, vibration and handling. The metal round the swingarm pivot therefore looks more lightly stressed than it is.
+
+SHARE OF THE CASE HALVES BELOW A STRESS LIMIT, by volume
+                          2 MPa   5 MPa   10 MPa   20 MPa   30 MPa
+  largest of any case      11%     50%      83%      97%      99%
+  all at once               1%     11%      48%      86%      97%
+
+CASE METAL BELOW 10 MPa, grams                     left   right   both
+  largest of any case, 10 mm thick or more         1708    1958   3666
+  all at once,         10 mm thick or more          892    1154   2046
+  largest of any case, removed by cutting to 6 mm   977    1153   2130
+  all at once,         removed by cutting to 6 mm   519     689   1208
+"Removed by cutting to 6 mm" counts metal 8 mm thick or more.
+
+WHERE THE THICK, LIGHTLY STRESSED METAL IS (largest of any case, 10 mm or more), grams and centre in mm
+  left    827 round the crank chamber (37, -38, 39); 278 at the swingarm pivot (30, 207, 29); 135 at (72, 152, 32); 122 at (49, 63, -12)
+  right  1250 round the crank chamber (-36, -9, 10); 274 at the swingarm pivot (-30, 207, 28); 101 at (-59, 132, 25); 65 at (-33, 113, 69)
+
+WALL THICKNESS OF THE OTHER CASTINGS
+                 volume cm3   20 mm or more, cm3   further than 5 mm from any surface, g
+  head                855          312                    553 (each head)
+  barrel              263           26                     35 (each barrel)
+  clutch cover        313            0                      0; almost all of it is 4 to 5 mm
+  alternator cover    251            0                      0
+
+The case thickness figures come out 1% heavier than the model's own masses, because of the grid.
+The scripts are not in this repository; they are kept in the project's shared folder, analysis/light-metal-2026-12-24.

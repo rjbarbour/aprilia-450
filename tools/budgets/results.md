@@ -46,6 +46,55 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to 0.99 kg. Oil, coolant and hoses are in none of these figures.
 
+### Both engines on the same list of parts
+
+The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, generator, pumps, throttle bodies, injectors, plugs, output sprocket and its guard. It leaves out oil, coolant, hoses, the oil tank, the radiators and the custom engine's oil cooler. The original's range covers a claim that already includes every part and one that leaves out all the parts named above.
+
+| Engine | kg | Basis |
+|---|---|---|
+| Original | 32.9 (32.4 to 33.4) | claimed 32.4 kg, plus none, half or all of the 0.99 kg it may leave out (assumed) |
+| Custom, as drawn and with the parts not drawn | 38.1 (37.4 to 39.2) | measured in the model, plus the assumed parts above without the cooler |
+| **Difference** | **+5.2 (+4.0 to +6.8)** | 16% of the original; 4% of the 122 kg claimed for the dry motorcycle |
+
+One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
+
+### Where mass could come off
+
+Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.
+
+| No. | Step | Change | Saving, g | Check it needs | Cost | Risk |
+|---|---|---|---|---|---|---|
+| 1 | 1 | Case halves: pocket or core the thick metal that every load case leaves lightly stressed | 900 (600 to 1,200) | The full set of case loads on issue #14, on the new shape, with landing and swingarm loads; then a foundry's view of the cores | Low if drawn before the first pattern is made | Medium: the left bearing wall is already below its fatigue target and must not be touched |
+| 2 | 1 | Both cylinder heads: core the solid metal down to walls of about 5 mm | 850 (600 to 1,100) | Head stress under firing pressure and stud load, and valve seat temperature, on the shape from issue #162 | Low if done with issue #162, which redraws the coolant jacket through the same metal | Medium: no stress solve of the head is on record |
+| 3 | 1 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in | 155 (81 to 201) | Cranking torque against compression with one decompressor stuck; the motor's own power figure | None: a starter is bought either way | Low |
+| 4 | 1 | Oil hose unions in aluminium instead of steel | 155 | Tightening torque of the neck and a knock on the hose tail | Low: stock motorsport parts | Low |
+| 5 | 1 | Camshafts bored 13 mm instead of 9 | 114 (81 to 114) | Camshaft bending and twist at 9,000 rpm, the decompressor's pins, and the speed at which oil fills the larger bore after a cold start | Low | Low to medium: the 20 mm shaft keeps 86% of its bending stiffness |
+| 6 | 2 | Head studs in Ti-6Al-4V | 272 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
+| 7 | 2 | Case joint screws in Ti-6Al-4V | 176 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
+| 8 | 2 | Clutch cover walls 3 mm instead of 4 | 142 (68 to 171) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
+| 9 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
+
+Basis of each saving, by its number:
+
+1. Assumed, from model/checks/results-1798083675-4022/light_metal.txt: cutting the thick, lightly stressed metal down to 6 mm would remove 1.2 kg if all the loads acted at once. The high figure is all of that and the low figure is half, because bearing seats, oilways and the swingarm pivot have to stay.
+2. Assumed, from the same file: 1.1 kg of the two heads lies more than 5 mm below any surface.
+3. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Its power and pinion are not stated. The outer figures are assumed.
+4. Calculated from the densities, 2.70 and 7.85 g/cm3, for the same shape.
+5. Calculated for a bore 105 mm long; the low figure is for 12 mm.
+6. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+7. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+8. Assumed, from the wall thickness measured in the model.
+9. Assumed: the same shape would save 32%, and thicker walls would take back about half.
+
+| Account, complete and dry with the oil cooler | kg |
+|---|---|
+| Today | 38.7 |
+| After step 1 | 36.5 (35.9 to 37.2) |
+| After steps 1 and 2 | 35.9 (35.3 to 36.7) |
+| After step 1, with half as much crank inertia again | 37.5 (36.7 to 38.4) |
+
+The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,488 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.0 kg (calculated on an assumed radius). A lighter alternator rotor is therefore not in the list: the inertia it lost would have to go back on the webs.
+
 ## Heat
 
 What the engine hands to its two fluids, by the split assumed on issue #13. The range is from the split alone.

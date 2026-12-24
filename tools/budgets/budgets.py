@@ -33,7 +33,7 @@ def get(group, name, source=SPEC):
         found = re.search(entry["match"], (ROOT / entry["from"]).read_text())
         if not found:
             raise SystemExit(f"inputs.json: '{group}.{name}' not found in {entry['from']}")
-        return float(found[1])
+        return float(found[1].replace(",", ""))
     return cy.value(entry, f"{group}.{name}")
 
 
@@ -81,6 +81,58 @@ def mass():
         ["The same, less parts the claim may leave out", f"{est[1] - out_of_claim / 1000:.1f}", f"{est[1] - out_of_claim / 1000 - c:+.1f} kg"]])
     lines += [f"The parts a claimed weight may leave out (throttles, injectors, plugs, sleeves, sprocket, guard, spacer) come to {out_of_claim / 1000:.2f} kg. "
               "Oil, coolant and hoses are in none of these figures.", ""]
+    return lines + same_list(claim, est, out_of_claim, missing) + savings(rows, est)
+
+
+def same_list(claim, est, out_of_claim, missing):
+    """Both engines complete and dry, on one list of parts, in kg."""
+    cooler = next(r[1:] for r in missing if r[0] == get("mass", "cooler_row"))
+    ours = [e - c / 1000 for e, c in zip(est, cooler)]
+    left_out = out_of_claim / 1000
+    original = [claim / 1000, claim / 1000 + left_out / 2, claim / 1000 + left_out]
+    gap = [ours[0] - original[2], ours[1] - original[1], ours[2] - original[0]]
+    lines = ["### Both engines on the same list of parts", "",
+             "The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, generator, pumps, throttle bodies, injectors, plugs, output sprocket and its guard. "
+             "It leaves out oil, coolant, hoses, the oil tank, the radiators and the custom engine's oil cooler. The original's range covers a claim that already includes every part and one that leaves out all the parts named above.", ""]
+    span = "{1:.1f} ({0:.1f} to {2:.1f})".format
+    lines += table(["Engine", "kg", "Basis"], [
+        ["Original", span(*original), f"claimed {claim / 1000:.1f} kg, plus none, half or all of the {left_out:.2f} kg it may leave out (assumed)"],
+        ["Custom, as drawn and with the parts not drawn", span(*ours), "measured in the model, plus the assumed parts above without the cooler"],
+        ["**Difference**", "**" + "{1:+.1f} ({0:+.1f} to {2:+.1f})".format(*gap) + "**", f"{100 * gap[1] / original[1]:.0f}% of the original; {100 * gap[1] / get('mass', 'bike'):.0f}% of the {get('mass', 'bike'):.0f} kg claimed for the dry motorcycle"]])
+    lines += [f"One other figure for the original was found: {get('mass', 'weighed'):.0f} kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. "
+              f"For scale, a 2024 Husqvarna FE 450 single is {get('mass', 'single'):.0f} kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.", ""]
+    return lines
+
+
+def savings(rows, est):
+    lines = ["### Where mass could come off", "",
+             "Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
+    total, body, notes = {}, [], []
+    for n, s in enumerate(get("mass", "savings"), 1):
+        if "grams" in s:
+            g = s["grams"]
+        else:
+            now = sum(x for b, x in rows if re.fullmatch(s["bodies"], b))
+            if not now:
+                raise SystemExit(f"inputs.json: no body matches {s['bodies']}")
+            g = [now * f for f in s["fraction"]] if "fraction" in s else [now - x for x in s["becomes"]]
+        total[s["step"]] = [a + b for a, b in zip(total.get(s["step"], [0, 0, 0]), g)]
+        amount = f"{g[1]:,.0f}" + ("" if round(g[0]) == round(g[2]) else f" ({g[0]:,.0f} to {g[2]:,.0f})")
+        body.append([str(n), str(s["step"]), s["part"], amount, s["check"], s["cost"], s["risk"]])
+        notes.append(f"{n}. {s['basis'][0].upper() + s['basis'][1:]}.")
+    lines += table(["No.", "Step", "Change", "Saving, g", "Check it needs", "Cost", "Risk"], body)
+    lines += ["Basis of each saving, by its number:", "", *notes, ""]
+    inertia = get("mass", "added_inertia")
+    webs = [inertia / r ** 2 for r in reversed(get("mass", "added_radius"))]
+    after = [est[1] - total[1][i] / 1000 for i in (2, 1, 0)]
+    kg = lambda x: f"{x[1]:.1f} ({x[0]:.1f} to {x[2]:.1f})"  # noqa: E731
+    lines += table(["Account, complete and dry with the oil cooler", "kg"], [
+        ["Today", f"{est[1]:.1f}"],
+        ["After step 1", kg(after)],
+        ["After steps 1 and 2", kg([a - total[2][i] / 1000 for a, i in zip(after, (2, 1, 0))])],
+        ["After step 1, with half as much crank inertia again", kg([a + w for a, w in zip(after, webs)])]])
+    lines += [f"The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is {inertia:,.0f} kg mm², which section 4 of the design basis allows for and does not adopt. "
+              f"At a radius of {get('mass', 'added_radius')[1]:.0f} mm on the crank webs it would weigh {webs[1]:.1f} kg (calculated on an assumed radius). A lighter alternator rotor is therefore not in the list: the inertia it lost would have to go back on the webs.", ""]
     return lines
 
 
