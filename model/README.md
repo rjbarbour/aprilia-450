@@ -69,6 +69,8 @@ python3 model/generators/shared.py --check    # change nothing; report a copy th
 
 To write to a copy instead of `source/`, set `ENGINE_PROJECT` to its folder; the data files are still written beside the scripts. `generators/test_generators.py` runs `cases.py`, `chainpath.py`, `ports.py` and `asm.py` on a copy and fails if any committed file would change. It leaves out `camlobes.py`, which also needs `tools/cam/` and the cam library.
 
+`tryit.py` stands apart from the build order above. It writes the throttle control, the dyno pull and the torque map in `try_it.tab.txt` from [`tools/cylinder/cases.csv`](../tools/cylinder/cases.csv). Those are uncalibrated estimates. `--curves FILE.csv` takes torque curves from elsewhere instead, with the columns `tune`, `rpm`, `throttle_area` and `torque_Nm`; two or more tunes add a slider to choose between them. Run it after the figures change, and do not edit those lines of the tab by hand.
+
 Comments in the source that name a script as `gen/…` mean the one of that name in `generators/` or `checks/`. The scripts that wrote the first versions (`parts2.py`, `cam.py`, `cam3.py`, `build.py`) and the ones that served a finished renaming (`retab.py`, `cmpbodies.py`) were removed in issue #35, because running one would have overwritten later work; they are in the Git history.
 
 These part files are edited by hand and have no generator: `piston`, `inlet_sleeve`, `throttle_body`, `injector`, `bearing_plate`, `plate_screw`, `oil_seal`, `rod`, `oil_spigot`, `sprocket_guard`, `rotor`, `case_screw_m6`, `case_screw_m7`, `circlip`, `crank`, `rod_bolt`, `oil_filter`, `main_shell`, `pin_circlip`, `filter_element`, `reed_valve`, `reed_screw`, `oil_plug_flush`, `relief_valve`, `fuel_cap`, `fuel_cap_screw`, and every other part file not named above.
@@ -112,7 +114,7 @@ Measured in the model unless marked. The printed output behind each figure taken
 | Oil filter cap, lowest point | z = -97.9 mm against a sump floor at z = -100 mm | `extents.txt` |
 | Fuel cap to the other throttle body | 13.8 mm | `fuel_cap_gaps.txt` |
 | Overlaps | none at the drawn pose (exact check); none in the quick motion check | `collisions_static.txt`, `move.txt` |
-| Power shown in Try it | 31.4 kW at 7,000 rpm, calculated from an assumed brake mean effective pressure of 1.2 MPa; no engine simulation or test stands behind it | `try_it.txt` |
+| Torque and power shown in Try it | Custom engine, full throttle, atmospheric inlet: 31.8 N m and 16.6 kW at 5,000 rpm, 26.7 kW at 9,000 rpm. Calculated from assumed inputs by `tools/cylinder`; the scene replays them and is labelled illustrated | `tools/cylinder/cases.csv` |
 | Relief valve setting | 500 kPa (assumed) | none: a parameter |
 | Valve to piston, least through overlap | inlet 2.17 mm (was 2.04), exhaust 2.54 mm (was 2.52), the same on both cylinders to 0.01 mm; targets 2.0 and 2.5 mm (assumed); rigid valve gear, clearance not modelled | `results-1798072148-e299/gaps_after.txt` |
 | Piston valve pockets | inlet floor 4.8 mm below the closed valve face (was 5.28), exhaust 4.2 mm (was 4.6); inlet pockets 36.5 mm across (was 34.5), which leaves 3.5 mm round the 29.5 mm valve head | `source/piston.part.txt` |

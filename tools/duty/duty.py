@@ -96,11 +96,11 @@ def crank_speed(state, build):
     return state["kmh"] / 0.06 / TYRE * rear / front * b / a * PRIMARY[1] / PRIMARY[0]
 
 
-def road_power(state):
+def road_power(state, road=ROAD):
     """Crank power in W that holds the state's speed."""
     v = state["kmh"] / 3.6
-    force = 0.5 * ROAD["air_density"] * ROAD["drag_area"] * v * v + ROAD["mass"] * G * (state.get("rolling", 0) + state.get("climb", 0))
-    return force * v / ROAD["efficiency"]
+    force = 0.5 * road["air_density"] * road["drag_area"] * v * v + road["mass"] * G * (state.get("rolling", 0) + state.get("climb", 0))
+    return force * v / road["efficiency"]
 
 
 class Build:
@@ -122,12 +122,12 @@ class Build:
     def full(self, rpm, boost=1.0):
         return self.result(self.e.cycle(rpm, 1.0, self.burn, self.centre, self.tables, boost), rpm)
 
-    def hold(self, rpm, watts):
+    def hold(self, rpm, watts, boost=1.0):
         """The throttle at which the engine makes this power, by bisection on the open area."""
         lo, hi = 1e-4, 1.0
         for _ in range(40):
             mid = math.sqrt(lo * hi)
-            r = self.e.cycle(rpm, mid, self.burn, self.centre, self.lean)
+            r = self.e.cycle(rpm, mid, self.burn, self.centre, self.lean, boost)
             if abs(r["power"] - watts) < 5:
                 break
             lo, hi = (mid, hi) if r["power"] < watts else (lo, mid)
@@ -182,13 +182,13 @@ def shaft_loads(gear, torque, sprocket, planes=PLANES):
                 out=carry([(on_output, plane), (chain, planes["sprocket"])], planes["out"]))
 
 
-def bearing_life(build, runs):
+def bearing_life(build, runs, states=STATES):
     """Basic rating life in hours (ISO 281, ball bearings, exponent 3) of each gearbox bearing over the ride, and each state's share of the damage."""
     out = {}
     for shaft in ("main", "out"):
         for side, rating in enumerate(BOX["ratings"][shaft]):
             damage = []                                              # share of life used in an hour
-            for s, r in zip(STATES, runs):
+            for s, r in zip(states, runs):
                 if not s["gear"]:
                     damage.append(0.0)
                     continue
@@ -208,12 +208,16 @@ def set_life(lives):
     return sum(h ** -e for h in lives) ** (-1 / e)
 
 
-def hardest_pull(sprockets, planes=PLANES):
-    """First gear with the tyre at its limit: chain pull in N, crank torque in N m and the loads on the bearings with a static rating, N."""
+def hardest_pull(sprockets, planes=PLANES, mass=ROAD["mass"], most=math.inf):
+    """First gear with the tyre at its limit: chain pull in N, crank torque in N m and the loads on the bearings with a static rating, N.
+
+    An engine that makes no more than `most` N m pulls less than the tyre can hold."""
     front, rear = (BOX["chain_pitch"] / 2000 / math.sin(math.pi / z) for z in sprockets)
-    pull = ROAD["mass"] * G * get("bike", "grip", src=BUD) * TYRE / 2 / math.pi / rear
+    pull = mass * G * get("bike", "grip", src=BUD) * TYRE / 2 / math.pi / rear
     a, b = TEETH[0]
     torque = pull * front * a / b * PRIMARY[0] / PRIMARY[1]
+    if torque > most:
+        pull, torque = pull * most / torque, most
     loads = shaft_loads(1, torque, sprockets[0], planes)
     return pull, torque, {"Output shaft, sprocket side": loads["out"][0], "Input shaft, clutch side": loads["main"][1]}
 
