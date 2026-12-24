@@ -11,11 +11,11 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 269 bodies, 36.89 kg
+- keyword: 269 bodies, 36.90 kg
   path: model/README.md
   type: file
 result: unclear
-reviewed: Yqt0t1kGuehbu5VRQCJsP1VNgfyLb-RqZ6HEF-PMzv0=
+reviewed: K0ziyy8gGxld5pJKTaX5E2vW8dBZgkH4qVMfQJ_rl40=
 source: |
   tools/budgets/results.md
   model/README.md
@@ -23,4 +23,4 @@ source: |
 status: calculated
 text: |
   36.9 kg from the model's volumes and assumed densities, 14% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. No limit is set and no decision records growth, so it cannot be judged. Parts that are not drawn are estimated to add 1 to 4 kg (assumed), including an oil cooler, which would make it about 39 kg. The outline has not been compared.
-version: 1798085127-268e
+version: 1798085895-1e16
