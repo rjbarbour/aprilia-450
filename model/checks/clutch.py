@@ -51,14 +51,16 @@ for name, g, f0 in (('new plates', gap, new), ('worn plates', gap - WEAR, worn))
     a, b = angle(g), angle(g + lift); f1 = f0 + count * rate * lift; pull = max(f * (angle(g + x + .01) - angle(g + x - .01)) ** -1 * .02 / arm for x, f in ((0.01, f0), (lift, f1)))
     print('  %-12s shaft turns %.1f to %.1f degrees for %.1f mm of lift, cable moves %.1f mm, most cable pull %.0f N, %.0f N at the lever' % (name, math.degrees(a), math.degrees(b), lift, arm * 2 * math.sin((b - a) / 2), pull, pull / LEVER / CABLE))
 length = num('release_piece', r'blade = extrude\(blade_plan, ([\d.]+)\)')
-print('  line contact between blade and flat: %.0f MPa (both hardened; limit not sourced)' % (0.418 * math.sqrt(open_ * 206000 / (length * corner))))
+tilt = angle(gap + lift); press = open_ / math.cos(tilt)     # the flat pushes square to itself, so it needs more than the springs' force and also pushes the piece sideways. No friction counted
+print('  new plates released: the flat leans %.1f degrees, so it presses with %.0f N on the blade, and pushes it sideways with %.0f N' % (math.degrees(tilt), press, open_ * math.tan(tilt)))
+print('  line contact between blade and flat: %.0f MPa (both hardened; limit not sourced)' % (0.418 * math.sqrt(press * 206000 / (length * corner))))
 r = num('release_shaft', r'body = circle\(d: ([\d.]+)\)') / 2                    # the shaft at the notch: a round bar with a slice off it
 slices = [(x, 2 * math.sqrt(r * r - x * x)) for x in ((k + .5) * (r + flat) / 2000 - r for k in range(2000))]; dx = (r + flat) / 2000
 a0 = sum(w * dx for _, w in slices); xc = sum(x * w * dx for x, w in slices) / a0; second = sum((x - xc) ** 2 * w * dx for x, w in slices)
 def along(name): y, z = map(float, (v.replace(' ', '') for v in re.search(name + r' = place\(origin: \[release_x, main_y ([-+] [\d.]+), main_z ([-+] [\d.]+)', cover).groups())); return math.copysign(math.hypot(y, z), z)
 below, above = -along('release_foot_seat'), along('release_bush_seat')
-moment = open_ * (below * above / (below + above) - length / 8)
-print('  bending stress in the shaft at the notch: %.0f MPa. Supports %.1f mm below and %.1f mm above the blade; the bush carries %.0f N' % (moment * max(flat - xc, r + xc) / second, below, above, open_ * below / (below + above)))
+moment = press * (below * above / (below + above) - length / 8)
+print('  bending stress in the shaft at the notch: %.0f MPa. Supports %.1f mm below and %.1f mm above the blade; the bush carries %.0f N' % (moment * max(flat - xc, r + xc) / second, below, above, press * below / (below + above)))
 print('\nPlate gap when released, if shared evenly: %.3f mm a face' % (lift / FACES))
 for name, eta in (('oil at 90 C', 0.017), ('oil at 20 C', 0.30)):      # Pa s, 10W-60 (recalled)
     w = 1900 * 2 * math.pi / 60 * 22 / 56

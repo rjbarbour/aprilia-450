@@ -13,7 +13,7 @@ Nothing here has been built. The model is a draft with known faults, listed at t
 | `checks/` | Scripts that measured the figures quoted in the issues: chamber volume, valve-to-piston gap, wall thickness, metal round each drilling and screw hole, rays cast along the oilways to find a break-out, the open oil path from pump to rod bearings, and rod-to-case gaps through a crank turn, and a comparison of two versions (`compare.py`), which also measures the injector gaps, and a list of the parts that touch (`contacts.py`) | 50 scripts and three tests, with their recorded outputs for each version |
 | `contacts/` | For each engine model, the contacts and small gaps that `checks/contacts.py` measured, and the exceptions with their reasons | 2 files |
 | `original/` | The source of two other models, the unmodified and the modified RXV 450 engine, which share their parts. [Its own README](original/README.md) describes them; nothing else in this file applies to them except the build tool | 13 files, without the case halves |
-| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 181 dimensions |
+| `shared.json` | Each dimension that several files repeat, once, with every place that repeats it | 194 dimensions |
 | `paths.py` | Where the scripts find the design, their working files and the build tool | |
 
 The source is written in Partdown, the design language of 3D Builds. Lengths are in millimetres, Z is up. Each file carries a `.txt` suffix because the design stores it that way; inside the files the suffix is left off.
@@ -408,9 +408,10 @@ The engine needs 122 N m at the clutch, and the design basis asks for 180. The t
 
 1. The lever is heavy with new plates. If the engine oil is fixed at a high-friction grade, springs a quarter weaker would still hold 180 N m, even on worn plates (calculated).
 2. In cold oil the released clutch is calculated to drag with up to 41 N m at idle, as an upper bound with every gap full of oil. In hot oil the figure is 2.3 N m.
-3. The release piece and the shaft press on each other at about 1,500 MPa along a line. Both are hardened, but no limit for this contact was sourced.
-4. A Rekluse automatic clutch is still possible in principle. Whether one accepts this release has to be asked of the maker.
-5. The brake pedal and the rider's boot are not in the mock-up, and the cover now stands out 9.5 mm further at the release shaft.
+3. With new plates released, the shaft's flat leans 38.5 degrees. It then presses on the release piece with 2.9 kN, at about 1,700 MPa along a line (calculated, without friction). Both are hardened, but no limit for this contact was sourced.
+4. The leaning flat also pushes the release piece sideways with about 1.8 kN (calculated, without friction). The piece's pilot passes that to the bore of a thrust needle bearing, which is made for thrust and not for side load (recalled), and the posts then rub on their holes in the hub. This needs a change: issue #227.
+5. A Rekluse automatic clutch is still possible in principle. Whether one accepts this release has to be asked of the maker.
+6. The brake pedal and the rider's boot are not in the mock-up, and the cover now stands out 9.5 mm further at the release shaft.
 
 ## Oil cooler (issue #156)
 

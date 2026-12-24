@@ -33,7 +33,7 @@ def value(part, name):
 
 
 bore, pin_d, crown = value("piston", "bore"), value("piston", "pin_d"), value("piston", "comp_h")
-stroke, rod, width = value("crank", "stroke"), value("rod", "length"), value("rod", "width")
+stroke, rod, width = value("crank", "stroke"), value("rod", "length"), value("small_end_bush", "width")
 length, limit = value("wrist_pin", "length"), value("crank", "rev_limit")
 hollow = pin_d - float(re.search(r"circle\(d: d - ([\d.]+)\)$", re.search(r"tube = (.*) \}", (paths.PROJECT / "wrist_pin.part.txt").read_text())[1])[1])
 inner = float(re.search(r"boss_plan on yz\(([\d.]+)\)", (paths.PROJECT / "piston.part.txt").read_text())[1])
@@ -44,7 +44,7 @@ print("Gudgeon pin, by hand. Gas force on the average and the strongest cycle, i
 section = math.pi / 32 * (pin_d ** 4 - hollow ** 4) / pin_d
 for name, f in ("average", force), ("strongest", force * STRONG):
     low, high = (f / 2 * (inner + (end - inner) * share - width / 4) / section for share in (1 / 3, 1 / 2))
-    print(f"  {name}: {f / 1e3:.1f} kN; pressure on the bosses {f / 2 / (pin_d * (end - inner)):.0f} MPa, in the rod {f / (pin_d * width):.0f} MPa; "
+    print(f"  {name}: {f / 1e3:.1f} kN; pressure on the bosses {f / 2 / (pin_d * (end - inner)):.0f} MPa, in the small end bush {f / (pin_d * width):.0f} MPa; "
           f"bending {low:.0f} to {high:.0f} MPa, factor {1 / (high / 2 / PIN_FATIGUE + high / 2 / PIN_TENSILE):.2f} at the higher figure")
 
 step = sys.argv[1] if len(sys.argv) > 1 else paths.scratch("piston.step")
