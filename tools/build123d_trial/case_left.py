@@ -39,6 +39,19 @@ REAR = (value("rear_y"), value("rear_z"))
 TOP = (value("top_y"), value("top_z"))
 PIVOT_D, REAR_D, TOP_D = diameter("pivot_bore"), diameter("rear_bore"), diameter("top_bore")
 
+
+
+def number(pattern):
+    """One number from the source, at the group in `pattern`."""
+    return float(re.search(pattern, SOURCE, re.M).group(1))
+
+
+# Axial sizes of the three frame mounts: they set where their mating faces are
+LUG_X = number(r"sketch lug_plan on yz\((-?[\d.]+)\)")
+LUG_T = number(r"top_lug = extrude\(lug_plan, (-?[\d.]+)\)")
+PIVOT_FACE = number(r"pivot_faces = cut\(pivot_relief, depth: (-?[\d.]+)\)")
+REAR_FACE = number(r"rear_lug_faces = cut\(rear_lug_plan, depth: (-?[\d.]+)\)")
+
 # ---- 2D helpers (u = world Y, v = world Z for sketches on a yz plane) ----
 
 def polygon(points, corner=0):
@@ -251,7 +264,7 @@ def build(log):
     # Upper frame mount lug
     lug = union([polygon([(-21.78, 139.5), (-52.0, 134.4), (TOP[0] - 12.7, TOP[1] - 2.9),
                           (TOP[0] + 12.8, TOP[1] + 2.3)]), circle(13, TOP)])
-    add(*pad(68, lug, 10.6))
+    add(*pad(LUG_X, lug, LUG_T))
 
     front_cut, rear_cut = deck_plane(AF, -1, DECK + 1), deck_plane(AR, 1, DECK + 1)
 
@@ -350,9 +363,9 @@ def build(log):
     cut(shaft(37, 61, (190.3, -33.4), 13), shaft(59, 66, (-121.43, -33.6), 27))
 
     # Frame mounts
-    cut(*pocket(HALF_W, rect(40, 80, (214, 35)), 5.4))
+    cut(*pocket(HALF_W, rect(40, 80, (214, 35)), PIVOT_FACE))
     cut(shaft(-1, 61, PIVOT, PIVOT_D))
-    cut(*pocket(HALF_W, rect(56, 42, (186, -85)), 28.5))
+    cut(*pocket(HALF_W, rect(56, 42, (186, -85)), REAR_FACE))
     cut(shaft(-1, 61, REAR, REAR_D), shaft(67, 80, TOP, TOP_D))
 
     # Joint screws
