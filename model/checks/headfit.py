@@ -20,8 +20,8 @@ def engine(cy, p):
 def probe(name, points, of, *more):
     f = paths.scratch('headfit_%s.txt' % name); np.savetxt(f, np.asarray(points).reshape(-1, 3), fmt='%.4f')
     return np.loadtxt(paths.probe(f, root, *more, of=of), usecols=0).reshape(np.shape(points)[:-1])
-turn = np.radians(np.arange(0, 360, 5)); studs = [(s, t) for s, t in itertools.product((44, -44), (40.5, -40.5))]
-if '[[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]' not in head: raise SystemExit('headfit.py: the studs have moved')
+turn = np.radians(np.arange(0, 360, 5)); SX, SY = map(float, re.search(r'nut_seat_a = cut\(along: \[\[([\d.]+), ([\d.]+), ex_nut_seat\]', head).groups())     # the stud nearest +x, +y
+studs = [(s, t) for s, t in itertools.product((SX, -SX), (SY, -SY))]
 va = math.radians(H['valve_angle'])
 
 pts, rows = [], []                      # each row: what it is, then two rings of points, just under the seat and just over it
@@ -45,7 +45,7 @@ got = {cy: probe(cy, engine(cy, pts), cy + '.head') for cy in B}
 for i, what in enumerate(rows): print('%-42s %6.0f%% %6.0f%%' % (what, *(100 * ((got[cy][i, 0] < 0) & (got[cy][i, 1] > 0)).mean() for cy in B)))
 print()
 thick = param(washer, 'thick')
-for side, y, name, n in (('exhaust', 40.5, 'ex_nut_seat', 1), ('inlet', -40.5, 'in_nut_seat', 2)):
+for side, y, name, n in (('exhaust', SY, 'ex_nut_seat', 1), ('inlet', -SY, 'in_nut_seat', 2)):
     nut = num(asm, r'use stud_%d = part\("stud.part", nut_at: ([\d.]+)\)' % n)          # above the case deck
     print('%s side studs: nut %.2f mm from the washer' % (side, nut - S['barrel'] - S['gasket'] - let(name) - thick))
 
