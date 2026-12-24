@@ -19,7 +19,7 @@ PIVOT_X, PIVOT_IN = 62.5, 7.2                       # blade pivot: x, and distan
 BLADE_T, BLADE_END = 6.0, 156.0
 GUIDE_BACK, GUIDE_FROM, GUIDE_TO, GUIDE_SCREWS = 27.6, 56.5, 155.0, (64.0, 88.0)
 TIP_R = 4.5                                         # radius of the plunger's tip
-HEAD_Z, TENS_Z = 41.75, 52.0                        # head gasket face above the deck; tensioner axis above that face
+TENS_Z = 52.0                                       # tensioner axis above the head's gasket face
 WEAR = 0.01                                         # chain growth that the tensioner has to take up, as a share of its length (assumed)
 
 # ---- geometry read from the model, so that nothing is set twice
@@ -28,6 +28,7 @@ case, head = text('case_left.part.txt'), text('head.part.txt')
 def num(src, pat): return float(re.search(pat, src).group(1))
 LAY = np.array([num(case, r'let lay_y = ([-\d.]+)'), num(case, r'let lay_z = ([-\d.]+)')])
 DECK = num(case, r'param deck: length = ([\d.]+)')
+HEAD_Z = num(text('barrel.part.txt'), r'param height: length = ([\d.]+)') + num(text('head_gasket.part.txt'), r'gasket = extrude\(plan, ([\d.]+)\)')   # the head's gasket face above the deck
 AF, AR = (math.radians(num(case, r'let %s = ([\d.]+) deg' % k)) for k in ('af', 'ar'))
 VA = math.radians(num(head, r'param valve_angle: angle = ([\d.]+)'))
 CAM = np.array([num(head, r'let in_y = ([-\d.]+)') - 97 * math.sin(VA), HEAD_Z + num(head, r'let seat_z = ([-\d.]+)') + 97 * math.cos(VA)])   # in the cylinder's own y, z
