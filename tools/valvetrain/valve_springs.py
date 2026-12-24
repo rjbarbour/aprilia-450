@@ -3,10 +3,11 @@
 
 Run from the repository root:
     python3 tools/valvetrain/valve_springs.py
-It reads inputs.json, the lift curves (tools/cam, model/generators/camlobes.json) and the parts in
-model/source, and writes results.md beside it. Needs NumPy.
+It reads inputs.json, the lift curves (tools/cam, model/generators/camlobes.json), the cylinder pressures
+(tools/cylinder), the reference ride (tools/duty) and the parts in model/source, and writes results.md beside it. Needs NumPy.
 
-First sums: the valve gear is rigid, the spring follows its static rate, and gas force is left out.
+First sums: the valve gear is rigid, and the spring follows its static rate. Gas force is added
+for the exhaust roller only: the springs are chosen without it, because it holds the valve gear on the cam.
 Every figure is calculated from inputs that are partly assumed. Nothing has been built or tested.
 """
 import json
@@ -87,8 +88,10 @@ def valve_mass(head_d, length):
 
 
 def rocker_inertia():
-    """About its pin, kg mm2, summed on a grid from the shapes in rocker.part.txt."""
-    pivot = camgeom.rocker_geom()["pivot"]
+    """The rocker with its roller and the roller's pin: about the rocker pin, kg mm2, and the mass, kg.
+    Summed on a grid from the shapes in rocker.part.txt; the roller and its pin are added at the roller's centre."""
+    geom = camgeom.rocker_geom()
+    pivot = geom["pivot"]
     y, z = np.meshgrid(np.arange(-55, 50, 0.1), np.arange(75, 135, 0.1))
     num = r"\[(-?[\d.]+), (-?[\d.]+)\]"
 
@@ -100,27 +103,39 @@ def rocker_inertia():
             a, b, c, d, w = map(float, (a, b, c, d, w))
             t = np.clip(((y - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2), 0, 1)
             inside |= np.hypot(y - a - t * (c - a), z - b - t * (d - b)) < w / 2
-        for corners in re.findall(r"polygon\(\[(\[.*?\])\]", line):     # rounded corners are taken as sharp
-            within = np.zeros_like(inside)
-            points = [tuple(map(float, point)) for point in re.findall(num, corners)]
+        for corners in re.findall(r"polygon\(\[(\[.*?\])\]", line):                # its rounded corners are taken as sharp
+            points = [tuple(map(float, q)) for q in re.findall(num, corners)]
+            crossings = np.zeros_like(y, int)
             for (a, b), (c, d) in zip(points, points[1:] + points[:1]):
-                crossed = (b > z) != (d > z)
-                within ^= crossed & (y < a + (z - b) * (c - a) / (d - b if d != b else 1))
-            inside |= within
+                if b != d:
+                    crossings += (z >= min(b, d)) & (z < max(b, d)) & (y < a + (z - b) * (c - a) / (d - b))
+            inside |= crossings % 2 == 1
+        for wide, tall, a, b in re.findall(rf"rect\(([\d.]+), ([\d.]+), center: {num}\)", line):
+            inside |= (np.abs(y - float(a)) < float(wide) / 2) & (np.abs(z - float(b)) < float(tall) / 2)
         return inside
 
     arm = shape(find(r"\{ ?\n?\s*(arm = .*)", "rocker").group(1))
-    spar = shape(find(r"(spar = .*)", "rocker").group(1))
+    spar = shape(find(r"(spar = polygon.*)", "rocker").group(1))
+    slot = shape(find(r"(fork = circle.*)", "rocker").group(1))
+    # the spar's sides are cut away in plan, from its full width at the side arms to the fork: half its width at each y
+    sides = [tuple(map(float, q)) for q in re.findall(num, find(r"sides = polygon\(\[(.*?\])\]", "rocker").group(1))]
+    half = np.interp(y, [q[1] for q in sides if q[0] < 30], [q[0] for q in sides if q[0] < 30], right=np.inf)
+    slot_width = float(find(r"fork = cut\(fork_plan, depth: ([\d.]+)\)", "rocker").group(1))
+    pin_r = float(find(r"roller_bore = cut\(.*d: ([\d.]+)\)", "rocker").group(1)) / 2
+    pad = geom["pad"]
     bore = float(find(r"pin_bore = .*d: ([\d.]+)\)", "rocker").group(1)) / 2
     arm &= np.hypot(y - pivot[0], z - pivot[1]) > bore
-    b = find(r"on xy\(([\d.]+)\) \{ bridge = rect\(([\d.]+), ([\d.]+), center: \[0, (-?[\d.]+)\]\)", "rocker")
-    z0, wide, deep, mid = map(float, b.groups())
-    tall = float(find(r"bridge = extrude\(bridge_plan, ([\d.]+)\)", "rocker").group(1))
-    bridge = (np.abs(y - mid) < deep / 2) & (z > z0) & (z < z0 + tall)
     thick = float(find(r"arm_a = extrude\(arm_plan, ([\d.]+)\)", "rocker").group(1))
-    width = np.maximum(np.maximum(2 * thick * arm, float(find(r"spar = extrude\(spar_plan, ([\d.]+)\)", "rocker").group(1)) * spar), wide * bridge)
+    spar_width = float(find(r"spar = extrude\(spar_plan, ([\d.]+)\)", "rocker").group(1))
+    width = np.maximum(2 * thick * arm, (np.minimum(spar_width, 2 * half) - slot_width * slot) * spar)
+    width = np.where(np.hypot(y - pad[0], z - pad[1]) < pin_r, 0, width)
     element = density("rocker") * width * 0.01
-    return float(np.sum(element * ((y - pivot[0]) ** 2 + (z - pivot[1]) ** 2))), float(element.sum())
+    ring = density("rocker_roller") * math.pi * (geom["pad_r"] ** 2 - pin_r ** 2) * geom["pad_width"]
+    pin = density("roller_pin") * math.pi * pin_r ** 2 * float(find(r"pin = extrude\(plan, ([\d.]+), both: true\)", "roller_pin").group(1))
+    reach = float(np.sum((pad - pivot) ** 2))
+    inertia = float(np.sum(element * ((y - pivot[0]) ** 2 + (z - pivot[1]) ** 2)))
+    inertia += (ring + pin) * reach + ring * (geom["pad_r"] ** 2 + pin_r ** 2) / 2 + pin * pin_r ** 2 / 2
+    return inertia, float(element.sum()) + ring + pin
 
 
 def masses(v):
@@ -238,14 +253,15 @@ def inlet_stress(curve, sp, omega, clearance, cam):
     return np.array([hertz_line(max(f, 0), r, w) for f, r, w in zip(force, rho, width)]), width, force
 
 
-def exhaust_stress(curve, line, sp, omega, clearance, width):
-    """MPa along the exhaust lobe. The pad's force balances both valves about the rocker pin."""
+def exhaust_stress(curve, line, sp, omega, clearance, width, gas=0.0):
+    """MPa along the exhaust lobe, and the force on the rocker's roller, N, which balances both valves about the rocker pin.
+    gas is the cylinder pressure's force on each valve, N, at each point of the lift curve."""
     th, s, ds, dds = curve
     R, H = camgeom.rocker_geom(), camgeom.head_geom()
     prof, pitch = camgeom.pad_profile(th, s, R["pad_r"], R, H)
     if np.abs(prof - line).max() > 0.01:
         raise SystemExit("the exhaust lobe drawn in the model is not the one its lift curve gives; rerun model/generators/camlobes.py")
-    each = np.where(s > clearance, sp["shut"] + sp["k"] * (s - clearance) + sp["moving"] * dds / 1000 * omega ** 2, 0)
+    each = np.where(s > clearance, sp["shut"] + sp["k"] * (s - clearance) + sp["moving"] * dds / 1000 * omega ** 2 + gas, 0)
     torque = 2 * each * camgeom.PER_TURN / (2 * math.pi)                       # N mm about the pin
     centre = camgeom.pad_centre(s, R, H) + H["cam"] - R["pivot"]
     n = (pitch - prof) / R["pad_r"]
@@ -258,6 +274,81 @@ def exhaust_stress(curve, line, sp, omega, clearance, width):
     combined = np.where(ok, 1 / (1 / R["pad_r"] + 1 / np.where(ok, rho, 1)), 1)
     p = np.array([hertz_line(max(f, 0), r, width) if good else 0.0 for f, r, good in zip(force, combined, ok)])
     return p, force
+
+
+# ------------------------------------------------------------------ the exhaust rocker's roller
+def gas_force(curve, clearance, rpm, throttle):
+    """N on each exhaust valve along the lift curve: the highest pressure of the cylinder model's cases at this speed and throttle,
+    less one atmosphere, on the whole valve head. That is on the high side: the port's own pressure is left out."""
+    runs = np.load(ROOT / "tools/cylinder/pressure-histories.npz")
+    cases = [k.split("|") for k in runs.files if k.startswith("custom|")]
+    speed = min({float(c[1]) for c in cases}, key=lambda n: abs(n - rpm))
+    opening = min((float(c[2]) for c in cases if float(c[2]) >= throttle), default=1.0)
+    crank = 360 - 2 * param("camshaft", "exhaust_centre") + 2 * curve[0] / DEG    # after firing top dead centre
+    pressure = np.max([np.interp(crank, runs["crank_deg"], runs["|".join(c)]) for c in cases if float(c[1]) == speed and float(c[2]) == opening], axis=0)
+    assembly = (SOURCE / "front_cylinder.asm.txt").read_text(encoding="utf-8")
+    head_d = float(re.search(r'ex_a_valve = part\("valve.part", head_d: ([\d.]+)', assembly).group(1))
+    return np.where(curve[1] > clearance, np.maximum(pressure / 1e6 - 0.101325, 0) * math.pi / 4 * head_d ** 2, 0)
+
+
+def ride():
+    """The custom engine's states on the reference ride: name, share of time, rpm, throttle area open."""
+    text = (ROOT / "tools/duty/results.md").read_text(encoding="utf-8")
+    share = {m[0]: float(m[1]) / 100 for m in re.findall(r"^\| ([^|]+) \| (\d+)% \| [\d.]+ \| (?:\d|none) \|", text, re.M)}
+    table = re.search(r"^## Custom, final drive.*?\n(.*?)\n## ", text, re.M | re.S).group(1)
+    states = [(m[0], share[m[0]], float(m[1].replace(",", "")), float(m[2]) / 100)
+              for m in re.findall(r"^\| ([^|]+) \| ([\d,]+) \| [^|]+ \| [^|]+ \| ([\d.]+)% ", table, re.M) if m[0] in share]
+    if abs(sum(x[1] for x in states) - 1) > 0.001:
+        raise SystemExit("tools/duty/results.md: the shares of the custom engine's ride do not add up to one")
+    return states
+
+
+def roller_turns(curve, line):
+    """The roller's turns for one turn of the camshaft, if it never slips, and the length of lobe that each point of the curve stands for, mm."""
+    step = np.linalg.norm(np.diff(line, axis=0), axis=1)
+    rest = 2 * math.pi - (curve[0][-1] - curve[0][0])
+    length = step.sum() + rest * np.linalg.norm(line[0])
+    return length / (2 * math.pi * camgeom.rocker_geom()["pad_r"]), np.r_[step, 0] / length
+
+
+def roller_damage(force, share, turns, rpm, rating):
+    """Lives used in an hour, by ISO 281 for a roller bearing: 10% of bearings fail by one life."""
+    mean = float((share * np.maximum(force, 0) ** (10 / 3)).sum() ** 0.3)
+    return rpm / 2 * 60 * turns / (1e6 * (rating / mean) ** (10 / 3)), mean
+
+
+def roller_report(curve, line, sp, clearance, width, v, ceiling):
+    turns, share = roller_turns(curve, line)
+    rating, limit = v["roller_rating"], v["rolling_limit"]
+    L = ["", "## The exhaust rocker's roller", "",
+         f"The roller is {2 * camgeom.rocker_geom()['pad_r']:g} mm in diameter and rolls on a {width:g} mm wide lobe. The figures below add the cylinder pressure that the exhaust valves open against. "
+         "They use the highest pressure of the cylinder model's cases at each speed, on the whole valve head, so they are on the high side.", "",
+         f"For rolling contact a bearing maker, RBC, gives {limit:,} MPa at a surface hardness of HRC 58 as the greatest stress for unlimited life of a track and its roller (documented, `inputs.json`).", "",
+         "| Crank rpm, full throttle | Greatest force on the roller, N | Greatest contact stress, MPa | Where, cam degrees from the nose | Limit over stress | Roller speed, rpm | Bearing life, h |", "|---|---|---|---|---|---|---|"]
+    peak = 0
+    for rpm in (v["slow_speed"], 4000, 6000, int(ceiling)):
+        gas = gas_force(curve, clearance, rpm, 1.0)
+        p, force = exhaust_stress(curve, line, sp, cam_speed(rpm / 2), clearance, width, gas)
+        used, _ = roller_damage(force, share, turns, rpm, rating)
+        i = int(p.argmax())
+        peak = max(peak, float(force.max()))
+        L.append(f"| {rpm:,} | {force.max():.0f} | {p[i]:.0f} | {abs(curve[0][i]) / DEG:.0f} | {limit / p[i]:.2f} | {rpm / 2 * turns:.0f} | {1 / used:.0f} |")
+    used = 0
+    for _, part, rpm, throttle in ride():
+        _, force = exhaust_stress(curve, line, sp, cam_speed(rpm / 2), clearance, width, gas_force(curve, clearance, rpm, throttle))
+        used += part * roller_damage(force, share, turns, rpm, rating)[0]
+    slot = float(find(r"fork = cut\(fork_plan, depth: ([\d.]+)\)", "rocker").group(1))
+    across = 2 * float(find(r"sides = polygon\(\[\[([\d.]+)", "rocker").group(1))
+    pin_d = float(find(r"pin = circle\(d: ([\d.]+)\)", "roller_pin").group(1))
+    bend = peak * (across + slot) / 2 / 4 / (math.pi * pin_d ** 3 / 32)
+    L += ["", f"The lowest speed uses the cylinder model's pressures at its own lowest speed, 2,000 rpm.", "",
+          f"**Bearing life over the reference ride: about {round(1 / used, -1):.0f} hours** (`tools/duty/results.md`), against a working life of {v['working_life']} hours for the engine. "
+          f"One roller in ten is expected to fail by then. The rating used is {rating:,} N, that of a catalogue roller of nearly the same size, because no supplier part is chosen. "
+          f"Its static rating is {v['roller_static_rating']:,} N, {v['roller_static_rating'] / peak:.1f} times the greatest force. "
+          f"RBC also keeps the load within half the dynamic rating, so the roller that is chosen has to be rated at {math.ceil(2 * peak / 100) * 100:,} N or more, which this one is not. "
+          "The lives assume clean oil and no slip. The roller will slip on the base circle, where the valve clearance takes the load off it; the effect is not calculated.", "",
+          f"The roller's pin, {pin_d:g} mm in diameter, bends to about {round(bend, -1):.0f} MPa under the greatest force, taken at the middle of the pin."]
+    return L
 
 
 # ------------------------------------------------------------------ report
@@ -286,7 +377,7 @@ def main():
     ceiling = format(int(cam["speed_model_ceiling_rpm"]), ",")
     L = ["# Draft valve springs and lobe contact stress", "",
          "Written by `tools/valvetrain/valve_springs.py`; do not edit by hand. Every figure is calculated, from inputs whose evidence status is in `inputs.json`. "
-         "The valve gear is taken as rigid and gas force on the exhaust valve is left out. Nothing has been built or tested. " +
+         "The valve gear is taken as rigid. Gas force on the exhaust valves is left out except in the section on the roller. Nothing has been built or tested. " +
          ("The model draws these springs." if not stale else f"**The model does not yet draw this spring for the {' or the '.join(stale)} valve.**"), "",
          "## Moving mass at one valve", "", "| Part | Inlet, g | Exhaust, g |", "|---|---|---|"]
     names = list(dict.fromkeys([*m_in, *m_ex]))
@@ -311,7 +402,8 @@ def main():
         L += ["", f"**For {' and '.join(short)}, no spring in the search meets every target.** The one shown comes nearest on fatigue and meets the rest."]
     L += ["", f"Installed height {height:g} mm, from the model.", "", "## Contact stress along the lobes", "",
           f"Slow is {v['slow_speed']:,} crank rpm. "
-          f"A teaching source gives {v['contact_limit'][0]} to {v['contact_limit'][1]} MPa as the limit for a cam and follower, depending on materials.", "",
+          f"For a follower that slides, as the inlet bucket does, a teaching source gives {v['contact_limit'][0]} to {v['contact_limit'][1]} MPa as the limit, depending on materials. "
+          "The exhaust lobe has a roller, whose limit is in the next section.", "",
           "| Lobe | Greatest, slow, MPa | Where, cam degrees from the nose | At the nose, slow | Greatest at %s rpm | Where | Shortest contact line, mm |" % ceiling, "|---|---|---|---|---|---|---|"]
 
     def row(name, curve, a, b, width):
@@ -327,7 +419,8 @@ def main():
         b, fb = exhaust_stress(exhaust, line, springs["exhaust"], omega, ex_gap, width)
         row(name, exhaust, a, b, width)
     L += ["", "The bucket's face is round, so a contact line far from its centre is cut short; the last column gives the shortest. "
-          "The exhaust lobe bears on both valves' springs through one pad, which is why its stress is higher. Cylinder pressure on the opening exhaust valve adds to it and is not included."]
+          "The exhaust lobe bears on both valves' springs through one roller, which is why its stress is higher. Cylinder pressure on the opening exhaust valves adds to it, and is included only in the next section."]
+    L += roller_report(exhaust, line, springs["exhaust"], ex_gap, ex_width, v, cam["speed_model_ceiling_rpm"])
     (HERE / "results.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

@@ -13,7 +13,8 @@ The script tries wire sizes, coil diameters and coil counts that fit round the v
 ## What is left out
 
 - The valve gear is taken as rigid, and the spring as following its static rate. Its vibration is judged only by a rule of thumb.
-- Cylinder pressure on the opening exhaust valve, which adds to the load on the rocker pad.
+- Cylinder pressure on the opening exhaust valve, when a spring is chosen. It is included in the sums for the roller, because it adds to the load there.
+- Slip of the roller on the base circle, and the bending of its outer ring.
 - Oil films and the wear limits of the coatings. The stress limit quoted is from a teaching source.
 - The back of the valve head is taken as straight lines between the points in the drawing. The drawn curve gives a valve 1 to 2 g lighter (calculated).
 

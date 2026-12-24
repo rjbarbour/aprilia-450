@@ -150,6 +150,9 @@ EX_BASE = camgeom.ex_base()       # the lift pin and the outline that the rocker
 for part in ('camshaft', 'decomp_lift_pin'):
     drawn = float(re.search(r'param ex_base: length = ([\d.]+)', camgeom.read(part)).group(1))
     if drawn != EX_BASE: raise SystemExit('%s.part.txt has %s mm for the exhaust base circle, and the head and rocker leave %s mm: change param ex_base there' % (part, drawn, EX_BASE))
+PAD_AT = camgeom.pad_at()         # the lift pin meets the roller from this direction
+drawn = float(re.search(r'param pad_at: angle = ([\d.]+)', camgeom.read('camshaft')).group(1))
+if drawn != PAD_AT: raise SystemExit('camshaft.part.txt has the roller at %s degrees, and the head and rocker put it at %s: change param pad_at there' % (drawn, PAD_AT))
 INJ = {'front': (20, 1), 'rear': (20, 1)}   # injector boss angle about the bore, and connector side
 def _let(part, name): return re.search(r'let %s = (-?[\d.]+)' % name, open(P + part + '.part.txt').read()).group(1)
 FACE = float(_size('barrel', 'height')) + float(re.search(r'gasket = extrude\(plan, ([\d.]+)\)', open(P + 'head_gasket.part.txt').read()).group(1))     # the head's gasket face above the case deck
@@ -193,17 +196,19 @@ def cylinder(cy):
         small_valve_parts(v, 47, 77.7, 2.7, 28, 28)
     s.use('rocker', 'rocker')
     s.a('  joint rocker_swing = revolute(head.rocker_axis, rocker.pivot, same_way: true, free: true, limit: -14..2 deg, at: %s deg)' % ROCK[cy])
+    s.use('rocker_roller', 'rocker_roller'); s.fix('rocker_roller_on', 'rocker.pad', 'rocker_roller.axis')
+    s.use('roller_pin', 'roller_pin'); s.fix('roller_pin_in', 'rocker.pad', 'roller_pin.axis')
     for v in ('ex_a', 'ex_b'):
         s.use(v + '_seat', 'valve_seat', head_d=25, od=27, bore=21); s.fix(v + '_seat_in', 'head.' + v, v + '_seat.base')
         s.use(v + '_valve', 'valve', head_d=25, length=75.7)
         s.a('  joint %s_lift = prismatic(head.%s, %s_valve.base, same_way: true, follows: rocker_swing, per_turn: %g, limit: -9..1, at: %s)' % (v, v, v, PER_TURN, round(ROCK[cy] * PER_TURN / 360, 3)))
         s.use(v + '_retainer', 'retainer', seat=45); s.fix(v + '_retainer_on', v + '_valve.base', v + '_retainer.base')
-        s.use(v + '_spring', 'valve_spring', seat=45, wire=3, coil_d=17, coils=3.75, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
+        s.use(v + '_spring', 'valve_spring', seat=45, wire=3.2, coil_d=17, coils=4, lift=6.7); s.fix(v + '_spring_in', 'head.' + v, v + '_spring.base')
         small_valve_parts(v, 45, 75.7, 2.1, 22, 30)
-    s.use('cam', 'camshaft', hand=hand, held='held', proud='proud', ex_base=EX_BASE)
+    s.use('cam', 'camshaft', hand=hand, held='held', proud='proud', ex_base=EX_BASE, pad_at='%g deg' % PAD_AT)
     s.a('  joint cam_turn = revolute(head.cam_axis, cam.axis, same_way: true, free: true, at: %s deg)' % cam_at)
     for v in ('in_a', 'in_b'): s.a('  close %s_ride = rides(%s_bucket.axle, cam.rim_%s, radius: 3000)' % (v, v, v))
-    s.a('  close rocker_ride = rides(rocker.pad, cam.rim_ex, radius: 6)')
+    s.a('  close rocker_ride = rides(rocker.pad, cam.rim_ex, radius: 7)')
     s.use('cam_sprocket', 'cam_sprocket'); s.fix('cam_sprocket_on', 'cam.sprocket_seat', 'cam_sprocket.axis')
     s.use('cam_screw', 'low_head_screw', d=10, length=20, head_d=16, head_h=5.8); s.fix('cam_screw_in', 'cam_sprocket.screw_seat', 'cam_screw.seat')
     s.a('  fit cam_screw_thread = threaded(cam_screw, cam, pitch: 1)')

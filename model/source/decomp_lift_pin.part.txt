@@ -8,7 +8,7 @@ part "Decompressor lift pin" {
   // rough: the wear of pin and rocker pad is not worked out; the pin touches the rocker only while starting
   // Drawn as when starting, along +Y
   param proud: length = 0.9 in 0.4..1.2 "Height above the exhaust lobe's base circle when starting"
-  param ex_base: length = 14.01 in 12..16 "Exhaust lobe, radius of the base circle"
+  param ex_base: length = 12.4 in 12..16 "Exhaust lobe, radius of the base circle"
   sketch rod_plan on xz(1.3) { r = circle(d: 4) }
   rod = extrude(rod_plan, ex_base + 1.3 + proud, down: true)
   tip = fillet(edges(rod.end), 0.6)

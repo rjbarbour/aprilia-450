@@ -1,4 +1,4 @@
-"""A small linear stress solver for one part, used by piston_stress.py and rocker_stress.py.
+"""A small linear stress solver for one part, used by piston_stress.py.
 
     pip install gmsh pypardiso scipy
 
