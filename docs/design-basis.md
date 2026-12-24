@@ -29,11 +29,11 @@ The requirements are the owner's, in [`INTENT.md`](../INTENT.md), and their evid
 |---|---|---|---|
 | Limiter | 10,000 rpm | 9,000 rpm | chosen, D-15; draft value from the safety review (#23) |
 | Final drive | 15/44 | not decided; 15/44 used here | chosen, D-15; assumed |
-| Compression ratio | 12:1 | 11.3:1 | chosen, D-15; measured in the model, D-25 |
+| Compression ratio | 12:1 | 11.3:1 | chosen, D-15; measured in the model, D-27 |
 | First oil interval | 25 h | 25 h, to compare like with like | chosen, D-15; assumed |
 | Working life of cases, crank and rods | 500 h, about 21,000 km | the same | assumed here, see below |
 
-**The custom engine's compression ratio fell from 11.78:1 to 11.32:1** when the valve seats were drawn (D-25). The custom engine's pressures, loads and powers in this document were worked out at 11.78:1 and are left as they were. At 11.32:1 the peak pressures and bearing loads are 2 to 4% lower, the highest power is 51 hp instead of 52, and fuel use at 70 mph is about 1% higher (calculated). The files in [`tools/`](../tools/) hold the present figures.
+**The custom engine's compression ratio fell from 11.78:1 to 11.32:1** when the valve seats were drawn (D-27). The custom engine's pressures, loads and powers in this document were worked out at 11.78:1 and are left as they were. At 11.32:1 the peak pressures and bearing loads are 2 to 4% lower, the highest power is 51 hp instead of 52, and fuel use at 70 mph is about 1% higher (calculated). The files in [`tools/`](../tools/) hold the present figures.
 
 **Service interval.** The owner asks for intervals about halfway between the RXV's and a Honda CRF300L's ([`INTENT.md`](../INTENT.md)). Neither engine is shown to reach that.
 

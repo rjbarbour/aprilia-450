@@ -1,0 +1,7 @@
+Hand calculation, nothing built or tested. Assumed inputs are at the head of model/checks/light_parts.py.
+Torque that turns both camshafts, with all the lobes at their worst together, running slowly: 22.9 N m. On the lay shaft, with the factor of 1.5: 26.1 N m
+Lay shaft, solid, as before: shear 77 MPa, equivalent 133 MPa in plain torsion
+Lay shaft, 6 mm bore: shear 82 MPa, equivalent 142 MPa in plain torsion
+Lay gear, web 4 mm: shear 5.3 MPa at the hub, 3.9 MPa between the holes
+Oil pump gear, web 4 mm: 1.9 N m at the pump, shear 0.9 MPa at the hub
+Upper mount spacer: a clamp load of 26.6 kN gives 91 MPa in the tube and on the lugs (160 MPa with the earlier 18 mm tube)

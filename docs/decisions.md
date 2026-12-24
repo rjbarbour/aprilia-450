@@ -161,7 +161,29 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a bearing wall that fails its target with the new drillings; a gasket maker who cannot seal the oil hole; a flow test that shows too little oil at the camshafts or too little pressure left at the main bearings; or a scavenge pump that cannot empty the chests. The 3D Builds version to go back to is `1798080941-3543`; the change was saved in `1798081553-3c7a`.
 
-## D-25 Corrected cylinder head: coolant path, valve seats, nut, plug and spring seats, cap screws and inlet flange in the custom engine (2026-12-24)
+## D-25 Aluminium spacer at the upper frame mount of the custom engine (2026-12-24)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #167. Nothing has been built. The figures are in [`model/checks/results-1798083675-4022/`](../model/checks/results-1798083675-4022/).
+
+- **Fault.** The spacer between the two upper mount lugs was a steel tube of 18 mm outside diameter. Under an assumed bolt clamp load of 26.6 kN its ends would press on the cast lugs at 160 MPa (calculated).
+- **Change.** The spacer is 7075-T6 aluminium and 22 mm outside. Its length and its 10.6 mm bore stay the same.
+- **Result.** The same clamp load gives 91 MPa in the tube and on the lugs (calculated). The spacer weighs 112 g instead of 178 g, and it clears the nearest part, the rear barrel, by 18.0 mm (both measured on the model).
+
+**Interface.** The mount does not move. The bolt, its holes and the outer faces of the lugs are unchanged. The clamp load still passes from lug to lug through the spacer, over a larger area.
+
+Reversal: a clamp load above about 44 kN, which would bring the pressure on the lugs back near 150 MPa (calculated); corrosion between the aluminium and the steel bolt that a coating or grease does not prevent; or a barrel or throttle that needs the space.
+
+## D-26 The goal is three complete engine models: unmodified, modified and custom (2026-12-24)
+Set by the owner on 2026-12-24: "Let's set a goal to do those three models: unmodified, modified, and custom." It extends D-12, which covered the last two. The rest of this entry is Claude's arrangement of the work, not the owner's.
+
+- **Unmodified:** Aprilia's RXV 450 engine as built, with the evidence status of each main dimension (issue #175).
+- **Modified:** the unmodified model with only the parts of D-15 and D-18 changed, so that a correction to an original part reaches both (issue #177).
+- **Custom:** the existing custom engine model, corrected until a repeat review finds no fault that blocks the design (issue #186).
+- **Milestones.** Each model has its own milestone, and each ends with a review by someone who did not draw the model.
+
+This does not choose an engine: that stays with the owner on issue #30. It does not extend the project to drawings or a prototype, which `INTENT.md`, section 7, leaves to the owner (issue #187). Reversal: the owner drops a model or chooses one engine to finish first.
+
+## D-27 Corrected cylinder head: coolant path, valve seats, nut, plug and spring seats, cap screws and inlet flange in the custom engine (2026-12-24)
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #162. They answer findings from the part review on issue #32. Nothing has been built. The figures and their basis are in [`model/README.md`](../model/README.md).
 
 - **Coolant path.** Coolant now enters each head through five holes in the gasket on the cam chain side, crosses over the exhaust ports and leaves on the other side at the highest point. Before, most of it would have missed the exhaust ports. Two small drillings lead coolant between the exhaust valves.
