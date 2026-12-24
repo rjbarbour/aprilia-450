@@ -10,15 +10,15 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: Feed displacement **1.8 cm³ a turn**
+- keyword: Feed displacement **1.7 cm³ a turn**
   path: tools/budgets/results.md
   type: file
 result: against
-reviewed: AEd4vnXo85KHQLYnExhGKehabAtxmdKCGB0-_9Jjcf0=
+reviewed: KfUR-OHm2hlxflFnkYeXITZyzSMbMyGGNbZqj_dYBk8=
 source: |
   tools/budgets/results.md
-  https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8014647378
+  https://github.com/rjbarbour/aprilia-450/issues/59#issuecomment-8017296111
 status: calculated
 text: |
-  The bearings and jets are calculated to need about 9.7 l/min at 70 mph, and a pump of 1.8 cm³ a turn would cover that and the heat. As drawn no oil reaches either head, the tank feed drilling is too small for cold oil, and the main bearing clearance nearly doubles when warm. Pressures, jet sizes and oil thickness are assumed.
+  The bearings and jets are calculated to need about 8.5 l/min at 70 mph, and a pump of 1.7 cm³ a turn would cover that and the heat. As drawn no oil reaches either head, the tank feed drilling is too small for cold oil, and the main bearing shells have no press fit to hold them in the case. Pressures, jet sizes and oil thickness are assumed.
 version: ''
