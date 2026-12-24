@@ -101,7 +101,7 @@ All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned s
 | Peak pressure, average cycle, MPa | 6.5 | 7.0 | 7.5 | 7.8 | 7.9 | 7.8 |
 | Rod bearing, average cycle, MPa | 48 | 50 | 49 | 48 | 45 | 35 |
 | Rod bearing, strongest cycles, MPa | 58 | 60 | 60 | 60 | 57 | 47 |
-| Higher main bearing load, kN | 17.5 | 18.5 | 18.9 | 19.2 | 18.9 | 16.7 |
+| Higher main bearing load, kN | 17.5 | 18.5 | 18.9 | 19.2 | 18.8 | 16.7 |
 
 Use the case that loads each part more:
 
@@ -111,7 +111,7 @@ Use the case that loads each part more:
 | Highest main bearing load, custom | 18.9 kN at 2,000 rpm | 19.2 kN at 6,000 rpm | Upper estimate, by 2% |
 | Highest peak pressure, average cycle | 7.3 MPa custom, 7.7 modified | 7.9 MPa custom, 8.4 modified, near 7,000 rpm | Upper estimate |
 | Torque at the clutch | 107 N m | 122 N m custom, 125 modified | Upper estimate |
-| Gearbox bearings as a set, reference ride | 814 hours custom, 444 modified | 648 hours custom, 339 modified | Upper estimate |
+| Gearbox bearings as a set, reference ride | 814 hours custom, 444 modified | 649 hours custom, 339 modified | Upper estimate |
 | Hardest pull in first gear, sport | 6.0 kN at the chain | the same, because the tyre slips at 35 N m | Either |
 
 The bearing walls and the crank have not been solved with the upper estimate.

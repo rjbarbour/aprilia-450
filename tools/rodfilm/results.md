@@ -83,7 +83,7 @@ The second load case of `tools/loadcases`: the upper end of the torque range tha
 | Custom | 5,000 | 46.0 | 1.43 | 1.47 | 1.16 | 1.27 |
 | Custom | 7,000 | 48.0 | 1.13 | 1.17 | 1.09 | 1.12 |
 | Custom | 8,000 | 46.9 | 1.01 | 1.04 | 0.97 | 1.00 |
-| Custom | 9,000 | 44.9 | 0.92 | 0.94 | 0.87 | 0.90 |
+| Custom | 9,000 | 44.8 | 0.92 | 0.94 | 0.87 | 0.90 |
 | Modified original | 2,000 | 38.1 | 0.70 | 0.65 | 0.58 | 0.54 |
 | Modified original | 3,000 | 42.2 | 0.94 | 0.94 | 0.78 | 0.78 |
 | Modified original | 5,000 | 46.9 | 1.15 | 1.19 | 1.09 | 1.13 |

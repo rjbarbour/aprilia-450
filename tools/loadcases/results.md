@@ -56,17 +56,17 @@ The torque at each speed is the upper end of the 10 to 90% range in `tools/airfl
 | 3,000 | 42.7 | 1.077 | 7.0 | 6.9 | 50 | 49 | 60 | 60 | 18.5 | 18.2 |
 | 4,000 | 43.6 | 1.085 | 7.1 | 6.9 | 49 | 47 | 59 | 58 | 18.4 | 17.8 |
 | 5,000 | 46.0 | 1.130 | 7.5 | 6.9 | 49 | 45 | 60 | 55 | 18.9 | 17.5 |
-| 6,000 | 47.9 | 1.177 | 7.8 | 7.0 | 48 | 42 | 60 | 53 | 19.2 | 17.1 |
-| 7,000 | 48.0 | 1.198 | 7.9 | 7.1 | 45 | 39 | 57 | 50 | 18.9 | 16.7 |
+| 6,000 | 48.0 | 1.177 | 7.8 | 7.0 | 48 | 42 | 60 | 53 | 19.2 | 17.1 |
+| 7,000 | 48.0 | 1.198 | 7.9 | 7.1 | 45 | 39 | 57 | 50 | 18.8 | 16.7 |
 | 8,000 | 46.9 | 1.204 | 7.9 | 7.3 | 41 | 36 | 53 | 47 | 18.0 | 16.2 |
-| 9,000 | 44.9 | 1.203 | 7.8 | 7.3 | 35 | 31 | 47 | 42 | 16.7 | 15.2 |
+| 9,000 | 44.8 | 1.203 | 7.8 | 7.3 | 35 | 31 | 47 | 42 | 16.7 | 15.2 |
 
 ### Modified original
 
 | rpm | Torque, N m | Inlet pressure ratio | Peak pressure, MPa | The same at 42 N m | Rod bearing, average, MPa | The same at 42 N m | Rod bearing, strongest, MPa | The same at 42 N m |
 |---|---|---|---|---|---|---|---|---|
 | 2,000 | 38.1 | 1.017 | 6.8 | 7.3 | 51 | 55 | 61 | 67 |
-| 3,000 | 42.2 | 1.049 | 7.2 | 7.2 | 52 | 52 | 64 | 63 |
+| 3,000 | 42.2 | 1.048 | 7.2 | 7.2 | 52 | 52 | 64 | 63 |
 | 4,000 | 43.5 | 1.064 | 7.4 | 7.2 | 51 | 49 | 63 | 61 |
 | 5,000 | 46.9 | 1.121 | 7.9 | 7.3 | 51 | 46 | 64 | 58 |
 | 6,000 | 49.1 | 1.170 | 8.3 | 7.3 | 50 | 42 | 63 | 54 |
@@ -89,10 +89,10 @@ Rating life over the reference ride of `tools/duty`, on the same method and shoc
 | Engine | Torque used at full throttle | Torque in the ride's full-throttle state, N m | Shortest of the four, h | All four as a set, h |
 |---|---|---|---|---|
 | Custom | 42 N m limit | 42.0 | 1,012 | 814 |
-| Custom | Upper estimate | 47.5 | 806 | 648 |
+| Custom | Upper estimate | 47.5 | 806 | 649 |
 | Custom | Raised inlet, as in `tools/duty` | 44.0 | 934 | 751 |
 | Modified original | 42 N m limit | 42.0 | 815 | 444 |
-| Modified original | Upper estimate | 48.0 | 607 | 339 |
+| Modified original | Upper estimate | 48.0 | 606 | 339 |
 | Modified original | Raised inlet, as in `tools/duty` | 45.0 | 701 | 387 |
 
 The upper estimate's highest torque puts 122 N m on the clutch (custom), 125 N m on the clutch (modified original), against 107 N m at 42 N m. The hardest pull in first gear does not change in the sport tuning: the tyre slips at 6.0 kN of chain pull, which needs only 35 N m at the crank.
