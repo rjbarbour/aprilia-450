@@ -343,17 +343,27 @@ def pressure_side(speeds, deliver, use):
         return {"Feed": deliver[i], "Crank chamber": 2 * mains * (1 - share) + use[i]["rods"] + use[i]["pistons"], "Alternator chest": side, "Clutch chest": side + deliver[i] - total[i]}
 
     origin = {"Feed": "from the tank", "Crank chamber": "half of the main bearings' oil, the rod bearings, the piston jets", "Alternator chest": "a quarter of the main bearings' oil, the rear head",
-              "Clutch chest": "a quarter of the main bearings' oil, the front head, the relief valve's spill"}
+              "Clutch chest": "a quarter of the main bearings' oil, the front head, the relief valve's spill with hot oil"}
     sets = []
     for name in origin:
         sweeps = [(1000 * entering(i)[name] * (1 if name == "Feed" else scav) / (n * get("oil", "pump_ratio")) / efficiency, n, entering(i)[name]) for i, n in enumerate(speeds)]
         sets.append((name, *max(sweeps)))
     lines += [f"**The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep {scav} times its oil, because it also draws air.", ""]
     lines += table(["Set", "Where the oil comes from", "Speed that sets the size, rpm", "Oil at that speed, l/min", "Sweep, cm³ a turn", "Rotor width, mm"], [[n, origin[n], f"{rpm:,.0f}", f"{q:.1f}", f"{v:.2f}", f"{v / per_mm:.1f}"] for n, v, rpm, q in sets])
-    width = sum(v for _, v, *_ in sets) / per_mm
-    need, body = width + 5 * plate, get("oil", "pump_body")
-    lines += [f"The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots. With five plates of {plate} mm the four sets need {need:.0f} mm. The drawn pump body is {body:g} mm long without its snout, which is too narrow for these rotors. "
-              + (f"**The body is therefore {need - body:.0f} mm too short.** " if need > body else "").rstrip(), ""]
+    clutch = sets[-1][1]
+    cold_spill = []
+    for n, feed in zip(speeds, deliver):
+        taken = settle(freezing, n, True)[0]
+        cold_spill.append((1000 * scav * (feed / efficiency - taken) / (n * get("oil", "pump_ratio")), n, feed / efficiency - taken))
+    worst, rpm, spill_cold = max(cold_spill)
+    others = sum(v for _, v, *_ in sets[:-1])
+    inside = max(1000 * scav * (entering(i)["Alternator chest"]) / (n * get("oil", "pump_ratio")) / efficiency for i, n in enumerate(speeds))          # the clutch chest without the relief valve's spill takes what the alternator chest does
+    need = lambda last: (others + last) / per_mm + 5 * plate
+    body = get("oil", "pump_body")
+    lines += [f"**The relief valve should spill into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills {spill_cold:.1f} l/min at {rpm:,.0f} rpm, because thick oil hardly leaks back through the pump and the bearings take little. The clutch chest's set would then have to sweep {worst:.2f} cm³ a turn in place of {clutch:.2f}, or the chest would fill. "
+              f"If the spill went back to the inlet, as is usual (recalled), that set would need only {inside:.2f}.", "",
+              f"**Length of the pump.** The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots, with five plates of {plate} mm. The four sets need {need(inside):.0f} mm if the relief valve spills into the inlet, and {need(max(worst, clutch)):.0f} mm if it spills into the chest as drawn. "
+              f"The drawn pump body is {body:g} mm long without its snout, which is too narrow for these rotors, so it is {need(inside) - body:.0f} or {need(max(worst, clutch)) - body:.0f} mm too short.", ""]
     return lines
 
 

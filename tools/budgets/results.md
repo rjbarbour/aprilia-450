@@ -155,9 +155,11 @@ With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa use
 | Feed | from the tank | 9,000 | 12.3 | 1.66 | 4.6 |
 | Crank chamber | half of the main bearings' oil, the rod bearings, the piston jets | 5,000 | 3.4 | 2.08 | 5.8 |
 | Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.8 | 1.20 | 3.3 |
-| Clutch chest | a quarter of the main bearings' oil, the front head, the relief valve's spill | 1,900 | 1.4 | 2.24 | 6.2 |
+| Clutch chest | a quarter of the main bearings' oil, the front head, the relief valve's spill with hot oil | 1,900 | 1.4 | 2.24 | 6.2 |
 
-The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots. With five plates of 2.5 mm the four sets need 32 mm. The drawn pump body is 26 mm long without its snout, which is too narrow for these rotors. **The body is therefore 6 mm too short.**
+**The relief valve should spill into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. The clutch chest's set would then have to sweep 3.74 cm³ a turn in place of 2.24, or the chest would fill. If the spill went back to the inlet, as is usual (recalled), that set would need only 1.20.
+
+**Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots, with five plates of 2.5 mm. The four sets need 30 mm if the relief valve spills into the inlet, and 37 mm if it spills into the chest as drawn. The drawn pump body is 26 mm long without its snout, which is too narrow for these rotors, so it is 4 or 11 mm too short.
 
 The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm. Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.
 
