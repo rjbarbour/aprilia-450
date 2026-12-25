@@ -10,7 +10,8 @@ Written by `duty.py`; do not edit by hand. Every figure is calculated from `inpu
 | Power at 70 mph, against the figure of about 14 kW on issue #8 | 13.7 kW | pass |
 | Engine speed at 70 mph, 15/48, against 7,629 rpm in tools/modified | 7,629 rpm | pass |
 | Set life of two equal bearings, against 2^(-0.9) of one | 536 h | pass |
-| Chain pull times chain speed equals the crank power, every gear | agrees | pass |
+| Torques on each gearbox shaft cancel, every gear, largest error | 0.0% | pass |
+| Bearings balance the forces on each gearbox shaft, every gear, largest error | 0.0% | pass |
 
 ## The ride
 
@@ -111,7 +112,7 @@ Flow for a rise of 8 K across the engine. The radiators' conductance is the heat
 
 ## Gearbox bearings, both engines
 
-Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. The set life treats all four as ball bearings. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
+Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. The set life uses the spread of lives of ball bearings for all four, though the custom engine has one roller bearing. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
 
 | Engine | Bearing | Rating, kN | Life, h | Most of the damage |
 |---|---|---|---|---|

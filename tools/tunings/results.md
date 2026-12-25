@@ -97,18 +97,18 @@ With luggage, in fifth gear. The spare acceleration is full throttle within the 
 
 An oil cooler would have to pass 26, 35, 44 W/K at 113 km/h on 15/42, for the low, middle and high share left over in the custom engine, with the oil 80 K hotter than the air.
 
-Life if the motorcycle did nothing else. The gearbox figures are ISO 281 rating lives. `tools/duty` raises every load by 1.5 for shock, which is harsh for steady running, so the life without it is given beside it.
+Life if the motorcycle did nothing else. The gearbox figures are ISO 281 rating lives. `tools/duty` raises every load by 1.5 for shock, which is harsh for steady running, so the life without it is given beside it. Life falls as the third power of the load in a ball bearing and as the 10/3 power in a roller bearing.
 
 | Engine | Final drive and speed | Crank turns for each km | Gearbox bearings as a set, h, with and without shock | Shortest of the four, h, the same way | km for the crank turns of Aprilia's 3,000 km oil interval | km for the crank turns of its 9,000 km piston interval |
 |---|---|---|---|---|---|---|
 | Modified original | 15/48, 113 km/h | 4,063 | 229 and 773 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
 | Modified original | 15/44, 113 km/h | 3,725 | 193 and 650 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
 | Modified original | 15/42, 113 km/h | 3,556 | 175 and 592 | 304 and 1,026 (input, clutch side) | 3,429 | 10,286 |
-| Custom | 15/48, 113 km/h | 4,063 | 338 and 1,140 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
-| Custom | 15/44, 113 km/h | 3,725 | 284 and 957 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
-| Custom | 15/42, 113 km/h | 3,556 | 258 and 872 | 304 and 1,025 (input, clutch side) | 3,429 | 10,286 |
+| Custom | 15/48, 113 km/h | 4,063 | 338 and 1,143 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
+| Custom | 15/44, 113 km/h | 3,725 | 284 and 960 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
+| Custom | 15/42, 113 km/h | 3,556 | 258 and 874 | 304 and 1,025 (input, clutch side) | 3,429 | 10,286 |
 | Modified original | 15/42, 130 km/h | 3,556 | 69 and 235 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
-| Custom | 15/42, 130 km/h | 3,556 | 102 and 345 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
+| Custom | 15/42, 130 km/h | 3,556 | 102 and 346 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
 
 Aprilia's intervals are taken as the crank turns of the same distance in fifth gear on the standard sprockets, 4,063 a km. Lower gears make more turns, so this is the least the chart can stand for.
 

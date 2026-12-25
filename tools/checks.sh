@@ -25,6 +25,7 @@ snapshot "$work/before"
 
 run python3 -m unittest discover -s tools -p 'test_compare_results.py'
 run python3 -m unittest discover -s tools/bom
+run python3 -m unittest discover -s tools/duty
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
 run python3 -m unittest discover -s model/checks

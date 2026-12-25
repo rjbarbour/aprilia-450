@@ -156,10 +156,12 @@ def conductance(kw):
     return kw * 1000 / (COOL["hot"] - COOL["air"])
 
 
-def shaft_loads(gear, torque, sprocket, planes=PLANES):
-    """Bearing loads in N on the mainshaft and output shaft for a crank torque in N m, shock left out.
+def shaft_forces(gear, torque, sprocket, planes=PLANES):
+    """Forces on the mainshaft and the output shaft for a crank torque in N m, shock left out.
 
-    Plane axes are aft and up. The output shaft turns so that its top moves forward and the chain's top run pulls aft."""
+    Each force is its two parts in N, aft and up, its plane along the shaft in mm from the centre plane, and the point it
+    acts at, aft and up from the shaft's axis in mm. The output shaft turns so that its top moves forward and the chain's
+    top run pulls aft."""
     a, b = TEETH[gear - 1]
     main = torque * PRIMARY[1] / PRIMARY[0]
     tan = math.tan(math.radians(BOX["pressure_angle"]))
@@ -170,16 +172,23 @@ def shaft_loads(gear, torque, sprocket, planes=PLANES):
     primary_centres = np.hypot(*MAIN_FROM_CRANK); crank = MAIN_FROM_CRANK / primary_centres
     fp = main / (primary_centres / 1000 * PRIMARY[1] / sum(PRIMARY))
     primary = fp * (np.array([-crank[1], crank[0]]) + tan * crank)
-    chain = np.array([main * b / a / (BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)), 0.0])
+    chain_radius = BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)
+    chain = np.array([main * b / a / chain_radius, 0.0])
     plane = planes["gears"][gear - 1]
+    return dict(main=[(-on_output, plane, along * centres * a / (a + b)), (primary, planes["primary"], -crank * primary_centres * PRIMARY[1] / sum(PRIMARY))],
+                out=[(on_output, plane, -along * centres * b / (a + b)), (chain, planes["sprocket"], np.array([0.0, chain_radius * 1000]))])
 
-    def carry(forces, bearings):
-        left, right = bearings
-        on_left = sum(v * (x - right) for v, x in forces) / (left - right)
-        return np.hypot(*on_left), np.hypot(*(sum(v for v, _ in forces) - on_left))
 
-    return dict(main=carry([(-on_output, plane), (primary, planes["primary"])], planes["main"]),
-                out=carry([(on_output, plane), (chain, planes["sprocket"])], planes["out"]))
+def reactions(forces, bearings):
+    """The forces with which the left and right bearing load the case, N, aft and up. The shaft rests on the two alone."""
+    left, right = bearings
+    on_left = sum(v * (x - right) for v, x, _ in forces) / (left - right)
+    return on_left, sum(v for v, _, _ in forces) - on_left
+
+
+def shaft_loads(gear, torque, sprocket, planes=PLANES):
+    """Size of the load in N on the left and right bearing of the mainshaft and the output shaft."""
+    return {shaft: tuple(np.hypot(*r) for r in reactions(forces, planes[shaft])) for shaft, forces in shaft_forces(gear, torque, sprocket, planes).items()}
 
 
 def rating_of(engine, shaft, side):
@@ -189,8 +198,8 @@ def rating_of(engine, shaft, side):
     return BOX["ratings"][shaft][side], 3
 
 
-def bearing_life(build, runs, states=STATES):
-    """Basic rating life in hours (ISO 281) of each gearbox bearing over the ride, and each state's share of the damage."""
+def bearing_life(build, runs, states=STATES, shock=BOX["shock"]):
+    """Basic rating life in hours (ISO 281) of each gearbox bearing over the ride, and each state's share of the damage. `shock` raises every load."""
     out = {}
     for shaft in ("main", "out"):
         for side in (0, 1):
@@ -204,7 +213,7 @@ def bearing_life(build, runs, states=STATES):
                 if shaft == "out":
                     a, b = TEETH[s["gear"] - 1]
                     rpm *= a / b
-                load = BOX["shock"] * shaft_loads(s["gear"], r["torque"], build.sprockets[0])[shaft][side]
+                load = shock * shaft_loads(s["gear"], r["torque"], build.sprockets[0])[shaft][side]
                 damage.append(s["share"] * rpm * 60 / (1e6 * (rating * 1000 / load) ** exponent))
             out[shaft, side] = 1 / sum(damage), np.array(damage) / sum(damage)
     return out
@@ -238,17 +247,19 @@ def checks(builds):
     res = [("Shares of running time add up to one", f"{sum(x['share'] for x in STATES):.3f}", abs(sum(x["share"] for x in STATES) - 1) < 1e-9),
            ("Power at 70 mph, against the figure of about 14 kW on issue #8", f"{road_power(s) / 1000:.1f} kW", abs(road_power(s) - hand) < 1 and abs(road_power(s) / 14000 - 1) < 0.05),
            ("Engine speed at 70 mph, 15/48, against 7,629 rpm in tools/modified", f"{crank_speed(s, builds[0].__dict__):,.0f} rpm", abs(crank_speed(s, builds[0].__dict__) / 7629 - 1) < 0.002)]
-    # Work done on the output shaft against work into the mainshaft: chain pull times its speed against the power put in
-    torque, rpm = 40.0, 6000.0
+    # The torques of the forces about each shaft's own axis have to cancel, and the bearings have to carry every force and its moment
+    turning, carried = 0.0, 0.0
     for gear in range(1, 6):
-        a, b = TEETH[gear - 1]
-        out_rpm = rpm * PRIMARY[0] / PRIMARY[1] * a / b
-        r = BOX["chain_pitch"] / 2000 / math.sin(math.pi / 15)
-        pull = torque * PRIMARY[1] / PRIMARY[0] * b / a / r
-        if abs(pull * r * out_rpm / (torque * rpm) - 1) > 1e-9:
-            raise SystemExit("gearbox torque and speed do not agree")
+        for shaft, forces in shaft_forces(gear, 40.0, 15).items():
+            torques = [y * fz - z * fy for (fy, fz), _, (y, z) in forces]
+            turning = max(turning, abs(sum(torques)) / max(map(abs, torques)))
+            most = max(np.hypot(*v) for v, _, _ in forces)
+            left, right = reactions(forces, PLANES[shaft])
+            moment = sum(v * x for v, x, _ in forces) - left * PLANES[shaft][0] - right * PLANES[shaft][1]
+            carried = max(carried, np.hypot(*(sum(v for v, _, _ in forces) - left - right)) / most, np.hypot(*moment) / most / 100)
     res.append(("Set life of two equal bearings, against 2^(-0.9) of one", f"{set_life([1000, 1000]):.0f} h", abs(set_life([1000, 1000]) / (1000 * 2 ** -0.9) - 1) < 1e-3))
-    res.append(("Chain pull times chain speed equals the crank power, every gear", "agrees", True))
+    res.append(("Torques on each gearbox shaft cancel, every gear, largest error", f"{turning:.1%}", turning < 1e-9))
+    res.append(("Bearings balance the forces on each gearbox shaft, every gear, largest error", f"{carried:.1%}", carried < 1e-9))
     return res
 
 
@@ -320,7 +331,7 @@ def main():
             f"The last column is how fast the coolant warms if the radiators fall short by {COOL['surplus']:.0%} of the heat.", ""]
     out += table(["Engine", "State", "Heat, kW", "Flow, l/min", "Flow for each 1,000 rpm, l/min", "Conductance needed, W/K", "Warming, K a minute"], cooling)
     out += ["## Gearbox bearings, both engines", "", f"Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by {BOX['shock']:g} for shock. "
-            "The set life treats all four as ball bearings. Clean oil is assumed. Dirt, water and preload shorten it and are not included.", ""]
+            "The set life uses the spread of lives of ball bearings for all four, though the custom engine has one roller bearing. Clean oil is assumed. Dirt, water and preload shorten it and are not included.", ""]
     out += table(["Engine", "Bearing", "Rating, kN", "Life, h", "Most of the damage"], lives)
     sets = {b.name: [float(row[3].replace(",", "")) for row in lives if row[0] == b.name] for b in builds if any(row[0] == b.name for row in lives)}
     out += ["The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:", ""]
