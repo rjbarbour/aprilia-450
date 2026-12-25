@@ -56,6 +56,8 @@ run python3 tools/budgets/budgets.py
 run python3 tools/rodfilm/rodfilm.py
 run python3 tools/modified/loads.py
 run python3 tools/modified/crank_parts.py
+run python3 tools/modified/oilplan.py
+run python3 tools/modified/valve_clearance.py
 run python3 tools/modified/gearbox.py
 
 echo

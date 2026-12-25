@@ -6,6 +6,8 @@
 
 `crank_parts.py` works out the loads on the piston, its pin, the metal between the ring grooves, the rod screws and the rod shells by hand formulas, for the original and for the modified engine with a piston of the original's mass or 15% heavier. `crank_parts_fem.py` takes those loads and works out the stress in the piston and the rod by finite elements (issue #178). Their proposals are in decision D-57.
 
+`oilplan.py` works out the filter, the added mass and the readings that support a longer oil interval (issue #76). `valve_clearance.py` tries the method for measuring valve-to-piston clearance on the model of the original engine (issue #73). The documents that use them are [`docs/oil-plan.md`](../../docs/oil-plan.md) and [`docs/valve-clearance-method.md`](../../docs/valve-clearance-method.md).
+
 `gearbox.py` compares ways to lengthen the life of that engine's gearbox bearings (issue #263).
 
 Every result is calculated from inputs that are mostly assumed. The original's piston, rod, crank, rotor, springs and crank taper have not been measured. Nothing has been built or tested.
@@ -17,6 +19,8 @@ pip install numpy
 python3 tools/modified/modified.py
 python3 tools/modified/loads.py
 python3 tools/modified/crank_parts.py
+python3 tools/modified/oilplan.py
+python3 tools/modified/valve_clearance.py
 python3 tools/modified/gearbox.py
 ```
 
@@ -41,6 +45,7 @@ python3 tools/modified/crank_parts_fem.py --fine     # a finer mesh, printed onl
 | `loads-inputs.json`, `loads.md` | The limits and assumptions of `loads.py`, and its results |
 | `crank-parts-inputs.json` | The masses, strengths, temperatures and assumptions of the two `crank_parts` scripts |
 | `crank_parts.md`, `crank_parts_fem.md` | Written by those scripts |
+| `service-inputs.json`, `oilplan.md`, `valve-clearance.md` | The inputs of `oilplan.py` and `valve_clearance.py`, and their results |
 | `gearbox-inputs.json`, `gearbox.md` | The other bearings, sprockets, rides and limits that `gearbox.py` compares, and its results |
 | `pressures.npz`, `performance.csv` | Written by `--pressures` |
 
