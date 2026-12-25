@@ -62,6 +62,9 @@ if __name__ == "__main__":
     d = np.load(words[0])
     p, full = d["points"], d["S_full"].astype(float)
     away = np.min([np.linalg.norm(p-np.array(q), axis=1) for q in HELD], axis=0) > 12
+    if "doubtful" in d.files:
+        away &= ~d["doubtful"]
+        print(f"{d['doubtful'].sum()} points beside nearly flat elements are left out")
     for k in ("full", "cruise"):
         ratio = np.where(away, mises(d["S_"+k].astype(float))/np.interp(d["T_"+k], DEGREES, YIELD), 0)
         j = ratio.argmax()

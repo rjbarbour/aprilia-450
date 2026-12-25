@@ -22,9 +22,10 @@ import scipy.sparse as sp
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent), str(HERE.parents[2] / "model/checks")]
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / "case"), str(HERE.parents[2] / "model/checks")]
 from small_solve import EDGES, Solid  # noqa: E402
 from sizes import SIZE, parameter  # noqa: E402
+import unit_loads  # noqa: E402
 
 MODULUS, POISSON, EXPANSION, CONDUCTIVITY = 70000., .33, 22.5e-6, 150.
 COOLANT, BOILS, BOILING = 95., 129., 20.       # C; at 1.1 bar gauge; K over boiling that carries 1 MW/m2 (recalled)
@@ -51,9 +52,11 @@ GAUSS = [[.5854102 if a == b else .1381966 for a in range(4)] for b in range(4)]
 
 
 class Head:
-    def __init__(self, step, film, size, fine=()):
-        s = self.solid = Solid(step, MODULUS, POISSON, size=size, per_turn=8, finest=.7 if fine else 1.5, fine_at=[(0, 0, 10, 24, 2.), *fine])
+    def __init__(self, step, film, size, fine=(), edges=()):
+        s = self.solid = Solid(step, MODULUS, POISSON, size=size, per_turn=8, finest=.8*min([f[-1] for f in fine] + [e[-1] for e in edges]) if fine or edges else 1.5,
+                               fine_at=[(0, 0, 10, 24, 2.), *fine], fine_edges=edges)
         log("nodes", s.count, "tetrahedra", len(s.tets))
+        log("nearly flat elements made softer: %d, %.0f mm3 in all" % s.soften_flat())
         c, n = s.centres, s.units
         self.area = np.linalg.norm(s.normals, axis=1)
         r = np.hypot(c[:, 0], c[:, 1])
@@ -143,6 +146,20 @@ class Head:
         return force, beta*(t-20)
 
 
+def solver_for(s, pins):
+    """The case's solver by repeated steps, for the head: it needs far less memory than a direct one."""
+    grad = np.empty((len(s.tets), 4, 10, 3))
+    for q, at in enumerate(GAUSS):
+        d = np.zeros((10, 4))
+        d[range(4), range(4)] = 4*np.array(at)-1
+        for j, (a, b) in enumerate(EDGES):
+            d[4+j, a], d[4+j, b] = 4*at[b], 4*at[a]
+        grad[:, q] = np.einsum("eij,nj->eni", s.gradient, d)
+    lam, mu = MODULUS*POISSON/((1+POISSON)*(1-2*POISSON)), MODULUS/2/(1+POISSON)
+    made = unit_loads.stiffness(s.tets, grad, np.repeat(s.volume[:, None]/4, 4, 1), lam, mu, s.count)
+    return unit_loads.Solver(s.points, s.tets, *made, pins=pins)
+
+
 if __name__ == "__main__":
     ask = argparse.ArgumentParser()
     ask.add_argument("step")
@@ -150,9 +167,10 @@ if __name__ == "__main__":
     ask.add_argument("--film", default=str(HERE/"wall_film.npz"))
     ask.add_argument("--size", type=float, default=6.)
     ask.add_argument("--fine", action="append", default=[], metavar="X,Y,Z,RADIUS,SIZE", help="a place to mesh finely, mm; give it again for another place")
+    ask.add_argument("--edges", action="append", default=[], metavar="X0,Y0,Z0,X1,Y1,Z1,SIZE", help="a box, mm: every edge that lies inside it is meshed at this size; give it again for another box")
     a = ask.parse_args()
     gas = json.loads((HERE/"gas.json").read_text())
-    head = Head(a.step, np.load(a.film), a.size, [tuple(map(float, f.split(","))) for f in a.fine])
+    head = Head(a.step, np.load(a.film), a.size, [tuple(map(float, f.split(","))) for f in a.fine], [tuple(map(float, e.split(","))) for e in a.edges])
     s = head.solid
     c, n, z, r = s.centres, s.units, s.centres[:, 2], np.hypot(s.centres[:, 0], s.centres[:, 1])
     heat = {}
@@ -178,20 +196,22 @@ if __name__ == "__main__":
         loads["gas_"+k] = s.pressure(chamber) - on(where, push)
     for k, t in heat.items():
         loads[k], taken[k] = head.expansion(t)
-    s.hold((-STUD_X, STUD_Y, 45), "xyz")              # three points that only stop the head drifting
-    s.hold((STUD_X, STUD_Y, 45), "yz")
-    s.hold((-STUD_X, -STUD_Y, 49), "z")
+    # Three points that only stop the head drifting
+    solver = solver_for(s, (((-STUD_X, STUD_Y, 45), "xyz"), ((STUD_X, STUD_Y, 45), "yz"), ((-STUD_X, -STUD_Y, 49), "z")))
     result = {}
     for k, force in loads.items():
-        _, stress, reaction = s.solve(force)
+        moved, steps = solver.solve(force)
+        stress, left = s.stress(moved), (solver.K @ moved - force)[solver.pins]
         if k in taken:
             stress = stress - taken[k][:, None, None]*np.eye(3)
         result["S_"+k] = stress.astype("f4")
-        log(k, "solved; force on the held points, N", np.round(reaction, 1))
+        log(k, "solved in", steps, "steps; force on the held points, N", np.round(left, 1))
     corner, skin, region = np.zeros(s.count, bool), np.zeros(s.count, bool), np.zeros(s.count, int)
     corner[s.tets[:, :4]] = True
     skin[s.faces] = True
     for i, m in enumerate((head.wet, head.port, head.chamber), 1):
         region[np.unique(s.faces[m])] = i
     use = corner & skin                             # stress exists at corner nodes only
-    np.savez(a.out, points=s.points[use], region=region[use], **{"T_"+k: t[use] for k, t in heat.items()}, **{k: v[use] for k, v in result.items()})
+    doubtful = np.zeros(s.count, bool)
+    doubtful[s.beside_flat] = True
+    np.savez(a.out, points=s.points[use], doubtful=doubtful[use], region=region[use], **{"T_"+k: t[use] for k, t in heat.items()}, **{k: v[use] for k, v in result.items()})
