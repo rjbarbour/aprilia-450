@@ -2,6 +2,7 @@ partdown 2
 part "Oil strainer, thimble" {
   material "Stainless steel" (density: 0.0079 g/mm3)
   color "#cfd4d8"
+  made by machine
   param d: length = 12 in 6..20 "Outside diameter"
   param sunk: length = 9 in 4..15 "Length inside its hole"
   param out: length = 10 in 5..20 "Length that stands out into the oil"

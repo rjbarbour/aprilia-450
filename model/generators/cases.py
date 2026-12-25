@@ -616,7 +616,9 @@ part "Crankcase, left half" {
   // why: oil that falls into the alternator chest, from the rear cam chain tunnel, had no way out. One of the pump's four rotor sets draws it from the chest's lowest corner through this drilling, made from the joint face. It is a suction line with its own rotors, so it is meant not to let crankcase gas past the breather valve (not tested)
   // rough: sealed at the joint only by the joint sealant
   chest_drain = cut(along: [['''+on_line(DRAIN_L, DRAIN_J, -6)+'''], ['''+on_line(DRAIN_J, DRAIN_L, math.dist(DRAIN_J, DRAIN_L) + 5)+''']], d: 7)
-'''+strainer('drain', DRAIN_L, DRAIN_J, 8, 8, 0, 14)+'''  frame thermostat_seat = place(origin: ['''+str(TVX)+''', '''+str(DY)+''', '''+str(DZ)+'''], z: [1, 0, 0], x: [0, 1, 0])
+'''+strainer('drain', DRAIN_L, DRAIN_J, 8, 8, 0, 14)+'''  // why: the chest's wall has a step just above this mouth, which left a skin of 0.2 mm over it. The mouth is therefore open at the top
+  drain_mouth = cut(along: [['''+', '.join('%.2f' % (v + q) for v, q in zip([float(k) for k in on_line(DRAIN_L, DRAIN_J, 4.5).split(',')], (0, 0, 4)))+'''], ['''+', '.join('%.2f' % (v + q) for v, q in zip([float(k) for k in on_line(DRAIN_J, DRAIN_L, -14).split(',')], (0, 0, 4)))+''']], d: 8)
+  frame thermostat_seat = place(origin: ['''+str(TVX)+''', '''+str(DY)+''', '''+str(DZ)+'''], z: [1, 0, 0], x: [0, 1, 0])
   thermostat_tap = hole(thermostat_seat, at: [0, 0], thread: "M18x1.5", depth: '''+str(TVD)+''', thread_depth: 11)
   // why: the port into the tower starts from the valve's bore, past the valve, so it slants outward by 5 mm
   filter_inlet = cut(along: [['''+str(TX + 7)+''', '''+'%.2f, %.2f' % (DFY - NI[0], DFZ - NI[1])+'''], ['''+str(TX + 12)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 6)

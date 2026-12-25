@@ -2,6 +2,7 @@ partdown 2
 part "Oil pump plate 2" {
   material "Steel, hardened and ground" (density: 0.00785 g/mm3)
   color "#8f979f"
+  made by machine then heat_treat then grind
   // Written by model/generators/pump.py, so change that file and not this one
   // why: parts the feed's rotors from the alternator chest's
   sketch disc_plan on yz(-59.58) { disc = circle(r: 19, center: [1.92, 1.44]) + polygon([[12.176, 16.303], [13.826, 19.161], [11.314, 20.611], [9.664, 17.753]]) + polygon([[-14.083, 9.808], [-17.120, 11.097], [-18.253, 8.428], [-15.216, 7.138]]) + polygon([[16.783, -8.816], [19.641, -10.466], [21.091, -7.954], [18.233, -6.304]]) - circle(d: 10.1) }

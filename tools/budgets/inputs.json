@@ -142,6 +142,9 @@
     "relief_bore": {"from": "model/source/case_right.part.txt", "match": "relief_return = cut\\(.*d: ([\\d.]+), bend"},
     "relief_run": {"value": 36, "unit": "mm, from the relief valve to the tank feed slot", "status": "measured in the model, rounded"},
     "well_strainer": {"value": 107, "unit": "mm2 of holes in the strainer over the crank chamber's drilling", "status": "calculated from model/source/oil_strainer.part.txt: 20 holes of 2.5 mm and 5 of 1.5 mm"},
+    "scavenge_ways": {"unit": "for each scavenge set: the way to its rotors as [mm bore, mm length]; a slot is given as the round bore that lets the same thick oil through", "status": "measured in the model, rounded. The 7.0 mm is worked out from the pickup's slot of 4.6 x 11 mm", "value": {
+      "Crank chamber": [[11, 19], [9, 40]], "Alternator chest": [[6, 17], [7, 135]], "Clutch chest": [[7.0, 22]]}},
+    "suction_limit": {"value": 50, "unit": "kPa that a pump can use to draw oil in, out of about 100 of air pressure", "status": "assumed"},
     "passages": {"unit": "name of the bore above, mm length, then which pump it serves", "status": "lengths measured in the model, rounded", "value": [
       ["Tank feed union (suction)", "tank_union_bore", 66, "feed"],
       ["Tank feed slot to the pump (suction)", ["tank_slot_width", "tank_slot_height"], 90, "feed"],

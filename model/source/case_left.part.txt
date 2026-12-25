@@ -430,6 +430,8 @@ part "Crankcase, left half" {
   chest_drain = cut(along: [[-4.70, 69.23, -78.53], [68.92, 10.89, -78.08]], d: 7)
   drain_strainer_room = cut(along: [[65.00, 14.00, -78.10], [75.97, 5.31, -78.03]], d: 8)
   frame drain_strainer = place(origin: [58.730, 18.968, -78.139], z: [0.78379, -0.62100, 0.00482], x: [0.62101, 0.78380, 0])
+  // why: the chest's wall has a step just above this mouth, which left a skin of 0.2 mm over it. The mouth is therefore open at the top
+  drain_mouth = cut(along: [[61.47, 16.79, -74.12], [75.97, 5.31, -74.03]], d: 8)
   frame thermostat_seat = place(origin: [65, -54.83, -62.99], z: [1, 0, 0], x: [0, 1, 0])
   thermostat_tap = hole(thermostat_seat, at: [0, 0], thread: "M18x1.5", depth: 18, thread_depth: 11)
   // why: the port into the tower starts from the valve's bore, past the valve, so it slants outward by 5 mm

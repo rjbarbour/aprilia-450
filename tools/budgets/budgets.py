@@ -503,6 +503,16 @@ def pressure_side(speeds, deliver):
         sets.append((name, *max(sweeps)))
     lines += [f"**The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep {scav} times its oil, because it also draws air.", ""]
     lines += table(["Set", "Where the oil comes from", "Speed that sets the size, rpm", "Oil at that speed, l/min", "Sweep needed, cm³ a turn", "Rotor width needed, mm", "Width drawn, mm", "Sweep drawn, cm³ a turn"], [[n, origin[n], f"{rpm:,.0f}", f"{q:.1f}", f"{v:.2f}", f"{v / per_mm:.1f}", f"{get('oil', 'drawn_rotors')[n]:.1f}", f"{get('oil', 'drawn_rotors')[n] * per_mm:.2f}"] for n, v, rpm, q in sets])
+    # With cold oil the ways to the scavenge sets decide how much they can draw
+    rows, frozen = [], solved[1][0]
+    side = frozen["mains"] / 2 * share + frozen["heads"] / 2
+    arrives = {"Crank chamber": frozen["mains"] * (1 - share) + frozen["rods"] + frozen["pistons"], "Alternator chest": side, "Clutch chest": side}
+    for name, way in get("oil", "scavenge_ways").items():
+        each = sum(128 * freezing * length / 1000 / math.pi / (bore / 1000) ** 4 for bore, length in way) / 60000 / 1000      # kPa for each l/min
+        full = get("oil", "drawn_rotors")[name] * per_mm * idle * get("oil", "pump_ratio") / 1000
+        rows.append([name, f"{arrives[name]:.2f}", f"{each * arrives[name]:.0f}", f"{full:.1f}", f"{each * full:.0f}", f"{get('oil', 'suction_limit') / each:.1f}"])
+    lines += [f"**Filling the scavenge sets with oil near 0 °C.** At {idle:,.0f} rpm and {freezing * 1000:,.0f} mPa s. The oil that arrives needs little pressure. A set that had to fill with nothing but oil, for example just after a start with oil standing in the chest, needs more. The last column is the oil that {get('oil', 'suction_limit')} kPa would push into the set (assumed limit).", ""]
+    lines += table(["Set", "Oil that arrives, l/min", "Pressure needed for it, kPa", "Oil to fill the set, l/min", "Pressure needed for that, kPa", "Oil at the limit, l/min"], rows)
     cold_spill = []
     for i, n in enumerate(speeds):
         spill = settle(freezing, i, True)[3]

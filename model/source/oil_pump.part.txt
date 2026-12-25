@@ -2,6 +2,7 @@ partdown 2
 part "Oil pump body" {
   material "Aluminium 6082-T6" (density: 0.0027 g/mm3)
   color "#b9bec4"
+  made by machine
   // Written by model/generators/pump.py, so change that file and not this one
   // why: dry sump kept; the pump sits in the right case wall and is driven from the clutch gear. Four sets of rotors stand on one shaft, with a plate between each two: from the inner end outwards the crank chamber's, the feed's, the alternator chest's and the clutch chest's
   // why: the two side chests had no way out for the oil that falls into them, so each has its own set. Joining the chests to the crank chamber instead would let gas past the crankcase breather valve

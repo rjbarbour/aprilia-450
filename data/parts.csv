@@ -151,8 +151,22 @@ lay-washer,custom,"Thrust washer, lay shaft",Timing drive,,off-the-shelf,,,,,,,,
 lay-spacer,custom,"Spacer, lay shaft bearing to left sprocket",Timing drive,,custom,,,,,,,,thrust_washer.part,inner=12.1 outer=16,,,
 lay-screw,custom,"Screw M6 with a low head, lay shaft left sprocket and valve covers",Timing drive,,off-the-shelf,,,,,,,,low_head_screw.part,d=6 length=16,,,
 cam-sprocket-screw,custom,"Screw, cam sprocket",Timing drive,,off-the-shelf,,,,,,,,low_head_screw.part,d=10,,,
+oil-pump-screw,custom,"Screw M5 x 16 with a low head, oil pump cover",Lubrication and cooling,,off-the-shelf,,,,,,,,low_head_screw.part,d=5,,,
 cam-timing-pin,custom,"Timing pin, cam sprocket",Timing drive,,off-the-shelf,,,,,,,,dowel_pin.part,d=3 length=5,,,
-oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.part,,,,"Bought rotors in a custom housing. Four rotor sets: feed, crank scavenge and one for each side chest. No source has been looked for, and the widths are not worked out"
+oil-pump,custom,"Oil pump body",Lubrication and cooling,,custom,,,,,,,,oil_pump.part,,,,"Holds four rotor sets on one shaft: feed, crank scavenge and one for each side chest (D-72)"
+oil-pump-cover,custom,"Oil pump cover and clutch chest pickup",Lubrication and cooling,,custom,,,,,,,,oil_pump_cover.part,,,,""
+oil-pump-inner,custom,"Oil pump inner rotor, four lobes",Lubrication and cooling,,custom,,,,,,,,oil_pump_inner.part,,,,"One of 7.8 mm, one of 4.8 mm and two of 3.9 mm. No published rotor set fits (issue #296)"
+oil-pump-outer,custom,"Oil pump outer rotor, five lobes",Lubrication and cooling,,custom,,,,,,,,oil_pump_outer.part,,,,"The same widths as the inner rotors"
+oil-pump-plate-1,custom,"Oil pump plate 1",Lubrication and cooling,,custom,,,,,,,,oil_pump_plate_1.part,,,,""
+oil-pump-plate-2,custom,"Oil pump plate 2",Lubrication and cooling,,custom,,,,,,,,oil_pump_plate_2.part,,,,""
+oil-pump-plate-3,custom,"Oil pump plate 3",Lubrication and cooling,,custom,,,,,,,,oil_pump_plate_3.part,,,,""
+oil-strainer,custom,"Oil strainer, oil well",Lubrication and cooling,,custom,,,,,,,,oil_strainer.part,d=12,,,
+chest-strainer,custom,"Oil strainer, alternator chest",Lubrication and cooling,,custom,,,,,,,,oil_strainer.part,d=6.95,,,
+pickup-strainer,custom,"Oil strainer, pump pickup",Lubrication and cooling,,custom,,,,,,,,pickup_strainer.part,,,,""
+piston-jet,custom,"Piston oil jet",Lubrication and cooling,,custom,,,,,,,,piston_jet.part,,,,"Two for each piston. The four differ in length and angle"
+jet-valve,custom,"Piston jet valve",Lubrication and cooling,,custom,,,,,,,,jet_valve.part,,,,"Its spring is not calculated"
+jet-pipe,custom,"Oil pipe to the rear exhaust side jet",Lubrication and cooling,,custom,,,,,,,,jet_pipe.part,,,,""
+jet-pipe-valve,custom,"Hollow screw with valve for the oil pipe",Lubrication and cooling,,custom,,,,,,,,pipe_valve.part,,,,"Its spring is not calculated"
 oil-pump-gear,custom,Oil pump drive gear and shaft,Lubrication and cooling,,custom,,,,,,,,oil_pump_gear.part,,,,
 oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,filter_element.part,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
@@ -197,7 +211,6 @@ gallery-o-ring,custom,"O-ring, oil gallery through the case joint, 16 x 1.5",Lub
 drain-o-ring,custom,"O-ring, drain through the case joint, 10 x 1.5",Lubrication and cooling,,off-the-shelf,,,,,,,,o_ring.part,inner=10,,,Size chosen in drafting (assumed). Decision D-61
 filter-cap-o-ring,custom,"O-ring, oil filter cap, 34 x 1.5",Lubrication and cooling,,off-the-shelf,,,,,,,,cap_o_ring.part,,,,Size chosen in drafting (assumed)
 filter-spring,custom,"Finger spring washer, oil filter",Lubrication and cooling,,off-the-shelf,,,,,,,,filter_spring.part,,,,Keeps the element on its seat. Load not worked out
-oil-pump-o-ring,custom,"O-ring, oil pump housing, 42.5 x 1.8",Lubrication and cooling,,off-the-shelf,,,,,,,,o_ring.part,inner=42.5,,,Size chosen in drafting (assumed)
 water-pump-spigot-o-ring,custom,"O-ring, water pump spigot, 26.7 x 1.78",Lubrication and cooling,,off-the-shelf,,,,,,,,o_ring.part,inner=26.7,,,Size chosen in drafting (assumed)
 water-pump-front-o-ring,custom,"O-ring, water pump front, 41 x 1.5",Lubrication and cooling,,off-the-shelf,,,,,,,,o_ring.part,inner=41,,,Size chosen in drafting (assumed)
 primary-pinion,custom,Primary pinion,"Clutch, gearbox and final drive",,global-bin,,,,,,,,primary_pinion.part,,,,"With the clutch, else custom"

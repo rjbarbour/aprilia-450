@@ -71,8 +71,6 @@ assembly "Lubrication" {
   joint filter_cap_o_ring_in = fixed(filter_seat, filter_cap_o_ring.base, same_way: true)
   use filter_spring = part("filter_spring.part")
   joint filter_spring_in = fixed(filter_seat, filter_spring.base, same_way: true)
-  use oil_pump_o_ring = part("o_ring.part", inner: 42.5, cord: 1.8, r_in: 21.62, r_out: 23.04, tall: 2)
-  joint oil_pump_o_ring_in = fixed(oil_pump.ring_seat, oil_pump_o_ring.base, same_way: true)
   use oil_filter = part("oil_filter.part")
   joint oil_filter_on = fixed(filter_seat, oil_filter.base, same_way: true)
   use feed_union = part("oil_spigot.part", reach: 26, thread: 18, bore: 12)
@@ -84,7 +82,7 @@ assembly "Lubrication" {
   use relief_valve = part("relief_valve.part")
   joint relief_valve_in = fixed(relief_seat, relief_valve.seat, same_way: true)
   // Strainers over the three places that the scavenge rotors draw from
-  use crank_strainer = part("oil_strainer.part")
+  use crank_strainer = part("oil_strainer.part", d: 12)
   joint crank_strainer_in = fixed(well_strainer, crank_strainer.seat, same_way: true)
   use left_chest_strainer = part("oil_strainer.part", d: 6.95, sunk: 8, out: 9, hole: 2)
   joint left_chest_strainer_in = fixed(drain_strainer, left_chest_strainer.seat, same_way: true)

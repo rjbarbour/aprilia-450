@@ -59,6 +59,7 @@ write('oil_pump', '''partdown 2
 part "Oil pump body" {
   material "Aluminium 6082-T6" (density: 0.0027 g/mm3)
   color "#b9bec4"
+  made by machine
   // Written by model/generators/pump.py, so change that file and not this one
   // why: dry sump kept; the pump sits in the right case wall and is driven from the clutch gear. Four sets of rotors stand on one shaft, with a plate between each two: from the inner end outwards the crank chamber's, the feed's, the alternator chest's and the clutch chest's
   // why: the two side chests had no way out for the oil that falls into them, so each has its own set. Joining the chests to the crank chamber instead would let gas past the crankcase breather valve
@@ -99,6 +100,7 @@ def plate(number, about, x1, wide, cuts):
 part "Oil pump plate %d" {
   material "Steel, hardened and ground" (density: 0.00785 g/mm3)
   color "#8f979f"
+  made by machine then heat_treat then grind
   // Written by model/generators/pump.py, so change that file and not this one
   // %s
   sketch disc_plan on yz(%.4g) { disc = %s + %s - circle(d: %g) }
@@ -129,6 +131,7 @@ write('oil_pump_cover', '''partdown 2
 part "Oil pump cover and clutch chest pickup" {
   material "Aluminium 6082-T6" (density: 0.0027 g/mm3)
   color "#a9afb6"
+  made by machine
   // Written by model/generators/pump.py, so change that file and not this one
   // why: closes the pump's outer end, holds the pump in the case with three screws, and reaches down to the floor of the clutch chest with the pickup for that chest's rotors
   sketch cover_plan on yz(%.4g) { cover_shape = %s + %s }
@@ -166,6 +169,7 @@ write('oil_pump_inner', '''partdown 2
 part "Oil pump inner rotor" {
   material "Sintered steel" (density: 0.0068 g/mm3)
   color "#c9a227"
+  made by machine then heat_treat then grind
   // Written by model/generators/pump.py, so change that file and not this one
   param wide: length = 4.6 in 3..8 "Width"
   // why: four lobes inside the outer rotor's five. The outline is calculated, and the two rotors touch at every lobe as they turn, less %g mm of play
@@ -179,6 +183,7 @@ write('oil_pump_outer', '''partdown 2
 part "Oil pump outer rotor" {
   material "Sintered steel" (density: 0.0068 g/mm3)
   color "#9c7f1f"
+  made by machine then heat_treat then grind
   // Written by model/generators/pump.py, so change that file and not this one
   param wide: length = 4.6 in 3..8 "Width"
   sketch rotor_plan on yz(-wide) { rotor = circle(r: %g) - (circle(r: %g) - %s) }
