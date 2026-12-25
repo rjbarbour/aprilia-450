@@ -659,11 +659,14 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Draft.** No draft is drawn, because printed sand needs none ([ZHY Casting](https://www.zhycasting.com/sand-3d-printing-in-engine-block-casting/), documented). If patterns are made later, the draft is 1.5 degrees, within the 1 to 2 degrees given for gas-cured sand ([Fundimoldes](https://www.fundimoldes.com/en/casting/), documented). It would narrow the pockets with depth and add at most about 0.8 kg to the two halves (calculated from the straight walls in the model).
 - **Least wall.** New walls are 4 mm or more, and 5 mm where they hold oil, gas, a bearing or a screw. Fundimoldes gives 3 to 4 mm for gas-cured sand and 4 to 5 mm for green sand. Inside corners are 3 mm or more, and faces to be machined need about 2 mm of extra metal ([Metal Castings](https://metal-castings.com/sand-casting-design-guidelines-draft-angles-wall-thickness-tolerances/), documented).
 - **Corners drawn.** A recheck found square inside corners in the case halves where the calculated stress rose without limit as the mesh got finer ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14)). They are now drawn as follows:
-  - The right upper mount lug has a radius of 3 mm beside the front barrel.
-  - The left upper mount lug and the rib beside it have one rear face, with one radius of 6 mm at its foot.
-  - The recess for the frame's lug at the left lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame.
-  - The gearbox pocket of issue #207 stops short of that mount.
+  - The right upper mount lug has a radius of 3 mm beside the front barrel, and a foot with a 4 mm radius where its underside met the case's side.
+  - The left upper mount lug and the rib beside it have one rear face. The 6 mm radius at its foot follows the slope of the case's roof.
+  - The narrow notch between the rear boss of the breather separator and the wall below the left lug is filled.
+  - The recess for the frame's lug at each lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame.
+  - The gearbox pockets of issue #207 stop short of those mounts.
   - The hollow behind the left bearing wall reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall.
+- **Upper mount lugs.** The rear wheel force that each lug carries at a fatigue factor of 1.5 is now 5.4 kN on the left and 7.1 kN on the right. Elements of 0.6 and 0.3 mm agree within 0.1 kN. The movements at the lugs come from the whole-case solve of an older shape (calculated). The left lug stays below the 6.5 kN taken for a hard landing (assumed).
+- **Still below the target.** The gearbox's end wall in the left half has a fatigue factor of 0.8 to 1.0 in first and second gear at 47.5 N m, against 1.5 (calculated). Version `1798169773-fb0b` still has that wall, and the whole-case solve on its shape had not finished when it was saved. Both are for the next change to the case halves (issue #14).
 
 | Alternative | Why it was not chosen |
 |---|---|
