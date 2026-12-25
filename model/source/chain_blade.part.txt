@@ -13,7 +13,7 @@ part "Cam chain tensioner blade, steel plate" {
     span = polygon([[62.50, 0], [156.00, 0], [156.00, 60], [62.50, 60]])
     band = (circle(r: 194.20, center: [98.00, 207.970]) - circle(r: 191.20, center: [98.00, 207.970])) & span
     // Deeper between the pivot and the tensioner
-    deep_span = polygon([[64.00, 0], [143.00, 21.140], [133.00, 24.071], [133.00, 60], [64.00, 60]])
+    deep_span = polygon([[64.00, 0], [145.00, 21.754], [130.00, 24.650], [130.00, 60], [64.00, 60]])
     deep = (circle(r: 193.70, center: [98.00, 207.970]) - circle(r: 187.20, center: [98.00, 207.970])) & deep_span
     outline = band + deep + circle(r: 6.2, center: [62.50, 21.315])
   }
