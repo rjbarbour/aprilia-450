@@ -9,7 +9,7 @@ The scripts take from under a minute to about 45 minutes each, and the case need
 ## Run
 
 ```
-pip install numpy scipy numba meshio gmsh pypardiso cantera
+pip install numpy scipy numba meshio gmsh pypardiso cantera matplotlib
 export ENGINE_CAD=...          # the 3D Builds command, see model/README.md, "Set up the build tool"
 S=tools/strength; M=model/source; W=model/scratch
 python3 $S/pressures.py $W/pressures.npz 2000 3000 4000 5000 6000 7000 8000 9000
@@ -62,6 +62,7 @@ python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz
 python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz --strongest 1.2 --bore tools/rodfilm/bore-shape.json    # also writes how the big-end bore bends, for tools/rodfilm
 python3 $S/crank/rod_joint_mesh.py $W/rod.step $W/cap.step $W/joint.msh      # rod and cap as two parts, fine at the bolt pockets
 python3 $S/crank/rod_joint.py $W/joint.msh $W/pressures.npz
+python3 $S/crank/rod_thread.py                                            # the bolt's thread in the rod, a few seconds
 ```
 
 **Cylinder head**
@@ -128,7 +129,7 @@ python3 $S/gears/primary.py
 - **Bearing walls.** The two halves are one solid body: the joint and its screws are left out. The case is not held by its mounts, so each load is balanced by the case's own mass. The main shells are pressed in by 0.070 mm (assumed). The mesh of the whole case is too coarse at a sharp inside corner: it once gave 1.21 at a corner where a finer mesh gave 0.78. `wall_detail.py` therefore meshes the block round each wall again, more finely, and its result is the one to quote.
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
 - **Crank's mesh.** Until issue #299 the oil drillings and the grooves round the main journals had elements larger than themselves. The lowest factor then came out about 0.2 too high. The script now stops if the elements' volume is more than 0.1% off the part's.
-- **Rod's joint.** `rod.py` takes the rod and cap as one piece. `rod_joint.py` lets the joint open and holds it with the bolts' preload, so it shows the seat under each bolt head. The bolt's thread in the titanium is not judged: a plain hole stands in for it, and the stress at its edge keeps rising on finer meshes.
+- **Rod's joint.** `rod.py` takes the rod and cap as one piece. `rod_joint.py` lets the joint open and holds it with the bolts' preload, so it shows the seat under each bolt head. It does not judge the bolt's thread in the titanium, because a plain hole stands in for it. `rod_thread.py` does that: it solves the bolt and the rod round it as rings with the real thread's outline, and gives the change in stress intensity for cracks at each turn's root.
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp comes from the torque at the head of the script. The friction is assumed.
 - **Whole case.** `whole_case.py` solves 23 loads, with the chain's pull shared between the bearings by simple beams. The barrel is taken to press evenly on the deck within 22 mm of each stud (assumed). `everywhere.py` counts a gear's load as a steady stress while the engine fires, and as a load that comes and goes on its own.
 - **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
