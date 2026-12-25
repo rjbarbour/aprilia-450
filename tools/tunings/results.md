@@ -48,7 +48,7 @@ Over the whole ride of that tuning. The gearbox figures carry the shock factor o
 
 ## Highest loads in each tuning
 
-Full throttle from 2,000 rpm to the limiter, unless the row says otherwise.
+Full throttle from 2,000 rpm to the limiter, unless the row says otherwise. The bearing walls' factors are the lowest of the present case halves on the 42 N m curve, from `model/checks/results-1798137135-009c/case_strength.txt`.
 
 |  | Modified original, sport | Modified original, adventure | Modified original, adventure at 36 N m | Custom, sport | Custom, adventure | Custom, adventure at 36 N m |
 |---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Full throttle from 2,000 rpm to the limiter, unless the row says otherwise.
 | Rod bearing, strongest cycles, MPa | 67 | 67 | 59 | 62 | 62 | 55 |
 | Rod shell rating with 10 to 15% in hand, MPa | 73 to 77 | 73 to 77 | 65 to 68 | 68 to 72 | 68 to 72 | 60 to 63 |
 | Main bearing, highest, kN | not worked out | not worked out | not worked out | 19.0 | 19.0 | 16.7 |
-| Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.23 and 1.46 | 1.23 and 1.47 | 1.38 and 1.67 |
+| Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.70 and 1.72 | 1.70 and 1.72 | more than 1.70 and 1.72 |
 | Inertia load at the limiter, against sport | 100% | 64% | 64% | 100% | 79% | 79% |
 | Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 185 | 171 | 171 |
 | Chain pull, hardest in first gear, kN | 6.0 | 7.2 | 6.2 | 6.0 | 7.2 | 6.2 |
