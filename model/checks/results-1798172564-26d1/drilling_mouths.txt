@@ -1,0 +1,34 @@
+Stress in the case halves at the mouths of the oil drillings under the two barrels (issue #14).
+Case halves and barrel of model version 1798172564-26d1. The cut faces move as in the whole-case solve that finished on 25 December 2026 at 04:29 UTC,
+whose left half was slightly older. Calculated by tools/strength/stud/seat.py; nothing has been built or tested. Target 1.5 (assumed).
+
+Each line: lowest factor with firing and the gears' load, where (in the barrel's axes, mm), and the steady tension. Studs at 28.8 to 29.3 kN, full throttle.
+
+Front, 1 mm elements
+  2.11 at [51.5, -28.8, -0.3], steady tension 97 MPa
+  2.42 at [51.1, -34.2, -0.3], steady tension 84 MPa
+  3.33 at [51.5, -32.8, -2.0], steady tension 60 MPa
+  3.60 at [51.5, -27.1, -1.8], steady tension 56 MPa
+
+Front, 0.6 mm elements, most of each stud's pull near the top of its thread
+  1.60 at [52.0, -29.0, 0.0], steady tension 129 MPa
+  1.92 at [50.8, -33.9, -0.4], steady tension 113 MPa
+  2.77 at [51.3, -32.6, -2.0], steady tension 77 MPa
+  2.90 at [51.9, -27.3, -1.5], steady tension 72 MPa
+
+Rear, 1 mm elements, most of each stud's pull near the top of its thread
+  1.59 at [50.6, -33.4, -0.0], steady tension 132 MPa
+  2.67 at [50.2, -33.1, -2.3], steady tension 77 MPa
+  2.81 at [53.0, -30.3, -0.0], steady tension 71 MPa
+  4.00 at [53.3, -30.5, -2.0], steady tension 48 MPa
+
+Rear, 0.6 mm elements, most of each stud's pull near the top of its thread
+  1.60 at [50.7, -33.5, -0.3], steady tension 132 MPa
+  2.41 at [50.2, -33.1, -2.2], steady tension 84 MPa
+  2.86 at [53.2, -30.4, -0.0], steady tension 68 MPa
+  3.17 at [51.6, -35.3, -0.0], steady tension 67 MPa
+
+Other runs. The first two lines are from the first form of the script, which gives the same as this one on 1 mm elements at the front:
+  front, 0.6 mm elements 1.92; rear, 1 mm 2.09; rear, 0.6 mm 2.11, with an even pull along the thread
+  front, 1 mm elements, barrel and seat held together sideways where they touch (full friction) 3.00
+  front, 1 mm elements, the push and gas force of whole_case.py (even within 22 mm of each stud, --even-foot, final script) 0.82, with a steady tension of 254 MPa

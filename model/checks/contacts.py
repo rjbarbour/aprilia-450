@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List the parts of an engine model that touch, and report every part that touches nothing.
 
-    python3 model/checks/contacts.py record NAME [PROJECT FOLDER]   measure a model and write its record, about a minute
+    python3 model/checks/contacts.py record NAME [PROJECT FOLDER]   measure a model and write its record, about ten minutes
     python3 model/checks/contacts.py check [NAME ...]               judge the records, all of them if none is named
 
 A model's record is model/contacts/NAME.json, and the exceptions and required contacts for it are in
@@ -15,10 +15,12 @@ another with an oil film. It does not show that a part is fastened, and it is ta
 Exit code: 0 nothing unexpected; 1 a fault, or a record that is out of date; 2 a file cannot be read.
 """
 import base64
+import concurrent.futures
 import hashlib
 import json
 import os
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -51,15 +53,59 @@ def name_of(body):
     return body["id"].split("#", 1)[1]
 
 
-def built(project, folder, body=None):
-    """The meshes of the whole model, or of one body, in the form the command's --built option writes."""
-    file = pathlib.Path(folder) / f"{body or 'all'}.json"
-    printed = paths.cad(project, "--fine", *(["--body", body] if body else []), "--built", file)
+def built(project, folder):
+    """The meshes of a model, in the form the command's --built option writes."""
+    file = pathlib.Path(folder) / "all.json"
+    printed = paths.cad(project, "--fine", "--built", file)
     if not file.exists():
         raise Problem(f"the 3D Builds command wrote no meshes: {printed[-1500:]}")
     found = json.loads(file.read_text(encoding="utf-8"))
     if found.get("format") != "built 1":
         raise Problem(f"the 3D Builds command wrote meshes in a form this script does not know: {found.get('format')!r}")
+    return found
+
+
+def drawn_by(project, body):
+    """The line that draws a body, and the part file it names, with any size that its assembly hands on written as a number."""
+    *groups, name = body.split(".")
+    assembly = "main.asm"
+    for step in [*groups, name]:
+        text = (project / f"{assembly}.txt").read_text(encoding="utf-8")
+        line = re.search(rf'^\s*use {step} = (?:part|assembly)\("([^"]+)"(.*)\)', text, re.M)
+        if not line:
+            raise Problem(f"{assembly}.txt has no line that draws {step}, of {body}")
+        given = dict(re.findall(r"^\s*param (\w+): \w+ = (-?[\d.]+)", text, re.M))
+        assembly, sizes = line[1], re.sub(r"(?<=: )[A-Za-z_]\w*", lambda word: given.get(word[0], word[0]), line[2])
+    return f'  use {name} = part("{assembly}"{sizes})', assembly
+
+
+def volumes(project):
+    """The volume of each body as the command prints it, to the nearest mm3. It prints none when it writes meshes."""
+    return dict(re.findall(r'^\s*"([^"]+)": about .*?, ([\d.,]+) mm3', paths.cad(project), re.M))
+
+
+def fine_shape(project, folder, body, shape):
+    """One body's shape, meshed from a model that holds only that body: the whole model takes minutes for each.
+
+    The command names a shape by its contents, so the name shows that the body drawn alone is the one in the model, and
+    a mesh kept from an earlier run can be used again. The two case halves sometimes get another name in the whole model
+    although their files are the same, so a shape with another name has to have the same volume as the one in the model.
+    """
+    kept = paths.SCRATCH / "fine" / (re.sub(r"\W", "-", shape) + ".json")
+    if kept.exists():
+        return json.loads(kept.read_text(encoding="utf-8"))
+    line, part = drawn_by(project, body)
+    small = pathlib.Path(tempfile.mkdtemp(dir=folder))
+    shutil.copy(project / f"{part}.txt", small)
+    (small / "main.asm.txt").write_text(f'partdown 2\nassembly "{body}" {{\n{line}\n}}\n', encoding="utf-8")
+    alone = built(small, small)["shapes"]
+    if len(alone) != 1 or shape not in alone and [volumes(project).get(body)] != list(volumes(small).values()):
+        raise Problem(f"{body} drawn alone is not the shape that it has in the model")
+    kept.parent.mkdir(exist_ok=True)
+    unfinished = small / "shape.json"
+    found = next(iter(alone.values()))
+    unfinished.write_text(json.dumps(found), encoding="utf-8")
+    unfinished.rename(kept)
     return found
 
 
@@ -70,12 +116,9 @@ def meshes(project):
         whole = built(project, folder)
         shapes = whole["shapes"]
         coarse = {body["shape"]: name_of(body) for body in whole["bodies"] if shapes[body["shape"]]["tolerance"] > FINE}
-        # One at a time, because the command does all its work in one process. The finer mesh can come under another key.
-        for shape, body in coarse.items():
-            alone = built(project, folder, body)
-            if [name_of(one) for one in alone["bodies"]] != [body]:
-                raise Problem(f"asked for the mesh of {body} alone and was given {[name_of(one) for one in alone['bodies']]}")
-            shapes[shape] = alone["shapes"][alone["bodies"][0]["shape"]]
+        # Each run of the command works in one process, so a few run side by side
+        with concurrent.futures.ThreadPoolExecutor(max(1, (os.cpu_count() or 1) - 1)) as pool:
+            shapes.update(zip(coarse, pool.map(lambda one: fine_shape(project, folder, one[1], one[0]), coarse.items())))
     still = [name for shape, name in coarse.items() if shapes[shape]["tolerance"] > FINE]
     if still:
         raise Problem(f"these parts could not be meshed to {FINE} mm: {', '.join(still)}")

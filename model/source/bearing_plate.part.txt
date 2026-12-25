@@ -5,7 +5,8 @@ part "Output bearing retaining plate" {
   made by laser
   // why: holds the output bearing's outer race against its shoulder from inside the gearbox, as the original does
   param thickness: length = 3 in 2..4 "Thickness"
-  sketch plan on xy { ring = circle(d: 60) + spin(circle(d: 15, center: [0, 33]), count: 3) - circle(d: 44) - spin(circle(d: 5.5, center: [0, 33]), count: 3) }
+  // why: the notch clears the wall round the input shaft's left bearing by 0.8 mm. There are three, so that the plate fits with any of its holes at the top
+  sketch plan on xy { ring = circle(d: 60) + spin(circle(d: 13, center: [0, 35]), count: 3) - circle(d: 44) - spin(circle(r: 29.3, center: [-53.75, 16.56]), count: 3) - spin(circle(d: 5.5, center: [0, 35]), count: 3) }
   plate = extrude(plan, thickness)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

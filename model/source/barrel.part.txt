@@ -41,8 +41,8 @@ part "Cylinder barrel" {
   studs = hole(deck, at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]], d: 10.5)
   // why: two ring dowels round head studs, at opposite corners, line the head up with the bore
   head_dowels = hole(deck, at: [[stud_x, stud_y], [-stud_x, -stud_y]], d: 14, depth: 6.3)
-  case_pin_hole = cut(along: [[-35.5, -35.5, -1], [-35.5, -35.5, 5.3]], d: 5)
-  frame case_pin = place(origin: [-35.5, -35.5, 0], z: [0, 0, 1], x: [1, 0, 0])
+  case_pin_hole = cut(along: [[-27.4, -39.1, -1], [-27.4, -39.1, 5.3]], d: 4)
+  frame case_pin = place(origin: [-27.4, -39.1, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame ring_seat = place(origin: [0, 0, -9], z: [0, 0, 1], x: [1, 0, 0])
   // Screws for the chain guide and the pivot of the tensioner blade. Both cylinders use one casting; each is drilled on the sides its chain needs, because the slack run is on the exhaust side at the front and on the valley side at the rear
   // The lines from here to the end of this block are written by model/generators/chainpath.py
@@ -62,9 +62,15 @@ part "Cylinder barrel" {
   blade_pivot_tap = hole(blade_pivot, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
   guide_tap_a = hole(guide_screw_a, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
   guide_tap_b = hole(guide_screw_b, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
-  // Coolant inlet from the pump, in the valley
-  inlet_spigot = tube(along: [[-22, -44, 17], [-22, -70, 17]], d: 16)
-  inlet_bore = cut(along: [[-22, -40, 17], [-22, -71, 17]], d: 11)
+  // why: coolant inlet from the pump, in the valley. It leans up, so that the hose passes over the crankcase roof and between the two breather unions
+  // The lines from here to the end of this block are written by model/generators/coolant.py
+  inlet_spigot = tube(along: [[-22.00, -42.07, 16.64], [-22.00, -76.54, 30.08]], d: 16)
+  inlet_bore = cut(along: [[-22.00, -40.21, 15.91], [-22.00, -77.47, 30.44]], d: 11)
+  // why: the spigot's root stood in the jacket and left a lip across it, and its bore ran 1.7 mm into the cylinder's wall. The jacket is therefore cut again, and the wall made whole
+  jacket_clear = cut(jacket_plan, depth: height - 8)
+  sketch wall_whole_plan on xy(6) { wall_whole_shape = circle(r: wall_r) - circle(r: bore / 2 + 1) }
+  wall_whole = extrude(wall_whole_plan, 30)
+  // End of the block written by coolant.py
 
   // why: oil for the head rises through the barrel outside its water jacket. An O-ring in a recess in the lower face seals it at the case; the head gasket seals it at the top
   let oil_x = 52

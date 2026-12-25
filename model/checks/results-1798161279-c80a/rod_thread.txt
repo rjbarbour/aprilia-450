@@ -1,0 +1,48 @@
+The titanium rod's thread round each bolt (issue #303, decision D-60). Calculated by tools/strength/crank/rod_thread.py.
+Loads on each bolt: 32.3 kN of preload; 1.9 kN of change in the bolt's force over a cycle at 9,000 rpm (rod_joint.txt); 8.5 kN of pull (model/checks/rod_bolts.py, with 30% added for bending, assumed).
+Limit: 1.9 MPa sqrt(m), the lowest growth threshold measured for Ti-6Al-4V, at a load ratio of 0.95 (documented, https://www2.lbl.gov/ritchie/Programs/URI/A1152/A1152.html).
+
+Elements of 0.012 mm at the roots, ring of 8.1 mm radius, 37546 nodes
+Turn, mm above   Share of the   Stress at the root when   Change at the root, MPa      Change in stress intensity, MPa sqrt(m), for a crack
+the joint        bolt's force   tightened, no yield, MPa   from the bolt  from the pull  0.05   0.1   0.2   0.4   0.8  mm deep
+           7.5            28%                       1388              78            -18  0.51  0.56  0.59  0.61  0.91
+           8.5            17%                       1004              57             10  0.57  0.63  0.68  0.76  1.02
+           9.5            12%                        776              44             20  0.54  0.59  0.65  0.74  1.01
+          10.5             9%                        625              36             30  0.56  0.61  0.66  0.78  1.09
+          11.5             7%                        501              28             22  0.35  0.38  0.41  0.46  0.66
+          12.5             6%                        415              23             19  0.28  0.31  0.34  0.40  0.61
+          13.5             5%                        336              19             12  0.17  0.18  0.21  0.26  0.44
+          14.5             4%                        270              15              4  0.08  0.08  0.08  0.11  0.25
+          15.5             4%                        217              12             -2  0.11  0.14  0.14  0.10  0.08
+          16.5             4%                        183              10              1  0.13  0.17  0.18  0.16  0.16
+          17.5             4%                        235              13             33  0.28  0.24  0.17  0.09  0.07
+
+Elements of 0.006 mm at the roots, ring of 8.1 mm radius, 64255 nodes
+Turn, mm above   Share of the   Stress at the root when   Change at the root, MPa      Change in stress intensity, MPa sqrt(m), for a crack
+the joint        bolt's force   tightened, no yield, MPa   from the bolt  from the pull  0.05   0.1   0.2   0.4   0.8  mm deep
+           7.5            28%                       1379              78            -14  0.54  0.59  0.63  0.66  0.99
+           8.5            17%                        997              57              9  0.56  0.62  0.67  0.75  1.00
+           9.5            12%                        775              44             23  0.57  0.63  0.68  0.79  1.08
+          10.5             9%                        622              35             30  0.55  0.60  0.66  0.77  1.08
+          11.5             7%                        518              30             27  0.45  0.49  0.53  0.62  0.90
+          12.5             6%                        419              24             22  0.34  0.37  0.40  0.48  0.73
+          13.5             5%                        337              19             13  0.21  0.22  0.24  0.31  0.53
+          14.5             4%                        268              15              2  0.10  0.09  0.09  0.12  0.28
+          15.5             4%                        209              12             -6  0.12  0.15  0.16  0.12  0.08
+          16.5             4%                        179              10              2  0.13  0.16  0.17  0.15  0.15
+          17.5             4%                        231              13             30  0.21  0.16  0.12  0.06  0.12
+
+Elements of 0.012 mm at the roots, ring of 10 mm radius, 46151 nodes
+Turn, mm above   Share of the   Stress at the root when   Change at the root, MPa      Change in stress intensity, MPa sqrt(m), for a crack
+the joint        bolt's force   tightened, no yield, MPa   from the bolt  from the pull  0.05   0.1   0.2   0.4   0.8  mm deep
+           7.5            27%                       1380              78             -6  0.55  0.56  0.56  0.53  0.60
+           8.5            17%                       1044              59              2  0.47  0.50  0.52  0.56  0.68
+           9.5            12%                        826              47              8  0.44  0.47  0.50  0.56  0.74
+          10.5             9%                        663              38              8  0.37  0.39  0.41  0.48  0.65
+          11.5             7%                        532              30              4  0.20  0.22  0.24  0.27  0.40
+          12.5             6%                        428              24              1  0.15  0.15  0.16  0.20  0.32
+          13.5             5%                        346              19             -2  0.11  0.12  0.12  0.13  0.20
+          14.5             4%                        279              16             -5  0.09  0.10  0.10  0.09  0.12
+          15.5             4%                        227              13             -5  0.11  0.13  0.14  0.13  0.13
+          16.5             4%                        198              11              2  0.09  0.12  0.13  0.13  0.17
+          17.5             5%                        256              15             26  0.26  0.23  0.17  0.10  0.06

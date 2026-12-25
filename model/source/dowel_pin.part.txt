@@ -4,7 +4,7 @@ part "Dowel pin" {
   color "#4a4e54"
   bought
   designation "Dowel pin {d} x {length}, m6"
-  param d: length = 5 in 2..8 "Diameter"
+  param d: length = 4 in 2..8 "Diameter"
   param length: length = 10 in 4..24 "Length"
   // Half its length stands each side of the joint, which is at the origin
   sketch plan on xy(-length / 2) { r = circle(d: d) }

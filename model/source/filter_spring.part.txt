@@ -1,0 +1,14 @@
+partdown 2
+part "Oil filter spring" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#5d6ea8"
+  bought
+  designation "Finger spring washer, 13 x 28 x 0.4, 1.4 mm high"
+  // why: holds the element and its bypass valve on their seats when the cap is on. The gaps between its fingers let oil reach the bypass valve. Its own axes are the cap's
+  // rough: a stand-in; its rate is not chosen
+  sketch half on xz { profile = polygon([[6.5, 28.6], [8.5, 28.6], [14, 29.6], [14, 30], [8.4, 29], [6.5, 29]]) }
+  cone = revolve(half, axis: y)
+  sketch gap_plan on xy(31) { gaps = spin(slot(from: [10.5, 0], to: [20, 0], width: 5), count: 6) }
+  gaps = cut(gap_plan, depth: 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

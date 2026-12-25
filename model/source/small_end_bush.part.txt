@@ -12,6 +12,14 @@ part "Small-end bush" {
   param clear: length = 0.02 in 0.01..0.04 "Running clearance on diameter"
   sketch plan on yz { wall = circle(d: outer) - circle(d: inner - 0.01 + clear) }
   bush = extrude(plan, width, both: true)
+  // why: the loaded pin bends and pressed on the square ends of the bush with about 440 MPa. The bore therefore opens towards each end, by 0.016 mm on the radius, and its edges are rounded (calculated, tools/strength/piston, issue #250)
+  let bore_r = (inner - 0.01 + clear) / 2
+  let end = width / 2
+  sketch relief_plan on xy {
+    open_a = path([end - 5.6, bore_r], arc([end - 0.4, bore_r + 0.016], through: [end - 3, bore_r + 0.004]), arc([end, bore_r + 0.416], through: [end - 0.117, bore_r + 0.133]), line([end + 0.3, bore_r + 0.416]), line([end + 0.3, bore_r - 0.5]), line([end - 5.6, bore_r - 0.5]))
+    open_b = path([5.6 - end, bore_r], arc([0.4 - end, bore_r + 0.016], through: [3 - end, bore_r + 0.004]), arc([-end, bore_r + 0.416], through: [0.117 - end, bore_r + 0.133]), line([-end - 0.3, bore_r + 0.416]), line([-end - 0.3, bore_r - 0.5]), line([5.6 - end, bore_r - 0.5]))
+  }
+  relief = cut(relief_plan, axis: x)
   // why: two oil holes line up with those in the rod
   oil_a = cut(along: [[0, 5.14, 6.13], [0, 7.71, 9.19]], d: 2.5)
   oil_b = cut(along: [[0, -5.14, 6.13], [0, -7.71, 9.19]], d: 2.5)

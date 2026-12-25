@@ -1,0 +1,13 @@
+partdown 2
+part "Oil pump inner rotor" {
+  material "Sintered steel" (density: 0.0068 g/mm3)
+  color "#c9a227"
+  made by machine then heat_treat then grind
+  // Written by model/generators/pump.py, so change that file and not this one
+  param wide: length = 4.6 in 3..8 "Width"
+  // why: four lobes inside the outer rotor's five. The outline is calculated, and the two rotors touch at every lobe as they turn, less 0.04 mm of play
+  // rough: a made part. No bought rotors of these widths were found (model/README.md)
+  sketch rotor_plan on yz(-wide) { rotor = path([8.128, 6.096], spline([[6.470, 9.706], [6.140, 11.247], [5.893, 12.061], [5.459, 12.852], [4.685, 13.685], [3.535, 14.400], [2.116, 14.810], [0.638, 14.814], [-0.666, 14.450], [-1.642, 13.867], [-2.280, 13.229], [-2.745, 12.516], [-3.493, 11.129], [-6.096, 8.128]]), spline([[-9.706, 6.470], [-11.247, 6.140], [-12.061, 5.893], [-12.852, 5.459], [-13.685, 4.685], [-14.400, 3.535], [-14.810, 2.116], [-14.814, 0.638], [-14.450, -0.666], [-13.867, -1.642], [-13.229, -2.280], [-12.516, -2.745], [-11.129, -3.493], [-8.128, -6.096]]), spline([[-6.470, -9.706], [-6.140, -11.247], [-5.893, -12.061], [-5.459, -12.852], [-4.685, -13.685], [-3.535, -14.400], [-2.116, -14.810], [-0.638, -14.814], [0.666, -14.450], [1.642, -13.867], [2.280, -13.229], [2.745, -12.516], [3.493, -11.129], [6.096, -8.128]]), spline([[9.706, -6.470], [11.247, -6.140], [12.061, -5.893], [12.852, -5.459], [13.685, -4.685], [14.400, -3.535], [14.810, -2.116], [14.814, -0.638], [14.450, 0.666], [13.867, 1.642], [13.229, 2.280], [12.516, 2.745], [11.129, 3.493], [8.128, 6.096]])) - (circle(d: 10.05) & rect(8.05, 20)) }
+  rotor = extrude(rotor_plan, wide)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

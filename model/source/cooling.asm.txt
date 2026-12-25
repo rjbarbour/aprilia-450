@@ -4,6 +4,7 @@ assembly "Cooling" {
   let lay_y = -15.5655
   let lay_z = 77.1964
   frame pump_axis = place(origin: [0, lay_y - 33 * sin(11.4 deg), lay_z + 33 * cos(11.4 deg)], z: [1, 0, 0], x: [0, 1, 0])
+  frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   use water_pump = part("water_pump.part")
   joint water_pump_on = fixed(pump_axis, water_pump.axis, same_way: true)
   use water_pump_shaft = part("water_pump_shaft.part")
@@ -28,6 +29,10 @@ assembly "Cooling" {
   // why: one seal for the oil and one for the coolant, with an open drain between them
   use water_pump_oil_seal = part("oil_seal.part", inner: 10, outer: 17, width: 3)
   joint water_pump_oil_seal_in = fixed(water_pump.axis, water_pump_oil_seal.base, same_way: true, offset_a: place(origin: [0, 0, 113], z: [0, 0, 1]))
+  use water_pump_spigot_ring = part("o_ring.part", inner: 26.7, cord: 1.78, r_in: 13.22, r_out: 14.51, tall: 2.1)
+  joint water_pump_spigot_ring_in = fixed(water_pump.spigot_ring, water_pump_spigot_ring.base, same_way: true)
+  use water_pump_front_ring = part("o_ring.part", inner: 41, cord: 1.5, r_in: 20.65, r_out: 22.3, tall: 1.09)
+  joint water_pump_front_ring_in = fixed(water_pump.front_ring, water_pump_front_ring.base, same_way: true)
   use water_pump_seal = part("water_pump_seal.part")
   joint water_pump_seal_in = fixed(water_pump.axis, water_pump_seal.axis, same_way: true)
   use water_pump_screw_1 = part("water_pump_screw.part")
@@ -40,4 +45,21 @@ assembly "Cooling" {
   joint water_pump_screw_4_in = fixed(water_pump.axis, water_pump_screw_4.seat, same_way: true, offset_a: place(origin: [7.73, -23.78, 139], z: [0, 0, 1]))
   use water_pump_screw_5 = part("water_pump_screw.part")
   joint water_pump_screw_5_in = fixed(water_pump.axis, water_pump_screw_5.seat, same_way: true, offset_a: place(origin: [23.78, -7.73, 139], z: [0, 0, 1]))
+  // why: one hose from the pump to each barrel. The three hoses to the radiators are not drawn here, because the radiators are not chosen
+  use coolant_hose_front = part("coolant_hose_front.part")
+  joint coolant_hose_front_on = fixed(world, coolant_hose_front.world, same_way: true)
+  use coolant_hose_rear = part("coolant_hose_rear.part")
+  joint coolant_hose_rear_on = fixed(world, coolant_hose_rear.world, same_way: true)
+  frame clip_front_pump = place(origin: [90.27, -64.09, 163.93], z: [-0.91251, -0.08022, 0.40110], x: [-0.08757, 0.99616, 0.00000])
+  use hose_clip_front_pump = part("hose_clip.part")
+  joint hose_clip_front_pump_on = fixed(clip_front_pump, hose_clip_front_pump.seat, same_way: true)
+  frame clip_front_barrel = place(origin: [11.80, -65.02, 145.07], z: [-0.00000, 0.32217, 0.94668], x: [1.00000, 0.00000, 0.00000])
+  use hose_clip_front_barrel = part("hose_clip.part")
+  joint hose_clip_front_barrel_on = fixed(clip_front_barrel, hose_clip_front_barrel.seat, same_way: true)
+  frame clip_rear_pump = place(origin: [112.70, -73.19, 176.93], z: [-0.05007, -0.43056, 0.90117], x: [-0.99331, 0.11550, 0.00000])
+  use hose_clip_rear_pump = part("hose_clip.part")
+  joint hose_clip_rear_pump_on = fixed(clip_rear_pump, hose_clip_rear_pump.seat, same_way: true)
+  frame clip_rear_barrel = place(origin: [-11.80, 3.72, 158.93], z: [0.00000, -0.66385, 0.74787], x: [-1.00000, 0.00000, 0.00000])
+  use hose_clip_rear_barrel = part("hose_clip.part")
+  joint hose_clip_rear_barrel_on = fixed(clip_rear_barrel, hose_clip_rear_barrel.seat, same_way: true)
 }

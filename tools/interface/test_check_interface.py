@@ -109,7 +109,7 @@ class CheckTest(unittest.TestCase):
 
     def test_offset_on_the_output_shaft_stops_the_check(self):
         self.edit("model/source/gearbox.asm.txt",
-                  "output_shaft.axis, same_way: true, follows: main_turn, ratio: -0.3870967, at: 0 deg)",
+                  "output_shaft.axis, same_way: true, follows: main_turn, ratio: out_ratio, at: 0 deg)",
                   "output_shaft.axis, same_way: true, follows: main_turn, ratio: -0.3870967, at: 0 deg, "
                   "offset_a: place(origin: [0, 0, 5], z: [0, 0, 1]))")
         code, output = self.run_check()

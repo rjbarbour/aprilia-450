@@ -1,26 +1,27 @@
 partdown 2
-part "Cam chain tensioner blade" {
-  material "PA66 nylon, molybdenum filled" (density: 0.00115 g/mm3)
-  color "#8a5a2b"
-  made by mold as "Injection moulding"
-  or made by machine
+part "Cam chain tensioner blade, steel plate" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  made by laser then machine then heat_treat then grind
   // This file is written by model/generators/chainpath.py. Change the choices there, not the numbers here
   // why: a pivoted blade on the slack run, pushed by the tensioner in the head, as the original's sliding shoe. It pivots in the barrel, where the original's pivots in the crankcase
-  // why: a new chain leaves the pin of the tensioner at rest; a chain worn by 1% lets the blade turn 8.3 degrees and asks 12.6 mm more of the tensioner (calculated; the wear allowance is assumed)
-  // rough: the grade of plastic is a common choice, not from Aprilia. A steel core may be needed; bending under the tensioner is not calculated
-  param width: length = 11 in 9..12 "Width"
+  // why: the whole blade was nylon, and the chain would have bent it by more than 10 mm in hot oil when the camshaft's torque changes direction (#279). This plate now carries the bending and a nylon face takes the chain
+  // why: case-hardened, because the tensioner's hard steel tip bears on its back
+  // why: a new chain leaves the pin of the tensioner at rest; a chain worn by 1% lets the blade turn 8.9 degrees and asks 13.9 mm more of the tensioner (calculated; the wear allowance is assumed)
+  // rough: stress, bend and the tensioner's contact are worked out in model/checks/tensioner_blade.py; vibration and shocks from the chain are not
   sketch plan on xy {
-    span = polygon([[62.50, 0], [156.00, 0], [156.00, 60], [62.50, 60]])
-    band = (circle(r: 197.20, center: [98.00, 207.970]) - circle(r: 191.20, center: [98.00, 207.970])) & span
-    outline = band + circle(r: 6.2, center: [62.50, 21.315]) + circle(r: 3.00, center: [156.000, 22.633])
+    span = polygon([[62.50, 0], [155.50, 0], [155.50, 60], [62.50, 60]])
+    // The end curves away under the nylon
+    end_bounds = polygon([[62.50, 0], [150.783, 0], [135.555, 60], [62.50, 60]]) + circle(r: 15.90, center: [142.280, 33.501])
+    band = (circle(r: 194.20, center: [98.00, 207.970]) - circle(r: 191.20, center: [98.00, 207.970])) & span & end_bounds
+    // Deeper between the pivot and the tensioner
+    deep_span = polygon([[64.00, 0], [145.00, 21.754], [130.00, 24.650], [130.00, 60], [64.00, 60]])
+    deep = (circle(r: 193.70, center: [98.00, 207.970]) - circle(r: 187.20, center: [98.00, 207.970])) & deep_span
+    outline = band + deep + circle(r: 6.2, center: [62.50, 21.315])
   }
-  body = extrude(plan, width, both: true)
-  sketch lip_plan on xy {
-    lip_span = polygon([[70.50, -5], [155.00, -5], [155.00, 60], [70.50, 60]])
-    lip = (circle(r: 199.20, center: [98.00, 207.970]) - circle(r: 192.20, center: [98.00, 207.970])) & lip_span
-  }
-  lip_near = extrude(lip_plan, 1.7, from: 3.8)
-  lip_far = extrude(lip_plan, 1.7, from: 3.8, down: true)
+  body = extrude(plan, 6.00, both: true)
   pivot_bore = cut(along: [[62.50, 21.315, -10], [62.50, 21.315, 10]], d: 8.1)
+  pin_bore = cut(along: [[126.000, 19.336, -10], [126.000, 19.336, 10]], d: 3.00)
+  frame face_pin = place(origin: [126.000, 19.336, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

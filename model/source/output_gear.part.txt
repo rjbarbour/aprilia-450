@@ -1,15 +1,21 @@
 partdown 2
-part "Gearbox output gear" {
+part "Gearbox loose gear" {
   material "Case-hardened steel" (density: 0.00785 g/mm3)
   color "#8a9098"
   bought
-  // why: comes with the original gear set, which the mainshaft lists
+  // why: comes with the original gear set, which the mainshaft lists. This file draws the five gears that turn freely on their shafts until a sliding gear locks one to its shaft: first, second and third on the output shaft, fourth and fifth on the mainshaft
   designation ""
-  param teeth: count = 31 in 20..34 "Teeth"
+  param teeth: count = 31 in 18..34 "Teeth"
   param pitch_size: length = 2.616 in 2..3.5 "Tooth module"
   param phase: angle = 0.526 in 0..20 "Tooth phase so it meshes with its mate"
-  // rough: tooth form only; dogs, splines and bushes are not drawn
-  sketch plan on yz(-5.5) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) - circle(d: 24.05) }
-  gear_body = extrude(plan, 11)
+  param bore: length = 24.05 in 18..28 "Bore"
+  param side: count = 1 in -1..1 "Side with the windows: 1 toward the generator, -1 toward the clutch"
+  param dog_in: length = 15 in 10..18 "Dogs, inner radius"
+  param dog_out: length = 20 in 14..22 "Dogs, outer radius"
+  // rough: 9.5 mm wide, the five windows and their size are assumed. Bushes, washers and circlips come with the gear set and are not drawn
+  sketch plan on yz(-4.75) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) - circle(d: bore) }
+  gear_body = extrude(plan, 9.5)
+  sketch window_plan on yz(side * 4.75) { windows = (circle(r: dog_out + 0.4) - circle(r: dog_in - 0.4)) & spin(polygon([[0, 0], [40 * cos(18 deg), -40 * sin(18 deg)], [40 * cos(18 deg), 40 * sin(18 deg)]]), count: 5) }
+  windows = cut(window_plan, depth: 6.6, both: true)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

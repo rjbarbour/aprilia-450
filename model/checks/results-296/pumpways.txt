@@ -1,0 +1,11 @@
+shaft at 0 degrees: tank feed: feed; to the filter: feed; crank chamber: crank; alternator chest: left; clutch chest: right; back to the tank: crank, left, right
+shaft at 15 degrees: tank feed: feed; to the filter: feed; crank chamber: crank; alternator chest: left; clutch chest: right; back to the tank: crank, left, right
+shaft at 30 degrees: tank feed: feed; to the filter: feed; crank chamber: crank; alternator chest: left; clutch chest: right; back to the tank: crank, left, right
+shaft at 45 degrees: tank feed: feed; to the filter: feed; crank chamber: crank; alternator chest: left; clutch chest: right; back to the tank: crank, left, right
+shaft at 60 degrees: tank feed: feed; to the filter: feed; crank chamber: crank; alternator chest: left; clutch chest: right; back to the tank: crank, left, right
+shaft at 75 degrees: tank feed: feed; to the filter: feed; crank chamber: crank; alternator chest: left; clutch chest: right; back to the tank: crank, left, right
+crank: 0.369 cm3 a turn for each mm of width, 2.88 cm3 a turn over 7.8 mm
+feed: 0.369 cm3 a turn for each mm of width, 1.77 cm3 a turn over 4.8 mm
+left: 0.369 cm3 a turn for each mm of width, 1.44 cm3 a turn over 3.9 mm
+right: 0.369 cm3 a turn for each mm of width, 1.44 cm3 a turn over 3.9 mm
+faults: 0

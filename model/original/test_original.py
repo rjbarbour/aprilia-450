@@ -78,6 +78,27 @@ class Engine(unittest.TestCase):
                 y, z = re.search(rf'sketch {name}_plan .*?center: \[([-\d.]+), ([-\d.]+)\]', text).groups()
                 self.near(key, (None, float(y), float(z)))
 
+    @unittest.skipUnless(os.environ.get('ORIGINAL_CASE'), 'ORIGINAL_CASE does not name the folder of the case halves')
+    def test_gearbox_floor(self):
+        """The case half has the floor and the bearing seat where the parts that stand on them are placed."""
+        d = self.d
+        text = (pathlib.Path(os.environ['ORIGINAL_CASE']) / 'original_left.part.txt').read_text()
+        for name, x in (('output_floor', d['box_floor_x']), ('mainshaft_seat', d['main_brg_left_x'] + d['main_brg_left_w'] / 2)):
+            self.assertEqual(float(re.search(rf'sketch {name}_plan on yz\(([\d.]+)\)', text).group(1)), x, name)
+
+    @unittest.skipUnless(os.environ.get('ORIGINAL_CASE'), 'ORIGINAL_CASE does not name the folder of the case halves')
+    def test_fork_shafts(self):
+        """Each fork shaft ends inside a hole in both case halves."""
+        d = self.d
+        for k in 'ab':
+            end = d[f'fork_{k}_end']
+            for half, x in (('left', end), ('right', end - d[f'fork_len_{k}'])):
+                text = (pathlib.Path(os.environ['ORIGINAL_CASE']) / f'original_{half}.part.txt').read_text()
+                top, y, z = map(float, re.search(rf'sketch fork_seat_{k}_plan on yz\((-?[\d.]+)\) \{{ seat = circle\(d: 12, center: \[([-\d.]+), ([-\d.]+)\]', text).groups())
+                depth = float(re.search(rf'fork_seat_{k} = cut\(fork_seat_{k}_plan, depth: ([\d.]+)\)', text).group(1))
+                self.assertEqual((y, z), (d[f'fork_{k}_y'], d[f'fork_{k}_z']), (k, half))
+                self.assertTrue(top - depth + 5 < x <= top if half == 'left' else top - depth < x < top - 5, (k, half))
+
     def test_register(self):
         for name in ('dimensions.csv', 'modified.csv'):
             with open(HERE / name, newline='') as f:
@@ -119,7 +140,7 @@ class Engine(unittest.TestCase):
         self.assertEqual(d['dish'], 0)
 
     def test_only_the_changed_parts_differ(self):
-        proposed = {'roller_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30
+        proposed = {'nup_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30
         self.assertEqual(set(self.modified) - set(self.files), proposed)
         self.assertEqual(set(self.files) - set(self.modified), set())
         def drawn(text):
@@ -129,7 +150,7 @@ class Engine(unittest.TestCase):
                                    'starter_double.part.txt', 'starter_idler.part.txt', 'starter_ring.part.txt'})
         a, b = (f['main.asm.txt'].splitlines()[2:] for f in (self.files, self.modified))
         differ = {line for line in set(a) ^ set(b)}
-        self.assertTrue(all(any(n in line for n in ('main_bearing_right', 'out_bearing_left', 'oil_cooler', 'cooler_place')) for line in differ), differ)
+        self.assertTrue(all(any(n in line for n in ('main_bearing_right', 'nup_bearing', 'oil_cooler', 'cooler_place')) for line in differ), differ)
 
     def test_a_bearing_row_moves_both_sides(self):
         """Changing one camshaft bearing row changes the bearing, its seat in the head and its journal."""
@@ -147,7 +168,7 @@ class Engine(unittest.TestCase):
         """A proposal taken out of modified.csv leaves the Changes tab."""
         listed = lambda d: {n for r in gen.changes_tab(d, self.d)['rows'] for n in r.get('parts', [])}
         self.assertEqual(listed(self.d), set())
-        self.assertTrue({'front_piston', 'front_inlet_bucket_a', 'starter_ring', 'main_bearing_right', 'out_bearing_left', 'oil_cooler'} <= listed(self.md))
+        self.assertTrue({'front_piston', 'front_inlet_bucket_a', 'starter_ring', 'main_bearing_right', 'oil_cooler'} <= listed(self.md))
 
 
 if __name__ == '__main__':

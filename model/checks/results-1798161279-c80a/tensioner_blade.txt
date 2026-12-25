@@ -1,0 +1,34 @@
+Hand calculation, nothing built or tested. Inputs and their evidence status are at the head of model/checks/tensioner_blade.py.
+Nylon figures: https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf
+
+Chain pull at one camshaft. The valve gear is taken as rigid, friction and gas on the exhaust valves are left out, and the other run is taken as slack.
+Crank rpm | torque that drives the camshaft, N m | torque that the springs give back, N m | pull on the guide's run, N | pull on the blade's run, N
+1,000 | 5.9 | 5.8 | 232 | 228
+3,000 | 5.6 | 5.5 | 222 | 218
+5,000 | 5.8 | 6.2 | 227 | 244
+6,000 | 6.1 | 8.0 | 241 | 316
+7,500 | 6.9 | 11.4 | 274 | 450
+9,000 | 8.3 | 15.6 | 328 | 615
+The lay shaft's 32.3 N m from light_parts.py, half on each chain, gives 724 N. The guide is worked out with that higher figure.
+
+Blade, with 615 N on its run at 9,000 rpm
+Blade | chain | cylinder | load from the chain, N | at the tensioner, N | at the pivot, N | bending stress, MPa | bend between the supports, mm
+6 mm nylon, before | new | front | 233 | 127 | 113 | 46 | 30.31
+6 mm nylon, before | new | rear | 233 | 128 | 109 | 43 | 27.21
+6 mm nylon, before | worn | front | 196 | 139 | 59 | 35 | 21.64
+6 mm nylon, before | worn | rear | 196 | 140 | 57 | 33 | 19.79
+steel plate | new | front | 233 | 127 | 113 | 121 | 0.08
+steel plate | new | rear | 233 | 128 | 109 | 91 | 0.07
+steel plate | worn | front | 196 | 139 | 59 | 90 | 0.06
+steel plate | worn | rear | 196 | 140 | 57 | 68 | 0.05
+The steel plate's fatigue factor is 3.5 on 430 MPa. The nylon blade's stress was above the 20 MPa at which hot, moist PA66 yields, so its bend is only a sign that it was too weak.
+Tensioner's tip with a radius of 4.5 mm: contact stress 2588 MPa under 140 N, against 2055 MPa at HRC 58
+Tensioner's tip with a radius of 10 mm: contact stress 1534 MPa under 140 N, against 2055 MPa at HRC 58
+  Known fault: this leaves out the force where a worn chain bends sharply over the blade's end. With it the tensioner carries about 395 N, and the stress is above the limit (known fault 20 in model/README.md)
+  The contact moves up to 3.2 mm off the tip's middle; the plunger is 4.5 mm in radius
+Nylon face: 0.51 MPa on the plate. When 110 K warmer it grows 0.54 mm more than the plate between the pivot and the pin; the pin's slot leaves 0.7 mm each way
+
+Guide, nylon, with 724 N on its run. Free above its second screw
+  without the foot: moves 6.2 mm at the foot; stress 22.0 MPa beside the screw's hole, 13.2 MPa beyond it, against 20 MPa at yield
+  with the foot 0.5 mm from the wall: moves 0.5 mm at the foot; stress 6.0 MPa beside the screw's hole, 2.7 MPa beyond it, against 20 MPa at yield
+  The foot then presses on the wall with 60 N, or 0.8 MPa on its end

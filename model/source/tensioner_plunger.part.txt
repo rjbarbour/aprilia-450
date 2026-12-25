@@ -5,9 +5,12 @@ part "Tensioner plunger" {
   bought
   designation "Plunger of the cam chain tensioner, 9 mm"
   param reach: length = 18 in 5..40 "Tip beyond the tensioner's face (set by the assembly)"
-  // why: a round tip, because the blade's back slopes and turns as the chain wears
-  // rough: the teeth for the one-way catch are not drawn; the spring behind it is not drawn
-  sketch half on xz { profile = polygon([[0, -reach], [4.5, -reach], [4.5, 14], [2.6, 14], [2.6, 6 - reach], [0, 6 - reach]], corner: [0, 4.49, 0, 0, 0, 0]) }
+  // why: a domed tip, because the blade's back slopes and turns as the chain wears. The dome's radius was 4.5 mm, which would have pressed too hard on a steel blade (#279)
+  // rough: the teeth for the one-way catch are not drawn; the spring behind it is not drawn. The tip is this design's need, not a maker's figure
+  let tip_r = 12
+  let rise = tip_r - sqrt(tip_r * tip_r - 4.5 * 4.5)
+  let half_rise = tip_r - sqrt(tip_r * tip_r - 2.25 * 2.25)
+  sketch half on xz { profile = path([0, -reach], arc([4.5, rise - reach], through: [2.25, half_rise - reach]), line([4.5, 14]), line([2.6, 14]), line([2.6, 6 - reach]), line([0, 6 - reach])) }
   plunger = revolve(half, axis: y)
   frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

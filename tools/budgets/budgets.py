@@ -56,7 +56,7 @@ def mass():
     groups = {}
     for body, g in rows:
         key = body.split(".")[0]
-        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") else key
+        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") or key in ("gallery_o_ring", "drain_o_ring") else key
         groups.setdefault(key, []).append((g, body.split(".")[-1]))
     maybe = tuple(get("mass", "perhaps_excluded"))
     names = [(b.split(".")[-1], g) for b, g in rows]
@@ -81,7 +81,7 @@ def mass():
         ["And with the parts not drawn", f"{est[1]:.1f} ({est[0]:.1f} to {est[2]:.1f})", f"{est[1] - c:+.1f} kg ({est[0] - c:+.1f} to {est[2] - c:+.1f}), {100 * (est[1] / c - 1):+.0f}%"],
         ["The same, less parts the claim may leave out", f"{est[1] - out_of_claim / 1000:.1f}", f"{est[1] - out_of_claim / 1000 - c:+.1f} kg"]])
     lines += [f"The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to {out_of_claim / 1000:.2f} kg. "
-              "Oil, coolant and hoses are in none of these figures.", ""]
+              "Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.", ""]
     return lines + same_list(rows, claim, est, out_of_claim, missing) + savings(rows, est)
 
 
@@ -93,7 +93,8 @@ def same_list(rows, claim, est, out_of_claim, missing):
     if not cooler_drawn:
         raise SystemExit(f"inputs.json: no body matches {named['bodies']}")
     cooler = [cooler_drawn + x for x in fittings]
-    ours = [e - c / 1000 for e, c in zip(est, cooler)]
+    hoses = sum(g for b, g in rows if re.fullmatch(r"cooling\.(coolant_hose|hose_clip)_.*", b))   # the list leaves out all hoses
+    ours = [e - (c + hoses) / 1000 for e, c in zip(est, cooler)]
     left_out = out_of_claim / 1000
     original = [claim / 1000, claim / 1000 + left_out / 2, claim / 1000 + left_out]
     gap = [ours[0] - original[2], ours[1] - original[1], ours[2] - original[0]]
@@ -103,16 +104,23 @@ def same_list(rows, claim, est, out_of_claim, missing):
     span = "{1:.1f} ({0:.1f} to {2:.1f})".format
     lines += table(["Engine", "kg", "Basis"], [
         ["Original", span(*original), f"claimed {claim / 1000:.1f} kg, plus none, half or all of the {left_out:.2f} kg it may leave out (assumed)"],
-        ["Custom, as drawn and with the parts not drawn", span(*ours), "measured in the model, plus the assumed parts above, less " + f"{cooler[1] / 1000:.1f} kg for the cooler and its parts"],
+        ["Custom, as drawn and with the parts not drawn", span(*ours), "measured in the model, plus the assumed parts above, less " + f"{cooler[1] / 1000:.1f} kg for the cooler and its parts and {hoses / 1000:.2f} kg for the coolant hoses and clips"],
         ["**Difference**", "**" + "{1:+.1f} ({0:+.1f} to {2:+.1f})".format(*gap) + "**", f"{100 * gap[1] / original[1]:.0f}% of the original; {100 * gap[1] / get('mass', 'bike'):.0f}% of the {get('mass', 'bike'):.0f} kg claimed for the dry motorcycle"]])
     lines += [f"One other figure for the original was found: {get('mass', 'weighed'):.0f} kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. "
               f"For scale, a 2024 Husqvarna FE 450 single is {get('mass', 'single'):.0f} kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.", ""]
     return lines
 
 
+def made():
+    """The changes already drawn, largest first, with what each one does to strength, cost and source."""
+    done = sorted(get("mass", "made"), key=lambda m: -m["grams"])
+    return ["### Mass taken off so far", "", f"These changes to the custom engine are in the model. Together they save {sum(m['grams'] for m in done):,} g (calculated from the drawn volumes).", ""] + table(
+        ["Change", "Issue", "Saving, g", "Strength, calculated", "Cost", "Source"], [[m[k] if k != "grams" else f"{m[k]:,}" for k in ("part", "issue", "grams", "strength", "cost", "source")] for m in done])
+
+
 def savings(rows, est):
-    lines = ["### Where mass could come off", "",
-             "Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
+    lines = made() + ["### Where mass could come off", "",
+             "Every change of step 1 is now drawn or dropped. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
     total, body, notes = {}, [], []
     for n, s in enumerate(get("mass", "savings"), 1):
         if "grams" in s:
@@ -130,16 +138,14 @@ def savings(rows, est):
     lines += ["Basis of each saving, by its number:", "", *notes, ""]
     inertia = get("mass", "added_inertia")
     webs = [inertia / r ** 2 for r in reversed(get("mass", "added_radius"))]
-    after = [est[1] - total[1][i] / 1000 for i in (2, 1, 0)]
     kg = lambda x: f"{x[1]:.1f} ({x[0]:.1f} to {x[2]:.1f})"  # noqa: E731
     lines += table(["Account, complete and dry with the oil cooler", "kg"], [
         ["Working target, not confirmed by the owner (decision D-43)", f"{get('mass', 'target'):.1f}"],
         ["Today", f"{est[1]:.1f}"],
-        ["After step 1", kg(after)],
-        ["After steps 1 and 2", kg([a - total[2][i] / 1000 for a, i in zip(after, (2, 1, 0))])],
-        ["After step 1, with half as much crank inertia again", kg([a + w for a, w in zip(after, webs)])]])
+        ["After step 2", kg([est[1] - total[2][i] / 1000 for i in (2, 1, 0)])],
+        ["Today, with half as much crank inertia again", kg([est[1] + w for w in webs])]])
     lines += [f"The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is {inertia:,.0f} kg mm², which section 4 of the design basis allows for and does not adopt. "
-              f"At a radius of {get('mass', 'added_radius')[1]:.0f} mm on the crank webs it would weigh {webs[1]:.1f} kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor beyond the one that decision D-35 asks for.", ""]
+              f"At a radius of {get('mass', 'added_radius')[1]:.0f} mm on the crank webs it would weigh {webs[1]:.1f} kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.", ""]
     return lines
 
 
@@ -191,6 +197,51 @@ def spread(three, digits=1):
     return f"{three[1]:.{digits}f} ({three[0]:.{digits}f} to {three[2]:.{digits}f})"
 
 
+def coolant_circuit(flow):
+    """Pressure lost round the coolant circuit at a flow, l/min: (low, middle, high) kPa, the parts of the middle figure, and the front cylinder's share of the flow."""
+    density, viscosity, quarter, entry = (get("heat", "coolant_density"), get("coolant", "viscosity"), get("coolant", "bend"), get("coolant", "entry"))
+
+    def loss(litres, bore, heads, length=0.0, area=None):
+        """kPa lost in a passage of this bore, mm: so many speed heads, and friction over its length (Blasius)."""
+        area = area or math.pi / 4 * bore ** 2
+        speed = litres / 60000 / (area / 1e6)
+        friction = 0.316 * (density * speed * bore / 1000 / viscosity) ** -0.25 * length / bore
+        return density * speed ** 2 / 2000 * (heads + friction)
+
+    def drawn(cylinder):
+        """Length, bends in degrees and bore of a drawn hose."""
+        text = (ROOT / f"model/source/coolant_hose_{cylinder}.part.txt").read_text(encoding="utf-8")
+        line, outer, wall = re.search(r"route = tube\(along: \[(.*)\], d: ([\d.]+), bend: [\d.]+, wall: ([\d.]+)\)", text).groups()
+        points = [tuple(map(float, p.split(","))) for p in re.findall(r"\[([^\[\]]+)\]", line)]
+        runs = [tuple(b - a for a, b in zip(p, q)) for p, q in zip(points, points[1:])]
+        size = [math.hypot(*r) for r in runs]
+        turn = sum(math.degrees(math.acos(sum(a * b for a, b in zip(u, v)) / (m * n))) for u, v, m, n in zip(runs, runs[1:], size, size[1:]))
+        return sum(size), turn, float(outer) - 2 * float(wall)
+
+    spigot, outlet, reach = get("coolant", "spigot"), get("coolant", "outlet"), get("coolant", "spigot_length")
+    jacket, way = get("coolant", "jacket_way"), get("coolant", "head_way")
+
+    def branch(cylinder, litres):
+        length, turn, bore = drawn(cylinder)
+        hot, hot_turn = get("coolant", "hot_hose")[cylinder]
+        wider, narrower = lambda small: (1 - (small / bore) ** 2) ** 2, lambda small: 0.5 * (1 - (small / bore) ** 2)
+        return {"fork, spigots and hose from the pump": loss(litres, spigot, get("coolant", "fork") + wider(spigot) + narrower(spigot), 2 * reach) + loss(litres, bore, quarter * turn / 90, length),
+                "barrel, gasket and head": loss(litres, spigot, 1) + loss(litres, jacket[2], 1, jacket[1], jacket[0]) + loss(litres, 1, way[1], 0, way[0]),
+                "head's outlet and hose to the radiator": loss(litres, outlet, entry + wider(outlet), 32) + loss(litres, bore, quarter * hot_turn / 90 + 1, hot)}
+    share = 0.5
+    for _ in range(40):                                              # the two branches lose the same pressure
+        front, rear = (sum(branch(c, flow * f).values()) for c, f in (("front", share), ("rear", 1 - share)))
+        share += 0.2 * share * (1 - share) * math.log(rear / front) * 2
+    parts = {"pump's neck": loss(flow, get("coolant", "neck"), entry, 45), **branch("front", flow * share)}
+    length, turn = get("coolant", "suction_hose")
+    inlet = float(re.search(r"inlet_bore = cut\(.*d: ([\d.]+), bend", (ROOT / "model/source/water_pump_front.part.txt").read_text(encoding="utf-8")).group(1))
+    parts["hose from the radiator and the pump's inlet"] = loss(flow, get("coolant", "suction_bore"), entry + quarter * turn / 90, length) + loss(flow, inlet, 0.2 + 2 * quarter, 50)
+    radiators, thermostat = get("coolant", "radiators"), get("coolant", "thermostat")
+    fixed = sum(parts.values())
+    parts |= {"radiators": radiators[1], "thermostat": thermostat[1]}
+    return tuple(fixed * k + a + b for k, a, b in zip((0.8, 1, 1.3), radiators, thermostat)), parts, share
+
+
 def water_pump(rpm, flow):
     """Pressure that the drawn water pump can raise at a crank speed, against the coolant flow it is asked for, l/min."""
     def drawn(part, pattern):
@@ -203,10 +254,14 @@ def water_pump(rpm, flow):
     ideal = get("heat", "coolant_density") * rim ** 2 * slip / 1000          # kPa, straight vanes
     low, high = get("heat", "pump_efficiency")
     power = flow / 60000 * ideal * 1000
+    lost, parts, share = coolant_circuit(flow)
     return [f"**Water pump.** It turns at {rpm * ratio:,.0f} rpm when the crank turns at {rpm:,.0f} rpm. The rim of its {across:g} mm impeller then moves at {rim:.1f} m/s. "
             f"With {vanes:.0f} straight vanes it could raise {ideal:.0f} kPa without losses, and between {low * ideal:.0f} and {high * ideal:.0f} kPa at a hydraulic efficiency of {low:.0%} to {high:.0%} (assumed). "
-            f"The circuit is assumed to need {get('heat', 'circuit_loss')} kPa to pass {flow:.0f} l/min. The coolant enters through the {pipe:g} mm inlet at {flow / 60000 / (math.pi / 4 * (pipe / 1000) ** 2):.1f} m/s. "
-            f"The impeller gives the coolant {power:.0f} W, which takes {power / (rpm * ratio * math.pi / 30):.2f} N m, before friction. The circuit's loss has to be calculated or measured with the real radiators and hoses.", ""]
+            f"The circuit is calculated to need {lost[1]:.0f} ({lost[0]:.0f} to {lost[2]:.0f}) kPa to pass {flow:.0f} l/min. The coolant enters through the {pipe:g} mm inlet at {flow / 60000 / (math.pi / 4 * (pipe / 1000) ** 2):.1f} m/s. "
+            f"The impeller gives the coolant {power:.0f} W, which takes {power / (rpm * ratio * math.pi / 30):.2f} N m, before friction.", "",
+            f"The pressure is lost in these places at {flow:.0f} l/min. The hoses from the pump to the barrels are drawn. The other hoses, the radiators and the thermostat are not chosen, so their figures are assumed. The range takes the calculated losses 20% lower to 30% higher (assumed).", "",
+            *table(["Place", "kPa"], [[k, f"{v:.0f}"] for k, v in parts.items()] + [["**Whole circuit**", f"{sum(parts.values()):.0f}"]]),
+            f"The front cylinder gets {share:.0%} of the flow and the rear cylinder {1 - share:.0%}.", ""]
 
 
 def heat():
@@ -336,13 +391,13 @@ def demand(pressure, viscosity, half, rpm, hot=True):
     spin = rho * w ** 2 / 2 / 1000 * 1e-6       # kPa for each mm2 of radius squared
     journal = d / 2
     d, width = get("oil", "crankpin"), get("oil", "rod_width")
-    out, rise = get("oil", "stroke") / 2, get("oil", "feed_rise")
-    outlet = (out + rise) ** 2 + (d / 2) ** 2 - rise ** 2      # square of the distance from the crank's axis to where the cross drilling leaves the pin
+    out, rise = get("oil", "stroke") / 2, d / 2 * math.cos(math.radians(get("oil", "pin_lead")))
+    outlet = (out + rise) ** 2 + (d / 2) ** 2 - rise ** 2      # square of the distance from the crank's axis to where the oil hole leaves the pin
     at_pin = pressure + spin * (outlet - journal ** 2)
     c = clearance("rod", hot)
     rods = 2 * (bearing_flow(d, [width / 2] * 2, c, at_pin, viscosity, e, True) + pumped(d, width, c, rpm / 60))
     return dict(mains=mains, rods=rods, heads=2 * head_flow(pressure, viscosity, rpm, hot)[0],
-                pistons=2 * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
+                pistons=get("oil", "piston_jets") * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
 
 
 def pipe_loss(name, length, flow, viscosity, entry=1.5):
@@ -425,40 +480,50 @@ def pressure_side(speeds, deliver):
     spare = use[end][3]
     most = deliver[end] / efficiency
     lines += [f"**Relief valve.** At the rev limit it has to spill {spare:.1f} l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, {most:.0f} l/min, which needs a port of at least "
-              f"{hole(most, relief * get('oil', 'relief_rise')):.1f} mm. An M12 cartridge has room for that.", ""]
+              f"{hole(most, relief * get('oil', 'relief_rise')):.1f} mm. The drawn cartridge, M{get('oil', 'relief_thread'):g} with a nose {get('oil', 'relief_nose'):g} mm across, has room for that. "
+              f"The oil goes back to the pump's inlet through a passage of {get('oil', 'relief_bore'):g} mm bore, which loses {pipe_loss('relief_bore', get('oil', 'relief_run'), spare, hot):.0f} kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose {pipe_loss('relief_bore', get('oil', 'relief_run'), most, freezing):.0f} kPa, "
+              "and the pressure at the pump would rise by as much.", ""]
     share, scav = get("oil", "spill_share"), get("oil", "scavenge")
-    tip, root, plate = get("oil", "rotor")
-    per_mm = math.pi / 4 * (tip ** 2 - root ** 2) / 1000
+    tip, root, plate, end_plate = get("oil", "rotor")
+    plates = 3 * plate + end_plate
+    per_mm = get("oil", "rotor_sweep")
 
     def entering(i):
         """Oil that each rotor set has to move at speed number i, l/min."""
-        parts, _, _, spill = use[i]
+        parts = use[i][0]
         mains, heads = parts["mains"] / 2, parts["heads"] / 2
         side = mains * share + heads
-        return {"Feed": deliver[i], "Crank chamber": 2 * mains * (1 - share) + parts["rods"] + parts["pistons"], "Alternator chest": side, "Clutch chest": side + spill}
+        return {"Feed": deliver[i], "Crank chamber": 2 * mains * (1 - share) + parts["rods"] + parts["pistons"], "Alternator chest": side, "Clutch chest": side}
 
     origin = {"Feed": "from the tank", "Crank chamber": "half of the main bearings' oil, the rod bearings, the piston jets", "Alternator chest": "a quarter of the main bearings' oil, the rear head",
-              "Clutch chest": "a quarter of the main bearings' oil, the front head, the relief valve's spill with hot oil"}
+              "Clutch chest": "a quarter of the main bearings' oil, the front head"}
     sets = []
     for name in origin:
         sweeps = [(1000 * entering(i)[name] * (1 if name == "Feed" else scav) / (n * get("oil", "pump_ratio")) / efficiency, n, entering(i)[name]) for i, n in enumerate(speeds)]
         sets.append((name, *max(sweeps)))
     lines += [f"**The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep {scav} times its oil, because it also draws air.", ""]
-    lines += table(["Set", "Where the oil comes from", "Speed that sets the size, rpm", "Oil at that speed, l/min", "Sweep, cm³ a turn", "Rotor width, mm"], [[n, origin[n], f"{rpm:,.0f}", f"{q:.1f}", f"{v:.2f}", f"{v / per_mm:.1f}"] for n, v, rpm, q in sets])
-    clutch = sets[-1][1]
+    lines += table(["Set", "Where the oil comes from", "Speed that sets the size, rpm", "Oil at that speed, l/min", "Sweep needed, cm³ a turn", "Rotor width needed, mm", "Width drawn, mm", "Sweep drawn, cm³ a turn"], [[n, origin[n], f"{rpm:,.0f}", f"{q:.1f}", f"{v:.2f}", f"{v / per_mm:.1f}", f"{get('oil', 'drawn_rotors')[n]:.1f}", f"{get('oil', 'drawn_rotors')[n] * per_mm:.2f}"] for n, v, rpm, q in sets])
+    # With cold oil the ways to the scavenge sets decide how much they can draw
+    rows, frozen = [], solved[1][0]
+    side = frozen["mains"] / 2 * share + frozen["heads"] / 2
+    arrives = {"Crank chamber": frozen["mains"] * (1 - share) + frozen["rods"] + frozen["pistons"], "Alternator chest": side, "Clutch chest": side}
+    for name, way in get("oil", "scavenge_ways").items():
+        each = sum(128 * freezing * length / 1000 / math.pi / (bore / 1000) ** 4 for bore, length in way) / 60000 / 1000      # kPa for each l/min
+        full = get("oil", "drawn_rotors")[name] * per_mm * idle * get("oil", "pump_ratio") / 1000
+        rows.append([name, f"{arrives[name]:.2f}", f"{each * arrives[name]:.0f}", f"{full:.1f}", f"{each * full:.0f}", f"{get('oil', 'suction_limit') / each:.1f}"])
+    lines += [f"**Filling the scavenge sets with oil near 0 °C.** At {idle:,.0f} rpm and {freezing * 1000:,.0f} mPa s. The oil that arrives needs little pressure. A set that had to fill with nothing but oil, for example just after a start with oil standing in the chest, needs more. The last column is the oil that {get('oil', 'suction_limit')} kPa would push into the set (assumed limit).", ""]
+    lines += table(["Set", "Oil that arrives, l/min", "Pressure needed for it, kPa", "Oil to fill the set, l/min", "Pressure needed for that, kPa", "Oil at the limit, l/min"], rows)
     cold_spill = []
     for i, n in enumerate(speeds):
         spill = settle(freezing, i, True)[3]
         cold_spill.append((1000 * scav * spill / (n * get("oil", "pump_ratio")), n, spill))
     worst, rpm, spill_cold = max(cold_spill)
-    others = sum(v for _, v, *_ in sets[:-1])
-    inside = max(1000 * scav * (entering(i)["Alternator chest"]) / (n * get("oil", "pump_ratio")) / efficiency for i, n in enumerate(speeds))          # the clutch chest without the relief valve's spill takes what the alternator chest does
-    need = lambda last: (others + last) / per_mm + 5 * plate
-    body = get("oil", "pump_body")
-    lines += [f"**The relief valve should spill into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills {spill_cold:.1f} l/min at {rpm:,.0f} rpm, because thick oil hardly leaks back through the pump and the bearings take little. The clutch chest's set would then have to sweep {worst:.2f} cm³ a turn in place of {clutch:.2f}, or the chest would fill. "
-              f"If the spill went back to the inlet, as is usual (recalled), that set would need only {inside:.2f}.", "",
-              f"**Length of the pump.** The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots, with five plates of {plate} mm. The four sets need {need(inside):.0f} mm if the relief valve spills into the inlet, and {need(max(worst, clutch)):.0f} mm if it spills into the chest as drawn. "
-              f"The drawn pump body is {body:g} mm long without its snout, which is too narrow for these rotors, so it is {need(inside) - body:.0f} or {need(max(worst, clutch)) - body:.0f} mm too short.", ""]
+    widths = sum(v for _, v, *_ in sets) / per_mm
+    body, snout, across = get("oil", "pump_body"), get("oil", "pump_snout"), get("oil", "pump_body_d")
+    outer_rotor, off = get("oil", "outer_rotor"), (tip - root) / 4
+    lines += [f"**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills {spill_cold:.1f} l/min at {rpm:,.0f} rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep {worst:.2f} cm³ a turn in place of {sets[-1][1]:.2f}, or the chest would fill.", "",
+              f"**Length of the pump.** The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots. The four sets are {widths:.1f} mm wide in all, and three plates of {plate} mm and the body's inner end of {end_plate} mm bring that to {widths + plates:.1f} mm. The drawn body is {body:g} mm long{'' if body >= widths + plates - 0.05 else ', which is too short'}, and its snout, {snout:g} mm thick, is the fifth plate. "
+              f"The outer rotors turn {off:.2f} mm off the shaft's axis. The body stands off it by as much, so a {outer_rotor:g} mm outer rotor leaves {(across - outer_rotor) / 2:g} mm of wall. The drawn rotors sweep {per_mm:.3f} cm³ a turn for each mm of width (calculated from their shapes).", ""]
     return lines
 
 
@@ -471,7 +536,7 @@ def oil(cruise, full):
     heat_flow = [carry(cruise), carry(full)]
     use = [demand(p, visc[1], True, n) for n, p in zip(speeds, pressures)]
     total = [sum(u.values()) for u in use]
-    names = {"mains": "Two main bearings, groove in the upper half", "rods": "Two rod bearings", "heads": "Two cylinder heads, each through its jet", "pistons": "Two piston jets (not drawn)"}
+    names = {"mains": "Two main bearings, groove in the upper half", "rods": "Two rod bearings", "heads": "Two cylinder heads, each through its jet", "pistons": "Four piston jets, two for each piston"}
     lines = ["## Oil flow", "", "What the bearings and jets would take from the pump, with the oil hot. Litres a minute.", ""]
     heads = ["Idle", "Middle", "70 mph", "Rev limit"]
     rows = [[label] + [f"{u[k]:.1f}" for u in use] for k, label in names.items()]
@@ -499,7 +564,7 @@ def oil(cruise, full):
     lines += table(["Item", *heads], [["Feed pump delivery, l/min"] + [f"{d:.1f}" for d in deliver], ["Taken by the bearings and jets"] + [f"{t:.1f}" for t in total],
                                       ["Left to go over the relief valve or through a cooler"] + [f"{abs(d - t):.1f}" for d, t in zip(deliver, total)]])
     scav = get("oil", "scavenge")
-    lines += [f"Feed displacement **{size:.1f} cm³ a turn** of the pump, and scavenge displacement about {scav * size:.1f} cm³. The pump is drawn as a plain block, so neither is drawn.", ""]
+    lines += [f"Feed displacement **{size:.1f} cm³ a turn** of the pump, and scavenge displacement about {scav * size:.1f} cm³. The four rotor sets below share this out. Their widths fit the drawn pump body.", ""]
     lines += ["Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:", ""]
     rows, cold = [], get("oil", "cold_viscosity")
     for name, bore, length, side in get("oil", "passages"):
@@ -516,6 +581,10 @@ def oil(cruise, full):
         freezing = 32 * cold * length / 1000 * q_cold / (area * 1e-6) / (bore / 1000) ** 2 / 1000
         suction = "suction" in name
         rows.append([name, f"{bore:g}" if width == height else f"{width:g} x {height:g}", f"{q:.0f}", f"{v:.1f}", f"{hot:.0f}" if suction else "", f"{freezing:.0f}" if suction else ""])
+    # the scavenge rotors draw through the well's strainer before the drilling. Its holes are short, so only the speed in them counts
+    q, mixed = deliver[end] * scav, rho / scav
+    v = q / 60000 / (get("oil", "well_strainer") * 1e-6)
+    rows.append(["Strainer in the well (suction)", f"{get('oil', 'well_strainer'):g} mm² of holes", f"{q:.0f}", f"{v:.1f}", f"{mixed * (v / get('oil', 'jet_flow')) ** 2 / 2 / 1000:.0f}", ""])
     lines += table(["Passage", "Bore or slot, mm", "Flow with any air, l/min", "Speed, m/s", "Loss hot, kPa", "Loss at idle speed with the oil near 0 °C, kPa"], rows)
     lines += ["Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.", ""]
     lines += pressure_side(speeds, deliver)

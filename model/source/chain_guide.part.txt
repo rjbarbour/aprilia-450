@@ -7,14 +7,18 @@ part "Cam chain guide" {
   // This file is written by model/generators/chainpath.py. Change the choices there, not the numbers here
   // why: the fixed guide for the tight run, as the original's guide plate. The original's is 177 mm long for the 450 (documented); this one stops at the bottom of the barrel, so that nothing has to be fitted inside the crankcase
   // why: its face bows the chain in a little, which takes up part of the spare length and makes the guide thick enough for its screws
-  // rough: the grade of plastic is a common choice for chain guides, not from Aprilia. Wear and the load on it are not calculated
+  // why: the guide stands free above its second screw. A foot at its free end stops 0.5 mm short of the tunnel's wall in the head, so that the chain cannot bend it further than that. The foot's length differs between the cylinders, because the tunnel leans the other way. It is narrower than the guide, to miss the tunnel's rounded corners
+  // rough: the grade of plastic is a common choice for chain guides, not from Aprilia. Its wear is not calculated
   param width: length = 11 in 9..12 "Width"
+  param foot: length = 3.86 in 1..6 "Foot at the free end (set by the assembly)"
   sketch plan on xy {
     blank = rect(98.5, 27.6, center: [105.75, -13.80])
     face = circle(r: 327.20, center: [92.00, -342.000])
     outline = round(blank & face, 1.5)
   }
   body = extrude(plan, width, both: true)
+  sketch foot_plan on xy { foot_shape = rect(9.0, foot + 4, center: [147.00, -25.60 - foot / 2], corner: 1) }
+  foot_pad = extrude(foot_plan, 8, both: true)
   // Two lips keep the chain on the guide
   sketch lip_plan on xy {
     lip_blank = rect(98.5, 20, center: [105.75, -17.60])

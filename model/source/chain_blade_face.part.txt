@@ -1,0 +1,38 @@
+partdown 2
+part "Cam chain tensioner blade, nylon face" {
+  material "PA66 nylon, molybdenum filled" (density: 0.00115 g/mm3)
+  color "#8a5a2b"
+  made by mold as "Injection moulding"
+  or made by machine
+  // This file is written by model/generators/chainpath.py. Change the choices there, not the numbers here
+  // why: the chain slides on nylon, 3 mm deep over the steel plate, and two cheeks beside the plate keep the blade at its width in the tunnel. The chain presses the face onto the plate, so the nylon is squeezed and hardly bent
+  // why: the pivot's screw holds one end. The pin near the tensioner stands in a slot, because nylon grows about seven times as much as steel when it warms up (recalled)
+  // rough: the grade of plastic is a common choice, not from Aprilia. Its wear is not calculated
+  // why: the end curves away at the radius of the lay shaft's sprocket. A worn chain leans over the end, and would otherwise turn sharply on the edge
+  param width: length = 11 in 9..12 "Width"
+  sketch plan on xy {
+    span = polygon([[62.50, 0], [155.50, 0], [155.50, 60], [62.50, 60]])
+    end_bounds = polygon([[62.50, 0], [150.783, 0], [135.555, 60], [62.50, 60]]) + circle(r: 17.20, center: [142.280, 33.501])
+    band = (circle(r: 197.20, center: [98.00, 207.970]) - circle(r: 191.20, center: [98.00, 207.970])) & span & end_bounds
+    outline = band + circle(r: 6.2, center: [62.50, 21.315])
+  }
+  body = extrude(plan, width, both: true)
+  sketch lip_plan on xy {
+    lip_span = polygon([[70.50, -5], [154.50, -5], [154.50, 60], [70.50, 60]])
+    lip_bounds = polygon([[62.50, 0], [150.783, 0], [135.555, 60], [62.50, 60]]) + circle(r: 19.20, center: [142.280, 33.501])
+    lip = (circle(r: 199.20, center: [98.00, 207.970]) - circle(r: 192.20, center: [98.00, 207.970])) & lip_span & lip_bounds
+  }
+  lip_near = extrude(lip_plan, 1.7, from: 3.8)
+  lip_far = extrude(lip_plan, 1.7, from: 3.8, down: true)
+  // The slot that the steel plate stands in, open at the back and at the tensioner's end
+  sketch slot_plan on xy {
+    slot_span = polygon([[62.50, 0], [160.50, 0], [160.50, 60], [62.50, 60]])
+    slot_bounds = polygon([[62.50, 0], [150.783, 0], [135.555, 60], [62.50, 60]]) + circle(r: 15.90, center: [142.280, 33.501])
+    slot_shape = (circle(r: 194.20, center: [98.00, 207.970]) & slot_span & slot_bounds) + circle(r: 6.2, center: [62.50, 21.315])
+  }
+  plate_slot = cut(slot_plan, depth: 6.10, both: true)
+  pivot_bore = cut(along: [[62.50, 21.315, -10], [62.50, 21.315, 10]], d: 8.1)
+  sketch pin_plan on xy { pin_slot = slot(from: [125.407, 19.248], to: [126.593, 19.424], width: 3.20) }
+  pin_way = cut(pin_plan, depth: 20, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

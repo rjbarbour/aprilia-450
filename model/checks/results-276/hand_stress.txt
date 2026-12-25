@@ -1,0 +1,8 @@
+Every figure is calculated by hand. The loads and strengths are at the head of model/checks/hand_stress.py with their evidence status.
+
+Barrel. The top of the 6.5 mm bore wall stands free in the open coolant jacket. Hoop stress there 28 MPa on the average cycle, factor 2.62; the wall moves out by 16 micrometres on the radius
+
+Gear teeth, against 430 MPa in repeated bending and 1,500 MPa in contact for case-hardened steel (both recalled)
+  Timing gears: 850 N at the tooth; bending 143 MPa; contact 851 MPa
+
+Cam chains: 724 N in each, with half of the lay shaft's torque on each chain; 4.8 times below the breaking load

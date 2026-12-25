@@ -17,15 +17,15 @@ The torque between the alternator rotor and the crank, with the twisting vibrati
 
 | Engine | Limiter, rpm | Peak torque at 2% damping, N m at rpm | Range over the damping and shaft stiffness, N m | What friction can hold, N m | Middle factor | Range of factor |
 |---|---|---|---|---|---|---|
-| Original | 11,500 | 386 at 11,300 | 228 to 685 | 215 to 315 | 0.69 | 0.31 to 1.38 |
-| Modified, no weight | 10,000 | 288 at 8,700 | 215 to 640 | 215 to 315 | 0.92 | 0.34 to 1.47 |
-| Modified, 250 g weight | 10,000 | 338 at 8,150 | 254 to 733 | 215 to 315 | 0.79 | 0.29 to 1.24 |
+| Original | 11,500 | 393 at 11,450 | 231 to 685 | 215 to 315 | 0.67 | 0.31 to 1.36 |
+| Modified, no weight | 10,000 | 292 at 8,800 | 217 to 639 | 215 to 315 | 0.91 | 0.34 to 1.45 |
+| Modified, 250 g weight | 10,000 | 342 at 8,250 | 257 to 761 | 215 to 315 | 0.78 | 0.28 to 1.23 |
 
 Target factor 1.5 (assumed). The damping runs from 1% to 4% of critical and the shaft from 0.7 to 1.3 times the stiffness of the shaft as drawn, both assumed.
 
-Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +15% to +18%. Against the original, the modified engine carries -34% to -6% without the weight and -23% to +11% with it.
+Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +17% to +19%. Against the original, the modified engine carries -34% to -6% without the weight and -23% to +11% with it.
 
-The shape of the starter clutch ring is assumed. Without the ring, the middle factors in the table would be 1.03, 1.10, 0.88, from top to bottom.
+The shape of the starter clutch ring is assumed. Without the ring, the middle factors in the table would be 1.01, 1.08, 0.87, from top to bottom.
 
 The levels are probably too high. They put the original's own joint short of its target, although the fault Aprilia records there is a nut that was not tight enough (documented, technical note 007-2006). Measuring the taper and the rotor would settle the level.
 
@@ -37,17 +37,17 @@ Aprilia fitted a roller bearing beside the sprocket and a ball bearing at the cl
 
 | Bearing | Engine and sprockets | Kind | Chain pull, kN | Load, kN | Load with the shock factor of 1.5, kN | Static rating, kN | Factor with shock | Target | Factor without shock | Rating life over the ride, h |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Output shaft, sprocket side | Original, 15/48 | roller, as fitted | 5.5 | 8.4 | 12.6 | 27 | 2.14 | 1.5 | 3.20 | 6,443 |
-| Output shaft, sprocket side | Modified original, 15/44 | roller, as fitted | 6.0 | 9.2 | 13.8 | 27 | 1.96 | 1.5 | 2.94 | 6,488 |
-| Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.5 | 7.8 | 0.91 | 1 | 1.37 | 1,929 |
-| Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.2 | 9.3 | 7.8 | 0.84 | 1 | 1.26 | 1,775 |
-| Input shaft, clutch side | Modified original, 15/44 | roller, D-30 | 6.0 | 6.2 | 9.3 | 27 | 2.90 | 1.5 | 4.35 | 38,788 |
+| Output shaft, sprocket side | Original, 15/48 | roller, as fitted | 5.5 | 7.3 | 10.9 | 27 | 2.48 | 1.5 | 3.71 | 10,529 |
+| Output shaft, sprocket side | Modified original, 15/44 | roller, as fitted | 6.0 | 7.9 | 11.9 | 27 | 2.27 | 1.5 | 3.40 | 10,603 |
+| Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.6 | 7.8 | 0.90 | 1 | 1.36 | 1,746 |
+| Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.3 | 9.4 | 7.8 | 0.83 | 1 | 1.24 | 1,618 |
+| Input shaft, clutch side | Modified original, 15/44 | roller, D-30 | 6.0 | 6.3 | 9.4 | 27 | 2.87 | 1.5 | 4.31 | 34,737 |
 
 The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for 1.5 on a ball bearing and 3 on a roller bearing under impact load. Those compare with the factor without shock.
 
-**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at 52.5 mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at 69.4 mm instead, if the spacer touches both the bearing and the sprocket (assumed). The load on 15/44 would then be 7.9 kN, and the factor with shock 2.28.
+**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at 68.6 mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at 69.4 mm instead, if the spacer touches both the bearing and the sprocket (assumed). The load on 15/44 would then be 7.9 kN, and the factor with shock 2.28.
 
-With the sprocket at the far end of its shaft the load beside it is 9.8 kN, and the factor with shock is 1.83.
+With the sprocket at the far end of its shaft the load beside it is 8.5 kN, and the factor with shock is 2.12.
 
 The static rating marks the load that starts to dent the bearing's tracks, not the load that breaks it. A bearing past it runs rougher and wears out sooner.
 

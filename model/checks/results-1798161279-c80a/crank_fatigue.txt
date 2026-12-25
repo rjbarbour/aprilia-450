@@ -1,0 +1,233 @@
+Fatigue of the crank, for the crank of decision D-66: one oil hole at 40 degrees, webs 56 to 46 mm wide, grooves of 1.5 mm radius round the main journals. Calculated, on the model source of pull request 295.
+Printed by tools/strength/crank/crank.py. Strengths assumed; target 1.5 (assumed). Element sizes are those of crank_mesh.py; the volume of each mesh is within 0.01% of the part's.
+The runs were made before the outer edge of the counterweights was chamfered by 0.5 mm, except those round the balance plugs.
+
+Average cycle, every speed, elements of 0.35 mm at the two corners beside the crankpin
+    3s nodes 140160 tets 81357 volume 309901.3
+    9s unbalance of the meshed part and its plugs 19884 g mm away from the pin
+42Nm, 2000 rpm, pressure x1, peak 7.0 MPa: rod 30.6 kN, main 19.0 kN, torque up to 331 N m, left over 776 N; lowest factor 1.70, peak von Mises 550 MPa
+    [21.9, -5.1, 7.6] factor 1.70, up to 571, down to -16, von Mises 498 MPa
+    [-21.8, -2.8, 7.2] factor 1.71, up to 565, down to -22, von Mises 502 MPa
+    [21.9, 0.3, 6.9] factor 1.72, up to 560, down to -26, von Mises 486 MPa
+    [-22.3, 2.8, 6.8] factor 1.93, up to 499, down to -25, von Mises 427 MPa
+    [-22.3, -8.2, 8.6] factor 1.97, up to 492, down to -13, von Mises 387 MPa
+upper, 2000 rpm, pressure x1, peak 6.5 MPa: rod 28.4 kN, main 17.6 kN, torque up to 308 N m, left over 720 N; lowest factor 1.83, peak von Mises 510 MPa
+    [21.9, -5.1, 7.6] factor 1.83, up to 531, down to -15, von Mises 463 MPa
+    [-21.8, -2.8, 7.2] factor 1.84, up to 525, down to -20, von Mises 466 MPa
+    [21.9, 0.3, 6.9] factor 1.85, up to 521, down to -24, von Mises 452 MPa
+    [-22.3, 2.8, 6.8] factor 2.08, up to 464, down to -23, von Mises 397 MPa
+    [-22.3, -8.2, 8.6] factor 2.12, up to 457, down to -12, von Mises 359 MPa
+42Nm, 3000 rpm, pressure x1, peak 6.9 MPa: rod 29.2 kN, main 18.5 kN, torque up to 328 N m, left over 733 N; lowest factor 1.73, peak von Mises 534 MPa
+    [21.9, -5.1, 7.6] factor 1.73, up to 558, down to -18, von Mises 486 MPa
+    [-21.8, -2.8, 7.2] factor 1.75, up to 551, down to -25, von Mises 489 MPa
+    [21.9, 0.3, 6.9] factor 1.77, up to 545, down to -28, von Mises 473 MPa
+    [-22.3, 2.8, 6.8] factor 1.97, up to 489, down to -26, von Mises 419 MPa
+    [-22.3, -8.2, 8.6] factor 2.01, up to 481, down to -14, von Mises 378 MPa
+upper, 3000 rpm, pressure x1, peak 7.0 MPa: rod 29.6 kN, main 18.7 kN, torque up to 333 N m, left over 744 N; lowest factor 1.71, peak von Mises 541 MPa
+    [21.9, -5.1, 7.6] factor 1.71, up to 566, down to -18, von Mises 493 MPa
+    [-21.8, -2.8, 7.2] factor 1.73, up to 558, down to -26, von Mises 496 MPa
+    [21.9, 0.3, 6.9] factor 1.75, up to 552, down to -28, von Mises 479 MPa
+    [-22.3, 2.8, 6.8] factor 1.94, up to 496, down to -26, von Mises 424 MPa
+    [-22.3, -8.2, 8.6] factor 1.99, up to 488, down to -14, von Mises 383 MPa
+42Nm, 4000 rpm, pressure x1, peak 6.9 MPa: rod 27.8 kN, main 18.2 kN, torque up to 329 N m, left over 694 N; lowest factor 1.75, peak von Mises 525 MPa
+    [21.9, -5.1, 7.6] factor 1.75, up to 553, down to -22, von Mises 481 MPa
+    [-21.8, -2.8, 7.2] factor 1.77, up to 544, down to -30, von Mises 483 MPa
+    [21.9, 0.3, 6.9] factor 1.79, up to 538, down to -29, von Mises 467 MPa
+    [-22.3, 2.8, 6.8] factor 1.98, up to 487, down to -26, von Mises 417 MPa
+    [-22.3, -8.2, 8.6] factor 2.03, up to 477, down to -16, von Mises 375 MPa
+upper, 4000 rpm, pressure x1, peak 7.1 MPa: rod 28.8 kN, main 18.8 kN, torque up to 339 N m, left over 718 N; lowest factor 1.69, peak von Mises 542 MPa
+    [21.9, -5.1, 7.6] factor 1.69, up to 570, down to -23, von Mises 497 MPa
+    [-21.8, -2.8, 7.2] factor 1.71, up to 561, down to -31, von Mises 499 MPa
+    [21.9, 0.3, 6.9] factor 1.73, up to 555, down to -30, von Mises 482 MPa
+    [-22.3, 2.8, 6.8] factor 1.92, up to 502, down to -28, von Mises 430 MPa
+    [-22.3, -8.2, 8.6] factor 1.96, up to 492, down to -17, von Mises 387 MPa
+42Nm, 5000 rpm, pressure x1, peak 6.9 MPa: rod 26.4 kN, main 18.1 kN, torque up to 332 N m, left over 649 N; lowest factor 1.75, peak von Mises 518 MPa
+    [21.9, -5.1, 7.6] factor 1.75, up to 550, down to -28, von Mises 479 MPa
+    [-21.8, -2.8, 7.2] factor 1.77, up to 540, down to -37, von Mises 480 MPa
+    [21.9, 0.3, 6.9] factor 1.80, up to 534, down to -33, von Mises 464 MPa
+    [-22.3, 2.8, 6.8] factor 1.97, up to 489, down to -28, von Mises 419 MPa
+    [-22.3, -8.2, 8.6] factor 2.03, up to 477, down to -20, von Mises 375 MPa
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 710 N; lowest factor 1.62, peak von Mises 560 MPa
+    [21.9, -5.1, 7.6] factor 1.62, up to 594, down to -30, von Mises 517 MPa
+    [-21.8, -2.8, 7.2] factor 1.64, up to 584, down to -39, von Mises 518 MPa
+    [21.9, 0.3, 6.9] factor 1.67, up to 577, down to -35, von Mises 500 MPa
+    [-22.3, 2.8, 6.8] factor 1.83, up to 527, down to -31, von Mises 451 MPa
+    [-22.3, -8.2, 8.6] factor 1.88, up to 514, down to -21, von Mises 404 MPa
+42Nm, 6000 rpm, pressure x1, peak 7.0 MPa: rod 24.8 kN, main 18.0 kN, torque up to 335 N m, left over 598 N; lowest factor 1.75, peak von Mises 511 MPa
+    [21.9, -5.1, 7.6] factor 1.75, up to 548, down to -34, von Mises 477 MPa
+    [-21.8, -2.8, 7.2] factor 1.78, up to 538, down to -44, von Mises 477 MPa
+    [21.9, 0.3, 6.9] factor 1.80, up to 532, down to -39, von Mises 461 MPa
+    [-22.3, 2.8, 6.8] factor 1.95, up to 493, down to -31, von Mises 422 MPa
+    [-22.3, -8.2, 8.6] factor 2.02, up to 477, down to -24, von Mises 375 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.3 kN, main 20.1 kN, torque up to 374 N m, left over 688 N; lowest factor 1.57, peak von Mises 574 MPa
+    [21.9, -5.1, 7.6] factor 1.57, up to 614, down to -37, von Mises 535 MPa
+    [-21.8, -2.8, 7.2] factor 1.59, up to 602, down to -48, von Mises 534 MPa
+    [21.9, 0.3, 6.9] factor 1.61, up to 595, down to -43, von Mises 516 MPa
+    [-22.3, 2.8, 6.8] factor 1.75, up to 549, down to -34, von Mises 471 MPa
+    [-22.3, -8.2, 8.6] factor 1.81, up to 534, down to -26, von Mises 419 MPa
+42Nm, 7000 rpm, pressure x1, peak 7.1 MPa: rod 22.9 kN, main 17.8 kN, torque up to 340 N m, left over 538 N; lowest factor 1.75, peak von Mises 504 MPa
+    [21.9, -5.1, 7.6] factor 1.75, up to 547, down to -42, von Mises 476 MPa
+    [-22.0, -2.3, 7.0] factor 1.77, up to 539, down to -46, von Mises 476 MPa
+    [21.9, 0.3, 6.9] factor 1.80, up to 530, down to -47, von Mises 459 MPa
+    [-22.3, 2.8, 6.8] factor 1.93, up to 498, down to -35, von Mises 427 MPa
+    [-22.3, -8.2, 8.6] factor 2.01, up to 479, down to -29, von Mises 377 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.5 kN, main 20.0 kN, torque up to 380 N m, left over 630 N; lowest factor 1.56, peak von Mises 568 MPa
+    [21.9, -5.1, 7.6] factor 1.56, up to 613, down to -45, von Mises 534 MPa
+    [-22.0, -2.3, 7.0] factor 1.58, up to 603, down to -50, von Mises 533 MPa
+    [21.9, 0.3, 6.9] factor 1.61, up to 594, down to -51, von Mises 515 MPa
+    [-22.3, 2.8, 6.8] factor 1.73, up to 555, down to -37, von Mises 476 MPa
+    [-22.3, -8.2, 8.6] factor 1.80, up to 536, down to -31, von Mises 421 MPa
+42Nm, 8000 rpm, pressure x1, peak 7.3 MPa: rod 20.8 kN, main 17.7 kN, torque up to 346 N m, left over 470 N; lowest factor 1.75, peak von Mises 497 MPa
+    [21.9, -5.1, 7.6] factor 1.75, up to 546, down to -51, von Mises 475 MPa
+    [-22.0, -2.3, 7.0] factor 1.77, up to 539, down to -53, von Mises 476 MPa
+    [21.9, 0.3, 6.9] factor 1.80, up to 528, down to -56, von Mises 457 MPa
+    [-22.3, 2.8, 6.8] factor 1.90, up to 504, down to -40, von Mises 433 MPa
+    [-22.3, -8.2, 8.6] factor 2.00, up to 482, down to -34, von Mises 379 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.7 kN, main 19.5 kN, torque up to 378 N m, left over 545 N; lowest factor 1.59, peak von Mises 549 MPa
+    [21.9, -5.1, 7.6] factor 1.59, up to 600, down to -53, von Mises 523 MPa
+    [-22.0, -2.3, 7.0] factor 1.61, up to 592, down to -57, von Mises 523 MPa
+    [21.9, 0.3, 6.9] factor 1.64, up to 580, down to -59, von Mises 503 MPa
+    [-22.3, 2.8, 6.8] factor 1.74, up to 551, down to -42, von Mises 473 MPa
+    [-22.3, -8.2, 8.6] factor 1.82, up to 528, down to -36, von Mises 415 MPa
+42Nm, 9000 rpm, pressure x1, peak 7.3 MPa: rod 17.6 kN, main 17.1 kN, torque up to 343 N m, left over 380 N; lowest factor 1.79, peak von Mises 474 MPa
+    [21.9, -5.1, 7.6] factor 1.79, up to 530, down to -60, von Mises 461 MPa
+    [-22.0, -2.3, 7.0] factor 1.80, up to 525, down to -62, von Mises 464 MPa
+    [21.9, 0.3, 6.9] factor 1.85, up to 511, down to -65, von Mises 443 MPa
+    [-22.3, 2.8, 6.8] factor 1.92, up to 499, down to -45, von Mises 428 MPa
+    [-22.3, -8.2, 8.6] factor 2.03, up to 473, down to -40, von Mises 371 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 443 N; lowest factor 1.65, peak von Mises 520 MPa
+    [21.9, -5.1, 7.6] factor 1.65, up to 577, down to -62, von Mises 502 MPa
+    [-22.0, -2.3, 7.0] factor 1.66, up to 571, down to -64, von Mises 504 MPa
+    [21.9, 0.3, 6.9] factor 1.70, up to 556, down to -67, von Mises 482 MPa
+    [-22.3, 2.8, 6.8] factor 1.78, up to 540, down to -46, von Mises 463 MPa
+    [-22.3, -8.2, 8.6] factor 1.88, up to 513, down to -42, von Mises 403 MPa
+
+Average cycle, 0.18 mm at the two corners
+    3s nodes 161446 tets 96490 volume 309901.9
+   10s unbalance of the meshed part and its plugs 19884 g mm away from the pin
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.5 kN, main 20.0 kN, torque up to 380 N m, left over 687 N; lowest factor 1.57, peak von Mises 578 MPa
+    [21.8, -6.2, 8.1] factor 1.57, up to 609, down to -46, von Mises 529 MPa
+    [-21.9, -2.2, 7.0] factor 1.59, up to 598, down to -53, von Mises 534 MPa
+    [22.2, -0.7, 6.7] factor 1.61, up to 596, down to -38, von Mises 525 MPa
+    [-21.6, -7.3, 8.6] factor 1.73, up to 550, down to -51, von Mises 474 MPa
+    [-22.3, 3.1, 6.9] factor 1.89, up to 506, down to -41, von Mises 436 MPa
+42Nm, 2000 rpm, pressure x1, peak 7.0 MPa: rod 30.6 kN, main 19.0 kN, torque up to 331 N m, left over 813 N; lowest factor 1.70, peak von Mises 560 MPa
+    [21.8, -6.2, 8.1] factor 1.70, up to 569, down to -14, von Mises 495 MPa
+    [-21.8, -2.9, 7.2] factor 1.72, up to 561, down to -21, von Mises 504 MPa
+    [21.9, -0.7, 6.9] factor 1.73, up to 557, down to -24, von Mises 488 MPa
+    [-21.5, 2.1, 7.2] factor 1.88, up to 513, down to -29, von Mises 438 MPa
+    [-22.3, -8.3, 8.6] factor 2.03, up to 477, down to -12, von Mises 395 MPa
+
+Strongest cycles, 1.2 times the pressure, 0.35 mm
+    3s nodes 140160 tets 81357 volume 309901.3
+   10s unbalance of the meshed part and its plugs 19884 g mm away from the pin
+upper, 6000 rpm, pressure x1.2, peak 9.4 MPa: rod 35.4 kN, main 24.4 kN, torque up to 449 N m, left over 869 N; lowest factor 1.29, peak von Mises 700 MPa
+    [21.9, -5.1, 7.6] factor 1.29, up to 744, down to -44, von Mises 648 MPa
+    [-21.8, -2.8, 7.2] factor 1.31, up to 731, down to -56, von Mises 649 MPa
+    [21.9, 0.3, 6.9] factor 1.33, up to 722, down to -50, von Mises 626 MPa
+    [-22.3, 2.8, 6.8] factor 1.45, up to 662, down to -43, von Mises 567 MPa
+    [-22.3, -8.2, 8.6] factor 1.49, up to 646, down to -32, von Mises 507 MPa
+upper, 7000 rpm, pressure x1.2, peak 9.5 MPa: rod 33.7 kN, main 24.4 kN, torque up to 456 N m, left over 813 N; lowest factor 1.29, peak von Mises 696 MPa
+    [21.9, -5.1, 7.6] factor 1.29, up to 746, down to -51, von Mises 650 MPa
+    [-21.8, -2.8, 7.2] factor 1.30, up to 731, down to -66, von Mises 649 MPa
+    [21.9, 0.3, 6.9] factor 1.32, up to 723, down to -58, von Mises 627 MPa
+    [-22.3, 2.8, 6.8] factor 1.43, up to 670, down to -46, von Mises 574 MPa
+    [-22.3, -8.2, 8.6] factor 1.48, up to 650, down to -36, von Mises 511 MPa
+
+Grooves round the main journals, 0.35 mm there and 0.7 mm at the corners
+    5s nodes 253930 tets 164550 volume 309902.0
+   15s unbalance of the meshed part and its plugs 19883 g mm away from the pin
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.3 kN, main 20.1 kN, torque up to 374 N m, left over 705 N; lowest factor 1.54, peak von Mises 715 MPa
+    [22.1, 1.0, 6.8] factor 1.54, up to 623, down to -36, von Mises 499 MPa
+    [-22.0, -1.1, 6.9] factor 1.57, up to 609, down to -46, von Mises 525 MPa
+    [21.9, -5.5, 7.8] factor 1.60, up to 602, down to -36, von Mises 521 MPa
+    [-21.9, -6.1, 7.9] factor 1.66, up to 578, down to -36, von Mises 498 MPa
+    [33.4, 6.9, 18.2] factor 1.70, up to 91, down to -829, von Mises 668 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.5 kN, main 20.0 kN, torque up to 380 N m, left over 649 N; lowest factor 1.54, peak von Mises 705 MPa
+    [22.1, 1.0, 6.8] factor 1.54, up to 625, down to -41, von Mises 500 MPa
+    [-22.0, -1.1, 6.9] factor 1.57, up to 609, down to -54, von Mises 525 MPa
+    [21.9, -5.5, 7.8] factor 1.59, up to 602, down to -43, von Mises 521 MPa
+    [-21.9, -6.1, 7.9] factor 1.66, up to 578, down to -43, von Mises 498 MPa
+    [33.4, 6.9, 18.2] factor 1.67, up to 116, down to -818, von Mises 659 MPa
+
+Grooves round the main journals, 0.22 mm there and 0.7 mm at the corners
+    4s nodes 222295 tets 140884 volume 309902.5
+   12s unbalance of the meshed part and its plugs 19883 g mm away from the pin
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.3 kN, main 20.1 kN, torque up to 374 N m, left over 687 N; lowest factor 1.55, peak von Mises 711 MPa
+    [22.1, -3.8, 7.2] factor 1.55, up to 620, down to -35, von Mises 538 MPa
+    [-21.7, -4.4, 7.6] factor 1.56, up to 613, down to -50, von Mises 527 MPa
+    [-21.9, 0.6, 6.9] factor 1.63, up to 585, down to -49, von Mises 481 MPa
+    [-33.3, 0.4, 19.5] factor 1.72, up to 114, down to -797, von Mises 703 MPa
+    [33.4, 3.4, 19.2] factor 1.73, up to 95, down to -808, von Mises 703 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.5 kN, main 20.0 kN, torque up to 380 N m, left over 633 N; lowest factor 1.54, peak von Mises 701 MPa
+    [22.1, -3.8, 7.2] factor 1.54, up to 621, down to -42, von Mises 539 MPa
+    [-21.7, -4.4, 7.6] factor 1.56, up to 610, down to -61, von Mises 524 MPa
+    [-21.9, 0.6, 6.9] factor 1.63, up to 585, down to -57, von Mises 481 MPa
+    [-33.3, 0.4, 19.5] factor 1.70, up to 140, down to -785, von Mises 693 MPa
+    [33.4, 3.4, 19.2] factor 1.70, up to 120, down to -796, von Mises 693 MPa
+
+Round the balance plugs, 1.2 mm there
+    3s nodes 160409 tets 93995 volume 309901.9
+    9s unbalance of the meshed part and its plugs 19884 g mm away from the pin
+   78s press fit 0.020 mm: pressure 79 MPa on average, 39 to 159 round the holes; highest pull 322 MPa at [-28.1, -1.8, -45.2]
+   78s press fit 0.035 mm: pressure 138 MPa on average, 69 to 279 round the holes; highest pull 564 MPa at [-28.1, -1.8, -45.2]
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.3 kN, main 20.1 kN, torque up to 374 N m, left over 740 N; lowest factor 1.57, peak von Mises 579 MPa
+    round the plug holes, press fit 0.000 mm: factor 33.86 at [-33.5, -1.9, -43.7], up to 32, down to 0, von Mises 33 MPa
+    round the plug holes, press fit 0.020 mm: factor 3.63 at [-28.1, -1.8, -45.2], up to 355, down to -154, von Mises 451 MPa
+    round the plug holes, press fit 0.035 mm: factor 2.17 at [-28.1, -1.8, -45.2], up to 596, down to -271, von Mises 766 MPa
+    [-22.2, 0.1, 6.7] factor 1.57, up to 612, down to -42, von Mises 506 MPa
+    [22.0, -5.1, 7.6] factor 1.58, up to 610, down to -34, von Mises 535 MPa
+    [-21.8, -5.0, 7.7] factor 1.62, up to 592, down to -44, von Mises 523 MPa
+    [22.1, 0.2, 6.7] factor 1.62, up to 594, down to -34, von Mises 491 MPa
+    [21.9, -10.1, 10.0] factor 1.87, up to 516, down to -28, von Mises 443 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.5 kN, main 20.0 kN, torque up to 380 N m, left over 681 N; lowest factor 1.56, peak von Mises 572 MPa
+    round the plug holes, press fit 0.000 mm: factor 26.71 at [-33.0, -1.9, -44.1], up to 43, down to 0, von Mises 44 MPa
+    round the plug holes, press fit 0.020 mm: factor 3.52 at [-28.1, -1.8, -45.2], up to 367, down to -154, von Mises 462 MPa
+    round the plug holes, press fit 0.035 mm: factor 2.13 at [-28.1, -1.8, -45.2], up to 608, down to -270, von Mises 776 MPa
+    [-22.2, 0.1, 6.7] factor 1.56, up to 615, down to -47, von Mises 509 MPa
+    [22.0, -5.1, 7.6] factor 1.57, up to 611, down to -41, von Mises 536 MPa
+    [22.1, 0.2, 6.7] factor 1.61, up to 596, down to -39, von Mises 493 MPa
+    [-21.8, -5.0, 7.7] factor 1.62, up to 590, down to -53, von Mises 520 MPa
+    [22.4, -9.9, 9.5] factor 1.86, up to 521, down to -20, von Mises 441 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 454 N; lowest factor 1.58, peak von Mises 579 MPa
+    round the plug holes, press fit 0.000 mm: factor 17.12 at [-29.0, -1.8, -44.8], up to 73, down to 1, von Mises 71 MPa
+    round the plug holes, press fit 0.020 mm: factor 3.28 at [-25.8, -1.8, -45.2], up to 395, down to -151, von Mises 489 MPa
+    round the plug holes, press fit 0.035 mm: factor 2.04 at [-25.8, -1.8, -45.2], up to 636, down to -264, von Mises 805 MPa
+    [21.9, -5.5, 7.8] factor 1.58, up to 602, down to -61, von Mises 499 MPa
+    [-22.4, -0.1, 6.5] factor 1.60, up to 598, down to -47, von Mises 479 MPa
+    [22.2, -0.3, 6.6] factor 1.69, up to 567, down to -43, von Mises 484 MPa
+    [33.3, 4.6, 19.1] factor 1.72, up to 187, down to -719, von Mises 579 MPa
+    [-21.6, -5.8, 8.0] factor 1.72, up to 546, down to -80, von Mises 467 MPa
+
+Round the balance plugs, 0.8 mm there
+    4s nodes 224678 tets 135386 volume 309858.2
+   13s unbalance of the meshed part and its plugs 19870 g mm away from the pin
+  114s press fit 0.020 mm: pressure 79 MPa on average, 39 to 159 round the holes; highest pull 322 MPa at [-30.8, -1.8, -45.0]
+  114s press fit 0.035 mm: pressure 138 MPa on average, 69 to 279 round the holes; highest pull 563 MPa at [-30.8, -1.8, -45.0]
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.3 kN, main 20.1 kN, torque up to 374 N m, left over 692 N; lowest factor 1.53, peak von Mises 581 MPa
+    round the plug holes, press fit 0.000 mm: factor 34.05 at [-32.8, -2.0, -43.5], up to 32, down to 0, von Mises 33 MPa
+    round the plug holes, press fit 0.020 mm: factor 3.63 at [-30.8, -1.8, -45.0], up to 355, down to -150, von Mises 451 MPa
+    round the plug holes, press fit 0.035 mm: factor 2.17 at [-30.8, -1.8, -45.0], up to 596, down to -264, von Mises 767 MPa
+    [22.2, -0.6, 6.7] factor 1.53, up to 628, down to -34, von Mises 517 MPa
+    [-22.1, -3.1, 7.0] factor 1.54, up to 621, down to -42, von Mises 533 MPa
+    [21.6, -5.8, 8.0] factor 1.65, up to 582, down to -43, von Mises 504 MPa
+    [-21.9, 3.6, 7.3] factor 1.82, up to 525, down to -49, von Mises 438 MPa
+    [33.3, 4.6, 19.1] factor 1.85, up to 90, down to -754, von Mises 581 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.5 kN, main 20.0 kN, torque up to 380 N m, left over 635 N; lowest factor 1.52, peak von Mises 572 MPa
+    round the plug holes, press fit 0.000 mm: factor 26.81 at [-30.8, -1.8, -45.0], up to 45, down to 1, von Mises 44 MPa
+    round the plug holes, press fit 0.020 mm: factor 3.52 at [-30.8, -1.8, -45.0], up to 367, down to -150, von Mises 462 MPa
+    round the plug holes, press fit 0.035 mm: factor 2.13 at [-30.8, -1.8, -45.0], up to 608, down to -264, von Mises 777 MPa
+    [22.2, -0.6, 6.7] factor 1.52, up to 630, down to -39, von Mises 519 MPa
+    [-22.1, -3.1, 7.0] factor 1.54, up to 622, down to -49, von Mises 534 MPa
+    [21.6, -5.8, 8.0] factor 1.65, up to 578, down to -53, von Mises 501 MPa
+    [-22.4, 2.3, 6.7] factor 1.80, up to 533, down to -34, von Mises 423 MPa
+    [33.3, 4.6, 19.1] factor 1.82, up to 115, down to -743, von Mises 572 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 445 N; lowest factor 1.60, peak von Mises 516 MPa
+    round the plug holes, press fit 0.000 mm: factor 17.06 at [29.3, -1.8, -44.9], up to 73, down to 1, von Mises 71 MPa
+    round the plug holes, press fit 0.020 mm: factor 3.27 at [-30.8, -1.8, -45.0], up to 394, down to -150, von Mises 488 MPa
+    round the plug holes, press fit 0.035 mm: factor 2.04 at [-30.8, -1.8, -45.0], up to 635, down to -263, von Mises 803 MPa
+    [22.2, -0.6, 6.7] factor 1.60, up to 599, down to -49, von Mises 494 MPa
+    [-22.1, -3.1, 7.0] factor 1.61, up to 589, down to -63, von Mises 505 MPa
+    [21.9, -6.1, 7.9] factor 1.75, up to 543, down to -54, von Mises 465 MPa
+    [33.3, 4.6, 19.1] factor 1.85, up to 176, down to -669, von Mises 516 MPa
+    [-22.4, 2.3, 6.7] factor 1.85, up to 518, down to -42, von Mises 412 MPa

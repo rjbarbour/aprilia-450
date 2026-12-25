@@ -1,0 +1,19 @@
+partdown 2
+part "Selector ratchet" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#6d737b"
+  bought
+  designation "Original selector ratchet, Aprilia AP9150067"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: the pawls turn it by the six notches inside; the index lever's roller rests in the six hollows of the rim and holds the gear
+  param hollow: angle = 36.3 in 0..60 "Direction of a hollow, which is the index roller's in neutral"
+  sketch half on xy { profile = polygon([[-51.8, 4.1], [-51.8, 16.2], [-56, 16.2], [-56, 20], [-60, 20], [-60, 14], [-54.3, 14], [-54.3, 4.1]]) }
+  ratchet = revolve(half, axis: x)
+  sketch hollow_plan on yz(-56) { hollows = spin(turn(circle(r: 6.05, center: [22.55, 0]) + polygon([[17.9, -9.1], [16.75, -2], [16.75, 2], [17.9, 9.1], [25, 9.1], [25, -9.1]]), hollow), count: 6) }
+  hollows = cut(hollow_plan, depth: 4.1)
+  sketch notch_plan on yz(-54.3) { notches = spin(turn(rect(6, 5.4, center: [12.7, 0]), hollow + 30 deg), count: 6) - circle(r: 13) }
+  notches = cut(notch_plan, depth: 5.8)
+  frame roller_face = place(origin: [-54.3, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  roller_hole = hole(roller_face, at: [8.5, 0], d: 4)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

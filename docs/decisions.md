@@ -107,7 +107,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Oil feed.** The oil groove runs round the upper half of each main shell only, so the lower half carries the firing load on an unbroken film. The calculated film at 3,000 rpm and full throttle is about twice as thick, 2.0 to 2.2 µm against 1.0 ([issue #13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075)). A channel behind each shell, 5 mm wide and 3 mm deep, carries oil from the existing case drilling to the front end of the groove. A 4 mm drilling straight across each main journal keeps one of its ends in the groove at every crank angle.
 - **Crank drilling.** The drilling from each main journal to its crankpin is 3 mm (was 5). It passes close under the groove round the crankpin, which is the weakest place in the crank. On a finer mesh than D-16 used, the lowest fatigue factor at 3,000 rpm with the raised inlet is 1.66 with no drilling, **1.42 with the 5 mm drilling** and 1.53 with the 3 mm one, against 1.5 (calculated; strengths and target assumed). **The 1.55 reported in D-16 was therefore too high, and that crank did not meet the target.** Feeding oil through the end of the crank, as the original does ([route comparison on issue #13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8012578868)), needs the same drilling into the crankpin, so it would not make the crank stronger, and it adds a sealed joint.
-- **Breather valve.** A 12 mm passage leads from the crank chamber to the hollow between the cylinders, where a bought-in reed valve lets gas out and is meant to stop it returning. A new union on the front slope of the roof takes a hose to the oil tank. The calculated chamber pressure is then about 0.76 to 1.01 bar, and the pistons lose 2 to 4 W pumping gas instead of 60 to 110 W (same source). The gearbox keeps the breather of D-11 and is now separate from the crank chamber.
+- **Breather valve.** A 12 mm passage leads from the crank chamber to the hollow between the cylinders, where a bought-in reed valve lets gas out and is meant to stop it returning. A new union on the front slope of the roof takes a hose to the oil tank. The calculated chamber pressure is then about 0.76 to 1.01 bar, and the pistons lose 2 to 4 W pumping gas instead of 60 to 110 W (same source). The gearbox keeps the breather of D-11 and is now separate from the crank chamber. D-59 changes the passage, the petal and the hoses, and adds an oil separator.
 
 The sizes of the channel, passage, valve, drain and union are chosen in drafting (assumed, with no outside source) and set in [`model/generators/cases.py`](../model/generators/cases.py) and `model/source/`. The bearing wall was solved again with the channels: the lowest fatigue factors are 1.55 left and 1.86 right untuned, and 1.13 and 1.36 with the raised inlet (were 1.52, 1.65, 1.11 and 1.21), against 1.5. The left half's changes are within what a new mesh can move. The channels themselves read 1.85 or more. **The target is still not met with the raised inlet.** With the torque held to the 42 N m of the design basis, the lowest over 2,000 to 9,000 rpm are 1.23 left and 1.46 right, so it is not met there either. The engine is 0.09 kg heavier (measured in the model). No mount, output shaft or port face moves. The new union is one more hose on the bike: the hose is meant to go to the oil tank and its route is not drawn. On the original, the engine breather pipe can let oil into the air box (documented, Aprilia's 2003 technical course, page 22). Nothing has been built.
 
@@ -154,7 +154,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Internal feed.** Filtered oil reaches each head through drillings in the case, barrel and head. The original uses a pipe inside the flywheel cover (documented, Aprilia's 2003 technical course, page 35). An internal feed needs no pipe or joint that can be knocked. It adds a sealed joint at each end of each barrel.
 - **Jet in the head.** A removable jet of 1.1 mm bore limits each feed, so that the main bearings keep their pressure at idle (calculated).
-- **Drains.** Each cam box drains to its chain tunnel. The two side chests are joined by a drilling and emptied by a second pair of scavenge rotors, so that the crankcase breather valve of D-20 is not bypassed. This settles the first open point of D-20.
+- **Drains.** Each cam box drains to its chain tunnel. The two side chests are joined by a drilling and emptied by a second pair of scavenge rotors, so that the crankcase breather valve of D-20 is not bypassed. This settles the first open point of D-20. The chests had no opening for gas until D-59 gave each of them a vent.
 - **Tank feed.** A union of 12 mm bore and a 17 x 7 mm cored slot replace the 7 mm drilling.
 
 **Interface.** No frame mount, output shaft or port face moves. The tank feed hose becomes 12 mm in bore.
@@ -224,19 +224,21 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
 
 ## D-30 Three changes to the modified engine's draft: no flywheel weight, a roller gearbox bearing and an oil cooler (2026-12-24)
-Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner accepted all three on 2026-12-25. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
 
 **Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
 
 **Corrected on 2026-12-25 (#263).** This entry first asked for a roller bearing beside the sprocket as well, in place of a ball bearing. Aprilia already fitted a roller bearing there: the service manual's photographs show it, and only the parts catalogue calls it a ball bearing (documented, reference data section 11). That half of the change falls away. The half at the clutch end stands. The owner accepted the entry on 2026-12-25, before this correction.
 
+**Figures recalculated on 2026-12-25 (#282).** The input shaft's bearing at the generator end now stands 56 mm from the centre plane in the model, not 47.9 mm (scaled from photographs, not measured). The figures below follow it. None of the three choices changes.
+
 - **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
 - **One cylindrical roller bearing, SKF NUP 205 ECP, at the clutch end of the input shaft**, in place of the ball bearing of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open.
-  - *Strength.* In the hardest first-gear pull on 15/44 it carries 6.2 kN, or 9.3 kN with the shock factor. The static rating over that load is 0.84 for the ball bearing, against a target of 1, and 2.90 for the roller bearing, against 1.5 (calculated; ratings and targets documented). The original on 15/48 also misses the target, at 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
-  - *Life.* It lifts the four bearings as a set from about 720 to 1,120 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
+  - *Strength.* In the hardest first-gear pull on 15/44 it carries 6.3 kN, or 9.4 kN with the shock factor. The static rating over that load is 0.83 for the ball bearing, against a target of 1, and 2.87 for the roller bearing, against 1.5 (calculated; ratings and targets documented). The original on 15/48 also misses the target, at 0.90 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
+  - *Life.* It lifts the four bearings as a set from about 780 to 1,380 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
   - *What holds the shaft endways.* The NUP type can hold a shaft both ways. The clutch hub nut appears to clamp this bearing's inner ring, so the bearing appears to hold the input shaft both ways (inferred). It has to be confirmed on the parts before the bearing is bought.
   - Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
-- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 9.2 kN, and its static rating is 1.96 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 260 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 52.5 mm from the centre plane (assumed). About 69 mm is more likely (reference data, section 11), and there the load is 7.9 kN and the ratio 2.28 (calculated).
+- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 7.9 kN, and its static rating is 2.27 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 350 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 68.6 mm from the centre plane (calculated, not measured; reference data, section 11). The first version of the correction took it at 52.5 mm, where the load would be 9.2 kN and the ratio 1.96 (calculated).
 - **No torque limit, change of sprockets or planned renewal is added for the sake of the bearings.** None is needed for 500 hours on the assumed ride, and the last two change the result very little (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
@@ -266,7 +268,7 @@ Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stres
 
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #116. Nothing has been built.
 
-- **Bearing beside the sprocket.** A cylindrical roller bearing, SKF NUP 205 ECP, takes the place of the ball bearing of the same size (25 x 52 x 15). Its static rating is 27 kN (documented, [RS 2101450](https://uk.rs-online.com/web/p/roller-bearings/2101450)) against 11.3 kN in the hardest first-gear pull (calculated, `tools/duty`). The ball bearing's is 7.8 kN. The type with ribs on both sides (NUP) was chosen because this bearing also holds the shaft endways.
+- **Bearing beside the sprocket.** A cylindrical roller bearing, SKF NUP 205 ECP, takes the place of the ball bearing of the same size (25 x 52 x 15). Its static rating is 27 kN (documented, [RS 2101450](https://uk.rs-online.com/web/p/roller-bearings/2101450)) against 11.3 kN in the hardest first-gear pull (calculated, `tools/duty`; 8.7 kN since decision D-61 changed the order of the gears). The ball bearing's is 7.8 kN. The type with ribs on both sides (NUP) was chosen because this bearing also holds the shaft endways.
 - **Right output bearing.** It returns to the original's size, 17 x 47 x 14 (documented). The shaft's shoulder stands 0.5 mm from it (assumed), so that the shaft can grow with heat.
 - **Collar, seal and sprocket.** The sprocket seats against a collar 32 mm across whose outer face stands 98.9 mm from the centre plane (measured on the engine scan). The oil seal is the original's 32 x 40 x 5 (documented) and runs on the collar. That the collar is a separate sleeve is assumed.
 
@@ -294,9 +296,9 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Balance.** Two tungsten alloy plugs in each web, 18.2 mm across and as long as the web is thick, add 246 g. The counterweight reaches 99% of its best value (it was 72%), and the shaking force at 9,000 rpm falls from 8.5 to 3.9 kN ([`tools/cranktrain`](../tools/cranktrain/results.md)). A larger counterweight was not chosen, because the crank chamber has no room for it. The lowest fatigue factor of the crank is 1.57 on the average full-throttle cycle and 1.30 on the strongest cycles, against a target of 1.5 on the average cycle (assumed; [record](../model/checks/results-1798089238-b311/crank_fatigue.txt)).
 - **Inertia.** The crank with its rotor and gears should have no less than the 0.0050 kg m² it had before the plugs. The plugs add 298 kg mm² (0.0003 kg m²). A rotor lighter by the same amount keeps the total. More inertia is left until riding, or a chosen clutch, shows that it is needed, because section 4 of the [design basis](design-basis.md) asks for up to half as much again and every added gram works against the mass target.
-- **Rotor joint.** (D-45 proposes a replacement for this item.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
+- **Rotor joint.** (Replaced by D-52.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
 - **Rods.** A copper alloy bush 1 mm thick is pressed into each small end, because titanium wears badly against a steel pin. The big ends guide the rods sideways, with 0.5 mm of movement. The small ends stand 1.0 mm clear of the piston on each side. The rods' side faces are to be coated with sprayed molybdenum or chromium nitride.
-- **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm.
+- **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm. (D-60 keeps the preload and changes the bolt and its stretch.)
 
 **Interface.** No frame mount, output shaft or port face changes.
 
@@ -308,7 +310,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Water pump.** The body carries its own shaft in two 61900 ball bearings (10 x 22 x 6), with a 28 mm impeller, one seal for the coolant, one for the oil and an open drain between them. The original has a documented fault at this seal (bulletin 2006-Q04). A leak from either seal is meant to show below the pump before one fluid reaches the other. Five M5 screws hold the pump to the alternator cover.
 - **Filter bypass.** A valve in the outer end of the filter element opens at 100 kPa (proposed), so that a blocked element should not stop the oil to the bearings. Its 6 mm port is larger than the 5.1 mm that the flow needs (calculated, [`tools/budgets`](../tools/budgets/results.md)).
-- **Not drawn yet.** The relief valve should spill into the pump's inlet and not into the clutch chest, and the oil pump's body has to grow. The reasons and figures are in `tools/budgets/results.md`.
+- **Not drawn at the time.** The relief valve should spill into the pump's inlet and not into the clutch chest, and the oil pump's body has to grow. Both are drawn since D-64. The reasons and figures are in `tools/budgets/results.md`.
 
 **Interface.** No frame mount, output shaft or port face changes.
 
@@ -415,7 +417,7 @@ Reversal: a foundry's fatigue strength well above 52.5 MPa, which would let the 
 
 ## D-45 Proposed: keep the alternator rotor's inertia and strengthen its joint in the custom engine (2026-12-24)
 
-**Status: proposed by Claude for issue #243, not adopted.** It would replace the "Rotor joint" item of D-35, which was also Claude's drafting choice and not the owner's. Nothing has been drawn, built or tested.
+**Status: replaced by D-52, which keeps the inertia and the compound but not the bought rotor or the 120 N m.** It was proposed by Claude for issue #243. It would replace the "Rotor joint" item of D-35, which was also Claude's drafting choice and not the owner's. Nothing has been drawn, built or tested.
 
 - **Rotor.** Look for a rotor of 1,700 to 2,000 kg mm² with a stator of the 300 W class. Both targets are assumed. The range runs from about the figure in D-35 to the drawn rotor's figure, and the stator figure allows some reserve over the engine's electrical loads of about 259 W at 9,000 rpm (calculated from assumed loads, [`tools/budgets`](../tools/budgets/results.md)). The drawn stand-in has 1,991 kg mm² (measured in the model). D-35 asked for about 1,690, and no bought rotor with that figure was found.
 - **Joint.** Tighten the nut to 120 N m, if the maker allows it, and bond the taper with a retaining compound. The joint has to pass up to 300 N m on the strongest cycles with 1% damping (calculated, [`twist.md`](../tools/cranktrain/twist.md)). Friction carries at least 264 N m, on an assumed range of friction, and the compound about 108 N m more (calculated from the [Loctite 648 data sheet](https://static.rapidonline.com/pdf/565367_v1.pdf), with one third of its hot strength counted, which is assumed). The two together are about 1.2 times the torque.
@@ -536,13 +538,13 @@ Reversal: a trial plug that moves with less force than calculated; or a crank th
 
 ## D-51 Radii on the sharp edges of the custom engine's cylinder heads (2026-12-24)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #249. It replaces the round pocket and the factors of D-48. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798156838-e9d7/head_strength.txt).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #249. It replaces the round pocket and the factors of D-48. D-58 replaces the factors given here, because they left out the higher pull of hot studs. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798156838-e9d7/head_strength.txt).
 
 - **Fault.** The upper edge of the coolant space over the exhaust ports was drawn sharp. The review on issue #249 meshed it finely and found factors of 0.90 to 1.23 against a target of 1.5, still falling as the mesh got finer. The mesh behind D-48 was too coarse there. The same kind of fault was then found on the other side of that wall: the two walls that carry the camshaft stand on the cam box floor with square ends, and a 1.0 mm mesh gave 0.82 to 0.97 there. With those two corrected, a fine mesh of the exhaust outlet gave 1.40 to 1.50 at three sharp corners: on both sides where the outlet meets the outer wall, and beside the lower screw lug of the exhaust pipe.
-- **Coolant space.** Its whole upper edge now has a 4 mm radius. The posts round the spark plug and the exhaust valve guides have 1.5 mm where they meet the roof, and the guides' posts have 1.5 mm at the foot. The back wall stands 1 to 2 mm further out, so that the coolant drilling opens in the flat roof, and has a 2 mm radius at its foot. This replaces the pocket. The least metal between the coolant and the exhaust ports stays 4.1 mm.
+- **Coolant space.** Its whole upper edge now has a 4 mm radius. The posts round the spark plug and the exhaust valve guides have 1.5 mm where they meet the roof, and the guides' posts have 1.5 mm at the foot. The back wall stands 2 to 4 mm further out, so that the coolant drilling opens in the flat roof, and has a 2 mm radius at its foot. This replaces the pocket. The least metal between the coolant and the exhaust ports stays 4.1 mm.
 - **Camshaft walls.** The ends of both walls are round, and a 6 mm radius joins them to the floor.
 - **Exhaust outlet.** The tube round the port is 48 mm across instead of 42.2, and has a 4 mm radius where it meets the outer wall. The corners beside the two screw lugs have radii of 2 to 4 mm. The socket, the screw faces and the screw holes stay where they were.
-- **Result.** The lowest fatigue factor is 1.56 at 9,000 rpm and full throttle, and 1.61 with all metal at 100 °C, with the bending strengths of D-48. Two meshes agree: 1.57 and 1.61 with the edges of the coolant space at 1.0 mm, the gasket face at 1.3 mm and the outlet at 1.2 mm, and 1.56 and 1.61 with them at 0.65, 1.0 and 0.9 mm. The lowest place is now the edge of the combustion chamber. The edges above the coolant space were meshed at 1.6 mm in a third run and gave no lower factor.
+- **Result.** The lowest fatigue factor is 1.56 at 9,000 rpm and full throttle, and 1.61 with all metal at 100 °C, with the bending strengths of D-48. Two meshes agree: 1.57 and 1.61 with the edges of the coolant space at 1.0 mm, the gasket face at 1.3 mm and the outlet at 1.2 mm, and 1.56 and 1.61 with them at 0.65, 1.0 and 0.9 mm. The lowest place is now the edge of the combustion chamber. The edges above the coolant space were meshed at 1.6 mm in a third run and gave no lower factor. A fourth run, with the lower half at 1.2 mm, gave 1.54 or more, but it was made before the exhaust outlet's lugs were changed.
 - **Lower estimates.** With the tension strengths of D-48 the factors are 1.31 and 1.37. With the bending limit one standard deviation lower they are 1.44 and 1.49. If the gasket's bead takes all of the clamp, instead of the assumed 60%, they are 1.22 and 1.17. These all miss the target.
 - **Weight.** The head weighs 2.265 kg (measured in the model), 3 g more than before.
 
@@ -557,3 +559,568 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The exhaust pipe's socket and screw faces are unchanged. The new radii beside the screw lugs start on the ring round the socket, 4.6 mm below the screw faces, so a flat flange should clear them.
 
 Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.
+
+## D-52 A made alternator rotor on a larger crank thread, and a crank position sensor, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #243 and #241. It replaces the "Rotor joint" item of D-35 and the proposal D-45. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`twist.md`](../tools/cranktrain/twist.md) and the sizes and gaps in [`build.txt`](../model/checks/results-1798158310-d662/build.txt).
+
+- **Rotor made to order.** No maker was found that publishes a rotor's taper, inertia and nut torque. The owner decided on 2026-12-25 that no maker is to be asked. The rotor is therefore drawn as one made part: a hub, web and shell of 34CrNiMo6 steel, with twelve bought magnets glued into the shell. Its hub is ground to this crank's own taper, so the joint does not wait for the choice of an alternator. Its inertia is 2,007 kg mm², against 1,991 for the stand-in before it. The low-speed swing of the engine therefore stays the same.
+- **Crank end.** The thread for the rotor's nut is M18 x 1.5 instead of M14 x 1. The nut is tightened to 200 N m instead of 98. The taper does not change.
+- **Joint.** On the strongest cycles, with the torque held to 42 N m and 1% damping (assumed), the joint has to pass 302 N m. Friction passes 342 to 501 N m, on an assumed range of friction. That is at least 1.13 times the need. Retaining compound adds about 108 N m, which brings the least figure to 1.49 times.
+- **Hub.** The pressure of the taper stresses the hub's bore to at most 635 MPa, against a yield strength of 800 MPa (recalled): a factor of 1.26. The key slot is left out of that sum.
+- **Sensor.** A Bosch Motorsport IS-C inductive sensor, M10 x 1, screws into a boss on the alternator cover, 30 degrees above the rearward axis. It reads eleven teeth on the rotor, 30 degrees apart with one left out. The gap to a tooth is 0.8 mm, the middle of Bosch's range (documented). The missing tooth passes the sensor 90 degrees after the front cylinder's top dead centre.
+- **Why not the Hall sensor.** The Mini-HA-P was the first choice on issue #241. Bosch allows 0.3 mT of outside field on it (documented). The magnets are about 9 mm from the sensor's tip, behind 4.5 mm of steel that they nearly saturate (estimated), so more field than that is likely.
+- **Wires.** The sensor's wire is outside the engine. The stator's three wires run in a groove in the cover's end wall and leave through a rubber grommet.
+- **Weight.** The engine weighs 40.58 kg, 0.08 kg more than before (measured in the model). The saving of about 0.11 kg that D-43 expected from a lighter rotor is given up.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep M14 x 1 and tighten to 120 N m | Friction would pass 264 N m at least, less than the 302 N m needed |
+| Tighten the M18 nut to 220 N m | Friction would pass 376 N m at least, but the hub's factor on yield would fall to about 1.15 |
+| A lighter rotor | 500 kg mm² less still leaves 240 N m to pass, and the engine would run less evenly at low speed (D-45) |
+| A bought sensor wheel beside the rotor | It adds a part, and the starter gear and the rotor fill the space beside the crank |
+
+**Not settled.** The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W (assumed), against 350 W for the original's generator (documented). It covers the middle estimate of the load at speed, 259 W, but not the highest, 360 W ([`tools/budgets`](../tools/budgets/results.md)). A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a sample joint that slips below 450 N m; a stator and magnets that cannot give 300 W in this space; or a sensor signal that the ignition unit cannot read. The version to go back to is `1798156838-e9d7`.
+
+## D-53 Clamp, thread and shank of the custom engine's cylinder studs (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-1798171408-44dd/stud_clamp.txt).
+
+- **Finding.** The old stud was tightened to 26.5 kN. It then pulled with about 35.8 kN at full throttle, because the aluminium grows more than the steel stud. The earlier sums left out most of that rise. The M10 thread in the case, with 22 mm engaged, had a factor of about 0.9 to 1.0 on yield at that force, and it could strip before the stud broke.
+- **Thread.** The stud's lower end is now M12 x 1.25 and reaches 30.5 mm below the deck, with 27.75 mm counted as engaged. The nut end stays M10 x 1.25. The pockets below the studs are shallower or filled, so that 7.4 mm or more of metal stays below each drilled hole, and 8.2 mm or more from the stud's axis to the nearest open space beside it (measured on the model).
+- **Shank.** The shank is 7.5 mm in diameter instead of 8.4. A slimmer stud stretches with less force, so the hot engine pulls less hard on the head and the thread.
+- **Clamp.** Each stud is tightened to 21 kN, which needs about 37 N m with a friction of 0.12 (assumed), or about 75 degrees of nut turn. The force rises to 27.5 kN with all metal at 100 °C, 28.5 kN at the 70 mph cruise and 29.3 kN at 9,000 rpm and full throttle. The strongest gas force, 44 kN, adds up to 1.0 kN a stud.
+- **Target.** The factor of the thread on yield is to be 1.5 or more at the full-throttle force, and 1.2 or more when the stud is 15% too tight, 40 K cooler than the metal beside it and loaded by the strongest cycle. The stud should break before the thread strips, as [Nord-Lock](https://www.nord-lock.com/learnings/bolting-tips/2011/thread-engagement-in-tapped-hole-avoid-stripped-thread/) describes. Claude set these targets after a first rough sum, not before.
+- **Result.** The thread's factor is 1.66 at the full-throttle force and 1.32 in the worst case, on the least yield of 165 MPa at room temperature (documented, D-47). With 10% of that yield lost at 110 °C (recalled) they are 1.50 and 1.19, so the worst case is then 0.01 below its target. The shank reaches 66% and 83% of its yield (1,000 MPa, assumed). It should break at about 49 kN, and the thread should strip at about 72 kN.
+- **Gasket.** The bore's edge is to carry half of the cold clamp. A spokesman of the gasket maker MAHLE names 50% as the aim ([Performance Racing Industry](https://performanceracing.com/magazine/featured/09-01-2023/sealing-science), documented). With the strongest cycle pushing, the edge is to keep at least 30 N/mm. That need is assumed. It is of the same size as the loads of 30 to 125 N/mm that [US patent 9869271](https://patents.google.com/patent/US9869271) gives for the layers of such a gasket (documented). The edge keeps 48 N/mm on an engine at 20 °C and 88 N/mm at full throttle. With the clamp 15% low it keeps 37 and 80 N/mm. These are from the coarser of two meshes. The finer one gives 52, 97, 35 and 88 N/mm, and the same stud forces within 0.1 kN.
+- **Gasket thickness.** The four studs press the bore's edge unevenly. A gasket of one thickness would open midway between the studs, on the two sides that face along the crank. The gasket therefore needs about 0.04 mm more thickness there. Gasket designers already vary the height of the ring round the bore for this reason ([SIMULIA conference paper](https://www.3ds.com/assets/invest/2024-01/designing-cylinder-head-gaskets-powertrains-ramkumar-17.pdf), documented).
+- **Cold engine.** At -10 °C, with the clamp 15% low, only 13 to 20 N/mm is left at the strongest cycle. The engine control unit should therefore hold back full throttle until the coolant is warm. No temperature is set yet.
+- **Assembly.** The M12 end does not pass through the 10.5 mm holes in the barrel and the head. The studs go into the cases before the barrels, and the nuts are now separate parts.
+- **Barrel pin.** The pin that sets each barrel's angle stood 1.1 mm from the wider mouth of a stud's hole. It is now 4 mm in diameter instead of 5 and stands further round the bore, with 2.8 mm or more of case metal round it (measured on the model).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep M10 and cut the thread 4 mm deeper | The factor stays below the target |
+| Thread inserts of steel wire | A 20 mm insert carries about as much as the old thread, and it is an extra part to fit |
+| Keep 26.5 kN | The head's fatigue factor falls to 1.28 with the hot stud force and 60% of the clamp at the bore's edge |
+| 18 kN | Too little load stays at the bore's edge of a cold engine |
+| A stud alloy that grows more with heat, such as A286 | It would cut the rise by about half. Keep this in reserve, because it costs more and is harder to source |
+
+**Not covered.** The gasket's stiffness is assumed. With a stiffer gasket the load left at 20 °C and 15% low clamp is 27 N/mm, just below the need. A common rule asks for about three times the gas force in clamp ([Engine Builder](https://www.enginebuildermag.com/2005/07/perfect-engine-sealing-starts-with-proper-head-bolt-use/), documented). This clamp is 1.9 times the strongest cycle when cold and 2.7 times at full throttle. The joint was solved on a plain block of case metal, not on the real case. The sealing of the oil and coolant openings, knock and creep of the hot aluminium are left out.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a gasket maker who asks for more clamp or cannot vary the thickness; a measured stud force or friction outside these ranges; or a casting whose yield is below 165 MPa.
+
+## D-54 Steel and strength target for the custom engine's primary gears (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #251. Nothing has been built or tested. The figures are calculated and are in [`primary_gears.txt`](../model/checks/results-1798156838-e9d7/primary_gears.txt), unless marked.
+
+- **Steel.** Both primary gears must be case-hardened alloy steel of grade MQ in ISO 6336-5, with a surface hardness of 660 to 800 HV and a core of at least 25 HRC. 18CrNiMo7-6 and 20MnCr5 are usual choices (recalled), and the model names 8620. The gears are to be bought with the clutch, so this is what to ask the seller for, and to measure on a second-hand pair.
+- **Allowed bending stress.** ISO 6336-5:2016, table 1, gives a nominal bending stress number of 425 to 500 MPa for this grade (documented; the [standard's free sample](https://cdn.standards.iteh.ai/samples/55353/ba79aa11e5ed453fbde881d3514241bc/ISO-6336-5-2016.pdf) shows the table). The lowest, 425 MPa, is used. The highest stress at the root may be twice that, 850 MPa, because the standard's test gears had a stress concentration of 2 (recalled).
+- **Target.** The lowest factor in bending is to be 1.5 on the upper torque estimate, on the average cycle at full throttle. The factor against pitting of the tooth faces is to be 1.0 over 500 hours. The strengths are ones that 99 gears in 100 are expected to reach (recalled).
+- **Bending result.** The lowest factor is 1.60. The torque between crank and clutch peaks at 107 N m near 8,300 rpm, where the crank twists most, with 1% damping (assumed). The highest root stress is then 533 MPa. Two element sizes agree within 1%.
+- **Pitting result.** The factor is 1.01. It is only just met, so pitting and not bending limits these gears. Grade ME steel gives 1.11.
+- **Face width.** It stays at 12 mm, so no clearance changes.
+
+This replaces the hand sum of 426 MPa against a recalled 430 MPa. That sum put the whole load at the tooth's tip, used no root radius and compared the result with a strength for no named steel.
+
+| Case | Highest torque, N m | Factor in bending | Factor against pitting |
+|---|---|---|---|
+| Average cycle, 1% damping | 107 | 1.60 | 1.01 |
+| Average cycle, 2% damping | 97 | 1.74 | 1.02 |
+| Strongest single cycles throughout, 1% damping | 128 | 1.36 | 0.94 |
+| Clutch basket with twice the drawn inertia, 2% damping | 131 | 1.34 | 0.91 |
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Wider gears | Bending does not need them, and the width comes with the clutch that is bought. If the owner has the gears made, a wider face is the first change to consider against pitting |
+| Grade ME steel | It needs closer control and more inspection. It is worth paying for if the gears are made for this engine |
+
+**Limits.** The load is raised by 1.25 for tooth errors and for 20 µm of misalignment across the face, both assumed. The drawn teeth have sharp roots, because the drawing tool leaves the root curve out. The calculation uses the root that a standard hob cuts, so a gear with a smaller root radius would be weaker. No clutch is chosen. One whose basket and gear have twice the drawn inertia would miss the target.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a chosen clutch with a heavier basket, a narrower gear or a softer steel; or a measured crank damping or torque that differs from these.
+
+## D-55 Tightening of the case joint, a fourth ring dowel and the casting rules of the custom engine's case halves (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #14. Nothing has been built or tested, and no foundry or screw maker has been asked. The figures on the joint are calculated and are in [`case_joint.txt`](../model/checks/results-1798156838-e9d7/case_joint.txt).
+
+- **Tightening.** The ten M6 screws are tightened to 9 N m and the seven M7 screws to 15 N m. The screws are to have a coating that keeps the friction in the thread and under the head between 0.10 and 0.14 (assumed; to be asked of the maker). VDI 2230 advises a wider class, 0.08 to 0.16 ([Bossard](https://media.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-045-en.pdf), documented).
+- **Clamp.** Each M6 screw then clamps with 7.7 to 10.2 kN and each M7 with 10.4 to 13.9 kN, less 0.5 to 0.6 kN as the faces settle. When the case is 100 K warmer the most is 13.2 and 18.1 kN. The least factor on yield is then 1.39 for the screws, and 1.11 for the thread in the case, at the M7 screws.
+- **Sliding.** The least friction is 1.5 times the sliding force or more at every screw in running, except at screws 1, 14 and 16. Screws 1 and 16 already have a ring dowel. Screw 14, behind the crank chamber, had only friction, at 0.94 times the sliding force. It now has a ring dowel 11 mm outside, like the one at screw 16. The dowel is meant to carry the 1.2 kN there, which presses on the case with 18 MPa.
+- **Landing.** With 6.5 kN at the rear wheel (assumed), friction at screw 10, beside the swingarm pivot, is 0.50 times the sliding force of 1.6 kN. No dowel is added there. The pivot shaft passes through both halves about 25 mm away and should hold them, and the calculation gives the case the whole load of that shaft. No screw's clamp is pulled open.
+- **Casting process.** The halves are sand castings with printed cores, as the design basis has it. Every core pulls along the crank axis, from the joint face or from the side chest.
+- **Draft.** No draft is drawn, because printed sand needs none ([ZHY Casting](https://www.zhycasting.com/sand-3d-printing-in-engine-block-casting/), documented). If patterns are made later, the draft is 1.5 degrees, within the 1 to 2 degrees given for gas-cured sand ([Fundimoldes](https://www.fundimoldes.com/en/casting/), documented). It would narrow the pockets with depth and add at most about 0.8 kg to the two halves (calculated from the straight walls in the model).
+- **Least wall.** New walls are 4 mm or more, and 5 mm where they hold oil, gas, a bearing or a screw. Fundimoldes gives 3 to 4 mm for gas-cured sand and 4 to 5 mm for green sand. Inside corners are 3 mm or more, and faces to be machined need about 2 mm of extra metal ([Metal Castings](https://metal-castings.com/sand-casting-design-guidelines-draft-angles-wall-thickness-tolerances/), documented).
+- **Corners drawn.** A recheck found square inside corners in the case halves where the calculated stress rose without limit as the mesh got finer ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14)). They are now drawn as follows:
+  - The right upper mount lug has a radius of 3 mm beside the front barrel, and a foot with a 4 mm radius where its underside met the case's side.
+  - The left upper mount lug and the rib beside it have one rear face. The 6 mm radius at its foot follows the slope of the case's roof.
+  - The narrow notch between the rear boss of the breather separator and the wall below the left lug is filled.
+  - The recess for the frame's lug at each lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame.
+  - The gearbox pockets of issue #207 stop short of those mounts.
+  - Next to the left bearing wall, the hollow behind it reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall. The wider part is 4.5 mm deep and leaves 5 mm of metal to the alternator chest's pocket. In version `1798169773-fb0b` it was 11 mm deep, and that made a hole of about 68 mm² between the crank chamber and the chest (measured on the model). That version should not be used.
+  - The alternator chest's pocket beside the same hollow keeps to 63 mm radius, so that 4.0 mm of metal stands between them from x 58.5 to 60 mm. It was 2.0 mm, also before D-55 (measured on the model).
+  - The floors of two pockets in the case halves' outer chests met their walls in square corners below the fatigue target. They are the pocket behind the rear cylinder in the left half and the pocket behind the front cylinder in the right half. The floors now have radii of 4 and 5 mm. A small second pocket in each floor is filled, because its mouth cut into the radius. Each half becomes 8 g heavier. On elements of 0.6 mm the lowest factor goes from 1.01 to 1.56 in the left half, now at the mouth of the oil pipe's socket, and from 1.16 to 1.82 in the right. The next solve of the whole case should confirm the 1.56, because the movements used came from a slightly different shape ([record](../model/checks/results-14/chest_pockets.txt), calculated).
+- **Upper mount lugs.** The rear wheel force that each lug carries at a fatigue factor of 1.5 is now 5.4 kN on the left and 7.1 kN on the right. Elements of 0.6 and 0.3 mm agree within 0.1 kN. The movements at the lugs come from the whole-case solve of an older shape (calculated). The left lug stays below the 6.5 kN taken for a hard landing (assumed).
+- **Still below the target.** The gearbox's end wall in the left half has a fatigue factor of 0.8 to 1.0 in first and second gear at 47.5 N m, against 1.5 (calculated). Version `1798171408-44dd` still has that wall, and the whole-case solve on its shape had not finished when it was saved. Both are for the next change to the case halves (issue #14).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| More torque instead of a dowel at screw 14 | The thread in the case has a factor of only 1.11 on yield now |
+| Ordinary uncoated screws at the same torque | With friction of 0.08 to 0.16 the hot M7 clamp would reach the yield of the case's thread (factor 0.96) |
+| Longer screws | They would make the thread stronger, at the cost of weight. Keep this for a case whose thread proves weaker than assumed |
+
+**Not covered.** The sealing of the joint between the screws, the chain's pull and running loads during a landing. Some existing walls are thinner than 4 mm ([`wall_thickness.txt`](../model/checks/results-1798116223-cf5a/wall_thickness.txt)); each one has to be thickened, or shown to be machined, before a foundry is asked.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured clamp or friction outside these ranges; a foundry that asks for thicker walls or for draft.
+
+## D-56 Filter, oil analysis plan and valve clearance check for the modified engine (2026-12-25)
+
+Drafting choices made by Claude, not by the owner, for issues #76 and #73. They add to D-15 and do not change its oil volume or intervals. Nothing has been bought, built or measured.
+
+- **Filter.** Keep Aprilia's paper element, and renew it at every oil change and at the first 12-hour sample. Its paper is large enough for the hot oil flow (calculated on an assumed fold spacing and pump flow). The parts catalogue lists no bypass valve, so whether oil can get past a blocked element has to be settled before the interval goes beyond 25 hours. Reversal: an element that proves to have less than about 120 cm² of paper, at which the middle estimate of the pump's flow, about 12 l/min at the rev limit, would pass 0.1 l/min through each cm² (calculated; the flow stands in from the custom engine, and 0.1 is the recalled upper end for usual car filters), or a spring that shows the element cannot lift.
+- **Oil analysis.** Three good samples in a row lengthen the interval by one step, and one result over its limit halves it. The limits are general ones, not Aprilia's (documented). The rules are in the [oil plan](oil-plan.md). Reversal: limits from Aprilia or readings from other engines of this type.
+- **Valve-to-piston clearance.** At least 1.5 mm at each inlet valve and 2.0 mm at each exhaust valve, cold and along the stem. A piston that leaves less than 1.3 or 1.8 mm is refused (chosen from two camshaft makers' figures). The [method](valve-clearance-method.md) subtracts the measured lift from the measured free travel. The custom engine keeps its own targets of 2.0 and 2.5 mm. Reversal: a figure from Aprilia or the piston maker, or an original engine that leaves less with no sign of contact.
+
+No mount, output shaft or port face moves.
+
+## D-57 The modified engine's first build keeps sound original pistons, and what a 12:1 piston must meet (2026-12-25)
+Drafting choices made by Claude, not by the owner, for items 1 and 2 of issue #178. They change D-15, whose 12:1 pistons the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured, and no maker has been asked. Hand sums are in [`crank_parts.md`](../tools/modified/crank_parts.md) and the stress results in [`crank_parts_fem.md`](../tools/modified/crank_parts_fem.md). The parts' shapes are those of [`model/original`](../model/original/README.md), most of them assumed.
+
+- **Keep the original 13:1 pistons for the first build**, if they measure within limits and are not the early flat-top type. D-15 and D-18 already allow this as a reversal; it becomes the first choice. The calculation cannot show that a 12:1 piston is strong enough. As drawn, its lowest fatigue factor is 0.78 in the pin bore and 0.28 at the corner where the pin boss meets the crown, against a target of 1.5 (calculated; target assumed). The original in the same assumed shape gives 0.72 and 0.27, so these low figures come mainly from the assumed shape, temperature and alloy and do not predict a failure (inferred). The lower rev limit cuts the original piston's pull on the pin from 10.2 to 7.7 kN (calculated for the drawn mass). Reversal: a 12:1 piston whose maker supplies a strength check for the loads below, or knock on the original pistons.
+- **A 12:1 piston has to come with its maker's own strength check** for these loads (calculated, uncalibrated): 8.4 MPa peak pressure on the average cycle and 10.1 MPa on the strongest cycles; 34 and 42 kN of push on the pin; 7.5 kN of pull at 10,000 rpm.
+  - *Bosses:* they have to widen where they meet the crown. A trial shape that does so raises the factor there from 0.28 to 0.55 (calculated). It still misses the target, at the top of the crown.
+  - *Metal between the two ring grooves:* 2.8 mm or more, against 1.9 mm drawn (assumed). The factor there is 0.85 on the average cycle as drawn, and 2.8 mm gives 1.5 on the strongest cycles (calculated, on an assumed notch factor and temperature).
+  - *Mass:* aim for the original's. The 15% of D-15 stays as the limit, but it lowers the factor of the rod's shank from 1.55 to 1.39 (calculated).
+- **The original rods stay**, crack-tested, with new screws. At 10,000 rpm on 12:1 the rod carries less than the original does at 11,500 rpm on 13:1. Its lowest factors rise from 1.20 to 1.55 in the shank and from 0.82 to 1.02 in the big end above the joint (calculated on an assumed outline and steel). The big end therefore misses the target in both engines. The cap is not judged, because the model draws it with less than 2 mm of metal beside the screw heads (assumed shape). Reversal: a crack, or a measured rod that gives a lower factor than the original's use supports.
+- **The rod shells need no change to D-15.** The strongest cycles load them to 67 MPa, against 71 MPa in the original (calculated). The rating to ask for is 74 to 77 MPa, which agrees with section 6 of the [design basis](design-basis.md). A piston 15% heavier does not change it.
+- **The piston pin needs no change to the drawn size.** Its factor is 1.52 on the average cycle and 1.26 on the strongest cycles, with the load placed by the piston sum. The simpler hand sum, which assumes where the load sits, gives 1.12 to 1.39 on the average cycle. The original's pin comes out lower in both, at 1.47 and at 1.03 to 1.28 (calculated; steel recalled).
+
+On a finer mesh the factors of the drawn piston and of the rod change by 0.04 or less. The trial piston's pin bore falls from 0.80 to 0.71 (calculated).
+
+No mount, output shaft or port face moves.
+
+## D-58 A changed cylinder head for the custom engine, for studs that pull harder when hot (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #249, #208 and #13. It replaces the factors of D-51. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798171408-44dd/head_strength.txt).
+
+- **Fault.** D-51 used the cold clamp of the studs, 26.5 kN each, for every case. The head, barrel and case grow more than the steel studs, so the studs pull harder when hot. With those forces the head of D-51 had a lowest factor of 1.28 at full throttle, against a target of 1.5 (assumed).
+- **Stud forces.** Decision D-53 reduced the stud's shank to 7.5 mm and its clamp to 21 kN. Each stud then pulls 29.3 kN at 9,000 rpm and full throttle, 28.5 kN at a steady 70 mph and 27.5 kN with all metal at 100 °C, and up to 1.0 kN more at the strongest gas force. At full throttle 58% of the clamp lies at the bore's edge, and 61% of what the gas leaves. The load there is about 36% above its mean towards the inlet and exhaust sides, and 36% below it between them, with a gasket that is up to 0.04 mm thicker there. The head of D-51 has 1.44 with these forces.
+- **Coolant slots.** The end of the slot in the gasket face on the -x side stood beside the weakest place. The slot now stops 10 mm short of it. The slot on the +x side stops about 4 mm earlier than before, and the gasket's two openings move by up to 3 mm with it. Their area is 1% smaller. The ends of the slots are round.
+- **Coolant space.** The upper edge has a 5 mm radius instead of 4, and the posts have 2 mm instead of 1.5. A cone stands round the foot of each exhaust guide's post, because the radius there stopped where the leaning sleeve meets the upright post, and gave 1.41.
+- **Exhaust outlet.** The corner beside the lower screw lug has a 3.5 mm radius instead of 2.
+- **Mass.** Metal that carries little is taken away below the cam box on the inlet side, and from two bays beside the camshaft walls (#208). The bay on the -x side is 4 mm less deep, so that 5 mm of metal stays over the coolant's way out. The head weighs 2.04 kg instead of 2.27 kg.
+- **Air in the coolant.** The +x side chamber reaches 10.5 mm further towards the inlet side, and a 3 mm drilling leads the air from it to the coolant's way out (#13).
+- **Oil pocket.** The small pocket in the cam box floor left 0.3 mm of metal beside a stud hole. It is smaller and leaves about 4 mm.
+- **Result.** The lowest factor is 1.65 and 1.67 at 29.3 kN a stud and full throttle on the finer and the coarser mesh. The next figures are from the finer one. With studs tightened 15% more it is 1.62, at a steady 70 mph 1.78, and with all metal at 100 °C 2.01. With an even load round the bore's edge it is 1.63. A separate check with its own mesh gave 1.56 before the exhaust outlet's radius was made larger. The metal between the exhaust valves still reaches 260 °C, and its life in full warm-ups is the same as in D-51.
+- **Uncertainty.** With the strengths from plain tension tests the lowest factor is 1.41, below the target. If the whole clamp lay at the bore's edge it would be 1.39. With 40% to 80% there it is 1.62.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A lower clamp | The gasket needs about 20 kN a stud to seal a cold engine (calculated, #252; the need of 30 N/mm is assumed) |
+| A stud alloy that grows more with heat | It is not needed at 29.3 kN. Keep it for a gasket that needs more clamp than assumed |
+
+**Not covered.** The coolant's flow through the changed space has not been simulated; its film is carried over from the space before D-42. The 3 mm drilling is 120 mm long, passes 2.4 mm from an inlet guide's bore and needs a guide bush. The drilling between the exhaust valves leaves a thin edge where it enters the coolant space, which needs deburring. About 150 cm² of the walls is thinner than 3.5 mm, most of it as before, and a foundry has to say whether it can cast them. The tensioner's screw holes stop 1 mm from the chain tunnel, so their screws need thread sealant. The present shape was solved with the throttle flange's holes 1 mm deeper than they are now.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured stud force above 32.4 kN; a gasket maker's figure for the clamp or its share at the bore's edge outside the range above; a foundry that cannot cast the thin walls.
+
+## D-59 Oil separator, thinner valve petal and vented side chests in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #260. It amends D-20 and settles the points that D-20 left open about the petal and the side chests. Nothing has been built or tested. Figures are calculated in [`tools/breather`](../tools/breather/results.md) unless marked, and most of them rest on assumed inputs, which [`inputs.json`](../tools/breather/inputs.json) lists.
+
+- **Two rooms.** A 1 mm stainless steel plate across the hollow between the cylinders divides it into a first room, in the right case half, and a second room, in the left. The reed valve opens into the first room. The outlet leaves the second. The breather's oil therefore has two chances to fall out before the gas leaves the engine.
+- **Separator.** The plate is the separator. It has eight 3 mm holes, and a flat strip stands 5 mm behind them. The gas turns aside at the strip, and the larger oil drops are meant to strike it and run down. Half of the drops of about 5 to 7 µm should be caught with new rings, and of about 4 µm with worn rings. Finer mist goes to the air box and is burned. Two M4 screws hold the plate on a 1.5 mm rubber seal.
+- **Oil return.** The oil that falls out in the first room runs back to the crank chamber through the 2 mm hole beside the valve. The oil in each room can also run through that room's vent into the side chest beside it, from which the scavenge pump draws.
+- **Hoses.** The oil tank's vent hose now comes into the first room, through the union that D-20 drew. The gas that the scavenge pump sends to the tank therefore passes the separator on its way out. A second union, in the left case half, takes the hose from the second room to the air box. The gearbox's breather hose is meant to join that hose. No hose is drawn.
+- **Vents to the side chests.** A 7 mm hole joins the first room to the clutch chest, and another joins the second room to the alternator chest. Before this no gas could enter the side chests, while the scavenge pump drew from them. At 9,000 rpm the pump would have halved the pressure in them within about 6 and 10 seconds. With the vents both chests should stay within 0.4 kPa of the outside pressure.
+- **Passage.** The passage from the crank chamber to the valve is 7 mm in diameter instead of 12 mm, with two bends, because the longer cylinder studs of D-53 need the metal beside it. It passes 7.4 mm or more from a stud's axis.
+- **Petal.** The petal is 0.15 mm of Alleima 7C27Mo2 valve strip instead of 0.3 mm. It bends against a stop curved to a radius of 70 mm, which limits its tip to 2.0 mm. The petal and its stop are a made part, because no bought valve of this size was found.
+- **Petal's limits.** The highest stress is 505 MPa, against the 1,168 MPa that the maker gives for bending from zero to a maximum (documented). That is a factor of 2.3, against a target of 1.5. The first natural frequency is 438 Hz, which is 2.9 times the crank's highest speed, against a target of 2 (assumed). The petal lands on its seat at up to 2.3 m/s. A test of another valve steel led its authors to allow about 4 m/s ([Futakawa and Namura](https://core.ac.uk/download/4956087.pdf), documented).
+- **Pressure.** The mean pressure in the crank chamber is 0.92 to 0.93 of the outside pressure with new rings and 0.97 to 0.98 with worn rings, from 1,900 to 9,000 rpm. It swings between 0.78 and 1.09 of the outside pressure with new rings. The pistons lose 5 to 12 W pumping gas. With a broken ring the mean rises to 1.18 and the seals are pushed outward.
+- **Oil in pockets.** The side chests, with the cam boxes above them, hold 81 cm³ in pockets with the engine upright. The largest pocket, 38 cm³, is in the front cam box, where the camshaft dips into it. The most that the chests and the two rooms hold together is about 410 cm³, with the nose down 20 degrees. Most of that lies in the front cylinder's cam box, which then hangs below its drain. That amount is accepted and no more drains are drawn, because the oil returns when the engine is upright again. The oil tank's lowest level has to allow for it (issue #13).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the 0.3 mm petal and its flat stop 5 mm away | At that stop its stress would be about 2,500 MPa, and it would open only about 0.4 mm. With worn rings the mean pressure would be above the outside pressure |
+| A petal of 0.10 mm | It lands at up to 6.2 m/s, above the limit |
+| A petal of 0.18 or 0.20 mm | It lands more gently, but with worn rings the mean pressure at idle just exceeds the outside pressure |
+| A bought separator in the outlet hose | It adds a part, a bracket and an oil return hose to the motorcycle, where the room is not measured |
+| A one-way valve on a drain from each side chest | The scavenge pump already draws from the chests, so they need gas in, not another way out for oil |
+
+**Not settled.** The blow-by is a rule of thumb for diesel engines and has to be measured. Whether the oil in the front cam box covers the seals of the exhaust valves when the nose is down was not examined. The petal's life in oil mist at 90 °C is not known, because the strip's figures are for dry air at room temperature. The oil that the gas tears off the strip again was not calculated. The hoses' route on the motorcycle has to wait for measurements. The outlet hose should rise to the air box without a low point. If each hose is 17 mm across and runs straight for 15 mm past its union (assumed), the outlet hose stands 3.3 mm from the front barrel's coolant hose, and that hose's clip stands 2.3 mm from the outlet union (reported by the work on issue #13, on a copy of the model).
+
+**Interface.** No frame mount, output shaft or port face moves. The motorcycle's air box needs one connection, for the outlet hose.
+
+Reversal: a measured blow-by well above 38 l/min; oil found in the air box; a petal that cracks in a test; or a hose that cannot be led to either union.
+
+## D-60 A rod bolt that can be bought, pins for the rod cap and a deeper groove in the custom engine's cases (2026-12-25)
+
+Drafting choices made by Claude, not by the owner, for issue #259. They complete the rod items of D-35. Nothing has been bought or built. The sources are in [rod bolts](reference/rod-bolts.md). The sizes of the parts are chosen in drafting (assumed) unless marked, and are defined in [`rod.part.txt`](../model/source/rod.part.txt), [`rod_bolt.part.txt`](../model/source/rod_bolt.part.txt) and, for the groove, [`cases.py`](../model/generators/cases.py).
+
+- **Bolt.** The rods use CP-Carrillo's M8 x 1 bolt BLT-CARR8M-1, 33.0 mm long under the head (documented). Its head is 6.73 mm high (documented), and the head drawn before was 5 mm. No bolt on sale was found with a head that low. The head is drawn 12 mm across, scaled from a photograph (assumed).
+- **Pins.** Two pins in each joint, 2.5 mm across, are meant to locate the cap. Their diameter is chosen in drafting to fit the metal beside each bolt hole (assumed), and no load on them has been worked out. The bought bolt has a necked shank, so it cannot locate the cap.
+- **Groove in the cases.** The groove that the bolt heads run in is now 64.1 mm in radius (was 62.5), except beside the gearbox, where the wall behind it is thinnest. The nearest bolt head comes 1.85 mm from a case over a crank turn (calculated, [record](../model/checks/results-1798156838-e9d7/rodsweep.txt)); 1.5 mm is wanted (assumed). A head 13 mm across would leave 1.49 mm ([record](../model/checks/results-1798156838-e9d7/boltreach.txt)).
+- **Preload.** It stays at 32.3 kN. This bolt is then about 0.093 mm longer (calculated, with an assumed neck). The maker's own stretch of 0.127 to 0.152 mm is for steel rods and must not be used: it would load the titanium under the head to about its yield strength (calculated).
+- **Strength.** The bolt's lowest fatigue factor is 2.0 at 9,000 rpm and 1.6 at 9,900 rpm (calculated by hand, strengths mostly recalled, [record](../model/checks/results-1798156838-e9d7/rod_bolts.txt)). The old bolt gave 1.7 and 1.4. With the rod and cap taken as one piece, the lowest factor is 2.03 in the strongest cycles, against 2.04 before ([record](../model/checks/results-1798156838-e9d7/rod_fatigue.txt)).
+- **Bolt pocket.** The pocket for each bolt head is 16 mm across (was 15), with a 1.5 mm radius where it meets the seat. A solve of the rod and cap as two parts, with the bolts' preload, gives a lowest factor there of 1.56 on one mesh and 1.57 on a finer one, at 9,000 rpm on the upper torque estimate (calculated, [record](../model/checks/results-1798161279-c80a/rod_joint.txt)). A bolt head 13 mm across would bring it down to 1.51 (calculated with the stiffer shank of the earlier bolt). A 1 mm radius under that head gave 1.21 to 1.29, below the target of 1.5.
+- **Thread in the rod.** The first engaged turn carries 28% of the bolt's force. Without yielding, the stress at its root would reach about 1,380 MPa on tightening (calculated, two meshes agree within 1%), against a yield strength of 830 MPa (assumed), so the metal there yields once. A fatigue factor on stress therefore says nothing useful, and the check is whether a crack would grow. For a crack up to 0.4 mm deep at any turn's root, the change in stress intensity over a cycle at 9,000 rpm is at most 0.79 MPa√m, and for one 0.8 mm deep 1.09 MPa√m (calculated, [record](../model/checks/results-1798161279-c80a/rod_thread.txt)). The lowest growth threshold measured for Ti-6Al-4V is 1.9 MPa√m, at a load ratio of 0.95 (documented, [Berkeley](https://www2.lbl.gov/ritchie/Programs/URI/A1152/A1152.html)). The margin is 2.4 and 1.7, against a target of 1.5 (assumed). The thread would strip at about 79 kN, 2.5 times the preload (calculated by hand, [record](../model/checks/results-1798156838-e9d7/rod_bolts.txt)).
+- **Coating.** D-35 allows sprayed molybdenum or chromium nitride on the rods' side faces. Both are in use on titanium motorcycle rods (documented).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| An ARP M8 bolt with a 12-point head | Its head is 7.4 mm high on a 15 mm collar (documented), so it needs a deeper groove and a wider pocket in the cap |
+| A bolt made with a 5 mm head | It avoids the deeper groove, but it is a special part in the most heavily loaded joint |
+| A sleeve round each bolt in place of the pins | It needs a larger hole in the 2.5 mm wall between the bolt and the bearing's bore |
+
+**Limits.** The bolt's neck, thread length and head diameter are not published. Measure one bolt before the rods are made. The figures for the thread in the titanium are calculated for rings, not a helix, and the bending of the rod's ear is only an assumed 30% on the pull. The pins' fits are not chosen, and the load that slides the cap along the joint has not been worked out.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured bolt whose head is wider than 13 mm or higher than 6.73 mm, or a rod maker who supplies rods with other bolts.
+
+## D-61 The original gear selector on a new plate, and seals at the case joint, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #261. Nothing has been built or tested. Sizes are chosen in drafting (assumed) unless marked. The parts, the checks and the limits are described in [`model/README.md`](../model/README.md#gear-selector-and-seals-issue-261).
+
+- **Selector.** The original RXV 450 selector is carried over whole: drum, ratchet, pawls, detent, shaft, forks and gear sensor. Its part numbers and the sizes of its bearings, screws and fork shafts are documented in Aprilia's parts catalogue. Its shapes are drawn to fit, from the catalogue's drawing and photographs, because no part was measured.
+- **Plate.** One new part carries the drum's bearing, the pawls' lock plate and the detent. It is machined from 6082-T6 and fits inside the right case half with four M6 screws and two ring dowels. In the original, the case half itself does this work.
+- **Order of the gears.** From the clutch side, both shafts now carry first, fifth, third, fourth and second gear, as the original's do (documented). The first drafts had them in number order, which the original's forks do not fit.
+- **Input shaft bearing.** With first gear at the clutch end, the hardest pull in first gear puts 6.5 kN on the clutch-side bearing of the input shaft, or 9.8 kN with the shock factor of 1.5 (calculated, [`tools/duty`](../tools/duty/results.md)). The ball bearing drawn there has a static rating of 7.8 kN (documented, SKF 6205). A roller bearing of the same size, SKF NJ 205 ECP, with 27 kN (documented, [RS 1959642](https://uk.rs-online.com/web/p/roller-bearings/1959642)), replaces it. Decision D-30 makes the same change in the modified engine, with the NUP type. The four gearbox bearings then last about 1,500 hours as a set, against 751 with the earlier gear order and the ball bearing (calculated).
+- **Which way the shaft is held.** The NJ type has a rib on one side of its inner ring. It stops the shaft moving out toward the clutch and lets it move the other way. The clutch release's push of 2.27 kN therefore still goes to the left ball bearing alone, as decision D-62 describes. The gears load that bearing only with the torque that the clutch passes, and the release pushes only with what the clutch no longer holds, so the two do not add up ([`gear_loads.txt`](../model/checks/results-261/gear_loads.txt), calculated).
+- **Forks.** The forks have to be swung round their gears into the drum after the gear shafts are in. One wall of the gearbox moves about 8 mm forward in both case halves to give the front fork that room.
+- **Oil gallery at the case joint.** One O-ring lies in a groove round the two gallery openings together. The metal between the openings is 3.5 mm wide and has no seal of its own. Oil can therefore pass from the unfiltered gallery to the filtered one if the joint gapes there, but it cannot reach the outside or the gearbox past the ring as drawn. The leak is w h³ Δp / (12 µ L). With w = 6 mm, L = 3.5 mm, Δp = 100 kPa and µ = 0.01 Pa s (assumed), it is 0.09 ml a minute at a gap of 0.01 mm and 11 ml a minute at 0.05 mm (calculated). The pump delivers about 7 litres a minute, so the larger figure is about 0.2% of the flow.
+- **Drain at the case joint.** It has its own O-ring, 10 x 1.5 mm.
+- **Other seals drawn.** O-rings at the output shaft's collar, the gear sensor, the oil filter's cap, the oil pump's housing and the water pump's spigot and front.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Sealant alone at the galleries | The joint carries pump pressure, and sealant squeezed into a gallery can break off into the oil |
+| One O-ring round each gallery opening | The openings are too close together: two grooves would leave no metal between them |
+| Bearings and seats for the selector in the case half, as the original has | The drum's ratchet could then be reached only from the clutch side, through an opening that joins the gearbox's oil to the clutch's |
+| A new selector design | The original's parts have run with this gear set, and a new design would have to be developed on a test bench |
+
+**Interface.** No frame mount, output shaft or port face moves. The selector shaft leaves the case where the original's does, within the 5 mm to which its place was scaled.
+
+**Not settled.** At 47.5 N m in second gear the left ball bearing of the input shaft carries 5.2 kN against a static rating of 4.75 kN (calculated, `gear_loads.txt`). The first drafts' order put 6.4 kN on it in first gear. The original has a bearing of the same size there and second gear at the same end (documented), so it should see a similar load. A roller bearing there could not take the clutch release's push. Decision D-71 replaces it with a larger ball bearing. The strength of the left case half was solved again with this gear order and with the selector's cuts in it, in first and second gear at 47.5 N m. Outside the left end wall of the gearbox the lowest fatigue factor is 2.3, against a target of 1.5, and none of the selector's cuts is among the weakest places (calculated, on a coarse mesh). The pad of decision D-63 is meant to bring the end wall itself above the target.
+
+The places of the drum and of the fork shafts were scaled from photographs to about 5 mm and then moved by up to 5 mm to fit. An original gear set and selector have to be measured before the case is made.
+
+Reversal: an original gear set or selector whose measurements do not fit the room drawn. The version to go back to is `1798158310-d662`.
+
+## D-62 A spacer and two shoulders that hold the custom engine's input shaft and clutch hub endways (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #278. Nothing has been built or tested. Sizes are chosen in drafting (assumed) unless marked, because no original input shaft was measured. The push, the bearing's load and its life are in [`clutch.txt`](../model/checks/results-278/clutch.txt).
+
+- **Fault.** Nothing was drawn between the clutch basket's bearing sleeve and the clutch-side bearing of the input shaft, 23 mm away. The hub nut had nothing to clamp against, and no drawn face took the inward push of the clutch release. The left bearing stood 2 mm from the shaft's shoulder. The original has a spacer under its clutch housing (documented, reference data section 4, item 14).
+- **Spacer.** A hardened steel spacer, 25 x 30 mm and 22.85 mm long, stands between the sleeve and the bearing's inner ring. A 40 mm flange at its outer end stops the basket moving inward. An O-ring of 25.12 x 1.78 mm in its bore is meant to stop engine oil creeping along the shaft into the gearbox.
+- **Shoulders.** A 31 mm collar on the shaft stands against the inner side of the same ring, so the hub nut clamps the hub, the sleeve, the spacer and the ring together. The shoulder at the left bearing now stands 0.1 mm from that bearing. The shaft can therefore move 0.1 mm endways as drawn, besides the play inside the bearings. A shim sets this on assembly.
+- **Basket.** Its sleeve is 0.15 mm longer than the basket, which is the basket's end clearance.
+- **Oil seal.** It runs on the spacer, so it changes from 25 x 40 x 7 to 30 x 40 x 7 mm. Its seat in the right case half stays, and the hole between the seal and the bearing widens from 30 to 34 mm. With the seal and the spacer drawn, the flood check finds no way from the gearbox into the clutch chest ([record](../model/checks/results-278/gearbox_flood.txt)). It can miss openings under about 2 mm across.
+- **Path of the push.** The release pushes the hub inward with 2.27 kN (calculated). The push passes through the sleeve, the spacer and the shaft to the left bearing, and from there into the left case half. That bearing, a 6203, may carry a steady axial load of up to 2.38 kN, which is half of its static rating (documented, [SKF](https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf)). The push is 96% of that limit. If the clutch is pulled in for 3% of 500 hours (assumed), it uses about 4% of the bearing's life (calculated).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Let the larger clutch-side bearing take the push | Its outer ring goes in from the gearbox, so nothing holds it against an inward push. It would need a plate and screws inside the gearbox |
+| Keep the 25 mm seal and end the spacer outside it | The nut's clamp could then not reach the bearing |
+
+**Not settled.** The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
+
+**Changed by D-61.** The clutch-side bearing is now a roller bearing, NJ 205 ECP, because first gear moved to that end. The rib of its inner ring is on the gearbox side, so the path of the push above stays as it is. The collar is 2.4 mm long, because first gear stands behind it.
+
+**Changed by D-71.** The left bearing is now a 6303, whose limit for a steady axial load is 3.28 kN. The push of 2.27 kN is 69% of that. The figures for the 6203 above are kept as the reason for the change.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch that brings its own spacer or releases outward.
+
+## D-63 Lighter case halves in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #207. Nothing has been built or tested. The figures are calculated unless marked, and are in [`case_weight.txt`](../model/checks/results-1798171408-44dd/case_weight.txt). The factors are for fatigue. They use a strength of 52.5 MPa for cast A356-T6 (assumed), against a target of 1.5 (assumed).
+
+- **Weight.** The two halves are about 450 g lighter for these changes: 411 g from the pockets and about 40 g from thinner skins and ribs. Other work in the same save put about 170 g back, so the halves went from 9.16 to 8.89 kg. The castings keep their number, alloy and process, so the only extra cost should be more detail in their printed cores (assumed; no foundry has been asked).
+- **Gearbox walls.** The top and rear walls of the gearbox were 10 to 20 mm thick (measured in the model), because the round bearing housings had set the shape of the whole box. They are now 5 mm.
+- **Outer skins and ribs.** The skins and ribs beside the crank chamber are 4 mm thick instead of 5 mm.
+- **Pockets.** Thick corners below the cylinder decks, at the joint face, below the front of the case and behind the right output bearing have pockets. The rules for their walls and corners are those of D-55. Each pocket also stays 8 mm from a joint screw's axis, and 9 mm from the axis of screw 14.
+- **Metal put back.** The calculation showed that some of the first pockets went too far:
+  - The ring round the input shaft's bearing in the right half keeps its full thickness out to a radius of 31 mm. A pocket had cut its corner, and the factor in first gear was 0.96. It is now 3.5 on two mesh sizes.
+  - Both halves keep the metal within 12 mm of the point y 198, z -50 mm, above the lower rear mounts. The pockets there had halved the landing force that these mounts carry.
+- **Strength.** In first and second gear at 47.5 N m the case has a factor of 2.3 or more, except in the left end wall of the gearbox, described next. Firing gives 1.5 or more, on an earlier shape of the same pockets, and 1.65 or more beside every new pocket. The solve of the saved shape for firing and for a landing had not finished when this was written, and its results go on issue #14.
+- **Left end wall of the gearbox.** It is 5 mm thick between the output shaft's bearing and the front and top walls. The chain pulls that bearing to the rear and bends the wall, and without more metal its factor was 0.8 to 1.0. A warm seat also grows away from the bearing's steel ring, which can then push on one half of the seat and not pull on the other half. With that load a first pad reached only 1.0 to 1.4 at several places. The wall now has these changes, which weigh about 45 g together:
+  - Pads on the inside make it about 10 mm thick in front of, above and behind the output shaft's bearing, with a radius of 2.5 mm at their feet.
+  - The boss round that bearing reaches a radius of 44.5 mm instead of 39 mm at the rear, over the 9 mm next to the wall, where it meets the gearbox's rear wall.
+  - The wall round the input shaft's left bearing is 9.5 mm thick instead of 5 mm on its upper front side, and the corner of its seat has a radius of 0.8 mm.
+  - The three screws of the output bearing's retaining plate stand 35 mm from the shaft's axis instead of 33 mm, because the lower and the rear screw hole weakened the metal beside the seat.
+  - The corner beside the sprocket guard's upper boss has a 1 mm radius.
+  With the wider bearing seat of D-71, the solve of the whole case gives a lowest factor of 1.51 in second gear and 1.64 in first gear at 47.5 N m, on elements down to 0.6 mm. The weakest place is the lower screw hole of the retaining plate. A model of the gearbox part alone, held where it is cut from the rest of the half, gives 1.76 there. The [record](../model/checks/results-207/end_wall.txt) gives the loads and the other places.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Magnesium castings | They would save 1.0 to 2.0 kg (assumed), but need a different foundry, a coating, thicker walls, and new work on creep at the screws and studs. This stays a later step in [`tools/budgets`](../tools/budgets/results.md) |
+| Walls of 3 mm | The foundry figures in D-55 give 3 to 4 mm as the least for gas-cured sand, which leaves nothing for a core that shifts |
+| Thinner main bearing walls | They are the most highly stressed part of the case |
+
+**Not covered.** The chain's pull and the running loads during a landing, the noise and vibration of the thinner gearbox walls, the residual stress of the casting, and the flow of metal into the thinner walls.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a foundry that cannot cast 4 mm walls here, a measured load above the ones used, or a crack or oil leak at one of these walls. The version to go back to is `1798163275-38eb`.
+
+## D-64 A longer oil pump, and a relief valve that spills into the pump's inlet, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. Figures are calculated in [`tools/budgets`](../tools/budgets/results.md) unless marked. Sizes are chosen in drafting (assumed).
+
+- **Pump.** (The rotors' widths, their offset and the body's length were changed by D-72.) The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
+- **Offset body.** The body stands 2.25 mm to one side of the shaft's axis, because the outer rotors do. A 38 mm outer rotor then has 4 mm of metal round it.
+- **Relief valve.** It opens at 500 kPa (assumed). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
+- **Metal round the valve.** At least 4.5 mm stands round the valve's bore and the passage (measured). The case has not been solved for stress with them in this shape.
+- **Filter.** The element stays at 30 mm across, 12 mm inside and 24 mm long, with about 71 cm² of paper. At the rev limit each cm² passes 0.11 l/min, against 0.06 to 0.1 in usual car filters (recalled). It is accepted because a longer element needs a longer tower, which would hang below the sump floor, a new element loses only 7 kPa with hot oil at the rev limit, it has a bypass, and it is to be renewed at every oil change.
+- **Oil in the tank.** The lowest level in the tank should allow for about 410 cm³ of oil that does not come back while the bike points 20 degrees downhill. It lies in the two side chests and the breather's rooms, and most of it in the front cylinder's cam box (calculated, [`tools/breather`](../tools/breather/results.md), D-59).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the valve's spill into the clutch chest | That chest's rotors would have to sweep 3.74 cm³ a turn instead of 1.39, and the pump would be about 38 mm long |
+| A relief valve inside the pump | It would save the passage in the case, but the pump would no longer accept a bought cartridge |
+| Two scavenge sets, with the side chests joined | The chest that empties first would let air in, and the other would then drain badly |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The rotors, the ports, the plates and the strainers were drawn later, in D-72. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
+
+Reversal: bought rotors of another width or offset, a relief cartridge with another outlet, or an oil analysis that shows the filter letting dirt past.
+
+## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-1798171408-44dd/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
+
+- **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 145 MPa when it is new and 184 MPa when it is worn by 1%, 2.3 times below the steel's fatigue strength (recalled). The nylon blade would have reached about 51 MPa with a new chain, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
+- **Tensioner.** Its tip needs a radius of 12 mm, so that it does not press too hard on the steel. The contact stress is at most 1,885 MPa against a limit of 2,055. No tensioner is chosen yet.
+- **The blade's end.** It curves away at a radius of 20 mm for the chain, about that of the small sprocket. The first version, `1798161279-c80a`, ended in an edge of 3 mm radius and called for a tensioner tip of 10 mm. A chain worn by 1% would have bent sharply over that edge, and the contact stress at the tensioner would have been about 2,170 MPa.
+- **Guide.** It stays in nylon. A foot at its free end stops 0.5 mm from the tunnel's wall, and is meant to limit how far the chain can bend it.
+- **Stator screws.** Their holes in the alternator cover are 8 mm deep instead of 9.5, and the screw heads are sunk 1.5 mm less.
+- **Weight.** The engine is 0.06 kg heavier.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Nylon with 50% glass, moulded, with a plain nylon face | Production engines use it, but a pair of blades would need a mould tool |
+| An aluminium plate of the same shape | Its fatigue strength of 95 MPa ([MakeItFrom](https://makeitfrom.com/material-properties/6082-T6-Aluminum), documented for 6082-T6) is below the stress, and the tensioner's steel tip would dent it |
+| A deeper blade of plain nylon | At 11 mm the stress would be about 14 MPa (from issue #279), too near the hot yield strength for a repeated load |
+| A steel plate in the guide too | The guide's screw holes leave too little depth for one without moving them in the barrel |
+
+**Interface.** No frame mount, output shaft or port face moves. No case half, barrel or head changes shape.
+
+Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
+
+## D-66 One oil hole in each half of the custom crankpin, 40° ahead of the throw, and stronger crank webs (2026-12-25)
+
+Drafting choice made by Claude, not by the owner, for issues #258 and #299. One oil hole to each rod bearing replaces the pair 61° either side of the outward end of the throw. The webs change because the crank was weaker than recorded beside the crankpin. Nothing has been built. The sizes and angles of the holes, webs, grooves and edges are chosen in drafting (assumed) and defined in [`crank.part.txt`](../model/source/crank.part.txt). The calculations below test those choices.
+
+- **Layout.** Each rod bearing gets oil from one 4 mm hole, 40° ahead of the throw in the direction the crank turns. The 3 mm drilling from the main journal and the 4 mm hole across that journal (D-20) stay as they were.
+- **Oil supply.** The film's own pressure pushes oil out of the bearing's sides, and the holes have to replace it. The new hole passes 24% to 73% of that loss, and the old pair passed 18% to 37% ([`tools/rodfilm`](../tools/rodfilm/results.md), calculated for five cases). In one case, the strongest cycles at 2,000 rpm, the old pair passed more: 32% against 24%.
+- **Oil film.** The thinnest film in the strongest cycles at 2,000 rpm passes beside the old trailing hole. The film's pressure there reaches 91 MPa, so the hole would let the load press oil out of the film. At the new hole it reaches 43 MPa (calculated).
+- **Webs.** Each web is 56 mm wide at the main journal (was 50) and still 46 mm at the crankpin (assumed, chosen by trying the widths in the table below). The groove round each main journal has a radius of 1.5 mm (was 2.5; both assumed), because the larger one took metal from behind the corner beside the crankpin.
+- **Crank strength.** The lowest fatigue factor is at that corner. It is 1.56 and 1.57 on two meshes, on the upper torque estimate at 7,000 rpm, and 1.70 at 42 N m and 2,000 rpm. The target is 1.5 (calculated; strengths and target assumed, [record](../model/checks/results-1798161279-c80a/crank_fatigue.txt)). The grooves round the main journals give 1.67 and 1.70. In the strongest cycles the lowest factor is 1.29. Someone who did not draw the crank solved it again on another mesh and also found 1.56 ([issue #299](https://github.com/rjbarbour/aprilia-450/issues/299)). The crank before this change gave 1.37, 1.49 and 1.13. The factors of 1.61 and 1.75 recorded earlier were wrong, because the mesh lost the oil drillings and the grooves round the main journals (#299).
+- **Edges.** The mouths in the crankpin, and those of the main journals on the crankpin's side, have a 1 mm radius. The rim beside the crankpin's groove, which was 0.5 mm wide, is chamfered. So is the outer edge of each counterweight, which came within 0.41 mm of the right case half (measured).
+- **Strength at the holes.** The lowest fatigue factors, on the upper torque estimate from 5,000 to 9,000 rpm, are in the table ([record](../model/checks/results-1798161279-c80a/crank_oil_holes.txt)). All are above the target of 1.5 (assumed).
+- **Balance and mass.** The crank is 28 g heavier (measured in the model). Its unbalance with the plugs is 19,898 g mm (was 20,096), which is 98% of the best value for the heavier piston of #250 and the bolts of D-60. The shaking force at 9,000 rpm is 4.2 kN, and the best possible is 3.8 kN (calculated).
+
+| Place | Lowest factor, coarser mesh | Lowest factor, finer mesh |
+|---|---|---|
+| Mouth in the crankpin (0.33 and 0.2 mm) | 3.21 | 3.17 |
+| Where the drillings meet inside the crankpin (0.4 and 0.28 mm) | 5.84 | 5.31 |
+| Mouth of the main journal's hole, crankpin's side (0.4 and 0.25 mm) | 4.81 | 4.78 |
+| The same, the other side, drawn sharp (0.4 and 0.25 mm) | 6.69 | 6.53 |
+| Metal between the drilling and the crankpin's groove (0.4 and 0.28 mm) | 1.55 | 1.57 |
+
+| Alternative | Why it was not chosen |
+|---|---|
+| One hole at 61° | It passes only 15% to 22% of the loss |
+| Two holes, 40° either side | They pass the most oil, 50% or more. But the trailing one lies where the film is thinnest, under up to 165 MPa |
+| One hole at 30° | It passes more oil, 27% to 106%, but under up to 64 MPa at 2,000 rpm |
+| Webs 50 mm wide at both ends, or 56 and 52 mm | The first gives 1.51 and the second 1.55 at the weakest corner (calculated for the crank with the old oil holes, #299). Both put more metal on the crankpin's side, which costs 1,500 to 2,400 g mm of balance |
+
+**Limits.** The hole does not replace the whole loss, so the real film is thinner than `tools/rodfilm` says. By how much is not worked out. The oil that the moving surface drags out of the hole is left out, which makes the supply here a low figure. The holes' surfaces are taken as smooth and nitrided, and the edges inside the crank are drawn sharp and need smoothing.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a shell maker's or crank maker's own rule for the hole's place, or signs of wear beside the hole after a run.
+
+## D-67 Aluminium oil unions, narrower timing and pump gears and smaller sprocket hubs in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #210, #275, #209 and #211. It serves the working mass target of decision D-43. Nothing has been built or tested. Figures are calculated unless marked.
+
+- **Oil unions.** The six hose unions are 6061-T6 aluminium instead of steel, which saves 215 g. The tightening torques are 12 N m for the M12 lock nut, 20 N m for M14 and 30 N m for M18. With a torque factor of 0.2 (recalled) these stretch the necks to between 92 and 117 MPa, against a yield strength of 276 MPa (recalled).
+- **Source of the unions.** Five are to be turned from bar. The stock aluminium unions found, such as [Vibrant 11418](https://www.summitracing.com/parts/vpe-11418) in M18 x 1.5 (documented), have their hexagon at the seat, and these need it 16 to 36 mm out. No maker is chosen for the 45 degree union.
+- **Timing gears.** The teeth are 7 mm wide instead of 10. With 32.3 N m on the lay shaft they reach 142 MPa in bending against 430, and 852 MPa in contact against 1,500 (both limits recalled for case-hardened steel). The hubs keep their width, because the crank nut clamps one and the other is pressed onto its shaft.
+- **Oil pump gear.** The teeth are 8 mm wide instead of 12. With 5.5 N m on the pump, for both stages at 1 MPa with cold oil (assumed), they reach about 35 MPa in bending.
+- **Camshaft sprockets.** The hub is 28 mm across instead of 40. The chain's 724 N puts about 5 MPa of shear in the toothed plate where it meets the hub.
+- **Mass.** The gears save 105 g and the sprockets 89 g.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A 13 mm bore in the camshafts instead of 9 (#211) | The decompressor's shaft runs in the 9 mm bore, and the drive end of the bore has an M10 thread. Only 42 mm between them is free, and no ordinary tool can reach it |
+| The Honda CRF450X's starter motor (#209) | No published power was found, and two sellers give 0.73 and 0.964 kg. On the drawn gears a motor smaller than the 600 W stand-in is calculated to stop on a cold engine (`model/checks/cranking.py`, with an assumed motor curve and assumed drag) |
+
+**Not covered.** A knock on a hose tail, and wear of the narrower teeth over the engine's life. The 600 W stand-in itself is calculated to stop on a cold engine from half of the starting positions; #209 holds that question.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a union that cracks or loosens; a higher measured torque on the camshaft drive; or a maker's part that fits as it is.
+
+## D-69 Coolant hoses from the water pump to the barrels, and a turned barrel spigot, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. The description and the gaps are in [`model/README.md`](../model/README.md#coolant-hoses-from-the-water-pump-to-the-barrels-issue-13), and the pressures are in [`tools/budgets`](../tools/budgets/results.md).
+
+- **One outlet that divides.** The pump body has one neck of 15 mm bore, which divides into two spigots of 11 mm bore. Two separate outlets do not fit beside the front cylinder head. The front barrel gets 51% of the flow and the rear barrel 49% (calculated), so no restrictor is needed.
+- **Moulded hoses.** Each hose has a bore of 16 mm and a wall of 2.5 mm, and is moulded to its bends (chosen). Straight hose bent by hand would kink at a radius of 24 mm (recalled rule: a bend radius of at least about four times the bore for straight hose).
+- **Barrel spigot.** It points towards the front and up instead of straight out, because the crankcase breather's union now stands in the old direction. Both barrels stay the same part. The least wall round its bore is 2.45 mm (measured).
+- **Pump screws.** Their holes go right through the alternator cover's wall, so the threads are sealed with thread sealant. The lay shaft sprocket turns 2 mm behind the wall, which leaves no room for blind holes.
+- **Weight.** The engine is 0.11 kg heavier.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Two separate outlets on the pump | The second hose would touch the front cylinder head |
+| One hose to a coolant passage in the crankcase | It would cross the case joint, where a leak would put coolant into the oil |
+| Spigots of 13 mm bore | They would need a larger hose, and there is 2.8 mm between the front hose and the head |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The pump should give 74 to 117 kPa at the rev limit and the circuit needs about 68 kPa, between 48 and 97 (calculated, with the radiators and the thermostat assumed). At the worst ends of both ranges the pump would give less than the planned 39 l/min. The smallest gaps, 1.3 mm between the hoses at the fork and 2.3 mm from a clip to the breather's union, have not been checked for vibration.
+
+Reversal: a measured pump and circuit that do not reach the flow, hoses that rub, or a radiator layout that asks for another outlet. The version to go back to is `1798161279-c80a`.
+
+## D-70 Spark plug heat range, and a plug cap inside its tube, for the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #285. It completes the spark plug of D-46. Nothing has been built or tested. The search, with its sources, is on [issue #285](https://github.com/rjbarbour/aprilia-450/issues/285).
+
+- **Heat range.** The plug stays the NGK MAR8B-JDS, heat range 8. NGK lists the same number for every RXV and SXV 450 (documented). The custom engine has the same bore and should make less power, 47 hp against 53 (calculated), so its plug should run no hotter than the original's. The MAR9B-JDS is the colder plug to try if the first plugs show overheating. This compares engines and does not calculate the plug's temperature.
+- **Cap.** The cap has a resistor of 5 kΩ, as the original's has (documented, [reference data, section 15](reference/engine-reference-data.md)). It sits wholly inside the tube, whose bore is 20 mm (chosen in drafting for D-46, defined in [`shared.json`](../model/shared.json)). The cap's body is 18.6 mm across (assumed), which leaves 0.7 mm all round (calculated). A rubber lip seals in the bore. No published cap was found with a size that is shown to fit the tube, so it is drawn to be made.
+- **Lead and coils.** A lead 7 mm across (assumed, a common size) turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
+- **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there was scaled from the side view in Aprilia's service manual, page 3-61, and is good to about 1.5 mm (estimated, not checked on a motorcycle). The shock's shape is a guess (assumed).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A coil that stands on the plug | The oil tank passes about 10 mm above the front cylinder's cover (calculated from the bike mock-up). The Bosch Motorsport S19 coil enters the tube but stands 33 mm above the cover (documented size) |
+| A stick coil on the rear cylinder only | The two cylinders would need different ignition parts |
+| A colder plug from the start | It would foul more easily at the low loads of lane riding (recalled) |
+
+**Not settled.** The inside of the cap, the clip on the plug's terminal, and the lead's least bend radius. The height of this plug's terminal was not found, so the older CR8EB's is drawn. Water can stand in the mouth of the front tube above the lip. The front plug still has to be reached with the oil tank off.
+
+**Interface.** No frame mount, output shaft or port face moves. The two coils need a place on the frame.
+
+Reversal: a published cap that fits the tube; a lead that cannot take the bend; or plugs that show the wrong heat range.
+
+## D-71 A larger left bearing on the custom engine's input shaft (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #294. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`gear_loads.txt`](../model/checks/results-294/gear_loads.txt) and [`clutch.txt`](../model/checks/results-294/clutch.txt).
+
+The left end of the gearbox input shaft now runs in a 6303 ball bearing, 17 x 47 x 14 mm, in place of a 6203, 17 x 40 x 12 mm.
+
+| | 6203, the original's size | 6303, chosen |
+|---|---|---|
+| Static rating (documented, SKF: [6203](https://uk.rs-online.com/web/p/ball-bearings/1440838), [6303](https://uk.rs-online.com/web/p/ball-bearings/2868202)) | 4.75 kN | 6.55 kN |
+| Rating over the greatest load, 5.2 kN in second gear at 47.5 N m, without a shock factor | 0.92 | 1.26 |
+| Push of the clutch release, 2.27 kN, as a share of the limit for a steady axial load ([SKF](https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf), documented) | 96% | 69% |
+| Dynamic rating (documented, same sources) | 9.95 kN | 14.3 kN |
+| Basic life over the reference ride of `tools/duty`, with its shock factor of 1.5 (assumed) | 2,028 h | 6,215 h |
+| Life of the four gearbox bearings as a set | 1,500 h | 2,844 h |
+
+- **Reason.** Torque in second gear loads the 6203 above its static rating, and the clutch release leaves it almost no margin for a clutch that pushes harder. The original has a bearing of the same size there, and second gear beside it (documented), so it should see a similar load. The change therefore adds margin. It does not correct a failure that has been seen.
+- **With the shock factor of 1.5** the load in second gear is 7.8 kN, which is 1.2 times the static rating of the 6303. A short load of that size can leave small dents in the bearing's tracks and make it noisier.
+- **Left case half.** The seat is 47 mm across and 14 mm deep. At least 4.9 mm of metal is left round it and 5.1 mm behind it (sampled in the model, [`bearingwall.txt`](../model/checks/results-294/bearingwall.txt)). The engine review measured 4.2 mm at the thinnest near the seat, in front of and below the shaft's axis, on a finer mesh.
+- **Retaining plate of the output bearing.** It has three equal notches, because the wall round the wider seat passes through its edge. The ring is 5 mm wide at a notch and still covers the outer ring of the output bearing.
+- **Sprocket guard screws.** Both change from M6 x 20 to M6 x 12, and their holes from 15.5 to 8 mm deep, so that the lower hole ends 4 mm before the level of the seat. The screws hold over 6 mm of thread.
+- **Input shaft.** It does not change, because it comes from the original engine. As drawn, its end fills 12 of the bearing's 14 mm.
+- **Oil.** With the whole engine drawn, the only way found out of the gearbox is its breather ([record](../model/checks/results-294/gearbox_flood.txt)). The check can miss openings under about 2 mm across.
+- **Weight.** The engine is 0.06 kg heavier (measured in the model).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the 6203 | The margins in the table above |
+| A roller bearing of the 6203's size, NUP 203 ECP, 14.3 kN static (documented, [SKF](https://uk.rs-online.com/web/p/roller-bearings/2101448)) | Its ribs should not carry the release's push while no radial load is on the bearing (recalled), and no other bearing holds the shaft against that push |
+
+**Not settled.** The shoulder on the shaft that takes the push is drawn 20 mm across, which leaves a step of 1.5 mm round the 17 mm end. SKF asks for a wider shoulder for a 6303, about 22.6 mm (recalled). The original shaft has to be measured, and a hardened washer may be needed. The strength of the left case half was solved with the wider seat for the gearbox's left end wall only (D-63).
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original shaft whose end or shoulder does not suit the wider bearing.
+
+## D-72 The inside of the oil pump, three strainers, and two oil jets for each piston, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #296. Nothing has been built or tested. Sizes are chosen in drafting (assumed), and the figures are calculated from the drawn shapes or in [`tools/budgets`](../tools/budgets/results.md), unless marked. The description is in [`model/README.md`](../model/README.md#inside-of-the-oil-pump-strainers-and-piston-oil-jets-issue-296).
+
+- **Two jets for each piston.** One stands on the inlet side of the cylinder's mouth and one on the exhaust side. With one jet on either side alone, the lowest fatigue factor in the piston's ring grooves stays near 1.25 to 1.28, against the target of 1.5. With both sides cooled at 3,100 W/(m² K) it rises to about 1.57 (calculated on a quick mesh, issue #250). The rod stops a single jet from reaching both sides. With the jets as drawn, cooled at 2,650 W/(m² K) on the strip between the pin bosses and 1,000 elsewhere, the lowest factor in the ring grooves of the piston of D-73 is 1.51 on one mesh and 1.53 on a finer one. The centre of the crown is then at 280 °C, against 309 °C without jets (all calculated at full throttle, issue #250).
+- **Holes of 1.05 mm.** Each jet throws about 1.1 l/min at 465 kPa and cools a disc of 20 mm radius with about 2,650 W/(m² K) on average (calculated with the published formulas of Liu and Lienhard for a free jet on a flat plate, with oil of 9 mm²/s). A larger hole asks for wider pump rotors than there is room for.
+- **Where the oil comes from.** The two inlet jets take it from the rear cylinder head's drilling, and the front exhaust jet from the front head's drilling. A steel pipe in the alternator chest brings it to the rear exhaust jet, because a drilling would cut into the bearing wall. Three sprung valves shut the jets below 200 kPa (assumed), so that the bearings keep their oil at idle.
+- **Pump rotors are made parts.** The inner rotors have four lobes and the outer ones five. They sweep 0.369 cm³ a turn for each mm of width. They are 4.8 mm wide for the feed, 7.8 mm for the crank chamber and 3.9 mm for each side chest. No published rotor set fits: the widths of the sets found differ, or the sets are 12 to 22 mm too wide for the case (documented, [comparison on issue #296](https://github.com/rjbarbour/aprilia-450/issues/296)).
+- **Plates.** Three steel plates, 2.2 mm thick, part the sets. Each stands on three feet, so that the oil's pressure cannot push it against the rotors. Each set has 0.04 mm of room endways (assumed).
+- **Strainers.** One stands over each of the three places that the scavenge rotors draw from. Their holes are 1.5 to 2.5 mm across.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| One jet for each piston, with a hole of 1.2 or 1.5 mm | It wets one side of the crown only, and the ring grooves stay near 1.28 |
+| A second hole in the same jet, aimed at the exhaust side | The rod is in the way for most of the turn |
+| Four holes of 0.85 mm, which need no more oil than two of 1.2 mm | They cool with about 2,000 W/(m² K), and the ring grooves would reach about 1.4 |
+| Bought rotors | None of the published sets has the widths, and a bought set needs a longer pump than the case can hold |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The springs of the three valves are not calculated. The jets are held by a bond and by staking, and a jet that came loose would fall into the crank chamber. The oil's cooling of the crown is calculated for a flat plate, and a piston that moves may be cooled less or more. The margin in the ring grooves is small and follows this cooling closely: on an earlier piston with less metal under the top ring, the factor was 1.46 at 2,650 W/(m² K) and 1.40 at 2,300 (calculated). A smaller hole, or a jet on one side only, should therefore be expected to bring the grooves below 1.5. The ways between the pump's body and its pocket are closed only by a gap of 0.05 mm and sealing compound.
+
+Reversal: a piston that is measured to run cool enough without the exhaust jets, a jet that loosens in a test, or bought rotors that fit.
+
+## D-73 Rounded pin bosses, opened pin bores and narrower rings for the custom engine's piston (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #250. Nothing has been built or tested. The stresses, factors, temperatures and pressures are calculated and are in [`piston_pin.txt`](../model/checks/results-1798161279-c80a/piston_pin.txt), unless marked. The sizes of the parts are chosen in drafting (assumed) and defined in [`piston.part.txt`](../model/source/piston.part.txt), [`piston_ring.part.txt`](../model/source/piston_ring.part.txt) and [`small_end_bush.part.txt`](../model/source/small_end_bush.part.txt).
+
+**Result.** Every place meets the target factor of 1.5 on the average cycle when two oil jets cool the crown of each piston, one on each side of the pin. The jets are being drawn for issue #296 and are not in the model yet. Without them the roots of the ring grooves reach only 1.26, so the piston depends on oil reaching both sides of the crown. Issue #250 stays open until the jets are settled.
+
+| Place, average cycle, target 1.5 | No jets | Jets on both sides of the pin, first and finer mesh |
+|---|---|---|
+| Roots of the ring grooves | 1.26, **missed** | 1.51, 1.53 |
+| Pin bores | 1.46, **missed** | 1.56, 1.56 |
+| Everything else: crown, bosses, skirt | 1.71 | 1.86, 2.04 on two of the seven load states |
+| Gudgeon pin, on a recalled strength | 1.82 | 1.71, 1.84 on the same two |
+| Temperature at the crown's centre | 309 °C | 280 °C |
+
+- **Alloy.** The piston stays in forged 2618. Its hot fatigue strength now has sources: at 10 million cycles 116 MPa at 200 °C, 95 at 250 and 63 at 300 (documented, read from figure 12 of [Han and others, 2026](https://doi.org/10.1002/adem.202503187)), and at 100 million cycles 82 MPa at 200 °C and 49 at 315 (documented, [Giacopini and others, 2015](https://iris.unimo.it/retrieve/e31e1250-9de7-987f-e053-3705fe0a095a/Manuscript_Rev2.pdf)). No equal data was found for 4032, so it is not chosen.
+- **Fault.** The earlier piston had a rounded root on the right boss and a sharp one on the left. The inner edges of its pin bores, its circlip grooves and its ring grooves were sharp too, so no stress there could settle.
+- **Bosses and bores.** Both bosses have the same radii: 4.5 mm where they meet the crown on the inside, 3 mm on the outside and 5 mm at the panels. The circlip grooves are round. Each pin bore opens towards its ends, by 0.015 mm on the radius at the inner end and 0.011 mm at the end of the pin, because the loaded pin bends. The bore should be made to within 0.004 mm of that shape (assumed).
+- **Rings and grooves.** The two compression rings are 2.6 mm wide on the radius instead of 2.9. The gas presses the top ring down on the land below it, and the land bends about the root of the groove. A narrower ring makes that lever shorter. The two upper grooves are 3.3 mm deep instead of 3.5, and their roots are fully round, with a radius of 0.5 mm. The land under the top ring is 3.4 mm thick instead of 3.0, so the second ring sits 0.4 mm lower. The oil ring's groove has a radius of 0.4 mm. Each radius starts 0.23 mm behind its ring. A ring maker lists 1.0 mm rings of 2.6 mm for a 75 mm bore (documented, [RIK ring size list, volume 22](https://www.daitomoparts.com/CostaRica/img/catalogos/Rik/Lista%20de%20Medidas%20Anillos%20RIK%20(Ring%20Size%20List)%20Vol.22.pdf)). None was found listed for 76 mm.
+- **Skirt.** The corner where the skirt's side cut meets the ring belt has a radius of 3 mm. It was drawn sharp and reached 1.42 when the piston is pulled down at 9,000 rpm.
+- **Small-end bush.** Its bore opens towards each end by 0.016 mm on the radius. The pin's highest pressure on the bush falls from about 440 to about 170 MPa.
+- **Mass.** The piston weighs 228.5 g, 4.3 g more than before, and its two compression rings weigh about 1 g less together (measured in the model).
+- **Method.** The pin, the bosses and the small end are solved in contact, at the temperatures of full throttle.
+- **Heat.** The heat that each face takes up or gives off is taken from two published piston models, without adjustment, and the burning gas heats the crown alone. Without a jet the crown's centre comes out at 309 °C and the metal above the pin at 235 °C. Both lie inside the ranges documented for car engines with port injection, 270 to 310 °C and 200 to 250 °C ([DieselNet](https://dieselnet.com/tech/combustion_piston-cool.php)). An earlier version of this sum also heated the side of the crown and the top groove with the burning gas. It gave 1.45 at the crown and 1.15 in the grooves of the wider rings.
+
+**What the groove figure depends on.**
+
+1. Each piston has two jets with 1.05 mm holes. Each cools the crown's underside at 2,650 W/(m² K) where its oil lands, between the bosses (calculated for issue #296). Splashed oil cools the rest at 1,000 (documented for a petrol engine). Before the land was made thicker, the grooves reached 1.56 at 3,100, 1.46 at 2,650 and 1.40 at 2,300, so the result follows the cooling closely. The cooling of 2,650 is for the oil pressure at 9,000 rpm. At 5,000 rpm it is 2,220. The gas also heats the piston less there, but that case has not been solved.
+2. One jet on one side is not enough. Even at 3,100 the grooves reached only 1.28 on the land of 3.0 mm, because the other side stays hot.
+3. Part of the stress in the grooves is steady and comes from uneven heat. Hot aluminium creeps, so this part fades. On published creep tests of the alloy at 230 °C ([data](https://doi.org/10.5281/zenodo.15864549)), the factor of 1.51 becomes about 1.7 after 15 hours at full throttle, which is about what 500 hours of riding contain ([`fade.py`](../tools/strength/piston/fade.py)). The table does not count this gain.
+
+**Strongest single cycles at 7,000 rpm.** With jets on both sides the factors are 1.35 in the grooves, 1.58 at the crown, 1.10 in the bores and 1.45 in the pin.
+
+**Life.** The strength at 10 million cycles is used, because the engine needs about 3.4 million cycles at full throttle in 500 hours (calculated from the share in section 2 of the design basis). On the strength at 100 million cycles the factors with jets on both sides are 1.29 in the grooves, 1.32 at the crown and 1.11 in the bores.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Rings of 2.3 mm on the radius | A quick solve gave 0.05 more in the grooves. Fewer such rings are listed |
+| A powder alloy such as DISPAL S232 | It is stronger at 200 °C and expands less ([data sheet](https://www.granges.com/globalassets/09.-kampanjer/04.-granges-powder-metallurgy/03.-portfolio/granges_dispal-s232.pdf)), but no fatigue strength was found for it at 200 to 300 °C, and it stretches only 1% before it breaks when cold |
+| A larger radius under the crown, 6 mm | It added 1.3 g and did not raise the factor in the grooves |
+| Bores opened by 0.025 mm at the inner end | The pin then pressed on a shorter length, and the factor in the bores fell to 1.15 |
+
+**Not covered.** The side force on the skirt, the stress of warming up and cooling down, and the oil film in the bores. How well a narrower ring seals and scrapes has not been worked out. No piston or ring maker has been asked.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.6 mm.

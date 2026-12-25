@@ -6,6 +6,7 @@ part "Piston ring" {
   designation "Piston ring {bore} x {height}"
   param bore: length = 76 in 74..82 "Bore"
   param height: length = 0.97 in 0.8..2.5 "Height"
+  // why: the two compression rings are placed 2.6 mm wide, to keep their grooves shallow. A ring maker lists 1.0 mm rings of 2.6 mm for a 75 mm bore (documented, RIK ring size list, volume 22); none was found listed for 76 mm
   param radial: length = 2.9 in 2..3.5 "Radial width"
   sketch plan on xy { ring = circle(d: bore) - circle(d: bore - 2 * radial) - rect(0.4, 8, center: [0, bore / 2 - 2]) }
   ring = extrude(plan, height, both: true)

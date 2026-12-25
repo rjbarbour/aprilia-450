@@ -1,0 +1,11 @@
+partdown 2
+part "Sensor contact" {
+  material "Brass" (density: 0.0085 g/mm3)
+  color "#c9a24a"
+  bought
+  designation "Original sensor pillar, Aprilia AP9150003"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  sketch plan on xy(-2.6) { c = circle(d: 2.5) }
+  pillar = extrude(plan, 3.48)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
