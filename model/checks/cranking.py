@@ -1,18 +1,28 @@
 # Whether a starter motor can turn the engine over top dead centre, with both decompressors working and with one stuck.
 # Reads the engine's sizes from the part files and the pin's lift from decompressor.py. Run:  python3 model/checks/cranking.py
 # Every line marked "assumed" is a guess until a motor is chosen: no maker's curve was found. Air leaking past the rings is left out, which makes the pressure too high.
-import contextlib, io, math
+import contextlib, io, json, math, pathlib, re
 import numpy as np
 with contextlib.redirect_stdout(io.StringIO()):
     import decompressor as dc
 
+CRANK = pathlib.Path(__file__).parents[2] / 'tools/cranktrain'
+
+def teeth(part):
+    """The tooth count of each gear drawn in a part, in the order of the file."""
+    found = [int(n) for n in re.findall(r'\bgear\((\d+),', dc.text(part))]
+    if not found: raise SystemExit(f'no gear found in {part}.part.txt')
+    return found
+
+(PINION,), (BIG, SMALL), (DRIVEN,) = teeth('starter'), teeth('starter_idler_a'), teeth('sprag_gear')
 POWER = (600, 480, 400)            # W at the motor's shaft: the stand-in in the model; the original's motor (documented, reference data section 2); a small one (assumed)
 FREE = 14000                       # motor rpm with no load, at a battery sagging under it: assumed
-RATIO, LOSS = (53 / 11) * (60 / 12), 0.85          # gear teeth, from the part files; share of torque left after two gear pairs: assumed
-INERTIA = 5.27e-3                  # kg m2 at the crank, twice the 2,637 kg mm2 of tools/cranktrain/twist.md
+RATIO, LOSS = (DRIVEN / SMALL) * (BIG / PINION), 0.85          # the single idler between them does not change the ratio; share of torque left after two gear pairs: assumed
+HALF = re.search(r'half as much inertia again, which is ([\d,]+) kg mm²', (CRANK / 'twist.md').read_text(encoding='utf-8'))
+INERTIA = 2 * int(HALF[1].replace(',', '')) * 1e-6          # kg m2 at the crank
 ARMATURE = 1.5e-5                  # kg m2, the motor's own: assumed
 DRAG = {'warm': 5., 'cold': 14.}   # N m at the crank against the turning, oil and rings: assumed
-FIRE = 283                         # degrees from the front cylinder's firing to the rear's; model/README.md
+FIRE = json.loads((CRANK / 'inputs.json').read_text(encoding='utf-8'))['geometry']['firing_interval']['value']   # degrees from the front cylinder's firing to the rear's
 STEP = 0.25                        # crank degrees
 
 def gas_torque(a, p):

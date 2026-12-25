@@ -78,6 +78,9 @@ part "Crankcase, right half" {
   lug_toe = extrude(lug_toe_plan, 28.6, down: true)
   lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 8)
   lug_corner_side = fillet(edges(near: [-74, -37.24, 135.87]), 3)
+  // why: the wedge's underside met the case's side in a sharp corner at x = -65 (#14)
+  sketch lug_foot_plan on xz(-8) { foot = offset(offset(polygon([[-78.6, 128], [-78.6, 123.5], [-65, 123.5], [-65, 114], [-58, 114], [-58, 128]]), 4), -4) }
+  lug_foot = extrude(lug_foot_plan, 51)
   // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
   pressure_boss = tube(along: [[-54, -54.83, -62.99], [-54, -73.46, -66.72]], d: 18)
   main_feed_boss = tube(along: [[-43, -62.0, -55.31], [-43, -72.15, -64.36]], d: 13)

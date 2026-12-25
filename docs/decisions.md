@@ -658,6 +658,12 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Casting process.** The halves are sand castings with printed cores, as the design basis has it. Every core pulls along the crank axis, from the joint face or from the side chest.
 - **Draft.** No draft is drawn, because printed sand needs none ([ZHY Casting](https://www.zhycasting.com/sand-3d-printing-in-engine-block-casting/), documented). If patterns are made later, the draft is 1.5 degrees, within the 1 to 2 degrees given for gas-cured sand ([Fundimoldes](https://www.fundimoldes.com/en/casting/), documented). It would narrow the pockets with depth and add at most about 0.8 kg to the two halves (calculated from the straight walls in the model).
 - **Least wall.** New walls are 4 mm or more, and 5 mm where they hold oil, gas, a bearing or a screw. Fundimoldes gives 3 to 4 mm for gas-cured sand and 4 to 5 mm for green sand. Inside corners are 3 mm or more, and faces to be machined need about 2 mm of extra metal ([Metal Castings](https://metal-castings.com/sand-casting-design-guidelines-draft-angles-wall-thickness-tolerances/), documented).
+- **Corners drawn.** A recheck found square inside corners in the case halves where the calculated stress rose without limit as the mesh got finer ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14)). They are now drawn as follows:
+  - The right upper mount lug has a radius of 3 mm beside the front barrel.
+  - The left upper mount lug and the rib beside it have one rear face, with one radius of 6 mm at its foot.
+  - The recess for the frame's lug at the left lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame.
+  - The gearbox pocket of issue #207 stops short of that mount.
+  - The hollow behind the left bearing wall reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall.
 
 | Alternative | Why it was not chosen |
 |---|---|
@@ -844,13 +850,13 @@ Reversal: a gasket maker who asks for more clamp or cannot vary the thickness; a
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #285. It completes the spark plug of D-46. Nothing has been built or tested. The search, with its sources, is on [issue #285](https://github.com/rjbarbour/aprilia-450/issues/285).
 
 - **Heat range.** The plug stays the NGK MAR8B-JDS, heat range 8. NGK lists the same number for every RXV and SXV 450 (documented). The custom engine has the same bore and should make less power, 47 hp against 53 (calculated), so its plug should run no hotter than the original's. The MAR9B-JDS is the colder plug to try if the first plugs show overheating. This compares engines and does not calculate the plug's temperature.
-- **Cap.** A cap with a 5 kΩ resistor sits wholly inside the tube, 0.7 mm clear of it all round, with a rubber lip that seals in the bore. No published cap was found with a size that is shown to fit the 20 mm tube, so it is drawn to be made.
-- **Lead and coils.** A 7 mm lead turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
-- **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there is good to about 1.5 mm, and the shock's shape is a guess.
+- **Cap.** The cap has a resistor of 5 kΩ, as the original's has (documented, [reference data, section 15](reference/engine-reference-data.md)). It sits wholly inside the tube, whose bore is 20 mm (chosen in drafting for D-46, defined in [`shared.json`](../model/shared.json)). The cap's body is 18.6 mm across (assumed), which leaves 0.7 mm all round (calculated). A rubber lip seals in the bore. No published cap was found with a size that is shown to fit the tube, so it is drawn to be made.
+- **Lead and coils.** A lead 7 mm across (assumed, a common size) turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
+- **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there was scaled from the side view in Aprilia's service manual, page 3-61, and is good to about 1.5 mm (estimated, not checked on a motorcycle). The shock's shape is a guess (assumed).
 
 | Alternative | Why it was not chosen |
 |---|---|
-| A coil that stands on the plug | The oil tank passes about 10 mm above the front cylinder's cover. The Bosch Motorsport S19 coil enters the tube but stands 33 mm above the cover (documented size) |
+| A coil that stands on the plug | The oil tank passes about 10 mm above the front cylinder's cover (calculated from the bike mock-up). The Bosch Motorsport S19 coil enters the tube but stands 33 mm above the cover (documented size) |
 | A stick coil on the rear cylinder only | The two cylinders would need different ignition parts |
 | A colder plug from the start | It would foul more easily at the low loads of lane riding (recalled) |
 
