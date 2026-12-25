@@ -12,12 +12,12 @@ At each speed the inlet pressure ratio is the raised set's 1.144, or the lower o
 |---|---|---|---|---|---|---|---|---|---|
 | 2,000 | 1.100 | 42.0 | 12 | 7.0 | 30.6 (51) | 37.0 (62) | 19.0 | 19.0 | 21 |
 | 3,000 | 1.066 | 42.0 | 18 | 6.9 | 29.2 (49) | 35.4 (60) | 18.5 | 18.5 | 20 |
-| 4,000 | 1.061 | 42.0 | 24 | 6.9 | 27.9 (47) | 34.1 (57) | 18.3 | 18.3 | 20 |
-| 5,000 | 1.070 | 42.0 | 29 | 6.9 | 26.5 (44) | 32.8 (55) | 18.1 | 18.1 | 20 |
+| 4,000 | 1.061 | 42.0 | 24 | 6.9 | 27.8 (47) | 34.1 (57) | 18.2 | 18.2 | 20 |
+| 5,000 | 1.070 | 42.0 | 29 | 6.9 | 26.4 (44) | 32.7 (55) | 18.1 | 18.1 | 20 |
 | 6,000 | 1.086 | 42.0 | 35 | 7.0 | 24.8 (42) | 31.2 (52) | 18.0 | 18.0 | 20 |
-| 7,000 | 1.107 | 42.0 | 41 | 7.1 | 23.0 (39) | 29.5 (50) | 17.9 | 17.9 | 20 |
-| 8,000 | 1.133 | 42.0 | 47 | 7.3 | 20.9 (35) | 27.5 (46) | 17.9 | 17.9 | 20 |
-| 9,000 | 1.144 | 40.6 | 51 | 7.3 | 17.7 (30) | 24.3 (41) | 17.3 | 17.3 | 19 |
+| 7,000 | 1.107 | 42.0 | 41 | 7.1 | 22.9 (39) | 29.4 (49) | 17.8 | 17.8 | 20 |
+| 8,000 | 1.133 | 42.0 | 47 | 7.3 | 20.8 (35) | 27.4 (46) | 17.7 | 17.7 | 19 |
+| 9,000 | 1.144 | 40.6 | 51 | 7.3 | 17.6 (30) | 24.2 (41) | 17.1 | 17.1 | 19 |
 
 ### Modified original, 12:1
 
@@ -41,7 +41,7 @@ The rating that leaves 10% to 15% over the strongest cycles.
 
 | Engine | Worst speed | Strongest cycles, MPa | Rating needed, MPa |
 |---|---|---|---|
-| Custom | 2,000 | 62 | 68 to 72 |
+| Custom | 2,000 | 62 | 68 to 71 |
 | Modified original | 2,000 | 67 | 73 to 77 |
 
 ## Upper estimate of the torque, from the pipe model
@@ -54,12 +54,12 @@ The torque at each speed is the upper end of the 10 to 90% range in `tools/airfl
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2,000 | 38.5 | 1.036 | 6.5 | 7.0 | 48 | 51 | 58 | 62 | 17.6 | 19.0 |
 | 3,000 | 42.3 | 1.071 | 6.9 | 6.9 | 49 | 49 | 60 | 60 | 18.6 | 18.5 |
-| 4,000 | 43.6 | 1.085 | 7.1 | 6.9 | 48 | 47 | 59 | 57 | 18.8 | 18.3 |
-| 5,000 | 46.0 | 1.130 | 7.5 | 6.9 | 48 | 44 | 60 | 55 | 19.6 | 18.1 |
-| 6,000 | 48.0 | 1.177 | 7.8 | 7.0 | 48 | 42 | 60 | 52 | 20.2 | 18.0 |
-| 7,000 | 47.7 | 1.193 | 7.9 | 7.1 | 44 | 39 | 56 | 50 | 20.0 | 17.9 |
-| 8,000 | 46.9 | 1.204 | 7.9 | 7.3 | 40 | 35 | 52 | 46 | 19.7 | 17.9 |
-| 9,000 | 45.1 | 1.206 | 7.9 | 7.3 | 34 | 30 | 46 | 41 | 18.9 | 17.3 |
+| 4,000 | 43.6 | 1.085 | 7.1 | 6.9 | 48 | 47 | 59 | 57 | 18.8 | 18.2 |
+| 5,000 | 46.0 | 1.130 | 7.5 | 6.9 | 48 | 44 | 60 | 55 | 19.5 | 18.1 |
+| 6,000 | 48.0 | 1.177 | 7.8 | 7.0 | 48 | 42 | 60 | 52 | 20.1 | 18.0 |
+| 7,000 | 47.7 | 1.193 | 7.9 | 7.1 | 44 | 39 | 56 | 49 | 19.9 | 17.8 |
+| 8,000 | 46.9 | 1.204 | 7.9 | 7.3 | 40 | 35 | 52 | 46 | 19.5 | 17.7 |
+| 9,000 | 45.1 | 1.206 | 7.9 | 7.3 | 34 | 30 | 46 | 41 | 18.7 | 17.1 |
 
 ### Modified original
 
@@ -112,7 +112,7 @@ Pressure acts out to the ring where the gasket seals. The gasket's opening as dr
 
 ## Low-speed running
 
-Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00527 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
+Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00526 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
 
 | Custom engine, state | rpm | Peak pressure, MPa | Speed swing |
 |---|---|---|---|

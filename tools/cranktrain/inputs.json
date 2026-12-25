@@ -16,11 +16,11 @@
     "oil_feed": {"from": "model/source/crank_train.asm.txt", "match": "use main_shell_left = .*feed_turn: (-?[\\d.]+) deg", "note": "Main bearing feed hole, degrees from the rearward axis, up positive"}
   },
   "masses": {
-    "piston_group": {"value": 296.64, "status": "measured in the model at version 1798089238-b311", "note": "Piston 224.3, pin 51.2, rings 20.2, clips 0.94"},
-    "rod_parts": {"value": [["rod half", 192.7, 52.299, 281.7], ["cap", 73.1, -16.354, 28.25], ["small-end bush", 9.1, 104, 0.74], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model at version 1798089238-b311, titanium rod and cap; inertia of the shell and the bush calculated as thin rings", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
-    "crank_mass": {"value": 2964, "status": "measured in the model at version 1798089238-b311", "note": "Steel 2,718, four tungsten alloy balance plugs 246"},
-    "crank_unbalance": {"value": 20096, "unit": "g mm", "status": "measured in the model at version 1798089238-b311, with the balance plugs", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
-    "crank_inertia": {"value": 3098, "status": "measured in the model at version 1798089238-b311, about the crank's axis, with the balance plugs"},
+    "piston_group": {"value": 299.8, "status": "measured in the model with the piston of issue #250", "note": "Piston 228.5, pin 51.2, rings 19.2, clips 0.94"},
+    "rod_parts": {"value": [["rod half", 192.4, 52.383, 280.7], ["cap", 71.6, -16.429, 27.38], ["small-end bush", 9.1, 104, 0.74], ["shell pair", 22.7, 0, 7.6], ["bolt", 18.16, -3.95, 3.06, 25.5], ["bolt", 18.16, -3.95, 3.06, 25.5], ["pin", 0.31, 0, 0, 25.5], ["pin", 0.31, 0, 0, 25.5]], "status": "measured in the model with the bolt and pins of issue #259, titanium rod and cap; inertia of the shell and the bush calculated as thin rings", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
+    "crank_mass": {"value": 3001, "status": "measured in the model with the webs and oil hole of D-66", "note": "Steel 2,755, four tungsten alloy balance plugs 246"},
+    "crank_unbalance": {"value": 19898, "unit": "g mm", "status": "measured in the model with the webs of D-66 (8,779 for the steel), and 11,119 added for the balance plugs", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
+    "crank_inertia": {"value": 3089, "status": "measured in the model with the webs of D-66, about the crank's axis (2,547 for the steel), and 542 added for the balance plugs"},
     "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced. The rotor of decision D-52 has 2,007, which adds 0.3% to the crank train and is not put in here"}
   },
   "original_masses": {
@@ -38,7 +38,7 @@
     "_note": "Inputs to twist.py. Diameters and places along the shaft are read from the crank's drawn outline",
     "web_in": {"from": "model/source/crank.part.txt", "match": "let web_in = ([\\d.]+)"},
     "web_t": {"from": "model/source/crank.part.txt", "param": "web_t"},
-    "web_width": {"from": "model/source/crank.part.txt", "match": "to: \\[0, throw\\], width: ([\\d.]+),"},
+    "web_width": {"from": "model/source/crank.part.txt", "param": "web_main", "note": "The web narrows to 46 mm at the crankpin, which this leaves out"},
     "timing_gear_x": {"from": "model/source/crank.part.txt", "match": "frame timing_seat = place\\(origin: \\[-([\\d.]+),"},
     "pinion_x": {"from": "model/source/crank.part.txt", "match": "frame pinion_seat = place\\(origin: \\[-([\\d.]+),", "note": "Outer face of the pinion; its middle is half a face width nearer"},
     "taper_grip": {"value": 10, "status": "assumed: length of the rotor's taper from its large end that still twists with the crank before the rotor takes the torque"},

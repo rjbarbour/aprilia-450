@@ -83,8 +83,8 @@ Least oil film on the 42 N m curve, by the method of `tools/rodfilm`, with oil a
 | Engine | rpm | Highest load, average cycle, MPa | Strongest cycles, MPa | Least film, average cycle, µm | Strongest cycles, µm |
 |---|---|---|---|---|---|
 | Original, 13:1 | 2,000 | 59 | 71 | 0.61 | 0.50 |
-| Original, 13:1 | 11,500 | 41 | 41 | 0.76 | 0.72 |
+| Original, 13:1 | 11,500 | 41 | 41 | 0.78 | 0.74 |
 | Modified, 12:1 | 2,000 | 56 | 67 | 0.64 | 0.53 |
-| Modified, 12:1 | 10,000 | 31 | 41 | 0.88 | 0.83 |
+| Modified, 12:1 | 10,000 | 31 | 41 | 0.90 | 0.85 |
 | Modified, piston 15% heavier | 2,000 | 56 | 67 | 0.64 | 0.53 |
-| Modified, piston 15% heavier | 10,000 | 33 | 39 | 0.86 | 0.80 |
+| Modified, piston 15% heavier | 10,000 | 33 | 39 | 0.88 | 0.82 |

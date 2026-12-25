@@ -1,7 +1,7 @@
 partdown 2
 part "Connecting rod" {
   // why: titanium takes 43% off the mass of the rod and its cap, which cuts the load on the bearings at speed and the counterweight the crank needs
-  // why: titanium wears badly against steel, so the side faces that run against the crank webs and the other rod are to be coated, with sprayed molybdenum or chromium nitride, and the small end has a copper alloy bush
+  // why: titanium wears badly against steel, so the side faces that run against the crank webs and the other rod are to be coated, with sprayed molybdenum or chromium nitride (sources in docs/reference/rod-bolts.md), and the small end has a copper alloy bush
   // rough: the coating's thickness is not drawn; the coating firm must confirm it
   material "Titanium 6Al-4V" (density: 0.00443 g/mm3, modulus: 113800 MPa, yield: 830 MPa)
   color "#7d848c"
@@ -15,7 +15,7 @@ part "Connecting rod" {
   param bush_wall: length = 1 in 0.75..1.5 "Wall of the bush in the small end"
   param piece: count = 0 in 0..1 "0 rod, 1 cap"
   param cap_crown: length = 12 in 6.5..14 "Cap thickness at its crown"
-  // why: the bolts stand 25.5 mm from the centre, which leaves 2.5 mm of metal between each bolt hole and the big-end bore (it was 1.5 mm at 24.5). The bolt heads seat 14 mm below the joint and run in a groove 62.5 mm in radius in the crank chamber; further out or lower and they would come closer than 1.5 mm to the case
+  // why: the bolts stand 25.5 mm from the centre, which leaves 2.5 mm of metal between each bolt hole and the big-end bore (it was 1.5 mm at 24.5). The bolt heads seat 14 mm below the joint and run in a groove in the crank chamber (BOLT_GROOVE in model/generators/cases.py); further out or lower and they would come closer than 1.5 mm to the case
   let bolt_y = 25.5
   let seat_z = -14
   param small_wall: length = 7.5 in 4..9 "Metal and bush round the pin"
@@ -48,22 +48,28 @@ part "Connecting rod" {
   pocket_back = mirror(pocket, across: yz)
   frame bolt_a = place(origin: [0, bolt_y, seat_z], z: [0, 0, -1], x: [1, 0, 0])
   frame bolt_b = place(origin: [0, -bolt_y, seat_z], z: [0, 0, -1], x: [1, 0, 0])
-  // why: each bolt screws into the rod half, which is tapped M8 x 1 from 4 mm above the joint to the top of the shoulder, 14 mm of thread. Below the thread the hole is reamed 8.0 through the 14 mm of the cap ear and 4 mm into the rod, and the bolt's ground shank fits it, which is meant to locate the cap sideways (not tested). The first draft had plain clearance holes in both halves and nothing for the bolt to screw into
-  // rough: the bolt stretch or torque-and-angle figure comes from the bolt maker; the fit of shank and hole is not toleranced here
-  bolt_ream_a = hole(bolt_a, at: [0, 0], d: 8, depth: 18)
-  bolt_ream_b = hole(bolt_b, at: [0, 0], d: 8, depth: 18)
-  bolt_tap_a = hole(bolt_a, at: [0, 0], thread: "M8x1", depth: 32, thread_depth: 32)
-  bolt_tap_b = hole(bolt_b, at: [0, 0], thread: "M8x1", depth: 32, thread_depth: 32)
+  // why: each bolt screws into the rod half, which is tapped M8 x 1 from 4 mm above the joint to the top of the shoulder, 14 mm of thread. Below the thread the hole is 8.3 mm through the 14 mm of the cap ear and 4 mm into the rod, clear of the bolt
+  // rough: the bolt's stretch comes from its maker; decision D-35 sets the preload
+  bolt_clear_a = hole(bolt_a, at: [0, 0], d: 8.3, depth: 18)
+  bolt_clear_b = hole(bolt_b, at: [0, 0], d: 8.3, depth: 18)
+  bolt_tap_a = hole(bolt_a, at: [0, 0], thread: "M8x1", depth: 33, thread_depth: 33)
+  bolt_tap_b = hole(bolt_b, at: [0, 0], thread: "M8x1", depth: 33, thread_depth: 33)
+  // why: the bolt that can be bought has a necked shank, which can't locate the cap, so two 2.5 mm pins in the joint do it, one beside each bolt on opposite sides. The first draft relied on an 8 mm fitted shank, which no bolt on sale was found to have
+  // rough: the pins' fits are not chosen: a press fit in the rod and a sliding fit in the cap are meant
+  let pin_x = 7
+  frame dowel_a = place(origin: [pin_x, bolt_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_b = place(origin: [-pin_x, -bolt_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  dowel_hole_a = cut(along: [[pin_x, bolt_y, -4.25], [pin_x, bolt_y, 4.25]], d: 2.5)
+  dowel_hole_b = cut(along: [[-pin_x, -bolt_y, -4.25], [-pin_x, -bolt_y, 4.25]], d: 2.5)
   // why: two oil holes 40 degrees either side of the top, where the stress test shows the ring of the small end is least stressed. A single hole at the very top sat at the most stressed point when the piston pulls on the rod
   let oil_s = 0.6428
   let oil_c = 0.766
   small_oil_a = cut(along: [[0, (small_d / 2 + small_wall + 1) * oil_s, length + (small_d / 2 + small_wall + 1) * oil_c], [0, (small_d / 2 - 1) * oil_s, length + (small_d / 2 - 1) * oil_c]], d: 2.5)
   small_oil_b = cut(along: [[0, -(small_d / 2 + small_wall + 1) * oil_s, length + (small_d / 2 + small_wall + 1) * oil_c], [0, -(small_d / 2 - 1) * oil_s, length + (small_d / 2 - 1) * oil_c]], d: 2.5)
-  // why: a 15 mm pocket through the thick part of the cap beside each seat gives room for the bolt head and a thin-wall socket, with a 1.5 mm radius where the pocket meets the seat. It leaves 3.8 mm of metal between the pocket and the big-end bore at the nearest point (the first draft had 1.16 mm)
-  // rough: the head is drawn 5 mm high. A standard twelve-point head is about 8 mm high and would need the groove in the crank chamber about 3 mm deeper; not settled
-  sketch pocket_a_plan on yz { pocket_a = polygon([[bolt_y, seat_z], [bolt_y + 7.5, seat_z], [bolt_y + 7.5, -45], [bolt_y, -45]], corner: [0, 1.5, 0, 0]) }
+  // why: a 16 mm pocket through the thick part of the cap beside each seat gives room for the bolt head and a 10 mm socket 14.3 mm across (one maker's deep socket, documented in docs/reference/rod-bolts.md). A 1.5 mm radius where the pocket meets the seat leaves the seat flat under a head 13 mm across; a 1 mm radius there brought the fatigue factor down to 1.2 to 1.3 against 1.5 (calculated). The pocket leaves 3.3 mm of metal to the big-end bore at the nearest point (calculated; the first draft had 1.16 mm)
+  sketch pocket_a_plan on yz { pocket_a = polygon([[bolt_y, seat_z], [bolt_y + 8, seat_z], [bolt_y + 8, -45], [bolt_y, -45]], corner: [0, 1.5, 0, 0]) }
   seat_a = cut(pocket_a_plan, axis: y, at: bolt_y)
-  sketch pocket_b_plan on yz { pocket_b = polygon([[-bolt_y, seat_z], [-bolt_y - 7.5, seat_z], [-bolt_y - 7.5, -45], [-bolt_y, -45]], corner: [0, 1.5, 0, 0]) }
+  sketch pocket_b_plan on yz { pocket_b = polygon([[-bolt_y, seat_z], [-bolt_y - 8, seat_z], [-bolt_y - 8, -45], [-bolt_y, -45]], corner: [0, 1.5, 0, 0]) }
   seat_b = cut(pocket_b_plan, axis: y, at: -bolt_y)
   // The cap is the half below the pin centre
   seam = split(by: xy, half: 1 - piece)

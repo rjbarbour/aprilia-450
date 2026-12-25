@@ -1,11 +1,11 @@
-# Crank oilways: is there metal all round each drilling, and does each cross hole break out on both sides of the pin?
+# Crank oilways: is there metal all round each drilling, and is the hole from each drilling to the crankpin's surface open?
 # Probes the crank alone, in its own axes. Run:  python3 model/checks/crankoil.py [margin outside the hole wall, mm]
 import pathlib, sys, re, math, numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 margin = float(sys.argv[1]) if len(sys.argv) > 1 else 1.5
 src = open(paths.PROJECT / 'crank.part.txt').read()
 par = {k: float(v) for k, v in re.findall(r'param (\w+): \w+ = ([-\d.]+)', src)}
-fx, main_d, pin_d, throw, rise = par['feed_x'], par['main_d'], par['pin_d'], par['stroke'] / 2, par['feed_rise']
+fx, main_d, pin_d, throw, rise, lead = par['feed_x'], par['main_d'], par['pin_d'], par['stroke'] / 2, par['feed_rise'], math.radians(par['pin_lead'])
 hole = lambda name: float(re.search(r'\b%s = cut\(.*\], d: ([\d.]+)\)' % name, src).group(1))    # a drilling's diameter, as the crank has it
 rows = []; tag = []
 def ring(name, a, b, d):
@@ -18,8 +18,7 @@ def ring(name, a, b, d):
 for s, nm in ((-1, 'front rod feed'), (1, 'rear rod feed')):
     ring(nm, [s * fx, 0, -main_d / 2], [s * 10.2, 0, throw + rise], hole('feed_r'))
     ring(nm + ', across the journal', [s * fx, 0, -main_d / 2], [s * fx, 0, main_d / 2], hole('cross_r'))
-    h = math.sqrt(pin_d * pin_d / 4 - rise * rise)
-    ring(nm + ', cross hole', [s * 10.2, -h, throw + rise], [s * 10.2, h, throw + rise], 4)
+    ring(nm + ', hole to the pin surface', [s * 10.2, -pin_d / 2 * math.sin(lead), throw + pin_d / 2 * math.cos(lead)], [s * 10.2, 0, throw + rise], hole('pin_oil_r'))
 f = paths.scratch('crankoil.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
 paths.probe(f, str(paths.PROJECT), '--only', 'crank.part')
 d = np.loadtxt(f + '.out', usecols=0)

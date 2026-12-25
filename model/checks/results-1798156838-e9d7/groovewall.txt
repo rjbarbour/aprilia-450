@@ -1,0 +1,5 @@
+On the rods, bolts, pins and case groove of issue #259, drawn on version 1798156838-e9d7. Calculated.
+Printed by model/checks/groovewall.py: the deeper groove takes no metal from the ring behind it that the earlier cases had.
+
+case_left: 5040 points probed 0.5 to 3.0 mm behind the groove; in metal before 2255, after 2479; in metal before and not after: 0
+case_right: 5040 points probed 0.5 to 3.0 mm behind the groove; in metal before 2436, after 2513; in metal before and not after: 0
