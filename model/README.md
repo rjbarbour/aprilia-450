@@ -49,7 +49,7 @@ A record took about two and a half minutes on four processor cores (measured). T
 `checks/contacts.py` lists every pair of parts that touch, and reports any part that touches nothing. The build tool reports overlaps but not gaps, so a part that floats does not show in a build.
 
 ```
-python3 model/checks/contacts.py record custom     # after any change to source/: about a minute, needs the 3D Builds command
+python3 model/checks/contacts.py record custom     # after any change to source/: about ten minutes, or four if few parts changed; needs the 3D Builds command
 python3 model/checks/contacts.py check             # judge the committed records: needs only Python
 ```
 

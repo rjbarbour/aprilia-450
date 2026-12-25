@@ -7,7 +7,7 @@ part "Selector pawl carrier" {
   // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
   // why: turns inside the ratchet when the arm moves its pin, and carries two pawls, one for each direction. +Y points away from the selector shaft
   sketch plan on yz(-54.6) { slots = turn(rect(9.4, 5.2, center: [11, 0]), 120 deg) + turn(rect(9.4, 5.2, center: [11, 0]), -120 deg)
-    disc = circle(r: 13.4) - circle(r: 4.7) - slots
+    disc = circle(r: 13.4) - circle(r: 4.64) - slots
   }
   carrier = extrude(plan, 5.3, down: true)
   head_room = cut(along: [[-54, 0, 0], [-56.1, 0, 0]], d: 12.4)

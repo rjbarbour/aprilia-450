@@ -79,27 +79,27 @@ def drawn_by(project, body):
     return f'  use {name} = part("{assembly}"{sizes})', assembly
 
 
-def fine_shape(project, folder, body, coarse):
-    """One body's shape, meshed from a model that holds only that body: the whole model takes minutes for each."""
+def fine_shape(project, folder, body, shape):
+    """One body's shape, meshed from a model that holds only that body: the whole model takes minutes for each.
+
+    The command names a shape by its contents, so the name shows that the body drawn alone is the one in the model, and
+    a mesh kept from an earlier run can be used again.
+    """
+    kept = paths.SCRATCH / "fine" / (re.sub(r"\W", "-", shape) + ".json")
+    if kept.exists():
+        return json.loads(kept.read_text(encoding="utf-8"))
     line, part = drawn_by(project, body)
     small = pathlib.Path(tempfile.mkdtemp(dir=folder))
     shutil.copy(project / f"{part}.txt", small)
     (small / "main.asm.txt").write_text(f'partdown 2\nassembly "{body}" {{\n{line}\n}}\n', encoding="utf-8")
-    alone = built(small, small)
-    if len(alone["bodies"]) != 1:
-        raise Problem(f"asked for the mesh of {body} alone and was given {[name_of(one) for one in alone['bodies']]}")
-    shape = alone["shapes"][alone["bodies"][0]["shape"]]
-    apart = max(abs(one - other) for one, other in zip(extent(shape), extent(coarse)))
-    if apart > 5 * coarse["tolerance"]:
-        raise Problem(f"{body} drawn alone is not the shape it has in the model: its extent differs by {apart:.2f} mm")
-    return shape
-
-
-def extent(shape):
-    """The least and the largest x, y and z of a shape."""
-    import numpy
-    points = numpy.frombuffer(base64.b64decode(shape["positions"]), "<f4").reshape(-1, 3).astype(float)
-    return [*points.min(0), *points.max(0)]
+    alone = built(small, small)["shapes"]
+    if list(alone) != [shape]:
+        raise Problem(f"{body} drawn alone is not the shape that it has in the model")
+    kept.parent.mkdir(exist_ok=True)
+    unfinished = small / "shape.json"
+    unfinished.write_text(json.dumps(alone[shape]), encoding="utf-8")
+    unfinished.rename(kept)
+    return alone[shape]
 
 
 def meshes(project):
@@ -111,7 +111,7 @@ def meshes(project):
         coarse = {body["shape"]: name_of(body) for body in whole["bodies"] if shapes[body["shape"]]["tolerance"] > FINE}
         # Each run of the command works in one process, so a few run side by side
         with concurrent.futures.ThreadPoolExecutor(max(1, (os.cpu_count() or 1) - 1)) as pool:
-            shapes.update(zip(coarse, pool.map(lambda one: fine_shape(project, folder, one[1], shapes[one[0]]), coarse.items())))
+            shapes.update(zip(coarse, pool.map(lambda one: fine_shape(project, folder, one[1], one[0]), coarse.items())))
     still = [name for shape, name in coarse.items() if shapes[shape]["tolerance"] > FINE]
     if still:
         raise Problem(f"these parts could not be meshed to {FINE} mm: {', '.join(still)}")
