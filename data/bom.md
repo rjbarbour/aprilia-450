@@ -8,13 +8,13 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 57 | 202 |
-| Bodies counted in the model | no model | 469 |
+| Lines | 57 | 212 |
+| Bodies counted in the model | no model | 488 |
 | Standard XV part | 40 | 10 |
 | Aprilia parts bin | 0 | 0 |
-| Global parts bin | 0 | 28 |
-| Off the shelf | 12 | 108 |
-| Custom | 5 | 56 |
+| Global parts bin | 0 | 29 |
+| Off the shelf | 12 | 112 |
+| Custom | 5 | 61 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
@@ -62,7 +62,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Ring dowel, case joint | 2 | Hollow dowel 10 x 7 x 12 | Steel | bought | Off the shelf |  |  |
 | Ring dowel, case joint at screws 14 and 16 | 2 | Hollow dowel 11 x 8 x 12 | Steel | bought | Off the shelf |  |  |
 | Ring dowel, cylinder head | 4 | Hollow dowel 14 x 10.6 x 12 | Steel | bought | Off the shelf |  |  |
-| Dowel pin, barrel to case | 2 | Dowel pin 5 x 10, m6 | Hardened steel | bought | Off the shelf |  |  |
+| Dowel pin 4 x 10, barrel to case and cam cap | 10 | Dowel pin 4 x 10, m6 | Hardened steel | bought | Off the shelf |  | One for each barrel, and two in each cam cap |
 | O-ring, barrel spigot | 2 | O-ring 82.22 x 2.62 mm, FKM 75 | FKM rubber | bought | Off the shelf |  | AS568 size 152, 82.22 x 2.62 (recalled) |
 | Main bearing half-shells, pair | 2 | Plain main half-shells, pair, 38 x 41 x 24, with an oil groove in the upper half only and a feed hole | Steel-backed bearing | bought | Off the shelf |  | Size the crank to suit a bought shell |
 | Upper mount spacer | 1 |  | 7075-T6 | saw then turn | Custom |  |  |
@@ -80,8 +80,9 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cylinder barrel | 2 |  | A356-T6 | cast then heat_treat then machine then coat | Custom |  |  |
 | Cylinder head | 2 |  | AlSi7Cu0.5Mg0.3-T7 | cast then heat_treat then machine | Custom |  |  |
-| Head stud | 4 | Stud M12 x 1.25 to M10 x 1.25, 132.5 long, waisted, with flanged nut | 4340 steel | bought | Off the shelf |  |  |
-| Head stud | 4 | Stud M12 x 1.25 to M10 x 1.25, 136.5 long, waisted, with flanged nut | 4340 steel | bought | Off the shelf |  |  |
+| Head stud | 4 | Stud M12 x 1.25 to M10 x 1.25, 132.5 long, waisted | 4340 steel | bought | Custom |  | Made to order: M12 x 1.25 in the case, a 7.5 mm shank and M10 x 1.25 at the nut (calculated, decision D-53) |
+| Head stud | 4 | Stud M12 x 1.25 to M10 x 1.25, 136.5 long, waisted | 4340 steel | bought | Custom |  | Made to order: M12 x 1.25 in the case, a 7.5 mm shank and M10 x 1.25 at the nut (calculated, decision D-53) |
+| Head stud nut | 8 | Flange nut M10 x 1.25, class 10, flange 20 | Steel | bought | Off the shelf |  |  |
 | Head stud washer | 8 | Hardened and ground washer, 10.5 x 22 x 3 | 4340 steel | bought | Off the shelf |  |  |
 | Head gasket | 2 | Multi-layer steel head gasket, 76 bore, 0.75 thick | Stainless steel, multi-layer | bought | Custom |  |  |
 | Valve cover | 2 |  | AZ91 magnesium | cast then machine then coat | Custom |  |  |
@@ -118,7 +119,6 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Rocker pin | 4 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Cam cap and rocker post | 4 |  | 6061-T6 | machine | Custom |  |  |
 | Cam cap screw | 8 | Socket head cap screw M6 x 35, 8.8 | Steel | bought | Off the shelf |  |  |
-| Dowel pin, cam cap | 8 | Dowel pin 4 x 10, m6 | Hardened steel | bought | Off the shelf |  | Two in each cap |
 | Decompressor shaft | 2 |  | Case-hardened steel | machine then heat_treat then grind | Custom |  |  |
 | Decompressor lift pin | 2 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Decompressor weight | 2 |  | Steel | machine | Custom |  | Release speed calculated in model/checks/decompressor.py, not tested |
@@ -135,11 +135,14 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Lay shaft left sprocket and pump drive gear | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Cam sprocket | 2 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Cam chain | 2 | Cam chain, 6.35 mm pitch, 84 links | Steel | bought | Off the shelf |  | Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5 |
-| Cam chain guide | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each chain's tight run. A trimmed guide from another engine might serve; none has been checked |
-| Cam chain tensioner blade | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each chain's slack run. A blade from another engine might serve; none has been checked |
+| Cam chain guide, front | 1 |  | PA66 nylon, molybdenum filled | mold | Custom |  | On the front chain's tight run. A trimmed guide from another engine might serve; none has been checked |
+| Cam chain guide, rear | 1 |  | PA66 nylon, molybdenum filled | mold | Custom |  | As the front, with a shorter foot at its free end |
+| Cam chain tensioner blade, steel plate | 2 |  | 8620 steel | laser then machine then heat_treat then grind | Custom |  | One on each chain's slack run. A blade from another engine might serve; none has been checked |
+| Cam chain tensioner blade, nylon face | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each blade |
+| Dowel pin, tensioner blade | 2 | Dowel pin 3 x 10, m6 | Hardened steel | bought | Off the shelf |  | Pressed into the blade's plate |
 | Shoulder screw for the chain guide and blade | 6 | Shoulder screw, 8 mm shoulder 16 long, M6 x 11, with sealing washer | Steel | bought | Off the shelf |  |  |
-| Cam chain tensioner | 2 | Cam chain tensioner, spring and one-way catch, two M6 screws 30 apart, 14 mm spigot | 6061-T6 | bought | Global parts bin |  | Needs 16.9 mm of reach at the front and 18.7 mm at the rear with a new chain, and 12.7 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen |
-| Tensioner plunger, front | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | Part of the tensioner. Drawn on its own so that it can stand at two lengths |
+| Cam chain tensioner | 2 | Cam chain tensioner, spring and one-way catch, two M6 screws 30 apart, 14 mm spigot | 6061-T6 | bought | Global parts bin |  | Needs 16.6 mm of reach at the front and 18.6 mm at the rear with a new chain, and 12.9 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen |
+| Tensioner plunger, front | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | Part of the tensioner. Drawn on its own so that it can stand at two lengths. Its tip needs a radius of 10 mm (D-65) |
 | Tensioner plunger, rear | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | As the front |
 | Tensioner screw | 4 | Socket head cap screw M6 x 14 | Steel | bought | Off the shelf |  |  |
 | Lay shaft bearing, left | 1 | Deep-groove ball bearing 12 x 21 x 5 | Bearing steel | bought | Off the shelf |  |  |
@@ -217,7 +220,9 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Input shaft bearing, left, 17 x 40 x 12 | 1 | Deep-groove ball bearing 17 x 40 x 12 | Bearing steel | bought | Off the shelf |  |  |
 | Output shaft bearing, right, 17 x 47 x 14 | 1 | Deep-groove ball bearing 17 x 47 x 14 | Bearing steel | bought | Off the shelf |  | The size of the original (documented). SKF 6303 fits |
 | Output shaft bearing, sprocket side, NUP 205 ECP | 1 | Cylindrical roller bearing NUP 205 ECP, 25 x 52 x 15 | Bearing steel | bought | Off the shelf |  | A roller bearing of the same size as the original's, which is a roller bearing too (reference data section 11): static rating 27 kN (documented, https://uk.rs-online.com/web/p/roller-bearings/2101450) against a load of 11.3 kN (calculated). No price checked |
-| Input shaft oil seal, 25 x 40 x 7 | 1 | Oil seal 25 x 40 x 7 | Nitrile rubber on steel | bought | Off the shelf |  |  |
+| Input shaft spacer | 1 |  | 8620 steel | turn then heat_treat then grind | Custom |  | Stands between the clutch-side bearing and the clutch basket. The original has a spacer there (documented), whose sizes are not known |
+| O-ring, input shaft spacer, 25.12 x 1.78 | 1 | O-ring 25.12 x 1.78 mm, FKM 75 | FKM rubber | bought | Off the shelf |  |  |
+| Input shaft oil seal, 30 x 40 x 7 | 1 | Oil seal 30 x 40 x 7 | Nitrile rubber on steel | bought | Off the shelf |  | Runs on the input shaft spacer. A catalogue size (documented, https://uk.rs-online.com/web/p/seals/2673352). It parts two oils, so a type with a lip for each side should be asked for |
 | Output shaft oil seal, 32 x 40 x 5 | 1 | Oil seal 32 x 40 x 5 | Nitrile rubber on steel | bought | Off the shelf |  | The size of the original (documented). It runs on the collar |
 | Selector shaft oil seal, 15 x 21 x 3 | 1 | Oil seal 15 x 21 x 3 | Nitrile rubber on steel | bought | Off the shelf |  | The size of the original's AP9150393 (documented) |
 | Output bearing retaining plate | 1 |  | Steel | laser | Custom |  |  |
@@ -247,8 +252,13 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Injector fuel cap | 2 | Fuel rail cap for one top-feed injector, 14 mm bore, 8 mm hose tail, one M5 fixing | 6061-T6 | turn then mill then coat | Custom |  |  |
 | Fuel cap screw | 2 | Socket head cap screw M5 x 14, class 8.8, with a spring washer | Steel | bought | Off the shelf |  |  |
 | Spark plug | 2 | NGK MAR8B-JDS, thread M10 x 1, reach 19 mm, hexagon 14 mm | Steel | bought | Off the shelf | NGK MAR8B-JDS | M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range not checked for this engine |
-| Alternator rotor | 1 | Permanent-magnet flywheel rotor, 350 W class, taper bore | Steel with magnets | bought | Global parts bin |  |  |
-| Alternator stator | 1 | Stator, 12 V 350 W | Copper and iron | bought | Global parts bin |  |  |
+| Alternator rotor | 1 |  | 34CrNiMo6 steel, hardened and tempered | machine then heat_treat then grind | Custom |  | Hub, web and shell in one piece, with eleven teeth for the crank position sensor. Inertia 2,007 kg mm2 with its magnets (calculated, decision D-52) |
+| Alternator rotor magnets, set of 12 | 1 | Twelve arc magnets, 46.5 mm inner radius, 3 thick, 24 long, high-temperature grade | Neodymium magnet | bought | Global parts bin |  | Grade, glue and number of poles are assumed |
+| Alternator stator | 1 | Stator, 12 V, 300 W class, 91 outside, 40 bore, 24 long | Copper and iron | bought | Global parts bin |  | 300 W class. Not chosen: its size is assumed |
+| Stator wires, part of the stator | 1 | Three 3 mm wires, part of the stator | Copper wire and insulation | bought | Global parts bin |  | Come with the stator |
+| Grommet, stator wires | 1 | Moulded grommet, 13 x 8 with a 17 x 2 flange, for three 3 mm wires | FKM rubber | bought | Off the shelf |  | The size is assumed. No supplier has been looked for |
+| Crank position sensor | 1 | Bosch Motorsport IS-C inductive speed sensor, M10 x 1, F 02U V02 436-01 | Steel and copper | bought | Off the shelf | F 02U V02 436-01 | Bosch Motorsport IS-C, M10 x 1. Gap 0.8 mm. Its data are for a wheel of 60 teeth less two, so it has to be tried on this rotor. [Referenced page](https://www.bosch-motorsport.com/media/downloads/inductive_speed_sensor_is-c.pdf), read 2026-12-25 |
+| Locknut and sealing washer, crank position sensor, M10 x 1 | 1 | Thin nut M10 x 1, 17 across the flats, 5 high, with bonded sealing washer 10 x 16 x 1.5 | Steel | bought | Off the shelf |  |  |
 | Stator screw, M5 x 25 | 3 | Socket head cap screw M5 x 25, class 8.8 | Steel | bought | Off the shelf |  | The number and circle of the screws are assumed; they follow the alternator chosen |
 | Starter motor | 1 | Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion | Starter motor | bought | Global parts bin |  | Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5 |
 | Starter gear with one-way clutch | 1 | Starter driven gear, 53 teeth, module 1.5, with a 38.09 mm hub for a sprag clutch and a 30 mm bore for needles | 8620 steel | bought | Global parts bin |  | Complete starter drive from one engine |
@@ -259,7 +269,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | One-way clutch screw | 6 | Countersunk socket screw M6 x 10, class 10.9 | Steel | bought | Off the shelf |  |  |
 | Needle cage for the starter gear | 1 | Needle roller cage 26 x 30 x 13 | Bearing steel | bought | Off the shelf |  |  |
 | Thrust washer for the starter gear | 2 | Thrust washer 28.2 x 35.6 x 0.9 | Hardened steel | bought | Off the shelf |  |  |
-| Rotor nut and washer | 1 | Nut M14 x 1, 22 across the flats, with washer 15 x 28 x 2.5 | Steel | bought | Off the shelf |  | The original's thread and size (documented) |
+| Rotor nut and washer | 1 | Nut M18 x 1.5, class 10, 27 across the flats, 8 high, with hardened washer 18.5 x 32 x 3 | Steel | bought | Off the shelf |  | M18 x 1.5, tightened to 200 N m (calculated, decision D-52) |
 | Starter double idler pin | 1 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Starter idler pin | 1 |  | Case-hardened steel | turn then heat_treat then grind | Custom |  |  |
 | Starter idler circlip | 2 | External circlip for a 9 mm shaft, 1 mm | Spring steel | bought | Off the shelf |  |  |
@@ -387,8 +397,8 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | --- | --- | --- |
 | Modified original | Bought part with no maker's number | Main bearing half-shells; Rod bolt; Big-end half-shells; Piston ring set; Stator screw M5; Oil pump housings; Water pump shaft seals; Gearbox, complete; Front sprocket, 15 teeth; Rear sprocket, 44 teeth |
 | Modified original | Quantity not known | Flywheel weight |
-| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Ring dowel, case joint; Ring dowel, case joint at screws 14 and 16; Ring dowel, cylinder head; Dowel pin, barrel to case; O-ring, barrel spigot; Main bearing half-shells, pair; Guard screw; Small-end bush; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Stop pin, main shell; Crank thrust washer, inner; Crank thrust washer, outer; Shim between the primary pinion and the timing gear; Key, primary pinion and timing gear; Primary nut and washer; Key, alternator rotor; Piston ring; Head stud; Head stud washer; O-ring, spark plug tube, 21.95 x 1.78; Inlet valve; Exhaust valve; Inlet valve seat; Exhaust valve seat; Valve spring; Spring retainer; Collets, inlet valve; Collets, exhaust valve; Shim, inlet valve; Shim, exhaust valve; Guide, inlet valve; Guide, exhaust valve; Stem seal, inlet valve; Stem seal, exhaust valve; Thrust washer, exhaust rocker; Bucket tappet; Cam cap screw; Dowel pin, cam cap; Decompressor spring; Cam chain; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Key, lay shaft gear; Thrust washer, lay shaft; Screw M6 with a low head, lay shaft left sprocket and valve covers; Screw, cam sprocket; Timing pin, cam sprocket; Oil pump; Oil filter element; Oil filter bypass valve; Oil pressure relief valve; Oil hose union; Elbow on the oil cooler; 45 degree union, pump to cooler; Oil hose, pump to cooler; Oil hose, cooler to filter; Oil thermostat valve; Rubber mount, oil cooler; Flange nut M6, oil cooler; Screw M6, oil cooler bracket; Screw M4 x 8, breather valve and separator; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Water pump bearing, 61900, 10 x 22 x 6; Water pump circlip, 22 mm bore; Water pump circlip, 10 mm shaft; Water pump oil seal, 10 x 17 x 3; Water pump coolant seal; Water pump screw, M5 x 45; Primary pinion; Clutch basket with primary gear; Clutch basket bearing and thrust washer; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Output shaft collar; Gearbox output gear; Selector drum and shaft; Input shaft bearing, clutch side, 25 x 52 x 15; Input shaft bearing, left, 17 x 40 x 12; Output shaft bearing, right, 17 x 47 x 14; Output shaft bearing, sprocket side, NUP 205 ECP; Input shaft oil seal, 25 x 40 x 7; Output shaft oil seal, 32 x 40 x 5; Selector shaft oil seal, 15 x 21 x 3; Screw M5 x 12, retaining plate and water pump; Front sprocket; Throttle body; Inlet O-ring, 42 x 2; Throttle body screw, M6 x 25; Fuel injector; Fuel cap screw; Alternator rotor; Alternator stator; Stator screw, M5 x 25; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Starter and cover screw M6 x 16; Valve cover screw M6 x 20; Valve cover screw M6 x 50; Alternator cover screw M6 x 25; Clutch cover screw M6 x 30; Ring dowel, side covers; O-ring, starter nose, 22 x 2; Clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Selector forks, shafts and detent; Clutch spring; Clutch lifter plate; Clutch hub nut with lock washer; Clutch lifter plate screw; Clutch release bearing; Release shaft needle bearing, 12 mm; Release shaft needle bearing, 8 mm; Release shaft bush; Release shaft oil seal, 12 x 19 x 5; Clutch cable; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
+| Custom engine | Bought part with no maker's number | Case joint screw M6; Case joint screw M7; Ring dowel, case joint; Ring dowel, case joint at screws 14 and 16; Ring dowel, cylinder head; Dowel pin 4 x 10, barrel to case and cam cap; O-ring, barrel spigot; Main bearing half-shells, pair; Guard screw; Small-end bush; Rod bolt; Big-end half-shells, pair; Piston; Gudgeon pin; Gudgeon pin circlip; Stop pin, main shell; Crank thrust washer, inner; Crank thrust washer, outer; Shim between the primary pinion and the timing gear; Key, primary pinion and timing gear; Primary nut and washer; Key, alternator rotor; Piston ring; Head stud nut; Head stud washer; O-ring, spark plug tube, 21.95 x 1.78; Inlet valve; Exhaust valve; Inlet valve seat; Exhaust valve seat; Valve spring; Spring retainer; Collets, inlet valve; Collets, exhaust valve; Shim, inlet valve; Shim, exhaust valve; Guide, inlet valve; Guide, exhaust valve; Stem seal, inlet valve; Stem seal, exhaust valve; Thrust washer, exhaust rocker; Bucket tappet; Cam cap screw; Decompressor spring; Cam chain; Dowel pin, tensioner blade; Shoulder screw for the chain guide and blade; Cam chain tensioner; Tensioner plunger, front; Tensioner plunger, rear; Tensioner screw; Lay shaft bearing, left; Lay shaft bearing, right; Lay shaft circlip; Key, lay shaft gear; Thrust washer, lay shaft; Screw M6 with a low head, lay shaft left sprocket and valve covers; Screw, cam sprocket; Timing pin, cam sprocket; Oil pump; Oil filter element; Oil filter bypass valve; Oil pressure relief valve; Oil hose union; Elbow on the oil cooler; 45 degree union, pump to cooler; Oil hose, pump to cooler; Oil hose, cooler to filter; Oil thermostat valve; Rubber mount, oil cooler; Flange nut M6, oil cooler; Screw M6, oil cooler bracket; Screw M4 x 8, breather valve and separator; Oil jet to the cylinder head; O-ring, head oil riser; Oilway plug; Water pump bearing, 61900, 10 x 22 x 6; Water pump circlip, 22 mm bore; Water pump circlip, 10 mm shaft; Water pump oil seal, 10 x 17 x 3; Water pump coolant seal; Water pump screw, M5 x 45; Primary pinion; Clutch basket with primary gear; Clutch basket bearing and thrust washer; Clutch hub; Clutch plates; Clutch pressure plate; Gearbox input shaft; Gearbox output shaft; Output shaft collar; Gearbox output gear; Selector drum and shaft; Input shaft bearing, clutch side, 25 x 52 x 15; Input shaft bearing, left, 17 x 40 x 12; Output shaft bearing, right, 17 x 47 x 14; Output shaft bearing, sprocket side, NUP 205 ECP; O-ring, input shaft spacer, 25.12 x 1.78; Input shaft oil seal, 30 x 40 x 7; Output shaft oil seal, 32 x 40 x 5; Selector shaft oil seal, 15 x 21 x 3; Screw M5 x 12, retaining plate and water pump; Front sprocket; Throttle body; Inlet O-ring, 42 x 2; Throttle body screw, M6 x 25; Fuel injector; Fuel cap screw; Alternator rotor magnets, set of 12; Alternator stator; Stator wires, part of the stator; Grommet, stator wires; Locknut and sealing washer, crank position sensor, M10 x 1; Stator screw, M5 x 25; Starter motor; Starter gear with one-way clutch; Starter double idler; Starter idler; One-way clutch sprag cage; One-way clutch screw; Needle cage for the starter gear; Thrust washer for the starter gear; Rotor nut and washer; Starter idler circlip; Starter and cover screw M6 x 16; Valve cover screw M6 x 20; Valve cover screw M6 x 50; Alternator cover screw M6 x 25; Clutch cover screw M6 x 30; Ring dowel, side covers; O-ring, starter nose, 22 x 2; Clutch spring screws; Gaskets, O-rings and seals; Engine mount bolts with nuts; Selector forks, shafts and detent; Clutch spring; Clutch lifter plate; Clutch hub nut with lock washer; Clutch lifter plate screw; Clutch release bearing; Release shaft needle bearing, 12 mm; Release shaft needle bearing, 8 mm; Release shaft bush; Release shaft oil seal, 12 x 19 x 5; Clutch cable; Inlet rubber; Fuel hose, pump and pressure regulator; Engine control unit |
 | Custom engine | Quantity not known | Clutch spring screws; Gaskets, O-rings and seals |
 | Modified original | Needs renewing or adding, but listed as no longer available | Cam chain; Chain guide |
 | Custom engine | Model says made, source says bought | Piston |
-| Custom engine | Model says bought, source says custom | Crank balance plug; Head gasket; Exhaust rocker roller; Spacer, lay shaft bearing to left sprocket |
+| Custom engine | Model says bought, source says custom | Crank balance plug; Head stud; Head gasket; Exhaust rocker roller; Spacer, lay shaft bearing to left sprocket |

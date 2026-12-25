@@ -119,7 +119,7 @@ class Engine(unittest.TestCase):
         self.assertEqual(d['dish'], 0)
 
     def test_only_the_changed_parts_differ(self):
-        proposed = {'roller_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30
+        proposed = {'nup_bearing.part.txt', 'oil_cooler.part.txt'}  # decision D-30
         self.assertEqual(set(self.modified) - set(self.files), proposed)
         self.assertEqual(set(self.files) - set(self.modified), set())
         def drawn(text):
@@ -129,7 +129,7 @@ class Engine(unittest.TestCase):
                                    'starter_double.part.txt', 'starter_idler.part.txt', 'starter_ring.part.txt'})
         a, b = (f['main.asm.txt'].splitlines()[2:] for f in (self.files, self.modified))
         differ = {line for line in set(a) ^ set(b)}
-        self.assertTrue(all(any(n in line for n in ('main_bearing_right', 'out_bearing_left', 'oil_cooler', 'cooler_place')) for line in differ), differ)
+        self.assertTrue(all(any(n in line for n in ('main_bearing_right', 'nup_bearing', 'oil_cooler', 'cooler_place')) for line in differ), differ)
 
     def test_a_bearing_row_moves_both_sides(self):
         """Changing one camshaft bearing row changes the bearing, its seat in the head and its journal."""
@@ -147,7 +147,7 @@ class Engine(unittest.TestCase):
         """A proposal taken out of modified.csv leaves the Changes tab."""
         listed = lambda d: {n for r in gen.changes_tab(d, self.d)['rows'] for n in r.get('parts', [])}
         self.assertEqual(listed(self.d), set())
-        self.assertTrue({'front_piston', 'front_inlet_bucket_a', 'starter_ring', 'main_bearing_right', 'out_bearing_left', 'oil_cooler'} <= listed(self.md))
+        self.assertTrue({'front_piston', 'front_inlet_bucket_a', 'starter_ring', 'main_bearing_right', 'oil_cooler'} <= listed(self.md))
 
 
 if __name__ == '__main__':

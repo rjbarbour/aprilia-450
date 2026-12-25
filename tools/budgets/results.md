@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798156838-e9d7. 463 bodies, **40.50 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798158310-d662. 472 bodies, **40.63 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
@@ -12,11 +12,11 @@ Model version 1798156838-e9d7. 463 bodies, **40.50 kg as drawn**, against 32.4 k
 | Clutch and gearbox | 7.20 | 18% | mainshaft 1.06, shift drum 0.80, clutch pack 0.79 |
 | Rear cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
-| Crank, rods and pistons | 4.69 | 12% | crank 2.72, rear piston 0.22, front piston 0.22 |
-| Starter and generator | 3.45 | 9% | rotor 0.92, starter 0.90, stator 0.87 |
+| Crank, rods and pistons | 4.69 | 12% | crank 2.73, rear piston 0.22, front piston 0.22 |
+| Starter and generator | 3.48 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
 | Oil pump, filter and unions | 2.24 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
-| Covers, guard and spacer | 1.62 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
-| Timing drive | 0.87 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
+| Covers, guard and spacer | 1.67 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
+| Timing drive | 0.92 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
 | Case screws | 0.43 | 1% | case screw 16 0.03, case screw 4 0.03, case screw 3 0.03 |
 | Water pump | 0.27 | 1% | water pump 0.10, water pump front 0.03, water pump shaft 0.03 |
 
@@ -30,15 +30,15 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
 | End fittings of the oil cooler's hoses, not drawn | 60 | 100 | 160 |
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
-| Sensors, switches and leads | 80 | 130 | 200 |
+| Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn | 50 | 100 | 165 |
 | Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **300** | **810** | **1,570** |
+| **Sum** | **270** | **780** | **1,535** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.5 | +8.1 kg, +25% |
-| And with the parts not drawn | 41.3 (40.8 to 42.1) | +8.9 kg (+8.4 to +9.7), +27% |
-| The same, less parts the claim may leave out | 40.2 | +7.8 kg |
+| As drawn | 40.6 | +8.2 kg, +25% |
+| And with the parts not drawn | 41.4 (40.9 to 42.2) | +9.0 kg (+8.5 to +9.8), +28% |
+| The same, less parts the claim may leave out | 40.3 | +7.9 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
@@ -49,8 +49,8 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 | Engine | kg | Basis |
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.10 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.6 (39.2 to 40.3) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
-| **Difference** | **+6.7 (+5.7 to +7.9)** | 20% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+| Custom, as drawn and with the parts not drawn | 39.7 (39.3 to 40.4) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
+| **Difference** | **+6.8 (+5.8 to +8.0)** | 21% of the original; 6% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
@@ -65,12 +65,11 @@ Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cos
 | 3 | 1 | Oil hose unions in aluminium instead of steel | 215 | Tightening torque of the neck and a knock on the hose tail | Low: stock motorsport parts | Low |
 | 4 | 1 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in | 176 (102 to 222) | Cranking torque against compression with one decompressor stuck; the motor's own power figure | None: a starter is bought either way | Low |
 | 5 | 1 | Camshafts bored 13 mm instead of 9 | 110 (77 to 110) | Camshaft bending and twist at 9,000 rpm, the decompressor's pins, and the speed at which oil fills the larger bore after a cold start | Low | Low to medium: the 20 mm shaft keeps 86% of its bending stiffness |
-| 6 | 1 | Alternator rotor with 300 kg mm2 less inertia, which decision D-35 already asks for | 107 (90 to 125) | None beyond D-35, because the crank's balance plugs make up the inertia | None: a rotor is bought either way | Low, if a rotor with the right taper can be found |
-| 7 | 2 | Head studs in Ti-6Al-4V | 269 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
-| 8 | 2 | Case joint screws in Ti-6Al-4V | 187 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
-| 9 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
-| 10 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
-| 11 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
+| 6 | 2 | Head studs in Ti-6Al-4V | 269 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
+| 7 | 2 | Case joint screws in Ti-6Al-4V | 187 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
+| 8 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
+| 9 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
+| 10 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
 
 Basis of each saving, by its number:
 
@@ -79,22 +78,21 @@ Basis of each saving, by its number:
 3. Calculated from the densities, 2.70 and 7.85 g/cm3, for the same shape.
 4. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Its power and pinion are not stated. The outer figures are assumed.
 5. Calculated for a bore 105 mm long; the low figure is for 12 mm.
-6. Calculated: the inertia divided by the square of the rim radius, 53 mm in the model. The outer figures are for 58 and 49 mm.
+6. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
 7. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-8. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-9. Assumed, from the wall thickness measured in the model.
-10. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-11. Assumed: the same shape would save 32%, and thicker walls would take back about half.
+8. Assumed, from the wall thickness measured in the model.
+9. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+10. Assumed: the same shape would save 32%, and thicker walls would take back about half.
 
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 41.3 |
-| After step 1 | 39.6 (39.2 to 40.1) |
-| After steps 1 and 2 | 38.8 (38.4 to 39.4) |
-| After step 1, with half as much crank inertia again | 40.7 (40.1 to 41.4) |
+| Today | 41.4 |
+| After step 1 | 39.8 (39.4 to 40.3) |
+| After steps 1 and 2 | 39.1 (38.6 to 39.6) |
+| After step 1, with half as much crank inertia again | 40.9 (40.3 to 41.6) |
 
-The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor beyond the one that decision D-35 asks for.
+The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 
 ## Heat
 
@@ -244,7 +242,7 @@ The mixture is held 10% rich, as in the cylinder model, so real figures at a ste
 | Battery charging | 25 (10 to 50) | left out |
 | **All together** | **259 (178 to 360)** | **195 (134 to 267)** |
 | Without the fan | 199 (138 to 270) | 135 (94 to 177) |
-| Generator | 350 | 122 (88 to 175) |
+| Generator | 300 | 105 (75 to 150) |
 
 ## Chain pull on the output shaft
 

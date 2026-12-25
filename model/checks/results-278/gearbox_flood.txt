@@ -1,0 +1,8 @@
+Oil sealing of the gearbox, model/checks/gearbox_flood.py, on issue 278's change alone (commit 52338fd, made from main at 79d2f03f). The gearbox breather is the opening above the case.
+115831 points reached, 927 ml
+OPEN above the case, by way of (-21, 166, -22), (-37, 174, -22), (-37, 188, -12), (-37, 188, 12), (-39, 188, 34), (-45, 192, 48), (-45, 202, 62), (-45, 210, 78), (-45, 216, 96)
+closed to the clutch chest
+closed left of the case
+closed to the crank chamber
+closed behind the case
+closed below the case

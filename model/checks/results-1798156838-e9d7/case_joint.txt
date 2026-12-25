@@ -1,6 +1,6 @@
 Whether the screws hold the joint between the custom engine's case halves. Calculated 2026-12-25 by tools/strength/case/joint.py from the solves of the
 halves of decision D-47, which model version 1798156838-e9d7 still has. Nothing here has been tested. The assumptions are at the head of joint.py.
-The ring dowel at screw 14 is the change that D-52 makes; the solve was made without its counterbore.
+The ring dowel at screw 14 is the change that D-55 makes; the solve was made without its counterbore.
 Not counted: the swingarm's pivot shaft and the frame's bolts, which pass through both halves and should also stop them sliding near screw 10.
 
 Tightening torque 9 N m for M6 and 15 N m for M7, friction 0.1 to 0.14. Calculated.

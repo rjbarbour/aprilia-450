@@ -64,7 +64,7 @@ case-screw-m7,custom,Case joint screw M7,Cases,,off-the-shelf,,,,,,,,case_screw_
 case-dowel,custom,"Ring dowel, case joint",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=10,,,
 case-dowel-large,custom,"Ring dowel, case joint at screws 14 and 16",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=11,,,
 head-dowel,custom,"Ring dowel, cylinder head",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=14,,,
-barrel-pin,custom,"Dowel pin, barrel to case",Cases,,off-the-shelf,,,,,,,,dowel_pin.part,d=5,,,
+barrel-pin,custom,"Dowel pin 4 x 10, barrel to case and cam cap",Cases,,off-the-shelf,,,,,,,,dowel_pin.part,d=4,,,"One for each barrel, and two in each cam cap"
 spigot-o-ring,custom,"O-ring, barrel spigot",Cases,,off-the-shelf,,,,,,,,spigot_ring.part,,,,"AS568 size 152, 82.22 x 2.62 (recalled)"
 main-shell,custom,"Main bearing half-shells, pair",Cases,,off-the-shelf,,,,,,,,main_shell.part,,,,Size the crank to suit a bought shell
 mount-spacer,custom,Upper mount spacer,Cases,,custom,,,,,,,,mount_spacer.part,,,,
@@ -91,7 +91,8 @@ rotor-key,custom,"Key, alternator rotor",Crank train,,off-the-shelf,,,,,,,,woodr
 piston-ring,custom,Piston ring,Crank train,,off-the-shelf,,,,,,,,piston_ring.part,,,,
 barrel,custom,Cylinder barrel,Cylinders and heads,,custom,,,,,,,,barrel.part,,,,
 head,custom,Cylinder head,Cylinders and heads,,custom,,,,,,,,head.part,,,,
-head-stud,custom,Head stud,Cylinders and heads,,off-the-shelf,,,,,,,,stud.part,,,,
+head-stud,custom,Head stud,Cylinders and heads,,custom,,,,,,,,stud.part,,,,"Made to order: M12 x 1.25 in the case, a 7.5 mm shank and M10 x 1.25 at the nut (calculated, decision D-53)"
+head-nut,custom,Head stud nut,Cylinders and heads,,off-the-shelf,,,,,,,,stud_nut.part,,,,
 head-washer,custom,Head stud washer,Cylinders and heads,,off-the-shelf,,,,,,,,head_washer.part,,,,
 head-gasket,custom,Head gasket,Cylinders and heads,,custom,,,,,,,,head_gasket.part,,,,
 valve-cover,custom,Valve cover,Cylinders and heads,,custom,,,,,,,,valve_cover.part,,,,
@@ -120,7 +121,6 @@ roller-pin,custom,Pin for the exhaust rocker roller,Valve gear,,custom,,,,,,,,ro
 rocker-pin,custom,Rocker pin,Valve gear,,custom,,,,,,,,rocker_pin.part,,,,
 cam-cap,custom,Cam cap and rocker post,Valve gear,,custom,,,,,,,,cam_cap.part,,,,
 cam-cap-screw,custom,Cam cap screw,Valve gear,,off-the-shelf,,,,,,,,cam_cap_screw.part,,,,
-cam-cap-dowel,custom,"Dowel pin, cam cap",Valve gear,,off-the-shelf,,,,,,,,dowel_pin.part,d=4,,,Two in each cap
 decompressor-shaft,custom,Decompressor shaft,Valve gear,,custom,,,,,,,,decomp_shaft.part,,,,
 decompressor-lift-pin,custom,Decompressor lift pin,Valve gear,,custom,,,,,,,,decomp_lift_pin.part,,,,
 decompressor-weight,custom,Decompressor weight,Valve gear,,custom,,,,,,,,decomp_weight.part,,,,"Release speed calculated in model/checks/decompressor.py, not tested"
@@ -132,12 +132,15 @@ lay-shaft,custom,Timing lay shaft,Timing drive,,custom,,,,,,,,lay_shaft.part,,,,
 lay-sprocket,custom,Lay shaft left sprocket and pump drive gear,Timing drive,,custom,,,,,,,,lay_sprocket_left.part,,,,
 cam-sprocket,custom,Cam sprocket,Timing drive,,custom,,,,,,,,cam_sprocket.part,,,,
 cam-chain,custom,Cam chain,Timing drive,,off-the-shelf,,,,,,,,cam_chain.part,,,,"Lead, not chosen: DID silent chain. See docs/reference/donor-parts.md, section 5"
-chain-guide,custom,Cam chain guide,Timing drive,,custom,,,,,,,,chain_guide.part,,,,One on each chain's tight run. A trimmed guide from another engine might serve; none has been checked
-chain-blade,custom,Cam chain tensioner blade,Timing drive,,custom,,,,,,,,chain_blade.part,,,,One on each chain's slack run. A blade from another engine might serve; none has been checked
+chain-guide-front,custom,"Cam chain guide, front",Timing drive,,custom,,,,,,,,chain_guide.part,foot=3.86,,,On the front chain's tight run. A trimmed guide from another engine might serve; none has been checked
+chain-guide-rear,custom,"Cam chain guide, rear",Timing drive,,custom,,,,,,,,chain_guide.part,foot=2.67,,,"As the front, with a shorter foot at its free end"
+chain-blade,custom,"Cam chain tensioner blade, steel plate",Timing drive,,custom,,,,,,,,chain_blade.part,,,,One on each chain's slack run. A blade from another engine might serve; none has been checked
+chain-blade-face,custom,"Cam chain tensioner blade, nylon face",Timing drive,,custom,,,,,,,,chain_blade_face.part,,,,One on each blade
+chain-blade-pin,custom,"Dowel pin, tensioner blade",Timing drive,,off-the-shelf,,,,,,,,dowel_pin.part,d=3 length=10,,,Pressed into the blade's plate
 chain-screw,custom,Shoulder screw for the chain guide and blade,Timing drive,,off-the-shelf,,,,,,,,chain_screw.part,,,,
-chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,chain_tensioner.part,,,,"Needs 16.9 mm of reach at the front and 18.7 mm at the rear with a new chain, and 12.7 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen"
-tensioner-plunger-front,custom,"Tensioner plunger, front",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=16.92,,,Part of the tensioner. Drawn on its own so that it can stand at two lengths
-tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=18.74,,,As the front
+chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,chain_tensioner.part,,,,"Needs 16.6 mm of reach at the front and 18.6 mm at the rear with a new chain, and 12.9 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen"
+tensioner-plunger-front,custom,"Tensioner plunger, front",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=16.63,,,Part of the tensioner. Drawn on its own so that it can stand at two lengths. Its tip needs a radius of 10 mm (D-65)
+tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=18.59,,,As the front
 tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensioner_screw.part,,,,
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12 outer=21,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
@@ -147,7 +150,7 @@ lay-washer,custom,"Thrust washer, lay shaft",Timing drive,,off-the-shelf,,,,,,,,
 lay-spacer,custom,"Spacer, lay shaft bearing to left sprocket",Timing drive,,custom,,,,,,,,thrust_washer.part,inner=12.1 outer=16,,,
 lay-screw,custom,"Screw M6 with a low head, lay shaft left sprocket and valve covers",Timing drive,,off-the-shelf,,,,,,,,low_head_screw.part,d=6,,,
 cam-sprocket-screw,custom,"Screw, cam sprocket",Timing drive,,off-the-shelf,,,,,,,,low_head_screw.part,d=10,,,
-cam-timing-pin,custom,"Timing pin, cam sprocket",Timing drive,,off-the-shelf,,,,,,,,dowel_pin.part,d=3,,,
+cam-timing-pin,custom,"Timing pin, cam sprocket",Timing drive,,off-the-shelf,,,,,,,,dowel_pin.part,d=3 length=5,,,
 oil-pump,custom,Oil pump,Lubrication and cooling,,global-bin,,,,,,,,oil_pump.part,,,,"Bought rotors in a custom housing. Four rotor sets: feed, crank scavenge and one for each side chest. No source has been looked for, and the widths are not worked out"
 oil-pump-gear,custom,Oil pump drive gear and shaft,Lubrication and cooling,,custom,,,,,,,,oil_pump_gear.part,,,,
 oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,filter_element.part,,,,
@@ -201,7 +204,9 @@ gearbox-bearing-25,custom,"Input shaft bearing, clutch side, 25 x 52 x 15","Clut
 gearbox-bearing-17,custom,"Input shaft bearing, left, 17 x 40 x 12","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=17 outer=40,,,
 output-bearing-right,custom,"Output shaft bearing, right, 17 x 47 x 14","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,bearing.part,bore=17 outer=47,,,The size of the original (documented). SKF 6303 fits
 output-bearing-left,custom,"Output shaft bearing, sprocket side, NUP 205 ECP","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,roller_bearing.part,,,,"A roller bearing of the same size as the original's, which is a roller bearing too (reference data section 11): static rating 27 kN (documented, https://uk.rs-online.com/web/p/roller-bearings/2101450) against a load of 11.3 kN (calculated). No price checked"
-input-seal,custom,"Input shaft oil seal, 25 x 40 x 7","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=25,,,
+clutch-spacer,custom,Input shaft spacer,"Clutch, gearbox and final drive",,custom,,,,,,,,clutch_spacer.part,,,,"Stands between the clutch-side bearing and the clutch basket. The original has a spacer there (documented), whose sizes are not known"
+spacer-o-ring,custom,"O-ring, input shaft spacer, 25.12 x 1.78","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,spacer_o_ring.part,,,,
+input-seal,custom,"Input shaft oil seal, 30 x 40 x 7","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=30,,,"Runs on the input shaft spacer. A catalogue size (documented, https://uk.rs-online.com/web/p/seals/2673352). It parts two oils, so a type with a lip for each side should be asked for"
 output-seal,custom,"Output shaft oil seal, 32 x 40 x 5","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=32,,,The size of the original (documented). It runs on the collar
 selector-seal,custom,"Selector shaft oil seal, 15 x 21 x 3","Clutch, gearbox and final drive",,off-the-shelf,,,,,,,,oil_seal.part,inner=15,,,The size of the original's AP9150393 (documented)
 bearing-plate,custom,Output bearing retaining plate,"Clutch, gearbox and final drive",,custom,,,,,,,,bearing_plate.part,,,,
@@ -215,8 +220,13 @@ injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,
 fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,,fuel_cap.part,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
 spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range not checked for this engine"
-alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,global-bin,,,,,,,,rotor.part,,,,
-alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,
+alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,custom,,,,,,,,rotor.part,,,,"Hub, web and shell in one piece, with eleven teeth for the crank position sensor. Inertia 2,007 kg mm2 with its magnets (calculated, decision D-52)"
+rotor-magnets,custom,"Alternator rotor magnets, set of 12","Fuel, ignition and electrical",,global-bin,,,,,,,,rotor_magnets.part,,,,"Grade, glue and number of poles are assumed"
+alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,300 W class. Not chosen: its size is assumed
+stator-lead,custom,"Stator wires, part of the stator","Fuel, ignition and electrical",,global-bin,,,,,,,,stator_lead.part,,,,Come with the stator
+stator-grommet,custom,"Grommet, stator wires","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_grommet.part,,,,The size is assumed. No supplier has been looked for
+crank-sensor,custom,Crank position sensor,"Fuel, ignition and electrical",,off-the-shelf,F 02U V02 436-01,,,,2026-12-25,,https://www.bosch-motorsport.com/media/downloads/inductive_speed_sensor_is-c.pdf,crank_sensor.part,,,,"Bosch Motorsport IS-C, M10 x 1. Gap 0.8 mm. Its data are for a wheel of 60 teeth less two, so it has to be tried on this rotor"
+crank-sensor-nut,custom,"Locknut and sealing washer, crank position sensor, M10 x 1","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,crank_sensor_nut.part,,,,
 stator-screw-custom,custom,"Stator screw, M5 x 25","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_screw.part,,,,The number and circle of the screws are assumed; they follow the alternator chosen
 starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5"
 starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
@@ -227,7 +237,7 @@ sprag-ring,custom,One-way clutch ring,"Fuel, ignition and electrical",,custom,,,
 sprag-screw,custom,One-way clutch screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_screw.part,,,,
 starter-gear-needles,custom,Needle cage for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,needle_cage.part,,,,
 starter-gear-washer,custom,Thrust washer for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,thrust_washer.part,inner=28.2 outer=35.6,,,
-rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,rotor_nut.part,,,,The original's thread and size (documented)
+rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,rotor_nut.part,,,,"M18 x 1.5, tightened to 200 N m (calculated, decision D-52)"
 starter-idler-pin-a,custom,Starter double idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=16,,,
 starter-idler-pin-b,custom,Starter idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=5.5,,,
 starter-idler-clip,custom,Starter idler circlip,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,idler_clip.part,,,,

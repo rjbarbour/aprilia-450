@@ -128,8 +128,9 @@ t.use('lay_circlip', 'circlip', bore=21); t.fix('lay_circlip_in', 'lay_circlip_s
 t.use('lay_bearing_right', 'bearing', bore=15, outer=32, width=9); t.fix('lay_bearing_right_in', 'right_lay_bearing', 'lay_bearing_right.base')
 # The guide and blade are drawn in the chain's own axes, so they go on the same frames as the chains (chainpath.py)
 for cy in ('front', 'rear'):
-    for n in ('chain', 'guide', 'blade'):
-        t.use('%s_%s' % (cy, n), {'chain': 'cam_chain'}.get(n, 'chain_' + n)); t.fix('%s_%s_on' % (cy, n), 'chain_' + cy, '%s_%s.base' % (cy, n))
+    for n in ('chain', 'guide', 'blade', 'blade_face'):
+        t.use('%s_%s' % (cy, n), {'chain': 'cam_chain'}.get(n, 'chain_' + n), **({'foot': CHAIN['foot_' + cy]} if n == 'guide' else {})); t.fix('%s_%s_on' % (cy, n), 'chain_' + cy, '%s_%s.base' % (cy, n))
+    t.use(cy + '_face_pin', 'dowel_pin', d=CHAIN['blade']['pin'][1], length=10); t.fix(cy + '_face_pin_in', cy + '_blade.face_pin', cy + '_face_pin.joint_face')
 
 # ---------------------------------------------------------------- cylinders, each in its own axes: origin on the case deck, Z up the bore
 sys.path.insert(0, str(paths.GENERATORS)); import camgeom
@@ -280,7 +281,7 @@ for n, (tt, m, ph, x, r) in enumerate(((31, 2.616, 0.526, 30, 0.1520737), (25, 2
     g.a('  joint output_gear_%d_turn = revolute(out_axis, output_gear_%d.axis, same_way: true, follows: main_turn, ratio: %.7f, at: 0 deg, offset_a: place(origin: [0, 0, %s], z: [0, 0, 1]))' % (n, n, r / R_MAIN, x))
 g.use('output_collar', 'output_collar'); g.fix('output_collar_on', 'output_shaft.axis', 'output_collar.axis')
 g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.axis', 'output_sprocket.axis')
-for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
+for n in ('clutch_spacer', 'spacer_o_ring', 'clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
     g.use(n, n); g.fix(n + '_on', 'mainshaft.axis', n + '.axis')
 g.use('pressure_plate', 'pressure_plate')
 g.a('  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: 7.3 deg where it meets new plates, -17.6 deg released')
@@ -301,7 +302,7 @@ g.use('bearing_plate', 'bearing_plate'); g.fix('bearing_plate_on', 'plate_seat',
 for i in (1, 2, 3):
     g.use('plate_screw_%d' % i, 'plate_screw'); g.fix('plate_screw_%d_in' % i, 'plate_tap_%d' % i, 'plate_screw_%d.seat' % i)
 g.use('out_seal', 'oil_seal', inner=32, outer=40, width=5); g.fix('out_seal_in', 'out_seal_seat', 'out_seal.base')
-g.use('input_seal', 'oil_seal'); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
+g.use('input_seal', 'oil_seal', inner=30); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
 g.use('shifter_seal', 'oil_seal', inner=15, outer=21, width=3); g.fix('shifter_seal_in', 'shifter_seal_seat', 'shifter_seal.base')
 g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.base')
 
@@ -372,6 +373,7 @@ e = sub('starting', 'starting_charging', 'Starting and charging',
         ('rotor_seat', 'sprag_seat', 'idler_a', 'idler_b', 'starter_seat'))
 e.use('rotor', 'rotor')
 e.a('  joint rotor_turn = revolute(rotor_seat, rotor.axis, same_way: true, free: true, at: 0 deg)')
+e.use('rotor_magnets', 'rotor_magnets'); e.fix('rotor_magnets_in', 'rotor.axis', 'rotor_magnets.axis')
 e.use('stator', 'stator'); e.fix('stator_on', 'rotor_seat', 'stator.axis')
 for i in range(3):
     e.use('stator_screw_%d' % (i + 1), 'stator_screw'); e.fix('stator_screw_%d_in' % (i + 1), 'stator.seat_face', 'stator_screw_%d.seat' % (i + 1), off='27 * cos(%d deg), 27 * sin(%d deg), 0' % (120 * i, 120 * i))
@@ -404,6 +406,12 @@ k.use('release_bush', 'bearing', bore=12, outer=14, width=10); k.fix('release_bu
 k.use('release_bearing_top', 'bearing', bore=12, outer=16, width=10); k.fix('release_bearing_top_in', 'right_cover.release_top_seat', 'release_bearing_top.base')
 k.use('release_seal', 'oil_seal', inner=12, outer=19, width=5); k.fix('release_seal_in', 'right_cover.release_seal_seat', 'release_seal.base')
 k.use('left_cover', 'left_cover'); k.fix('left_cover_on', 'world', 'left_cover.joint_face')
+k.use('crank_sensor', 'crank_sensor'); k.fix('crank_sensor_in', 'left_cover.sensor_tip', 'crank_sensor.tip')
+k.use('crank_sensor_nut', 'crank_sensor_nut'); k.fix('crank_sensor_nut_on', 'left_cover.sensor_face', 'crank_sensor_nut.seat')
+k.a('  fit crank_sensor_thread = threaded(crank_sensor, left_cover, pitch: 1)')
+k.a('  fit crank_sensor_nut_thread = threaded(crank_sensor, crank_sensor_nut, pitch: 1)')
+k.use('stator_grommet', 'stator_grommet'); k.fix('stator_grommet_in', 'left_cover.lead_seat', 'stator_grommet.seat')
+k.use('stator_lead', 'stator_lead'); k.fix('stator_lead_in', 'left_cover.lead_seat', 'stator_lead.seat')
 COVERS = json.load(open(paths.GENERATORS / 'cover_screws.json'))     # how many screws and ring dowels each side cover has, written by cases.py
 for side, length in (('right', 30), ('left', 25)):     # the left cover's screw 3 has 6 mm of metal behind it, then the way for the front cam chain
     for i in range(1, COVERS[side]['screws'] + 1):
