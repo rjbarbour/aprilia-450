@@ -1,5 +1,5 @@
 partdown 2
-part "Reed valve screw M4 x 8" {
+part "Breather valve and separator screw M4 x 8" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#70757c"
   bought

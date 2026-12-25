@@ -3,11 +3,13 @@ part "Head stud" {
   material "4340 steel" (density: 0.00785 g/mm3)
   color "#3d4147"
   bought
-  designation "Stud M10 x 1.25 x {length}, waisted, with flanged nut"
+  designation "Stud M12 x 1.25 to M10 x 1.25, {length} long, waisted"
   // why: the nut used to stand clear of the head. Its height above the case deck now comes from the head's seat and the washer, so there are two lengths of stud
   param nut_at: length = 94 in 80..110 "Underside of the nut above the case deck"
-  let length = nut_at + 34
-  sketch half on xz { profile = polygon([[0, -22], [5, -22], [5, 0], [4.2, 2], [4.2, nut_at - 12], [5, nut_at - 10], [5, nut_at], [10, nut_at], [10, nut_at + 2], [7.5, nut_at + 10], [5, nut_at + 10], [5, nut_at + 12], [0, nut_at + 12]]) }
+  // why: the case end was M10 with 22 mm of thread in the aluminium. A hot stud pulls harder than that thread was meant to carry, so this end is now M12 and reaches 30.5 mm below the deck (#252). It ends below the deck, because the barrel's holes are 10.5 mm
+  // why: the shank was 8.4. Aluminium grows more than steel, so a hot engine stretches the studs. A slimmer shank stretches with less force, which spares the head and the thread (tools/strength/stud)
+  let length = nut_at + 42.5
+  sketch half on xz { profile = polygon([[0, -30.5], [5.25, -30.5], [6, -29.75], [6, -1.5], [3.75, 0.75], [3.75, nut_at - 12.25], [5, nut_at - 10], [5, nut_at + 12], [0, nut_at + 12]]) }
   stud = revolve(half, axis: y)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
