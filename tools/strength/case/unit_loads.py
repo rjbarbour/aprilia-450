@@ -33,7 +33,7 @@ from sizes import SIZE, bore, parameter  # noqa: E402
 MODULUS, POISSON = 72000., .33            # A356-T6
 MID, HALF = 47., 12.                      # main bearing bore: its middle from the centre plane, and half its length
 THREAD, DEPTH, MOUTH = 6.1, 32., 2.       # a stud's hole in the case: radius that takes in its wall, and where its thread ends and starts below the deck
-FOOT = 22.                                # assumed: the barrel presses the deck evenly within this distance of each stud's axis, mm
+FOOT = 22.                                # assumed: the barrel presses the deck evenly within this distance of each stud's axis, mm. Close to the seat this gives too much stress: stud/seat.py draws the barrel
 TRAIN = json.loads((HERE.parents[1] / "cranktrain/inputs.json").read_text())["geometry"]
 FRONT, REAR = (math.radians(value(TRAIN[k], k)) for k in ("front_axis", "rear_axis"))
 MOUNT = {k: (parameter("case_left", k + "_y"), parameter("case_left", k + "_z")) for k in ("pivot", "rear", "top")}
