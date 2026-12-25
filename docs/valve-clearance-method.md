@@ -37,7 +37,7 @@ The figures for the tools and the steps of angle here and in sections 4 and 5 ar
 - **Gauge reading, 0.01 mm:** it is a tenth of the 0.1 mm allowed for the error of the measurement in section 1 (assumed).
 - **Gauge travel, 10 mm:** the longest free travel in the model within 25° of top dead centre is 7.1 mm (calculated, [`valve-clearance.md`](../tools/modified/valve-clearance.md)), and a real pocket may be deeper.
 - **Range, 25° either side:** in the model the gap there is already more than 1 mm larger than at its smallest (calculated).
-- **Steps of 2° near top dead centre:** the smallest gaps in the model fall 8° to 8.5° from it, and between 5° and 10° the gap changes by less than 0.05 mm (calculated). Steps of 5° are enough further out, where the gap is large.
+- **Steps of 2° near top dead centre:** the smallest gaps in the model fall 8° to 8.5° from it, and between 5° and 10° the gap changes by no more than 0.06 mm (calculated). Steps of 5° are enough further out, where the gap is large.
 
 ## 3. Before measuring
 
