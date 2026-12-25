@@ -220,13 +220,8 @@ part "Crankcase, right half" {
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   front_side_core = cut(front_side_plan, depth: 7)
-  sketch front_deep_plan on yz(-44) {
-    inside = offset(chest_shape(1), -5)
-    strips = rect(14.5, 14, center: [-78.74, 14.01], turn: 139.9 deg, corner: 4) - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61) - circle(r: 10, center: [-108, 20]) - circle(r: 10, center: [-84, -12]) - circle(r: 10, center: [-66, -40]) - circle(r: 10, center: [-33, -66]) - circle(r: 10, center: [8, -93]) - circle(r: 10, center: [58, -88]) - circle(r: 10, center: [106, -88]) - circle(r: 10, center: [148, -85]) - circle(r: 10, center: [207, -28]) - circle(r: 10, center: [212, 12]) - circle(r: 10, center: [204, 60]) - circle(r: 10, center: [180, 76]) - circle(r: 10, center: [131, 81.3]) - circle(r: 10, center: [87, 55]) - circle(r: 10, center: [60, -35]) - circle(r: 10, center: [-23, 112]) - circle(r: 10, center: [67.1, -13.6]) - circle(r: 34, center: [pocket_y, pocket_z])
-    raw = inside & strips
-    pockets = offset(offset(raw, -4), 2.5)
-  }
-  front_deep_core = cut(front_deep_plan, depth: 14.6)
+  // why: the square corner at this floor had a factor of 1.16 on the finest mesh (#14). It now has a radius of 5 mm, and a small second pocket in the floor is filled, because its mouth cut into that radius. The changes add 8 g
+  front_side_floor = fillet(edges(near: [-58.5, -81, 22.6]), 5)
   sketch rear_side_plan on yz(-38) {
     inside = offset(chest_shape(1), -5)
     joined = offset(offset(rect(42, 64, center: [37.81, 73.89], turn: 62.9 deg, corner: 6) + rect(14.5, 17, center: [65.82, 44.11], turn: 62.9 deg, corner: 4), 3), -3)

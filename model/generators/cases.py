@@ -452,23 +452,18 @@ part "Crankcase, left half" {
     pockets = offset(offset(raw, -4), 2.5)
   }
   front_deep_core = cut(front_deep_plan, depth: 13.5)
-  // why: the rear bore lies almost wholly in this half and reaches to within 12 mm of the chest floor, so its pocket is shallow in the middle, 5 mm clear of the bore, and deeper at the sides where the bore's wall falls away
+  // why: the rear bore lies almost wholly in this half and reaches to within 12 mm of the chest floor, so its pocket is shallow, 5 mm clear of the bore
   sketch rear_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
     joined = offset(offset('''+_bore_rect(REAR_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(REAR_T, 80, 104, -30, 30)+''' + '''+_bore_rect(REAR_T, 50, STUD_FLOOR, 28, 47)+''', 3), -3)
     // why: this pocket and the hollow of the crank chamber lie side by side between x = 58.5 and 60. The hollow reaches 59 mm radius, so the pocket keeps to 63 mm, which leaves 4 mm of metal, the least that the casting should have. It was 2 mm
     strips = joined'''+KEEP+''' - circle(r: 63)
     raw = inside & strips
-    pockets = offset(offset(raw, -2.5), 2.5)
+    pockets = offset(offset(offset(offset(raw, -4), 4), 3), -3)
   }
   rear_side_core = cut(rear_side_plan, depth: 6.5)
-  sketch rear_deep_plan on yz(58.6) {
-    inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(REAR_T, 50, STUD_FLOOR, 33, 47)+KEEP+'''
-    raw = inside & strips
-    pockets = offset(offset(raw, -4), 2.5)
-  }
-  rear_deep_core = cut(rear_deep_plan, depth: 14.6)
+  // why: the pocket's floor met its walls in a square corner where the calculated factor fell from 1.28 to 1.01 as the elements got smaller, against a target of 1.5 (#14). The floor and the upright corners now have a 4 mm radius. A second, deeper pocket in this floor is filled, because its mouth cut into that radius. The changes add 8 g
+  rear_side_floor = fillet(edges(near: [58.5, 50, 45]), 4)
   // why: beyond the end of the scavenge well the block that held it ran on solid to the chest floor. A pocket from the chest leaves 5 mm to the end of the well and to the crank chamber
   sketch well_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
@@ -820,13 +815,8 @@ part "Crankcase, right half" {
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   front_side_core = cut(front_side_plan, depth: 7)
-  sketch front_deep_plan on yz(-44) {
-    inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -33)+KEEP+''' - circle(r: 34, center: [pocket_y, pocket_z])
-    raw = inside & strips
-    pockets = offset(offset(raw, -4), 2.5)
-  }
-  front_deep_core = cut(front_deep_plan, depth: 14.6)
+  // why: the square corner at this floor had a factor of 1.16 on the finest mesh (#14). It now has a radius of 5 mm, and a small second pocket in the floor is filled, because its mouth cut into that radius. The changes add 8 g
+  front_side_floor = fillet(edges(near: [-58.5, -81, 22.6]), 5)
   sketch rear_side_plan on yz(-38) {
     inside = offset(chest_shape(1), -5)
     joined = offset(offset(rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6) + '''+_bore_rect(REAR_T, 62, STUD_FLOOR, 30, 47)+''', 3), -3)
