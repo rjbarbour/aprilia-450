@@ -2,7 +2,9 @@
  "loose": [
   {"parts": ["starting.thrust_inner"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
   {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
-  {"parts": ["covers.stator_lead"], "joined_by": "seals only", "reason": "Deliberate: the wires are part of the bought stator. They are drawn 0.1 mm short of its windings, and the rubber grommet holds them in the cover."}
+  {"parts": ["covers.stator_lead"], "joined_by": "seals only", "reason": "Deliberate: the wires are part of the bought stator. They are drawn 0.1 mm short of its windings, and the rubber grommet holds them in the cover."},
+  {"parts": ["front.plug_lead"], "joined_by": "seals only", "reason": "Deliberate: the lead is held by the spark plug cap. The check counts the whole cap as rubber, because its material names its rubber ends; its body is glass-filled polyester."},
+  {"parts": ["rear.plug_lead"], "joined_by": "seals only", "reason": "Deliberate: the lead is held by the spark plug cap. The check counts the whole cap as rubber, because its material names its rubber ends; its body is glass-filled polyester."}
  ],
  "must_touch": [
   {"parts": ["case_left", "case_right"], "reason": "The case halves bolt together on the joint face."},
@@ -66,6 +68,10 @@
   {"parts": ["rear.washer_3", "rear.head"], "reason": "The washer clamps the head."},
   {"parts": ["rear.stud_4", "rear.washer_4"], "reason": "The stud's nut clamps the washer."},
   {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."},
+  {"parts": ["front.plug_cap", "front.plug"], "reason": "The cap pushes onto the spark plug."},
+  {"parts": ["front.plug_cap", "front.plug_lead"], "reason": "The cap holds the lead."},
+  {"parts": ["rear.plug_cap", "rear.plug"], "reason": "The cap pushes onto the spark plug."},
+  {"parts": ["rear.plug_cap", "rear.plug_lead"], "reason": "The cap holds the lead."},
   {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."}
  ],
  "keep_clear": [
