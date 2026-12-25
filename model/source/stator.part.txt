@@ -3,9 +3,10 @@ part "Alternator stator" {
   material "Copper and iron" (density: 0.0065 g/mm3)
   color "#b06a2c"
   bought
-  designation "Stator, 12 V 350 W"
-  sketch plan on yz(10) { s = circle(d: 94) - circle(d: 40) }
+  designation "Stator, 12 V, 300 W class, 91 outside, 40 bore, 24 long"
+  sketch plan on yz(10) { s = circle(d: 91) - circle(d: 40) }
   stator = extrude(plan, 24)
+  // why: 1 mm from the rotor's magnets
   // why: three screws hold the stator to a raised ring inside the alternator cover. Their heads are sunk 7 mm, clear of the rotor. Before this the stator touched nothing
   frame screw_face = place(origin: [10, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   screw_holes = hole(screw_face, at: ring(center: [0, 0], d: 54, count: 3), d: 5.5, counterbore_d: 9.5, counterbore_depth: 7)

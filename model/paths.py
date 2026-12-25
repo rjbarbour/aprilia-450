@@ -27,6 +27,13 @@ def scratch(name):
     return str(SCRATCH / name)
 
 
+def with_unit(before, argument):
+    """The command asks for a unit on every pose. Our scripts give joint angles as bare numbers, so those get deg, and a lift gets mm."""
+    if before == "--pose" and re.fullmatch(r"[^=]+=-?[\d.]+(e-?\d+)?", argument):
+        return argument + ("mm" if argument.split("=")[0].endswith("lift") else "deg")
+    return argument
+
+
 def cad(*arguments):
     """Run the 3D Builds command. Returns what it printed, then its full list of bodies, of which it prints only the first 60.
 
@@ -37,8 +44,10 @@ def cad(*arguments):
     command = os.environ.get("ENGINE_CAD")
     if not command:
         raise SystemExit("Set ENGINE_CAD to the 3D Builds command: see 'Set up the build tool' in model/README.md")
+    words = [str(a) for a in arguments]
+    words = [with_unit(before, word) for before, word in zip(["", *words], words)]
     with tempfile.TemporaryDirectory() as folder:
-        run = subprocess.run([command, *map(str, arguments)], capture_output=True, text=True, env={**os.environ, "TMPDIR": folder})
+        run = subprocess.run([command, *words], capture_output=True, text=True, env={**os.environ, "TMPDIR": folder})
         listed = pathlib.Path(folder) / "bodies.txt"
         printed = run.stdout + run.stderr + (listed.read_text(encoding="utf-8") if listed.exists() else "")
     if run.returncode and not re.search(r"^OVERLAP ", printed, re.M) or re.search(r"^ERROR ", printed, re.M):

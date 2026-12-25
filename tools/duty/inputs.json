@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs to duty.py: the reference ride, the road load, the coolant and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. First and fifth gear, the final drives, the tyre and the cruising speed are read from tools/modified/inputs.json, the engines from tools/cylinder/inputs.json, and the heat split, coolant rise, petrol density, motorcycle mass and chain pitch from tools/budgets/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; they stand in for the original's positions. The sprocket's thickness is read there too, but its position comes from the scan. The positions along the end of the output shaft are read from section 6 of the reference data and the crank centre from model/source.",
+  "_note": "Inputs to duty.py: the reference ride, the road load, the coolant and the gearbox shafts. Each entry carries its evidence status; the script stops if one is missing. First and fifth gear, the final drives, the tyre and the cruising speed are read from tools/modified/inputs.json, the engines from tools/cylinder/inputs.json, and the heat split, coolant rise, petrol density, motorcycle mass and chain pitch from tools/budgets/inputs.json, and are not repeated here. The custom engine's rev ceiling and the positions along the gearbox shafts are read from model/source; those of the original and modified engines are read from model/original. The thickness of the custom engine's sprocket is read from model/source, but its position comes from the scan. The positions along the end of the output shaft are read from section 6 of the reference data and the crank centre from model/source.",
   "road": {
     "drag_area": {"value": 0.6, "unit": "m2, drag coefficient times frontal area", "status": "assumed, issue #8"},
     "rolling": {"value": 0.02, "unit": "ratio to weight, on tarmac", "status": "assumed, issue #8"},
@@ -19,13 +19,13 @@
   },
   "builds": {
     "value": [
-      {"name": "Original", "engine": "original_rxv", "sprockets_from": "standard", "limit_from": "limiter_now"},
-      {"name": "Modified original", "engine": "original_rxv", "ratio_from": "new_ratio", "sprockets_from": "chosen", "limit_from": "limiter_new"},
-      {"name": "Custom", "engine": "custom", "sprockets_from": "chosen", "limit_from": "model"},
-      {"name": "Custom, standard gearing", "engine": "custom", "sprockets_from": "standard", "limit_from": "model"}
+      {"name": "Original", "engine": "original_rxv", "sprockets_from": "standard", "limit_from": "limiter_now", "positions": "original", "rollers": [["out", 0]]},
+      {"name": "Modified original", "engine": "original_rxv", "ratio_from": "new_ratio", "sprockets_from": "chosen", "limit_from": "limiter_new", "positions": "original", "rollers": [["out", 0], ["main", 1]]},
+      {"name": "Custom", "engine": "custom", "sprockets_from": "chosen", "limit_from": "model", "positions": "custom", "rollers": [["out", 0]]},
+      {"name": "Custom, standard gearing", "engine": "custom", "sprockets_from": "standard", "limit_from": "model", "positions": "custom", "rollers": [["out", 0]]}
     ],
-    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json, or the rev ceiling in model/source/crank.part.txt for \"model\"; final drive in tools/modified/inputs.json, \"standard\" being the first of its pairs",
-    "status": "original as documented; modified original as chosen in D-15; the custom engine's ceiling is a draft (issue #23) and its final drive is not decided, so the modified engine's and the standard one are run"
+    "unit": "engine in tools/cylinder/inputs.json; compression ratio and limiter in tools/modified/inputs.json, or the rev ceiling in model/source/crank.part.txt for \"model\"; final drive in tools/modified/inputs.json, \"standard\" being the first of its pairs; positions along the gearbox shafts from model/original or model/source; rollers: the gearbox places with a roller bearing, as shaft (out or main) and side (0 is the generator side, 1 the clutch side)",
+    "status": "original as documented; modified original as chosen in D-15; the custom engine's ceiling is a draft (issue #23) and its final drive is not decided, so the modified engine's and the standard one are run. Roller bearing beside the sprocket in the original: documented, photographs in the service manual, pp. 3-77, 3-78 and 3-80 (reference data section 11). Roller bearing at the clutch end of the modified engine's input shaft: D-30, accepted by the owner. Roller bearing in the custom engine: issue #116"
   },
   "part_load_mixture": {"value": 1.0, "unit": "equivalence ratio below full throttle", "status": "assumed: a warm engine with an exhaust oxygen sensor; an engine mapped rich uses more"},
   "service_hours": {"value": 25, "unit": "h", "status": "chosen in D-15 as the first oil interval"},
@@ -45,9 +45,9 @@
     "mainshaft": {"value": [-114.9, -20.4], "unit": "mm, aft and up from the swingarm pivot", "status": "measured on the SXV 550 engine scan, issue #17: the centre of the clutch cover. That the cover is centred on the shaft is assumed. Two solutions from the service manual's photographs agree within about 1 mm"},
     "seal_and_bearing": {"value": [5, 15], "unit": "mm: widths of the output seal and of the output bearing beside it", "status": "documented, parts catalogue, issue #17. That the seal is flush with the case face is assumed"},
     "pressure_angle": {"value": 20, "unit": "deg", "status": "assumed"},
-    "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
-    "static_rating": {"value": 7.8, "unit": "kN, the 25 x 52 x 15 bearings: input shaft clutch side and output shaft sprocket side", "status": "documented: SKF 6205 (uk.rs-online.com, 1440840); that Aprilia's bearings match is inferred"},
-    "custom_output": {"value": {"dynamic": 32.5, "static": 27, "exponent": 3.3333}, "unit": "kN, and the exponent of the life sum: the roller bearing beside the sprocket in the custom engine, 25 x 52 x 15", "status": "ratings documented: SKF NUP 205 ECP (uk.rs-online.com, 2101450); chosen on issue #116; exponent recalled: 10/3, the usual figure in ISO 281 for roller bearings"},
+    "ratings": {"value": {"out": [14.8, 14.3], "main": [9.95, 14.8]}, "unit": "kN dynamic, left and right, of a ball bearing of the size at each place; the roller bearing's rating replaces it where one is fitted", "status": "documented: SKF 6205 and 6203 (uk.rs-online.com, 1440840 and 1440838) and 6303 (docs.rs-online.com, A700000016222920); that Aprilia's bearings match standard ones of the same size is inferred"},
+    "static_rating": {"value": 7.8, "unit": "kN, a ball bearing of 25 x 52 x 15", "status": "documented: SKF 6205 (uk.rs-online.com, 1440840); that Aprilia's bearings match is inferred"},
+    "roller": {"value": {"dynamic": 32.5, "static": 27, "exponent": 3.3333}, "unit": "kN, and the exponent of the life sum: a roller bearing of 25 x 52 x 15", "status": "ratings documented: SKF NUP 205 ECP (uk.rs-online.com, 2101450). SKF gives the same ratings for the NU and NJ types of this size. That Aprilia's roller bearing matches them is inferred; exponent recalled: 10/3, the usual figure in ISO 281 for roller bearings"},
     "life_slope": {"value": 1.1111, "unit": "Weibull slope for the life of a set of ball bearings", "status": "recalled: 10/9, the usual figure in ISO 281's life theory"},
     "shock": {"value": 1.5, "unit": "ratio on every load", "status": "assumed: firing pulses, chain snatch and landings"}
   }

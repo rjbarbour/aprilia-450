@@ -1,0 +1,40 @@
+Build of model version 1798158310-d662 (model/README.md).
+468 bodies, 40.578 kg. No overlaps at the drawn pose. Other crank angles were not repeated.
+The bodies that differ from version 1798156838-e9d7 (results-1798156838-e9d7/build.txt), or are new:
+
+"crank_train.crank": about x -101..132, y -59.35..59.35, z -59.5..47.73 mm, 347416 mm3, 2.727 kg
+"starting.rotor": about x 94..130, y -57.18..57.18, z -57.18..57.18 mm, 108446 mm3, 851.3 g
+"starting.rotor_magnets": about x 104..128, y -49.49..49.49, z -49.49..49.49 mm, 20419 mm3, 153.1 g
+"starting.stator": about x 104..128, y -45.5..45.5, z -45.5..45.5 mm, 123234 mm3, 801 g
+"starting.rotor_nut": about x 120.5..131.5, y -15.98..16, z -16..16 mm, 4621 mm3, 36.3 g
+"covers.left_cover": about x 95..144.5, y -150..106.8, z -88.47..143.78 mm, 256295 mm3, 463.9 g
+"covers.crank_sensor": about x 118.5..129.5, y 48.34..90.12, z 25.02..52.89 mm, 2765 mm3, 20.7 g
+"covers.crank_sensor_nut": about x 114.19..133.81, y 56.62..70.5, z 28.07..45.61 mm, 1042 mm3, 8.2 g
+"covers.stator_grommet": about x 127.5..144.5, y 27.37..45.35, z 53.91..70.06 mm, 1304 mm3, 2.5 g
+"covers.stator_lead": about x 128.1..139.3, y 18.25..45.65, z 32.71..76.01 mm, 1090 mm3, 4.9 g
+
+Least gaps at the drawn pose, by the 3D Builds command's --gap. Curved faces may be off by 0.2 mm. The rotor's teeth stand
+to each side of the sensor at this pose. With a tooth in front of the sensor the gap is 0.8 mm, from the drawn sizes.
+
+From starting.rotor to covers.crank_sensor,covers.left_cover,covers.stator_lead,starting.stator,case_left
+GAP to covers.crank_sensor (body 0): 1.519 mm at [124, 47.02, 32.93] mm
+GAP to starting.stator (body 3): 1.957 mm at [104, 16.13, -7.99] mm
+GAP to covers.left_cover (body 1): 2.482 mm at [117, -52.02, 24.26] mm
+GAP to covers.stator_lead (body 2): 3.6 mm at [130, 23.86, 44.45] mm
+GAP to case_left (body 4): 15.349 mm at [94, 37.32, -39.03] mm
+
+From starting.rotor_nut to covers.left_cover,starting.stator,starting.stator_screw_1
+GAP to covers.left_cover (body 0): 1.297 mm at [128.25, -15.59, 0] mm
+GAP to starting.stator (body 1): 3.957 mm at [120.5, 1.06, -15.96] mm
+GAP to starting.stator_screw_1 (body 2): 8.5 mm at [120.5, 16, 0] mm
+
+From starting.rotor_magnets to starting.stator,covers.stator_lead
+GAP to starting.stator (body 0): 0.953 mm at [104, 4.05, -46.28] mm
+GAP to covers.stator_lead (body 1): 1.964 mm at [128, 21.75, 41.08] mm
+
+From crank_train.crank to covers.left_cover
+GAP to covers.left_cover (body 0): 3 mm at [132, 6.13, -1.76] mm
+
+From covers.crank_sensor to covers.sprocket_guard
+
+From covers.stator_lead to cooling.water_pump_front

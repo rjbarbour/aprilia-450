@@ -16,6 +16,16 @@ part "Alternator cover" {
   dome = extrude(dome_plan, 36)
   sketch well_plan on yz(face + 40) { well_shape = circle(r: 60) }
   rotor_well = cut(well_plan, depth: 40)
+  // why: a round boss on the dome takes the crank position sensor, which points at the rotor's teeth. It stands 30 degrees above the rearward axis, over the plate, clear of the water pump and the cover's screws. The sensor screws in from outside, so its wire needs no way out of the cover (#241, D-52)
+  let sensor_c = cos(30 deg)
+  let sensor_s = sin(30 deg)
+  sensor_boss = tube(along: [[124, 61.5 * sensor_c, 61.5 * sensor_s], [124, 70 * sensor_c, 70 * sensor_s]], d: 20)
+  // why: a second boss, 60 degrees above the rearward axis, takes the stator's three wires out through a rubber grommet. A groove in the end wall holds the wires below the rotor's rim, 5 mm clear of it
+  let lead_c = cos(60 deg)
+  let lead_s = sin(60 deg)
+  lead_boss = tube(along: [[136, 34 * lead_c, 34 * lead_s], [136, 74 * lead_c, 74 * lead_s]], d: 17)
+  sketch well_again_plan on yz(face + 40) { well_again = circle(r: 60) }
+  well_again = cut(well_again_plan, depth: 40)
   // why: the plate is pocketed from the inside to 4 mm, as on the clutch cover, with full thickness left at the joint, round the dome, behind the 58 mm water pump body and round the starter idler's pin
   sketch pocket_plan on yz(face + 4) { pocket_shape = offset(offset(offset(chest_shape(1), -5) - circle(r: 67) - circle(r: 10, center: [-95.41, -26.40]) - circle(r: 31, center: [pump_y, pump_z]), -3), 3) }
   pocket = cut(pocket_plan, depth: 5)
@@ -24,13 +34,19 @@ part "Alternator cover" {
   screw_bosses = extrude(screw_boss_plan, 8)
   // end of screw bosses
   // why: three pads carry the stator, and a ring 9 mm long enters its bore to centre it in the rotor. The stator hung in space before
-  // rough: the hole for the stator's wires is not drawn
   sketch stator_pad_plan on yz(face + 33) { pads = spin(circle(d: 14, center: [27, 0]), count: 3) }
   stator_pads = extrude(stator_pad_plan, 8)
   sketch stator_ring_plan on yz(face + 31) { ring = circle(r: 19.9) - circle(r: 17) }
   stator_ring = extrude(stator_ring_plan, 10)
   frame stator_face = place(origin: [face + 33, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   stator_taps = hole(stator_face, at: ring(center: [0, 0], d: 54, count: 3), thread: "M5", depth: 9.5, thread_depth: 9)
+  frame sensor_face = place(origin: [124, 70 * sensor_c, 70 * sensor_s], z: [0, sensor_c, sensor_s], x: [1, 0, 0])
+  sensor_tap = hole(sensor_face, at: [0, 0], thread: "M10x1", depth: 16)
+  frame sensor_tip = place(origin: [124, 58.2 * sensor_c, 58.2 * sensor_s], z: [0, sensor_c, sensor_s], x: [1, 0, 0])
+  // rough: the wires are to be glued into the groove. No clip is drawn
+  lead_groove = cut(along: [[136, 36 * lead_c, 36 * lead_s], [136, 75 * lead_c, 75 * lead_s]], d: 9)
+  lead_mouth = cut(along: [[136, 66 * lead_c, 66 * lead_s], [136, 75 * lead_c, 75 * lead_s]], d: 13)
+  frame lead_seat = place(origin: [136, 74 * lead_c, 74 * lead_s], z: [0, lead_c, lead_s], x: [1, 0, 0])
   // why: the water pump's spigot passes through here with its gear, and its five screws are tapped into the full thickness round it
   pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: 29.05)
   frame pump_face = place(origin: [face + 8, pump_y, pump_z], z: [1, 0, 0], x: [0, 1, 0])
