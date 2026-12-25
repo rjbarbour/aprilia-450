@@ -291,6 +291,10 @@ def spare_pockets(hand):
     cut('box_rear_core', REAR_X, REAR_X - BOX_X + .5, box_wall(BOX_REAR, *stay, *stay_mount))
     for name, x, depth, points in spare:
         cut(name + '_core', x or depth, depth, pocket_plan('polygon([%s])' % ', '.join('[%s, %s]' % q for q in points)))
+    if hand > 0:
+        L.append('  // why: the chain pulls the output shaft\'s left bearing to the rear, which bends the 5 mm end wall between that bearing and the gearbox\'s front and top walls. It is 10 mm thick there, except under the bearing\'s retaining plate (#207)')
+        L.append('  sketch end_wall_pad_plan on yz(56.5) { pad = offset(offset((polygon([[out_y, out_z], [131.7, 87.9], [105.2, 84.4], [96.5, 61.8], [92.8, 38.9]]) & offset(core_shape(1), -4)) - circle(r: 31, center: [out_y, out_z]) - circle(r: 8.5, center: [out_y - 28.58, out_z + 16.5]) - circle(r: 27, center: [main_y, main_z]), -3), 3) }')
+        L.append('  end_wall_pad = extrude(end_wall_pad_plan, 5.5, down: true)')
     if hand < 0: cut('output_bearing_back', 65, 5.5, pocket_plan('circle(r: 22, center: [out_y, out_z]) & offset(chest_shape(1), -5)'))          # 5.5 mm stays behind the output shaft's right bearing, and 5 mm in the chest's wall
     return '\n'.join(L) + '\n'
 # The hollow between the cylinders: the pocket that face_core_plan cuts there. The bosses for the separator's plate stand in two of its corners, from its end wall to SEP_X
@@ -508,6 +512,8 @@ part "Crankcase, left half" {
   // why: the output bearing goes in from inside the gearbox, as in the original, against a shoulder on its outer side; a plate with three screws holds it, and the oil seal goes in from outside. The first draft's pocket was closed on both sides
   sketch out_boss_plan on yz(half_w) { boss = circle(d: 78, center: [out_y, out_z]) }
   output_boss = extrude(out_boss_plan, 20)
+  // why: the same bend on the outside, where the boss meets the wall
+  output_boss_foot = fillet(edges(near: [60, 118.9, 54.5]), 3)
   output_bore = cut(along: [[54, out_y, out_z], [70, out_y, out_z]], d: 52)
   output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 34)
   seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: 40)
