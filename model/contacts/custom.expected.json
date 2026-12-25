@@ -2,7 +2,9 @@
  "loose": [
   {"parts": ["starting.thrust_inner"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
   {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
-  {"parts": ["covers.stator_lead"], "joined_by": "seals only", "reason": "Deliberate: the wires are part of the bought stator. They are drawn 0.1 mm short of its windings, and the rubber grommet holds them in the cover."}
+  {"parts": ["covers.stator_lead"], "joined_by": "seals only", "reason": "Deliberate: the wires are part of the bought stator. They are drawn 0.1 mm short of its windings, and the rubber grommet holds them in the cover."},
+  {"parts": ["front.plug_lead"], "joined_by": "seals only", "reason": "Deliberate: the lead is held by the spark plug cap. The check counts the whole cap as rubber, because its material names its rubber ends; its body is glass-filled polyester."},
+  {"parts": ["rear.plug_lead"], "joined_by": "seals only", "reason": "Deliberate: the lead is held by the spark plug cap. The check counts the whole cap as rubber, because its material names its rubber ends; its body is glass-filled polyester."}
  ],
  "must_touch": [
   {"parts": ["case_left", "case_right"], "reason": "The case halves bolt together on the joint face."},
@@ -72,6 +74,10 @@
   {"parts": ["timing.rear_blade_face", "timing.rear_blade"], "reason": "The chain presses the nylon face onto the blade's steel plate."},
   {"parts": ["rear.plunger", "timing.rear_blade"], "reason": "The tensioner pushes on the back of the blade."},
   {"parts": ["rear.blade_pivot", "timing.rear_blade"], "reason": "The blade turns on its pivot screw."},
+  {"parts": ["front.plug_cap", "front.plug"], "reason": "The cap pushes onto the spark plug."},
+  {"parts": ["front.plug_cap", "front.plug_lead"], "reason": "The cap holds the lead."},
+  {"parts": ["rear.plug_cap", "rear.plug"], "reason": "The cap pushes onto the spark plug."},
+  {"parts": ["rear.plug_cap", "rear.plug_lead"], "reason": "The cap holds the lead."},
   {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."}
  ],
  "keep_clear": [
