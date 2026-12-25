@@ -1,0 +1,132 @@
+Clamp of the custom engine's cylinder studs (issues #252 and #14, decision D-53). Calculated by tools/strength/stud; nothing has been built or tested.
+Made from: tools/strength/stud/joint.py, then tools/strength/stud/clamp.py. The joint is solved on a plain block of case metal, once on each of two meshes.
+
+=== Finer mesh (5.5 mm elements)
+
+Shank 7.5 mm. Each stud gives 10.3 to 10.7 micrometres for each kN.
+
+21 kN a stud, 50% of it at the bore's edge, gasket thickness varied round the bore
+
+| Engine | Force in a stud, kN | Share at the bore's edge | Load there, N/mm | Highest stud force with the gas, kN | Load left at the bore's edge, N/mm |
+|---|---|---|---|---|---|
+| 20 C, as tightened | 21.0 to 21.0 | 50% | 163 to 163 | 21.9 | 52 to 114 |
+| -10 C | 18.6 to 18.8 | 53% | 146 to 160 | 19.7 | 40 to 110 |
+| all metal at 100 C | 26.9 to 27.5 | 45% | 170 to 207 | 27.9 | 83 to 139 |
+| 70 mph cruise | 28.2 to 28.5 | 54% | 169 to 300 | 29.4 | 106 to 209 |
+| 9,000 rpm, full throttle | 28.8 to 29.3 | 57% | 157 to 355 | 30.2 | 97 to 261 |
+
+The same gasket at 0.85 of that clamp
+
+| Engine | Force in a stud, kN | Share at the bore's edge | Load there, N/mm | Highest stud force with the gas, kN | Load left at the bore's edge, N/mm |
+|---|---|---|---|---|---|
+| 20 C, as tightened | 17.8 to 17.9 | 54% | 140 to 159 | 18.8 | 35 to 108 |
+| -10 C | 15.4 to 15.6 | 58% | 123 to 156 | 16.6 | 20 to 103 |
+| all metal at 100 C | 23.7 to 24.4 | 47% | 166 to 184 | 24.8 | 67 to 128 |
+| 70 mph cruise | 25.0 to 25.4 | 57% | 165 to 286 | 26.3 | 99 to 190 |
+| 9,000 rpm, full throttle | 25.7 to 26.1 | 61% | 152 to 344 | 27.1 | 88 to 249 |
+
+Extra thickness round the bore, micrometres, every 15 degrees from +x: [43, 30, 8, 2, 7, 13, 9, 2, 0, 4, 23, 37, 30, 10, 1, 3, 5, 7, 7, 7, 7, 9, 17, 38]
+
+A gasket of one thickness round the bore, at the full clamp
+
+| Engine | Force in a stud, kN | Share at the bore's edge | Load there, N/mm | Highest stud force with the gas, kN | Load left at the bore's edge, N/mm |
+|---|---|---|---|---|---|
+| 20 C, as tightened | 21.0 to 21.0 | 50% | 46 to 269 | 21.9 | -0 to 186 |
+| -10 C | 18.6 to 18.8 | 53% | 42 to 253 | 19.7 | -0 to 168 |
+| all metal at 100 C | 26.9 to 27.5 | 45% | 54 to 313 | 27.9 | -0 to 231 |
+| 70 mph cruise | 28.2 to 28.5 | 54% | 54 to 405 | 29.4 | -0 to 310 |
+| 9,000 rpm, full throttle | 28.8 to 29.3 | 57% | 47 to 447 | 30.2 | -0 to 350 |
+
+Least load left at the bore's edge, N/mm, for other gasket stiffnesses (ring, rest, MPa/mm)
+   3000 27000: 20 C, as tightened 50, -10 C 35, all metal at 100 C 79, 70 mph cruise 104, 9,000 rpm, full throttle 97
+  27000 27000: 20 C, as tightened 20, -10 C 3, all metal at 100 C 55, 70 mph cruise 61, 9,000 rpm, full throttle 53
+   9000  9000: 20 C, as tightened 32, -10 C 15, all metal at 100 C 68, 70 mph cruise 98, 9,000 rpm, full throttle 87
+
+Least load left at the bore's edge at 0.85 of the clamp, N/mm, and the hot stud force, for other clamps and shares (needs 30 N/mm)
+  40% 18.0 kN: 20 C, as tightened 0, -10 C -0, all metal at 100 C 20; hot 26.3 kN with 51% at the bore's edge
+  40% 20.0 kN: 20 C, as tightened 0, -10 C 0, all metal at 100 C 31; hot 28.3 kN with 51% at the bore's edge
+  40% 22.0 kN: 20 C, as tightened 10, -10 C 0, all metal at 100 C 42; hot 30.3 kN with 50% at the bore's edge
+  40% 24.0 kN: 20 C, as tightened 21, -10 C 6, all metal at 100 C 53; hot 32.3 kN with 49% at the bore's edge
+  40% 26.5 kN: 20 C, as tightened 34, -10 C 19, all metal at 100 C 67; hot 34.8 kN with 49% at the bore's edge
+  50% 18.0 kN: 20 C, as tightened 14, -10 C 0, all metal at 100 C 46; hot 26.3 kN with 58% at the bore's edge
+  50% 20.0 kN: 20 C, as tightened 28, -10 C 13, all metal at 100 C 60; hot 28.3 kN with 58% at the bore's edge
+  50% 22.0 kN: 20 C, as tightened 42, -10 C 27, all metal at 100 C 74; hot 30.3 kN with 57% at the bore's edge
+  50% 24.0 kN: 20 C, as tightened 57, -10 C 41, all metal at 100 C 88; hot 32.3 kN with 57% at the bore's edge
+  50% 26.5 kN: 20 C, as tightened 74, -10 C 58, all metal at 100 C 106; hot 34.8 kN with 56% at the bore's edge
+  60% 18.0 kN: 20 C, as tightened 33, -10 C 1, all metal at 100 C 72; hot 26.3 kN with 65% at the bore's edge
+  60% 20.0 kN: 20 C, as tightened 53, -10 C 24, all metal at 100 C 89; hot 28.3 kN with 65% at the bore's edge
+  60% 22.0 kN: 20 C, as tightened 72, -10 C 46, all metal at 100 C 106; hot 30.3 kN with 65% at the bore's edge
+  60% 24.0 kN: 20 C, as tightened 90, -10 C 68, all metal at 100 C 123; hot 32.3 kN with 64% at the bore's edge
+  60% 26.5 kN: 20 C, as tightened 112, -10 C 94, all metal at 100 C 145; hot 34.8 kN with 64% at the bore's edge
+
+Thread in the case: 27.75 mm engaged, 698 mm2 in shear, 0.82 for the wall round it, 511 mm2 counted
+  cold                                                         21.0 kN: shank 475 MPa, 48% of its yield; thread factor on yield 2.32, or 2.09 with the case at 110 C; under the washer 72 MPa
+  hot, full throttle                                           29.3 kN: shank 663 MPa, 66% of its yield; thread factor on yield 1.66, or 1.50 with the case at 110 C; under the washer 100 MPa
+  1.15 tight, studs 40 K cooler than the metal, strongest cycle 36.9 kN: shank 834 MPa, 83% of its yield; thread factor on yield 1.32, or 1.19 with the case at 110 C; under the washer 126 MPa
+  The shank breaks at about 49 kN and the thread strips at about 72 kN
+Tightening for 21.0 kN: about 37 N m with friction 0.12 (32 at 0.10, 43 at 0.14), or 74 degrees of nut turn once the faces touch
+
+=== Coarser mesh (8 mm elements)
+
+Shank 7.5 mm. Each stud gives 10.3 to 10.7 micrometres for each kN.
+
+21 kN a stud, 50% of it at the bore's edge, gasket thickness varied round the bore
+
+| Engine | Force in a stud, kN | Share at the bore's edge | Load there, N/mm | Highest stud force with the gas, kN | Load left at the bore's edge, N/mm |
+|---|---|---|---|---|---|
+| 20 C, as tightened | 21.0 to 21.0 | 50% | 163 to 163 | 21.9 | 48 to 110 |
+| -10 C | 18.6 to 18.8 | 53% | 146 to 161 | 19.7 | 41 to 100 |
+| all metal at 100 C | 26.9 to 27.5 | 45% | 169 to 207 | 27.9 | 64 to 136 |
+| 70 mph cruise | 28.2 to 28.5 | 54% | 170 to 300 | 29.4 | 95 to 206 |
+| 9,000 rpm, full throttle | 28.8 to 29.3 | 58% | 161 to 374 | 30.2 | 88 to 276 |
+
+The same gasket at 0.85 of that clamp
+
+| Engine | Force in a stud, kN | Share at the bore's edge | Load there, N/mm | Highest stud force with the gas, kN | Load left at the bore's edge, N/mm |
+|---|---|---|---|---|---|
+| 20 C, as tightened | 17.9 to 17.9 | 54% | 140 to 160 | 18.8 | 37 to 99 |
+| -10 C | 15.4 to 15.6 | 58% | 123 to 158 | 16.6 | 13 to 96 |
+| all metal at 100 C | 23.8 to 24.4 | 47% | 166 to 184 | 24.8 | 56 to 125 |
+| 70 mph cruise | 25.0 to 25.4 | 58% | 167 to 289 | 26.3 | 88 to 192 |
+| 9,000 rpm, full throttle | 25.7 to 26.2 | 62% | 157 to 362 | 27.1 | 80 to 264 |
+
+Extra thickness round the bore, micrometres, every 15 degrees from +x: [38, 24, 5, 3, 8, 11, 8, 3, 0, 3, 21, 30, 26, 12, 1, 2, 4, 6, 6, 6, 6, 6, 17, 32]
+
+A gasket of one thickness round the bore, at the full clamp
+
+| Engine | Force in a stud, kN | Share at the bore's edge | Load there, N/mm | Highest stud force with the gas, kN | Load left at the bore's edge, N/mm |
+|---|---|---|---|---|---|
+| 20 C, as tightened | 21.0 to 21.0 | 50% | 37 to 263 | 21.9 | -0 to 186 |
+| -10 C | 18.6 to 18.8 | 53% | 35 to 247 | 19.7 | 0 to 168 |
+| all metal at 100 C | 26.9 to 27.5 | 45% | 43 to 307 | 27.9 | -0 to 230 |
+| 70 mph cruise | 28.2 to 28.5 | 54% | 44 to 372 | 29.4 | -0 to 268 |
+| 9,000 rpm, full throttle | 28.8 to 29.2 | 58% | 35 to 397 | 30.2 | -0 to 296 |
+
+Least load left at the bore's edge, N/mm, for other gasket stiffnesses (ring, rest, MPa/mm)
+   3000 27000: 20 C, as tightened 46, -10 C 31, all metal at 100 C 67, 70 mph cruise 93, 9,000 rpm, full throttle 86
+  27000 27000: 20 C, as tightened 27, -10 C 8, all metal at 100 C 40, 70 mph cruise 46, 9,000 rpm, full throttle 39
+   9000  9000: 20 C, as tightened 33, -10 C 11, all metal at 100 C 55, 70 mph cruise 87, 9,000 rpm, full throttle 80
+
+Least load left at the bore's edge at 0.85 of the clamp, N/mm, and the hot stud force, for other clamps and shares (needs 30 N/mm)
+  40% 18.0 kN: 20 C, as tightened 0, -10 C -0, all metal at 100 C 6; hot 26.3 kN with 52% at the bore's edge
+  40% 20.0 kN: 20 C, as tightened 1, -10 C 0, all metal at 100 C 18; hot 28.2 kN with 51% at the bore's edge
+  40% 22.0 kN: 20 C, as tightened 11, -10 C 0, all metal at 100 C 30; hot 30.2 kN with 51% at the bore's edge
+  40% 24.0 kN: 20 C, as tightened 22, -10 C 6, all metal at 100 C 41; hot 32.2 kN with 50% at the bore's edge
+  40% 26.5 kN: 20 C, as tightened 35, -10 C 19, all metal at 100 C 56; hot 34.8 kN with 49% at the bore's edge
+  50% 18.0 kN: 20 C, as tightened 14, -10 C 0, all metal at 100 C 34; hot 26.3 kN with 59% at the bore's edge
+  50% 20.0 kN: 20 C, as tightened 30, -10 C 4, all metal at 100 C 49; hot 28.3 kN with 58% at the bore's edge
+  50% 22.0 kN: 20 C, as tightened 44, -10 C 23, all metal at 100 C 63; hot 30.3 kN with 58% at the bore's edge
+  50% 24.0 kN: 20 C, as tightened 58, -10 C 40, all metal at 100 C 78; hot 32.2 kN with 57% at the bore's edge
+  50% 26.5 kN: 20 C, as tightened 75, -10 C 59, all metal at 100 C 96; hot 34.7 kN with 57% at the bore's edge
+  60% 18.0 kN: 20 C, as tightened 23, -10 C 0, all metal at 100 C 60; hot 26.3 kN with 66% at the bore's edge
+  60% 20.0 kN: 20 C, as tightened 44, -10 C 13, all metal at 100 C 78; hot 28.3 kN with 65% at the bore's edge
+  60% 22.0 kN: 20 C, as tightened 64, -10 C 33, all metal at 100 C 96; hot 30.3 kN with 65% at the bore's edge
+  60% 24.0 kN: 20 C, as tightened 84, -10 C 54, all metal at 100 C 113; hot 32.3 kN with 65% at the bore's edge
+  60% 26.5 kN: 20 C, as tightened 108, -10 C 79, all metal at 100 C 136; hot 34.8 kN with 64% at the bore's edge
+
+Thread in the case: 27.75 mm engaged, 698 mm2 in shear, 0.82 for the wall round it, 511 mm2 counted
+  cold                                                         21.0 kN: shank 475 MPa, 48% of its yield; thread factor on yield 2.32, or 2.09 with the case at 110 C; under the washer 72 MPa
+  hot, full throttle                                           29.3 kN: shank 662 MPa, 66% of its yield; thread factor on yield 1.66, or 1.50 with the case at 110 C; under the washer 100 MPa
+  1.15 tight, studs 40 K cooler than the metal, strongest cycle 36.8 kN: shank 834 MPa, 83% of its yield; thread factor on yield 1.32, or 1.19 with the case at 110 C; under the washer 126 MPa
+  The shank breaks at about 49 kN and the thread strips at about 72 kN
+Tightening for 21.0 kN: about 37 N m with friction 0.12 (32 at 0.10, 43 at 0.14), or 74 degrees of nut turn once the faces touch

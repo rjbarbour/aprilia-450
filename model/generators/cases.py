@@ -195,7 +195,8 @@ COMMON='''  param deck: length = 116 in 105..119 "Deck height up each cylinder a
   let sel_room = formula(k, is: offset(offset(circle(r: 26.5, center: [drum_y, drum_z]) + circle(r: 10.5, center: [front_fork_y, front_fork_z]) + circle(r: 9.5, center: [112.5, -57]) + circle(r: 10.5, center: [sel_y, sel_z]) + circle(r: 9.5, center: [lever_y, lever_z]) + polygon([[134, -12.6], [190.3, -22.9], [190.3, -43.9], [176, -58], [150, -59]]), 6), -6))
   // The same with room for the lower two screws of the selector's plate
   let sel_front = formula(k, is: offset(offset(sel_room(1) + circle(r: 7.5, center: [124, -70]) + circle(r: 7.2, center: [145.5, -69]), 6), -6))
-  let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + sel_front(1) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
+  // why: the second circle at the front fork's shaft is room for the fork to swing out of the drum when the engine is put together
+  let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + sel_front(1) + circle(r: 10.5, center: [101.5, -26]) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
 '''
 def frames():
     return '''  frame front_deck = place(origin: [-10.2, -deck * sin(af), deck * cos(af)], z: [0, -sin(af), cos(af)], x: [-1, 0, 0])
@@ -267,7 +268,7 @@ BOX_TOP, BOX_REAR = 'rect(82, 45, center: [149, 62.5])', 'rect(50, 118, center: 
 def box_wall(area, *stay): return pocket_plan('((offset(core_shape(1), -5) & (%s))%s%s)' % (area, _ROUND, ''.join(' - ' + s for s in stay)))
 BOX_X, TOP_X, REAR_X = 35, 56, 49.5          # how far the gearbox's walls are cut back at first, and then above and behind the bearings; the swingarm pivot's face is at 54.6
 STAY_L = ('circle(r: 13, center: [190.3, -33.4])', 'circle(r: 9, center: [116.23, 78.42])', 'circle(r: 9, center: [109.5, 73])', 'circle(r: 11, center: [150, 84])')          # the selector shaft's seal and the chain guard's screws
-STAY_R = ('slot(from: [%.1f, %.1f], to: [%.1f, %.1f], width: 21)' % (BY, BZ, BY - 30 * BN[0], BZ - 30 * BN[1]), 'rect(60, 6, center: [190, out_z])', 'circle(r: 28.5, center: [out_y, out_z])')          # the gearbox breather, the rib behind the output bearing, and that bearing's housing
+STAY_R = ('slot(from: [%.1f, %.1f], to: [%.1f, %.1f], width: 21)' % (BY, BZ, BY - 30 * BN[0], BZ - 30 * BN[1]), 'rect(60, 6, center: [190, out_z])', 'circle(r: 28.5, center: [out_y, out_z])', 'circle(r: 31, center: [main_y, main_z])')          # the gearbox breather, the rib behind the output bearing, and the housings of that bearing and the mainshaft's
 SPARE_L = [('front_joint', 0, 27, [(-50.8, -54.6), (-48.2, -53.1), (-46.6, -49.8), (-52.6, -42.8), (-54.2, -41.9), (-56.6, -42.4), (-58.4, -45.6), (-53.8, -50.9)]),
            ('front_deck_a', 65, 18, [(-101.1, 25.6), (-98.6, 26.2), (-95.4, 30.9), (-101.4, 37.6), (-102.9, 44.4), (-105.4, 46.1), (-112.4, 39.1), (-113.8, 35.4), (-107.6, 28.4)]),
            ('front_deck_b', 65, 18, [(-47.1, 88.6), (-45.4, 89.2), (-40.7, 94.6), (-44.6, 99.4), (-48.6, 101.4), (-54.4, 98.6), (-56.1, 96.1), (-53.6, 92.9)])]
@@ -365,7 +366,7 @@ part "Crankcase, left half" {
   box_core = cut(box_core_plan, depth: 18)
   // why: this half carries the selector drum's smaller bearing and the left ends of both fork shafts, as the original's does. Blind seats hold the fork shafts endways
   // rough: the seats' depths are drawn to fit
-  sketch fork_seat_front_plan on yz(28.5) { boss = circle(r: 9, center: [front_fork_y, front_fork_z]) + rect(12, 9, center: [front_fork_y - 7, front_fork_z - 3]) }
+  sketch fork_seat_front_plan on yz(28.5) { boss = circle(r: 9, center: [front_fork_y, front_fork_z]) + rect(20, 9, center: [front_fork_y - 11, front_fork_z - 3]) }
   fork_seat_front = extrude(fork_seat_front_plan, 28)
   sketch drum_room_plan on yz(41.9) { room = circle(r: 25, center: [drum_y, drum_z]) + circle(r: 9, center: [147.75, -18.65]) - circle(r: 9, center: [front_fork_y, front_fork_z]) - circle(r: 9, center: [rear_fork_y, rear_fork_z]) }
   drum_room = cut(drum_room_plan, depth: 4.9)
@@ -684,7 +685,8 @@ part "Crankcase, right half" {
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [-45, 20.51, 20.51]) + edges(near: [-45, 5, -28.57]) + edges(near: [-45, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [-60, 20.51, 20.51]) + edges(near: [-60, 5, -28.57]) + edges(near: [-60, -28.9, 2]), 4)
-  sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
+  // why: the inside corners of this pocket have 3 mm radii, because first gear loads the ring round the mainshaft's bearing most (#207)
+  sketch box_core_plan on yz(-38) { deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3) }
   box_core = cut(box_core_plan, depth: 18)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
@@ -695,7 +697,7 @@ part "Crankcase, right half" {
   floor_core = cut(floor_core_plan, depth: 6.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
-    deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35])
+    deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3)
     floor = inside & deep
   }
   box_floor_core = cut(box_floor_plan, depth: 6.5)
@@ -737,7 +739,7 @@ part "Crankcase, right half" {
   // rough: the pocket opens into the clutch chest, so oil will lie in it; a drain for it is not drawn
   sketch feed_block_plan on yz(-40) {
     inside = offset(chest_shape(1), -5)
-    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 12.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) - slot(from: ['''+'%.2f, -58], to: [%.2f, -86' % (RVY, RVY - 3)+'''], width: 18) - circle(r: 28.1, center: [pocket_y, pocket_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
+    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 14.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) - slot(from: ['''+'%.2f, -58], to: [%.2f, -86' % (RVY, RVY - 3)+'''], width: 20) - circle(r: 28.1, center: [pocket_y, pocket_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   feed_block_core = cut(feed_block_plan, depth: 25.5)
@@ -894,9 +896,9 @@ part "Crankcase, right half" {
 ''' % (i + 1, x, on_front(q, CB_H), *CB_N, i + 1, i + 1) for i, (x, q) in enumerate(CB_AT))+'''  // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and opens when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
   // why: the valve used to spill into the clutch chest. With cold oil that is up to 16 l/min, more than the chest's scavenge rotors can take away (calculated, tools/budgets). The valve now stands in a closed cavity: its nose seals in the bore to the drilling, its washer seals the outer end, and the oil leaves through a passage into the tank feed slot, back to the pump's inlet
   // rough: the opening pressure, 500 kPa, is assumed. The passage and the slot are one core, which the bore for the valve opens at the top; the core's supports are not worked out
-  sketch relief_boss_plan on yz(-60) { boss = circle(r: 11, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
+  sketch relief_boss_plan on yz(-60) { boss = circle(r: 13, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
   relief_boss = extrude(relief_boss_plan, '''+'%g' % (-60 - RV_SEAT)+''', down: true)
-  relief_rib = tube(along: '''+str(RV_PATH)+''', d: 15, bend: 10)
+  relief_rib = tube(along: '''+str(RV_PATH)+''', d: 18, bend: 10)
   frame relief_seat = place(origin: ['''+'%g, %.2f, %.2f' % (RV_SEAT, RVY, RVZ)+'''], z: [-1, 0, 0], x: [0, 1, 0])
   relief_tap = hole(relief_seat, at: [0, 0], thread: "M16x1.5", depth: 13.5, thread_depth: 7.5)
   relief_nose = cut(along: [['''+'%g, %.2f, %.2f' % (RV_SEAT + 13, RVY, RVZ)+'''], [-55, '''+'%.2f, %.2f' % (RVY, RVZ)+''']], d: 11)
