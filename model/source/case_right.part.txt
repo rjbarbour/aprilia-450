@@ -22,8 +22,25 @@ part "Crankcase, right half" {
   param top_y: length = -32.3 in -40..-25 "Upper mount D, behind the crank"
   param top_z: length = 173.8 in 165..182 "Upper mount D, above the crank"
   // why: the rear edge below the swingarm pivot follows the original engine's outline, so that the case is meant to clear the frame's lower beam. It stood up to 8 mm inside the beam before
+  // The gear selector's axes: the drum, the shaft that the pedal turns, the two shafts that the forks slide on and the pivot of the index lever
+  // why: each keeps its place beside the gears in the original engine, as read from Aprilia's drawings, so that the original's parts are meant to fit
+  // rough: only the selector shaft is measured (engine scan). The others are scaled from drawings, to about 5 mm, and moved up to 5 mm to clear each other
+  let drum_y = 136
+  let drum_z = -39
+  let sel_y = 190.3
+  let sel_z = -33.4
+  let front_fork_y = 110
+  let front_fork_z = -24
+  let rear_fork_y = 161
+  let rear_fork_z = -18.3
+  let lever_y = 170.8
+  let lever_z = -49.5
   let core_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [126, 88], [178, 88], [228, 56], [228, 18], [215, -30], [206, -42], [200.5, -52], [194.7, -66], [194.7, -81.5], [183, -97], [170, -100], [-30, -100], [-72, -55]], corner: [5, 6, 5, 10, 14, 14, 12, 8, 8, 8, 6, 6, 6, 8, 16, 14]))
-  let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + circle(r: 23, center: [128, -36]) + circle(r: 8, center: [190.3, -33.4]) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
+  // The room for the selector: the drum and its ratchet, the ears of the lock plate, the shaft with its arm and spring, and the index lever
+  let sel_room = formula(k, is: offset(offset(circle(r: 26.5, center: [drum_y, drum_z]) + circle(r: 10.5, center: [front_fork_y, front_fork_z]) + circle(r: 9.5, center: [112.5, -57]) + circle(r: 10.5, center: [sel_y, sel_z]) + circle(r: 9.5, center: [lever_y, lever_z]) + polygon([[134, -12.6], [190.3, -22.9], [190.3, -43.9], [176, -58], [150, -59]]), 6), -6))
+  // The same with room for the lower two screws of the selector's plate
+  let sel_front = formula(k, is: offset(offset(sel_room(1) + circle(r: 7.5, center: [124, -70]) + circle(r: 7.2, center: [145.5, -69]), 6), -6))
+  let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + sel_front(1) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
   let pump_y = 41.95
   let pump_z = -63.6
   let chest_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [40, -100], [-30, -86], [-72, -50]], corner: [5, 6, 8, 12, 14, 12]) + circle(r: 80, center: [main_y, main_z]) + circle(r: 37, center: [pump_y, pump_z]))
@@ -34,6 +51,13 @@ part "Crankcase, right half" {
   chest = extrude(chest_plan, chest_w - half_w, down: true)
   sketch chest_pocket_plan on yz(-half_w - 5) { pocket = offset(chest_shape(1), -5) }
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
+  // why: the selector's ratchet stands outside the drum's bearing on the clutch side, as in the original, and needs 8 mm more depth than the gears. The wall steps out round it, partly into the clutch chest, about 5 mm short of the clutch basket
+  // rough: the step is drawn to fit; its corners are sharp and its stress is not calculated
+  sketch selector_house_plan on yz(-half_w) { house = offset(sel_room(1), 4.5) }
+  selector_house = extrude(selector_house_plan, 13, down: true)
+  // Bosses for the pin that the selector's return spring stands on, and for the right end of the selector shaft
+  sketch selector_boss_plan on yz(-half_w) { bosses = circle(r: 8.5, center: [172.4, -35.2]) + circle(r: 10, center: [sel_y, sel_z]) }
+  selector_bosses = extrude(selector_boss_plan, 20, down: true)
   // why: bosses in the chest's wall take the side cover's M6 screws. The covers had no screws before. A boss that stands outside the wall is joined to it by a web
   // rough: the spacing and the clamp load are not calculated. The joint is sealed by a film of sealant, which is not drawn
   sketch cover_boss_plan on yz(-95) { bosses = circle(r: 6.5, center: [79, -72.2]) + circle(r: 6.5, center: [22.2, -96.4]) + circle(r: 6.5, center: [-40.2, -72]) + circle(r: 6.5, center: [-87.5, -22.1]) + circle(r: 6.5, center: [-121.1, 30.1]) + circle(r: 6.5, center: [-76.5, 79.3]) + circle(r: 6.5, center: [-27.3, 136.8]) + (slot(from: [31.4, 117.6], to: [28.9, 112.7], width: 13) + slot(from: [151.73, -51.64], to: [146.27, -45.13], width: 13) + slot(from: [182.12, 6.74], to: [173.66, 7.49], width: 13) + slot(from: [162.33, 69.52], to: [155.82, 64.06], width: 13) + slot(from: [103.95, 99.91], to: [103.2, 91.45], width: 13) - offset(chest_shape(1), -5)) }
@@ -92,7 +116,7 @@ part "Crankcase, right half" {
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [-45, 20.51, 20.51]) + edges(near: [-45, 5, -28.57]) + edges(near: [-45, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [-60, 20.51, 20.51]) + edges(near: [-60, 5, -28.57]) + edges(near: [-60, -28.9, 2]), 4)
-  sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
+  sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
@@ -103,13 +127,29 @@ part "Crankcase, right half" {
   floor_core = cut(floor_core_plan, depth: 5.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
-    deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(6, 40, center: [main_y, main_z - 45]) - rect(6, 40, center: [out_y, out_z - 55]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35])
+    deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35])
     floor = inside & deep
   }
   box_floor_core = cut(box_floor_plan, depth: 5.5)
+  // why: one bolted plate carries the drum's larger bearing, the right ends of the fork shafts, the lock plate and the index lever, because the ratchet is wider than the bearing and could not pass a bore in the wall. The drum, the plate and the ratchet go in as one unit from the joint face
+  // Two of the plate's four screws stand in ring dowels, which are meant to set its place
+  sketch selector_deep_plan on yz(-37) { deep = sel_front(1) - circle(r: 31, center: [main_y, main_z]) }
+  selector_deep = cut(selector_deep_plan, depth: 15.3)
+  sketch selector_floor_plan on yz(-52) { floor = sel_room(1) - circle(r: 31, center: [main_y, main_z]) }
+  selector_floor = cut(selector_floor_plan, depth: 16.5)
+  sketch plate_boss_plan on yz(-52.3) { bosses = circle(r: 7.5, center: [134, -8]) + circle(r: 7.5, center: [172, -8]) + circle(r: 7.5, center: [124, -70]) + circle(r: 7.5, center: [145.5, -69]) }
+  plate_bosses = extrude(plate_boss_plan, 17, down: true)
+  frame selector_plate = place(origin: [-52.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  selector_taps = hole(selector_plate, at: [[134, -8], [145.5, -69]], thread: "M6", depth: 14, thread_depth: 12)
+  selector_dowel_holes = hole(selector_plate, at: [[172, -8], [124, -70]], d: 8, depth: 4.2)
+  selector_taps_dowelled = hole(selector_plate, at: [[172, -8], [124, -70]], thread: "M6", depth: 15.5, thread_depth: 14)
+  // why: the pin for the return spring screws in from inside, before the plate goes in; its thread is the original's, M10 x 1.25
+  frame spring_pin = place(origin: [-68.5, 172.4, -35.2], z: [1, 0, 0], x: [0, 1, 0])
+  spring_pin_tap = hole(spring_pin, at: [0, 0], thread: "M10x1.25", depth: 8.5, thread_depth: 8)
+  selector_end_bore = cut(along: [[-68, sel_y, sel_z], [-77, sel_y, sel_z]], d: 12.1)
   // why: as in the left half, a pocket in the solid wall below the swingarm pivot and one in the lower rear mount lug
   // rough: neither the pivot wall nor the lug has been stress-tested with its pocket
-  sketch pivot_core_plan on yz { pocket = offset(offset((offset(core_shape(1), -5) & rect(26, 27, center: [216.5, -23.5])) - circle(r: 8.3, center: [207, -28]) - circle(r: 8, center: [212, 12]), -2.5), 2.5) }
+  sketch pivot_core_plan on yz { pocket = offset(offset((offset(core_shape(1), -5) & rect(26, 27, center: [216.5, -23.5])) - circle(r: 15, center: [sel_y, sel_z]) - circle(r: 8.3, center: [207, -28]) - circle(r: 8, center: [212, 12]), -2.5), 2.5) }
   pivot_core = cut(pivot_core_plan, depth: 55)
   sketch lug_core_plan on yz { pocket = offset(offset(offset(core_shape(1), -5) & rect(14, 33, center: [165, -80.5]), -3), 3) }
   lug_core = cut(lug_core_plan, depth: 26.5)
@@ -175,8 +215,11 @@ part "Crankcase, right half" {
   roof_boss = tube(along: [[-22, -39.03, 136.89], [-22, -26.78, 126.60]], d: 21)
 
   // why: the oil drilling for the front cylinder head passes through hollows on its way up, so it has a cast tube of metal round it
-  sketch chest_drain_foot_plan on yz { foot = slot(from: [65.5, -78.5], to: [60.69, -78.88], width: 13) }
+  sketch chest_drain_foot_plan on yz { foot = slot(from: [65.5, -78.5], to: [60.69, -78.88], width: 17) }
   chest_drain_foot = extrude(chest_drain_foot_plan, 20, down: true)
+  // why: more metal round the two galleries at the joint, so that the groove for their seal has a wall outside it
+  sketch gallery_pad_plan on yz { pad = slot(from: [-62.0, -55.31], to: [-54.83, -62.99], width: 18.4) }
+  gallery_pad = extrude(gallery_pad_plan, 9, down: true)
   head_feed_rib = tube(along: [[-51.78, -62.16, -51.32], [-61.79, -67.88, 93.21]], d: 9)
   head_feed_boss = tube(along: [[-62.20, -68.11, 99.19], [-62.20, -60.47, 92.75]], d: 11)
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
@@ -307,6 +350,11 @@ part "Crankcase, right half" {
   // why: the second half of the alternator chest's drain, from the joint face to the inner end of the pump's pocket
   chest_drain = cut(along: [[0, 65.5, -78.5], [-52, 53, -79.5]], d: 7)
 
+  // why: each oil passage that crosses the joint has an O-ring round it in a groove in this half. The first drafts relied on the sealant
+  sketch seal_groove_plan on yz { grooves = slot(from: [-62.0, -55.31], to: [-54.83, -62.99], width: 13.8) - slot(from: [-62.0, -55.31], to: [-54.83, -62.99], width: 10) + circle(r: 6.75, center: [65.5, -78.5]) - circle(r: 4.85, center: [65.5, -78.5]) }
+  seal_grooves = cut(seal_groove_plan, depth: 1.1)
+  frame gallery_seal = place(origin: [0, -58.415, -59.15], z: [1, 0, 0], x: [0, -0.68232, 0.73105])
+  frame drain_seal = place(origin: [0, 65.5, -78.5], z: [1, 0, 0], x: [0, 1, 0])
   // Tapped holes for the seventeen joint screws, which enter from the left half
   frame joint_taps = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   joint_taps_m7 = hole(joint_taps, at: [[-84, -12], [-66, -40], [-33, -66], [58, -88], [87, 55], [60, -35]], thread: "M7", depth: 19, thread_depth: 17)
