@@ -29,42 +29,45 @@ def rate(f):
     return np.fft.ifft(np.fft.fft(f)*(1j*np.fft.fftfreq(720, 1/720)/2)).real
 
 
-if __name__ == "__main__":
-    ask = argparse.ArgumentParser()
-    ask.add_argument("mesh")
-    ask.add_argument("pressures")
-    ask.add_argument("--strongest", type=float, default=1.)
-    a = ask.parse_args()
-    spec = lc.json.loads((lc.ROOT/"tools/cranktrain/inputs.json").read_text())
-    _, size = lc.custom_train()
-    piston = lc.bl.value(spec["masses"]["piston_group"], "piston_group")/1e6       # g to tonnes
-    length, throw, area = size["rod"], size["stroke"]/2, np.pi/4*size["bore"]**2
-    F = Fem(a.mesh, MODULUS, POISSON)
+def unit_loads(F, big, small, width, length, density, held=80):
+    """The stress on the rod's skin for a unit of each load. F is the solver on half the rod with its cap.
+
+    big and small are the radii of the two bores, and width the loaded half width of the big end, in mm. held is the height,
+    in mm, of the second point that stops the rod drifting.
+    """
     X, C, face = F.X, F.centre, np.abs(F.normal[:, 0]) < .3
-    ends = {"b": (face & (np.abs(np.hypot(C[:, 1], C[:, 2])-BIG) < .12) & (np.abs(C[:, 0]) < 9), [0, 0, 0]),
-            "s": (face & (np.abs(np.hypot(C[:, 1], C[:, 2]-length)-SMALL) < .12), [0, 0, length])}
+    ends = {"b": (face & (np.abs(np.hypot(C[:, 1], C[:, 2])-big) < .12) & (np.abs(C[:, 0]) < width), [0, 0, 0]),
+            "s": (face & (np.abs(np.hypot(C[:, 1], C[:, 2]-length)-small) < .12), [0, 0, length])}
     cases = {}
     for k, (chosen, centre) in ends.items():
         for d, v in (("y+", [0, 1, 0]), ("y-", [0, -1, 0]), ("z+", [0, 0, 1]), ("z-", [0, 0, -1])):
             cases[k+d] = F.bearing(chosen, v, centre, [1, 0, 0])/2                  # half the rod carries half the load
-    cases["ay"] = F.body(DENSITY, lambda p: p*0 + [0, 1, 0])
-    cases["az"] = F.body(DENSITY, lambda p: p*0 + [0, 0, 1])
-    cases["turn"] = F.body(DENSITY, lambda p: np.c_[p[:, 0]*0, -p[:, 2], p[:, 1]])
-    cases["spin"] = F.body(DENSITY, lambda p: np.c_[p[:, 0]*0, -p[:, 1], -p[:, 2]])
-    mass = 2*DENSITY*F.W.sum()
+    cases["ay"] = F.body(density, lambda p: p*0 + [0, 1, 0])
+    cases["az"] = F.body(density, lambda p: p*0 + [0, 0, 1])
+    cases["turn"] = F.body(density, lambda p: np.c_[p[:, 0]*0, -p[:, 2], p[:, 1]])
+    cases["spin"] = F.body(density, lambda p: np.c_[p[:, 0]*0, -p[:, 1], -p[:, 2]])
+    mass = 2*density*F.W.sum()
     middle = cases["spin"][:, 2].sum()*2/mass
     inertia = -2*(cases["turn"]*np.c_[X[:, 0]*0, -X[:, 2], X[:, 1]]).sum()
     log("rod with cap: %.1f g, centre %.2f mm from the big end, inertia about the big end %.0f g mm2" % (mass*1e6, middle, inertia*1e6))
 
     def near(*p):
         return int(np.argmin(((X-np.array(p))**2).sum(1)))
-    one, two = near(0, 0, 30), near(0, 0, 80)
+    one, two = near(0, 0, 30), near(0, 0, held)
     moved = F.solve(cases, np.r_[3*np.where(np.abs(X[:, 0]) < 1e-6)[0], 3*one+1, 3*one+2, 3*two+1])
-    names, stress = list(cases), np.stack([F.stress(moved[k], F.skin) for k in cases])
-    pressures, t = np.load(a.pressures), np.radians(np.arange(720))
+    return dict(cases=cases, stress=np.stack([F.stress(moved[k], F.skin) for k in cases]), points=X[F.skin], mass=mass, middle=middle, inertia=inertia, length=length)
+
+
+def over_cycle(unit, pressures, piston, throw, area, endurance, ultimate, strongest=1.):
+    """Print the rod's fatigue for each pressure history, and return the factor at each skin node, by name.
+
+    piston is the piston, pin and rings in tonnes. pressures maps `<curve>_<rpm>` to Pa for each degree.
+    """
+    cases, stress, X, mass, middle, inertia, length = (unit[k] for k in ("cases", "stress", "points", "mass", "middle", "inertia", "length"))
+    names, t, factors = list(cases), np.radians(np.arange(720)), {}
     lean = np.arcsin(throw*np.sin(t)/length)
-    for name in pressures.files:
-        rpm, p = int(name.split("_")[1]), pressures[name]*a.strongest
+    for name in pressures:
+        rpm, p = int(name.split("_")[1]), pressures[name]*strongest
         w, gas = rpm*np.pi/30, (p-101325)*1e-6*area
         travel = throw*np.cos(t) + length*np.cos(lean)
         up, along, speed, turning = rate(rate(travel))*w*w, np.c_[-np.sin(lean), np.cos(lean)], rate(lean)*w, rate(rate(lean))*w*w
@@ -80,8 +83,23 @@ if __name__ == "__main__":
             h[k+"+"], h[k+"-"] = v.clip(0), (-v).clip(0)
         H = np.stack([h[k] for k in names])
         left = np.abs(np.einsum("kni,kt->ti", np.stack([cases[k] for k in names]), H)[:, 1:]).max()
-        factor, high, low, mises = fatigue(stress, H[:, ::4], ENDURANCE, ULTIMATE)
+        factor, high, low, mises = fatigue(stress, H[:, ::4], endurance, ultimate)
         print("%s rpm, pressure x%g: small end push %.1f kN, pull %.1f kN; crankpin %.1f kN; left over %.1f N; lowest factor %.2f, peak von Mises %.0f MPa" % (
-            name.replace("_", ", "), a.strongest, (-sz).max()/1e3, sz.max()/1e3, np.hypot(by, bz).max()/1e3, left, factor.min(), mises.max()))
-        for j in worst(X[F.skin], factor):
-            print("   ", X[F.skin][j].round(1).tolist(), "factor %.2f, up to %.0f, down to %.0f, von Mises %.0f MPa" % (factor[j], high[j], low[j], mises[j]), flush=True)
+            name.replace("_", ", "), strongest, (-sz).max()/1e3, sz.max()/1e3, np.hypot(by, bz).max()/1e3, left, factor.min(), mises.max()))
+        factors[name] = factor
+        for j in worst(X, factor):
+            print("   ", X[j].round(1).tolist(), "factor %.2f, up to %.0f, down to %.0f, von Mises %.0f MPa" % (factor[j], high[j], low[j], mises[j]), flush=True)
+    return factors
+
+
+if __name__ == "__main__":
+    ask = argparse.ArgumentParser()
+    ask.add_argument("mesh")
+    ask.add_argument("pressures")
+    ask.add_argument("--strongest", type=float, default=1.)
+    a = ask.parse_args()
+    spec = lc.json.loads((lc.ROOT/"tools/cranktrain/inputs.json").read_text())
+    _, size = lc.custom_train()
+    group = lc.bl.value(spec["masses"]["piston_group"], "piston_group")/1e6       # g to tonnes
+    unit = unit_loads(Fem(a.mesh, MODULUS, POISSON), BIG, SMALL, 9, size["rod"], DENSITY)
+    over_cycle(unit, np.load(a.pressures), group, size["stroke"]/2, np.pi/4*size["bore"]**2, ENDURANCE, ULTIMATE, a.strongest)
