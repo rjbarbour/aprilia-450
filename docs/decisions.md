@@ -625,7 +625,7 @@ Drafting choices made by Claude, not by the owner, for issues #76 and #73. They 
 
 No mount, output shaft or port face moves.
 
-## D-57 Spark plug heat range, and a plug cap inside its tube, for the custom engine (2026-12-25)
+## D-70 Spark plug heat range, and a plug cap inside its tube, for the custom engine (2026-12-25)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #285. It completes the spark plug of D-46. Nothing has been built or tested. The search, with its sources, is on [issue #285](https://github.com/rjbarbour/aprilia-450/issues/285).
 

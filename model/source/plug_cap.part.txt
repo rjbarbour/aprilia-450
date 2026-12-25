@@ -3,7 +3,7 @@ part "Spark plug cap" {
   material "Glass-filled polyester, silicone rubber ends" (density: 0.0016 g/mm3)
   color "#2b2d31"
   made by mold
-  // why: the whole cap stays inside the plug's tube, because the oil tank passes about 10 mm above the front cylinder's cover. No coil that stands on the plug fits there, and no maker's published cap size was found for a 20 mm tube, so this one is drawn to be made (#285, D-57)
+  // why: the whole cap stays inside the plug's tube, because the oil tank passes about 10 mm above the front cylinder's cover. No coil that stands on the plug fits there, and no maker's published cap size was found for a 20 mm tube, so this one is drawn to be made (#285, D-70)
   // why: it holds a 5 kOhm resistor, as the original's cap does (documented, Aprilia's technical course, page 63)
   // why: a rubber lip touches the tube all round, to keep water off the plug. Water can still stand in the tube's mouth above the lip
   // rough: the squeeze of the lip, the walls inside, the resistor and the spring clip on the plug's terminal are not drawn
