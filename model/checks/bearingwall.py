@@ -3,10 +3,13 @@
 Probes the part along lines that leave the bearing seat, every 3 degrees and every millimetre along the shaft, in steps of 0.1 mm, and prints the shortest run of metal.
 Run:  python3 model/checks/bearingwall.py <project folder>
 """
-import pathlib, sys, numpy as np
+import json, pathlib, sys, numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
-Y, Z, R, INNER, OUTER = 96.45, 14.24, 23.5, 40, 54      # the shaft's axis and the seat, as in cases.py
+SIZE = {k: v["value"] for k, v in json.load(open(paths.GENERATORS.parent / "shared.json"))["dimensions"].items()}
+Y, Z, R = SIZE["main_y"], SIZE["main_z"], SIZE["input_left_d"] / 2
+INNER = 40                                      # the seat's inner end, as in cases.py
+OUTER = INNER + SIZE["input_left_w"]
 STEP, REACH = 0.1, 8.0
 runs = np.arange(STEP, REACH + STEP / 2, STEP)
 angles = np.radians(np.arange(0, 360, 3))
