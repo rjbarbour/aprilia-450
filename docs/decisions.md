@@ -598,6 +598,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Gasket thickness.** The four studs press the bore's edge unevenly. A gasket of one thickness would open midway between the studs, on the two sides that face along the crank. The gasket therefore needs about 0.04 mm more thickness there. Gasket designers already vary the height of the ring round the bore for this reason ([SIMULIA conference paper](https://www.3ds.com/assets/invest/2024-01/designing-cylinder-head-gaskets-powertrains-ramkumar-17.pdf), documented).
 - **Cold engine.** At -10 °C, with the clamp 15% low, only 13 to 20 N/mm is left at the strongest cycle. The engine control unit should therefore hold back full throttle until the coolant is warm. No temperature is set yet.
 - **Assembly.** The M12 end does not pass through the 10.5 mm holes in the barrel and the head. The studs go into the cases before the barrels, and the nuts are now separate parts.
+- **Barrel pin.** The pin that sets each barrel's angle stood 1.1 mm from the wider mouth of a stud's hole. It is now 4 mm in diameter instead of 5 and stands further round the bore, with 2.8 mm or more of case metal round it (measured on the model).
 
 | Alternative | Why it was not chosen |
 |---|---|
