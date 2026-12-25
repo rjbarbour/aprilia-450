@@ -55,46 +55,44 @@ One other figure for the original was found: 33 kg for an SXV 550 engine and tra
 
 ### Mass taken off so far
 
-These changes to the custom engine are in the model. Together they save 889 g (calculated from the drawn volumes).
+These changes to the custom engine are in the model. Together they save 1,303 g (calculated from the drawn volumes).
 
 | Change | Issue | Saving, g | Strength, calculated | Cost | Source |
 |---|---|---|---|---|---|
-| Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners | #207 | 480 | TBD | None: the same castings with more detail in their cores | Custom castings, as before |
+| Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners | #207 | 450 | Fatigue factor 2.3 or more in first and second gear and 1.5 or more when firing, against 1.5. The left end wall of the gearbox is below that, at 0.8 to 1.0, until a pad of about 20 g goes in with the next save (D-63) | None: the same castings with more detail in their cores | Custom castings, as before |
+| Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls | #208 | 444 | Fatigue factor 1.65 at full throttle with 29.3 kN a stud, and 2.01 at 100 °C with the engine stopped, against 1.5 (D-58) | None beyond the cores that the casting needs anyway | Custom castings, as before |
 | Oil hose unions in aluminium instead of steel | #210 | 215 | Neck stretched to 92 to 117 MPa by tightening, against a yield strength of 276 MPa (recalled for 6061-T6). A knock on a hose tail is not calculated | Low | Five turned from bar, because stock aluminium unions have too short a neck. The 45 degree one is bought, with no maker chosen |
 | Timing gears with teeth 7 mm wide instead of 10, and the oil pump's gear 8 mm instead of 12 | #275 | 105 | Timing teeth, with 32.3 N m on the lay shaft: 142 MPa in bending (100 at the old width) against 430, and 852 MPa in contact (712) against 1,500. Pump gear: about 35 MPa in bending with 5.5 N m, both pump stages at 1 MPa with cold oil (assumed) | None | Custom, as before |
 | Camshaft sprockets with a 28 mm hub instead of 40 | #275 | 89 | About 5 MPa of shear where the toothed plate meets the hub, from the chain's 724 N | None | Custom, as before |
 
 ### Where mass could come off
 
-Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.
+Every change of step 1 is now drawn or dropped. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.
 
 | No. | Step | Change | Saving, g | Check it needs | Cost | Risk |
 |---|---|---|---|---|---|---|
-| 1 | 1 | Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls | 466 (300 to 466) | Head temperature and fatigue on the new shape, with the studs' hot force of 29.3 kN | None beyond the cores that the casting needs anyway | Medium: the present heads are below their fatigue target with hot studs (#249), and the correction may need some of this metal back |
-| 2 | 2 | Head studs in Ti-6Al-4V | 241 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
-| 3 | 2 | Case joint screws in Ti-6Al-4V | 188 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
-| 4 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
-| 5 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
-| 6 | 3 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in, with a higher gear ratio | 176 (0 to 222) | The motor's own power and pinion, then model/checks/cranking.py with one decompressor stuck; room for a ratio of about 32 to 1 instead of 24 | Low: a starter is bought either way, but the idler and the starter clutch's gear change | High until the motor's power is known: a smaller motor on the present gears is calculated not to turn a cold engine |
-| 7 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
+| 1 | 2 | Head studs in Ti-6Al-4V | 241 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
+| 2 | 2 | Case joint screws in Ti-6Al-4V | 188 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
+| 3 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
+| 4 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
+| 5 | 3 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in, with a higher gear ratio | 176 (0 to 222) | The motor's own power and pinion, then model/checks/cranking.py with one decompressor stuck; room for a ratio of about 32 to 1 instead of 24 | Low: a starter is bought either way, but the idler and the starter clutch's gear change | High until the motor's power is known: a smaller motor on the present gears is calculated not to turn a cold engine |
+| 6 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
 
 Basis of each saving, by its number:
 
-1. Calculated: 233 g for each head on branch claude/208-head-metal. The low figure is assumed.
+1. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
 2. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-3. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-4. Assumed, from the wall thickness measured in the model.
-5. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-6. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Another seller gives 0.964 kg, which would save nothing. The outer figures are assumed.
-7. Assumed: the same shape would save 32%, and thicker walls would take back about half.
+3. Assumed, from the wall thickness measured in the model.
+4. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+5. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Another seller gives 0.964 kg, which would save nothing. The outer figures are assumed.
+6. Assumed: the same shape would save 32%, and thicker walls would take back about half.
 
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
 | Today | 40.6 |
-| After step 1 | 40.2 (40.2 to 40.3) |
-| After steps 1 and 2 | 39.4 (39.4 to 39.7) |
-| After step 1, with half as much crank inertia again | 41.2 (41.0 to 41.6) |
+| After step 2 | 39.9 (39.9 to 40.0) |
+| Today, with half as much crank inertia again | 41.7 (41.5 to 41.9) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 

@@ -783,6 +783,32 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch that brings its own spacer or releases outward.
 
+## D-63 Lighter case halves in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #207. Nothing has been built or tested. The figures are calculated unless marked, and are in [`case_weight.txt`](../model/checks/results-1798169773-fb0b/case_weight.txt). The factors are for fatigue. They use a strength of 52.5 MPa for cast A356-T6 (assumed), against a target of 1.5 (assumed).
+
+- **Weight.** The two halves are about 450 g lighter for these changes: 411 g from the pockets and about 40 g from thinner skins and ribs. Other work in the same save put about 170 g back, so the halves went from 9.16 to 8.89 kg. The castings keep their number, alloy and process, so the only extra cost should be more detail in their printed cores (assumed; no foundry has been asked).
+- **Gearbox walls.** The top and rear walls of the gearbox were 10 to 20 mm thick (measured in the model), because the round bearing housings had set the shape of the whole box. They are now 5 mm.
+- **Outer skins and ribs.** The skins and ribs beside the crank chamber are 4 mm thick instead of 5 mm.
+- **Pockets.** Thick corners below the cylinder decks, at the joint face, below the front of the case and behind the right output bearing have pockets. The rules for their walls and corners are those of D-55. Each pocket also stays 8 mm from a joint screw's axis, and 9 mm from the axis of screw 14.
+- **Metal put back.** The calculation showed that some of the first pockets went too far:
+  - The ring round the input shaft's bearing in the right half keeps its full thickness out to a radius of 31 mm. A pocket had cut its corner, and the factor in first gear was 0.96. It is now 3.5 on two mesh sizes.
+  - Both halves keep the metal within 12 mm of the point y 198, z -50 mm, above the lower rear mounts. The pockets there had halved the landing force that these mounts carry.
+- **Strength.** In first and second gear at 47.5 N m the case has a factor of 2.3 or more, except in the left end wall of the gearbox. Firing gives 1.5 or more, on an earlier shape of the same pockets, and 1.65 or more beside every new pocket. The solve of the saved shape for firing and for a landing had not finished when this was written, and its results go on issue #14.
+- **Still below the target.** The left end wall of the gearbox is 5 mm thick between the output shaft's bearing and the front and top walls. The chain pulls that bearing to the rear and bends the wall, and its factor is 0.8 to 1.0. A pad that makes the wall 10 mm thick there, and weighs about 20 g, gives 1.75 or more when solved on elements of 0.6 mm. It goes into the next save of the case halves.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Magnesium castings | They would save 1.0 to 2.0 kg (assumed), but need a different foundry, a coating, thicker walls, and new work on creep at the screws and studs. This stays a later step in [`tools/budgets`](../tools/budgets/results.md) |
+| Walls of 3 mm | The foundry figures in D-55 give 3 to 4 mm as the least for gas-cured sand, which leaves nothing for a core that shifts |
+| Thinner main bearing walls | They are the most highly stressed part of the case |
+
+**Not covered.** The chain's pull and the running loads during a landing, the noise and vibration of the thinner gearbox walls, the residual stress of the casting, and the flow of metal into the thinner walls.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a foundry that cannot cast 4 mm walls here, a measured load above the ones used, or a crack or oil leak at one of these walls. The version to go back to is `1798163275-38eb`.
+
 ## D-64 A longer oil pump, and a relief valve that spills into the pump's inlet, in the custom engine (2026-12-25)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. Figures are calculated in [`tools/budgets`](../tools/budgets/results.md) unless marked. Sizes are chosen in drafting (assumed).
