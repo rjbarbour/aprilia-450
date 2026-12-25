@@ -97,7 +97,7 @@ Before the two vents were drawn, no gas could enter the side chests. At 9,000 rp
 | Space | Upright | Nose up 20° | Nose down 20° | Leant left 15° | Leant right 15° |
 |---|---|---|---|---|---|
 | Alternator chest | 25 | 42 | 139 | 41 | 58 |
-| Clutch chest | 56 | 72 | 264 | 158 | 43 |
+| Clutch chest | 56 | 72 | 264 | 157 | 43 |
 | First room | 4 | 7 | 3 | 21 | 1 |
 | Second room | 3 | 6 | 2 | 0 | 11 |
 

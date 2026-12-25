@@ -1,3 +1,3 @@
 Round the bearing                              least 4.9 mm at [40.5, 119.9, 15.5]; under 4 mm on 0% of the lines
-Behind the bearing's outer ring                least 6.1 mm at [54.0, 109.4, 23.6]; under 4 mm on 0% of the lines
+Behind the bearing's outer ring                least 6.1 mm at [54.0, 108.9, 24.3]; under 4 mm on 0% of the lines
 Behind the shaft's end, in the relief          least 5.1 mm at [55.0, 96.5, 14.2]; under 4 mm on 0% of the lines

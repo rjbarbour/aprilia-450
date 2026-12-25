@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version SELSAVE. 586 bodies, **40.29 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798175547-90c2. 586 bodies, **40.29 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
