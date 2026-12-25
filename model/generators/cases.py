@@ -22,18 +22,24 @@ GAP_RIB = 'rect(37, 12, center: [%s], turn: %.3f deg)' % (on_feed(45.5), GA)   #
 SHELL_TURN = 172     # the hole in each main bearing shell, from the rear horizontal, over the top
 def _arc(r, a): return '[%.2f, %.2f]' % (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
 CHANNEL = 'round((circle(r: 23.5) - circle(r: 19)) & polygon([[0, 0], %s, %s, %s]), 1)' % (_arc(30, SHELL_TURN - 8), _arc(36, 195), _arc(30, GA + 360 + 6))
-# The crank chamber's one-way breather, in the right half: a cored passage from the top of the chamber, beside the lay shaft, up to a reed valve in the hollow between the cylinders, and a hose union in the roof of that hollow
-VX, VX2 = -33, -25.5  # the passage's foot and its top, which leans toward the joint to clear a head stud's hole
-VF = -17             # the face that the valve sits on, looking at the joint
-VA, VB = (8, 57), (-7.6, 105.9)          # the passage's foot in the chamber, and the valve port
-VL = math.hypot(VB[0] - VA[0], VB[1] - VA[1]); VT = math.degrees(math.atan2(VB[1] - VA[1], VB[0] - VA[0]))
+# The crank chamber's breather. A cored passage in the right half runs from the top of the chamber, between the lay shaft, the rear barrel's mouth and a cylinder stud, up to a reed valve in the hollow between the cylinders. A plate across the hollow in the left half makes two rooms of it and is the oil separator. The oil tank's vent hose comes into the first room, and the hose to the air box leaves the second
+VENT = [(-27, 2.5, 54), (-30.6, 0.8, 72.5), (-20.1, -2.7, 86.1), (-20, -8, 104.5)]; VENT_D = 7     # the passage's centre line, x, y, z, and its diameter
+VF = -10             # the face that the valve sits on, looking at the joint
+VB = (-7.6, 105.9)   # the valve port
 VW = (0.5488, 0.8360); VS = 13.5; VP = 12          # along the hollow's rear wall, the valve's two screws either side of the port, and the port's diameter
-VD, VDD = (-8.35, -3.54), 2          # the oil drain beside the port, measured on the valve's plate from the port's middle, and its diameter
+VD, VDD = (-7.5, -4.8), 2          # the oil drain beside the port, measured on the valve's plate from the port's middle, and its diameter
+VTAP = 9             # depth of the valve's screw holes
 def on_valve(t): return '%.2f, %.2f' % (VB[0] + t * VW[0], VB[1] + t * VW[1])
 DRAIN = '%.2f, %.2f' % (VB[0] + VD[0] * VW[0] - VD[1] * VW[1], VB[1] + VD[0] * VW[1] + VD[1] * VW[0])
-PASSAGE = ' - rect(%.1f, 17, center: [%.2f, %.2f], turn: %.2f deg)' % (VL + 24, (VA[0] + VB[0]) / 2, (VA[1] + VB[1]) / 2, VT)
-RN = (-0.7660, 0.6428); RY, RZ, RX = -37.5, 135.6, -22    # on the front slope of the roof, below the ridge: it points forward and up, under the upper mount
-def on_roof(h): return '%s, %.2f, %.2f' % (RX, RY + h * RN[0], RZ + h * RN[1])
+VENT_X = VENT[-1][0] - 1         # the port and the drain run on to here, across the passage
+PASSAGE = ' - rect(75.3, 17, center: [0.20, 81.45], turn: 107.69 deg)'      # solid metal beside the passage and round the lower end of the rear barrel's stud
+RN = (-0.7660, 0.6428); RY, RZ, RX = -37.5, 135.6, -22    # the tank vent's hose union, on the front slope of the roof, below the ridge: it points forward and up, under the upper mount
+OUT_X = 34           # the outlet's hose union, on the same slope in the left half
+def on_roof(h, x=RX): return '%s, %.2f, %.2f' % (x, RY + h * RN[0], RZ + h * RN[1])
+SEP_X = 14           # the bosses' faces that the separator's plate is screwed to
+SEP_SCREWS = [(-45.07, 111.82), (-1.9, 120.6)]          # y, z: in the hollow's front corner and its rear corner, 4.5 mm from both walls
+SEP_ROW, SEP_HOLE, SEP_FIRST, SEP_STEP, SEP_COUNT = 13.8, 3, 188, 20, 8       # the separator's holes: radius of their arc round joint screw 16, diameter, first angle, step and number
+CHEST_VENT = (-25.5, 94); CHEST_VENT_D = 7            # the hole through each end wall of the hollow, at its lowest corner
 DISLAND = 'circle(r: 8, center: [%s, %s])' % (DY, DZ)
 TISLAND = 'circle(r: 13, center: [%s, %s])' % (DY, DZ)          # left half: metal round the oil cooler's thermostat valve, which screws in along the dirty gallery from the alternator chest
 TVX, TVD = 65, 18                                               # the valve's seat on the chest floor, and the depth of its bore; the gallery's mouth at the bottom is what it closes
@@ -203,6 +209,11 @@ FEED_UX, RETURN_UX = -45, -24      # the two hose unions on the front face
 KEEP = ' - circle(r: 17, center: [lay_y, lay_z]) - offset(box_shape(1), 5) - circle(r: 61)' + ''.join(' - circle(r: 10, center: [%s, %s])' % (y, z) for y, z, d, x in SCREWS)
 PIVOT_POCKET = 'offset(offset((offset(core_shape(1), -5) & rect(26, 27, center: [216.5, -23.5])) - circle(r: 8.3, center: [%s, %s]) - circle(r: 8, center: [212, 12]), -2.5), 2.5)' % SCREWS[8][:2]
 LUG_POCKET = 'offset(offset(offset(core_shape(1), -5) & rect(14, 33, center: [165, -80.5]), -3), 3)'
+# The hollow between the cylinders: the pocket that face_core_plan cuts there. The bosses for the separator's plate stand in two of its corners, from its end wall to SEP_X
+def _corner(c, turn, y, z):
+    t = _m.radians(turn); return 'circle(r: 5.5, center: [%s, %s]) + rect(6, 6, center: [%.2f, %.2f], turn: %s deg)' % (*c, c[0] + 3 * (y * _m.cos(t) - z * _m.sin(t)), c[1] + 3 * (y * _m.sin(t) + z * _m.cos(t)), turn)
+SEP_BOSSES = _corner(SEP_SCREWS[0], FRONT_T, 1, 1) + ' + ' + _corner(SEP_SCREWS[1], REAR_T, 1, -1)
+HOLLOW = 'offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(89, 104, center: [-61.57, 51.85], turn: %s deg) - rect(89, 104, center: [36.67, 71.66], turn: %s deg) - circle(r: 12.5, center: [-15.5655, 77.1964]) - circle(r: 8.5, center: [%s, %s]), -3), 3) & circle(r: 40, center: [%s, %s])' % (FRONT_T, REAR_T, *SCREWS[15][:2], *SCREWS[15][:2])
 left='''partdown 2
 part "Crankcase, left half" {
   material "A356-T6" (density: 0.00268 g/mm3)
@@ -336,6 +347,12 @@ part "Crankcase, left half" {
   sketch chest_drain_foot_plan on yz(14) { foot = slot(from: ['''+'%s, %s' % DRAIN_J[1:]+'''], to: ['''+'%.2f, %.2f' % tuple(DRAIN_J[i] + (DRAIN_L[i] - DRAIN_J[i]) * 14 / DRAIN_L[0] for i in (1, 2))+'''], width: 13) }
   chest_drain_foot = extrude(chest_drain_foot_plan, 14, down: true)
 
+  // why: the hollow between the cylinders is the breather chamber. A plate screwed to these two bosses closes the hollow across its width and is the oil separator, so the gas that leaves the engine has to pass the plate's holes. The bosses stand in two corners of the hollow, clear of its lowest corner, where the oil runs away
+  // rough: the bosses' faces are machined when the joint face is
+  sketch separator_boss_plan on yz(61) { bosses = '''+SEP_BOSSES+''' }
+  separator_bosses = extrude(separator_boss_plan, '''+str(61 - SEP_X)+''', down: true)
+  outlet_boss = tube(along: [['''+on_roof(2, OUT_X)+'''], ['''+on_roof(-14, OUT_X)+''']], d: 21)
+
   // Cylinder mouths: barrel spigot, then clearance for the piston skirt
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
   front_mouth = cut(f_mouth_plan, depth: 48)
@@ -451,6 +468,14 @@ part "Crankcase, left half" {
   cooler_return_boss = tube(along: [['''+on_return(17)+'''], ['''+on_return(CR_L)+''']], d: 22)
   frame cooler_return_seat = place(origin: ['''+on_return(CR_L)+'''], z: ['''+'%.5f, %.5f, %.5f' % tuple(CR_D)+'''], x: [0, '''+'%.5f, %.5f' % FU+'''])
   cooler_return_tap = hole(cooler_return_seat, at: [0, 0], thread: "M14x1.5", depth: 11, thread_depth: 8)
+  frame separator_seat = place(origin: ['''+str(SEP_X)+''', 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame separator_tap_face = place(origin: ['''+str(SEP_X)+''', 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  separator_taps = hole(separator_tap_face, at: '''+at([(y, -z) for y, z in SEP_SCREWS])+''', thread: "M4", depth: 10, thread_depth: 9)
+  // why: this union is the engine's outlet for gas. It stands in the second room, behind the separator
+  outlet_thread = cut(along: [['''+on_roof(3, OUT_X)+'''], ['''+on_roof(-15, OUT_X)+''']], d: 12.5)
+  frame crank_breather_seat = place(origin: ['''+on_roof(2, OUT_X)+'''], z: [0, '''+'%s, %s' % RN+'''], x: [1, 0, 0])
+  // why: one of the pump's rotor sets draws oil and gas from the alternator chest, and the chest had no way for gas to come in. The pressure there would have fallen to half of the air's in about 5 seconds (calculated). This hole lets gas in from the second room, at the hollow's lowest corner, so the oil that the separator stops is meant to run out through it
+  chest_vent = cut(along: [[59, '''+'%s, %s' % CHEST_VENT+'''], [66, '''+'%s, %s' % CHEST_VENT+''']], d: '''+str(CHEST_VENT_D)+''')
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -619,10 +644,10 @@ part "Crankcase, right half" {
     pockets = offset(offset(raw, -4), 2.5)
   }
   rear_deep_core = cut(rear_deep_plan, depth: 13.5)
-  // why: the crank chamber breathes out through a one-way valve, so that it runs below the pressure of the air and the pistons waste less work pumping. It used to breathe into the gearbox, which pushed engine oil mist into the gearbox oil on every stroke. The hollow between the cylinders, which was already there, is the breather chamber: the gas slows down in it and the oil is meant to drop out and run back through a small hole in the valve's plate
-  // rough: the valve's area and the drain are sized by a simple pressure model, not tested; the passage is cast with a core
-  sketch valve_seat_plan on yz('''+str(VF)+''') { seat = slot(from: ['''+on_valve(-VS - 5)+'''], to: ['''+on_valve(VS + 10)+'''], width: 17) & core_shape(1) }
-  valve_seat = extrude(valve_seat_plan, 26, down: true)
+  // why: the crank chamber breathes out through a one-way valve, so that it runs below the pressure of the air and the pistons waste less work pumping. It used to breathe into the gearbox, which pushed engine oil mist into the gearbox oil on every stroke. The hollow between the cylinders is the breather chamber. In this half it is the first room, ahead of the separator, where the gas slows down and the larger drops are meant to fall out
+  // rough: the valve, the passage and the hoses are sized by a calculated model (tools/breather/), not tested
+  sketch valve_seat_plan on yz('''+str(VF)+''') { seat = slot(from: ['''+on_valve(-VS - 5)+'''], to: ['''+on_valve(VS + 10)+'''], width: 20) & core_shape(1) }
+  valve_seat = extrude(valve_seat_plan, 22, down: true)
   roof_boss = tube(along: [['''+on_roof(2)+'''], ['''+on_roof(-14)+''']], d: 21)
 
   // why: the oil drilling for the front cylinder head passes through hollows on its way up, so it has a cast tube of metal round it
@@ -667,15 +692,19 @@ part "Crankcase, right half" {
   frame thrust_outer = place(origin: [-66.9, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   tolerance main_bore_size = size(main_bore.wall, fit: "H6")
   lay_bore = cut(along: [[1, lay_y, lay_z], [-66, lay_y, lay_z]], d: 13)
-  breather_passage = cut(along: [['''+'%s, %s, %s' % (VX, *VA)+'''], ['''+'%s, %s, %s' % (VX2, *VB)+''']], d: 12)
-  breather_port = cut(along: [['''+'%s, %s, %s' % (VF + 1, *VB)+'''], ['''+'%s, %s, %s' % (VX2 - 1, *VB)+''']], d: '''+str(VP)+''')
-  breather_drain = cut(along: [['''+str(VF + 1)+', '+DRAIN+'''], ['''+str(VX2 - 2)+', '+DRAIN+''']], d: '''+str(VDD)+''')
+  // why: the passage is cored and bends twice, so that it passes between the lay shaft's bore, the rear barrel's mouth and the hole for that barrel's stud. A straight passage 12 mm wide came within 1.2 mm of the stud's axis (measured on the model). At 7 mm it changes the calculated pressure in the crank chamber by less than 0.01 bar
+  breather_passage = cut(along: ['''+', '.join('[%s, %s, %s]' % p for p in VENT)+'''], d: '''+str(VENT_D)+''', bend: 8)
+  breather_port = cut(along: [['''+'%s, %s, %s' % (VF + 1, *VB)+'''], ['''+'%s, %s, %s' % (VENT_X, *VB)+''']], d: '''+str(VP)+''')
+  breather_drain = cut(along: [['''+str(VF + 1)+', '+DRAIN+'''], ['''+str(VENT_X)+', '+DRAIN+''']], d: '''+str(VDD)+''')
   sketch reed_room_plan on yz(1) { room = slot(from: ['''+on_valve(-VS)+'''], to: ['''+on_valve(VS)+'''], width: 16) }
   reed_room = cut(reed_room_plan, depth: '''+str(1 - VF)+''')
   frame reed_seat = place(origin: ['''+'%s, %s, %s' % (VF, *VB)+'''], z: [1, 0, 0], x: [0, '''+'%s, %s' % VW+'''])
-  reed_taps = hole(reed_seat, at: [['''+str(-VS)+''', 0], ['''+str(VS)+''', 0]], thread: "M4", depth: 9, thread_depth: 7.5)
-  crank_breather_thread = cut(along: [['''+on_roof(3)+'''], ['''+on_roof(-15)+''']], d: 12.5)
-  frame crank_breather_seat = place(origin: ['''+on_roof(2)+'''], z: [0, '''+'%s, %s' % RN+'''], x: [1, 0, 0])
+  reed_taps = hole(reed_seat, at: [['''+str(-VS)+''', 0], ['''+str(VS)+''', 0]], thread: "M4", depth: '''+str(VTAP)+''', thread_depth: 7.5)
+  // why: the hose from the oil tank's vent joins here, in the first room, so the gas that the scavenge pumps carry to the tank passes the separator on its way out
+  tank_vent_thread = cut(along: [['''+on_roof(3)+'''], ['''+on_roof(-15)+''']], d: 12.5)
+  frame tank_vent_seat = place(origin: ['''+on_roof(2)+'''], z: [0, '''+'%s, %s' % RN+'''], x: [1, 0, 0])
+  // why: one of the pump's rotor sets draws from the clutch chest, and the chest had no way for gas to come in. This hole vents the chest to the first room, and drains the oil that falls there
+  chest_vent = cut(along: [[-59, '''+'%s, %s' % CHEST_VENT+'''], [-66, '''+'%s, %s' % CHEST_VENT+''']], d: '''+str(CHEST_VENT_D)+''')
   mainshaft_bore = cut(along: [[-37, main_y, main_z], [-55, main_y, main_z]], d: 52)
   mainshaft_pass = cut(along: [[-54, main_y, main_z], [-66, main_y, main_z]], d: 30)
   // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. The first drafts had an open 30 mm hole here
@@ -763,10 +792,57 @@ part "Crankcase, right half" {
 }
 '''
 open(P+'case_right.part.txt','w').write(right)
+# The separator: a welded sheet part and the rubber behind it. Both take the hollow's outline from the case, so their files are written here
+_core = _re.search(r'  let core_shape = .*', COMMON).group(0)
+_at = SCREWS[15][:2]
+def _turn(r, a): return '[%.2f, %.2f]' % (_at[0] + r * _m.cos(_m.radians(a)), _at[1] + r * _m.sin(_m.radians(a)))
+def _sector(a0, a1, r=60): return 'polygon([[%s, %s], %s])' % (*_at, ', '.join(_turn(r, a0 + (a1 - a0) * i / 6) for i in range(7)))
+def _tab(w, h, r, a): return 'rect(%s, %s, center: %s, turn: %.1f deg)' % (w, h, _turn(r, a), a)
+SEP_LAST = SEP_FIRST + SEP_STEP * (SEP_COUNT - 1); SEP_ENDS = SEP_FIRST - 9, SEP_LAST + 9
+SEP_HOLES = ''.join(' - circle(d: %s, center: %s)' % (SEP_HOLE, _turn(SEP_ROW, SEP_FIRST + SEP_STEP * i)) for i in range(SEP_COUNT))
+SEP_TABS = ' + '.join((_tab(4, 1, SEP_ROW, SEP_ENDS[0] + 2.2), _tab(1, 3.4, SEP_ROW + 3.1, (SEP_FIRST + SEP_LAST) / 2), _tab(4, 1, SEP_ROW, SEP_ENDS[1] - 2.2)))
+open(P + 'breather_separator.part.txt', 'w').write('''partdown 2
+part "Breather separator plate" {
+  material "Stainless steel" (density: 0.0079 g/mm3)
+  color "#9aa7ad"
+  made by laser then bend then weld
+  designation "Separator plate, 1 mm 1.4301 sheet, with a target strip welded behind its holes"
+  param gap: length = 5 in 3..8 "Target strip, behind the plate"
+'''+_core+'''
+  // why: the plate closes the hollow between the cylinders. The gas that leaves the engine goes through its holes and strikes the strip behind them. The gas turns aside, and the oil drops are meant to stay on the strip and run down (cut size calculated in tools/breather/, not tested)
+  // rough: the plate's outline stands 0.5 mm inside the cast wall. The rubber behind it closes that gap
+  sketch plate_plan on xy(-1) { outline = offset('''+HOLLOW+''', -0.5)'''+''.join(' - circle(d: 4.4, center: [%s, %s])' % c for c in SEP_SCREWS)+SEP_HOLES+''' }
+  plate = extrude(plate_plan, 1)
+  // The strip lies on the same arc as the holes, on three tabs
+  sketch strip_plan on xy(gap) { strip = (circle(r: '''+'%g, center: [%s, %s]) - circle(r: %g, center: [%s, %s])) & %s' % (SEP_ROW + 3.6, *_at, SEP_ROW - 3.4, *_at, _sector(*SEP_ENDS))+''' }
+  strip = extrude(strip_plan, 1)
+  sketch tab_plan on xy(-0.5) { tabs = '''+SEP_TABS+''' }
+  tabs = extrude(tab_plan, gap + 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+'''+''.join('  frame screw_%s = place(origin: [%s, %s, -1], z: [0, 0, -1], x: [1, 0, 0])\n' % (k, *c) for k, c in zip('ab', SEP_SCREWS))+'''}
+''')
+open(P + 'breather_seal.part.txt', 'w').write('''partdown 2
+part "Breather separator seal" {
+  material "FKM rubber" (density: 0.0019 g/mm3)
+  color "#2b2b2e"
+  made by waterjet
+  designation "Seal, FKM 75 Shore A, 1.5 mm sheet, bonded to the separator plate"
+'''+_core+'''
+  // why: the rubber's edge touches the cast wall all round and closes the gap round the plate, so that the gas is meant to go through the holes. It is cut away round the two bosses, so the plate bears on metal there and the screws stay tight
+  // rough: drawn just clear of the wall. The real part is cut 0.5 mm larger all round and bends as it goes in; that fit is assumed
+  sketch seal_plan on xy {
+    hollow = '''+HOLLOW+'''
+    window = offset(hollow, -2.2) & '''+_sector(SEP_FIRST - 14, SEP_LAST + 14)+''' - circle(r: 9.9, center: '''+'[%s, %s]' % _at+''')
+    seal = offset(hollow, -0.03) - window - offset('''+SEP_BOSSES+''', 0.2)
+  }
+  seal = extrude(seal_plan, 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+''')
 import json
 json.dump(SCREWS, open(paths.GENERATORS / 'screws.json', 'w'))
 json.dump({'dowelled': list(DOWELLED), 'dowel_d': [dowel_d(i) for i in DOWELLED], 'dowel_m7': list(DOWEL_M7), 'stop_turn': STOP_TURN, 'case_pin': list(CASE_PIN)}, open(paths.GENERATORS / 'fits.json', 'w'))
-json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': [[VX, *VA], [VX2, *VB]], 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)],
+json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': VENT, 'vent_d': VENT_D, 'vent_x': VENT_X, 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'outlet_x': OUT_X, 'chest_vent': [*CHEST_VENT, CHEST_VENT_D], 'separator_screws': SEP_SCREWS, 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)],
            'cooler': {'feed': [[PX, DY + 19 * PU[0], DZ + 19 * PU[1]], [0, *PU]], 'return': [[a + CR_L * d for a, d in zip(_cr, CR_D)], CR_D], 'bosses': CB_AT, 'boss_h': CB_H, 'inlet': [[TX + 7, DFY - NI[0], DFZ - NI[1]], [TX + 12, DY, DZ]], 'valve': [TVX, TVD], 'face': [-128.66, 27.30], 'down': CB_U, 'ahead': CB_N}}, open(paths.GENERATORS / 'oil.json', 'w'))
 print('ok')
 cover_part('left_cover', LEFT_COVER, 95, 1, 8)

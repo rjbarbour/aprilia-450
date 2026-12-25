@@ -306,7 +306,7 @@ g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.b
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
-        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'crank_breather_seat', 'reed_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'world'))
+        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'tank_vent_seat', 'crank_breather_seat', 'reed_seat', 'separator_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'world'))
 o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.axis')
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
@@ -318,11 +318,15 @@ o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_
 o.use('main_feed_plug', 'oil_plug_flush', d=6); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')
 o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', 'relief_valve.seat')
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
-o.a('  // The crank chamber breathes through its own valve into the hollow between the cylinders, and out of the roof of that hollow')
+o.a('  // The crank chamber breathes through its own valve into the hollow between the cylinders. The separator divides that hollow into two rooms. The oil tank vents into the first, and the second has the outlet')
+o.use('tank_vent_union', 'oil_spigot', reach=16); o.fix('tank_vent_union_in', 'tank_vent_seat', 'tank_vent_union.base')
 o.use('crank_breather_union', 'oil_spigot', reach=16); o.fix('crank_breather_union_in', 'crank_breather_seat', 'crank_breather_union.base')
 o.use('reed_valve', 'reed_valve', port=OIL['reed_port'], screw_at=OIL['reed_screw'], drain_x=OIL['reed_drain'][0], drain_y=OIL['reed_drain'][1], drain=OIL['reed_drain'][2]); o.fix('reed_valve_on', 'reed_seat', 'reed_valve.base')
 o.use('reed_screw_a', 'reed_screw'); o.fix('reed_screw_a_in', 'reed_valve.screw_a', 'reed_screw_a.seat')
 o.use('reed_screw_b', 'reed_screw'); o.fix('reed_screw_b_in', 'reed_valve.screw_b', 'reed_screw_b.seat')
+o.use('separator', 'breather_separator'); o.fix('separator_on', 'separator_seat', 'separator.seat')
+o.use('separator_seal', 'breather_seal'); o.fix('separator_seal_on', 'separator_seat', 'separator_seal.seat')
+for k in 'ab': o.use('separator_screw_' + k, 'reed_screw'); o.fix('separator_screw_%s_in' % k, 'separator.screw_' + k, 'separator_screw_%s.seat' % k)
 
 o.a('  // Oil cooler: out from the pump after the relief valve, back into the filter tower ahead of the element. The thermostat valve closes the short way between the two')
 o.use('thermostat', 'oil_thermostat'); o.fix('thermostat_in', 'thermostat_seat', 'thermostat.seat')
@@ -457,8 +461,10 @@ for i in (1, 2, 3, 4): M.a('  fit cooler_screw_%d_thread = threaded(lube.cooler_
 M.a('  fit main_feed_plug_thread = threaded(lube.main_feed_plug, case_right, pitch: 1)')
 M.a('  fit relief_valve_thread = threaded(lube.relief_valve, case_right, pitch: 1)')
 M.a('  fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)')
-M.a('  fit crank_breather_union_thread = threaded(lube.crank_breather_union, case_right, pitch: 1.5)')
+M.a('  fit tank_vent_union_thread = threaded(lube.tank_vent_union, case_right, pitch: 1.5)')
+M.a('  fit crank_breather_union_thread = threaded(lube.crank_breather_union, case_left, pitch: 1.5)')
 for k in 'ab': M.a('  fit reed_screw_%s_thread = threaded(lube.reed_screw_%s, case_right, pitch: 0.7)' % (k, k))
+for k in 'ab': M.a('  fit separator_screw_%s_thread = threaded(lube.separator_screw_%s, case_left, pitch: 0.7)' % (k, k))
 for i in range(1, len(PUMP_SCREWS) + 1): M.a('  fit water_pump_screw_%d_thread = threaded(cooling.water_pump_screw_%d, covers.left_cover, pitch: 0.8)' % (i, i))
 M.a('  fit filter_cap_thread = threaded(lube.oil_filter, case_left, pitch: 1.5)')
 for i in range(1, len(SCREWS) + 1): M.a('  fit case_screw_%d_thread = threaded(case_screw_%d, case_right, pitch: 1)' % (i, i))
