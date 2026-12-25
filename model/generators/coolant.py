@@ -45,7 +45,10 @@ for k, d in OUT.items(): body += '  outlet_%s = tube(along: [%s, %s], d: %g)\n' 
 wet = '  neck_bore = cut(along: [%s, %s], d: %g)\n' % (pt(along(root, unit(along(fork, root, -1)), -5)), pt(fork), NECK_WET)
 for k, d in OUT.items(): wet += '  bore_%s = cut(along: [%s, %s], d: %g)\n' % (k, pt(fork), pt(along(fork, d, REACH + 1)), WET)
 block('water_pump.part.txt', body + wet)
-block('barrel.part.txt', '  inlet_spigot = tube(along: [%s, %s], d: %g)\n  inlet_bore = cut(along: [%s, %s], d: %g)\n' % (pt(along(ROOT, SPIGOT, -1)), pt(along(ROOT, SPIGOT, LONG)), TUBE, pt(along(ROOT, SPIGOT, -3)), pt(along(ROOT, SPIGOT, LONG + 1)), WET))
+block('barrel.part.txt', '  inlet_spigot = tube(along: [%s, %s], d: %g)\n  inlet_bore = cut(along: [%s, %s], d: %g)\n'
+      "  // why: the spigot's root stood in the jacket and left a lip across it, and its bore ran 1.7 mm into the cylinder's wall. The jacket is therefore cut again, and the wall made whole\n"
+      '  jacket_clear = cut(jacket_plan, depth: height - 8)\n'
+      '  sketch wall_whole_plan on xy(6) { wall_whole_shape = circle(r: wall_r) - circle(r: bore / 2 + 1) }\n  wall_whole = extrude(wall_whole_plan, 30)\n' % (pt(along(ROOT, SPIGOT, -1)), pt(along(ROOT, SPIGOT, LONG)), TUBE, pt(along(ROOT, SPIGOT, -3)), pt(along(ROOT, SPIGOT, LONG + 1)), WET))
 
 CLIP = 8                                                                # middle of each clip, from the hose's end
 clips = {}

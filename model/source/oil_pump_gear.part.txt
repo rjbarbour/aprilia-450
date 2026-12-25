@@ -4,8 +4,12 @@ part "Oil pump drive gear and shaft" {
   color "#8a9098"
   made by machine then heat_treat
   // Driven from the clutch gear: 56 to 20 teeth, so the pump turns at 1.1 times crank speed
-  sketch shaft_plan on yz(-91) { s = circle(d: 10) }
-  shaft = extrude(shaft_plan, 49.5)
+  sketch shaft_plan on yz(-91) { round_end = circle(d: 10) }
+  shaft = extrude(shaft_plan, 21.8)
+  // why: two flats drive the four inner rotors, and the round part turns in the pump's cover
+  // rough: the shaft's end play is not set; the clutch gear beside it and the pump's end plate are its only stops
+  sketch drive_plan on yz(-69.3) { flatted = circle(d: 10) & rect(8, 20) }
+  drive_end = extrude(drive_plan, 26.3)
   sketch drive on yz(-90) { g = gear(20, module: 2.5, turn: 14.253 deg) }
   drive_gear = extrude(drive, 12)
   // why: the pump takes little torque, so the web is thinned from both sides to 4 mm

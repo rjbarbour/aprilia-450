@@ -211,6 +211,8 @@ part "Crankcase, left half" {
   // why: the oil drilling for the rear cylinder head passes through the hollow behind the bearing wall, and the chest's drain passes through the hollow floor, so each has a cast tube of metal round it there
   head_feed_rib = tube(along: [[50.17, -15.09, 19.04], [61.30, 21.41, 110.46]], d: 9)
   head_feed_boss = tube(along: [[62.20, 24.35, 117.83], [62.20, 18.89, 107.16]], d: 11)
+  // why: the valve of the pistons' oil jets screws in here, across the drilling for the rear head
+  jet_valve_boss = tube(along: [[51.15, 2.99, 70.50], [66.31, 10.54, 71.91]], d: 13)
   chest_drain_rib = tube(along: [[6.27, 60.53, -78.62], [60.30, 17.73, -79.61]], d: 13)
   sketch chest_drain_foot_plan on yz(14) { foot = slot(from: [65.5, -78.5], to: [54.41, -78.76], width: 17) }
   chest_drain_foot = extrude(chest_drain_foot_plan, 14, down: true)
@@ -374,9 +376,24 @@ part "Crankcase, left half" {
   feed_channel_end = cut(feed_channel_end_plan, depth: 9)
   // rough: a 4 mm drilling about 115 mm long needs a gun drill. With it, the bearing wall's lowest fatigue factor is in model/README.md
   rear_head_feed = cut(along: [[49.50, -17.30, 13.50], [62.42, 25.09, 119.69]], d: 4)
+  // why: the pistons' oil jets. One drilling, made from the alternator chest, crosses the rear cylinder head's oil drilling and runs on between the two cylinder mouths, below the lay shaft. Its outer end holds the valve that shuts the jets off at low oil pressure, and the valve also closes the drilling
+  // rough: a 3 mm drilling about 45 mm long beyond the valve's bore
+  jet_feed = cut(along: [[8.89, -18.06, 66.58], [50.25, 2.55, 70.42]], d: 3)
+  frame jet_valve_seat = place(origin: [66.311, 10.543, 71.910], z: [0.89205, 0.44430, 0.08277], x: [0, -0.18314, 0.98309])
+  jet_valve_tap = hole(jet_valve_seat, at: [0, 0], thread: "M8x1", depth: 19, thread_depth: 9)
+  // The front cylinder's jet: a hole for its shank, then a narrower one into the feed drilling. The step between them sets how far the jet goes in
+  front_jet_hole = cut(along: [[-1.20, -23.24, 62.45], [9.13, -17.96, 66.12]], d: 4)
+  front_jet_way = cut(along: [[8.71, -18.18, 65.96], [11.00, -17.01, 66.78]], d: 2.5)
+  frame front_jet_seat = place(origin: [-1.200, -23.238, 62.449], z: [0.84913, 0.43378, 0.30136], x: [0.19761, -0.79002, 0.58036])
+  // The rear cylinder's jet: a hole for its shank, then a narrower one into the feed drilling. The step between them sets how far the jet goes in
+  rear_jet_hole = cut(along: [[1.20, -2.78, 66.57], [11.54, -14.37, 66.92]], d: 4)
+  rear_jet_way = cut(along: [[11.20, -14.00, 66.90], [13.00, -16.01, 66.96]], d: 2.5)
+  frame rear_jet_seat = place(origin: [1.200, -2.777, 66.574], z: [0.66540, -0.74616, 0.02198], x: [0.37589, 0.36035, 0.85373])
   // why: oil that falls into the alternator chest, from the rear cam chain tunnel, had no way out. One of the pump's four rotor sets draws it from the chest's lowest corner through this drilling, made from the joint face. It is a suction line with its own rotors, so it is meant not to let crankcase gas past the breather valve (not tested)
   // rough: sealed at the joint only by the joint sealant
   chest_drain = cut(along: [[0, 65.5, -78.5], [68.92, 10.90, -79.77]], d: 7)
+  drain_strainer_seat = cut(along: [[58.73, 18.97, -79.58], [75.97, 5.31, -79.90]], d: 9)
+  frame drain_strainer = place(origin: [58.730, 18.968, -79.584], z: [0.78372, -0.62095, -0.01447], x: [0.62101, 0.78380, 0])
   frame thermostat_seat = place(origin: [65, -54.83, -62.99], z: [1, 0, 0], x: [0, 1, 0])
   thermostat_tap = hole(thermostat_seat, at: [0, 0], thread: "M18x1.5", depth: 18, thread_depth: 11)
   // why: the port into the tower starts from the valve's bore, past the valve, so it slants outward by 5 mm

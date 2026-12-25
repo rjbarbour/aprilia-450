@@ -45,8 +45,8 @@ part "Crankcase, right half" {
   let pump_y = 41.95
   let pump_z = -63.6
   // why: the pump's outer rotors turn 2.25 mm off the shaft's axis, so the pump's body and its pocket stand off it too, up and to the rear. The body then has the same wall all round its rotors
-  let pocket_y = pump_y + 1.8
-  let pocket_z = pump_z + 1.35
+  let pocket_y = pump_y + 1.92
+  let pocket_z = pump_z + 1.44
   let chest_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [40, -100], [-30, -86], [-72, -50]], corner: [5, 6, 8, 12, 14, 12]) + circle(r: 80, center: [main_y, main_z]) + circle(r: 37, center: [pump_y, pump_z]))
 
   sketch core_plan on yz { outline = core_shape(1) }
@@ -130,10 +130,10 @@ part "Crankcase, right half" {
   box_core = cut(box_core_plan, depth: 18)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
-  sketch face_core_plan on yz { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(4, 420, center: [-105, 40]) - rect(4, 420, center: [-60, 40]) - rect(4, 420, center: [60, 40]) - rect(4, 420, center: [105, 40]) - rect(4, 420, center: [150, 40]) - rect(420, 4, center: [40, -45]) - rect(420, 4, center: [40, 10]) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [207, -28]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 8.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 8.5, center: [-23, 112]) - circle(r: 7.5, center: [67.1, -13.6]), -3), 3) }
+  sketch face_core_plan on yz { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) + circle(r: 6.2, center: [53.26, -37.70]) + circle(r: 6.2, center: [18.07, -66.71]) + circle(r: 6.2, center: [56.97, -84.85]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(4, 420, center: [-105, 40]) - rect(4, 420, center: [-60, 40]) - rect(4, 420, center: [60, 40]) - rect(4, 420, center: [105, 40]) - rect(4, 420, center: [150, 40]) - rect(420, 4, center: [40, -45]) - rect(420, 4, center: [40, 10]) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [207, -28]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 8.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 8.5, center: [-23, 112]) - circle(r: 7.5, center: [67.1, -13.6]), -3), 3) }
   face_core = cut(face_core_plan, depth: 56)
   // why: inside the clutch chest the pockets and the gearbox core stopped 10 mm short of the chest floor, twice the wall used elsewhere. They now run on to 4 mm from the floor, with the same islands round the bearings, the pump, the screws and the oil drillings. Outside the chest the outer skin is already 4 mm, so nothing changes there
-  sketch floor_core_plan on yz(-54.5) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(4, 420, center: [-105, 40]) - rect(4, 420, center: [-60, 40]) - rect(4, 420, center: [60, 40]) - rect(4, 420, center: [105, 40]) - rect(4, 420, center: [150, 40]) - rect(420, 4, center: [40, -45]) - rect(420, 4, center: [40, 10]) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [207, -28]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 8.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 8.5, center: [-23, 112]) - circle(r: 7.5, center: [67.1, -13.6]), -3), 3) }
+  sketch floor_core_plan on yz(-54.5) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 8, center: [-54.83, -62.99]) + circle(r: 6.2, center: [53.26, -37.70]) + circle(r: 6.2, center: [18.07, -66.71]) + circle(r: 6.2, center: [56.97, -84.85]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(4, 420, center: [-105, 40]) - rect(4, 420, center: [-60, 40]) - rect(4, 420, center: [60, 40]) - rect(4, 420, center: [105, 40]) - rect(4, 420, center: [150, 40]) - rect(420, 4, center: [40, -45]) - rect(420, 4, center: [40, 10]) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [207, -28]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 8.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 8.5, center: [-23, 112]) - circle(r: 7.5, center: [67.1, -13.6]), -3), 3) }
   floor_core = cut(floor_core_plan, depth: 6.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
@@ -199,7 +199,7 @@ part "Crankcase, right half" {
   // rough: the pocket opens into the clutch chest, so oil will lie in it; a drain for it is not drawn
   sketch feed_block_plan on yz(-40) {
     inside = offset(chest_shape(1), -5)
-    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 14.5, center: [-16.08, -55.23]) - slot(from: [-16.08, -58], to: [-19.08, -86], width: 20) - circle(r: 28.1, center: [pocket_y, pocket_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
+    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - circle(r: 6.2, center: [18.07, -66.71]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 14.5, center: [-16.08, -55.23]) - slot(from: [-16.08, -58], to: [-19.08, -86], width: 20) - circle(r: 28.1, center: [pocket_y, pocket_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   feed_block_core = cut(feed_block_plan, depth: 25.5)
@@ -333,7 +333,12 @@ part "Crankcase, right half" {
   // Oil: the pump sits in this wall. Scavenge from the well under the crank; feed from the tank; pressure to the gallery
   // rough: the porting at the pump is drawn in outline only
   pump_pocket = cut(along: [[-66, pocket_y, pocket_z], [-40, pocket_y, pocket_z]], d: 46.1)
-  scavenge = cut(along: [[-20, 22, -68], [-46, pump_y, pump_z]], d: 9)
+  // why: the crank chamber's oil enters the pump through its inner end. The drilling comes out near the pump's middle, and a shallow recess in the pocket's floor spreads the oil round to the rotors' inlet side
+  scavenge = cut(along: [[-20.0, 22.0, -68.0], [-40.5, 43.5, -64.8]], d: 9)
+  well_strainer_seat = cut(along: [[-33.80, 36.48, -65.85], [-18.02, 19.93, -68.31]], d: 12)
+  frame well_strainer = place(origin: [-33.803, 36.476, -65.845], z: [0.68611, -0.71957, -0.10710], x: [0.72374, 0.69008, 0])
+  sketch scavenge_spread_plan on yz(-37) { spread = circle(r: 15.4, center: [43.87, -62.16]) & polygon([[43.87, -62.16], [35.52, -121.58], [60.63, -119.77], [82.79, -107.83], [98.09, -87.85], [103.86, -63.34]]) }
+  scavenge_spread = cut(scavenge_spread_plan, depth: 3.1)
   // why: the clean gallery brings filtered oil across the joint from the left half; the dirty gallery takes the pump's delivery the other way, to the filter
   gallery = cut(along: [[1, -62.0, -55.31], [-47, -62.0, -55.31]], d: 8)
   dirty_gallery = cut(along: [[1, -54.83, -62.99], [-56.5, -54.83, -62.99]], d: 6)
@@ -388,8 +393,8 @@ part "Crankcase, right half" {
   // why: the return union is a straight one too, with a longer neck so that the two hexagons do not stand side by side. The banjo drawn before pointed its hose tail down past the sump floor
   return_seat = cut(along: [[-24, -80, -86], [-24, -32, -86]], d: 24)
   return_thread = cut(along: [[-24, -33, -86], [-24, -20, -86]], d: 12.5)
-  tank_return = cut(along: [[-24, -21, -86], [-24, 46.5, -86]], d: 9)
-  return_cross = cut(along: [[-20, pump_y, -82], [-40.5, pump_y, -82]], d: 9)
+  tank_return = cut(along: [[-24, -21, -86], [-24, 38, -86]], d: 9)
+  return_cross = cut(along: [[-24, 33.64, -84.60], [-40.5, 33.64, -80.39]], d: 9)
   // why: the second half of the alternator chest's drain, from the joint face to the inner end of the pump's pocket
   chest_drain = cut(along: [[0, 65.5, -78.5], [-52, 53, -79.5]], d: 7)
 
@@ -416,6 +421,12 @@ part "Crankcase, right half" {
   frame out_bearing = place(origin: [-46, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   frame chain_front = place(origin: [-82, lay_y, lay_z], z: [1, 0, 0], x: [0, -0.7869, 0.6171])
   frame oil_pump_axis = place(origin: [0, pump_y, pump_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame pump_screw_1 = place(origin: [-65, 53.26, -37.70], z: [-1, 0, 0], x: [0, 1, 0])
+  pump_tap_1 = hole(pump_screw_1, at: [0, 0], thread: "M5", depth: 11, thread_depth: 9)
+  frame pump_screw_2 = place(origin: [-65, 18.07, -66.71], z: [-1, 0, 0], x: [0, 1, 0])
+  pump_tap_2 = hole(pump_screw_2, at: [0, 0], thread: "M5", depth: 11, thread_depth: 9)
+  frame pump_screw_3 = place(origin: [-65, 56.97, -84.85], z: [-1, 0, 0], x: [0, 1, 0])
+  pump_tap_3 = hole(pump_screw_3, at: [0, 0], thread: "M5", depth: 11, thread_depth: 9)
   frame feed_union = place(origin: [-45, -32, -86], z: [0, -1, 0], x: [1, 0, 0])
   frame return_union = place(origin: [-24, -32, -86], z: [0, -1, 0], x: [1, 0, 0])
 }

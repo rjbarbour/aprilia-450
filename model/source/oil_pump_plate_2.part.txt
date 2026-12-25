@@ -1,0 +1,14 @@
+partdown 2
+part "Oil pump plate 2" {
+  material "Steel, hardened and ground" (density: 0.00785 g/mm3)
+  color "#8f979f"
+  // Written by model/generators/pump.py, so change that file and not this one
+  // why: parts the feed's rotors from the alternator chest's
+  sketch disc_plan on yz(-58.9) { disc = circle(r: 19, center: [1.92, 1.44]) + (rect(2.9, 4, center: [1.92, 20.44]) & circle(r: 20.9, center: [1.92, 1.44])) - circle(d: 10.1) }
+  disc = extrude(disc_plan, 2.5)
+  sketch feed_in_plan on yz(-56.4) { feed_in_shape = ((circle(r: 17.35, center: [1.92, 1.44]) - circle(r: 11, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-30.873, -48.806], [-0.833, -58.497], [29.968, -51.601], [53.007, -30.026], [61.908, 0.257]])) + ((circle(r: 20, center: [1.92, 1.44]) - circle(r: 16.45, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-25.319, -52.020], [-3.309, -58.332], [19.462, -55.938]])) }
+  feed_in = cut(feed_in_plan, depth: 1.9)
+  sketch feed_out_plan on yz(-56.4) { feed_out_shape = ((circle(r: 17.35, center: [1.92, 1.44]) - circle(r: 11, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [17.581, 59.360], [-13.983, 59.294], [-41.146, 43.217], [-56.390, 15.579], [-55.498, -15.972]])) + ((circle(r: 20, center: [1.92, 1.44]) - circle(r: 16.45, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-20.556, 57.071], [-50.042, 31.440]])) }
+  feed_out = cut(feed_out_plan, depth: 1.9)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

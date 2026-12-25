@@ -66,6 +66,10 @@ part "Cylinder barrel" {
   // The lines from here to the end of this block are written by model/generators/coolant.py
   inlet_spigot = tube(along: [[-22.00, -42.07, 16.64], [-22.00, -76.54, 30.08]], d: 16)
   inlet_bore = cut(along: [[-22.00, -40.21, 15.91], [-22.00, -77.47, 30.44]], d: 11)
+  // why: the spigot's root stood in the jacket and left a lip across it, and its bore ran 1.7 mm into the cylinder's wall. The jacket is therefore cut again, and the wall made whole
+  jacket_clear = cut(jacket_plan, depth: height - 8)
+  sketch wall_whole_plan on xy(6) { wall_whole_shape = circle(r: wall_r) - circle(r: bore / 2 + 1) }
+  wall_whole = extrude(wall_whole_plan, 30)
   // End of the block written by coolant.py
 
   // why: oil for the head rises through the barrel outside its water jacket. An O-ring in a recess in the lower face seals it at the case; the head gasket seals it at the top

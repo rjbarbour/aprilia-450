@@ -1,0 +1,10 @@
+partdown 2
+part "Oil pump outer rotor" {
+  material "Sintered steel" (density: 0.0068 g/mm3)
+  color "#9c7f1f"
+  // Written by model/generators/pump.py, so change that file and not this one
+  param wide: length = 4.6 in 3..8 "Width"
+  sketch rotor_plan on yz(-wide) { rotor = circle(r: 19) - (circle(r: 17.45) - circle(r: 7.4, center: [5.891, 19.113]) - circle(r: 7.4, center: [-16.357, 11.509]) - circle(r: 7.4, center: [-16.000, -12.000]) - circle(r: 7.4, center: [6.468, -18.925]) - circle(r: 7.4, center: [19.998, 0.304])) }
+  rotor = extrude(rotor_plan, wide)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
