@@ -95,4 +95,4 @@ def shaft_planes():
         return float(found.group(1))
     sprocket = float(drawn("output_shaft", r"frame sprocket_seat = place\(origin: \[([\d.]+),")) + float(drawn("front_sprocket", r"sprocket = extrude\(plan, ([\d.]+)\)")) / 2
     return dict(gears=[D[f"x{i}"] for i in range(1, 6)], main=(seat("main_bearing_left"), seat("main_bearing_right")),
-                out=(seat("out_bearing_left"), seat("out_bearing_right")), sprocket=sprocket, primary=D["primary_x"])
+                out=(D["out_brg_left_x"], seat("out_bearing_right")), sprocket=sprocket, primary=D["primary_x"])
