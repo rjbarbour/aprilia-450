@@ -67,7 +67,7 @@ def shaft_planes():
     start, = drawn("clutch_basket.part", rf"sketch gear_plan on yz\({num}\)")
     width, = drawn("clutch_basket.part", rf"primary_gear = extrude\(gear_plan, {num}\)")
     thick, = drawn("output_sprocket.part", rf"sprocket = extrude\(plan, {num}\)")
-    return dict(gears=[drawn(box, rf"joint output_gear_{i}_turn = .*offset_a: place\(origin: \[0, 0, {num}\]")[0] for i in range(1, 6)],
+    return dict(gears=[drawn(box, rf"joint output_gear_{i}_turn = .*offset_a: place\(origin: \[0, 0, {num}(?: \+ \w+)?\]")[0] for i in range(1, 6)],
                 main=(at("left_main_bearing"), at("right_main_bearing")), out=(at("left_out_bearing"), at("right_out_bearing")),
                 sprocket=scanned("Collar, outer face") + thick / 2, primary=start + width / 2)
 

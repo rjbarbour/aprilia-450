@@ -1,0 +1,12 @@
+partdown 2
+part "Gearbox mainshaft second gear" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#858b93"
+  bought
+  // why: comes with the original gear set, which the mainshaft lists. It is separate from the shaft because the fifth, third and fourth gears could not pass it. On the original it is the last gear on that end (documented)
+  designation ""
+  // rough: 9.5 mm wide (assumed). How it is held on the shaft is not known, so its joint is not drawn
+  sketch plan on yz(-4.75) { g = gear(13, module: 2.9602, arcs: true) - circle(d: 20) }
+  gear_body = extrude(plan, 9.5)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

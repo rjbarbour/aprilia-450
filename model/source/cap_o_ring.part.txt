@@ -1,0 +1,11 @@
+partdown 2
+part "Oil filter cap O-ring" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring 34 x 1.5 mm, FKM 75"
+  // why: seals the filter tower's cap. It lies in the bevel round the tower's mouth, under the cap's flange. Drawn as squeezed there. Its own axes are the cap's
+  sketch half on xz { profile = polygon([[17.3, 28.15], [17.3, 29.98], [19.1, 29.98]]) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

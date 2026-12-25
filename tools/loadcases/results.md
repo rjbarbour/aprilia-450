@@ -88,9 +88,9 @@ Rating life over the reference ride of `tools/duty`, on the same method and shoc
 
 | Engine | Torque used at full throttle | Torque in the ride's full-throttle state, N m | Shortest of the four, h | All four as a set, h |
 |---|---|---|---|---|
-| Custom | 42 N m limit | 42.0 | 1,012 | 814 |
-| Custom | Upper estimate | 47.3 | 811 | 653 |
-| Custom | Raised inlet, as in `tools/duty` | 44.0 | 934 | 751 |
+| Custom | 42 N m limit | 42.0 | 2,315 | 1,688 |
+| Custom | Upper estimate | 47.3 | 1,633 | 1,231 |
+| Custom | Raised inlet, as in `tools/duty` | 44.0 | 2,028 | 1,500 |
 | Modified original | 42 N m limit | 42.0 | 2,742 | 1,936 |
 | Modified original | Upper estimate | 47.9 | 1,867 | 1,381 |
 | Modified original | Raised inlet, as in `tools/duty` | 45.0 | 2,240 | 1,625 |

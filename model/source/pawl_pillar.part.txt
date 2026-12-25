@@ -1,0 +1,11 @@
+partdown 2
+part "Pawl spring pillar" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#d0d3d8"
+  bought
+  designation "Original spring pillar, Aprilia AP9150070"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  sketch half on xy { profile = polygon([[8.6, 0], [8.6, 1.6], [9.35, 1.6], [9.35, 1], [11.4, 1], [11.4, 0]]) }
+  pillar = revolve(half, axis: x)
+  frame base = place(origin: [0, 0, -0.2], z: [0, 0, 1], x: [1, 0, 0])
+}

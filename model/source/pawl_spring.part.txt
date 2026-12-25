@@ -1,0 +1,10 @@
+partdown 2
+part "Pawl spring" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#5d6ea8"
+  bought
+  designation "Original pawl spring, Aprilia AP9150064"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  spring = tube(along: helix(d: 2.7, pitch: 0.92, turns: 2, about: place(origin: [6.53, 0, 0], z: [1, 0, 0], x: [0, 1, 0])), d: 0.45)
+  frame base = place(origin: [0, 0, -0.2], z: [0, 0, 1], x: [1, 0, 0])
+}

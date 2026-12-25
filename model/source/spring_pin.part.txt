@@ -1,0 +1,14 @@
+partdown 2
+part "Return spring pin" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#4a4e54"
+  bought
+  designation "Original lock pin M10 x 1.25, Aprilia AP9150063, 25 N m"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: screws into the case from inside. The return spring's legs press on it, and it stops the arm at each end of its swing
+  sketch half on xy { profile = polygon([[0, 0], [0, 4], [11.3, 4], [11.3, 2.6], [6.5, 2.6], [6.5, 0]]) }
+  stem = revolve(half, axis: x)
+  sketch thread_plan on yz(0.01) { t = circle(d: 10) }
+  thread = extrude(thread_plan, 7.6, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
