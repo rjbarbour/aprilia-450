@@ -739,7 +739,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Relief valve.** It opens at 500 kPa (assumed). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
 - **Metal round the valve.** At least 4.5 mm stands round the valve's bore and the passage (measured). The case has not been solved for stress with them in this shape.
 - **Filter.** The element stays at 30 mm across, 12 mm inside and 24 mm long, with about 71 cm² of paper. At the rev limit each cm² passes 0.11 l/min, against 0.06 to 0.1 in usual car filters (recalled). It is accepted because a longer element needs a longer tower, which would hang below the sump floor, a new element loses only 7 kPa with hot oil at the rev limit, it has a bypass, and it is to be renewed at every oil change.
-- **Oil in the tank.** The lowest level in the tank should allow for about 300 cm³ of oil that lies in the side chests and the breather's rooms when the bike points steeply downhill (calculated in [`oilpockets.py`](../model/checks/oilpockets.py), D-59).
+- **Oil in the tank.** The lowest level in the tank should allow for about 410 cm³ of oil that does not come back while the bike points 20 degrees downhill. It lies in the two side chests and the breather's rooms, and most of it in the front cylinder's cam box (calculated, [`tools/breather`](../tools/breather/results.md), D-59).
 
 | Alternative | Why it was not chosen |
 |---|---|
