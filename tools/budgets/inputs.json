@@ -9,7 +9,6 @@
       ["Primary gear in steel; it is drawn in aluminium with the basket", 200, 300, 450],
       ["Gearbox bushes, washers and circlips, not drawn, and the error in the selector's shapes, which are drawn from photographs", 0, 100, 250],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],
-      ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
       ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165]
     ]},
     "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"},
@@ -133,7 +132,7 @@
     "rotor": {"value": [30, 20.4, 2.2, 2.5], "unit": "mm: across the tips and the roots of the inner rotor, thickness of each of the three plates between the sets, and of the body's inner end", "status": "as drawn by model/generators/pump.py"},
     "rotor_sweep": {"value": 0.369, "unit": "cm3 a turn for each mm of rotor width", "status": "calculated from the drawn rotors by model/checks/pumpways.py"},
     "drawn_rotors": {"value": {"Feed": 4.8, "Crank chamber": 7.8, "Alternator chest": 3.9, "Clutch chest": 3.9}, "unit": "mm wide", "status": "as drawn by model/generators/pump.py"},
-    "outer_rotor": {"from": "model/shared.json", "match": "pump_rotor_d.: .{1,2}value.: ([\\d.]+)", "note": "mm across the outer rotor"},
+    "outer_rotor": {"from": "model/generators/pump.py", "match": "ROTOR_D = (\\d+)", "note": "mm across the outer rotor"},
     "pump_body": {"from": "model/source/oil_pump.part.txt", "match": "housing = extrude\\(body, ([\\d.]+)\\)"},
     "pump_body_d": {"from": "model/shared.json", "match": "pump_body_d.: .{1,2}value.: ([\\d.]+)"},
     "pump_snout": {"from": "model/source/oil_pump_cover.part.txt", "match": "snout = extrude\\(snout_plan, ([\\d.]+)\\)"},

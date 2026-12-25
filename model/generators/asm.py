@@ -410,7 +410,7 @@ o.a("  // The pistons' oil jets, two for each piston, and the valves that shut t
 o.use('jet_valve', 'jet_valve'); o.fix('jet_valve_in', 'jet_valve_seat', 'jet_valve.seat')
 o.use('exhaust_jet_valve', 'jet_valve'); o.fix('exhaust_jet_valve_in', 'exhaust_valve_seat', 'exhaust_jet_valve.seat')
 o.use('jet_pipe', 'jet_pipe'); o.fix('jet_pipe_in', 'world', 'jet_pipe.world')
-o.use('pipe_valve', 'pipe_valve'); o.fix('pipe_valve_in', 'pipe_valve_seat', 'pipe_valve.seat', off='0, 0, %g' % json.load(open(paths.GENERATORS.parent / 'shared.json'))['dimensions']['jet_eye']['value'])
+o.use('pipe_valve', 'pipe_valve'); o.fix('pipe_valve_in', 'pipe_valve_seat', 'pipe_valve.seat', off='0, 0, %g' % OIL['jet_pipe_eye'])
 for which, jet in OIL['piston_jets'].items():
     o.use(which + '_piston_jet', 'piston_jet', reach=jet['reach'], turn='%s deg' % jet['turn']); o.fix(which + '_piston_jet_in', which + '_jet_seat', which + '_piston_jet.seat')
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')

@@ -31,6 +31,8 @@ STEP = 2.2
 EXHAUST_START, EXHAUST_CROSS_Z, EXHAUST_MEET = (-29, -69.4, 2), 3, -31
 # The rear jet has no oil near it. A steel pipe in the alternator chest brings it from the rear head's drilling. PIPE_Z is the height where the pipe's valve meets that drilling.
 PIPE_Z, CHEST_X, PIPE_MOUTH, PIPE_START, PIPE_MEET, PIPE_END_X, PIPE_BEND = 48, 65, (44, 61.5, 36.5), (12, 65.2, 33.3), 13.5, 36, 9
+# The width of the pipe's eye, the pipe's outside diameter, and the depth of the threaded hole for its hollow screw
+PIPE_EYE, PIPE_D, PIPE_VALVE_DEEP = 7, 4, 10
 # STEP: each jet's shank ends this far short of the feed drilling's axis, on a step in its hole
 
 
@@ -89,7 +91,7 @@ def rear_exhaust(lean, offset, riser):
     cross = _on(riser, PIPE_Z)
     way = unit(PIPE_START, PIPE_MOUTH)
     on = lambda x: [p + (x - PIPE_START[0]) / way[0] * d for p, d in zip(PIPE_START, way)]
-    eye = [CHEST_X + _size("jet_eye") / 2, *cross[1:]]
+    eye = [CHEST_X + PIPE_EYE / 2, *cross[1:]]
     corner = on(eye[0])
     back, ahead = unit(corner, eye), [-d for d in way]           # from the corner along the pipe's two straight parts
     middle = unit([0, 0, 0], [a + b for a, b in zip(back, ahead)])
@@ -139,8 +141,8 @@ def pipe_cuts(L):
              "  // rough: the drilling is made through the pocket beside the gearbox, on a slant",
              "  pipe_valve_way = cut(along: [%s, %s], d: 3)" % (pt(L["face"]), pt(L["cross"])),
              "  frame pipe_valve_seat = place(origin: %s, z: [1, 0, 0], x: [0, 1, 0])" % pt(L["face"], 3),
-             '  pipe_valve_tap = hole(pipe_valve_seat, at: [0, 0], thread: "M8x1", depth: %g, thread_depth: %g)' % (_size("pipe_valve_deep"), _size("pipe_valve_deep") - 0.5),
-             "  pipe_socket = cut(along: [%s, %s], d: %g)" % (pt(L["corner"]), pt(L["end"]), _size("jet_pipe_d")),
+             '  pipe_valve_tap = hole(pipe_valve_seat, at: [0, 0], thread: "M8x1", depth: %g, thread_depth: %g)' % (PIPE_VALVE_DEEP, PIPE_VALVE_DEEP - 0.5),
+             "  pipe_socket = cut(along: [%s, %s], d: %g)" % (pt(L["corner"]), pt(L["end"]), PIPE_D),
              "  pipe_feed = cut(along: [%s, %s], d: 3)" % (pt([p + 0.5 * d for p, d in zip(L["end"], L["line"])]), pt(L["start"]))]
     return "\n".join(lines + _holes(L))
 
@@ -149,8 +151,8 @@ def pipe_part(L):
     """The pipe, whole, in engine axes."""
     eye, corner = L["eye"], L["corner"]
     turn = unit(eye, corner)
-    half = _size("jet_eye") / 2
-    d = _size("jet_pipe_d")
+    half = PIPE_EYE / 2
+    d = PIPE_D
     return """partdown 2
 part "Oil pipe, rear piston jet" {
   // Written by model/generators/cases.py from pistonjets.py. Engine axes

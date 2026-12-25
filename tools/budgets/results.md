@@ -29,15 +29,14 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
 | Gearbox bushes, washers and circlips, not drawn, and the error in the selector's shapes, which are drawn from photographs | 0 | 100 | 250 |
 | End fittings of the oil cooler's hoses, not drawn | 60 | 100 | 160 |
-| Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn | 50 | 100 | 165 |
-| **Sum** | **510** | **950** | **1,605** |
+| **Sum** | **360** | **700** | **1,205** |
 
 | Account | kg | Against the claim |
 |---|---|---|
 | As drawn | 40.2 | +7.8 kg, +24% |
-| And with the parts not drawn | 41.2 (40.7 to 41.8) | +8.8 kg (+8.3 to +9.4), +27% |
-| The same, less parts the claim may leave out | 40.1 | +7.7 kg |
+| And with the parts not drawn | 40.9 (40.6 to 41.4) | +8.5 kg (+8.2 to +9.0), +26% |
+| The same, less parts the claim may leave out | 39.8 | +7.4 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.09 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
 
@@ -48,8 +47,8 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 | Engine | kg | Basis |
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.09 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.5 (39.1 to 40.1) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
-| **Difference** | **+6.5 (+5.6 to +7.7)** | 20% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+| Custom, as drawn and with the parts not drawn | 39.2 (38.9 to 39.7) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
+| **Difference** | **+6.3 (+5.4 to +7.3)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
@@ -90,9 +89,9 @@ Basis of each saving, by its number:
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 41.2 |
-| After step 2 | 40.4 (40.4 to 40.5) |
-| Today, with half as much crank inertia again | 42.2 (42.0 to 42.5) |
+| Today | 40.9 |
+| After step 2 | 40.2 (40.2 to 40.3) |
+| Today, with half as much crank inertia again | 42.0 (41.8 to 42.2) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 

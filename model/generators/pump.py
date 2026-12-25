@@ -6,7 +6,8 @@ import json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 P = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT
 SHARED = {k: v['value'] for k, v in json.load(open(pathlib.Path(__file__).resolve().parents[1] / 'shared.json'))['dimensions'].items()}
-CY, CZ, BODY, OUTER, SHAFT = SHARED['pump_off_y'], SHARED['pump_off_z'], SHARED['pump_body_d'] / 2, SHARED['pump_rotor_d'] / 2, SHARED['pump_shaft']
+ROTOR_D = 38                         # the outer rotors and the plates between them, diameter
+CY, CZ, BODY, OUTER, SHAFT = SHARED['pump_off_y'], SHARED['pump_off_z'], SHARED['pump_body_d'] / 2, ROTOR_D / 2, SHARED['pump_shaft']
 E, TILT = math.hypot(CY, CZ), math.degrees(math.atan2(CZ, CY))     # the outer rotors' distance from the shaft, and its direction
 TIP = 15                             # inner rotor, radius over its four lobes. Its roots stand 2 E lower
 LOBE_AT = 20                         # the outer rotor's five lobes are parts of circles, centred this far from its axis
