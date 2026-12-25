@@ -1,7 +1,7 @@
 # Whether a starter motor can turn the engine over top dead centre, with both decompressors working and with one stuck.
 # Reads the engine's sizes from the part files and the pin's lift from decompressor.py. Run:  python3 model/checks/cranking.py
 # Every line marked "assumed" is a guess until a motor is chosen: no maker's curve was found. Air leaking past the rings is left out, which makes the pressure too high.
-import contextlib, io, math
+import contextlib, io, json, math, pathlib
 import numpy as np
 with contextlib.redirect_stdout(io.StringIO()):
     import decompressor as dc
@@ -12,7 +12,7 @@ RATIO, LOSS = (53 / 11) * (60 / 12), 0.85          # gear teeth, from the part f
 INERTIA = 5.27e-3                  # kg m2 at the crank, twice the 2,637 kg mm2 of tools/cranktrain/twist.md
 ARMATURE = 1.5e-5                  # kg m2, the motor's own: assumed
 DRAG = {'warm': 5., 'cold': 14.}   # N m at the crank against the turning, oil and rings: assumed
-FIRE = 283                         # degrees from the front cylinder's firing to the rear's; model/README.md
+FIRE = json.loads((pathlib.Path(__file__).parents[2] / 'tools/cranktrain/inputs.json').read_text(encoding='utf-8'))['geometry']['firing_interval']['value']   # degrees from the front cylinder's firing to the rear's
 STEP = 0.25                        # crank degrees
 
 def gas_torque(a, p):

@@ -718,11 +718,11 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Heat range.** The plug stays the NGK MAR8B-JDS, heat range 8. NGK lists the same number for every RXV and SXV 450 (documented). The custom engine has the same bore and should make less power, 47 hp against 53 (calculated), so its plug should run no hotter than the original's. The MAR9B-JDS is the colder plug to try if the first plugs show overheating. This compares engines and does not calculate the plug's temperature.
 - **Cap.** The cap has a resistor of 5 kΩ, as the original's has (documented, [reference data, section 15](reference/engine-reference-data.md)). It sits wholly inside the tube, whose bore is 20 mm (chosen in drafting for D-46, defined in [`shared.json`](../model/shared.json)). The cap's body is 18.6 mm across (assumed), which leaves 0.7 mm all round (calculated). A rubber lip seals in the bore. No published cap was found with a size that is shown to fit the tube, so it is drawn to be made.
 - **Lead and coils.** A lead 7 mm across (assumed, a common size) turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
-- **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there is good to about 1.5 mm, and the shock's shape is a guess.
+- **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there was scaled from the side view in Aprilia's service manual, page 3-61, and is good to about 1.5 mm (estimated, not checked on a motorcycle). The shock's shape is a guess (assumed).
 
 | Alternative | Why it was not chosen |
 |---|---|
-| A coil that stands on the plug | The oil tank passes about 10 mm above the front cylinder's cover. The Bosch Motorsport S19 coil enters the tube but stands 33 mm above the cover (documented size) |
+| A coil that stands on the plug | The oil tank passes about 10 mm above the front cylinder's cover (calculated from the bike mock-up). The Bosch Motorsport S19 coil enters the tube but stands 33 mm above the cover (documented size) |
 | A stick coil on the rear cylinder only | The two cylinders would need different ignition parts |
 | A colder plug from the start | It would foul more easily at the low loads of lane riding (recalled) |
 
