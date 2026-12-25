@@ -17,15 +17,15 @@ The torque between the alternator rotor and the crank, with the twisting vibrati
 
 | Engine | Limiter, rpm | Peak torque at 2% damping, N m at rpm | Range over the damping and shaft stiffness, N m | What friction can hold, N m | Middle factor | Range of factor |
 |---|---|---|---|---|---|---|
-| Original | 11,500 | 386 at 11,300 | 228 to 683 | 215 to 315 | 0.69 | 0.31 to 1.38 |
-| Modified, no weight | 10,000 | 288 at 8,700 | 215 to 638 | 215 to 315 | 0.92 | 0.34 to 1.47 |
-| Modified, 250 g weight | 10,000 | 338 at 8,150 | 254 to 733 | 215 to 315 | 0.79 | 0.29 to 1.24 |
+| Original | 11,500 | 393 at 11,450 | 231 to 685 | 215 to 315 | 0.67 | 0.31 to 1.36 |
+| Modified, no weight | 10,000 | 292 at 8,800 | 217 to 639 | 215 to 315 | 0.91 | 0.34 to 1.45 |
+| Modified, 250 g weight | 10,000 | 342 at 8,250 | 257 to 761 | 215 to 315 | 0.78 | 0.28 to 1.23 |
 
 Target factor 1.5 (assumed). The damping runs from 1% to 4% of critical and the shaft from 0.7 to 1.3 times the stiffness of the shaft as drawn, both assumed.
 
-Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +15% to +18%. Against the original, the modified engine carries -34% to -6% without the weight and -23% to +11% with it.
+Because the damping and the stiffness are the same unknowns for each engine, the differences between the engines are more use than the levels. For the same damping and stiffness, the weight changes the modified engine's torque by +17% to +19%. Against the original, the modified engine carries -34% to -6% without the weight and -23% to +11% with it.
 
-The shape of the starter clutch ring is assumed. Without the ring, the middle factors in the table would be 1.03, 1.10, 0.88, from top to bottom.
+The shape of the starter clutch ring is assumed. Without the ring, the middle factors in the table would be 1.01, 1.08, 0.87, from top to bottom.
 
 The levels are probably too high. They put the original's own joint short of its target, although the fault Aprilia records there is a nut that was not tight enough (documented, technical note 007-2006). Measuring the taper and the rotor would settle the level.
 

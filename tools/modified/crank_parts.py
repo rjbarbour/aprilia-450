@@ -118,7 +118,7 @@ def snug():
 def film_rows(histories, trains, strong):
     import budgets
     import rodfilm
-    rodfilm.budgets, rodfilm.HEAT_CAPACITY = budgets, budgets.get("heat", "oil_heat") * 1000
+    rodfilm.budgets, rodfilm.HEAT_CAPACITY, rodfilm.HOLE = budgets, budgets.get("heat", "oil_heat") * 1000, budgets.get("oil", "pin_lead")
     rodfilm.CRUISE = lc.duty.crank_speed(lc.duty.STATES[0], {"sprockets": lc.duty.FINAL_DRIVES["standard"]})
     clearance = bl.value(rodfilm.SPEC["modified_clearance"], "modified_clearance")[1]
     rows = []

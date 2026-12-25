@@ -54,7 +54,7 @@ Clearance 21 µm on the radius when warm: 25 µm as drawn, less what the titaniu
 | 2,000 | 51 | 130 | 7.8 | 0.6 | 47 | 0.5 | 5.5 | 0.4 |
 | 3,000 | 49 | 133 | 7.4 | 0.9 | 51 | 0.7 | 4.0 | 0.6 |
 | 5,000 | 44 | 139 | 6.7 | 1.5 | 279 | 1.3 | 2.5 | 1.0 |
-| 7,000 | 38 | 143 | 6.2 | 1.2 | 276 | 1.1 | 1.7 | 0.9 |
+| 7,000 | 39 | 143 | 6.2 | 1.2 | 277 | 1.1 | 1.7 | 0.9 |
 | 8,000 | 35 | 146 | 5.9 | 1.0 | 275 | 1.0 | 1.4 | 0.8 |
 | 9,000 | 30 | 148 | 5.7 | 0.9 | 274 | 0.9 | 1.2 | 0.7 |
 
@@ -138,8 +138,8 @@ The sums above take the bearing as rigid and round. Here the rod's big end bends
 | 2,000 rpm, strongest cycles | 2 | 0.5 | 0.9 | 99 | 189 |
 | 5,000 rpm, strongest cycles | 11 | 1.3 | 1.6 | 83 | 172 |
 | 9,000 rpm, average cycle | 37 | 0.9 | 1.4 | 374 | 96 |
-| 9,000 rpm, no gas load | 37 | 1.2 | 1.5 | 279 | 73 |
-| 70 mph, adventure | 20 | 1.4 | 1.8 | 640 | 63 |
+| 9,000 rpm, no gas load | 37 | 1.2 | 1.5 | 279 | 72 |
+| 70 mph, adventure | 20 | 1.4 | 1.9 | 640 | 63 |
 
 As a check, the same method with the rod made 1,000 times as stiff gives 1.0 µm at 9,000 rpm, where the mobility method gives 0.9 µm.
 
@@ -169,13 +169,13 @@ The oil leaves the crankpin through one hole, 40° ahead of the outward end of t
 | -180° to -150° | 1.5 | 1.6 | 1.3 | 1.8 |
 | -150° to -120° | 1.2 | 1.8 | 2.3 | 2.8 |
 | -120° to -90° | 0.8 | 1.7 | 3.9 | 4.3 |
-| -90° to -60° (trailing hole before) | 0.6 | 1.4 | 4.5 | 4.9 |
+| -90° to -60° (trailing hole before) | 0.6 | 1.4 | 4.5 | 4.8 |
 | -60° to -30° | 0.5 | 1.3 | 4.4 | 4.8 |
 | -30° to 0° | 0.5 | 1.4 | 5.4 | 5.4 |
 | 0° to 30° | 1.2 | 3.0 | 12.9 | 10.4 |
-| 30° to 60° (oil hole) | 2.6 | 5.1 | 16.4 | 13.9 |
+| 30° to 60° (oil hole) | 2.6 | 5.1 | 16.3 | 13.9 |
 | 60° to 90° (leading hole before) | 3.6 | 4.5 | never there | 15.0 |
-| 90° to 120° | 3.5 | 2.6 | 15.7 | 12.1 |
+| 90° to 120° | 3.5 | 2.6 | 15.8 | 12.2 |
 | 120° to 150° | 3.5 | 1.4 | 0.9 | 1.4 |
 | 150° to 180° | 1.6 | 1.4 | 1.0 | 1.4 |
 
@@ -189,9 +189,9 @@ The film's own pressure pushes oil out of the sides of the bearing. The holes ha
 | One hole at 40° (D-66) | 24% | 30% | 59% | 73% | 36% |
 | One hole at 61° | 17% | 15% | 22% | 22% | 16% |
 | Two holes at 61° and -61° (before) | 32% | 21% | 27% | 37% | 18% |
-| Two holes at 40° and -40° | 50% | 59% | 109% | 160% | 70% |
-| One hole at 30° | 27% | 38% | 82% | 106% | 49% |
-| One hole at 50° | 20% | 22% | 39% | 45% | 25% |
+| Two holes at 40° and -40° | 50% | 59% | 109% | 159% | 69% |
+| One hole at 30° | 27% | 38% | 81% | 106% | 49% |
+| One hole at 50° | 20% | 22% | 39% | 44% | 25% |
 
 The layouts that spoil no thin film do not replace the whole loss that the film sums assume. The real film is therefore only partly full of oil over part of the cycle. It then loses less at its sides, and it is thinner than the sums above say by an amount that is not worked out here.
 

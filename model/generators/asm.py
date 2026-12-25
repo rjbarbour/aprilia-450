@@ -103,8 +103,8 @@ for cy, deck, rod_at, pis_at, same in (('front', 'front_deck', 60.39, 2.2, False
     c.a('  joint %s_stroke = prismatic(%s, %s_piston.slide, same_way: true, free: true, limit: -40..14, at: %s)' % (cy, deck, cy, pis_at))
     c.a('  close %s_small_end = revolute(%s_rod.small, %s_piston.pin%s)' % (cy, cy, cy, ', same_way: true' if same else ''))
     c.use(cy + '_pin', 'wrist_pin'); c.fix(cy + '_pin_in', cy + '_piston.pin', cy + '_pin.base')
-    c.use(cy + '_ring_top', 'piston_ring', height=0.97); c.fix(cy + '_ring_top_in', cy + '_piston.ring_top', cy + '_ring_top.base')
-    c.use(cy + '_ring_second', 'piston_ring', height=0.97); c.fix(cy + '_ring_second_in', cy + '_piston.ring_second', cy + '_ring_second.base')
+    c.use(cy + '_ring_top', 'piston_ring', height=0.97, radial=2.6); c.fix(cy + '_ring_top_in', cy + '_piston.ring_top', cy + '_ring_top.base')
+    c.use(cy + '_ring_second', 'piston_ring', height=0.97, radial=2.6); c.fix(cy + '_ring_second_in', cy + '_piston.ring_second', cy + '_ring_second.base')
     c.use(cy + '_ring_oil', 'piston_ring', height=1.97); c.fix(cy + '_ring_oil_in', cy + '_piston.ring_oil', cy + '_ring_oil.base')
     for nm in ('a', 'b'):
         c.use('%s_clip_%s' % (cy, nm), 'pin_circlip'); c.fix('%s_clip_%s_in' % (cy, nm), '%s_piston.clip_%s' % (cy, nm), '%s_clip_%s.base' % (cy, nm))

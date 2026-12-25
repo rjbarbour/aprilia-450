@@ -79,11 +79,17 @@ def drawn_by(project, body):
     return f'  use {name} = part("{assembly}"{sizes})', assembly
 
 
+def volumes(project):
+    """The volume of each body as the command prints it, to the nearest mm3. It prints none when it writes meshes."""
+    return dict(re.findall(r'^\s*"([^"]+)": about .*?, ([\d.,]+) mm3', paths.cad(project), re.M))
+
+
 def fine_shape(project, folder, body, shape):
     """One body's shape, meshed from a model that holds only that body: the whole model takes minutes for each.
 
     The command names a shape by its contents, so the name shows that the body drawn alone is the one in the model, and
-    a mesh kept from an earlier run can be used again.
+    a mesh kept from an earlier run can be used again. The two case halves sometimes get another name in the whole model
+    although their files are the same, so a shape with another name has to have the same volume as the one in the model.
     """
     kept = paths.SCRATCH / "fine" / (re.sub(r"\W", "-", shape) + ".json")
     if kept.exists():
@@ -93,13 +99,14 @@ def fine_shape(project, folder, body, shape):
     shutil.copy(project / f"{part}.txt", small)
     (small / "main.asm.txt").write_text(f'partdown 2\nassembly "{body}" {{\n{line}\n}}\n', encoding="utf-8")
     alone = built(small, small)["shapes"]
-    if list(alone) != [shape]:
+    if len(alone) != 1 or shape not in alone and [volumes(project).get(body)] != list(volumes(small).values()):
         raise Problem(f"{body} drawn alone is not the shape that it has in the model")
     kept.parent.mkdir(exist_ok=True)
     unfinished = small / "shape.json"
-    unfinished.write_text(json.dumps(alone[shape]), encoding="utf-8")
+    found = next(iter(alone.values()))
+    unfinished.write_text(json.dumps(found), encoding="utf-8")
     unfinished.rename(kept)
-    return alone[shape]
+    return found
 
 
 def meshes(project):

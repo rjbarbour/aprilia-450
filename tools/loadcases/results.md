@@ -15,9 +15,9 @@ At each speed the inlet pressure ratio is the raised set's 1.144, or the lower o
 | 4,000 | 1.061 | 42.0 | 24 | 6.9 | 27.8 (47) | 34.1 (57) | 18.2 | 18.2 | 20 |
 | 5,000 | 1.070 | 42.0 | 29 | 6.9 | 26.4 (44) | 32.7 (55) | 18.1 | 18.1 | 20 |
 | 6,000 | 1.086 | 42.0 | 35 | 7.0 | 24.8 (42) | 31.2 (52) | 18.0 | 18.0 | 20 |
-| 7,000 | 1.107 | 42.0 | 41 | 7.1 | 22.9 (38) | 29.4 (49) | 17.9 | 17.9 | 20 |
-| 8,000 | 1.133 | 42.0 | 47 | 7.3 | 20.8 (35) | 27.4 (46) | 17.8 | 17.8 | 19 |
-| 9,000 | 1.144 | 40.6 | 51 | 7.3 | 17.6 (30) | 24.2 (41) | 17.2 | 17.2 | 19 |
+| 7,000 | 1.107 | 42.0 | 41 | 7.1 | 22.9 (39) | 29.4 (49) | 17.8 | 17.8 | 20 |
+| 8,000 | 1.133 | 42.0 | 47 | 7.3 | 20.8 (35) | 27.4 (46) | 17.7 | 17.7 | 19 |
+| 9,000 | 1.144 | 40.6 | 51 | 7.3 | 17.6 (30) | 24.2 (41) | 17.1 | 17.1 | 19 |
 
 ### Modified original, 12:1
 
@@ -112,7 +112,7 @@ Pressure acts out to the ring where the gasket seals. The gasket's opening as dr
 
 ## Low-speed running
 
-Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00527 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
+Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00526 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
 
 | Custom engine, state | rpm | Peak pressure, MPa | Speed swing |
 |---|---|---|---|

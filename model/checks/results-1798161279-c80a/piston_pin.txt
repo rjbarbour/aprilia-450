@@ -1,0 +1,229 @@
+Fatigue of the custom engine's piston and gudgeon pin, solved in contact with each other and with the small end. Calculated; nothing has been built.
+Written on 25 December 2026 for issue #250 and decision D-73, by tools/strength/piston/fatigue.py from the runs of tools/strength/piston/piston.py. tools/strength/README.md explains the method.
+The shape is the one in model/source/piston.part.txt that D-73 describes (228.5 g), with the opened small-end bush, not the piston of version 1798161279-c80a. That version supplies the pin and the rod.
+Stresses are in MPa, places in mm from the middle of the pin (x along the pin, y across it, z towards the crown). "Rest" is everything outside the bores and grooves.
+"Held" cuts the steady stress to what the aged alloy holds without yielding, and is the factor to quote. "Whole" keeps the full elastic heat stress. "None" leaves the heat stress out, as if it had faded.
+The heat at each face comes from published piston models, and the jets' cooling is calculated in issue #296. The alloy's strengths are documented, the pin's are recalled.
+
+================ 1. Jets on both sides, 2,650 W/(m2 K) between the bosses, first mesh
+Temperatures, C: crown's centre 280.0 crown's edge 271.0 under the crown 257.0 boss, above the pin 221.0 below 154.0 skirt 141.0
+Heat, W, whole piston {'gas': 2102, 'top_land': -23, 'groove_upper': -85, 'groove_lower': -336, 'groove_root': -22, 'lands': -15, 'skirt': -61, 'inside': -1062, 'jet': -498}
+Piston mesh: nodes 167806 tets 99460 volume 41391.4
+Piston, reversed fatigue strength at 1e7 cycles
+  2,000 rpm, 42 N m curve, pin bore: held 1.58, whole 1.58, none 1.58
+      1.58 at [15.1, 1.4, 8.4] and 222 C, stress -135 to -0
+      1.59 at [15.5, -3.6, 7.7] and 219 C, stress -136 to -0
+      1.67 at [15.1, 5.3, 6.7] and 213 C, stress -133 to -0
+  2,000 rpm, 42 N m curve, ring grooves: held 1.59, whole 1.59, none 2.47
+      1.59 at [12.1, 32.6, 20.7] and 240 C, stress 54 to 95
+      1.61 at [12.4, -32.5, 20.7] and 243 C, stress 50 to 92
+      1.64 at [7.9, 33.8, 20.7] and 239 C, stress 66 to 97
+  2,000 rpm, 42 N m curve, rest: held 2.16, whole 2.16, none 2.16
+      2.16 at [10.0, 3.4, 18.0] and 243 C, stress -93 to -2
+      2.16 at [10.0, -2.1, 18.2] and 244 C, stress -93 to -3
+      2.25 at [11.0, -2.0, 29.0] and 279 C, stress 4 to 44
+  7,000 rpm, upper torque estimate, pin bore: held 1.56, whole 1.56, none 1.56
+      1.56 at [15.1, 1.4, 8.4] and 222 C, stress -137 to -0
+      1.57 at [15.2, -3.6, 7.7] and 219 C, stress -139 to -0
+      1.64 at [15.1, 5.3, 6.7] and 213 C, stress -135 to -0
+  7,000 rpm, upper torque estimate, ring grooves: held 1.51, whole 1.51, none 2.21
+      1.51 at [12.1, 32.6, 20.7] and 240 C, stress 52 to 99
+      1.52 at [12.4, -32.5, 20.7] and 243 C, stress 47 to 95
+      1.56 at [7.9, 33.8, 20.7] and 239 C, stress 66 to 101
+  7,000 rpm, upper torque estimate, rest: held 1.91, whole 1.91, none 1.91
+      1.91 at [16.0, -13.6, 8.7] and 211 C, stress -117 to -1
+      1.93 at [16.0, 13.7, 10.0] and 215 C, stress -117 to -3
+      2.00 at [10.0, 3.4, 18.0] and 243 C, stress -97 to 1
+  9,000 rpm, upper torque estimate, pin bore: held 1.64, whole 1.64, none 1.64
+      1.64 at [15.1, 1.4, 8.4] and 222 C, stress -130 to -0
+      1.65 at [15.5, -3.6, 7.7] and 219 C, stress -131 to -0
+      1.75 at [15.1, 5.3, 6.7] and 213 C, stress -127 to -0
+  9,000 rpm, upper torque estimate, ring grooves: held 1.53, whole 1.53, none 2.27
+      1.53 at [11.0, 33.0, 20.7] and 239 C, stress 51 to 98
+      1.54 at [12.4, -32.5, 20.7] and 243 C, stress 45 to 94
+      1.56 at [7.0, 34.0, 20.8] and 239 C, stress 69 to 102
+  9,000 rpm, upper torque estimate, rest: held 1.86, whole 1.86, none 1.86
+      1.86 at [16.0, -13.5, 6.9] and 205 C, stress -95 to 27
+      1.93 at [16.0, 13.7, 10.0] and 215 C, stress -107 to 7
+      2.05 at [10.1, -14.3, 17.9] and 241 C, stress -78 to 18
+  strongest single cycles at 7,000 rpm, pin bore: held 1.10, whole 1.10, none 1.10
+      1.10 at [11.2, -0.8, 8.5] and 221 C, stress -195 to -0
+      1.30 at [11.2, 3.7, 7.7] and 216 C, stress -168 to 0
+      1.37 at [14.7, 1.6, 8.3] and 222 C, stress -156 to -0
+  strongest single cycles at 7,000 rpm, ring grooves: held 1.35, whole 1.35, none 1.84
+      1.35 at [14.6, -31.6, 20.6] and 242 C, stress 36 to 103
+      1.38 at [12.9, 32.4, 20.6] and 238 C, stress 40 to 105
+      1.41 at [10.8, -33.1, 20.7] and 242 C, stress 49 to 103
+  strongest single cycles at 7,000 rpm, rest: held 1.58, whole 1.58, none 1.58
+      1.58 at [16.0, -13.6, 8.7] and 211 C, stress -141 to -1
+      1.61 at [16.0, 13.7, 10.0] and 215 C, stress -140 to -3
+      1.63 at [10.0, 3.4, 18.0] and 243 C, stress -119 to 1
+  Lowest on the average cycles: pin bore 1.56; ring grooves 1.51; rest 1.86
+
+Gudgeon pin, on a recalled fatigue strength of 550 and tensile strength of 1400
+  2,000 rpm, 42 N m curve: 1.86
+      1.86 at [0.0, 0.3, 8.5], stress -0 to 424
+      1.91 at [8.3, 4.9, -0.7], stress -577 to -0
+  7,000 rpm, upper torque estimate: 1.71
+      1.71 at [0.0, 0.3, 8.5], stress -72 to 430
+      1.72 at [4.6, -0.3, -8.5], stress -575 to 63
+  9,000 rpm, upper torque estimate: 1.73
+      1.73 at [4.6, -0.3, -8.5], stress -529 to 106
+      1.79 at [0.9, -0.3, 8.5], stress -113 to 392
+  strongest single cycles at 7,000 rpm: 1.45
+      1.45 at [0.0, 0.3, 8.5], stress -72 to 513
+      1.49 at [4.1, 0.5, 8.5], stress -106 to 482
+
+Highest pressure of the pin, on the bosses and on the small-end bush
+  42Nm_2000 push: 137, 168
+  upper_7000 push: 140, 167
+  upper_7000 pull: 54, 64
+  upper_9000 push: 132, 155
+  upper_9000 pull: 64, 82
+  strongest push: 228, 319
+
+================ 2. The same on a finer mesh
+Temperatures, C: crown's centre 280.0 crown's edge 272.0 under the crown 257.0 boss, above the pin 221.0 below 155.0 skirt 142.0
+Heat, W, whole piston {'gas': 2101, 'top_land': -23, 'groove_upper': -83, 'groove_lower': -329, 'groove_root': -26, 'lands': -15, 'skirt': -61, 'inside': -1064, 'jet': -499}
+Piston mesh: nodes 254384 tets 155662 volume 41391.3
+Piston, reversed fatigue strength at 1e7 cycles
+  7,000 rpm, upper torque estimate, pin bore: held 1.56, whole 1.56, none 1.56
+      1.56 at [15.1, -0.7, 8.5] and 223 C, stress -137 to -0
+      1.57 at [15.3, 3.5, 7.7] and 219 C, stress -138 to -0
+      1.60 at [15.2, -4.6, 7.1] and 216 C, stress -137 to -0
+  7,000 rpm, upper torque estimate, ring grooves: held 1.53, whole 1.53, none 1.95
+      1.53 at [13.7, -31.9, 20.7] and 243 C, stress 47 to 95
+      1.56 at [11.9, 32.7, 20.7] and 240 C, stress 52 to 96
+      1.57 at [9.9, -33.3, 20.7] and 242 C, stress 52 to 95
+  7,000 rpm, upper torque estimate, rest: held 2.04, whole 2.04, none 2.04
+      2.04 at [10.1, -0.6, 17.8] and 243 C, stress -98 to -2
+      2.07 at [9.8, -5.1, 18.5] and 245 C, stress -96 to -2
+      2.10 at [10.1, 5.0, 17.9] and 243 C, stress -94 to -1
+  9,000 rpm, upper torque estimate, pin bore: held 1.92, whole 1.92, none 1.95
+      1.92 at [12.5, 8.3, -2.0] and 173 C, stress 3 to 94
+      1.92 at [12.6, -8.2, -2.3] and 172 C, stress 3 to 94
+      2.12 at [16.0, 7.4, -4.2] and 167 C, stress 10 to 90
+  9,000 rpm, upper torque estimate, ring grooves: held 1.67, whole 1.67, none 8.45
+      1.67 at [1.0, -34.7, 21.1] and 247 C, stress 92 to 98
+      1.70 at [1.1, 34.7, 21.0] and 243 C, stress 95 to 100
+      1.94 at [5.3, 34.3, 21.0] and 243 C, stress 84 to 88
+  9,000 rpm, upper torque estimate, rest: held 2.65, whole 2.65, none 2.69
+      2.65 at [10.8, -13.9, 4.4] and 196 C, stress 3 to 63
+      2.66 at [11.6, 13.9, 4.5] and 197 C, stress 1 to 62
+      2.86 at [25.9, 13.0, 8.0] and 211 C, stress 27 to 64
+  Lowest on the average cycles: pin bore 1.56; ring grooves 1.53; rest 2.04
+
+Gudgeon pin, on a recalled fatigue strength of 550 and tensile strength of 1400
+  7,000 rpm, upper torque estimate: 1.84
+      1.84 at [0.0, -0.2, 8.5], stress -0 to 430
+      1.88 at [12.0, 5.0, 0.2], stress -585 to -0
+  9,000 rpm, upper torque estimate: 6.62
+      6.62 at [0.0, -0.2, -8.5], stress -0 to 119
+      6.90 at [4.2, -2.2, 8.2], stress -160 to -0
+
+Highest pressure of the pin, on the bosses and on the small-end bush
+  upper_7000 push: 140, 167
+  upper_9000 pull: 63, 74
+
+================ 3. The same as 1, with the strength at 100 million cycles
+Temperatures, C: crown's centre 280.0 crown's edge 271.0 under the crown 257.0 boss, above the pin 221.0 below 154.0 skirt 141.0
+Heat, W, whole piston {'gas': 2102, 'top_land': -23, 'groove_upper': -85, 'groove_lower': -336, 'groove_root': -22, 'lands': -15, 'skirt': -61, 'inside': -1062, 'jet': -498}
+Piston mesh: nodes 167806 tets 99460 volume 41391.4
+Piston, reversed fatigue strength at 1e8 cycles
+  2,000 rpm, 42 N m curve, pin bore: held 1.12, whole 1.12, none 1.12
+      1.12 at [15.1, 1.4, 8.4] and 222 C, stress -135 to -0
+  2,000 rpm, 42 N m curve, ring grooves: held 1.40, whole 1.40, none 1.97
+      1.40 at [14.6, -31.6, 20.6] and 242 C, stress 39 to 88
+  2,000 rpm, 42 N m curve, rest: held 1.54, whole 1.54, none 1.54
+      1.54 at [10.0, 3.4, 18.0] and 243 C, stress -93 to -2
+  7,000 rpm, upper torque estimate, pin bore: held 1.11, whole 1.11, none 1.11
+      1.11 at [15.1, 1.4, 8.4] and 222 C, stress -137 to -0
+  7,000 rpm, upper torque estimate, ring grooves: held 1.29, whole 1.29, none 1.75
+      1.29 at [14.6, -31.6, 20.6] and 242 C, stress 36 to 93
+  7,000 rpm, upper torque estimate, rest: held 1.35, whole 1.35, none 1.35
+      1.35 at [16.0, -13.6, 8.7] and 211 C, stress -117 to -1
+  9,000 rpm, upper torque estimate, pin bore: held 1.17, whole 1.17, none 1.17
+      1.17 at [15.1, 1.4, 8.4] and 222 C, stress -130 to -0
+  9,000 rpm, upper torque estimate, ring grooves: held 1.31, whole 1.31, none 1.79
+      1.31 at [14.6, -31.6, 20.6] and 242 C, stress 34 to 90
+  9,000 rpm, upper torque estimate, rest: held 1.32, whole 1.32, none 1.32
+      1.32 at [16.0, -13.5, 6.9] and 205 C, stress -95 to 27
+  strongest single cycles at 7,000 rpm, pin bore: held 0.78, whole 0.78, none 0.78
+      0.78 at [11.2, -0.8, 8.5] and 221 C, stress -195 to -0
+  strongest single cycles at 7,000 rpm, ring grooves: held 1.14, whole 1.14, none 1.46
+      1.14 at [14.6, -31.6, 20.6] and 242 C, stress 36 to 103
+  strongest single cycles at 7,000 rpm, rest: held 1.12, whole 1.12, none 1.12
+      1.12 at [16.0, -13.6, 8.7] and 211 C, stress -141 to -1
+  Lowest on the average cycles: pin bore 1.11; ring grooves 1.29; rest 1.32
+
+Gudgeon pin, on a recalled fatigue strength of 550 and tensile strength of 1400
+  2,000 rpm, 42 N m curve: 1.86
+      1.86 at [0.0, 0.3, 8.5], stress -0 to 424
+      1.91 at [8.3, 4.9, -0.7], stress -577 to -0
+  7,000 rpm, upper torque estimate: 1.71
+      1.71 at [0.0, 0.3, 8.5], stress -72 to 430
+      1.72 at [4.6, -0.3, -8.5], stress -575 to 63
+  9,000 rpm, upper torque estimate: 1.73
+      1.73 at [4.6, -0.3, -8.5], stress -529 to 106
+      1.79 at [0.9, -0.3, 8.5], stress -113 to 392
+  strongest single cycles at 7,000 rpm: 1.45
+      1.45 at [0.0, 0.3, 8.5], stress -72 to 513
+      1.49 at [4.1, 0.5, 8.5], stress -106 to 482
+
+Highest pressure of the pin, on the bosses and on the small-end bush
+  42Nm_2000 push: 137, 168
+  upper_7000 push: 140, 167
+  upper_7000 pull: 54, 64
+  upper_9000 push: 132, 155
+  upper_9000 pull: 64, 82
+  strongest push: 228, 319
+
+================ 4. No jets, first mesh
+Temperatures, C: crown's centre 309.0 crown's edge 291.0 under the crown 292.0 boss, above the pin 235.0 below 160.0 skirt 145.0
+Heat, W, whole piston {'gas': 2050, 'top_land': -29, 'groove_upper': -98, 'groove_lower': -392, 'groove_root': -26, 'lands': -18, 'skirt': -71, 'inside': -1416}
+Piston mesh: nodes 167806 tets 99460 volume 41391.4
+Piston, reversed fatigue strength at 1e7 cycles
+  7,000 rpm, upper torque estimate, pin bore: held 1.46, whole 1.46, none 1.46
+      1.46 at [15.1, 1.4, 8.4] and 236 C, stress -138 to -0
+      1.48 at [15.5, -3.6, 7.7] and 232 C, stress -139 to -0
+      1.56 at [15.1, 5.3, 6.7] and 226 C, stress -135 to -0
+  7,000 rpm, upper torque estimate, ring grooves: held 1.26, whole 1.14, none 2.03
+      1.26 at [14.6, -31.6, 20.6] and 258 C, stress 47 to 102
+      1.26 at [12.9, 32.4, 20.6] and 254 C, stress 52 to 106
+      1.29 at [10.8, -33.2, 20.6] and 257 C, stress 55 to 103
+  7,000 rpm, upper torque estimate, rest: held 1.71, whole 1.71, none 1.81
+      1.71 at [11.0, -2.0, 29.0] and 302 C, stress 7 to 47
+      1.73 at [11.3, 3.6, 29.0] and 301 C, stress 8 to 47
+      1.79 at [14.4, 0.4, 29.0] and 299 C, stress 8 to 47
+  9,000 rpm, upper torque estimate, pin bore: held 1.81, whole 1.81, none 1.83
+      1.81 at [12.1, -8.3, -2.1] and 180 C, stress 2 to 97
+      1.81 at [12.3, 8.2, -2.4] and 179 C, stress 3 to 98
+      1.96 at [15.4, -7.4, -4.2] and 173 C, stress 11 to 96
+  9,000 rpm, upper torque estimate, ring grooves: held 1.47, whole 1.09, none 8.48
+      1.47 at [0.3, 34.7, 20.8] and 257 C, stress 98 to 103
+      1.47 at [4.3, 34.4, 20.9] and 259 C, stress 96 to 101
+      1.48 at [0.4, -34.7, 20.8] and 261 C, stress 93 to 98
+  9,000 rpm, upper torque estimate, rest: held 2.37, whole 2.37, none 2.40
+      2.37 at [11.6, -13.9, 4.5] and 208 C, stress 2 to 66
+      2.43 at [11.2, 13.9, 4.6] and 208 C, stress 2 to 65
+      2.56 at [25.9, 13.0, 8.0] and 222 C, stress 30 to 66
+  Lowest on the average cycles: pin bore 1.46; ring grooves 1.26; rest 1.71
+
+Gudgeon pin, on a recalled fatigue strength of 550 and tensile strength of 1400
+  7,000 rpm, upper torque estimate: 1.82
+      1.82 at [0.0, 0.3, 8.5], stress -0 to 434
+      1.89 at [10.9, 5.0, -0.3], stress -583 to -0
+  9,000 rpm, upper torque estimate: 6.62
+      6.62 at [0.0, 0.3, -8.5], stress -0 to 119
+      6.95 at [4.1, 3.9, 7.5], stress -158 to -0
+
+Highest pressure of the pin, on the bosses and on the small-end bush
+  upper_7000 push: 140, 167
+  upper_9000 pull: 65, 82
+
+================ 5. How the steady heat stress at the lowest place of run 1 fades (tools/strength/piston/fade.py, creep tests at 230 C)
+after  0 hours at full throttle: heat stress 52 MPa, factor 1.51
+after  1 hours at full throttle: heat stress 47 MPa, factor 1.58
+after  5 hours at full throttle: heat stress 42 MPa, factor 1.64
+after 15 hours at full throttle: heat stress 38 MPa, factor 1.72
+after 50 hours at full throttle: heat stress 32 MPa, factor 1.82
