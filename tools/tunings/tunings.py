@@ -30,7 +30,7 @@ ADV = {k: bl.value(v, k) for k, v in SPEC["adventure"].items()}
 LIFE = bl.value(SPEC["life"], "life")
 CHART = bl.value(SPEC["chart"], "chart")
 LOWER = f"Adventure at {ADV['torque_cap_lower']:g} N m"
-WALLS = "model/checks/results-1798071962-5505/wall_by_speed.txt"
+WALLS = "model/checks/results-1798137135-009c/case_strength.txt"
 HEAT = {k: bl.value(duty.BUD["heat"][k], k) for k in ("case_area", "tank_area", "air_film", "oil_to_air")}
 MOTORWAY = duty.STATES[0]
 BEARINGS = {("main", 0): "input, left", ("main", 1): "input, clutch side", ("out", 0): "output, sprocket side", ("out", 1): "output, right"}
@@ -78,20 +78,21 @@ class Tuning:
 
 
 def walls(tuning):
-    """The bearing walls' lowest fatigue factor in a tuning, taken between the untuned and 42 N m runs in proportion to torque.
+    """The bearing walls' lowest fatigue factors on the 42 N m curve up to a tuning's limiter, with the case as cold as the crank or 100 K warmer.
 
-    Stress is one over the factor. The untuned set was not run at 8,000 rpm, so that speed is taken from its neighbours."""
-    text = (ROOT / WALLS).read_text()
-    read = lambda name: {int(a): (float(b), float(c)) for a, b, c in re.findall(rf"^ (\d+) rpm, {name}.*?left ([\d.]+) .*?right ([\d.]+) ", text, re.M)}  # noqa: E731
-    low, high = read("untuned") | {9000: tuple(bl.value(SPEC["wall_9000"], "wall_9000"))}, read("42 N m curve")
-    out = []
-    for rpm in range(2000, int(tuning.build.limit) + 1, 1000):
-        near = [r for r in low if abs(r - rpm) <= (0 if rpm in low else 1000)]
-        base = [np.mean([1 / low[r][i] for r in near]) for i in (0, 1)]
-        t0, t1 = tuning.build.full(rpm)["torque"], lc.capped(tuning.build, rpm, lc.CAP)[0]["torque"]
-        share = (tuning.at_most(rpm)["torque"] - t0) / (t1 - t0)
-        out.append([1 / (b + share * (1 / h - b)) for b, h in zip(base, high[rpm])])
-    return np.min(out, axis=0)
+    A tuning with a lower torque limit has not been solved. Its factors are higher, and the text says so."""
+    factors = []
+    for side in ("left", "right"):
+        _, found, rest = (ROOT / WALLS).read_text().partition(f"{side} bearing wall, mesh")
+        lines = re.findall(r"^  case (\d+) K warmer, (\w+), (\d+) rpm: ([\d.]+) at", rest.partition("bearing wall, mesh")[0], re.M)
+        solved = {(int(warmer), int(rpm)): float(factor) for warmer, curve, rpm, factor in lines if curve == f"{lc.CAP:g}Nm"}
+        speeds = range(2000, int(tuning.build.limit) + 1, 1000)
+        if not found or any((warmer, rpm) not in solved for warmer in (0, 100) for rpm in speeds):
+            raise SystemExit(f"{WALLS} lacks the {side} wall's factors on the {lc.CAP:g} N m curve for every speed up to {tuning.build.limit:,.0f} rpm")
+        factors.append(min(f for (_, rpm), f in solved.items() if rpm in speeds))
+    if tuning.cap > lc.CAP:
+        raise SystemExit(f"{tuning.name}: the bearing walls have not been solved above {lc.CAP:g} N m")
+    return ("more than " if tuning.cap < lc.CAP else "") + "{:.2f} and {:.2f}".format(*factors)
 
 
 def motorway(tuning, drive, kmh, title):
@@ -104,13 +105,14 @@ def motorway(tuning, drive, kmh, title):
     boost = 1.0 if t.build.e.cycle(rpm, 1.0, t.build.burn, t.build.centre, t.build.lean)["power"] > 1.02 * watts else t.build.raised
     r, most = t.build.hold(rpm, watts, boost), t.at_most(rpm)
     v = kmh / 3.6
-    lives = {k: h for k, (h, _) in duty.bearing_life(t.build, [r], [s]).items()}
+    lives, smooth = ({k: h for k, (h, _) in duty.bearing_life(t.build, [r], [s], shock).items()} for shock in (duty.BOX["shock"], 1.0))
     torque = t.train.loads(lc.history(t.build.e.cycle(r["rpm"], r["throttle"], t.build.burn, t.build.centre, t.build.lean, boost)), r["rpm"])
     shed = [h * (HEAT["case_area"] + HEAT["tank_area"]) * HEAT["oil_to_air"] / 1e3 for h in HEAT["air_film"]]
     return dict(title=title, r=r, share=r["rpm"] / t.build.limit, spare=(most["power"] - r["power"]) * 1e3 * t.road["efficiency"] / v / t.road["mass"], most=most["power"],
                 rod=max(np.abs(x).max() for x in torque["rod"]) / t.rod_area, piston=2 * STROKE / 1e3 * r["rpm"] / 60, left=r["oil"] - shed[1], range=(r["oil"] - shed[2], r["oil"] - shed[0]),
                 need=duty.conductance(r["coolant"]), litres=r["fuel"] * 3600 / (cy.LHV / 1e3) / duty.get("fuel", "density", src=duty.BUD) / kmh * 100,
-                set=duty.set_life(list(lives.values())), worst=min(lives.values()), which=BEARINGS[min(lives, key=lives.get)], turns=r["rpm"] * 60 / kmh)
+                set=duty.set_life(list(lives.values())), worst=min(lives.values()), which=BEARINGS[min(lives, key=lives.get)],
+                set_smooth=duty.set_life(list(smooth.values())), worst_smooth=min(smooth.values()), which_smooth=BEARINGS[min(smooth, key=smooth.get)], turns=r["rpm"] * 60 / kmh)
 
 
 def main():
@@ -153,11 +155,11 @@ def main():
     wall = {t.name: walls(t) for t in custom.values()}
     twisted = {n: max(twist.response(*twist.model()[:2], twist.LEVELS[-1], rpm, twist.T["damping"][1])[0] for rpm in range(2000, int(t.build.limit) + 1, 50)) for n, t in custom.items()}
     only = lambda t, text: text if t.engine == "Custom" else "not worked out"  # noqa: E731
-    out += ["## Highest loads in each tuning", "", "Full throttle from 2,000 rpm to the limiter, unless the row says otherwise.", ""]
+    out += ["## Highest loads in each tuning", "", f"Full throttle from 2,000 rpm to the limiter, unless the row says otherwise. The bearing walls' factors are the lowest of the present case halves on the {lc.CAP:g} N m curve, from `{WALLS}`.", ""]
     out += duty.table(["", *label], [["Highest power, hp", *(f"{p:.0f}" for _, p, _ in loads)], ["Rod bearing, strongest cycles, MPa", *(f"{w['rod_strong_mpa']:.0f}" for w, *_ in loads)],
                                      ["Rod shell rating with 10 to 15% in hand, MPa", *(" to ".join(f"{w['rod_strong_mpa'] * k:.0f}" for k in bl.value(lc.SPEC["shell_margin"], "shell_margin")) for w, *_ in loads)],
                                      ["Main bearing, highest, kN", *(only(t, f"{m:.1f}") for t, (*_, m) in zip(tunings, loads))],
-                                     ["Bearing wall fatigue factor, left and right", *(only(t, "{:.2f} and {:.2f}".format(*wall[t.name])) for t in tunings)],
+                                     ["Bearing wall fatigue factor, left and right", *(only(t, wall[t.name]) for t in tunings)],
                                      ["Inertia load at the limiter, against sport", *(f"{(t.build.limit / s.build.limit) ** 2:.0%}" for t in tunings for s in tunings if s.engine == t.engine and s.name == "Sport")],
                                      ["Rotor to crank torque, 2% damping, raised inlet, N m", *(only(t, f"{twisted[t.name]:.0f}") for t in tunings)],
                                      ["Chain pull, hardest in first gear, kN", *(f"{p / 1e3:.1f}" for p, *_ in pulls)], ["Crank torque for it, N m", *(f"{q:.0f}" for _, q, _ in pulls)],
@@ -186,11 +188,11 @@ def main():
                         f"{m['left']:.1f} ({m['range'][0]:.1f} to {m['range'][1]:.1f})", f"{m['litres']:.1f}"] for e, m in runs])
     shock = duty.BOX["shock"]
     out += [f"An oil cooler would have to pass {', '.join(f'{x:.0f}' for x in cooler)} W/K at {kmh:.0f} km/h on {'/'.join(map(str, a.build.sprockets))}, for the low, middle and high share left over in the custom engine, with the oil {HEAT['oil_to_air']:g} K hotter than the air.", "",
-            f"Life if the motorcycle did nothing else. The gearbox figures are ISO 281 rating lives. `tools/duty` raises every load by {shock:g} for shock, which is harsh for steady running, so the life without it is given beside it.", ""]
+            f"Life if the motorcycle did nothing else. The gearbox figures are ISO 281 rating lives. `tools/duty` raises every load by {shock:g} for shock, which is harsh for steady running, so the life without it is given beside it. Life falls as the third power of the load in a ball bearing and as the 10/3 power in a roller bearing.", ""]
     # Aprilia's road intervals as crank turns, at the fewest turns a km the original can make: fifth gear on the standard sprockets
     standard = duty.crank_speed(MOTORWAY, {"sprockets": duty.FINAL_DRIVES["standard"]}) * 60 / kmh
     out += duty.table(["Engine", "Final drive and speed", "Crank turns for each km", "Gearbox bearings as a set, h, with and without shock", "Shortest of the four, h, the same way", f"km for the crank turns of Aprilia's {CHART['oil']:,} km oil interval", f"km for the crank turns of its {CHART['pistons']:,} km piston interval"],
-                      [[e, m["title"], f"{m['turns']:,.0f}", f"{m['set']:,.0f} and {m['set'] * shock ** 3:,.0f}", f"{m['worst']:,.0f} and {m['worst'] * shock ** 3:,.0f} ({m['which']})", f"{CHART['oil'] * standard / m['turns']:,.0f}", f"{CHART['pistons'] * standard / m['turns']:,.0f}"] for e, m in runs])
+                      [[e, m["title"], f"{m['turns']:,.0f}", f"{m['set']:,.0f} and {m['set_smooth']:,.0f}", f"{m['worst']:,.0f} and {m['worst_smooth']:,.0f} ({' and '.join(dict.fromkeys((m['which'], m['which_smooth'])))})", f"{CHART['oil'] * standard / m['turns']:,.0f}", f"{CHART['pistons'] * standard / m['turns']:,.0f}"] for e, m in runs])
     out += [f"Aprilia's intervals are taken as the crank turns of the same distance in fifth gear on the standard sprockets, {standard:,.0f} a km. Lower gears make more turns, so this is the least the chart can stand for.", ""]
     out += duty.table(["Whole adventure ride", "Crank turns for each km", f"km for the crank turns of the {CHART['oil']:,} km oil interval", f"km for the crank turns of the {CHART['pistons']:,} km piston interval"],
                       [[t.engine, f"{r['rpm'] * 60 / r['speed']:,.0f}", *(f"{CHART[k] * standard / (r['rpm'] * 60 / r['speed']):,.0f}" for k in ("oil", "pistons"))] for t, r in zip(tunings, rides) if t.name == "Adventure"])
