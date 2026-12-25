@@ -4,7 +4,7 @@ part "Cylindrical roller bearing" {
   color "#c8ccd1"
   bought
   designation "Cylindrical roller bearing NUP 205 ECP, 25 x 52 x 15"
-  // why: a ball bearing of this size has a static rating of 7.8 kN and the hardest pull in first gear puts about 11.3 kN on it (calculated). This type carries 27 kN static (documented) in the same space, and its ribs locate the shaft in both directions
+  // why: a ball bearing of this size has a static rating of 7.8 kN and the hardest pull in first gear puts about 8.7 kN on the bearing beside the sprocket and 6.5 kN on the one at the clutch end of the input shaft, before any shock (calculated, tools/duty). This type carries 27 kN static (documented) in the same space, and its ribs locate the shaft in both directions
   // rough: drawn as one solid ring
   param bore: length = 25 in 10..40 "Bore"
   param outer: length = 52 in 20..80 "Outside diameter"

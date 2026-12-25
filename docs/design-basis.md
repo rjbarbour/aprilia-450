@@ -290,10 +290,10 @@ Both engines carry over the gearbox. The four bearings differ in kind and in the
 
 | Bearing | Size | Modified engine, with D-30: kind, rating, basic life over the reference ride | Custom engine, as drawn |
 |---|---|---|---|
-| Input shaft, left | 17 x 40 x 12 | ball, 9.95 kN, about 1,770 h | ball, 9.95 kN, about 9,190 h |
-| Input shaft, clutch side | 25 x 52 x 15 | roller, 32.5 kN, about 38,800 h; as Aprilia fitted it: ball, 14.8 kN, about 1,770 h | ball, 14.8 kN, about 930 h |
-| Output shaft, sprocket side | 25 x 52 x 15 | roller, 32.5 kN, about 6,490 h | roller, 32.5 kN, about 13,060 h |
-| Output shaft, right | 17 x 47 x 14 | ball, 14.3 kN, about 14,630 h | ball, 14.3 kN, about 5,420 h |
+| Input shaft, left | 17 x 40 x 12 | ball, 9.95 kN, about 1,770 h | ball, 9.95 kN, about 2,030 h |
+| Input shaft, clutch side | 25 x 52 x 15 | roller, 32.5 kN, about 38,800 h; as Aprilia fitted it: ball, 14.8 kN, about 1,770 h | roller, 32.5 kN, about 34,950 h |
+| Output shaft, sprocket side | 25 x 52 x 15 | roller, 32.5 kN, about 6,490 h | roller, 32.5 kN, about 8,400 h |
+| Output shaft, right | 17 x 47 x 14 | ball, 14.3 kN, about 14,630 h | ball, 14.3 kN, about 11,200 h |
 
 The lives are calculated by ISO 281 with a shock factor of 1.5 (assumed), in [`tools/duty`](../tools/duty/results.md) and, for the bearings as Aprilia fitted them, [`tools/modified`](../tools/modified/loads.md). Sizes are documented (reference data, section 11). Ratings are documented for standard SKF bearings of those sizes; that Aprilia's match is inferred. The modified engine's positions are those drawn in [`model/original`](../model/original/README.md), which are partly assumed, and the custom engine's are those drawn in its own model. The distance between the shafts was measured on the engine scan, from the centre of the clutch cover to the output shaft (#17; section 10 says where the figure is held). That the clutch cover is centred on the input shaft is assumed. The custom model draws the shafts within about 1 mm of the scan's positions (#17). The sprocket's position comes from the same scan (reference data, section 6). Moving the bearings by 6 to 7.5 mm changed the lives at the custom engine's positions by a fifth to a half (calculated), so measured positions matter.
 
@@ -306,7 +306,7 @@ The lives are calculated by ISO 281 with a shock factor of 1.5 (assumed), in [`t
 | Modified engine, as Aprilia fitted them | 960 h | 840 h | 730 h |
 | Modified engine, with D-30's roller bearing at the clutch end | 1,640 h | 1,370 h | 1,160 h |
 
-The custom engine's set reaches about 810 hours at 42 N m and 650 on its upper torque estimate ([`tools/loadcases`](../tools/loadcases/results.md)). Its ball bearing at the clutch end is the weakest. A roller bearing there would bring that set to about 2,300 hours (calculated, [`gearbox.md`](../tools/modified/gearbox.md)). **Proposal:** consider the same change on the custom engine.
+The custom engine's set reaches about 1,690 hours at 42 N m and 1,220 on its upper torque estimate (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). It has the same two roller bearings since decision D-61. That decision also put its gears in the original's order. With a ball bearing at the clutch end the set would reach about 720 hours on the upper estimate (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 
 **Ways to lengthen the modified engine's life.** Each was worked out in [`gearbox.md`](../tools/modified/gearbox.md):
 
@@ -321,7 +321,7 @@ The custom engine's set reaches about 810 hours at 42 N m and 650 on its upper t
 
 **What this depends on.** Full throttle for 6% of the time instead of 3% brings the set to about 430 hours as fitted and 620 with D-30. A shock factor of 2 instead of 1.5 brings it to 310 and 480. Both inputs are assumed. A log of real rides would settle the first. The lives also assume clean oil. In a wet clutch gearbox that shares its oil with clutch debris they will be shorter (recalled). **Basis:** renew all four bearings at any rebuild, and change the gearbox oil on the engine oil's schedule, as Aprilia's charts do (documented, reference data section 8).
 
-**The hardest pull in first gear.** With the tyre about to slip on the 15/44 final drive, the chain pulls about 6.0 kN. Only 35 N m at the crank is needed for that, so either engine can do it. The load on the output bearing beside the sprocket is then about 11.3 kN, or 17.0 kN with the shock factor (calculated, [`tools/duty`](../tools/duty/results.md)). On the standard 15/48 the chain pull is 5.5 kN, because the larger rear sprocket needs less pull for the same force at the tyre. These loads are the custom engine's, which has first gear at the sprocket end. A standard ball bearing of this size has a static rating of 7.8 kN (documented, SKF 6205), so it would be overloaded. The clutch-side input bearing, a ball bearing, carries 2.7 kN (calculated, [`tools/duty`](../tools/duty/results.md)).
+**The hardest pull in first gear.** With the tyre about to slip on the 15/44 final drive, the chain pulls about 6.0 kN. Only 35 N m at the crank is needed for that, so either engine can do it. The load on the output bearing beside the sprocket is then about 8.7 kN, or 13.1 kN with the shock factor (calculated, [`tools/duty`](../tools/duty/results.md)). On the standard 15/48 the chain pull is 5.5 kN, because the larger rear sprocket needs less pull for the same force at the tyre. These loads are the custom engine's, which has first gear at the clutch end, as the original has (decision D-61). A standard ball bearing of this size has a static rating of 7.8 kN (documented, SKF 6205), so it would be overloaded. The clutch-side input bearing carries 6.5 kN, or 9.8 kN with the shock factor, so a ball bearing would be overloaded there too. Both places have a roller bearing with a static rating of 27 kN (calculated, [`tools/duty`](../tools/duty/results.md)).
 
 The pull assumes that the rear wheel carries all the weight.
 
@@ -569,7 +569,7 @@ The owner said on 2026-12-24 that the motorcycles will not cover high mileages, 
 | Pistons kept for the whole life | Modified | Aprilia renews them at 9,000 km (documented, reference data section 8), against a proposed life of about 60,000 km | Plan to renew them, or accept a shorter life |
 | 1,000 hours without a rebuild | Modified | The best reported life on major original parts is about 600 hours (reported, section 2), and new crankcases, cranks and heads are no longer listed (section 12) | Open and inspect the engine at 500 hours |
 | 2618 alloy for the piston | Custom, as drawn | It wears faster than 4032 (section 13) | 4032, if the pin bosses pass |
-| Output bearing beside the sprocket | Custom | The hardest pull with luggage loads it to 13.6 kN, against 11.3 kN in the sport tuning and a static rating of 7.8 kN (section 6) | The custom engine's roller bearing has a static rating of 27 kN, 2.0 times this load and 1.3 times it with the shock factor (calculated, #116). The modified engine has the same size of bearing, so measure its position before using this tuning (section 6) |
+| Output bearing beside the sprocket | Custom | The hardest pull with luggage loads it to 10.5 kN, against 8.7 kN in the sport tuning and a static rating of 7.8 kN (section 6) | The custom engine's roller bearing has a static rating of 27 kN, 2.6 times this load and 1.7 times it with the shock factor (calculated, #116). The modified engine has the same size of bearing, so measure its position before using this tuning (section 6) |
 
 The adventure use does not rule out the crank, rods, bore, stroke, V angle or gearbox ratios of either engine. The mounts still have to be checked with its harder pull in first gear (last table below). That is a result of the sums made so far, not proof that they will last.
 
@@ -610,8 +610,8 @@ These other choices in the custom engine become more doubtful with a longer life
 | Highest main bearing load, custom | 19.0 kN | 16.7 kN |
 | Bearing wall fatigue factor, custom; target 1.5 | 1.70 left, 1.72 right (D-47) | not calculated for the walls of D-47; higher than at 42 N m |
 | Chain pull, hardest in first gear | 7.2 kN | 6.2 kN |
-| Load on the output bearing in that pull | 9.5 kN modified, 13.6 kN custom | 8.1 kN modified, 11.6 kN custom |
-| Gearbox bearings as a set | about 1,930 hours modified with D-30, 690 custom | 2,490 hours modified with D-30, 780 custom |
+| Load on the output bearing in that pull | 9.5 kN modified, 10.5 kN custom | 8.1 kN modified, 9.0 kN custom |
+| Gearbox bearings as a set | about 1,930 hours modified with D-30, 2,000 custom | 2,490 hours modified with D-30, 2,620 custom |
 | Acceleration in reserve at 70 mph on 15/42 | 1.6 m/s² | 1.1 m/s² |
 
 The lower limit would therefore reduce the loads on the crank bearings and their walls by about 12%, and the hardest chain pull by 14%. It makes almost no difference to heat, fuel or engine speed. No difference in piston or ring life can be given, because no wear life has been calculated for them. At 42 N m the adventure tuning loads the crank bearings and their walls as hard as the sport tuning does, for twice as long.
@@ -644,7 +644,7 @@ All three are proposals that the owner has not confirmed. No ride has been logge
 | Pistons, modified engine | Inspect or renew at about 8,400 km | Aprilia's 9,000 km, scaled by crank turns |
 | Pistons, custom engine | No estimate | No wear figure exists for the piston as drawn |
 | Gearbox bearings, modified engine | None planned for fatigue with D-30. Renew at a rebuild | The set is calculated to last about 1,930 hours with D-30 and 860 as Aprilia fitted it ([`gearbox.md`](../tools/modified/gearbox.md)) |
-| Gearbox bearings, custom engine | Fit a roller bearing at the clutch end of the input shaft | The set is calculated to last about 690 hours as drawn and 2,700 with that bearing (same source). Renewal at half time would do little, because these failures come mostly at random |
+| Gearbox bearings, custom engine | None planned for fatigue. Renew at a rebuild | The set is calculated to last about 2,000 hours with the roller bearing of D-61 at the clutch end, and 810 with a ball bearing there (same source). Renewal at half time would do little, because these failures come mostly at random |
 
 **Neither engine is shown to reach the owner's oil interval target of about 6,500 km in this tuning.** Scaling Aprilia's road interval gives it with 2.9 litres of oil. If the interval is halved for off-road use, it would take 5.8 litres, which is not practical on this motorcycle (inferred). Oil analysis is therefore the only route shown here to 6,500 km.
 
@@ -674,7 +674,7 @@ The modified engine is within 0.2 kW and 6 MPa of these figures. With D-30, its 
 3. **Oil.** A cooler has to pass about 35 W/K (26 to 44), with the oil at 110 °C in 30 °C air (both assumed, `tools/budgets`). **Proposal:** size it for 45 W/K at 70 mph, with a thermostat so that the oil still warms up on the lanes.
 4. **Crank bearings.** The load on the rod bearing is about 40% of its highest average-cycle load at full throttle. Hours of hot, thin oil are the greater concern. With oil arriving at 120 °C the least film is 1.4 µm in the custom engine and 1.1 µm in the modified one, against the 1.5 µm wanted (calculated, section 6). These figures do not give a wear life.
 5. **Pistons.** The mean piston speed is well below the 14.9 and 16.5 m/s that the engines reach at the sport limiters (section 3). No wear life has been calculated for the pistons or rings. Aprilia's 9,000 km on the standard sprockets has the same number of crank turns as 10,300 km at this speed on 15/42.
-6. **Gearbox bearings.** In the custom engine the input shaft's clutch-side bearing is the shortest-lived of the four. In the modified engine with D-30 it is the output shaft's right bearing. The shock factor is harsh for steady running (inferred), so the true life should lie nearer the longer figure. A taller final drive shortens these lives, because the gearbox has to carry more torque at the same speed.
+6. **Gearbox bearings.** In the custom engine the input shaft's left bearing is the shortest-lived of the four in the sport tuning, and the output shaft's right bearing in the adventure tuning. In the modified engine with D-30 it is the output shaft's right bearing. The shock factor is harsh for steady running (inferred), so the true life should lie nearer the longer figure. A taller final drive shortens these lives, because the gearbox has to carry more torque at the same speed.
 7. **130 km/h** is too close to the limiter to be used as a steady speed, because the engine runs at 96% of it. In the calculation, the modified engine needs help from inlet tuning to hold it.
 
 ### Parts sized for the harder tuning
@@ -688,7 +688,7 @@ If one engine has to accept either tuning, each part needs the higher of the two
 | Rod shells | Equal at 42 N m | 68 to 72 MPa custom, 73 to 77 modified (section 6) |
 | Alternator rotor joint | Sport | 186 N m at 2% damping, against 175 below 8,000 rpm |
 | Pistons, rings, cam lobes, valve seats and shells, for wear | Adventure | 1,000 hours and about 260 million crank turns, against about 112 million |
-| Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain, against 6.0. At the bearing, 9.5 kN modified and 13.6 kN custom, against 7.9 and 11.3. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with a chain pull that repeats from 0 to 8.3 kN ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765)), which is more than 7.2 kN. The lowest factors were 4.8 at the lower rear mount and 2.3 at the pivot, against 1.5 (calculated) |
+| Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain, against 6.0. At the bearing, 9.5 kN modified and 10.5 kN custom, against 7.9 and 8.7. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with a chain pull that repeats from 0 to 8.3 kN ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765)), which is more than 7.2 kN. The lowest factors were 4.8 at the lower rear mount and 2.3 at the pivot, against 1.5 (calculated) |
 | Gearbox bearings, for life | Adventure | 1,000 hours |
 | Clutch | Sport, because the adventure tuning limits the torque | 180 N m (section 10) |
 | Radiators | Sport for short full-power bursts, adventure for steady running | 195 W/K at 70 mph |

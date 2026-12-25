@@ -75,13 +75,13 @@ Most of these failures come at random and not from age, because the Weibull slop
 
 ## Adventure tuning, and the custom engine
 
-The adventure rows use the ride of `tools/tunings`, whose working life is 1,000 h (proposal). The custom engine is drawn with a roller bearing beside the sprocket and a ball bearing at the clutch end, so its first column is the engine as drawn.
+The adventure rows use the ride of `tools/tunings`, whose working life is 1,000 h (proposal). The custom engine is drawn with both roller bearings since decision D-61, so its second column is the engine as drawn.
 
 | Engine and tuning | Roller beside the sprocket only, h | Roller at the clutch end as well, h |
 |---|---|---|
-| Custom, sport, at 47 N m | 649 | 2,297 |
+| Custom, sport, at 47 N m | 723 | 1,221 |
 | Modified original, adventure, at 42 N m | 864 | 1,925 |
-| Custom, adventure, at 42 N m | 693 | 2,702 |
+| Custom, adventure, at 42 N m | 809 | 2,004 |
 
 ## What the result depends on
 
@@ -96,7 +96,7 @@ One input changed at a time, at 48 N m.
 | Shock factor 2 | 308 | **no** | 482 | **no** |
 | Roller bearings rated at 28.6 kN | 710 | yes | 1,082 | yes |
 | Bearing beside the sprocket at 69.4 mm, not 68.6 | 734 | yes | 1,157 | yes |
-| Gears and bearings where the custom engine draws them | 634 | yes | 2,243 | yes |
+| Gears and bearings where the custom engine draws them | 706 | yes | 1,184 | yes |
 
 ## Tilt of the shafts in the bearings
 

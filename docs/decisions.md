@@ -266,7 +266,7 @@ Reversal: a foundry that cannot cast a 3.5 mm gap; or a measured or solved stres
 
 Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #116. Nothing has been built.
 
-- **Bearing beside the sprocket.** A cylindrical roller bearing, SKF NUP 205 ECP, takes the place of the ball bearing of the same size (25 x 52 x 15). Its static rating is 27 kN (documented, [RS 2101450](https://uk.rs-online.com/web/p/roller-bearings/2101450)) against 11.3 kN in the hardest first-gear pull (calculated, `tools/duty`). The ball bearing's is 7.8 kN. The type with ribs on both sides (NUP) was chosen because this bearing also holds the shaft endways.
+- **Bearing beside the sprocket.** A cylindrical roller bearing, SKF NUP 205 ECP, takes the place of the ball bearing of the same size (25 x 52 x 15). Its static rating is 27 kN (documented, [RS 2101450](https://uk.rs-online.com/web/p/roller-bearings/2101450)) against 11.3 kN in the hardest first-gear pull (calculated, `tools/duty`; 8.7 kN since decision D-61 changed the order of the gears). The ball bearing's is 7.8 kN. The type with ribs on both sides (NUP) was chosen because this bearing also holds the shaft endways.
 - **Right output bearing.** It returns to the original's size, 17 x 47 x 14 (documented). The shaft's shoulder stands 0.5 mm from it (assumed), so that the shaft can grow with heat.
 - **Collar, seal and sprocket.** The sprocket seats against a collar 32 mm across whose outer face stands 98.9 mm from the centre plane (measured on the engine scan). The oil seal is the original's 32 x 40 x 5 (documented) and runs on the collar. That the collar is a separate sleeve is assumed.
 
@@ -678,6 +678,32 @@ Drafting choices made by Claude, not by the owner, for issues #76 and #73. They 
 - **Valve-to-piston clearance.** At least 1.5 mm at each inlet valve and 2.0 mm at each exhaust valve, cold and along the stem. A piston that leaves less than 1.3 or 1.8 mm is refused (chosen from two camshaft makers' figures). The [method](valve-clearance-method.md) subtracts the measured lift from the measured free travel. The custom engine keeps its own targets of 2.0 and 2.5 mm. Reversal: a figure from Aprilia or the piston maker, or an original engine that leaves less with no sign of contact.
 
 No mount, output shaft or port face moves.
+
+## D-61 The original gear selector on a new plate, and seals at the case joint, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #261. Nothing has been built or tested. Sizes are chosen in drafting (assumed) unless marked. The parts, the checks and the limits are described in [`model/README.md`](../model/README.md#gear-selector-and-seals-issue-261).
+
+- **Selector.** The original RXV 450 selector is carried over whole: drum, ratchet, pawls, detent, shaft, forks and gear sensor. Its part numbers and the sizes of its bearings, screws and fork shafts are documented in Aprilia's parts catalogue. Its shapes are drawn to fit, from the catalogue's drawing and photographs, because no part was measured.
+- **Plate.** One new part carries the drum's bearing, the pawls' lock plate and the detent. It is machined from 6082-T6 and fits inside the right case half with four M6 screws and two ring dowels. In the original, the case half itself does this work.
+- **Order of the gears.** From the clutch side, both shafts now carry first, fifth, third, fourth and second gear, as the original's do (documented). The first drafts had them in number order, which the original's forks do not fit.
+- **Input shaft bearing.** With first gear at the clutch end, the hardest pull in first gear puts 6.5 kN on the clutch-side bearing of the input shaft, or 9.8 kN with the shock factor of 1.5 (calculated, [`tools/duty`](../tools/duty/results.md)). The ball bearing drawn there has a static rating of 7.8 kN (documented, SKF 6205). A roller bearing of the same size, SKF NUP 205 ECP, with 27 kN, replaces it. This is the change that D-30 makes in the modified engine. The four gearbox bearings then last about 1,500 hours as a set, against 751 with the earlier gear order and the ball bearing (calculated).
+- **Forks.** The forks have to be swung round their gears into the drum after the gear shafts are in. One wall of the gearbox moves about 8 mm forward in both case halves to give the front fork that room.
+- **Oil gallery at the case joint.** One O-ring lies in a groove round the two gallery openings together. The metal between the openings is 3.5 mm wide and has no seal of its own. Oil can therefore pass from the unfiltered gallery to the filtered one if the joint gapes there, but it cannot reach the outside or the gearbox past the ring as drawn. The leak is w h³ Δp / (12 µ L). With w = 6 mm, L = 3.5 mm, Δp = 100 kPa and µ = 0.01 Pa s (assumed), it is 0.09 ml a minute at a gap of 0.01 mm and 11 ml a minute at 0.05 mm (calculated). The pump delivers about 7 litres a minute, so the larger figure is about 0.2% of the flow.
+- **Drain at the case joint.** It has its own O-ring, 10 x 1.5 mm.
+- **Other seals drawn.** O-rings at the output shaft's collar, the gear sensor, the oil filter's cap, the oil pump's housing and the water pump's spigot and front.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Sealant alone at the galleries | The joint carries pump pressure, and sealant squeezed into a gallery can break off into the oil |
+| One O-ring round each gallery opening | The openings are too close together: two grooves would leave no metal between them |
+| Bearings and seats for the selector in the case half, as the original has | The drum's ratchet could then be reached only from the clutch side, through an opening that joins the gearbox's oil to the clutch's |
+| A new selector design | The original's parts have run with this gear set, and a new design would have to be developed on a test bench |
+
+**Interface.** No frame mount, output shaft or port face moves. The selector shaft leaves the case where the original's does, within the 5 mm to which its place was scaled.
+
+**Not settled.** The places of the drum and of the fork shafts were scaled from photographs to about 5 mm and then moved by up to 5 mm to fit. An original gear set and selector have to be measured before the case is made.
+
+Reversal: an original gear set or selector whose measurements do not fit the room drawn. The version to go back to is `1798158310-d662`.
 
 ## D-62 A spacer and two shoulders that hold the custom engine's input shaft and clutch hub endways (2026-12-25)
 

@@ -239,6 +239,28 @@ Draft choices by Claude, recorded as decision D-65. Nothing here has been built 
 
 **Not settled.** Vibration of the chain, shocks when it changes direction, and wear of the nylon are not calculated. The valve gear is taken as rigid. The blade's contact with the tensioner is worked out for a tip that is round and clean.
 
+## Gear selector and seals (issue #261)
+
+Draft choices by Claude, recorded as decision [D-61](../docs/decisions.md). Nothing here has been built or tested. Every selector part names its Aprilia part number in its own file (documented). Shapes are drawn to fit, from the parts catalogue's drawing and photographs.
+
+1. **Gears.** `param gear` in `gearbox.asm.txt` sets the gear, from 0 (neutral) to 5. The drum, the three forks, the sliding gears and the speed of every gear follow it. The gears are separate parts: `output_gear` for the five that turn freely, `sliding_gear` for the three that the forks move, and `main_gear_2`. First gear is one piece with the input shaft. Each sliding gear moves 3.5 mm, and its dogs enter the windows of the gear beside it.
+2. **Drum and detent.** The drum turns in two ball bearings, 25 x 42 x 9 and 25 x 37 x 7 mm, with a screw's head holding each one. It turns 60 degrees for each gear. A sprung lever with a roller rests in the ratchet's hollows and is meant to hold the drum in each gear.
+3. **Shift.** The selector shaft's arm turns the pawl carrier. One of its two pawls turns the ratchet, and the other is lifted by the edge of the lock plate. A spring returns the shaft.
+4. **Selector plate.** This is the only new part of the selector. It stands in the right case half, on the gearbox side, so the gearbox's oil stays apart from the clutch's.
+5. **Gear sensor.** It fits in the left case half at the end of the drum, with an O-ring.
+6. **Case joint.** One O-ring lies round the two gallery openings together, and another round the drain. The oil that can pass between the two galleries is worked out in decision D-61.
+7. **Other seals drawn.** O-rings at the output shaft's collar, the filter's cap, the oil pump's housing, and the water pump's spigot and front.
+
+**Seals not drawn, with the reason.**
+
+- The case joint, side covers and valve covers use liquid sealant.
+- The end seals of the filter element and the ring pressed into the head gasket are part of those bought parts.
+- The exhaust seal rings belong to the exhaust pipe, which is not drawn.
+
+**Checks.** The gearbox was built in neutral and in each of the five gears, and no part overlaps another. It was also built with the drum between gears and with the arm at the ends of its travel. The only overlaps there were parts that springs let move: the detent's roller, the pawls and the return spring. The forks were turned round their gears by 5 to 15 degrees, the way they go in, and cleared the drum and the case. `checks/gearbox_flood.py` finds no way out of the gearbox except its breather. Results are in [`checks/results-261/`](checks/results-261/).
+
+**Not settled.** The places of the drum and fork shafts were scaled from photographs to about 5 mm and moved by up to 5 mm to fit. The original's row of gears looks 80 to 85 mm long (scaled), against 76 mm here. The shape of the lock plate's lifting edge, the springs' forces, the plate's strength and the stress in the right case half's step round the selector are not worked out.
+
 ## Two oils, room for an oil cooler, and clearance to the frame (issue #138)
 
 Draft choices by Claude. Nothing here has been built or tested. Unless marked otherwise, sizes are chosen in drafting (assumed) and set in the part files, and gaps to the rest of the bike are measured in the mock-up ([`bike_gaps.txt`](checks/results-1798075416-7866/bike_gaps.txt)).
@@ -284,7 +306,7 @@ Draft choices by Claude, recorded as decision D-33. Nothing here has been built 
 4. **Oil seal.** It is 32 x 40 x 5 and level with the case's outer face, 81 mm from the centre plane.
 5. **Sprocket.** It seats against the collar, with its middle at 102.4 mm.
 
-**Not drawn or not measured.** The sprocket's circlip, the O-ring inside the collar, and the original shaft's shoulder. The shoulder drawn inboard of the left bearing, 31 mm across, is assumed. The fit of a roller bearing on the original shaft's journal has not been checked.
+**Not drawn or not measured.** The sprocket's circlip and the original shaft's shoulder. The shoulder drawn inboard of the left bearing, 31 mm across, is assumed. The fit of a roller bearing on the original shaft's journal has not been checked.
 
 ## Joints that were not made (issue #173)
 
@@ -601,12 +623,12 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 1. Cases: the bearing walls reach the 1.5 fatigue target only with the radii of decision D-47 and an assumed fatigue strength, and no foundry has been asked for either. The walls round the main bearings, the lower rear mount, the swingarm pivot wall and the upper mount lugs have been stress-tested, without landing loads or loads from the swingarm. The other pockets have not. The load that reaches the upper lugs is calculated for an assumed range of frame stiffness, and the right lug is not shown to carry it (decision D-42). Pockets that open into the chests will hold oil, and no drains are drawn. Casting draft and core support are not considered (issue #14).
 2. Rod: fails the pull criterion at 10,500 rpm, so the rev ceiling stays at 9,000 rpm. Titanium wears against steel: a hard coating on the side faces and a small-end bush or coated pin are needed and not drawn. The big-end bore closes in by about 50 µm across the joint at 9,000 rpm (calculated; 35 µm in steel), and its effect on the oil film is not checked. The crank's wide grooves take away some of the face the rod runs against. The bolt head is drawn 5 mm high; a standard twelve-point head is about 8 mm (recalled) and would need the case groove about 3 mm deeper. Bolts, threads and preload are not tested; socket access to the bolt heads is not checked.
 3. Oil filter: the element is small (30 x 12 x 24 mm) and works hard for its size (calculated, `tools/budgets/results.md`). Its bypass valve is a stand-in for a bought one.
-4. Both oil galleries cross the case joint, sealed only by the joint sealant.
+4. Both oil galleries cross the case joint inside one O-ring, so a gap in the joint would let unfiltered oil into the filtered gallery. Up to a gap of 0.05 mm the leak is calculated to be small (decision D-61). It has not been tested.
 5. Crank: the stress at the edges of the oil drillings is not checked on a fine mesh. Each journal-to-pin drilling passes 2.34 mm from the groove round the crankpin (calculated), and the rim outside that groove is 0.5 mm wide and needs chamfering.
 6. Breathers: no oil separator. The gearbox union stands 4.75 mm behind the case's rear face; the frame scan comes no nearer than about 59 mm to the seat's centre (calculated from the scan match in reference data section 6). The swingarm, shock and hoses are not in that scan. The crankcase union's room is unchecked. The crankcase valve's petal has no worked-out natural frequency or life. Oil that collects in the side chests has no drawn way back to the crank chamber, because a plain drain hole there would let gas past the one-way valve.
 7. The clamp of the case joint screws (D-55) and of the cylinder studs (D-53) is calculated and not tested. Most other screw torques are not set, joint sealing between the screws is not calculated, and spot faces are not drawn. The head gasket has to be thicker at two places round the bore, and no maker has been asked.
 8. Two joint screws stand 23.5 mm and 25.6 mm from the swingarm pivot centre (calculated from the screw table), and the sprocket guard's rear wall about 13 mm (reported by the safety review; not re-measured). The swingarm is not drawn, so that room is unchecked.
-9. Most seals and the selector internals are not drawn.
+9. Gear selector: the places of its drum and fork shafts are scaled from photographs, not measured, and its springs, lock plate and new plate are not worked out (decision D-61). The seals that are not drawn are listed [above](#gear-selector-and-seals-issue-261).
 10. Piston: the gap targets (2.0 mm inlet, 2.5 mm exhaust) and the 3 mm of metal over the top ring groove are rules of thumb (assumed). Crown heat and ring land strength are not worked out.
 11. Head: 2.5 mm of metal between the ports and the exhaust valve springs' pockets or the chamber at the thinnest; steps of up to about 0.4 mm where the branches meet the forks, and the build tool reported that the septum rounding "may not be built the way that was meant"; a wall of 0.1 mm is read beside the exhaust branches near [15, 27, 5]; the inside of the exhaust bend has a radius of about 2 to 3 mm (calculated).
 12. Exhaust roller: its ring has to be made to order, and no maker has been asked (issue #233). Its rating of 2,970 N is calculated, for 0.01 mm of radial clearance. Oil reaches it only as spray, the staked ends of its pin are not drawn, and its wear when it slips is not calculated. The model gears the valve to the rocker at a fixed ratio.
@@ -618,4 +640,4 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 18. Cylinder head: the metal between the exhaust valves should yield each time the engine is warmed fully (calculated). How long it lasts depends on how few pores the casting has there, and no foundry has been asked (decision D-48).
 19. Crank position sensor: Bosch gives its data for a wheel of 60 teeth less two, about 160 mm across. How well the sensor reads eleven teeth beside the rotor's magnets has to be tested. The stator's wires are held only by adhesive, and their grommet by its own squeeze (decision D-52).
 
-Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, item 10 to #57, item 11 to #14, items 12 and 13 to #11, items 14 and 15 to #12, item 16 to #33, item 17 to #248, item 18 to #249, item 19 to #241.
+Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #261, item 10 to #57, item 11 to #14, items 12 and 13 to #11, items 14 and 15 to #12, item 16 to #33, item 17 to #248, item 18 to #249, item 19 to #241.
