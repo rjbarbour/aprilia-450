@@ -1,4 +1,4 @@
-The blades as they stand when the cam chains have worn 1% longer, on a copy of model version VERSION.
+The blades as they stand when the cam chains have worn 1% longer, on a copy of model version 1798161279-c80a.
 The chain itself is drawn new, so the blade's face lies inside it here. Read the other gaps.
 From the 3D Builds command's --gap. Curved faces may be off by 0.2 mm.
 
