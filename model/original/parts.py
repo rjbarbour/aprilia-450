@@ -457,14 +457,14 @@ part('push_rod', 'Clutch lifter', '#8f959c', STEEL, '''
 part('mainshaft', 'Gearbox primary shaft with gears', '#858b93', STEEL, '''
   // Order from the generator side: 2nd, 4th, 3rd, 5th (documented, manual p. 137), then 1st cut on the shaft. rough: gear planes, widths and modules are assumed or calculated; dogs, bushes and circlips are not drawn
   sketch core_plan on yz(-42.8) { c = circle(d: 21) }
-  core = extrude(core_plan, 84.4)
+  core = extrude(core_plan, $main_brg_left_x - main_brg_left_w/2 - 0.3 + 42.8$)
   sketch right on yz(-112) { c = circle(d: $main_brg_right_bore$) }
   right_end = extrude(right, 69.3)
   // Clutch nut thread
   sketch nut_plan on yz(-119) { c = circle(d: $clutch_nut_d$) }
   nut_end = extrude(nut_plan, 7.1)
-  sketch left on yz(41.6) { c = circle(d: $main_brg_left_bore$) }
-  left_end = extrude(left, 12.3)
+  sketch left on yz($main_brg_left_x - main_brg_left_w/2 - 0.3$) { c = circle(d: $main_brg_left_bore$) }
+  left_end = extrude(left, $main_brg_left_w + 0.2$)
   $main_gears$
   frame clutch_nut_seat = place(origin: [-117.04, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   $spring_frames$
@@ -561,6 +561,26 @@ part('oil_seal', 'Oil seal', '#26282b', 'material "NBR" (density: 0.0014 g/mm3)'
   ''' + BASE, 'bought', '''param inner: length = 32 in 8..40 "Inside"
   param outer: length = 40 in 14..52 "Outside"
   param width: length = 5 in 3..8 "Width"''')
+
+part('bearing_ring', 'Retaining ring for the output shaft bearing', '#c3c7cc', STEEL, '''
+  // Base: the gearbox floor. The circlip in the photograph is not drawn, because its place cannot be read
+  sketch plan on xy { ring = circle(d: $out_ring_od - 0.02$) - circle(d: $out_ring_bore$) }
+  ring = extrude(plan, $out_ring_w$)
+  ''' + BASE, 'bought')
+
+part('bearing_plate', 'Plate for the retaining ring', '#c9a53c', STEEL, '''
+  // Base: the gearbox floor at the screw, X toward the output shaft. rough: outline simplified from the photograph, thickness assumed
+  sketch plan on xy(-2) { plate = polygon([[10.5, -6], [10.5, 6], [-2, 8.5], [-6.5, 4], [-6.5, -4], [-2, -8.5]], corner: 1.5) - circle(d: 6) }
+  plate = extrude(plan, 2)
+  ''' + BASE, 'bought')
+
+part('plate_screw', 'Screw for the retaining plate', '#3d4147', STEEL, '''
+  // rough: size and length are assumed. The thread is drawn plain at its tapping size
+  sketch head_plan on xy(-5) { head = circle(d: 10.5) }
+  head = extrude(head_plan, 3)
+  sketch shank_plan on xy(-2) { shank = circle(d: 4.96) }
+  shank = extrude(shank_plan, 10)
+  ''' + BASE, 'bought')
 
 # ---------------------------------------------------------------- starting and charging
 part('starter', 'Starter motor', '#2d3035', 'material "Starter motor" (density: 0.0042 g/mm3)', '''

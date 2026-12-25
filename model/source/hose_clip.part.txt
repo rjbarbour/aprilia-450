@@ -1,0 +1,11 @@
+partdown 2
+part "Hose clip" {
+  // why: each end of a coolant hose has one. A spring band keeps its grip as the rubber creeps and shrinks (inferred)
+  // rough: the band only, without its two ears, which stand about 6 mm out and can be turned to where there is room
+  material "Stainless steel 304" (density: 0.008 g/mm3)
+  color "#b9bec4"
+  bought
+  designation "Constant-tension spring band clip for a 21 mm hose, 9 mm wide"
+  route = tube(along: [[0, 0, -4.5], [0, 0, 4.5]], d: 22.6, wall: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

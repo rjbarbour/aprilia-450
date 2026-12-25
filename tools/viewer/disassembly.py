@@ -4,21 +4,28 @@ The order is the Build it tab's assembly order, reversed. Each move goes back th
 way it came in, unless the meshes say that way is blocked; then other straight
 lines are tried, and a part that is still hemmed in waits until more has come off.
 
-A part counts as blocked when its mesh, shrunk by SHRINK, meets another part
-anywhere along the path. The shrink lets sliding fits and thread engagement
-pass. Where two parts already meet by more than that as drawn, the pair is
-listed in "fits" and left out of the test, so the test says nothing about it.
+A part counts as blocked when, somewhere along the path, a point of it lies
+more than DEPTH inside another part, or the other way round. Shallower overlaps
+pass, so that sliding fits and thread engagement do. A first, quick test with
+the moving mesh shrunk by SHRINK picks out the places worth measuring. Where two
+parts already overlap by more than DEPTH as drawn, the pair is listed in "fits"
+and left out of the test, so the test says nothing about it.
 """
 import fcl
 import numpy as np
+import trimesh
 from scipy.spatial import cKDTree
 
-SHRINK = 0.6  # mm
+SHRINK = 0.6  # mm the moving mesh is shrunk for the quick test
+DEPTH = 0.4  # mm of overlap that counts as passing through (assumed)
+SAMPLE = 500, 200000  # fewest and most surface points sampled on a part, about 1 per mm2
+CHECKED = 4000  # most points measured for one pair at one position
 SWEEP = 1.5  # mm between tested positions
 NEAR = 0.3  # mm within which two faces count as meeting
 GAP = 25.0  # mm a part travels past the point where it is clear
 STACK = 8.0  # mm added each time a resting place is already taken
-ROUNDS = 24  # tries at moving parked parts out of the way of later moves
+ROUNDS = 300  # tries at moving parked parts out of the way of later moves
+PATIENCE = 100  # rounds without fewer crossing moves before giving up
 
 
 class Solid:
@@ -27,6 +34,39 @@ class Solid:
         self.high = vertices.max(0)
         self.fixed = model(vertices, faces)
         self.moving = model(vertices - SHRINK * inward(vertices, normals), faces)
+        self.surface = vertices, faces
+        self._mesh = self._spread = self._points = self._near = None
+
+    @property
+    def mesh(self):
+        if self._mesh is None:
+            self._mesh = trimesh.Trimesh(*self.surface, process=False)
+            self._mesh.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=3)
+        return self._mesh
+
+    @property
+    def spread(self):
+        """Points spread over the faces, and the face each one is on."""
+        if self._spread is None:
+            count = int(np.clip(self.mesh.area, *SAMPLE))
+            self._spread = trimesh.sample.sample_surface(self.mesh, count, seed=1)
+        return self._spread
+
+    @property
+    def points(self):
+        """The corners and the spread points, in a fixed shuffled order."""
+        if self._points is None:
+            points = np.vstack([self.mesh.vertices, self.spread[0]])
+            self._points = points[np.random.default_rng(1).permutation(len(points))]
+        return self._points
+
+    @property
+    def near(self):
+        """(tree of the spread points, the outward normal at each)."""
+        if self._near is None:
+            points, faces = self.spread
+            self._near = cKDTree(points), self.mesh.face_normals[faces]
+        return self._near
 
 
 def inward(vertices, normals):
@@ -60,6 +100,36 @@ def hit(moving, offset, still, still_offset=(0, 0, 0)):
     a = fcl.CollisionObject(moving, fcl.Transform(np.asarray(offset, dtype=float)))
     b = fcl.CollisionObject(still, fcl.Transform(np.asarray(still_offset, dtype=float)))
     return fcl.collide(a, b, fcl.CollisionRequest(), fcl.CollisionResult()) > 0
+
+
+def reaches_into(a, offset, b):
+    """Whether a point of `a`, moved by `offset` from `b`, lies more than DEPTH inside `b`."""
+    points = a.points + offset
+    points = points[np.all((points > b.low + DEPTH) & (points < b.high - DEPTH), 1)][:CHECKED]
+    if not len(points):
+        return False
+    # Quick sieve: a point within DEPTH of the surface cannot be deeper than DEPTH,
+    # and one in front of the nearest face is outside.
+    tree, normals = b.near
+    away, index = tree.query(points)
+    behind = np.einsum("ij,ij->i", points - tree.data[index], normals[index]) < -0.3 * away
+    points = points[(away > DEPTH) & behind]
+    # Then measure what is left. Ray counting and the true distance both have to
+    # agree, because either can be wrong near a sharp edge or a gap in a mesh.
+    for start in range(0, len(points), 50):
+        some = points[start:start + 50]
+        some = some[b.mesh.contains(some)]
+        if len(some) and (trimesh.proximity.closest_point(b.mesh, some)[1] > DEPTH).any():
+            return True
+    return False
+
+
+def overlaps(a, offset, b, offset_b=(0, 0, 0)):
+    """Whether solid `a` at `offset` passes through solid `b` at `offset_b`."""
+    if not hit(a.moving, offset, b.fixed, offset_b):
+        return False
+    relative = np.asarray(offset, dtype=float) - np.asarray(offset_b, dtype=float)
+    return reaches_into(a, relative, b) or reaches_into(b, -relative, a)
 
 
 def boxes_meet(a_low, a_high, b_low, b_high):
@@ -100,8 +170,8 @@ def blockers(solids, unit, rest, d, fits, stop_at_first=True):
                 continue
             for s in steps:
                 off = d * s
-                if boxes_meet(solid.low + off, solid.high + off, target.low, target.high) and hit(
-                        solid.moving, off, target.fixed):
+                if boxes_meet(solid.low + off, solid.high + off, target.low, target.high) and overlaps(
+                        solid, off, target):
                     found.append(other)
                     break
             if found and stop_at_first:
@@ -128,8 +198,7 @@ def fitted_pairs(solids, members):
     for i, a in enumerate(members):
         for b in members[i + 1:]:
             if boxes_meet(solids[a].low, solids[a].high, solids[b].low, solids[b].high) and (
-                    hit(solids[a].moving, (0, 0, 0), solids[b].fixed)
-                    or hit(solids[b].moving, (0, 0, 0), solids[a].fixed)):
+                    overlaps(solids[a], (0, 0, 0), solids[b]) or overlaps(solids[b], (0, 0, 0), solids[a])):
                 fits.add(frozenset((a, b)))
     return fits
 
@@ -238,20 +307,19 @@ def resting_distances(solids, order, riders, taken):
     return out
 
 
-def crossings(solids, order, riders, distances, at, parked, soft):
-    """[(unit number, part moving, parked part)] where a move passes through a part
-    that an earlier move has already set down. Units move one at a time, in order.
-
-    `at` is each part's offset before these moves and `parked` the parts already
-    out; neither is changed.
+def crossings(solids, moving, distances, soft, seen=None):
+    """[(move number, part moving, parked part)] where a move passes through a part
+    that an earlier move has already set down. `moving` is [(parts, direction)],
+    one move at a time, in order. `seen` keeps answers from one call for the next:
+    most moves are unchanged between rounds.
     """
-    at, parked, found = dict(at), set(parked), []
-    for k, ((unit, d, _, _), distance) in enumerate(zip(order, distances)):
-        parts = with_riders(unit, riders)
+    seen = {} if seen is None else seen
+    at, parked, found = {}, set(), []
+    for k, ((parts, d), distance) in enumerate(zip(moving, distances)):
         others = sorted(parked - set(parts))
         steps = np.append(np.arange(SWEEP, distance, SWEEP), distance)
         for name in parts:
-            solid, start = solids[name], at[name]
+            solid, start = solids[name], at.get(name, np.zeros(3))
             end = start + d * distance
             low = np.minimum(solid.low + start, solid.low + end)
             high = np.maximum(solid.high + start, solid.high + end)
@@ -261,45 +329,69 @@ def crossings(solids, order, riders, distances, at, parked, soft):
                     continue
                 if not boxes_meet(low, high, target.low + where, target.high + where):
                     continue
-                for s in steps:
-                    off = start + d * s
-                    if boxes_meet(solid.low + off, solid.high + off, target.low + where,
-                                  target.high + where) and hit(solid.moving, off, target.fixed, where):
-                        found.append((k, name, other))
-                        break
+                key = name, start.tobytes(), end.tobytes(), other, where.tobytes()
+                if key not in seen:
+                    offsets = (start + d * s for s in steps)
+                    seen[key] = any(
+                        boxes_meet(solid.low + off, solid.high + off, target.low + where, target.high + where)
+                        and overlaps(solid, off, target, where) for off in offsets)
+                if seen[key]:
+                    found.append((k, name, other))
         for name in parts:
-            at[name] = at[name] + d * distance
+            at[name] = at.get(name, np.zeros(3)) + d * distance
         parked.update(parts)
     return found
 
 
-def make_way(solids, order, riders, distances, at, parked, soft):
+def make_way(solids, moving, distances, soft):
     """Set a part down further out when a later move would pass through it.
 
-    Returns the new distances and what still crosses.
+    Only the earliest move that crosses something is dealt with in each round:
+    a later set-down often moves with an earlier one, and pushing both at once
+    keeps them the same distance apart. Returns the distances and what still
+    crosses.
     """
     distances = list(distances)
+    pushed, seen = {}, {}
     best = None
-    for attempt in range(ROUNDS):
-        found = crossings(solids, order, riders, distances, at, parked, soft)
-        if best is None or len(found) < len(best[1]):
-            best = (list(distances), found)
-        owner = {n: k for k, (unit, *_) in enumerate(order) for n in with_riders(unit, riders)}
-        push = {owner[other] for k, _, other in found if owner.get(other, k) < k}
-        if not push:
+    for turn in range(ROUNDS):
+        found = crossings(solids, moving, distances, soft, seen)
+        count = len({k for k, _, _ in found})
+        if best is None or count < best[0]:
+            best = (count, list(distances), found, turn)
+        elif turn - best[3] > PATIENCE:
             break
-        for k in push:
-            distances[k] += STACK * (1 + attempt // 4)
-    return best
+        owners = {}  # move number -> earlier moves that set down what it meets
+        for k, _, other in found:
+            earlier = [j for j in range(k) if other in moving[j][0]]
+            if earlier:
+                owners.setdefault(k, set()).add(earlier[-1])
+        if not owners:
+            break
+        for j in owners[min(owners)]:
+            distances[j] += STACK * 2 ** min(pushed.get(j, 0), 4)
+            pushed[j] = pushed.get(j, 0) + 1
+    return best[1], best[2]
 
 
 def riding(moves, members, on):
-    """carrier -> parts built on to it before it went on to the engine."""
+    """carrier -> parts built on to it before it went on to what holds it.
+
+    The carrier of a part is the nearest thing under it, in what Build it adds it
+    to, that is itself added later. So a valve seal pressed on to a guide that is
+    already in a loose head leaves the engine with the head, and an impeller
+    screwed to a shaft already in its pump belongs to the pump, not the shaft.
+    """
     added = {n: k for k, (_, names, _) in enumerate(moves) for n in names}
     out = {}
     for part, carrier in on.items():
-        if part in members and carrier in members and added[carrier] > added[part]:
-            out.setdefault(carrier, []).append(part)
+        seen = set()
+        while part in members and carrier in members and carrier not in seen:
+            if added[carrier] > added[part]:
+                out.setdefault(carrier, []).append(part)
+                break
+            seen.add(carrier)
+            carrier = on.get(carrier)
     return out
 
 
@@ -316,26 +408,35 @@ def plan(meshes, moves, members, on, flexible, label=""):
     riders = riding(moves, set(members), on)
     log = (lambda m: print(f"[{label}] {m}", flush=True)) if label else None
 
-    units, blocked, taken = [], [], []
-    at = {n: np.zeros(3) for n in members}
-    parked = set()
+    moving, distances, found_by, taken = [], [], [], []
 
     def level(group, base, inner):
         order = removal_order(solids, moves, group, fits | soft, base, inner, log)
-        distances = resting_distances(solids, order, inner, taken)
-        distances, crossed = make_way(solids, order, inner, distances, at, parked, fits | soft)
-        for k, ((unit, d, _, found), distance) in enumerate(zip(order, distances)):
-            found = found + sorted({other for n, _, other in crossed if n == k} - set(found))
-            parts = with_riders(unit, inner)
-            units.append({"parts": parts, "by": [round(float(v), 3) for v in d * distance]})
-            for name in parts:
-                at[name] = at[name] + d * distance
-            parked.update(parts)
-            if found:
-                blocked.append({"parts": unit, "meets": found})
+        for (unit, d, _, found), distance in zip(order, resting_distances(solids, order, inner, taken)):
+            moving.append((with_riders(unit, inner), d))
+            distances.append(distance)
+            found_by.append((unit, list(found)))
 
     level(members, (), riders)
-    for carrier, passengers in riders.items():
+    # A carrier that itself rides is taken apart after what it rides on, or its
+    # passengers would be carried off a second time by that later move.
+    on_top = {p: carrier for carrier, passengers in riders.items() for p in passengers}
+
+    def height(part):
+        return 1 + height(on_top[part]) if part in on_top else 0
+
+    for carrier, passengers in sorted(riders.items(), key=lambda item: height(item[0])):
         taken.clear()
-        level([carrier, *passengers], (carrier,), {})
+        # Parts built on to a passenger stay on it here; they come off in its own turn.
+        deeper = with_riders(passengers, riders)
+        inner = {p: riders[p] for p in deeper if p in riders}
+        level([carrier, *deeper], (carrier,), inner)
+
+    distances, crossed = make_way(solids, moving, distances, fits | soft)
+    units, blocked = [], []
+    for k, ((parts, d), (unit, found), distance) in enumerate(zip(moving, found_by, distances)):
+        found += sorted({other for n, _, other in crossed if n == k} - set(found))
+        units.append({"parts": parts, "by": [round(float(v), 3) for v in d * distance]})
+        if found:
+            blocked.append({"parts": unit, "meets": found})
     return {"units": units, "blocked": blocked, "fits": sorted(sorted(pair) for pair in fits)}

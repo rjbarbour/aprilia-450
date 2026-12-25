@@ -62,9 +62,11 @@ part "Cylinder barrel" {
   blade_pivot_tap = hole(blade_pivot, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
   guide_tap_a = hole(guide_screw_a, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
   guide_tap_b = hole(guide_screw_b, at: [0, 0], thread: "M6", depth: 29, thread_depth: 28)
-  // Coolant inlet from the pump, in the valley
-  inlet_spigot = tube(along: [[-22, -44, 17], [-22, -70, 17]], d: 16)
-  inlet_bore = cut(along: [[-22, -40, 17], [-22, -71, 17]], d: 11)
+  // why: coolant inlet from the pump, in the valley. It leans up, so that the hose passes over the crankcase roof and between the two breather unions
+  // The lines from here to the end of this block are written by model/generators/coolant.py
+  inlet_spigot = tube(along: [[-22.00, -42.07, 16.64], [-22.00, -76.54, 30.08]], d: 16)
+  inlet_bore = cut(along: [[-22.00, -40.21, 15.91], [-22.00, -77.47, 30.44]], d: 11)
+  // End of the block written by coolant.py
 
   // why: oil for the head rises through the barrel outside its water jacket. An O-ring in a recess in the lower face seals it at the case; the head gasket seals it at the top
   let oil_x = 52

@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798161279-c80a", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
+    "model_version": {"value": "1798162274-6564", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -43,13 +43,29 @@
     "coolant_rise": {"value": 8, "unit": "K", "status": "assumed, issue #13"},
     "coolant_density": {"value": 1050, "unit": "kg/m3", "status": "recalled: water and glycol, about half and half"},
     "pump_efficiency": {"value": [0.35, 0.55], "unit": "ratio", "status": "assumed: hydraulic efficiency of a small pump with straight vanes"},
-    "circuit_loss": {"value": 60, "unit": "kPa", "status": "assumed: engine, hoses, thermostat and radiators at the rev limit"},
     "oil_to_air": {"value": 80, "unit": "K, oil at 110 C less air at 30 C", "status": "assumed"},
     "oil_heat": {"value": 1.80, "unit": "kJ per litre and K", "status": "recalled: engine oil near 100 C"},
     "oil_rise": {"value": 20, "unit": "K", "status": "assumed, issue #13"},
     "case_area": {"value": 0.34, "unit": "m2", "status": "measured in the model: convex hull of the cases and covers below z = 110 mm"},
     "tank_area": {"value": 0.10, "unit": "m2", "status": "assumed: the oil tank's outline from the service manual, 52 mm wide or less"},
     "air_film": {"value": [20, 40, 60], "unit": "W per m2 and K", "status": "assumed: outer surfaces behind the front wheel and radiators at 70 mph"}
+  },
+  "coolant": {
+    "viscosity": {"value": 0.0007, "unit": "Pa s", "status": "recalled: water and glycol, about half and half, near 90 C"},
+    "bend": {"value": 0.3, "unit": "speed heads lost in a quarter turn", "status": "recalled: a smooth bend of 1.5 times the bore; other angles in proportion"},
+    "entry": {"value": 0.5, "unit": "speed heads", "status": "recalled: a sharp entry from a chamber into a pipe"},
+    "fork": {"value": 0.8, "unit": "speed heads of one branch", "status": "assumed: a cast fork with two branches"},
+    "neck": {"from": "model/source/water_pump.part.txt", "match": "neck_bore = cut\\(.*d: ([\\d.]+)\\)", "note": "mm"},
+    "spigot": {"from": "model/source/barrel.part.txt", "match": "inlet_bore = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, the bore of every hose spigot at the cylinders"},
+    "spigot_length": {"value": 34, "unit": "mm, at the pump and at the barrel", "status": "drawn: model/generators/coolant.py"},
+    "outlet": {"from": "model/source/head.part.txt", "match": "coolant_bore = cut\\(.*d: ([\\d.]+)\\)", "note": "mm"},
+    "jacket_way": {"value": [230, 80, 6.3], "unit": "mm2 of flow area both ways round the bore, mm long, mm of hydraulic diameter", "status": "calculated from the drawn barrel jacket: 3.5 mm wide and 33 mm deep"},
+    "head_way": {"value": [174, 3], "unit": "mm2 of the smaller gasket openings, speed heads lost there and in the head", "status": "area measured in the model by model/checks/headwater.py; loss assumed"},
+    "hot_hose": {"value": {"front": [360, 180], "rear": [520, 360]}, "unit": "mm long, degrees of bend, from head to radiator", "status": "assumed: measured on the bike mock-up, where the radiators' places are guesses"},
+    "suction_hose": {"value": [330, 240], "unit": "mm long, degrees of bend, from the radiator to the pump", "status": "assumed: as above"},
+    "suction_bore": {"value": 19, "unit": "mm", "status": "assumed: a hose that fits the drawn 19 mm spigot"},
+    "radiators": {"value": [5, 10, 20], "unit": "kPa at the full flow: low, middle, high", "status": "assumed: no radiator is chosen"},
+    "thermostat": {"value": [5, 10, 15], "unit": "kPa at the full flow: low, middle, high", "status": "assumed: no thermostat is chosen or drawn"}
   },
   "oil": {
     "pressure": {"value": [150, 300, 400, 400], "unit": "kPa at the bearings, at idle, the middle speed, 70 mph and the rev limit", "status": "assumed; the relief valve is drawn to open at 500 kPa"},

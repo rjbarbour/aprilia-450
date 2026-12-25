@@ -78,6 +78,14 @@ class Engine(unittest.TestCase):
                 y, z = re.search(rf'sketch {name}_plan .*?center: \[([-\d.]+), ([-\d.]+)\]', text).groups()
                 self.near(key, (None, float(y), float(z)))
 
+    @unittest.skipUnless(os.environ.get('ORIGINAL_CASE'), 'ORIGINAL_CASE does not name the folder of the case halves')
+    def test_gearbox_floor(self):
+        """The case half has the floor and the bearing seat where the parts that stand on them are placed."""
+        d = self.d
+        text = (pathlib.Path(os.environ['ORIGINAL_CASE']) / 'original_left.part.txt').read_text()
+        for name, x in (('output_floor', d['box_floor_x']), ('mainshaft_seat', d['main_brg_left_x'] + d['main_brg_left_w'] / 2)):
+            self.assertEqual(float(re.search(rf'sketch {name}_plan on yz\(([\d.]+)\)', text).group(1)), x, name)
+
     def test_register(self):
         for name in ('dimensions.csv', 'modified.csv'):
             with open(HERE / name, newline='') as f:
