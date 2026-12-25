@@ -49,7 +49,7 @@ class Generators(Copy):
     def test_the_generators_reproduce_the_committed_files(self):
         before = self.files()
         environment = {name: value for name, value in os.environ.items() if not name.startswith("ENGINE_")}
-        for script in ("cases.py", "cooler.py", "coolant.py", "chainpath.py", "ports.py", "asm.py"):
+        for script in ("pump.py", "cases.py", "cooler.py", "coolant.py", "chainpath.py", "ports.py", "asm.py"):
             # -I: the copy's own paths.py is found from the script's place, never from this repository's
             subprocess.run([sys.executable, "-I", self.folders["generators"] / script], check=True, capture_output=True, cwd=self.model,
                            env=environment)

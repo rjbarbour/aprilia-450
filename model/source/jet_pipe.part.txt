@@ -5,6 +5,7 @@ part "Oil pipe, rear piston jet" {
   // rough: a brazed steel pipe, held at one end by its hollow screw and at the other by retaining compound. Its natural frequency is not calculated, and it has no clip
   material "Steel" (density: 0.00785 g/mm3)
   color "#9aa3ab"
+  made by bend then weld
   eye = tube(along: [[65.00, -3.53, 48.00], [72.00, -3.53, 48.00]], d: 13)
   pipe = tube(along: [[68.50, 1.62, 47.25], [68.50, 58.67, 38.95], [36.00, 62.42, 35.70]], d: 4, bend: 9)
   eye_bore = cut(along: [[64.00, -3.53, 48.00], [73.00, -3.53, 48.00]], d: 8.2)

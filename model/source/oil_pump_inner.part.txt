@@ -2,6 +2,7 @@ partdown 2
 part "Oil pump inner rotor" {
   material "Sintered steel" (density: 0.0068 g/mm3)
   color "#c9a227"
+  made by machine then heat_treat then grind
   // Written by model/generators/pump.py, so change that file and not this one
   param wide: length = 4.6 in 3..8 "Width"
   // why: four lobes inside the outer rotor's five. The outline is calculated, and the two rotors touch at every lobe as they turn, less 0.04 mm of play

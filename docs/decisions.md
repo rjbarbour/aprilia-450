@@ -775,7 +775,7 @@ Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch t
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. Figures are calculated in [`tools/budgets`](../tools/budgets/results.md) unless marked. Sizes are chosen in drafting (assumed).
 
-- **Pump.** The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
+- **Pump.** (The rotors' widths, their offset and the body's length were changed by D-72.) The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
 - **Offset body.** The body stands 2.25 mm to one side of the shaft's axis, because the outer rotors do. A 38 mm outer rotor then has 4 mm of metal round it.
 - **Relief valve.** It opens at 500 kPa (assumed). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
 - **Metal round the valve.** At least 4.5 mm stands round the valve's bore and the passage (measured). The case has not been solved for stress with them in this shape.
@@ -790,7 +790,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-**Not settled.** The rotors, the ports, the plates and the strainers over the two pickups are not drawn, and no supplier's rotors are chosen. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
+**Not settled.** The rotors, the ports, the plates and the strainers were drawn later, in D-72. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
 
 Reversal: bought rotors of another width or offset, a relief cartridge with another outlet, or an oil analysis that shows the filter letting dirt past.
 
@@ -868,3 +868,27 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Not settled.** The pump should give 74 to 117 kPa at the rev limit and the circuit needs about 68 kPa, between 48 and 97 (calculated, with the radiators and the thermostat assumed). At the worst ends of both ranges the pump would give less than the planned 39 l/min. The smallest gaps, 1.3 mm between the hoses at the fork and 2.3 mm from a clip to the breather's union, have not been checked for vibration.
 
 Reversal: a measured pump and circuit that do not reach the flow, hoses that rub, or a radiator layout that asks for another outlet. The version to go back to is `1798161279-c80a`.
+## D-72 The inside of the oil pump, three strainers, and two oil jets for each piston, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #296. Nothing has been built or tested. Sizes are chosen in drafting (assumed), and the figures are calculated from the drawn shapes or in [`tools/budgets`](../tools/budgets/results.md), unless marked. The description is in [`model/README.md`](../model/README.md#inside-of-the-oil-pump-strainers-and-piston-oil-jets-issue-296).
+
+- **Two jets for each piston.** One stands on the inlet side of the cylinder's mouth and one on the exhaust side. With one jet on either side alone, the lowest fatigue factor in the piston's ring grooves stays near 1.25 to 1.28, against the target of 1.5. With both sides cooled at 3,100 W/(m² K) it rises to about 1.57 (calculated on a quick mesh, issue #250). The rod stops a single jet from reaching both sides.
+- **Holes of 1.05 mm.** Each jet throws about 1.1 l/min at 465 kPa and cools a disc of 20 mm radius with about 2,650 W/(m² K) on average (calculated with the published formulas of Liu and Lienhard for a free jet on a flat plate, with oil of 9 mm²/s). A larger hole asks for wider pump rotors than there is room for.
+- **Where the oil comes from.** The two inlet jets take it from the rear cylinder head's drilling, and the front exhaust jet from the front head's drilling. A steel pipe in the alternator chest brings it to the rear exhaust jet, because a drilling would cut into the bearing wall. Three sprung valves shut the jets below 200 kPa (assumed), so that the bearings keep their oil at idle.
+- **Pump rotors are made parts.** The inner rotors have four lobes and the outer ones five. They sweep 0.369 cm³ a turn for each mm of width. They are 4.8 mm wide for the feed, 7.8 mm for the crank chamber and 3.9 mm for each side chest. No published rotor set fits: the widths of the sets found differ, or the sets are 12 to 22 mm too wide for the case (documented, [comparison on issue #296](https://github.com/rjbarbour/aprilia-450/issues/296)).
+- **Plates.** Three steel plates, 2.2 mm thick, part the sets. Each stands on three feet, so that the oil's pressure cannot push it against the rotors. Each set has 0.04 mm of room endways (assumed).
+- **Strainers.** One stands over each of the three places that the scavenge rotors draw from. Their holes are 1.5 to 2.5 mm across.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| One jet for each piston, with a hole of 1.2 or 1.5 mm | It wets one side of the crown only, and the ring grooves stay near 1.28 |
+| A second hole in the same jet, aimed at the exhaust side | The rod is in the way for most of the turn |
+| Four holes of 0.85 mm, which need no more oil than two of 1.2 mm | They cool with about 2,000 W/(m² K), and the ring grooves would reach about 1.4 |
+| Bought rotors | None of the published sets has the widths, and a bought set needs a longer pump than the case can hold |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The springs of the three valves are not calculated. The jets are held by a bond and by staking, and a jet that came loose would fall into the crank chamber. The oil's cooling of the crown is calculated for a flat plate, and a piston that moves may be cooled less or more. The ways between the pump's body and its pocket are closed only by a gap of 0.05 mm and sealing compound.
+
+Reversal: a piston that is measured to run cool enough without the exhaust jets, a jet that loosens in a test, or bought rotors that fit.
+

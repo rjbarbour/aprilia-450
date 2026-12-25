@@ -220,6 +220,14 @@ With hot oil at the rev limit the bearings get about 453 kPa, so the 400 kPa use
 | Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.9 | 1.39 | 3.8 | 3.9 | 1.44 |
 | Clutch chest | a quarter of the main bearings' oil, the front head | 1,900 | 0.9 | 1.39 | 3.8 | 3.9 | 1.44 |
 
+**Filling the scavenge sets with oil near 0 °C.** At 1,900 rpm and 1,500 mPa s. The oil that arrives needs little pressure. A set that had to fill with nothing but oil, for example just after a start with oil standing in the chest, needs more. The last column is the oil that 50 kPa would push into the set (assumed limit).
+
+| Set | Oil that arrives, l/min | Pressure needed for it, kPa | Oil to fill the set, l/min | Pressure needed for that, kPa | Oil at the limit, l/min |
+|---|---|---|---|---|---|
+| Crank chamber | 0.55 | 4 | 6.0 | 45 | 6.6 |
+| Alternator chest | 0.20 | 14 | 3.0 | 212 | 0.7 |
+| Clutch chest | 0.20 | 2 | 3.0 | 28 | 5.4 |
+
 **The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 15.3 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep 3.87 cm³ a turn in place of 1.39, or the chest would fill.
 
 **Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 20.4 mm across its roots. The four sets are 20.0 mm wide in all, and three plates of 2.2 mm and the body's inner end of 2.5 mm bring that to 29.1 mm. The drawn body is 29.66 mm long, and its snout, 7.1 mm thick, is the fifth plate. The outer rotors turn 2.40 mm off the shaft's axis. The body stands off it by as much, so a 38 mm outer rotor leaves 4 mm of wall. The drawn rotors sweep 0.369 cm³ a turn for each mm of width (calculated from their shapes).

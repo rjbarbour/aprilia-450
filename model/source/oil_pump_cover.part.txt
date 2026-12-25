@@ -2,6 +2,7 @@ partdown 2
 part "Oil pump cover and clutch chest pickup" {
   material "Aluminium 6082-T6" (density: 0.0027 g/mm3)
   color "#a9afb6"
+  made by machine
   // Written by model/generators/pump.py, so change that file and not this one
   // why: closes the pump's outer end, holds the pump in the case with three screws, and reaches down to the floor of the clutch chest with the pickup for that chest's rotors
   sketch cover_plan on yz(-73.16) { cover_shape = circle(r: 23, center: [1.92, 1.44]) + circle(r: 4.8, center: [11.596, 26.647]) + slot(from: [8.729, 19.178], to: [11.596, 26.647], width: 9.6) + circle(r: 4.8, center: [-24.670, -3.249]) + slot(from: [-16.791, -1.859], to: [-24.670, -3.249], width: 9.6) + circle(r: 4.8, center: [15.020, -21.250]) + slot(from: [11.020, -14.322], to: [15.020, -21.250], width: 9.6) }

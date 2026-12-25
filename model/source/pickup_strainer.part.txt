@@ -2,6 +2,7 @@ partdown 2
 part "Oil strainer, clutch chest pickup" {
   material "Stainless steel" (density: 0.0079 g/mm3)
   color "#cfd4d8"
+  made by laser
   // why: keeps pieces of friction lining and metal larger than 1.6 mm out of the clutch chest's scavenge rotors
   // rough: a made part, pressed into the widened mouth of the pickup and staked (assumed)
   sketch plate_plan on xy { plate = rect(5.5, 13.4, corner: 2.55) - (circle(d: 1.6, center: [-1.15, -5.25]) + circle(d: 1.6, center: [-1.15, -3.15]) + circle(d: 1.6, center: [-1.15, -1.05]) + circle(d: 1.6, center: [-1.15, 1.05]) + circle(d: 1.6, center: [-1.15, 3.15]) + circle(d: 1.6, center: [-1.15, 5.25]) + circle(d: 1.6, center: [1.15, -5.25]) + circle(d: 1.6, center: [1.15, -3.15]) + circle(d: 1.6, center: [1.15, -1.05]) + circle(d: 1.6, center: [1.15, 1.05]) + circle(d: 1.6, center: [1.15, 3.15]) + circle(d: 1.6, center: [1.15, 5.25])) }

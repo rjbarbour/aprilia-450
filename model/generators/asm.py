@@ -331,7 +331,7 @@ o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_
 o.use('main_feed_plug', 'oil_plug_flush', d=6); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')
 o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', 'relief_valve.seat')
 o.a('  // Strainers over the three places that the scavenge rotors draw from')
-o.use('crank_strainer', 'oil_strainer'); o.fix('crank_strainer_in', 'well_strainer', 'crank_strainer.seat')
+o.use('crank_strainer', 'oil_strainer', d=12); o.fix('crank_strainer_in', 'well_strainer', 'crank_strainer.seat')
 o.use('left_chest_strainer', 'oil_strainer', d=6.95, sunk=8, out=9, hole=2); o.fix('left_chest_strainer_in', 'drain_strainer', 'left_chest_strainer.seat')
 o.use('right_chest_strainer', 'pickup_strainer'); o.fix('right_chest_strainer_in', 'pump_cover.strainer_seat', 'right_chest_strainer.seat')
 o.a("  // The pistons' oil jets, two for each piston, and the valves that shut them below 200 kPa")
