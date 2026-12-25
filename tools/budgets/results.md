@@ -4,15 +4,15 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798161279-c80a. 472 bodies, **40.63 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798161279-c80a. 476 bodies, **40.65 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 9.18 | 23% | case right 4.67, case left 4.50, case dowel 16 0.00 |
+| Cases | 9.18 | 23% | case right 4.66, case left 4.50, case dowel 16 0.00 |
 | Clutch and gearbox | 7.20 | 18% | mainshaft 1.06, shift drum 0.80, clutch pack 0.79 |
 | Rear cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
-| Crank, rods and pistons | 4.69 | 12% | crank 2.73, rear piston 0.22, front piston 0.22 |
+| Crank, rods and pistons | 4.71 | 12% | crank 2.73, rear piston 0.23, front piston 0.23 |
 | Starter and generator | 3.48 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
 | Oil pump, filter and unions | 2.24 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
 | Covers, guard and spacer | 1.67 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
@@ -36,7 +36,7 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.6 | +8.2 kg, +25% |
+| As drawn | 40.7 | +8.3 kg, +25% |
 | And with the parts not drawn | 41.4 (40.9 to 42.2) | +9.0 kg (+8.5 to +9.8), +28% |
 | The same, less parts the claim may leave out | 40.3 | +7.9 kg |
 
@@ -141,10 +141,10 @@ What the bearings and jets would take from the pump, with the oil hot. Litres a 
 | Where it goes | Idle, 1,900 rpm, 150 kPa | Middle, 5,000 rpm, 300 kPa | 70 mph, 7,629 rpm, 400 kPa | Rev limit, 9,000 rpm, 400 kPa |
 |---|---|---|---|---|
 | Two main bearings, groove in the upper half | 0.5 | 1.0 | 1.5 | 1.6 |
-| Two rod bearings | 0.2 | 0.5 | 0.8 | 1.0 |
+| Two rod bearings | 0.2 | 0.6 | 0.9 | 1.0 |
 | Two cylinder heads, each through its jet | 1.3 | 1.8 | 2.1 | 2.1 |
 | Two piston jets (not drawn) | 0.0 | 2.4 | 2.8 | 2.8 |
-| **Sum** | **1.9** | **5.8** | **7.2** | **7.4** |
+| **Sum** | **1.9** | **5.8** | **7.2** | **7.5** |
 | Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.3 |
 
 In each head the oil passes a 1.1 mm jet, then feeds two camshaft bearings and 3 spray holes of 0.9 mm. The pressure left behind the jet is 26, 48, 62 and 60 kPa at the four speeds.
@@ -162,8 +162,8 @@ Pump that covers both the heat and the bearings at every speed above:
 | Item | Idle | Middle | 70 mph | Rev limit |
 |---|---|---|---|---|
 | Feed pump delivery, l/min | 2.6 | 6.8 | 10.4 | 12.3 |
-| Taken by the bearings and jets | 1.9 | 5.8 | 7.2 | 7.4 |
-| Left to go over the relief valve or through a cooler | 0.7 | 1.1 | 3.3 | 4.9 |
+| Taken by the bearings and jets | 1.9 | 5.8 | 7.2 | 7.5 |
+| Left to go over the relief valve or through a cooler | 0.7 | 1.0 | 3.2 | 4.8 |
 
 Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The pump is drawn as a plain block, so neither is drawn.
 
@@ -183,7 +183,7 @@ Outside air can push with about 100 kPa at most, and a pump stops filling well b
 
 | State | Flow to the bearings, heads and piston jets, l/min | Lost, pump to filter | Lost in the filter element | Lost in the clean gallery | Left for the bearings |
 |---|---|---|---|---|---|
-| Hot, 9,000 rpm, no bypass | 7.99 | 22 | 7 | 6 | 465 |
+| Hot, 9,000 rpm, no bypass | 8.05 | 22 | 7 | 6 | 465 |
 | Near 0 °C, 1,900 rpm, no bypass | 0.95 | 97 | 182 | 21 | 200 |
 | Near 0 °C, 5,000 rpm, no bypass | 0.95 | 97 | 182 | 21 | 200 |
 | Near 0 °C, 5,000 rpm, with a bypass | 1.60 | 164 | 100 | 36 | 200 |
@@ -203,9 +203,9 @@ With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa use
 | Feed | from the tank | 9,000 | 12.3 | 1.66 | 4.6 |
 | Crank chamber | half of the main bearings' oil, the rod bearings, the piston jets | 5,000 | 4.1 | 2.46 | 6.8 |
 | Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.9 | 1.39 | 3.9 |
-| Clutch chest | a quarter of the main bearings' oil, the front head, the relief valve's spill with hot oil | 9,000 | 5.9 | 1.98 | 5.5 |
+| Clutch chest | a quarter of the main bearings' oil, the front head, the relief valve's spill with hot oil | 9,000 | 5.8 | 1.96 | 5.4 |
 
-**The relief valve should spill into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. The clutch chest's set would then have to sweep 3.74 cm³ a turn in place of 1.98, or the chest would fill. If the spill went back to the inlet, as is usual (recalled), that set would need only 1.39.
+**The relief valve should spill into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. The clutch chest's set would then have to sweep 3.74 cm³ a turn in place of 1.96, or the chest would fill. If the spill went back to the inlet, as is usual (recalled), that set would need only 1.39.
 
 **Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots, with five plates of 2.5 mm. The four sets need 32 mm if the relief valve spills into the inlet, and 38 mm if it spills into the chest as drawn. The drawn pump body is 26 mm long without its snout, which is too narrow for these rotors, so it is 6 or 12 mm too short.
 

@@ -10,7 +10,7 @@ Written by `bearing_loads.py`; do not edit by hand. Every figure is calculated f
 | Momentum | Sum of bearing, bore and head forces against the rate of change of momentum: largest gap under 1e-09 of the peak | pass |
 | Gas load cancels | Gas pressure adds under 1e-09 of itself to the shaking force; it should add nothing | pass |
 | Work | Mean torque against the work done by the gas: gap under 1e-06 | pass |
-| Hand formula | Rod load at top dead centre with no gas, 9,000 rpm: 15,894 N, two-mass formula 15,894 N | pass |
+| Hand formula | Rod load at top dead centre with no gas, 9,000 rpm: 15,988 N, two-mass formula 15,988 N | pass |
 | Long-rod limit | Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady 0.2250 of one piston's force is left; cos 77° = 0.2250 | pass |
 | Missing status | An input without evidence status stops the script | pass |
 
@@ -21,20 +21,20 @@ Unbalance is mass times distance from the crank's axis, on the side away from th
 | Item | g mm |
 |---|---|
 | Needed for the rotating ends of both rods | 11,898 |
-| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,648 |
-| Best value found, smallest peak shaking force | 20,350 |
+| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,734 |
+| Best value found, smallest peak shaking force | 20,400 |
 | Crank as drawn | 20,096 (99% of the best value) |
 
-One rod with cap, shells and bolts is 334 g, mass centre 29.1 mm from the big end; 93 g counts as reciprocating and 240 g as rotating. One piston with pin, rings and clips is 297 g.
+One rod with cap, shells and bolts is 334 g, mass centre 29.1 mm from the big end; 93 g counts as reciprocating and 240 g as rotating. One piston with pin, rings and clips is 300 g.
 
 | Speed | Shaking force as drawn, N | With the best counterweight, N | Rocking couple as drawn, N m |
 |---|---|---|---|
-| 3,000 | 443 | 422 | 12.3 |
-| 5,000 | 1,230 | 1,172 | 34.2 |
-| 7,600 | 2,842 | 2,707 | 79.0 |
-| 9,000 | 3,986 | 3,796 | 110.8 |
+| 3,000 | 454 | 425 | 12.4 |
+| 5,000 | 1,261 | 1,181 | 34.5 |
+| 7,600 | 2,914 | 2,728 | 79.7 |
+| 9,000 | 4,086 | 3,826 | 111.7 |
 
-The counterweight, with its balance plugs, is within 1.2% of the best value.
+The counterweight, with its balance plugs, is within 1.5% of the best value.
 
 ## Custom engine, as drawn
 
@@ -50,18 +50,18 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 5,000 | full throttle, untuned | 21.2 (36) | 14.9 (16) | 14.9 (16) | 2.7 | 1.9 |
 | 5,000 | full throttle, raised inlet | 29.3 (49) | 19.8 (22) | 19.8 (22) | 3.5 | 2.6 |
 | 5,000 | full throttle, raised inlet, fast early burn | 36.5 (61) | 24.3 (27) | 24.3 (27) | 3.7 | 2.6 |
-| 5,000 | strongest cycle, raised inlet | 36.2 (61) | 24.0 (26) | 24.0 (26) | 4.1 | 3.2 |
+| 5,000 | strongest cycle, raised inlet | 36.1 (61) | 24.0 (26) | 24.0 (26) | 4.1 | 3.2 |
 | 5,000 | no gas load | 4.9 (8) | 0.9 (1) | 0.9 (1) | 0.5 | 0.3 |
-| 7,600 | full throttle, untuned | 15.3 (26) | 14.0 (15) | 14.0 (15) | 3.1 | 1.5 |
-| 7,600 | full throttle, raised inlet | 22.7 (38) | 18.5 (20) | 18.5 (20) | 3.8 | 2.2 |
+| 7,600 | full throttle, untuned | 15.3 (26) | 13.9 (15) | 13.9 (15) | 3.1 | 1.5 |
+| 7,600 | full throttle, raised inlet | 22.7 (38) | 18.4 (20) | 18.4 (20) | 3.8 | 2.2 |
 | 7,600 | full throttle, raised inlet, fast early burn | 29.6 (50) | 22.8 (25) | 22.8 (25) | 4.0 | 2.2 |
-| 7,600 | strongest cycle, raised inlet | 29.5 (50) | 22.6 (25) | 22.6 (25) | 4.4 | 2.8 |
-| 7,600 | no gas load | 11.3 (19) | 2.0 (2) | 2.0 (2) | 1.2 | 0.8 |
-| 9,000 | full throttle, untuned | 15.9 (27) | 13.2 (14) | 13.2 (14) | 3.4 | 1.5 |
-| 9,000 | full throttle, raised inlet | 17.7 (30) | 17.2 (19) | 17.2 (19) | 4.0 | 1.8 |
-| 9,000 | full throttle, raised inlet, fast early burn | 24.2 (41) | 21.4 (24) | 21.4 (24) | 4.2 | 1.9 |
-| 9,000 | strongest cycle, raised inlet | 24.3 (41) | 21.3 (23) | 21.3 (23) | 4.6 | 2.4 |
-| 9,000 | no gas load | 15.9 (27) | 2.8 (3) | 2.8 (3) | 1.7 | 1.1 |
+| 7,600 | strongest cycle, raised inlet | 29.4 (50) | 22.6 (25) | 22.6 (25) | 4.4 | 2.8 |
+| 7,600 | no gas load | 11.4 (19) | 2.0 (2) | 2.0 (2) | 1.3 | 0.8 |
+| 9,000 | full throttle, untuned | 16.0 (27) | 13.1 (14) | 13.1 (14) | 3.4 | 1.5 |
+| 9,000 | full throttle, raised inlet | 17.6 (30) | 17.2 (19) | 17.2 (19) | 4.0 | 1.8 |
+| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (40) | 21.4 (23) | 21.4 (23) | 4.2 | 1.9 |
+| 9,000 | strongest cycle, raised inlet | 24.2 (41) | 21.2 (23) | 21.2 (23) | 4.6 | 2.4 |
+| 9,000 | no gas load | 16.0 (27) | 2.9 (3) | 2.9 (3) | 1.8 | 1.1 |
 
 ## Custom engine, best counterweight
 
@@ -69,7 +69,7 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 
 | Speed | Case | Rod bearing | Left main | Right main | Main, mean over cycle, MPa | Piston side thrust, kN |
 |---|---|---|---|---|---|---|
-| 3,000 | full throttle, untuned | 23.7 (40) | 15.2 (17) | 15.2 (17) | 2.5 | 2.0 |
+| 3,000 | full throttle, untuned | 23.7 (40) | 15.1 (17) | 15.1 (17) | 2.5 | 2.0 |
 | 3,000 | full throttle, raised inlet | 31.8 (54) | 20.1 (22) | 20.1 (22) | 3.2 | 2.7 |
 | 3,000 | full throttle, raised inlet, fast early burn | 39.0 (66) | 24.5 (27) | 24.5 (27) | 3.4 | 2.7 |
 | 3,000 | strongest cycle, raised inlet | 38.6 (65) | 24.2 (27) | 24.2 (27) | 3.8 | 3.3 |
@@ -77,18 +77,18 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 5,000 | full throttle, untuned | 21.2 (36) | 15.0 (16) | 15.0 (16) | 2.7 | 1.9 |
 | 5,000 | full throttle, raised inlet | 29.3 (49) | 19.9 (22) | 19.9 (22) | 3.5 | 2.6 |
 | 5,000 | full throttle, raised inlet, fast early burn | 36.5 (61) | 24.3 (27) | 24.3 (27) | 3.7 | 2.6 |
-| 5,000 | strongest cycle, raised inlet | 36.2 (61) | 24.1 (26) | 24.1 (26) | 4.1 | 3.2 |
+| 5,000 | strongest cycle, raised inlet | 36.1 (61) | 24.1 (26) | 24.1 (26) | 4.1 | 3.2 |
 | 5,000 | no gas load | 4.9 (8) | 0.8 (1) | 0.8 (1) | 0.5 | 0.3 |
-| 7,600 | full throttle, untuned | 15.3 (26) | 14.1 (15) | 14.0 (15) | 3.1 | 1.5 |
-| 7,600 | full throttle, raised inlet | 22.7 (38) | 18.6 (20) | 18.6 (20) | 3.8 | 2.2 |
+| 7,600 | full throttle, untuned | 15.3 (26) | 14.0 (15) | 14.0 (15) | 3.1 | 1.5 |
+| 7,600 | full throttle, raised inlet | 22.7 (38) | 18.5 (20) | 18.5 (20) | 3.8 | 2.2 |
 | 7,600 | full throttle, raised inlet, fast early burn | 29.6 (50) | 22.9 (25) | 22.9 (25) | 4.0 | 2.2 |
-| 7,600 | strongest cycle, raised inlet | 29.5 (50) | 22.7 (25) | 22.7 (25) | 4.4 | 2.8 |
-| 7,600 | no gas load | 11.3 (19) | 1.9 (2) | 1.9 (2) | 1.2 | 0.8 |
-| 9,000 | full throttle, untuned | 15.9 (27) | 13.3 (15) | 13.3 (15) | 3.4 | 1.5 |
-| 9,000 | full throttle, raised inlet | 17.7 (30) | 17.3 (19) | 17.3 (19) | 4.0 | 1.8 |
-| 9,000 | full throttle, raised inlet, fast early burn | 24.2 (41) | 21.5 (24) | 21.5 (24) | 4.2 | 1.9 |
-| 9,000 | strongest cycle, raised inlet | 24.3 (41) | 21.4 (23) | 21.4 (23) | 4.6 | 2.4 |
-| 9,000 | no gas load | 15.9 (27) | 2.7 (3) | 2.7 (3) | 1.7 | 1.1 |
+| 7,600 | strongest cycle, raised inlet | 29.4 (50) | 22.7 (25) | 22.7 (25) | 4.4 | 2.8 |
+| 7,600 | no gas load | 11.4 (19) | 1.9 (2) | 1.9 (2) | 1.2 | 0.8 |
+| 9,000 | full throttle, untuned | 16.0 (27) | 13.3 (14) | 13.3 (14) | 3.4 | 1.5 |
+| 9,000 | full throttle, raised inlet | 17.6 (30) | 17.3 (19) | 17.3 (19) | 4.0 | 1.8 |
+| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (40) | 21.5 (24) | 21.5 (24) | 4.2 | 1.9 |
+| 9,000 | strongest cycle, raised inlet | 24.2 (41) | 21.3 (23) | 21.3 (23) | 4.6 | 2.4 |
+| 9,000 | no gas load | 16.0 (27) | 2.7 (3) | 2.7 (3) | 1.7 | 1.1 |
 
 ## Original engine, masses x 0.75, best counterweight
 
@@ -150,14 +150,14 @@ The feed hole is at 172° (rearward is 0°, up is 90°). The table gives the hig
 
 | Build | Speed | Left: MPa, share | Right: MPa, share | Left peak points to | Right peak points to |
 |---|---|---|---|---|---|
-| as drawn | 3,000 | 0.2, 0% | 0.0, 0% | -121° | -44° |
-| as drawn | 5,000 | 0.5, 0% | 1.8, 0% | -121° | -43° |
-| as drawn | 7,600 | 1.2, 0% | 4.1, 0% | -121° | -43° |
-| as drawn | 9,000 | 1.7, 0% | 5.1, 1% | -120° | -43° |
+| as drawn | 3,000 | 0.1, 0% | 0.0, 0% | -121° | -44° |
+| as drawn | 5,000 | 0.5, 0% | 1.9, 0% | -121° | -43° |
+| as drawn | 7,600 | 1.2, 0% | 4.2, 0% | -121° | -43° |
+| as drawn | 9,000 | 1.7, 0% | 5.2, 1% | -120° | -43° |
 | best counterweight | 3,000 | 0.2, 0% | 0.0, 0% | -121° | -44° |
 | best counterweight | 5,000 | 0.5, 0% | 1.7, 0% | -121° | -43° |
 | best counterweight | 7,600 | 1.3, 0% | 4.0, 0% | -120° | -43° |
-| best counterweight | 9,000 | 1.8, 0% | 5.0, 1% | -120° | -43° |
+| best counterweight | 9,000 | 1.9, 0% | 5.0, 1% | -120° | -43° |
 
 ## Flywheel
 

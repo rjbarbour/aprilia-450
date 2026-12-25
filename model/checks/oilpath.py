@@ -14,6 +14,7 @@ CO = O['cooler']; inlet = [np.array(p) for p in CO['inlet']]; mouth = CO['valve'
 import re
 _c = open(root + '/crank.part.txt').read(); rise = float(re.search(r'param feed_rise: length = ([\d.]+)', _c).group(1))
 def _par(name): return float(re.search(r'param %s: length = ([\d.]+)' % name, _c).group(1))
+lead = math.radians(float(re.search(r'param pin_lead: angle = ([\d.]+)', _c).group(1)))
 throw, mainr, pinr = _par('stroke') / 2, _par('main_d') / 2, _par('pin_d') / 2     # read from the crank, not repeated here
 segs = [
  ('pump to dirty gallery, right case', P3(px, (30, -46)), P3(px, D)),
@@ -28,9 +29,9 @@ segs = [
  ('clean gallery, across the joint', P3(TX, G), P3(-fx, G)),
  ('right main feed, clean gallery to the bearing bore', P3(-fx, G), P3(-fx, 22 * rad)),
  ('right journal to the front rod bearing', np.array([-fx, 0, -mainr + 0.5]), np.array([-10.2, 0, throw + rise])),
- ('front rod bearing cross hole', np.array([-10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([-10.2, (pinr ** 2 - rise ** 2) ** 0.5 - 0.2, throw + rise])),
+ ('front rod bearing, drilling to the crankpin surface', np.array([-10.2, 0, throw + rise]), np.array([-10.2, -(pinr - 0.2) * math.sin(lead), throw + (pinr - 0.2) * math.cos(lead)])),
  ('left journal to the rear rod bearing', np.array([fx, 0, -mainr + 0.5]), np.array([10.2, 0, throw + rise])),
- ('rear rod bearing cross hole', np.array([10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([10.2, (pinr ** 2 - rise ** 2) ** 0.5 - 0.2, throw + rise])),
+ ('rear rod bearing, drilling to the crankpin surface', np.array([10.2, 0, throw + rise]), np.array([10.2, -(pinr - 0.2) * math.sin(lead), throw + (pinr - 0.2) * math.cos(lead)])),
  ('relief valve seat to the pressure drilling', np.array([-64, O['relief'][0], O['relief'][1]]), np.array([px, O['relief'][0], O['relief'][1]])),
  ('breather, outside to the gearbox', np.array(O['breather']) + 1 * np.array([0] + O['bn']), np.array(O['breather']) - 33 * np.array([0] + O['bn'])),
  ('breather passage, crank chamber to the valve port', P3(O['vent'][0][0], O['vent'][0][1:]), P3(O['vent'][1][0], O['vent'][1][1:])),

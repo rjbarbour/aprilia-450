@@ -1,0 +1,193 @@
+Fatigue at the edges of the crank's oil holes, with the hole at 40 degrees of decision D-66, drawn on version 1798158310-d662. Calculated.
+Printed by tools/strength/crank/crank.py --mouths, on meshes from crank_mesh.py CRANK.step OUT.msh 1.2 --mouths NAME SIZE. Upper torque estimate, average cycle, 5,000 to 9,000 rpm. Strengths assumed; target 1.5 (assumed).
+Read each place only from the two meshes that are fine there. The other places in the same run are on a coarse mesh, as are the corners at 1.2 mm, whose factors are in results-1798103462-e7ac/wall_crank_upper_torque.txt.
+
+Mesh fine at: pin 0.33 mm
+nodes 75399
+    2s nodes 75399 tets 47276 volume 308094.8
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 830 N; lowest factor 1.60, peak von Mises 524 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.60 at [10.4, -8.0, 39.2], up to 114, down to -319, von Mises 294 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.53 at [-10.6, -8.0, 39.0], up to 91, down to -352, von Mises 324 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 811 N; lowest factor 1.54, peak von Mises 540 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.45 at [10.4, -8.0, 39.2], up to 141, down to -312, von Mises 288 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.33 at [-10.6, -8.0, 39.0], up to 120, down to -348, von Mises 321 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 752 N; lowest factor 1.53, peak von Mises 536 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.40 at [10.4, -8.0, 39.2], up to 170, down to -289, von Mises 267 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.24 at [-10.6, -8.0, 39.0], up to 154, down to -328, von Mises 302 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 663 N; lowest factor 1.55, peak von Mises 522 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.40 at [10.4, -8.0, 39.2], up to 203, down to -255, von Mises 236 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.19 at [-10.6, -8.0, 39.0], up to 192, down to -297, von Mises 273 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 549 N; lowest factor 1.60, peak von Mises 499 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.32 at [10.4, -7.9, 39.0], up to 244, down to -200, von Mises 229 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.19 at [-10.2, -8.0, 39.2], up to 249, down to -226, von Mises 235 MPa
+
+Mesh fine at: pin 0.2 mm
+nodes 115836
+    4s nodes 115836 tets 73775 volume 308156.6
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 715 N; lowest factor 1.62, peak von Mises 504 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.57 at [10.3, -8.0, 39.2], up to 110, down to -329, von Mises 308 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.45 at [-10.3, -8.0, 39.2], up to 100, down to -352, von Mises 327 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 698 N; lowest factor 1.56, peak von Mises 522 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.41 at [10.3, -8.0, 39.2], up to 136, down to -323, von Mises 301 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.27 at [-10.3, -8.0, 39.2], up to 131, down to -346, von Mises 321 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 644 N; lowest factor 1.55, peak von Mises 522 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.37 at [10.3, -8.0, 39.2], up to 165, down to -300, von Mises 280 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.20 at [-10.3, -8.0, 39.2], up to 165, down to -323, von Mises 300 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 565 N; lowest factor 1.57, peak von Mises 513 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.38 at [10.3, -8.0, 39.2], up to 197, down to -266, von Mises 248 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.17 at [-10.3, -8.0, 39.2], up to 204, down to -288, von Mises 267 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 464 N; lowest factor 1.63, peak von Mises 494 MPa
+    oil hole pin at [10.2, -11.2, 38.2] factor 3.37 at [10.3, -8.0, 39.2], up to 236, down to -213, von Mises 224 MPa
+    oil hole pin at [-10.2, -11.2, 38.2] factor 3.17 at [-10.3, -8.0, 39.2], up to 247, down to -243, von Mises 232 MPa
+
+Mesh fine at: inside 0.4 mm
+nodes 81945
+    1s nodes 81945 tets 53522 volume 308083.6
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 724 N; lowest factor 1.61, peak von Mises 509 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 6.98 at [8.8, 1.9, 33.9], up to 29, down to -197, von Mises 125 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.74 at [-12.2, 1.2, 32.3], up to 41, down to -290, von Mises 219 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 701 N; lowest factor 1.55, peak von Mises 527 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 6.78 at [8.8, 1.9, 33.9], up to 40, down to -194, von Mises 123 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.46 at [-12.2, 1.2, 32.3], up to 57, down to -295, von Mises 221 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 641 N; lowest factor 1.55, peak von Mises 528 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 6.66 at [10.1, -3.3, 36.9], up to 82, down to -152, von Mises 118 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.33 at [-12.2, 1.2, 32.3], up to 75, down to -289, von Mises 214 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 554 N; lowest factor 1.57, peak von Mises 519 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 6.51 at [10.1, -3.3, 36.9], up to 103, down to -137, von Mises 105 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.27 at [-12.2, 1.2, 32.3], up to 95, down to -275, von Mises 204 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 444 N; lowest factor 1.62, peak von Mises 500 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 6.29 at [10.1, -3.3, 36.9], up to 126, down to -117, von Mises 105 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.26 at [-12.2, 1.2, 32.3], up to 118, down to -255, von Mises 189 MPa
+
+Mesh fine at: inside 0.28 mm
+nodes 104383
+    2s nodes 104383 tets 68674 volume 308068.6
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 726 N; lowest factor 1.64, peak von Mises 501 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 5.45 at [8.2, 1.5, 33.0], up to 40, down to -248, von Mises 150 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.72 at [-12.1, 1.2, 32.2], up to 45, down to -286, von Mises 234 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 704 N; lowest factor 1.58, peak von Mises 516 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 5.25 at [8.2, 1.5, 33.0], up to 55, down to -245, von Mises 148 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.46 at [-12.1, 1.2, 32.2], up to 62, down to -288, von Mises 236 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 645 N; lowest factor 1.57, peak von Mises 517 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 5.23 at [8.2, 1.5, 33.0], up to 71, down to -230, von Mises 140 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.34 at [-12.1, 1.2, 32.2], up to 82, down to -278, von Mises 227 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 559 N; lowest factor 1.59, peak von Mises 510 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 5.31 at [8.2, 1.5, 33.0], up to 90, down to -207, von Mises 126 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.30 at [-12.1, 1.2, 32.2], up to 104, down to -260, von Mises 211 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 449 N; lowest factor 1.64, peak von Mises 494 MPa
+    oil hole inside at [10.2, 0.0, 33.2] factor 5.50 at [8.2, 1.5, 33.0], up to 111, down to -177, von Mises 109 MPa
+    oil hole inside at [-10.2, 0.0, 33.2] factor 4.31 at [-12.1, 1.2, 32.2], up to 129, down to -235, von Mises 190 MPa
+
+Mesh fine at: near 0.4 mm
+nodes 58482
+    1s nodes 58482 tets 35792 volume 307866.9
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 736 N; lowest factor 1.58, peak von Mises 519 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 9.66 at [42.1, -1.8, 17.8], up to 3, down to -159, von Mises 152 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 5.16 at [-41.7, -1.6, 18.0], up to 25, down to -279, von Mises 264 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 717 N; lowest factor 1.53, peak von Mises 537 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 9.24 at [42.1, -1.8, 17.8], up to 3, down to -166, von Mises 159 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.95 at [-41.9, -1.7, 17.8], up to 22, down to -294, von Mises 272 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 660 N; lowest factor 1.52, peak von Mises 538 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 9.13 at [42.1, -1.8, 17.8], up to 3, down to -168, von Mises 161 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.85 at [-41.9, -1.7, 17.8], up to 27, down to -296, von Mises 274 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 576 N; lowest factor 1.54, peak von Mises 529 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 9.19 at [42.1, -1.8, 17.8], up to 3, down to -167, von Mises 160 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.82 at [-41.9, -1.7, 17.8], up to 32, down to -292, von Mises 271 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 470 N; lowest factor 1.58, peak von Mises 512 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 9.37 at [42.1, -1.8, 17.8], up to 3, down to -164, von Mises 157 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.86 at [-41.9, -1.7, 17.8], up to 39, down to -283, von Mises 263 MPa
+
+Mesh fine at: near 0.25 mm
+nodes 64906
+    1s nodes 64906 tets 39924 volume 307697.5
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 735 N; lowest factor 1.52, peak von Mises 555 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 9.29 at [42.1, -1.8, 17.9], up to 3, down to -165, von Mises 157 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 5.12 at [-41.6, -1.4, 17.9], up to 28, down to -278, von Mises 262 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 712 N; lowest factor 1.46, peak von Mises 574 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 8.89 at [42.1, -1.8, 17.9], up to 3, down to -172, von Mises 164 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.95 at [-41.9, -1.7, 17.9], up to 22, down to -294, von Mises 280 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 650 N; lowest factor 1.46, peak von Mises 574 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 8.78 at [42.1, -1.8, 17.9], up to 3, down to -175, von Mises 166 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.84 at [-41.9, -1.7, 17.9], up to 27, down to -295, von Mises 282 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 562 N; lowest factor 1.48, peak von Mises 562 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 8.84 at [42.1, -1.8, 17.9], up to 3, down to -174, von Mises 165 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.81 at [-41.9, -1.7, 17.9], up to 33, down to -291, von Mises 278 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 450 N; lowest factor 1.54, peak von Mises 542 MPa
+    oil hole near at [43.0, 0.0, 19.0] factor 9.00 at [42.1, -1.8, 17.9], up to 3, down to -170, von Mises 162 MPa
+    oil hole near at [-43.0, 0.0, 19.0] factor 4.85 at [-41.9, -1.7, 17.9], up to 40, down to -282, von Mises 269 MPa
+
+Mesh fine at: far 0.4 mm
+nodes 90661
+    3s nodes 90661 tets 51055 volume 308151.2
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 751 N; lowest factor 1.68, peak von Mises 503 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 12.38 at [41.0, -0.0, -18.6], up to 1, down to -125, von Mises 118 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 7.05 at [-41.0, 0.8, -18.2], up to 18, down to -203, von Mises 185 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.1 kN, torque up to 374 N m, left over 731 N; lowest factor 1.62, peak von Mises 520 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 11.99 at [41.0, -0.0, -18.6], up to 2, down to -129, von Mises 122 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 6.78 at [-41.0, 0.8, -18.2], up to 19, down to -211, von Mises 192 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 673 N; lowest factor 1.61, peak von Mises 521 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 11.99 at [41.0, -0.0, -18.6], up to 2, down to -128, von Mises 121 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 6.70 at [-41.0, 0.8, -18.2], up to 21, down to -212, von Mises 193 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 588 N; lowest factor 1.64, peak von Mises 512 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 12.26 at [41.0, -0.0, -18.6], up to 3, down to -125, von Mises 118 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 6.66 at [-41.0, 0.8, -18.2], up to 26, down to -208, von Mises 189 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 480 N; lowest factor 1.70, peak von Mises 494 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 12.77 at [41.0, -0.0, -18.6], up to 3, down to -119, von Mises 113 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 6.71 at [-41.0, 0.8, -18.2], up to 32, down to -201, von Mises 183 MPa
+
+Mesh fine at: far 0.25 mm
+nodes 104785
+    2s nodes 104785 tets 59236 volume 308145.3
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 749 N; lowest factor 1.66, peak von Mises 492 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 12.38 at [41.0, -0.1, -18.6], up to 1, down to -125, von Mises 119 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 7.29 at [-41.0, 0.8, -18.2], up to 17, down to -197, von Mises 181 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.1 kN, torque up to 374 N m, left over 729 N; lowest factor 1.60, peak von Mises 508 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 11.99 at [41.0, -0.1, -18.6], up to 1, down to -129, von Mises 122 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 7.02 at [-41.0, 0.8, -18.2], up to 19, down to -204, von Mises 188 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 671 N; lowest factor 1.59, peak von Mises 509 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 12.00 at [41.0, -0.1, -18.6], up to 2, down to -128, von Mises 122 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 6.93 at [-41.0, 0.8, -18.2], up to 21, down to -204, von Mises 189 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 586 N; lowest factor 1.61, peak von Mises 500 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 12.27 at [41.0, -0.1, -18.6], up to 2, down to -125, von Mises 119 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 6.89 at [-41.0, 0.8, -18.2], up to 25, down to -201, von Mises 185 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 478 N; lowest factor 1.67, peak von Mises 484 MPa
+    oil hole far at [43.0, 0.0, -19.0] factor 12.79 at [41.0, -0.1, -18.6], up to 3, down to -119, von Mises 113 MPa
+    oil hole far at [-43.0, 0.0, -19.0] factor 6.94 at [-41.0, 0.8, -18.2], up to 31, down to -194, von Mises 179 MPa
+
+Mesh fine at: wall 0.4 mm
+nodes 70198
+    1s nodes 70198 tets 44441 volume 308082.1
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 673 N; lowest factor 1.59, peak von Mises 505 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.73 at [22.0, -2.6, 7.0], up to 556, down to -27, von Mises 472 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.66 at [-22.0, -2.5, 7.0], up to 579, down to -33, von Mises 499 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 657 N; lowest factor 1.54, peak von Mises 523 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.67 at [22.0, -2.6, 7.0], up to 575, down to -33, von Mises 489 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.60 at [-22.0, -2.5, 7.0], up to 600, down to -39, von Mises 517 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 607 N; lowest factor 1.53, peak von Mises 523 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.67 at [22.0, -2.6, 7.0], up to 576, down to -38, von Mises 490 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.59 at [-22.0, -2.5, 7.0], up to 602, down to -45, von Mises 518 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 534 N; lowest factor 1.56, peak von Mises 513 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.69 at [22.0, -2.6, 7.0], up to 566, down to -44, von Mises 481 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.62 at [-22.0, -2.5, 7.0], up to 591, down to -50, von Mises 508 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 441 N; lowest factor 1.61, peak von Mises 498 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.75 at [22.0, -2.6, 7.0], up to 546, down to -50, von Mises 464 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.67 at [-22.0, -2.5, 7.0], up to 571, down to -56, von Mises 490 MPa
+
+Mesh fine at: wall 0.28 mm
+nodes 106783
+    3s nodes 106783 tets 69707 volume 308106.0
+upper, 5000 rpm, pressure x1, peak 7.5 MPa: rod 28.8 kN, main 19.5 kN, torque up to 358 N m, left over 669 N; lowest factor 1.62, peak von Mises 518 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.66 at [22.0, -2.0, 6.9], up to 579, down to -29, von Mises 488 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.65 at [-22.0, -0.8, 6.8], up to 580, down to -36, von Mises 500 MPa
+upper, 6000 rpm, pressure x1, peak 7.8 MPa: rod 28.4 kN, main 20.2 kN, torque up to 374 N m, left over 650 N; lowest factor 1.56, peak von Mises 536 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.61 at [22.0, -2.0, 6.9], up to 599, down to -35, von Mises 504 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.59 at [-22.0, -0.8, 6.8], up to 602, down to -42, von Mises 519 MPa
+upper, 7000 rpm, pressure x1, peak 7.9 MPa: rod 26.6 kN, main 20.1 kN, torque up to 380 N m, left over 597 N; lowest factor 1.56, peak von Mises 537 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.60 at [22.0, -2.0, 6.9], up to 599, down to -41, von Mises 505 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.58 at [-22.0, -0.8, 6.8], up to 604, down to -47, von Mises 520 MPa
+upper, 8000 rpm, pressure x1, peak 7.9 MPa: rod 23.8 kN, main 19.6 kN, torque up to 378 N m, left over 519 N; lowest factor 1.58, peak von Mises 526 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.63 at [22.0, -2.0, 6.9], up to 587, down to -46, von Mises 496 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.61 at [-22.0, -0.8, 6.8], up to 594, down to -53, von Mises 512 MPa
+upper, 9000 rpm, pressure x1, peak 7.8 MPa: rod 20.2 kN, main 18.7 kN, torque up to 371 N m, left over 421 N; lowest factor 1.64, peak von Mises 508 MPa
+    oil hole wall at [23.5, 0.0, 11.0] factor 1.68 at [22.0, -2.0, 6.9], up to 566, down to -53, von Mises 478 MPa
+    oil hole wall at [-23.5, 0.0, 11.0] factor 1.66 at [-22.0, -0.8, 6.8], up to 574, down to -59, von Mises 495 MPa

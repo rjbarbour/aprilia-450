@@ -21,14 +21,15 @@ part "Piston" {
   let clip_x = 22.85
 
   sketch half on xz {
-    profile = polygon([[0, comp_h + dome_h], [dome_r, comp_h + dome_h], [dome_r + 4, comp_h], [r - land, comp_h], [r - land, comp_h - 6.5], [r, comp_h - 6.5], [r, -skirt], [r - 3.2, -skirt], [r - 3.2, 7], [r - 6.5, 10.5], [r - 6.5, comp_h - 7], [0, comp_h - 7]])
+    profile = polygon([[0, comp_h + dome_h], [dome_r, comp_h + dome_h], [dome_r + 4, comp_h], [r - land, comp_h], [r - land, comp_h - 6.5], [r, comp_h - 6.5], [r, -skirt], [r - 3.2, -skirt], [r - 3.2, 7], [r - 6.5, 10.5], [r - 6.5, comp_h - 7], [0, comp_h - 7]], corner: [0, 0, 0, 0, 0, 0, 0, 0, 2, 1.5, 4, 0])
   }
   body = revolve(half, axis: y)
   // why: three rings for oil control and ring life; the original has two. The ring pack sits 2.5 mm lower than first drawn, to keep about 3 mm of metal between the inlet valve pockets and the top groove
+  // why: the roots of the grooves are rounded, because sharp ones concentrate the stress. The radius must stay behind the ring: the grooves suit rings up to 2.9 mm wide on the radius, with 0.2 mm to spare
   sketch grooves on xz {
-    top = rect(3.4, 1.0, center: [r - 1.6, comp_h - 7])
-    second = rect(3.6, 1.0, center: [r - 1.7, comp_h - 11])
-    oil = rect(3.2, 2.0, center: [r - 1.5, comp_h - 15])
+    top = rect(4.6, 1.0, center: [r - 1.2, comp_h - 7], corner: 0.4)
+    second = rect(4.6, 1.0, center: [r - 1.2, comp_h - 11], corner: 0.4)
+    oil = rect(4.6, 2.0, center: [r - 1.2, comp_h - 15], corner: 0.4)
   }
   ring_grooves = cut(grooves, axis: y)
   // why: the oil that the lowest ring scrapes off the bore had no way out of its groove (#242). Four holes on each thrust side take it back inside the piston, clear of the pin bosses
@@ -46,15 +47,24 @@ part "Piston" {
     boss = circle(r: pin_d / 2 + 5.5) + rect(pin_d + 9, comp_h - 7, center: [0, (comp_h - 7) / 2])
   }
   boss_right = extrude(boss_plan, 22)
-  // why: the bosses met the crown in a sharp corner, and the calculated stress there was about 720 MPa at full load, several times what the alloy can take. The boss now widens where it meets the crown, a rounded corner joins the two, and a 5 mm panel carries part of the load out to the ring belt (calculated, model/checks/piston_stress.py)
+  // why: the bosses met the crown in a sharp corner, and the calculated stress there was about 720 MPa at full load, several times what the alloy can take. The boss now widens where it meets the crown, a rounded corner joins the two, and a 5.7 mm panel carries part of the load out to the ring belt. Every corner that carries load is rounded, on both bosses (calculated, tools/strength/piston, issue #250)
   sketch flare_plan on yz(10.3) { flare = polygon([[-13, 0], [13, 0], [13, 8], [20, 21.5], [-20, 21.5], [-13, 8]], corner: [0, 0, 8, 0, 0, 8]) }
   flare_right = extrude(flare_plan, 5.7)
-  sketch panel_plan on yz(11) { panel = polygon([[-11, 0], [11, 0], [17, 10], [30, 14.7], [30, 21.5], [-30, 21.5], [-30, 14.7], [-17, 10]], corner: [0, 0, 14, 0, 0, 0, 0, 14]) }
-  panel_right = extrude(panel_plan, 5)
-  boss_root = fillet(edges(near: [10.3, 0, comp_h - 7]), 4.5)
+  sketch panel_plan on yz(10.3) { panel = polygon([[-11, 0], [11, 0], [17, 10], [30, 14.7], [30, 21.5], [-30, 21.5], [-30, 14.7], [-17, 10]], corner: [0, 0, 14, 0, 0, 0, 0, 14]) }
+  panel_right = extrude(panel_plan, 5.7)
   boss_left = mirror(boss_right, across: yz)
   flare_left = mirror(flare_right, across: yz)
   panel_left = mirror(panel_right, across: yz)
+  root_right = fillet(edges(near: [10.3, 0, comp_h - 7]), 4.5)
+  root_left = fillet(edges(near: [-10.3, 0, comp_h - 7]), 4.5)
+  outer_a = fillet(edges(near: [20, 13, comp_h - 7]), 3)
+  outer_b = fillet(edges(near: [20, -13, comp_h - 7]), 3)
+  outer_c = fillet(edges(near: [-20, 13, comp_h - 7]), 3)
+  outer_d = fillet(edges(near: [-20, -13, comp_h - 7]), 3)
+  side_a = fillet(edges(near: [13, 13.411, 4.018]), 5)
+  side_b = fillet(edges(near: [13, -13.411, 4.018]), 5)
+  side_c = fillet(edges(near: [-13, 13.411, 4.018]), 5)
+  side_d = fillet(edges(near: [-13, -13.411, 4.018]), 5)
   // why: slipper skirt, to clear the crank webs and save weight
   sketch slipper on xz {
     side_a = rect(17, 30, center: [34, -5.5])
@@ -62,11 +72,19 @@ part "Piston" {
   }
   skirt_cut = cut(slipper)
   pin_bore = cut(along: [[-40, 0, 0], [40, 0, 0]], d: pin_d)
+  // why: the loaded pin bends and would press on the ends of its bores. Each bore therefore opens towards its ends, by 0.012 mm on the radius at the inner end, which is also rounded, and by 0.011 mm at the end of the pin (calculated, tools/strength/piston, issue #250)
+  sketch relief_plan on xy {
+    open_inner_a = path([16.7, pin_d / 2], arc([11.1, pin_d / 2 + 0.012], through: [13.9, pin_d / 2 + 0.003]), arc([10.3, pin_d / 2 + 0.812], through: [10.534, pin_d / 2 + 0.2463]), line([10, pin_d / 2 + 0.812]), line([10, pin_d / 2 - 0.5]), line([16.7, pin_d / 2 - 0.5]))
+    open_outer_a = path([17.5, pin_d / 2], arc([22.4, pin_d / 2 + 0.012], through: [19.95, pin_d / 2 + 0.003]), line([22.4, pin_d / 2 - 0.5]), line([17.5, pin_d / 2 - 0.5]))
+    open_inner_b = path([-16.7, pin_d / 2], arc([-11.1, pin_d / 2 + 0.012], through: [-13.9, pin_d / 2 + 0.003]), arc([-10.3, pin_d / 2 + 0.812], through: [-10.534, pin_d / 2 + 0.2463]), line([-10, pin_d / 2 + 0.812]), line([-10, pin_d / 2 - 0.5]), line([-16.7, pin_d / 2 - 0.5]))
+    open_outer_b = path([-17.5, pin_d / 2], arc([-22.4, pin_d / 2 + 0.012], through: [-19.95, pin_d / 2 + 0.003]), line([-22.4, pin_d / 2 - 0.5]), line([-17.5, pin_d / 2 - 0.5]))
+  }
+  relief = cut(relief_plan, axis: x)
   // why: a wire circlip in a groove at each end of the pin bore is meant to stop the pin walking out into the cylinder wall (not tested). The bosses are 3 mm longer than first drawn to carry the grooves
   // rough: groove and wire sizes are typical for a 17 mm pin, not from a maker's table; the removal notch is not drawn
   sketch clip_plan on xy {
-    groove_a = rect(1.3, 0.7, center: [clip_x, pin_d / 2 + 0.3])
-    groove_b = rect(1.3, 0.7, center: [-clip_x, pin_d / 2 + 0.3])
+    groove_a = circle(d: 1.3, center: [clip_x, pin_d / 2])
+    groove_b = circle(d: 1.3, center: [-clip_x, pin_d / 2])
   }
   clip_grooves = cut(clip_plan, axis: x)
   // why: the centre of the crown is raised dome_h under the chamber roof to raise the compression ratio; the squish face outside it stays flat, 1.0 mm from the head. With the pockets below, the ratio measures about 11.78:1 (calculated from the model's chamber volume, 20.8 cc on a 0.5 mm grid, give or take 0.3 cc)
