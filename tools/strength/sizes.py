@@ -22,6 +22,16 @@ def bore(part, name):
     return float(re.search(rf"^\s*{name} = cut\(along: .*, d: ([\d.]+)\)", text, re.M).group(1))
 
 
+def rod_thread():
+    """The rod's tapped hole for a bolt, in rod.part: the thread's diameter and pitch, the clearance hole's diameter, and the heights above the joint where the thread begins and ends."""
+    text = (MODEL / "source/rod.part.txt").read_text()
+    clear, deep = map(float, re.search(r"^\s*bolt_clear_a = hole\(.*, d: ([\d.]+), depth: ([\d.]+)\)", text, re.M).groups())
+    size, pitch, tapped = map(float, re.search(r'^\s*bolt_tap_a = hole\(.*, thread: "M([\d.]+)x([\d.]+)".*, thread_depth: ([\d.]+)\)', text, re.M).groups())
+    shoulder = float(re.search(r"\[ear, ([\d.]+)\]", text).group(1))
+    seat = parameter("rod", "seat_z")
+    return size, pitch, clear, seat + deep, min(shoulder, seat + tapped)
+
+
 def _mouths():
     """The ends of the crank's oil holes. pin: where they leave the crankpin on its leading side, -y; inside: where they meet the drillings in it; far and
     near: the two ends of the hole across each main journal, away from the crankpin and toward it; wall: the thin metal between each drilling and the groove round the crankpin."""
