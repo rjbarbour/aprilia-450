@@ -197,8 +197,11 @@ def rating_of(build, shaft, side):
     return BOX["ratings"][shaft][side], 3
 
 
-def bearing_life(build, runs, states=STATES):
-    """Basic rating life in hours (ISO 281) of each gearbox bearing over the ride, and each state's share of the damage."""
+def bearing_life(build, runs, states=STATES, shock=None):
+    """Basic rating life in hours (ISO 281) of each gearbox bearing over the ride, and each state's share of the damage.
+
+    `shock` multiplies every load; the factor in inputs.json is used where none is given."""
+    shock = BOX["shock"] if shock is None else shock
     out = {}
     for shaft in ("main", "out"):
         for side in (0, 1):
@@ -212,7 +215,7 @@ def bearing_life(build, runs, states=STATES):
                 if shaft == "out":
                     a, b = TEETH[s["gear"] - 1]
                     rpm *= a / b
-                load = BOX["shock"] * shaft_loads(s["gear"], r["torque"], build.sprockets[0], build.planes)[shaft][side]
+                load = shock * shaft_loads(s["gear"], r["torque"], build.sprockets[0], build.planes)[shaft][side]
                 damage.append(s["share"] * rpm * 60 / (1e6 * (rating * 1000 / load) ** exponent))
             out[shaft, side] = 1 / sum(damage), np.array(damage) / sum(damage)
     return out
@@ -246,13 +249,14 @@ def checks(builds):
     res = [("Shares of running time add up to one", f"{sum(x['share'] for x in STATES):.3f}", abs(sum(x["share"] for x in STATES) - 1) < 1e-9),
            ("Power at 70 mph, against the figure of about 14 kW on issue #8", f"{road_power(s) / 1000:.1f} kW", abs(road_power(s) - hand) < 1 and abs(road_power(s) / 14000 - 1) < 0.05),
            ("Engine speed at 70 mph, 15/48, against 7,629 rpm in tools/modified", f"{crank_speed(s, builds[0].__dict__):,.0f} rpm", abs(crank_speed(s, builds[0].__dict__) / 7629 - 1) < 0.002)]
-    # Work done on the output shaft against work into the mainshaft: chain pull times its speed against the power put in
+    # Work done on the output shaft against work into the mainshaft: the chain pull of shaft_forces times its speed against the power put in
     torque, rpm = 40.0, 6000.0
     for gear in range(1, 6):
         a, b = TEETH[gear - 1]
         out_rpm = rpm * PRIMARY[0] / PRIMARY[1] * a / b
         r = BOX["chain_pitch"] / 2000 / math.sin(math.pi / 15)
-        pull = torque * PRIMARY[1] / PRIMARY[0] * b / a / r
+        _, (chain, _) = shaft_forces(gear, torque, 15)["out"][0]
+        pull = np.hypot(*chain)
         if abs(pull * r * out_rpm / (torque * rpm) - 1) > 1e-9:
             raise SystemExit("gearbox torque and speed do not agree")
     res.append(("Set life of two equal bearings, against 2^(-0.9) of one", f"{set_life([1000, 1000]):.0f} h", abs(set_life([1000, 1000]) / (1000 * 2 ** -0.9) - 1) < 1e-3))
@@ -328,7 +332,7 @@ def main():
             f"The last column is how fast the coolant warms if the radiators fall short by {COOL['surplus']:.0%} of the heat.", ""]
     out += table(["Engine", "State", "Heat, kW", "Flow, l/min", "Flow for each 1,000 rpm, l/min", "Conductance needed, W/K", "Warming, K a minute"], cooling)
     out += ["## Gearbox bearings, both engines", "", f"Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by {BOX['shock']:g} for shock. "
-            "The set life treats all four as ball bearings. The modified engine uses the positions along the shafts drawn in `model/original` and the custom engine those drawn in `model/source`. Clean oil is assumed. Dirt, water and preload shorten it and are not included.", ""]
+            "The set life uses the spread of lives of ball bearings for all four, roller bearings included. The modified engine uses the positions along the shafts drawn in `model/original` and the custom engine those drawn in `model/source`. Clean oil is assumed. Dirt, water and preload shorten it and are not included.", ""]
     out += table(["Engine", "Bearing", "Kind", "Rating, kN", "Life, h", "Most of the damage"], lives)
     sets = {b.name: [float(row[4].replace(",", "")) for row in lives if row[0] == b.name] for b in builds if any(row[0] == b.name for row in lives)}
     out += ["The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:", ""]
