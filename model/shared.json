@@ -87,6 +87,8 @@
     "main_z": {"value": 14.24, "status": "assumed", "about": "Gearbox mainshaft, above the crank"},
     "pump_y": {"value": 41.95, "status": "assumed", "about": "Oil pump shaft, behind the crank"},
     "pump_z": {"value": -63.6, "status": "assumed", "about": "Oil pump shaft, above the crank"},
+    "coolant_spigot": {"value": 16, "status": "assumed", "about": "Coolant hose spigots on the water pump, barrels and heads, outside diameter"},
+    "coolant_spigot_bore": {"value": 11, "status": "assumed", "about": "The same spigots, bore"},
     "water_reach": {"value": 33, "status": "assumed", "about": "Water pump shaft, from the lay shaft"},
     "water_turn": {"value": 11.4, "status": "assumed", "about": "Water pump shaft, turned forward from straight above the lay shaft"},
     "guard_a_y": {"value": 116.23, "status": "assumed", "about": "Upper sprocket guard screw, behind the crank"},
@@ -211,6 +213,9 @@
     "water_neck": {"value": 29, "status": "assumed", "about": "Water pump body, diameter of the neck in the alternator cover"}
   },
   "copies": [
+    {"in": ["coolant.py"], "text": "TUBE, WET = {coolant_spigot}, {coolant_spigot_bore}"},
+    {"in": ["head.part.txt"], "text": "coolant_out = tube(along: [[-52, -21, 39.5], [-76, -21, 39.5]], d: {coolant_spigot})"},
+    {"in": ["head.part.txt"], "text": "coolant_bore = cut(along: [[-45, -21, 39.5], [-77, -21, 39.5]], d: {coolant_spigot_bore})"},
     {"in": ["barrel.part.txt", "head.part.txt", "head_gasket.part.txt", "piston.part.txt", "piston_ring.part.txt"], "text": "param bore: length = {bore} in"},
     {"in": ["cases.py"], "times": 2, "text": "_mouth_plan on front_cut { m = circle(d: {bore + 10.2}) }", "why": "the barrel's spigot is the bore plus 10, with 0.2 of clearance"},
     {"in": ["cases.py"], "times": 2, "text": "_mouth_plan on rear_cut { m = circle(d: {bore + 10.2}) }"},

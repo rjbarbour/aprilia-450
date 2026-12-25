@@ -115,8 +115,8 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 
 | Engine | Bearing | Kind | Rating, kN | Life, h | Most of the damage |
 |---|---|---|---|---|---|
-| Modified original | Input shaft, left | ball | 9.95 | 1,766 | Overtaking, full throttle, 97% |
-| Modified original | Input shaft, clutch side | roller | 32.5 | 38,788 | Dual carriageway, 70 mph, 50% |
+| Modified original | Input shaft, left | ball | 9.95 | 2,240 | Overtaking, full throttle, 97% |
+| Modified original | Input shaft, clutch side | roller | 32.5 | 34,737 | Overtaking, full throttle, 48% |
 | Modified original | Output shaft, sprocket side | roller | 32.5 | 10,603 | Overtaking, full throttle, 88% |
 | Modified original | Output shaft, right | ball | 14.3 | 9,394 | Dual carriageway, 70 mph, 70% |
 | Custom | Input shaft, left | ball | 9.95 | 9,188 | Overtaking, full throttle, 53% |
@@ -128,7 +128,7 @@ The life of the four as a set is the time at which the chance that at least one 
 
 | Engine | Life of the set, h |
 |---|---|
-| Modified original | 1,371 |
+| Modified original | 1,625 |
 | Custom | 751 |
 
 ## Gearbox bearings, hardest pull
@@ -139,5 +139,5 @@ First gear on 15/44, with all the weight of bike and rider on the rear wheel and
 |---|---|---|---|---|---|---|
 | Output shaft, sprocket side | Modified original | roller | 7.9 | 11.9 | 27 | 3.40 and 2.27 |
 | Output shaft, sprocket side | Custom | roller | 11.3 | 17.0 | 27 | 2.38 and 1.59 |
-| Input shaft, clutch side | Modified original | roller | 6.2 | 9.3 | 27 | 4.35 and 2.90 |
+| Input shaft, clutch side | Modified original | roller | 6.3 | 9.4 | 27 | 4.31 and 2.87 |
 | Input shaft, clutch side | Custom | ball | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |

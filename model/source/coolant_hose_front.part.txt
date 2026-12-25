@@ -1,0 +1,12 @@
+partdown 2
+part "Coolant hose, pump to front barrel" {
+  // Written by model/generators/coolant.py. Engine axes
+  // why: a moulded hose, because the bends are too tight for straight hose. It runs over the breather's outlet hose and stays clear of the mount spacer and the frame
+  // rough: a route, not a made hose. The bend radius, 24 mm on the centre line, is 1.5 times the bore (assumed for a moulded elbow)
+  material "EPDM hose with polyester braid" (density: 0.0012 g/mm3)
+  color "#22252a"
+  bought
+  designation "Moulded coolant hose, 16 mm bore, 2.5 mm wall, SAE J20 R4 or like it"
+  route = tube(along: [[97.57, -63.44, 160.72], [78.23, -65.14, 169.22], [14.80, -57.10, 213.20], [9.40, -59.90, 167.10], [11.80, -60.60, 158.04], [11.80, -67.59, 137.49]], d: 21, bend: 24, wall: 2.5)
+  frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
