@@ -15,6 +15,7 @@ another with an oil film. It does not show that a part is fastened, and it is ta
 Exit code: 0 nothing unexpected; 1 a fault, or a record that is out of date; 2 a file cannot be read.
 """
 import base64
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -70,9 +71,10 @@ def meshes(project):
         whole = built(project, folder)
         shapes = whole["shapes"]
         coarse = {body["shape"]: name_of(body) for body in whole["bodies"] if shapes[body["shape"]]["tolerance"] > FINE}
-        # One at a time, because the command does all its work in one process. The finer mesh can come under another key.
-        for shape, body in coarse.items():
-            alone = built(project, folder, body)
+        # Each run of the command works in one process, so a few run side by side. The finer mesh can come under another key.
+        with concurrent.futures.ThreadPoolExecutor(max(1, (os.cpu_count() or 1) - 1)) as pool:
+            meshed = list(pool.map(lambda body: built(project, folder, body), coarse.values()))
+        for (shape, body), alone in zip(coarse.items(), meshed):
             if [name_of(one) for one in alone["bodies"]] != [body]:
                 raise Problem(f"asked for the mesh of {body} alone and was given {[name_of(one) for one in alone['bodies']]}")
             shapes[shape] = alone["shapes"][alone["bodies"][0]["shape"]]
