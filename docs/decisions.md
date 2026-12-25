@@ -308,7 +308,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Water pump.** The body carries its own shaft in two 61900 ball bearings (10 x 22 x 6), with a 28 mm impeller, one seal for the coolant, one for the oil and an open drain between them. The original has a documented fault at this seal (bulletin 2006-Q04). A leak from either seal is meant to show below the pump before one fluid reaches the other. Five M5 screws hold the pump to the alternator cover.
 - **Filter bypass.** A valve in the outer end of the filter element opens at 100 kPa (proposed), so that a blocked element should not stop the oil to the bearings. Its 6 mm port is larger than the 5.1 mm that the flow needs (calculated, [`tools/budgets`](../tools/budgets/results.md)).
-- **Not drawn yet.** The relief valve should spill into the pump's inlet and not into the clutch chest, and the oil pump's body has to grow. The reasons and figures are in `tools/budgets/results.md`.
+- **Not drawn at the time.** The relief valve should spill into the pump's inlet and not into the clutch chest, and the oil pump's body has to grow. Both are drawn since D-64. The reasons and figures are in `tools/budgets/results.md`.
 
 **Interface.** No frame mount, output shaft or port face changes.
 
@@ -729,6 +729,29 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch that brings its own spacer or releases outward.
+
+## D-64 A longer oil pump, and a relief valve that spills into the pump's inlet, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. Figures are calculated in [`tools/budgets`](../tools/budgets/results.md) unless marked. Sizes are chosen in drafting (assumed).
+
+- **Pump.** The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
+- **Offset body.** The body stands 2.25 mm to one side of the shaft's axis, because the outer rotors do. A 38 mm outer rotor then has 4 mm of metal round it.
+- **Relief valve.** It opens at 500 kPa (assumed). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
+- **Metal round the valve.** At least 4.5 mm stands round the valve's bore and the passage (measured). The case has not been solved for stress with them in this shape.
+- **Filter.** The element stays at 30 mm across, 12 mm inside and 24 mm long, with about 71 cm² of paper. At the rev limit each cm² passes 0.11 l/min, against 0.06 to 0.1 in usual car filters (recalled). It is accepted because a longer element needs a longer tower, which would hang below the sump floor, a new element loses only 7 kPa with hot oil at the rev limit, it has a bypass, and it is to be renewed at every oil change.
+- **Oil in the tank.** The lowest level in the tank should allow for about 300 cm³ of oil that lies in the side chests and the breather's rooms when the bike points steeply downhill (calculated in [`oilpockets.py`](../model/checks/oilpockets.py), D-59).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the valve's spill into the clutch chest | That chest's rotors would have to sweep 3.74 cm³ a turn instead of 1.39, and the pump would be about 38 mm long |
+| A relief valve inside the pump | It would save the passage in the case, but the pump would no longer accept a bought cartridge |
+| Two scavenge sets, with the side chests joined | The chest that empties first would let air in, and the other would then drain badly |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The rotors, the ports, the plates and the strainers over the two pickups are not drawn, and no supplier's rotors are chosen. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. The way to the oil cooler still loses more pressure than the allowance.
+
+Reversal: bought rotors of another width or offset, a relief cartridge with another outlet, or an oil analysis that shows the filter letting dirt past.
 
 ## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
 

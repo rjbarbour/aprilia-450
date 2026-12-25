@@ -10,7 +10,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 2. **Design for light load and many turns.** The reference ride needs 14 kW at 70 mph and under 2 kW on the lanes, yet the crank turns about 5.6 million times in 25 hours (calculated).
 3. **Check strength on the load cases in section 3.** Full throttle at low speed sets the rod bearing load. The limiter sets the pull on the rods. The hardest pull in first gear sets the load on the gearbox output bearing. The highest torque that the pipe model allows, near 7,000 rpm, sets the load on the main bearings, their walls and the heads.
 4. **The modified engine's gearbox bearings reach 500 hours in the calculation, on assumed riding.** The earlier figure of about 340 hours took the bearing beside the sprocket for a ball bearing. Aprilia fitted a roller bearing there (documented, reference data section 11). As fitted, the four bearings reach about 730 hours as a set at 48 N m, and about 1,160 with the roller bearing that D-30 adds at the clutch end of the input shaft (calculated, section 6). Harder riding than assumed would bring both figures below 500.
-5. **The custom engine's oil and coolant circuits are not finished** (#13). The separate engine and gearbox oils, the feeds to the heads, the water pump, the filter bypass and the oil cooler are drawn. The drawn oil pump is too short for the rotors it needs, the oil's way to the cooler loses too much pressure at high speed, and the hoses to the radiators and the thermostat are not drawn (sections 7 and 8).
+5. **The custom engine's oil and coolant circuits are not finished** (#13). The separate engine and gearbox oils, the feeds to the heads, the water pump, the filter bypass and the oil cooler are drawn. The oil pump's rotors and ports are not drawn, the oil's way to the cooler loses too much pressure at high speed, and the hoses to the radiators and the thermostat are not drawn (sections 7 and 8).
 6. **The custom engine's exhaust rocker now has a roller** (draft, D-41). The calculated contact stress is above the guide limit for a sliding follower and about two thirds of a documented limit for a rolling one. No catalogue roller fits, so its ring has to be made to order (D-49). The gentler inlet lobe and its spring, which meet the targets on paper (D-21), still need a cam grinder's and a spring maker's view.
 7. **At the same road speed, both engines put no more heat into the coolant and oil than the original does.** This is a comparison on one model, not proof that the original's cooling is enough.
 8. **The modified engine depends on the condition of its original parts.** Their stresses have not been checked, because their shapes and alloys are not known.
@@ -335,7 +335,7 @@ The custom model draws the collar and seats the sprocket against it, so the spro
 
 ## 7. Lubrication
 
-**The custom engine's oil circuit is unsettled** (#13). The routes are drawn, but the pump, the relief valve's return and the way to the cooler have to change. The list at the end of this section names what is open.
+**The custom engine's oil circuit is unsettled** (#13). The routes are drawn, but the pump's rotors are not, and the way to the cooler has to change. The list at the end of this section names what is open.
 
 Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, and the oil tank in the frame. The oil is SAE 10W-60 (documented for the original, reference data section 2; taken for the custom engine).
 
@@ -345,10 +345,10 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Heat into the oil at 70 mph | 4.3 kW (calculated, [`tools/duty`](../tools/duty/results.md)) | 4.3 kW (calculated, same) |
 | Oil flow needed to carry the heat for a 20 °C rise | not worked out | 8 l/min at 70 mph on 15/48, 12 l/min at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)) |
 | Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 7.4 l/min at 9,000 rpm (calculated, same). The piston jets are counted but not drawn |
-| Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same); the pump is drawn as a block |
+| Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same); the pump's body is drawn long enough for its rotors, which are not drawn (D-64) |
 | Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
-| Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.2 to 1 if the relief valve spills into the pump's inlet. If it spills into the clutch chest as drawn, 3.5 to 1 is enough with hot oil, and about 4.6 to 1 is needed with oil near 0 °C. The ratios come from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
-| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.11 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** change it at every oil change |
+| Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.2 to 1, because the relief valve spills into the pump's inlet (D-64). The ratio comes from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
+| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.11 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** keep this size and change it at every oil change (D-64) |
 
 **Basis, custom engine.** These requirements are drawn:
 
@@ -362,8 +362,8 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 
 These points are **unsettled** and wait for #13:
 
-1. **The oil pump is too short.** Its four rotor sets need 32 mm if the relief valve spills into the pump's inlet, and 38 mm if it spills into the clutch chest as drawn. The drawn body is 26 mm long (calculated, [`tools/budgets`](../tools/budgets/results.md)).
-2. **The relief valve should spill into the pump's inlet** (D-36). With cold oil at high speed, spilling into the clutch chest could fill it (calculated, same).
+1. **The oil pump's rotors, ports and plates are not drawn.** The body is long enough for the calculated widths of the four sets (D-64), and no supplier's rotors are chosen.
+2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 165 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
 3. **The way to the cooler loses too much pressure.** It is calculated to lose 98 kPa at 9,000 rpm, without the core, against an allowance of 50 kPa (assumed). The drillings, unions and elbows should be wider. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
 4. **The oil galleries cross the case joint with only sealant between them.** A leak there would starve the bearings (inferred). The seal belongs with the joint's tightening on #14.
 5. **The crankpin should be drilled to its leading side only** (proposal, section 6). The crank's strength and the oil supply have to be checked first.
