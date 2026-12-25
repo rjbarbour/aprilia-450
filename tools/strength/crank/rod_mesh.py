@@ -16,11 +16,13 @@ if __name__ == "__main__":
     gmsh.option.setNumber("General.NumThreads", 4)
     occ, solids = gmsh.model.occ, []
     for step in sys.argv[5:]:
-        solids += [s for s in occ.importShapes(step) if s[0] == 3]
+        # each part is halved before they are joined: halving the joined body lost the original engine's rod altogether
+        solids += occ.intersect([s for s in occ.importShapes(step) if s[0] == 3], [(3, occ.addBox(0, -500, -500, 500, 1000, 1000))])[0]
     if len(solids) > 1:
         solids, _ = occ.fuse(solids[:1], solids[1:])
-    solids, _ = occ.intersect(solids, [(3, occ.addBox(0, -500, -500, 500, 1000, 1000))])
     occ.synchronize()
+    if not [t for d, t in solids if d == 3]:
+        raise SystemExit("no solid is left to mesh")
     gmsh.model.addPhysicalGroup(3, [t for d, t in solids if d == 3], 1)
     for name, value in {"MeshSizeMax": size, "MeshSizeMin": finest, "MeshSizeFromCurvature": per_turn, "Algorithm3D": 10}.items():
         gmsh.option.setNumber("Mesh." + name, value)
