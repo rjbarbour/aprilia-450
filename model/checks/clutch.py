@@ -1,6 +1,6 @@
 # The clutch's torque capacity, its springs, the travel and pull of its release, and its drag. Reads the sizes from the part files.
 # Run:  python3 model/checks/clutch.py [project folder]          no build needed
-import math, pathlib, re, sys
+import json, math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else paths.PROJECT)
 text = {p: (root / (p + '.part.txt')).read_text() for p in ('clutch_spring', 'clutch_hub', 'clutch_pack', 'pressure_plate', 'release_piece', 'release_shaft', 'lifter_plate', 'clutch_basket', 'release_bearing')}
@@ -73,7 +73,8 @@ print('  push %.0f N, limit for a steady axial load %.0f N (half of the static r
 print('  static safety factor %.1f (static rating over half of the axial load, no radial load while the clutch is pulled in)' % (C0 / (open_ / 2)))
 hours = (C / (axial * open_)) ** 3 * 1e6 / (60 * 9000 * 22 / 56)
 print('  life with the clutch held in at 9,000 rpm of the crank %.0f h. With the clutch in for %.0f%% of %d h (assumed), that uses %.0f%% of the bearing\'s life' % (hours, SHARE * 100, LIFE, 100 * SHARE * LIFE / hours))
-face = math.pi / 4 * (47 ** 2 - 30 ** 2)                       # mm2, the floor of the left bearing's seat outside its 30 mm relief (sizes from the drawing)
+seat = json.load(open(paths.GENERATORS.parent / 'shared.json'))['dimensions']['input_left_d']['value']
+face = math.pi / 4 * (seat ** 2 - 30 ** 2)                     # mm2, the floor of the left bearing's seat outside its 30 mm relief (the relief's size is from the drawing)
 print('  pressure on the floor of the left bearing\'s seat %.1f MPa' % (open_ / face))
 print('\nPlate gap when released, if shared evenly: %.3f mm a face' % (lift / FACES))
 for name, eta in (('oil at 90 C', 0.017), ('oil at 20 C', 0.30)):      # Pa s, 10W-60 (recalled)
