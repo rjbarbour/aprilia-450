@@ -1,6 +1,6 @@
 # Stress and fatigue of the custom engine's main parts
 
-These scripts work out the stress in the custom engine's main bearing walls, crank, rods, cylinder head, exhaust rocker, primary gears and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14, #170 and #251). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the piston, the studs, the timing gears and the rod bolts.
+These scripts work out the stress in the custom engine's main bearing walls, crank, rods, pistons, cylinder head, exhaust rocker, primary gears and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14, #170, #250 and #251). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the studs, the timing gears and the rod bolts.
 
 Every result is calculated, most of it from assumed strengths and an uncalibrated cylinder model. Nothing has been built or tested. A result above the target does not show that a part is safe.
 
@@ -85,6 +85,16 @@ python3 $S/rocker/rocker.py $W/rocker.step
 
 `--finest 0.65` gives a finer mesh, and `--pin held` holds the bore still, as the build tool's own stress test does.
 
+**Piston and gudgeon pin**
+
+```
+for P in piston wrist_pin rod small_end_bush; do sh $ENGINE_CAD $M --only $P.part --step $W/$P.step; done
+python3 $S/piston/piston.py $W/piston.step $W/wrist_pin.step $W/rod.step $W/small_end_bush.step $W/pressures.npz $W/piston.npz --size 3.2 --fine 0.75
+python3 $S/piston/fatigue.py $W/piston.npz
+```
+
+`--ball X,Y,Z,RADIUS,SIZE` meshes one place more finely. The ring grooves need it, because their root radius is 0.4 mm. `--film 0.7` gives a hotter piston, `--film 1.4` a cooler one, and `--jet` adds an oil jet under it.
+
 **Primary gears**
 
 ```
@@ -105,6 +115,7 @@ python3 $S/gears/primary.py
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).
 - **Rocker.** The bore bears on the pin only where the two touch, without friction. The pin bends as a beam that the cam cap holds rigidly. The stress close to the roller's pin and the valves is left out, because it depends on how the load is spread. The allowance is 0.33 of an assumed yield strength of 650 MPa, as in decision D-41.
 - **Primary gears.** The drawn teeth have sharp roots, so the script draws them again as a standard hob cuts them. It solves the section of each gear, not the whole gear. One pair of teeth carries the whole load at the worst point of the turn; with tooth errors so large that the tip carries it alone, the stress would be 39% higher. The share for uneven load assumes 20 µm of misalignment. The formulas for pitting life and uneven load are those of ISO 6336, recalled.
+- **Piston and pin.** One half is solved. The pin presses on the bosses and on the small-end bush only where they touch, without friction, and it bends freely. The oil film between them is left out, so the pressure at the ends of the bores is higher than it should be in a running engine. The heat taken away by the rings, the skirt and the oil is assumed, and set so that the crown and the pin bores fall at the hot end of a documented range for car engines. The side force on the skirt is left out. The full cylinder pressure is put in the top ring's groove, which is more than reaches it.
 - **Lugs.** The highest stress is at corners and still changes with the mesh, so use the range from several element sizes.
 - **Mesh.** The solvers were not compared with a second program. Each script was run again in this form on 24 December 2026 and gave the result that it had given before (the crank 1.75 at 2,000 rpm on the 42 N m curve, the head 1.23, the left lug 3.0 kN and the right 2.1 kN up and down). The force left over on each balanced part is printed, and it should be small beside the loads. `head/gas.py` then had its clearance volume corrected, which lowers the gas film from 575 to 571 W/m²K; the head's lowest factors stay at 1.23 and 1.31.
 
@@ -119,6 +130,7 @@ python3 $S/gears/primary.py
 | `crank/` | Mesh and fatigue of the crank, and of the rod with its cap |
 | `head/` | Gas film, coolant flow, temperature, stress and fatigue of the head, and how many full warm-ups the metal between its exhaust valves lasts |
 | `rocker/` | Stress and fatigue factor of the exhaust rocker on a loose pin |
+| `piston/` | Temperature, contact pressure, stress and fatigue factors of the piston, its pin bores and its gudgeon pin |
 | `gears/` | Root stress, contact stress and factors of the primary gears |
 | `lug/` | Load that each upper mount lug carries at the target factor |
 | `head/gas.json` | Written by `head/gas.py` |

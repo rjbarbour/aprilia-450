@@ -700,3 +700,40 @@ Drafting choice made by Claude, not by the owner, for issue #258. It replaces th
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a shell maker's or crank maker's own rule for the hole's place, or signs of wear beside the hole after a run.
+
+## D-73 Rounded pin bosses and opened pin bores in the custom engine's piston (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #250. Nothing has been built or tested. The figures are calculated and are in [`piston_pin.txt`](../model/checks/results-1798161279-c80a/piston_pin.txt), unless marked.
+
+- **Alloy.** The piston stays in forged 2618. Its hot fatigue strength now has sources: at 10 million cycles 116 MPa at 200 °C, 95 at 250 and 63 at 300 (documented, read from figure 12 of [Han and others, 2026](https://doi.org/10.1002/adem.202503187)), and at 100 million cycles 82 MPa at 200 °C and 49 at 315 (documented, [Giacopini and others, 2015](https://iris.unimo.it/retrieve/e31e1250-9de7-987f-e053-3705fe0a095a/Manuscript_Rev2.pdf)). No equal data was found for 4032, so it is not chosen.
+- **Fault.** The earlier piston had a rounded root on the right boss and a sharp one on the left. The inner edges of its pin bores, its circlip grooves and its ring grooves were sharp too, so no stress there could settle.
+- **Shape.** Both bosses have the same radii: 4.5 mm where they meet the crown on the inside, 3 mm on the outside and 5 mm at the panels. The ring grooves have a 0.4 mm root radius that starts 0.23 mm behind the ring. The circlip grooves are round. Each pin bore opens towards its ends, by 0.012 mm on the radius at the inner end and 0.011 mm at the end of the pin, because the loaded pin bends. The bore should be made to within 0.004 mm of that shape (assumed).
+- **Mass.** The piston weighs 227.8 g, 3.6 g more.
+- **Method.** The pin, the bosses and the small end are solved in contact, at the temperatures of full throttle. Two meshes agree within 3%.
+
+| Place | Lowest factor on the average cycle, first and finer mesh | Target |
+|---|---|---|
+| Pin bores | 1.59, 1.60 | 1.5, met |
+| Crown, on its top face | 1.45, 1.49 | 1.5, missed |
+| Roots of the ring grooves | 1.15, 1.16 | 1.5, missed |
+| Gudgeon pin | 1.85, 1.82 | 1.5, met on a recalled strength |
+
+**Why the two shortfalls are accepted for the draft.**
+
+1. In the ring grooves most of the stress is steady. It comes from the crown being hotter than the metal below it. The sum cuts it to what the aged alloy can hold without yielding, and counts all of that. Hot aluminium creeps, so part of it should fade. With none of it left the lowest factor is 1.52.
+2. The full cylinder pressure is put in the top ring's groove, which is more than reaches it.
+3. The crown comes out at 314 °C at its centre and 324 °C at its edge (calculated from assumed heat flows), above the documented range for car engines with port injection, 270 to 310 °C ([DieselNet](https://dieselnet.com/tech/combustion_piston-cool.php)). An oil jet under each piston is allowed for in the oil account but is not drawn. If a jet cooled the whole inside of the piston, the crown would be at 262 °C, and the factors would be 1.95 in the bores, at least 2.2 at the crown and 1.35 in the grooves. That is the best case, because the cooling is assumed and a real jet wets only part of the inside. Issue #296 holds the jets.
+
+**What would make it worse.** If the oil and the rings took away 30% less heat, the crown would reach 342 °C and the factors would be 1.31, 1.20 and 1.10. On the strongest single cycles the factors are 1.10, 1.36 and 1.10. On the strength at 100 million cycles they are 1.13, 1.12 and 0.97. The engine needs about 3.4 million cycles at full throttle in 500 hours (calculated from the share in section 2 of the design basis), so the strength at 10 million is used.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A thicker land under the top ring, 3.6 mm instead of 3.0 | It raised the lowest factor in the grooves by only 0.03 |
+| A larger radius under the crown, 6 mm | It added 1.3 g and did not raise the factor in the grooves |
+| Bores opened by 0.025 mm at the inner end | The pin then pressed on a shorter length, and the factor fell to 1.15 |
+
+**Not covered.** The side force on the skirt, the stress of warming up and cooling down, and the oil film in the bores. The pin presses on the edge of the small-end bush with about 440 MPa where the bush ends squarely. The bush's ends need the same slight opening. No piston maker has been asked.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; or an engine without oil jets that runs hotter than assumed.
