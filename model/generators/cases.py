@@ -311,9 +311,9 @@ def spare_pockets(hand):
         cut(name + '_core', x or depth, depth, pocket_plan('polygon([%s])' % ', '.join('[%s, %s]' % q for q in points)))
     if hand > 0:
         L.append('  // why: the chain pulls the output shaft\'s left bearing to the rear, which bends the 5 mm end wall between that bearing and the gearbox\'s front and top walls. It is 10 mm thick there, except under the bearing\'s retaining plate (#207)')
-        L.append('  sketch end_wall_pad_plan on yz(56.5) { pad = offset(offset((polygon([[out_y, out_z], [168.3, 98.4], [131.7, 97], [105.2, 84.4], [92, 61.8], [92, 26]]) & offset(core_shape(1), -4)) - circle(r: 31, center: [out_y, out_z]) - circle(r: 8.5, center: [out_y - 28.58, out_z + 16.5]), -3), 3) }')
+        L.append('  sketch end_wall_pad_plan on yz(56.5) { pad = offset(offset((polygon([[out_y, out_z], [168.3, 98.4], [131.7, 97], [105.2, 84.4], [92, 61.8], [92, 26]]) & offset(core_shape(1), -4)) - circle(r: 31.3, center: [out_y, out_z]) - circle(r: 8.8, center: [out_y - 28.58, out_z + 16.5]), -3), 3) }')
         L.append('  end_wall_pad = extrude(end_wall_pad_plan, 5.5, down: true)')
-        L.append('  end_wall_pad_foot = fillet(edges(near: [56, 162.03, 75]), 2.5)')          # it passes 0.5 mm below the edge of the bearing's retaining plate
+        L.append('  end_wall_pad_foot = fillet(edges(near: [56, 162.03, 75]), 2.5)')          # it passes about 0.6 mm below the edge of the bearing's retaining plate
         L.append('  end_wall_pad_corners = fillet(edges(near: [51, 96.4, 47.2]) + edges(near: [51, 108, 55.1]), 3)')
     if hand < 0: cut('output_bearing_back', 65, 5.5, pocket_plan('circle(r: 22, center: [out_y, out_z]) & offset(chest_shape(1), -5)'))          # 5.5 mm stays behind the output shaft's right bearing, and 5 mm in the chest's wall
     return '\n'.join(L) + '\n'
@@ -552,6 +552,8 @@ part "Crankcase, left half" {
   // Two bosses for the sprocket guard screws, ahead of the sprocket and outside the chain
   sketch guard_boss_plan on yz(57) { bosses = circle(d: 13, center: [116.23, 78.42]) + circle(d: 14, center: [109.5, 73]) + circle(d: 13, center: [108.83, -10.57]) }
   guard_bosses = extrude(guard_boss_plan, 9)
+  // why: the end wall beside the output shaft's bearing bends most here, so the corner between the upper boss and the chest's wall is rounded, by 1 mm so that it stays clear of the guard's ear (#207)
+  guard_boss_corner = fillet(edges(near: [66, 106.361, 73.382]), 1)
   frame guard_face = place(origin: [66, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   // why: 8 deep, so that the lower hole stops short of the input shaft's bearing seat. The guard's screws go 6 mm into the case
   guard_taps = hole(guard_face, at: [[116.23, 78.42], [108.83, -10.57]], thread: "M6", depth: 8, thread_depth: 6.8)
