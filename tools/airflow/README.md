@@ -60,20 +60,20 @@ Each group of cases answers a question that could change a part of the custom en
 | Question | Cases | Answer (calculated) |
 |---|---|---|
 | Does the drawn chamber let the valves flow? | Each port at each lift, with the valve pockets as drawn and opened out at 45° | Partly. At full lift the inlet flows 62 l/s as drawn and 76 l/s with the pockets opened out. The straight pocket sits close round the valve head and holds the air back |
-| Does the 4 mm joint between the throttle body and the head matter to the flow? | The spacer as drawn, an open gap, and no gap | Hardly. The three flow 60.0, 59.5 and 59.0 l/s, which is within 2% of each other. The joint has to seal and to hold the throttle body, but its bore does not limit the air |
-| How much does the butterfly cost at full throttle? | The spacer with and without the butterfly | About 4%: 60.0 l/s with it and 62.8 without |
-| Is the mesh fine enough? | Full inlet lift with smaller cells | 62.2 l/s became 63.0, a change of 1.4% |
+| Does the 4 mm joint between the throttle body and the head matter to the flow? | The spacer as drawn, an open gap, and no gap | Hardly. The three flow 60.1, 59.5 and 59.1 l/s, which is within 2% of each other. The joint has to seal and to hold the throttle body, but its bore does not limit the air |
+| How much does the butterfly cost at full throttle? | The spacer with and without the butterfly | About 4%: 60.1 l/s with it and 62.8 without |
+| Is the mesh fine enough? | Full inlet lift with smaller cells | 62.1 l/s became 63.0, a change of 1.5% |
 
 ## What the results change
 
 1. **The torque limit of 42 N m in the [design basis](../../docs/design-basis.md) fits the calculated peak but not the whole range.** The middle estimates peak at 43 to 44 N m between 6,000 and 7,000 rpm, and the 10 to 90% range reaches 48 to 50. At 2,000 rpm, where the design basis finds the highest bearing load, the middle estimate is only 34 to 35 N m, and the range reaches 38.
-2. **The power figures that assume 42 N m up to the limiter are too high for the sport tunings.** The middle estimates are 52 hp (range 46 to 58) for the modified engine at 10,000 rpm and 47 hp (41 to 52) for the custom engine at 9,000, because torque falls at high speed. A constant 42 N m would give 59 and 53 hp at those speeds. In the adventure tuning, at 8,000 rpm, they are 47 hp (40 to 47) and 45 hp (40 to 47).
-3. **Opening out the custom head's valve pockets is a trade, not a clear gain.** It adds about 3.6 N m at 9,000 rpm (range 1.6 to 4.8) and takes away 1 to 2 N m below 5,000 rpm, because it lowers the compression ratio from 11.3 to about 10.2. A higher piston crown could restore the ratio, which has not been studied.
-4. **Inlet length can suit a tuning.** With 300 mm outside the head instead of 200, the custom engine gains about 3 to 4 N m at 5,000 to 6,000 rpm and loses about 1.5 at 8,000. That would suit the adventure tuning if the motorcycle has room, which has not been checked.
+2. **The power figures that assume 42 N m up to the limiter are too high for the sport tunings.** The middle estimates are 52 hp (range 46 to 58) for the modified engine at 10,000 rpm and 47 hp (42 to 52) for the custom engine at 9,000, because torque falls at high speed. A constant 42 N m would give 59 and 53 hp at those speeds. In the adventure tuning, at 8,000 rpm, they are 47 hp (40 to 47) and 45 hp (39 to 47).
+3. **Opening out the custom head's valve pockets is a trade, not a clear gain.** It adds about 3.2 N m at 9,000 rpm (range 1.4 to 4.4) and takes away 1 to 2 N m below 5,000 rpm, because it lowers the compression ratio from 11.3 to about 10.2. A higher piston crown could restore the ratio, which has not been studied.
+4. **Inlet length can suit a tuning.** With 300 mm outside the head instead of 200, the custom engine gains about 4 N m at 5,000 to 6,000 rpm and loses about 2 at 8,000. That would suit the adventure tuning if the motorcycle has room, which has not been checked.
 
 ## How far to trust it
 
-- **Against a measured engine.** The model was compared with a KTM 510 single, using published dimensions and no adjustment (`results.md`). Its mean torque is within 3%, and its error at a single speed is about 8% (root mean square) and up to 13%. It puts the highest torque at too low a speed. The comparison takes the KTM's valve flow from the opened-out custom port, because the KTM's own flow is not published.
+- **Against a measured engine.** The model was compared with a KTM 510 single, using published dimensions and no adjustment (`results.md`). Its mean torque is within 3%, and its error at a single speed is about 8% (root mean square) and up to 14%. It puts the highest torque at too low a speed. The comparison takes the KTM's valve flow from the opened-out custom port, because the KTM's own flow is not published.
 - **Against other models.** Oxford Brookes measured a 75° V-twin at 33.3 and 35.1 N m at 3,000 and 3,500 rpm, where the commercial program GT-Power had given 40.1 and 41.3 (documented, [Stevens, 2020](https://radar.brookes.ac.uk/radar/file/1a3e7ddb-32c2-4c9f-b7ca-db4368a3edd5/1/Stevens2020V-TwinEngine.pdf)). A model of this kind can therefore read 15 to 18% high before it is matched to the engine.
 - **Peaks and dips.** Do not rely on the speed of any one peak. It depends on pipe lengths that are assumed.
 - **Differences between engines** are more reliable than the levels, because the engines share most errors.
@@ -99,17 +99,17 @@ python3 tools/airflow/knock.py             # rewrites knock.md from knock.csv, i
 
 | Engine, 45 °C air, 95 RON | Where the margin is missing | Proposed change |
 |---|---|---|
-| Modified, 12:1 | 2,000 to 5,000 rpm. It needs 114, 104, 100 and 96 octane at 2,000, 3,000, 4,000 and 5,000 rpm with the earliest burn tried | Later ignition, so that half the fuel has burned at about 21°, 14°, 11° and 9° after top dead centre at those speeds instead of 8° |
-| Custom as drawn, 11.3:1 | 2,000 to 4,000 rpm. It needs 110, 100 and 96 | The same, with half the fuel burned at about 18°, 12° and 9° |
+| Modified, 12:1 | 2,000 to 4,000 rpm. It needs 112, 103 and 98 octane at 2,000, 3,000 and 4,000 rpm with the earliest burn tried | Later ignition, so that half the fuel has burned at about 20°, 14° and 10° after top dead centre at those speeds instead of 8° |
+| Custom as drawn, 11.3:1 | 2,000 and 3,000 rpm. It needs 108 and 99 | The same, with half the fuel burned at about 17° and 11° |
 
 These are proposals for issue #197. They cost up to about 2% of the torque at 2,000 rpm and 1% or less above it (calculated), so neither a lower compression ratio nor a torque limit is proposed. With 98 RON the burn can be about 2° earlier. At a steady 70 mph both engines have a margin of 24 octane numbers or more.
 
 **Uncertainty.**
 
-1. The six sets of inputs spread the result by about 2 to 6 octane numbers either way.
+1. The six sets of inputs spread the result by about 1 to 8 octane numbers either way.
 2. Against nine published test-engine results, the method asks for between 0.3 too little and 11.9 too much. For the eight cases on gasoline the largest excess is 4.7. It therefore tends to overstate knock.
 3. Those tests ran at 600 and 900 rpm, on a slow engine with a different chamber. The method is unchecked at the speeds used here.
 4. Hot spots, deposits, uneven mixture, differences between cycles and heat lost by the last of the unburned gas are left out. The strongest cycles knock first, so an average cycle with no margin to spare can still knock now and then.
-5. The original at 13:1 needs 120 octane at 2,000 rpm in the same sum, unless it also burns later. That is consistent with an ignition map that is later at low speed, but its map is not held.
+5. The original at 13:1 needs 118 octane at 2,000 rpm in the same sum, unless it also burns later. That is consistent with an ignition map that is later at low speed, but its map is not held.
 
 The modified engine's margin is smallest where the calculation is least certain, so ignition should be set on a dyno with knock detection, starting later than the angles above.
