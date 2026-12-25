@@ -120,7 +120,7 @@ def made():
 
 def savings(rows, est):
     lines = made() + ["### Where mass could come off", "",
-             "Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
+             "Every change of step 1 is now drawn or dropped. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
     total, body, notes = {}, [], []
     for n, s in enumerate(get("mass", "savings"), 1):
         if "grams" in s:
@@ -138,14 +138,12 @@ def savings(rows, est):
     lines += ["Basis of each saving, by its number:", "", *notes, ""]
     inertia = get("mass", "added_inertia")
     webs = [inertia / r ** 2 for r in reversed(get("mass", "added_radius"))]
-    after = [est[1] - total[1][i] / 1000 for i in (2, 1, 0)]
     kg = lambda x: f"{x[1]:.1f} ({x[0]:.1f} to {x[2]:.1f})"  # noqa: E731
     lines += table(["Account, complete and dry with the oil cooler", "kg"], [
         ["Working target, not confirmed by the owner (decision D-43)", f"{get('mass', 'target'):.1f}"],
         ["Today", f"{est[1]:.1f}"],
-        ["After step 1", kg(after)],
-        ["After steps 1 and 2", kg([a - total[2][i] / 1000 for a, i in zip(after, (2, 1, 0))])],
-        ["After step 1, with half as much crank inertia again", kg([a + w for a, w in zip(after, webs)])]])
+        ["After step 2", kg([est[1] - total[2][i] / 1000 for i in (2, 1, 0)])],
+        ["Today, with half as much crank inertia again", kg([est[1] + w for w in webs])]])
     lines += [f"The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is {inertia:,.0f} kg mm², which section 4 of the design basis allows for and does not adopt. "
               f"At a radius of {get('mass', 'added_radius')[1]:.0f} mm on the crank webs it would weigh {webs[1]:.1f} kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.", ""]
     return lines
