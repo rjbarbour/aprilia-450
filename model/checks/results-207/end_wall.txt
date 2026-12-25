@@ -1,35 +1,73 @@
 The thicker end wall of the gearbox in the left case half (issues #207 and #294, decision D-63), 2026-12-25.
 Everything here is calculated. Nothing has been built or tested.
 
-SHAPE. The left half of commit 30047d4: the pad that makes the wall 10 mm thick instead of 5 mm, a 2.5 mm radius round its foot,
-3 mm radii at its front corners, a 3 mm radius round the foot of the output shaft's boss outside, a 1 mm radius beside the sprocket
-guard's upper boss, and the 47 mm seat for the input shaft's left bearing.
+SHAPE. The left half as model/generators/cases.py writes it in the commit that holds this file, with the 47 mm seat for the input shaft's
+left bearing, the selector's cuts and the oil jet drillings. Decision D-63 lists the changes to the wall. They add about 45 g.
 
-LOADS. First and second gear at 47.5 N m at the crank (the upper torque estimate): the chain's pull and the gears' forces on the
-four gearbox bearings, and the primary gears' force on the main bearings, from tools/duty. Each load goes from nothing to its full
-value and back. Second gear puts 5.2 kN on the input shaft's left bearing. No shock factor.
+LOADS. First and second gear at 47.5 N m at the crank (the upper torque estimate), from tools/duty: the forces on the output shaft's
+left bearing (outL) and the input shaft's left bearing (shL). Each load goes from nothing to its full value and back. Each bearing
+pushes on the loaded half of its seat only, because a warm aluminium seat grows away from the steel ring. No shock factor.
 
-MATERIAL. Cast A356-T6 with a fatigue strength of 52.5 MPa (assumed). Target factor 1.5 (assumed).
+MATERIAL. Cast A356-T6: fatigue strength 52.5 MPa (assumed), tensile strength 234 MPa (documented). Target factor 1.5 (assumed).
 
-METHOD. whole_case.py solves both halves as one body on a coarse mesh of about 714,000 nodes. place_detail.py then cuts out a block
-of 34 mm round each place, meshes it with elements down to 1.2 and then 0.6 mm, and moves its cut faces as in the whole case.
+METHOD. tools/strength/case/gearbox_wall.py. The half is cut at y = 65 mm and held there and on the joint face.
+The report of the two element sizes round the bearings:
 
-LOWEST FATIGUE FACTORS                                  first gear       second gear
-elements down to, mm                                    1.2     0.6      1.2     0.6
-outside of the wall at (60, 112, 45)                    1.81    1.84     1.79    1.83    the lowest place in the wall
-outside of the wall at (60, 116, 54)                    1.91    1.92     1.82    1.85
-corner beside the guard's upper boss (66, 106, 74)      2.04    1.96     2.09    2.06
-the pad's end inside at (56, 160, 62)                   2.45    2.49     2.36    2.44
-below the output shaft's bearing at (57, 151, 0)        2.74    2.72     2.19    2.23
-the pad's front corner at (51, 97, 47)                  3.20    3.08     3.36    2.75
-The last two were solved before the pad's edge moved 0.3 mm and before the radius beside the guard's boss was added.
-The figures are for elements that agree to within 5%, except the pad's front corner, which was still falling in second gear.
+  gear 1, outL: 11.8 kN
+  gear 1, shL: 1.0 kN
+  gear 2, outL: 11.8 kN
+  gear 2, shL: 5.2 kN
+gear 1, elements of 2 mm, 326043 nodes: the lowest fatigue factors
+  1.76  at [56, 180, 37]
+  1.92  at [57, 182, 46]
+  1.99  at [57, 150, -2]
+  2.06  at [56, 160, 62]
+  2.08  at [51, 190, 45]
+  2.17  at [56, 180, 29]
+  2.41  at [66, 104, 77]
+  2.42  at [62, 179, 57]
+gear 2, elements of 2 mm, 326043 nodes: the lowest fatigue factors
+  1.76  at [57, 150, -2]
+  2.02  at [56, 180, 37]
+  2.10  at [56, 160, 62]
+  2.19  at [50, 197, -20]
+  2.25  at [56, 180, 27]
+  2.31  at [56, 182, -25]
+  2.39  at [56, 177, 18]
+  2.42  at [54, 105, 36]
+  gear 1, outL: 11.8 kN
+  gear 1, shL: 1.0 kN
+  gear 2, outL: 11.8 kN
+  gear 2, shL: 5.2 kN
+gear 1, elements of 1.5 mm, 444667 nodes: the lowest fatigue factors
+  1.79  at [51, 190, 45]
+  1.81  at [56, 179, 37]
+  1.96  at [56, 160, 63]
+  1.96  at [58, 181, 46]
+  1.99  at [57, 150, -2]
+  2.15  at [56, 190, 53]
+  2.20  at [56, 180, 26]
+  2.34  at [63, 179, 57]
+gear 2, elements of 1.5 mm, 444667 nodes: the lowest fatigue factors
+  1.76  at [57, 150, -2]
+  2.03  at [56, 160, 62]
+  2.07  at [56, 179, 37]
+  2.21  at [56, 180, 26]
+  2.23  at [56, 180, -27]
+  2.30  at [50, 197, -20]
+  2.32  at [56, 170, -15]
+  2.34  at [64, 179, 5]
 
-BEFORE. The 5 mm wall of version 1798169773-fb0b has 0.8 to 1.0 here, and its sharp corners were still falling with the element size.
+The lowest factor agrees to within 1% between the two sizes, and every place listed for both agrees to within 6%.
 
-LEFT OUT
-- The whole-case solve that gives the movements has the pad and the 47 mm seat, but not the oil jet drillings, the two new bosses in
-  the alternator chest, the 2.5 mm radius at the pad's foot, or the recess above the swingarm pivot that now runs up to z 95 mm.
-  The first three are in the blocks where they fall inside one. None of them is near the wall except the radius.
-- Firing at the same time, the clutch release's push of 2.27 kN on the seat's floor, the preload of the bearing seats' press fits,
-  a snatch of the chain, and the stress left by casting.
+BEFORE, with the same load, from the repeat review's own meshes (first gear, second gear):
+  with the first pad (commit f01fe3f): (57,151,0) 1.44, 1.33; (57,177,46) 1.42, 1.54; behind the bearing at (56,189,31) 1.10, 1.11;
+  at the input bearing's seat (54,85,35) 1.09 in second gear
+With a bearing that also pulls on its seat, the 5 mm wall of version 1798169773-fb0b had 0.8 to 1.0, and the first pad 1.79.
+
+GAPS, measured in the model. The retaining plate stands 0.66 mm or more from the case at its edge. Its lobes are 13 mm across instead of
+15 mm, because the lower one would have touched the boss of the selector's drilling at (146.3, -17.9). The whole model has 586 bodies, and
+the build tool found no overlap. The walls round the input bearing's seat are 4.9 mm or more (model/checks/bearingwall.py).
+
+LEFT OUT. Firing at the same time, the forces that the right half passes through the joint, the clutch release's push of 2.27 kN on the
+seat's floor, a snatch of the chain, the threads of the plate's screws and their clamp, and the stress left by casting.

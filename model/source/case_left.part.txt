@@ -124,7 +124,7 @@ part "Crankcase, left half" {
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [45, 20.51, 20.51]) + edges(near: [45, 5, -28.57]) + edges(near: [45, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [60, 20.51, 20.51]) + edges(near: [60, 5, -28.57]) + edges(near: [60, -28.9, 2]), 2.5)
-  sketch box_core_plan on yz(56) { deep = box_shape(1) - circle(r: 28.5, center: [main_y, main_z]) - circle(r: 12, center: [sel_y, sel_z]) - circle(r: 24.5, center: [drum_y, drum_z]) - circle(r: 7, center: [146.3, -17.88]) - circle(r: 9, center: [front_fork_y, front_fork_z]) - circle(r: 9, center: [rear_fork_y, rear_fork_z]) - circle(r: 9, center: [108.83, -10.57]) - rect(14, 40, center: [main_y + 2, main_z - 40]) - rect(6, 34, center: [out_y, out_z - 60]) - rect(24, 110, center: [201, 35]) }
+  sketch box_core_plan on yz(56) { deep = box_shape(1) - circle(r: 28.5, center: [main_y, main_z]) - (circle(r: 33, center: [main_y, main_z]) & rect(44, 34, center: [main_y - 14, main_z + 17])) - circle(r: 12, center: [sel_y, sel_z]) - circle(r: 24.5, center: [drum_y, drum_z]) - circle(r: 7, center: [146.3, -17.88]) - circle(r: 9, center: [front_fork_y, front_fork_z]) - circle(r: 9, center: [rear_fork_y, rear_fork_z]) - circle(r: 9, center: [108.83, -10.57]) - rect(14, 40, center: [main_y + 2, main_z - 40]) - rect(6, 34, center: [out_y, out_z - 60]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 18)
   // why: this half carries the selector drum's smaller bearing and the left ends of both fork shafts, as the original's does. Blind seats hold the fork shafts endways
   // rough: the seats' depths are drawn to fit
@@ -172,9 +172,13 @@ part "Crankcase, left half" {
   sketch front_deck_b_core_plan on yz(65) { pocket = offset(offset(polygon([[-47.1, 88.6], [-45.4, 89.2], [-40.7, 94.6], [-44.6, 99.4], [-48.6, 101.4], [-54.4, 98.6], [-56.1, 96.1], [-53.6, 92.9]]), -3), 3) }
   front_deck_b_core = cut(front_deck_b_core_plan, depth: 18)
   // why: the chain pulls the output shaft's left bearing to the rear, which bends the 5 mm end wall between that bearing and the gearbox's front and top walls. It is 10 mm thick there, except under the bearing's retaining plate (#207)
-  sketch end_wall_pad_plan on yz(56.5) { pad = offset(offset((polygon([[out_y, out_z], [168.3, 98.4], [131.7, 97], [105.2, 84.4], [92, 61.8], [92, 26]]) & offset(core_shape(1), -4)) - circle(r: 31.3, center: [out_y, out_z]) - circle(r: 8.8, center: [out_y - 28.58, out_z + 16.5]), -3), 3) }
+  sketch end_wall_pad_plan on yz(56.5) { pad = offset(offset((polygon([[out_y, out_z], [168.3, 98.4], [131.7, 97], [105.2, 84.4], [92, 61.8], [78, 52], [66, 38], [66, 20], [92, 20]]) & offset(core_shape(1), -4)) - circle(r: 31.3, center: [out_y, out_z]) - circle(r: 8.8, center: [out_y - 30.31, out_z + 17.5]), -3), 3) }
   end_wall_pad = extrude(end_wall_pad_plan, 5.5, down: true)
   end_wall_pad_foot = fillet(edges(near: [56, 162.03, 75]), 2.5)
+  // why: a warm bearing can only push on its seat, and pushes the rear of its boss against the box's rear wall. The end wall is 10 mm thick between the two (#207)
+  sketch end_wall_rear_plan on yz(56.5) { pad = offset(offset(rect(24, 56, center: [180, out_z - 6]) - circle(r: 31.3, center: [out_y, out_z]) - circle(r: 8.8, center: [out_y + 30.31, out_z + 17.5]), -2), 2) }
+  end_wall_rear = extrude(end_wall_rear_plan, 5.5, down: true)
+  end_wall_rear_foot = fillet(edges(near: [56, 181.5, out_z]), 2.5)
   end_wall_pad_corners = fillet(edges(near: [51, 96.4, 47.2]) + edges(near: [51, 108, 55.1]), 3)
   // why: the front bore stops 33 mm into this half, so the metal behind it is cored from the alternator chest, leaving 5 mm round the bore, the deck flange and the stud bosses
   sketch blind_plan on yz(65) { pocket = rect(42, 64, center: [-63.49, 53.46], turn: 139.9 deg, corner: 6) }
@@ -292,10 +296,14 @@ part "Crankcase, left half" {
   lay_circlip_groove = cut(along: [[73.5, lay_y, lay_z], [74.6, lay_y, lay_z]], d: 22)
   // why: a 6303 bearing, 17 x 47 x 14. The original's 6203 has too low a static rating for full torque in second gear, and here it also takes the push of the clutch release (decision D-71)
   mainshaft_bore = cut(along: [[37, main_y, main_z], [54, main_y, main_z]], d: 47)
+  mainshaft_bore_corner = fillet(edges(near: [54, main_y, main_z + 23.5]), 0.8)
   // why: the shaft's end and the bearing's inner ring touched the floor of this bore. A relief 1 mm deep gives them room
   mainshaft_relief = cut(along: [[53, main_y, main_z], [55, main_y, main_z]], d: 30)
   // why: the output bearing goes in from inside the gearbox, as in the original, against a shoulder on its outer side; a plate with three screws holds it, and the oil seal goes in from outside. The first draft's pocket was closed on both sides
   sketch out_boss_plan on yz(half_w) { boss = circle(d: 78, center: [out_y, out_z]) }
+  // why: a warm bearing pushes the rear of this boss against the box's rear wall, across a neck 5 mm thick (#207)
+  sketch out_boss_rear_plan on yz(57) { rear = circle(r: 44.5, center: [out_y, out_z]) & rect(20, 52, center: [184, out_z]) }
+  output_boss_rear = extrude(out_boss_rear_plan, 9)
   output_boss = extrude(out_boss_plan, 20)
   // why: the same bend on the outside, where the boss meets the wall
   output_boss_foot = fillet(edges(near: [60, out_y - 39, out_z]), 3)
@@ -303,7 +311,7 @@ part "Crankcase, left half" {
   output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 34)
   seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: 40)
   frame plate_seat = place(origin: [55, out_y, out_z], z: [-1, 0, 0], x: [0, 1, 0])
-  plate_taps = hole(plate_seat, at: [[0, 33], [-28.58, -16.5], [28.58, -16.5]], thread: "M5", depth: 11, thread_depth: 9)
+  plate_taps = hole(plate_seat, at: [[0, 35], [-30.31, -17.5], [30.31, -17.5]], thread: "M5", depth: 11, thread_depth: 9)
   // Two bosses for the sprocket guard screws, ahead of the sprocket and outside the chain
   sketch guard_boss_plan on yz(57) { bosses = circle(d: 13, center: [116.23, 78.42]) + circle(d: 14, center: [109.5, 73]) + circle(d: 13, center: [108.83, -10.57]) }
   guard_bosses = extrude(guard_boss_plan, 9)
@@ -461,9 +469,9 @@ part "Crankcase, left half" {
   frame lay_circlip_seat = place(origin: [73.55, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
   frame main_bearing = place(origin: [47, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
   frame out_bearing = place(origin: [62.5, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame plate_tap_1 = place(origin: [52, out_y, out_z - 33], z: [-1, 0, 0], x: [0, 1, 0])
-  frame plate_tap_2 = place(origin: [52, out_y - 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
-  frame plate_tap_3 = place(origin: [52, out_y + 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
+  frame plate_tap_1 = place(origin: [52, out_y, out_z - 35], z: [-1, 0, 0], x: [0, 1, 0])
+  frame plate_tap_2 = place(origin: [52, out_y - 30.31, out_z + 17.5], z: [-1, 0, 0], x: [0, 1, 0])
+  frame plate_tap_3 = place(origin: [52, out_y + 30.31, out_z + 17.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame out_seal_seat = place(origin: [76, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   // why: a pin pressed into each island carries a starter idler. The holes stop short of the crank chamber
   idler_pin_a = cut(along: [[45.5, -46.26, -12.80], [66, -46.26, -12.80]], d: 9)
