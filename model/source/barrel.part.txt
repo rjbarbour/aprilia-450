@@ -41,8 +41,8 @@ part "Cylinder barrel" {
   studs = hole(deck, at: [[stud_x, stud_y], [-stud_x, stud_y], [stud_x, -stud_y], [-stud_x, -stud_y]], d: 10.5)
   // why: two ring dowels round head studs, at opposite corners, line the head up with the bore
   head_dowels = hole(deck, at: [[stud_x, stud_y], [-stud_x, -stud_y]], d: 14, depth: 6.3)
-  case_pin_hole = cut(along: [[-35.5, -35.5, -1], [-35.5, -35.5, 5.3]], d: 5)
-  frame case_pin = place(origin: [-35.5, -35.5, 0], z: [0, 0, 1], x: [1, 0, 0])
+  case_pin_hole = cut(along: [[-27.4, -39.1, -1], [-27.4, -39.1, 5.3]], d: 4)
+  frame case_pin = place(origin: [-27.4, -39.1, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame ring_seat = place(origin: [0, 0, -9], z: [0, 0, 1], x: [1, 0, 0])
   // Screws for the chain guide and the pivot of the tensioner blade. Both cylinders use one casting; each is drilled on the sides its chain needs, because the slack run is on the exhaust side at the front and on the valley side at the rear
   // The lines from here to the end of this block are written by model/generators/chainpath.py

@@ -146,7 +146,7 @@ def savings(rows, est):
         ["After steps 1 and 2", kg([a - total[2][i] / 1000 for a, i in zip(after, (2, 1, 0))])],
         ["After step 1, with half as much crank inertia again", kg([a + w for a, w in zip(after, webs)])]])
     lines += [f"The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is {inertia:,.0f} kg mm², which section 4 of the design basis allows for and does not adopt. "
-              f"At a radius of {get('mass', 'added_radius')[1]:.0f} mm on the crank webs it would weigh {webs[1]:.1f} kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor beyond the one that decision D-35 asks for.", ""]
+              f"At a radius of {get('mass', 'added_radius')[1]:.0f} mm on the crank webs it would weigh {webs[1]:.1f} kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.", ""]
     return lines
 
 

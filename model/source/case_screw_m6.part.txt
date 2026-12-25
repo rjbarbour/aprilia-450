@@ -5,7 +5,7 @@ part "Case joint screw M6" {
   bought
   designation "Socket head cap screw M6 x {length} with captive washer, class 10.9"
   param length: length = 75 in 60..90 "Length under the washer"
-  // why: 9 N m on a screw with a friction coating of 0.10 to 0.14 holds the joint without stripping the case's thread when hot (calculated, #14, D-52). The original's figure has not been read from the manual
+  // why: 9 N m on a screw with a friction coating of 0.10 to 0.14 holds the joint without stripping the case's thread when hot (calculated, #14, D-55). The original's figure has not been read from the manual
   sketch half on xz { profile = polygon([[0, 1.6 - length], [3, 1.6 - length], [3, 0], [6, 0], [6, 1.6], [5, 1.6], [5, 7.6], [0, 7.6]]) }
   screw = revolve(half, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
