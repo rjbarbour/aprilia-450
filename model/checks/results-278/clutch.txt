@@ -1,0 +1,29 @@
+Clutch of the custom engine. Calculated from the drawn stand-in clutch, whose sizes are assumed
+
+Springs, 6 of them: 30.7 N/mm each, 332 N new, 301 N on plates worn by 1 mm, 378 N released
+  shear stress released 826 MPa; solid at 23.8 mm against 26.0 mm released
+Lining 52.0 to 61.0 mm radius, 16 faces, mean friction radius 56.6 mm, pressure on the lining 0.83 MPa
+
+Torque, N m              static    sliding   new, holds  worn, holds worn, slipping
+low-friction oil          0.106      0.094          191          174            154
+high-friction oil         0.152      0.132          274          249            216
+Needed: 122 N m to carry the engine, 180 with the margin asked for
+
+Release: the blade stops 1.19 mm short of the nose with the arm at rest at 28 degrees, on new plates
+  new plates   shaft turns from 7.4 to -17.5 degrees for 1.5 mm of lift, cable moves 12.9 mm, most cable pull 253 N, 57 N at the lever
+               the nose touches the blade from 0.07 to -0.06 mm off the clutch's axis, and up to 5.64 mm from the shaft's axis, whose radius is 6.0
+  worn plates  shaft turns from 24.5 to -0.8 degrees for 1.5 mm of lift, cable moves 13.1 mm, most cable pull 243 N, 55 N at the lever
+               the nose touches the blade from -0.21 to 0.10 mm off the clutch's axis, and up to 4.98 mm from the shaft's axis, whose radius is 6.0
+  new plates released: the nose presses with 2269 N on the blade's flat end, which is square to the clutch's axis. Only friction pushes the piece sideways: up to 227 N at a coefficient of 0.10
+  line contact between nose and blade: 1394 MPa (both hardened; limit not sourced)
+  bending stress in the shaft at the notch: 221 MPa. Supports 19.5 mm below and 18.5 mm above the blade; the bush carries 1164 N
+
+The release pushes the input shaft toward the left bearing, 6203. Path: hub, thrust washer, basket sleeve, spacer, clutch-side bearing's inner ring, shaft, left bearing, left case half
+  push 2269 N, limit for a steady axial load 2375 N (half of the static rating of 4750 N, documented for the 6200 series, https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf): 96% of it
+  static safety factor 4.2 (static rating over half of the axial load, no radial load while the clutch is pulled in)
+  life with the clutch held in at 9,000 rpm of the crank 379 h. With the clutch in for 3% of 500 h (assumed), that uses 4% of the bearing's life
+  pressure on the floor of the left bearing's seat 3.5 MPa
+
+Plate gap when released, if shared evenly: 0.094 mm a face
+  drag at a 1,900 rpm idle with the gaps full of oil at 90 C: up to 2.3 N m
+  drag at a 1,900 rpm idle with the gaps full of oil at 20 C: up to 41.0 N m

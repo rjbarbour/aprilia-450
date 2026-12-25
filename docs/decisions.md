@@ -668,3 +668,25 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a measured clamp or friction outside these ranges; a foundry that asks for thicker walls or for draft.
+
+## D-62 A spacer and two shoulders that hold the custom engine's input shaft and clutch hub endways (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #278. Nothing has been built or tested. Sizes are chosen in drafting (assumed) unless marked, because no original input shaft was measured. The push, the bearing's load and its life are in [`clutch.txt`](../model/checks/results-278/clutch.txt).
+
+- **Fault.** Nothing was drawn between the clutch basket's bearing sleeve and the clutch-side bearing of the input shaft, 23 mm away. The hub nut had nothing to clamp against, and no drawn face took the inward push of the clutch release. The left bearing stood 2 mm from the shaft's shoulder. The original has a spacer under its clutch housing (documented, reference data section 4, item 14).
+- **Spacer.** A hardened steel spacer, 25 x 30 mm and 22.85 mm long, stands between the sleeve and the bearing's inner ring. A 40 mm flange at its outer end stops the basket moving inward. An O-ring of 25.12 x 1.78 mm in its bore is meant to stop engine oil creeping along the shaft into the gearbox.
+- **Shoulders.** A 31 mm collar on the shaft stands against the inner side of the same ring, so the hub nut clamps the hub, the sleeve, the spacer and the ring together. The shoulder at the left bearing now stands 0.1 mm from that bearing. The shaft can therefore move 0.1 mm endways as drawn, besides the play inside the bearings. A shim sets this on assembly.
+- **Basket.** Its sleeve is 0.15 mm longer than the basket, which is the basket's end clearance.
+- **Oil seal.** It runs on the spacer, so it changes from 25 x 40 x 7 to 30 x 40 x 7 mm. Its seat in the right case half stays, and the hole between the seal and the bearing widens from 30 to 34 mm.
+- **Path of the push.** The release pushes the hub inward with 2.27 kN (calculated). The push passes through the sleeve, the spacer and the shaft to the left bearing, and from there into the left case half. That bearing, a 6203, may carry a steady axial load of up to 2.38 kN, which is half of its static rating (documented, [SKF](https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf)). The push is 96% of that limit. If the clutch is pulled in for 3% of 500 hours (assumed), it uses about 4% of the bearing's life (calculated).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Let the larger clutch-side bearing take the push | Its outer ring goes in from the gearbox, so nothing holds it against an inward push. It would need a plate and screws inside the gearbox |
+| Keep the 25 mm seal and end the spacer outside it | The nut's clamp could then not reach the bearing |
+
+**Not settled.** The margin at the left bearing is small. The clutch to be bought must not push with more than about 2.3 kN, or the bearing has to change. The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch that brings its own spacer or releases outward.
