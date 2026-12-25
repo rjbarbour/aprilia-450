@@ -32,7 +32,7 @@ assembly "Gearbox and clutch" {
   frame front_fork_axis = place(origin: [0, front_fork_y, front_fork_z], z: [1, 0, 0], x: [0, 1, 0])
   frame rear_fork_axis = place(origin: [0, rear_fork_y, rear_fork_z], z: [1, 0, 0], x: [0, 1, 0])
   frame left_drum_bearing = place(origin: [41.9, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame drum_keeper = place(origin: [41.9, 147.75, -18.65], z: [-1, 0, 0], x: [0, 1, 0])
+  frame drum_keeper = place(origin: [41.9, 146.30, -17.88], z: [-1, 0, 0], x: [0, 1, 0])
   frame gear_sensor_seat = place(origin: [60, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
   frame spring_pin_seat = place(origin: [-68.5, 172.4, -35.2], z: [1, 0, 0], x: [0, 1, 0])
   frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
