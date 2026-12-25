@@ -1,0 +1,11 @@
+partdown 2
+part "Starter idler circlip" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#2f3237"
+  bought
+  designation "External circlip for a 9 mm shaft, 1 mm"
+  // rough: sizes are typical, not from a maker's table; the gap and ears are not drawn
+  sketch plan on yz { c = circle(d: 14.5) - circle(d: 8.02) }
+  clip = extrude(plan, 1)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

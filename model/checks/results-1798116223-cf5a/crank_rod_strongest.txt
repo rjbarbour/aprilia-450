@@ -1,0 +1,22 @@
+Crank and rod in the strongest single cycles, at 1.2 times the average cylinder pressure, on the upper torque estimate.
+Calculated 2026-12-24 by tools/strength/crank/crank.py and rod.py with --strongest 1.2. Average cycles are in
+../results-1798103462-e7ac/wall_crank_upper_torque.txt. The parts have not changed since. The strengths are assumed and stand at the head of each script.
+docs/design-basis.md asks 1.5 of the average cycle, and proposes that the crank stay above 1.0 in these rare cycles.
+
+Crank, lowest at the crankpin grooves
+upper, 3000 rpm, pressure x1.2, peak 8.4 MPa: rod 35.9 kN, main 22.6 kN, torque up to 401 N m; lowest factor 1.46, peak von Mises 587 MPa
+upper, 4000 rpm, pressure x1.2, peak 8.5 MPa: rod 35.3 kN, main 22.8 kN, torque up to 407 N m; lowest factor 1.45, peak von Mises 592 MPa
+upper, 5000 rpm, pressure x1.2, peak 9.0 MPa: rod 35.6 kN, main 23.7 kN, torque up to 429 N m; lowest factor 1.38, peak von Mises 618 MPa
+upper, 6000 rpm, pressure x1.2, peak 9.4 MPa: rod 35.5 kN, main 24.5 kN, torque up to 449 N m; lowest factor 1.33, peak von Mises 641 MPa
+upper, 7000 rpm, pressure x1.2, peak 9.5 MPa: rod 33.8 kN, main 24.5 kN, torque up to 456 N m; lowest factor 1.32, peak von Mises 643 MPa
+upper, 8000 rpm, pressure x1.2, peak 9.5 MPa: rod 31.0 kN, main 24.0 kN, torque up to 454 N m; lowest factor 1.34, peak von Mises 634 MPa
+upper, 9000 rpm, pressure x1.2, peak 9.4 MPa: rod 27.4 kN, main 23.1 kN, torque up to 446 N m; lowest factor 1.38, peak von Mises 616 MPa
+
+Rod with its cap
+upper, 3000 rpm, pressure x1.2: small end push 36.7 kN, pull 0.8 kN; crankpin 36.1 kN; left over 16.8 N; lowest factor 2.52, peak von Mises 265 MPa
+upper, 4000 rpm, pressure x1.2: small end push 36.7 kN, pull 1.5 kN; crankpin 35.6 kN; left over 16.9 N; lowest factor 2.55, peak von Mises 265 MPa
+upper, 5000 rpm, pressure x1.2: small end push 37.9 kN, pull 2.3 kN; crankpin 36.1 kN; left over 17.6 N; lowest factor 2.47, peak von Mises 274 MPa
+upper, 6000 rpm, pressure x1.2: small end push 38.8 kN, pull 3.4 kN; crankpin 36.1 kN; left over 18.1 N; lowest factor 2.39, peak von Mises 280 MPa
+upper, 7000 rpm, pressure x1.2: small end push 38.2 kN, pull 4.7 kN; crankpin 34.6 kN; left over 18.1 N; lowest factor 2.32, peak von Mises 277 MPa
+upper, 8000 rpm, pressure x1.2: small end push 36.8 kN, pull 6.2 kN; crankpin 32.1 kN; left over 17.6 N; lowest factor 2.17, peak von Mises 266 MPa
+upper, 9000 rpm, pressure x1.2: small end push 34.6 kN, pull 7.9 kN; crankpin 28.7 kN; left over 16.9 N; lowest factor 2.04, peak von Mises 251 MPa

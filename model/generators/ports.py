@@ -1,9 +1,10 @@
 # Port centre lines and forks for the head. Writes the block of head.part.txt between the lines "// Ports:" and "// Valve stems",
-# and gen/ports.json, which gen/portarea.py reads to place its stations. The face bores (in_bore, ex_bore) are not changed here:
+# and model/generators/ports.json, which model/checks/portarea.py reads to place its stations. The face bores (in_bore, ex_bore) are not changed here:
 # their positions are the measured port faces, which are part of the interface.
-# Run:  python3 gen/ports.py [project folder]        then a plain build, then  python3 gen/portarea.py new
-import sys, re, json, math, numpy as np
-root = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cad-54f0/project'
+# Run:  python3 model/generators/ports.py [project folder]        then a plain build, then  python3 model/checks/portarea.py new
+import pathlib, sys, re, json, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+root = sys.argv[1] if len(sys.argv) > 1 else str(paths.PROJECT)
 path = root + '/head.part.txt'; src = open(path).read()
 def par(name): return float(re.search(r'param %s: \w+ = ([\d.]+)' % name, src).group(1))
 def let(name): return float(re.search(r'let %s = (-?[\d.]+)' % name, src).group(1))
@@ -15,18 +16,20 @@ def bore(name):
     m = re.search(r'%s = cut\(along: \[\[(.*?)\], \[(.*?)\]\], d: (\w+)\)' % name, src); return [np.array(eval('[' + g + ']'), float) for g in m.groups()[:2]]
 
 # Choices made here (all assumed; nothing is flow-tested):
-IN_D, EX_D = 25.0, 21.0            # branch bores, as before
+IN_D, EX_D = 25, 21            # branch bores, as before
 IN_C, EX_C = 11.0, 9.5             # half the distance between the two branch centres where they end at the fork
-IN_L, EX_L = 16.0, 11.0            # length of each fork, from its first outline to the start of the face bore
+IN_L, EX_L = 25.0, 22.0            # length of each fork, from its first outline to the start of the face bore
 RINGS = {'in': 7, 'ex': 6}         # circles in each branch
 NOSE_R = 1.5                       # radius of the rounded nose on the wall between the two branches, and of the ridges that wall leaves on the roof and floor
 # Direction of flow at the first outline of each fork, as (heading from +y toward +x, elevation), degrees.
-# Inlet: None, the fork is straight and in line with the face bore.
+# Inlet: None, the fork is straight and in line with the face bore. It ends 9 mm further out than it did, to leave more metal under the inlet buckets' bores (#240).
 # Exhaust: the valves stand at 16 degrees and the face bore rises at only 8.6 degrees and points 30 degrees to one side, so one
 # bend in a 21 mm branch from the valve straight into the bore line would have a centre-line radius under 10 mm, less than the
-# branch's own radius. The branches therefore rise a little over the bore line and the fork makes the last 23 degrees of the turn.
-# A search over this direction and the fork length (scripts kept in the job log) gave the gentlest bends at heading 12, elevation -6.
-IN_DIR, EX_DIR = None, (12.0, -6.0)
+# branch's own radius. The branches therefore rise a little over the bore line and the fork makes the last 18 degrees of the turn.
+# The fork ends on the face bore's line where the bore's floor is 4 mm above the gasket face (#240); it used to end 10.6 mm further in, where the floor
+# was 2.4 mm up. Of the directions and lengths tried from there, heading 16, elevation -3 and 22 mm gave bends as gentle as before without
+# bringing the roof nearer to the coolant.
+IN_DIR, EX_DIR = None, (16.0, -3.0)
 
 def bezier(p0, t0, p3, t3, a, b, n=241):
     p1 = p0 + a * t0; p2 = p3 - b * t3; u = np.linspace(0, 1, n)[:, None]
@@ -84,12 +87,14 @@ def port(key, tag, vx, vy, axis, d, c, L, way, bname, face):
     turn = math.degrees(math.acos(min(1, m.dot(n))))
     notes.append('%s fork: %.0f mm long; first outline is two %g mm circles %g mm apart, %.0f mm2 before its two corners are rounded (calculated); last outline is the face bore; it turns %.0f degrees%s' % (key, L, d, 2 * c, 2 * math.pi * (d / 2) ** 2 - lens, turn, '' if turn < 0.5 else ', centre-line radius about %.0f mm' % (L / math.radians(turn))))
     mid = bezier(f0, m, b0, n, L / 3, L / 3, 61)
-    out[key] = dict(a=dense['a'].tolist(), b=dense['b'].tolist(), fork=mid.tolist(), bore=[b0.tolist(), b1.tolist()], face=face, d=d)
+    # to a millionth of a millimetre, because the digits after that differ from one processor to another; + 0.0 turns -0 into 0
+    rounded = lambda points: (np.round(points, 6) + 0.0).tolist()
+    out[key] = dict(a=rounded(dense['a']), b=rounded(dense['b']), fork=rounded(mid), bore=rounded([b0, b1]), face=face, d=d)
 
-head = '''  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 23 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
+head = '''  // Ports: each branch leaves its valve along the valve's axis, makes one bend and ends square on a fork; the fork changes from the two branch bores, side by side, to the round face bore. The inlet fork is straight. The exhaust fork turns 18 degrees, because the valves and the measured pipe face leave too little room for the whole turn in the branches
   // why: the branches used to run into one point, which left a waist of 647 mm2 in the inlet and 632 mm2 in the exhaust just before the face bores (measured on the model, gen/portarea.py). They now stay apart until the fork, so the area changes by a few per cent along each port and no wall faces the flow. The face bores are where they were
   // why: the wall between the two branches used to start as a sharp edge. Its nose now has a 1.5 mm radius, and so have the two ridges it leaves along the roof and floor as far as the fork, where the fork's first outline is rounded to match. A rounded nose is meant to split the inlet flow, and join the exhaust flow, with less disturbance than a knife edge (not tested). The radius is assumed
-  // rough: the valve guides and seat inserts are not drawn; the shapes are chosen by eye and area, and nothing here is flow-tested
+  // rough: the shapes are chosen by eye and area, and nothing here is flow-tested
   // These lines are written by gen/ports.py. Change the choices there, not the numbers here'''
 port('inlet', 'in', in_x, in_y, np.array([0, -su, cu]), IN_D, IN_C, IN_L, IN_DIR, 'in_bore', face_origin('inlet_face'))
 k = len(lines)
@@ -98,5 +103,5 @@ m_in = re.search(r'\n(  in_bore = cut\(.*?\))\n', src).group(1); m_ex = re.searc
 block = '\n'.join([head] + lines[:k] + [m_in] + lines[k:] + [m_ex]) + '\n\n'
 i0 = src.index('  // Ports:'); i1 = src.index('  // Valve stems')
 open(path, 'w').write(src[:i0] + block + src[i1:])
-json.dump(out, open('/home/claude/gen/ports.json', 'w'))
+json.dump(out, open(paths.GENERATORS / 'ports.json', 'w'))
 print('\n'.join(notes))

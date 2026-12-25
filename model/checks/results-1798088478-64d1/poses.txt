@@ -1,0 +1,48 @@
+== 45
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]
+== 137
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]
+== 230
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]
+== 320
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]
+== 409.9
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]
+== 415
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]
+== 600
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]
+== 692.9
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+404 bodies, 39.686 kg
+No overlaps were found in a quick look at the meshes.
+NOTE Fitted parts overlap most here, so check that their thread or press explains it: ["case_left and rear.stud_1 by 0.77 mm","case_left and rear.stud_2 by 0.76 mm","case_left and front.stud_3 by 0.76 mm"]

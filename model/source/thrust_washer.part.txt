@@ -1,0 +1,13 @@
+partdown 2
+part "Thrust washer" {
+  material "Hardened steel" (density: 0.00785 g/mm3)
+  color "#9aa0a8"
+  bought
+  designation "Thrust washer {inner} x {outer} x {thick}"
+  param inner: length = 28.2 in 10..60 "Bore"
+  param outer: length = 35.6 in 14..80 "Outside diameter"
+  param thick: length = 0.9 in 0.5..6 "Thickness"
+  sketch plan on yz { r = circle(d: outer) - circle(d: inner) }
+  washer = extrude(plan, thick)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

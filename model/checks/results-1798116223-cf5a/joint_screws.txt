@@ -1,0 +1,26 @@
+Load on the screws that hold the two case halves of model version 1798116223-cf5a together. Calculated 2026-12-24 by
+tools/strength/case/joint.py from the same solve as walls.txt, over 2,000 to 9,000 rpm on both torque curves, case cold and 100 K warmer.
+Clamp: 8.3 kN for M6 at 10 N m and 10.7 kN for M7 at 15 N m, with a torque factor of 0.2 (all assumed). Friction 0.12 (assumed).
+The halves are solved as one solid body, so these are the loads on a joint that has not moved. Chain, landing and mount loads are left out.
+
+
+Joint area 15002 mm2; clamp 158 kN in all; friction 0.12 (assumed). Calculated.
+Largest sliding force on the whole joint 3.5 kN (upper_6000, case 100 K warmer), against 18.9 kN of friction
+screw  size  place y, z        joint area  largest pull  largest slide  clamp    friction over slide, least
+    1  M6     -108.0    20.0       871 mm2      0.11 kN       0.84 kN    8.3 kN      1.17
+    2  M7      -84.0   -12.0       824 mm2      0.43 kN       0.74 kN   10.7 kN      1.68
+    3  M7      -66.0   -40.0       834 mm2      0.25 kN       0.32 kN   10.7 kN      4.01
+    4  M7      -33.0   -66.0       894 mm2      0.17 kN       0.40 kN   10.7 kN      3.16
+    5  M6        8.0   -93.0       595 mm2      0.00 kN       0.25 kN    8.3 kN      4.11
+    6  M7       58.0   -88.0       729 mm2      0.09 kN       0.15 kN   10.7 kN      8.39
+    7  M6      106.0   -88.0       695 mm2      0.13 kN       0.11 kN    8.3 kN      8.62
+    8  M6      148.0   -85.0      1456 mm2      0.04 kN       0.11 kN    8.3 kN      9.30
+    9  M6      207.0   -28.0       829 mm2      0.05 kN       0.06 kN    8.3 kN     16.59
+   10  M6      212.0    12.0      1124 mm2      0.00 kN       0.03 kN    8.3 kN     30.79
+   11  M6      204.0    60.0       888 mm2      0.04 kN       0.06 kN    8.3 kN     16.92
+   12  M6      180.0    76.0       539 mm2      0.13 kN       0.07 kN    8.3 kN     13.51
+   13  M6      131.0    81.3       609 mm2      0.20 kN       0.16 kN    8.3 kN      6.27
+   14  M7       87.0    55.0       998 mm2      0.28 kN       1.23 kN   10.7 kN      1.01
+   15  M7       60.0   -35.0       733 mm2      0.12 kN       0.26 kN   10.7 kN      4.95
+   16  M7      -23.0   112.0      1730 mm2      0.16 kN       1.94 kN   10.7 kN      0.65
+   17  M6       67.1   -13.6       654 mm2      0.23 kN       0.42 kN    8.3 kN      2.45

@@ -3,21 +3,28 @@ part "Cam chain" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#3a3d42"
   bought
-  designation "Cam chain, 6.35 mm pitch, about 84 links"
-  param span: length = 194.89 in 150..240 "Sprocket centre distance"
-  // rough: drawn as a band; guides and tensioner are not drawn
+  designation "Cam chain, 6.35 mm pitch, 84 links"
+  // This file is written by model/generators/chainpath.py. Change the choices there, not the numbers here
+  // why: 84 links are 3.8 mm longer than a tight loop over the two sprockets, and one pair of links fewer would not go on. The guide bows the tight run in by about 10 mm and the blade takes up the rest on the slack run, so the drawn path is exactly 84 links long (calculated)
+  // rough: drawn as a band, with links and rollers left out
   // Two rows of side plates; the sprocket teeth run between them
   sketch near_plan on xy(1.6) {
-    near_band = slot(from: [0, 0], to: [span, 0], width: 44.2, end_width: 56.3) - slot(from: [0, 0], to: [span, 0], width: 33, end_width: 45.1)
+    near_outer = path([2.980, 21.888], line([71.395, 12.573]), arc([146.161, 16.741], through: [108.978, 11.075]), line([188.009, 27.281]), arc([189.523, -27.618], through: [223.002, 0.775]), line([154.303, -20.786]), arc([60.381, -16.331], through: [107.503, -15.167]), line([2.135, -21.986]), arc([2.980, 21.888], through: [-22.086, 0.426]))
+    near_inner = path([2.225, 16.339], line([70.639, 7.024]), arc([147.529, 11.311], through: [109.289, 5.484]), line([189.377, 21.850]), arc([190.590, -22.120], through: [217.404, 0.621]), line([155.369, -15.289]), arc([59.840, -10.758], through: [107.768, -9.574]), line([1.593, -16.413]), arc([2.225, 16.339], through: [-16.487, 0.318]))
+    near_band = near_outer - near_inner
   }
   near_plates = extrude(near_plan, 1.9)
   sketch far_plan on xy(-3.5) {
-    far_band = slot(from: [0, 0], to: [span, 0], width: 44.2, end_width: 56.3) - slot(from: [0, 0], to: [span, 0], width: 33, end_width: 45.1)
+    far_outer = path([2.980, 21.888], line([71.395, 12.573]), arc([146.161, 16.741], through: [108.978, 11.075]), line([188.009, 27.281]), arc([189.523, -27.618], through: [223.002, 0.775]), line([154.303, -20.786]), arc([60.381, -16.331], through: [107.503, -15.167]), line([2.135, -21.986]), arc([2.980, 21.888], through: [-22.086, 0.426]))
+    far_inner = path([2.225, 16.339], line([70.639, 7.024]), arc([147.529, 11.311], through: [109.289, 5.484]), line([189.377, 21.850]), arc([190.590, -22.120], through: [217.404, 0.621]), line([155.369, -15.289]), arc([59.840, -10.758], through: [107.768, -9.574]), line([1.593, -16.413]), arc([2.225, 16.339], through: [-16.487, 0.318]))
+    far_band = far_outer - far_inner
   }
   far_plates = extrude(far_plan, 1.9)
   // A thin outer band joins the two rows; it runs clear of the tooth tips
   sketch skin_plan on xy(-3.5) {
-    skin_band = slot(from: [0, 0], to: [span, 0], width: 44.2, end_width: 56.3) - slot(from: [0, 0], to: [span, 0], width: 43, end_width: 55.1)
+    skin_outer = path([2.980, 21.888], line([71.395, 12.573]), arc([146.161, 16.741], through: [108.978, 11.075]), line([188.009, 27.281]), arc([189.523, -27.618], through: [223.002, 0.775]), line([154.303, -20.786]), arc([60.381, -16.331], through: [107.503, -15.167]), line([2.135, -21.986]), arc([2.980, 21.888], through: [-22.086, 0.426]))
+    skin_inner = path([2.906, 21.343], line([71.320, 12.028]), arc([146.296, 16.208], through: [109.008, 10.526]), line([188.144, 26.747]), arc([189.628, -27.078], through: [222.452, 0.760]), line([154.408, -20.246]), arc([60.328, -15.784], through: [107.529, -14.618]), line([2.081, -21.439]), arc([2.906, 21.343], through: [-21.536, 0.415]))
+    skin_band = skin_outer - skin_inner
   }
   skin = extrude(skin_plan, 7)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

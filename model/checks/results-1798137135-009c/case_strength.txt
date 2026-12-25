@@ -1,0 +1,161 @@
+Strength of the case halves of model version 1798137135-009c, decision D-47. Calculated 2026-12-24 by tools/strength/case (issue #14). Nothing has been
+tested. Material A356-T6: ultimate strength 234 MPa (documented), fatigue strength 52.5 MPa (assumed). Target 1.5 (assumed). Before:
+version 1798116223-cf5a (results-1798116223-cf5a: walls.txt, mounts_landing.txt, joint_screws.txt and wall_thickness.txt), which also hold the method.
+
+1. The two bearing walls on the whole-case mesh, 1,368,449 points: lowest 1.56 left at [53, 5, 57] and 1.67 right at [-49, -20, 55],
+both on the upper torque estimate at 7,000 rpm with the case 100 K warmer (was 1.58 and 1.56).
+
+2. The block round each wall, meshed again down to 0.8 mm. "42Nm" is the 42 N m curve and "upper" the upper torque estimate. Main shells pressed in
+by 0.070 mm (assumed).
+
+
+left bearing wall, mesh down to 0.8 mm. Lowest Goodman factor at separate places, target 1.5 (assumed). Calculated.
+  case 0 K warmer, 42Nm, 2000 rpm: 1.79 at [53, 4, 57]; 1.86 at [51, 50, 31]; 1.90 at [37, 53, 29]; 2.02 at [49, 30, 22]; 2.09 at [51, 0, 46]; 2.14 at [45, 30, 10]; 2.16 at [39, 47, 27]
+  case 0 K warmer, upper, 2000 rpm: 1.93 at [53, 4, 57]; 2.01 at [51, 50, 31]; 2.05 at [37, 53, 29]; 2.12 at [49, 30, 22]; 2.24 at [51, 0, 46]; 2.27 at [41, -34, 8]; 2.29 at [60, 31, 28]
+  case 0 K warmer, 42Nm, 3000 rpm: 1.83 at [53, 4, 57]; 1.90 at [51, 50, 31]; 1.95 at [37, 53, 29]; 2.05 at [49, 30, 22]; 2.12 at [51, 0, 46]; 2.19 at [45, 30, 10]; 2.20 at [41, -34, 8]
+  case 0 K warmer, upper, 3000 rpm: 1.80 at [53, 4, 57]; 1.87 at [51, 50, 31]; 1.92 at [37, 53, 29]; 2.03 at [49, 30, 22]; 2.10 at [51, 0, 46]; 2.16 at [45, 30, 10]; 2.18 at [41, -34, 8]
+  case 0 K warmer, 42Nm, 4000 rpm: 1.84 at [53, 4, 57]; 1.90 at [51, 50, 31]; 1.97 at [37, 53, 29]; 2.06 at [49, 30, 22]; 2.12 at [51, 0, 46]; 2.20 at [41, -34, 8]; 2.21 at [45, 30, 10]
+  case 0 K warmer, upper, 4000 rpm: 1.78 at [53, 4, 57]; 1.85 at [51, 50, 31]; 1.91 at [37, 53, 29]; 2.02 at [49, 30, 22]; 2.06 at [51, 0, 46]; 2.15 at [45, 30, 10]; 2.16 at [41, -34, 8]
+  case 0 K warmer, 42Nm, 5000 rpm: 1.84 at [53, 4, 57]; 1.89 at [51, 50, 31]; 1.98 at [37, 53, 29]; 2.07 at [49, 30, 22]; 2.11 at [51, 0, 46]; 2.20 at [41, -34, 8]; 2.22 at [45, 30, 10]
+  case 0 K warmer, upper, 5000 rpm: 1.69 at [53, 4, 57]; 1.75 at [51, 50, 31]; 1.84 at [37, 53, 29]; 1.96 at [51, 0, 46]; 1.97 at [49, 30, 22]; 2.06 at [45, 30, 10]; 2.07 at [39, 47, 27]
+  case 0 K warmer, 42Nm, 6000 rpm: 1.83 at [53, 4, 57]; 1.87 at [51, 50, 31]; 1.98 at [37, 53, 29]; 2.07 at [49, 30, 22]; 2.08 at [51, 0, 46]; 2.19 at [41, -34, 8]; 2.23 at [45, 30, 10]
+  case 0 K warmer, upper, 6000 rpm: 1.62 at [53, 4, 57]; 1.68 at [51, 50, 31]; 1.78 at [37, 53, 29]; 1.86 at [51, 0, 46]; 1.92 at [49, 30, 22]; 1.98 at [39, 47, 27]; 1.99 at [45, 30, 10]
+  case 0 K warmer, 42Nm, 7000 rpm: 1.81 at [53, 4, 57]; 1.85 at [51, 50, 31]; 1.99 at [37, 53, 29]; 2.04 at [51, 0, 46]; 2.06 at [49, 30, 22]; 2.17 at [41, -34, 8]; 2.21 at [39, 47, 27]
+  case 0 K warmer, upper, 7000 rpm: 1.61 at [53, 4, 57]; 1.65 at [51, 50, 31]; 1.77 at [37, 53, 29]; 1.83 at [51, 0, 46]; 1.91 at [49, 30, 22]; 1.96 at [39, 47, 27]; 1.99 at [45, 30, 10]
+  case 0 K warmer, 42Nm, 8000 rpm: 1.79 at [53, 4, 57]; 1.81 at [51, 50, 31]; 1.97 at [37, 53, 29]; 2.00 at [51, 0, 46]; 2.06 at [49, 30, 22]; 2.16 at [41, -34, 8]; 2.16 at [39, 47, 27]
+  case 0 K warmer, upper, 8000 rpm: 1.63 at [53, 4, 57]; 1.66 at [51, 50, 31]; 1.81 at [37, 53, 29]; 1.84 at [51, 0, 46]; 1.93 at [49, 30, 22]; 1.97 at [39, 47, 27]; 2.03 at [45, 30, 10]
+  case 0 K warmer, 42Nm, 9000 rpm: 1.82 at [53, 4, 57]; 1.83 at [51, 50, 31]; 1.98 at [37, 53, 29]; 2.00 at [51, 0, 46]; 2.09 at [49, 30, 22]; 2.16 at [39, 47, 27]; 2.17 at [41, -34, 8]
+  case 0 K warmer, upper, 9000 rpm: 1.67 at [53, 4, 57]; 1.69 at [51, 50, 31]; 1.84 at [37, 53, 29]; 1.86 at [51, 0, 46]; 1.98 at [49, 30, 22]; 2.01 at [39, 47, 27]; 2.05 at [35, -27, 54]
+  case 100 K warmer, 42Nm, 2000 rpm: 1.70 at [53, 4, 57]; 1.73 at [37, 53, 29]; 1.82 at [51, 50, 31]; 1.84 at [51, 0, 46]; 1.93 at [39, 47, 27]; 2.07 at [45, 30, 10]; 2.08 at [37, 56, 22]
+  case 100 K warmer, upper, 2000 rpm: 1.83 at [53, 4, 57]; 1.87 at [37, 53, 29]; 1.96 at [51, 50, 31]; 1.99 at [51, 0, 46]; 2.09 at [39, 47, 27]; 2.24 at [37, 56, 22]; 2.25 at [45, 30, 10]
+  case 100 K warmer, 42Nm, 3000 rpm: 1.73 at [53, 4, 57]; 1.77 at [37, 53, 29]; 1.86 at [51, 50, 31]; 1.88 at [51, 0, 46]; 1.98 at [39, 47, 27]; 2.13 at [45, 30, 10]; 2.13 at [37, 56, 22]
+  case 100 K warmer, upper, 3000 rpm: 1.71 at [53, 4, 57]; 1.75 at [37, 53, 29]; 1.83 at [51, 50, 31]; 1.85 at [51, 0, 46]; 1.95 at [39, 47, 27]; 2.10 at [45, 30, 10]; 2.10 at [37, 56, 22]
+  case 100 K warmer, 42Nm, 4000 rpm: 1.74 at [53, 4, 57]; 1.79 at [37, 53, 29]; 1.86 at [51, 50, 31]; 1.88 at [51, 0, 46]; 2.00 at [39, 47, 27]; 2.15 at [45, 30, 10]; 2.15 at [37, 56, 22]
+  case 100 K warmer, upper, 4000 rpm: 1.69 at [53, 4, 57]; 1.74 at [37, 53, 29]; 1.81 at [51, 50, 31]; 1.82 at [51, 0, 46]; 1.94 at [39, 47, 27]; 2.08 at [45, 30, 10]; 2.08 at [37, 56, 22]
+  case 100 K warmer, 42Nm, 5000 rpm: 1.74 at [53, 4, 57]; 1.80 at [37, 53, 29]; 1.85 at [51, 50, 31]; 1.87 at [51, 0, 46]; 2.01 at [39, 47, 27]; 2.16 at [45, 30, 10]; 2.16 at [37, 56, 22]
+  case 100 K warmer, upper, 5000 rpm: 1.61 at [53, 4, 57]; 1.66 at [37, 53, 29]; 1.72 at [51, 50, 31]; 1.73 at [51, 0, 46]; 1.85 at [39, 47, 27]; 1.99 at [45, 30, 10]; 2.00 at [37, 56, 22]
+  case 100 K warmer, 42Nm, 6000 rpm: 1.73 at [53, 4, 57]; 1.81 at [37, 53, 29]; 1.83 at [51, 50, 31]; 1.86 at [51, 0, 46]; 2.00 at [39, 47, 27]; 2.17 at [37, 56, 22]; 2.17 at [45, 30, 10]
+  case 100 K warmer, upper, 6000 rpm: 1.55 at [53, 4, 57]; 1.60 at [37, 53, 29]; 1.64 at [51, 50, 31]; 1.65 at [51, 0, 46]; 1.78 at [39, 47, 27]; 1.91 at [45, 30, 10]; 1.93 at [37, 56, 22]
+  case 100 K warmer, 42Nm, 7000 rpm: 1.72 at [53, 4, 57]; 1.81 at [51, 50, 31]; 1.81 at [37, 53, 29]; 1.83 at [51, 0, 46]; 1.98 at [39, 47, 27]; 2.14 at [35, -27, 54]; 2.17 at [37, 56, 22]
+  case 100 K warmer, upper, 7000 rpm: 1.54 at [53, 4, 57]; 1.60 at [37, 53, 29]; 1.62 at [51, 50, 31]; 1.63 at [51, 0, 46]; 1.76 at [39, 47, 27]; 1.91 at [45, 30, 10]; 1.91 at [35, -27, 54]
+  case 100 K warmer, 42Nm, 8000 rpm: 1.70 at [53, 4, 57]; 1.78 at [51, 50, 31]; 1.80 at [37, 53, 28]; 1.81 at [51, 0, 46]; 1.95 at [39, 47, 27]; 2.09 at [35, -27, 54]; 2.14 at [45, 31, 14]
+  case 100 K warmer, upper, 8000 rpm: 1.55 at [53, 4, 57]; 1.63 at [51, 50, 31]; 1.64 at [37, 53, 29]; 1.64 at [51, 0, 46]; 1.77 at [39, 47, 27]; 1.91 at [35, -27, 54]; 1.94 at [45, 31, 14]
+  case 100 K warmer, 42Nm, 9000 rpm: 1.73 at [53, 4, 57]; 1.79 at [51, 50, 31]; 1.82 at [51, 0, 46]; 1.83 at [37, 53, 28]; 1.97 at [39, 47, 27]; 2.08 at [35, -27, 54]; 2.17 at [45, 31, 14]
+  case 100 K warmer, upper, 9000 rpm: 1.60 at [53, 4, 57]; 1.66 at [51, 50, 31]; 1.68 at [51, 0, 46]; 1.68 at [37, 53, 28]; 1.81 at [39, 47, 27]; 1.93 at [35, -27, 54]; 1.99 at [45, 31, 14]
+
+
+right bearing wall, mesh down to 0.8 mm. Lowest Goodman factor at separate places, target 1.5 (assumed). Calculated.
+  case 0 K warmer, 42Nm, 2000 rpm: 1.92 at [-49, -19, 55]; 1.93 at [-36, 12, 59]; 1.97 at [-43, 31, 10]; 2.02 at [-44, -41, -15]; 2.05 at [-45, 24, 18]; 2.30 at [-38, -53, 6]; 2.30 at [-49, -43, 2]
+  case 0 K warmer, upper, 2000 rpm: 2.06 at [-43, 31, 10]; 2.07 at [-49, -19, 55]; 2.09 at [-36, 12, 59]; 2.18 at [-44, -41, -15]; 2.21 at [-45, 24, 18]; 2.44 at [-49, -43, 2]; 2.48 at [-38, -52, 6]
+  case 0 K warmer, 42Nm, 3000 rpm: 1.96 at [-49, -19, 55]; 1.97 at [-36, 12, 59]; 1.99 at [-43, 31, 10]; 2.06 at [-44, -41, -15]; 2.09 at [-45, 24, 18]; 2.33 at [-49, -43, 2]; 2.35 at [-38, -52, 6]
+  case 0 K warmer, upper, 3000 rpm: 1.93 at [-49, -19, 55]; 1.94 at [-36, 12, 59]; 1.97 at [-43, 31, 10]; 2.03 at [-44, -41, -15]; 2.06 at [-45, 24, 18]; 2.31 at [-49, -43, 2]; 2.32 at [-38, -52, 6]
+  case 0 K warmer, 42Nm, 4000 rpm: 1.96 at [-36, 12, 59]; 1.96 at [-49, -19, 55]; 1.99 at [-43, 31, 10]; 2.07 at [-44, -41, -15]; 2.09 at [-45, 24, 18]; 2.34 at [-49, -43, 2]; 2.36 at [-38, -52, 6]
+  case 0 K warmer, upper, 4000 rpm: 1.90 at [-36, 12, 59]; 1.90 at [-49, -19, 55]; 1.95 at [-43, 31, 10]; 2.01 at [-44, -41, -15]; 2.03 at [-45, 24, 18]; 2.28 at [-49, -43, 2]; 2.29 at [-38, -16, 52]
+  case 0 K warmer, 42Nm, 5000 rpm: 1.94 at [-36, 12, 59]; 1.96 at [-49, -19, 55]; 1.98 at [-43, 31, 10]; 2.06 at [-44, -41, -15]; 2.08 at [-45, 24, 18]; 2.32 at [-49, -43, 2]; 2.35 at [-38, -52, 6]
+  case 0 K warmer, upper, 5000 rpm: 1.79 at [-36, 12, 59]; 1.81 at [-49, -19, 55]; 1.89 at [-43, 31, 10]; 1.91 at [-44, -41, -15]; 1.93 at [-45, 24, 18]; 2.17 at [-38, -16, 52]; 2.17 at [-38, -53, 6]
+  case 0 K warmer, 42Nm, 6000 rpm: 1.91 at [-36, 12, 59]; 1.94 at [-49, -19, 55]; 1.97 at [-43, 31, 10]; 2.05 at [-44, -41, -15]; 2.05 at [-45, 24, 18]; 2.30 at [-49, -43, 2]; 2.33 at [-38, -16, 52]
+  case 0 K warmer, upper, 6000 rpm: 1.70 at [-36, 12, 59]; 1.73 at [-49, -19, 55]; 1.83 at [-44, -41, -15]; 1.84 at [-43, 31, 10]; 1.84 at [-45, 24, 18]; 2.06 at [-38, -16, 52]; 2.07 at [-38, -53, 6]
+  case 0 K warmer, 42Nm, 7000 rpm: 1.87 at [-36, 12, 59]; 1.92 at [-49, -19, 55]; 1.95 at [-43, 31, 10]; 2.02 at [-45, 24, 18]; 2.03 at [-44, -41, -15]; 2.27 at [-49, -43, 2]; 2.30 at [-38, -16, 52]
+  case 0 K warmer, upper, 7000 rpm: 1.67 at [-36, 12, 59]; 1.71 at [-49, -19, 55]; 1.81 at [-44, -41, -15]; 1.81 at [-45, 24, 18]; 1.82 at [-43, 31, 10]; 2.03 at [-38, -16, 52]; 2.05 at [-38, -53, 6]
+  case 0 K warmer, 42Nm, 8000 rpm: 1.83 at [-36, 12, 59]; 1.89 at [-49, -19, 55]; 1.93 at [-43, 31, 10]; 1.98 at [-45, 24, 18]; 2.00 at [-44, -41, -15]; 2.23 at [-49, -47, 6]; 2.26 at [-38, -16, 52]
+  case 0 K warmer, upper, 8000 rpm: 1.66 at [-36, 12, 59]; 1.72 at [-49, -19, 55]; 1.81 at [-45, 24, 18]; 1.82 at [-44, -41, -15]; 1.83 at [-43, 31, 10]; 2.05 at [-38, -16, 52]; 2.05 at [-49, -47, 6]
+  case 0 K warmer, 42Nm, 9000 rpm: 1.83 at [-36, 12, 59]; 1.91 at [-49, -19, 55]; 1.94 at [-43, 31, 10]; 1.98 at [-45, 24, 18]; 2.03 at [-44, -41, -15]; 2.23 at [-49, -47, 6]; 2.28 at [-38, -16, 52]
+  case 0 K warmer, upper, 9000 rpm: 1.68 at [-36, 12, 59]; 1.76 at [-49, -19, 55]; 1.84 at [-45, 24, 18]; 1.85 at [-43, 31, 10]; 1.87 at [-44, -41, -15]; 2.07 at [-49, -47, 6]; 2.09 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 2000 rpm: 1.81 at [-36, 12, 59]; 1.89 at [-49, -19, 55]; 1.96 at [-43, -41, -14]; 2.00 at [-45, 24, 18]; 2.07 at [-38, -53, 6]; 2.08 at [-49, -47, 6]; 2.14 at [-38, -16, 52]
+  case 100 K warmer, upper, 2000 rpm: 1.95 at [-36, 12, 59]; 2.03 at [-49, -19, 55]; 2.12 at [-43, -41, -14]; 2.18 at [-45, 24, 18]; 2.24 at [-38, -53, 6]; 2.25 at [-49, -47, 6]; 2.31 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 3000 rpm: 1.84 at [-36, 12, 59]; 1.93 at [-49, -19, 55]; 2.00 at [-43, -41, -14]; 2.04 at [-45, 24, 18]; 2.12 at [-38, -53, 6]; 2.12 at [-49, -47, 6]; 2.19 at [-38, -16, 52]
+  case 100 K warmer, upper, 3000 rpm: 1.82 at [-36, 12, 59]; 1.90 at [-49, -19, 55]; 1.98 at [-43, -41, -14]; 2.01 at [-45, 24, 18]; 2.09 at [-38, -53, 6]; 2.09 at [-49, -47, 6]; 2.16 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 4000 rpm: 1.84 at [-36, 12, 59]; 1.93 at [-49, -19, 55]; 2.01 at [-43, -41, -14]; 2.05 at [-45, 24, 18]; 2.13 at [-38, -53, 6]; 2.13 at [-49, -47, 6]; 2.19 at [-38, -16, 52]
+  case 100 K warmer, upper, 4000 rpm: 1.79 at [-36, 12, 59]; 1.87 at [-49, -19, 55]; 1.95 at [-43, -41, -14]; 1.97 at [-45, 24, 18]; 2.06 at [-38, -53, 6]; 2.06 at [-49, -47, 6]; 2.12 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 5000 rpm: 1.82 at [-36, 12, 59]; 1.92 at [-49, -19, 55]; 2.00 at [-43, -41, -14]; 2.03 at [-45, 24, 18]; 2.12 at [-49, -47, 6]; 2.13 at [-38, -53, 6]; 2.18 at [-38, -16, 52]
+  case 100 K warmer, upper, 5000 rpm: 1.69 at [-36, 12, 59]; 1.78 at [-49, -19, 55]; 1.86 at [-43, -41, -14]; 1.86 at [-45, 24, 18]; 1.96 at [-49, -47, 6]; 1.97 at [-38, -53, 6]; 2.02 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 6000 rpm: 1.80 at [-36, 12, 59]; 1.91 at [-49, -19, 55]; 1.99 at [-43, -41, -14]; 2.00 at [-45, 24, 18]; 2.10 at [-49, -47, 6]; 2.12 at [-38, -53, 6]; 2.16 at [-38, -16, 52]
+  case 100 K warmer, upper, 6000 rpm: 1.61 at [-36, 12, 59]; 1.71 at [-49, -19, 55]; 1.77 at [-45, 24, 18]; 1.78 at [-43, -41, -14]; 1.87 at [-49, -47, 6]; 1.88 at [-38, -53, 6]; 1.93 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 7000 rpm: 1.76 at [-36, 12, 59]; 1.88 at [-49, -19, 55]; 1.96 at [-45, 24, 18]; 1.97 at [-43, -41, -14]; 2.08 at [-49, -47, 6]; 2.10 at [-38, -53, 6]; 2.13 at [-38, -16, 52]
+  case 100 K warmer, upper, 7000 rpm: 1.58 at [-36, 12, 59]; 1.69 at [-49, -19, 55]; 1.73 at [-45, 24, 18]; 1.76 at [-43, -41, -14]; 1.85 at [-49, -47, 6]; 1.87 at [-38, -53, 6]; 1.90 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 8000 rpm: 1.72 at [-36, 12, 59]; 1.86 at [-49, -19, 55]; 1.91 at [-45, 24, 18]; 1.95 at [-43, -41, -14]; 2.05 at [-49, -47, 6]; 2.08 at [-38, -53, 6]; 2.10 at [-38, -16, 52]
+  case 100 K warmer, upper, 8000 rpm: 1.58 at [-36, 12, 59]; 1.70 at [-49, -19, 55]; 1.73 at [-45, 24, 18]; 1.78 at [-43, -41, -14]; 1.86 at [-49, -47, 6]; 1.89 at [-38, -53, 6]; 1.91 at [-38, -16, 52]
+  case 100 K warmer, 42Nm, 9000 rpm: 1.72 at [-36, 12, 59]; 1.88 at [-49, -19, 55]; 1.92 at [-45, 24, 18]; 1.97 at [-43, -41, -14]; 2.07 at [-49, -47, 6]; 2.11 at [-38, -53, 6]; 2.12 at [-38, -16, 52]
+  case 100 K warmer, upper, 9000 rpm: 1.59 at [-36, 12, 59]; 1.74 at [-49, -19, 55]; 1.76 at [-45, 24, 18]; 1.82 at [-43, -41, -14]; 1.90 at [-49, -47, 6]; 1.94 at [-38, -53, 6]; 1.95 at [-38, -16, 52]
+
+3. The inside corner beside the left lower rear mount, which now has a radius of 8 mm. The movements at the block's edge come from the
+whole-case solve of the earlier shape, for the worst case of mounts.py. Both limits are rear wheel forces.
+
+elements down to 2 mm: rear wheel force 6.3 kN repeated at a factor of 1.5, 16.9 kN once at yield; at [31.5, 192.9, -56.9]
+elements down to 1 mm: rear wheel force 6.2 kN repeated at a factor of 1.5, 15.8 kN once at yield; at [31.5, 192.0, -58.1]
+elements down to 0.6 mm: rear wheel force 5.8 kN repeated at a factor of 1.5, 15.7 kN once at yield; at [31.5, 189.7, -58.9]
+Before, at 0.6 mm: 3.7 kN repeated and 9.8 kN once at yield.
+
+4. The joint between the halves, solved as one solid body. Clamp and friction are assumed. Screw 16 is the one that the new ring dowel surrounds.
+
+
+Joint area 15005 mm2; clamp 158 kN in all; friction 0.12 (assumed). Calculated.
+Largest sliding force on the whole joint 3.5 kN (upper_6000, case 100 K warmer), against 18.9 kN of friction
+screw  size  place y, z        joint area  largest pull  largest slide  clamp    friction over slide, least
+    1  M6     -108.0    20.0       871 mm2      0.11 kN       0.83 kN    8.3 kN      1.18
+    2  M7      -84.0   -12.0       824 mm2      0.44 kN       0.74 kN   10.7 kN      1.68
+    3  M7      -66.0   -40.0       834 mm2      0.25 kN       0.32 kN   10.7 kN      4.01
+    4  M7      -33.0   -66.0       894 mm2      0.18 kN       0.40 kN   10.7 kN      3.19
+    5  M6        8.0   -93.0       595 mm2      0.00 kN       0.25 kN    8.3 kN      4.09
+    6  M7       58.0   -88.0       729 mm2      0.09 kN       0.15 kN   10.7 kN      8.40
+    7  M6      106.0   -88.0       695 mm2      0.12 kN       0.11 kN    8.3 kN      8.76
+    8  M6      148.0   -85.0      1456 mm2      0.04 kN       0.11 kN    8.3 kN      9.33
+    9  M6      207.0   -28.0       829 mm2      0.05 kN       0.06 kN    8.3 kN     16.57
+   10  M6      212.0    12.0      1124 mm2      0.00 kN       0.03 kN    8.3 kN     30.37
+   11  M6      204.0    60.0       888 mm2      0.04 kN       0.06 kN    8.3 kN     16.90
+   12  M6      180.0    76.0       539 mm2      0.13 kN       0.07 kN    8.3 kN     13.56
+   13  M6      131.0    81.3       609 mm2      0.20 kN       0.15 kN    8.3 kN      6.58
+   14  M7       87.0    55.0       998 mm2      0.29 kN       1.22 kN   10.7 kN      1.02
+   15  M7       60.0   -35.0       733 mm2      0.12 kN       0.26 kN   10.7 kN      4.97
+   16  M7      -23.0   112.0      1733 mm2      0.11 kN       1.92 kN   10.7 kN      0.66
+   17  M6       67.1   -13.6       654 mm2      0.25 kN       0.42 kN    8.3 kN      2.40
+
+5. Wall thickness, measured on the model by wall_thickness.py. A very small figure can be the sharp edge where two cuts meet, and not a wall.
+
+Left half
+Wall area thinner than each limit, cm2, counting one of its two faces: 2 mm 0.7, 2.5 mm 6.0, 3 mm 24.2, 3.5 mm 48.2, 4 mm 113.9, 5 mm 271.7
+Places thinner than 3 mm, thinnest first, each 25 mm2 or more
+  0.18 mm at [26, -83, -62], 61 mm2
+  0.43 mm at [50, -14, 15], 36 mm2
+  0.62 mm at [73, 99, 74], 29 mm2
+  1.50 mm at [72, -91, -44], 34 mm2
+  1.50 mm at [70, -142, -6], 42 mm2
+  1.92 mm at [94, -138, -55], 102 mm2
+  1.95 mm at [94, 57, 104], 102 mm2
+  2.00 mm at [75, 6, 121], 71 mm2
+  2.00 mm at [94, -130, -45], 35 mm2
+  2.01 mm at [93, 47, 97], 36 mm2
+  2.07 mm at [64, 16, -76], 54 mm2
+  2.12 mm at [9, 58, -82], 29 mm2
+  2.48 mm at [59, 7, 72], 146 mm2
+  2.48 mm at [32, -75, -93], 192 mm2
+  2.49 mm at [59, 16, 91], 169 mm2
+  2.49 mm at [62, 23, 103], 39 mm2
+  2.49 mm at [56, 4, 56], 147 mm2
+  2.50 mm at [52, -16, 29], 55 mm2
+  2.50 mm at [24, -97, -70], 123 mm2
+  2.52 mm at [19, -89, -79], 85 mm2
+  2.53 mm at [36, -102, -65], 117 mm2
+  2.55 mm at [58, -93, -74], 191 mm2
+  2.62 mm at [51, -77, -91], 160 mm2
+  2.70 mm at [49, -92, -64], 45 mm2
+  2.70 mm at [58, -84, -84], 35 mm2
+  2.70 mm at [16, 61, -12], 30 mm2
+
+Right half
+Wall area thinner than each limit, cm2, counting one of its two faces: 2 mm 0.3, 2.5 mm 5.5, 3 mm 17.3, 3.5 mm 32.3, 4 mm 53.8, 5 mm 142.0
+Places thinner than 3 mm, thinnest first, each 25 mm2 or more
+  2.00 mm at [-94, -115, 29], 95 mm2
+  2.00 mm at [-93, 154, -56], 113 mm2
+  2.01 mm at [-93, -128, 31], 30 mm2
+  2.37 mm at [-52, 200, 64], 66 mm2
+  2.46 mm at [-20, 61, -73], 44 mm2
+  2.48 mm at [-59, -70, 46], 223 mm2
+  2.48 mm at [-62, -69, 75], 258 mm2
+  2.48 mm at [-60, -68, 58], 82 mm2
+  2.48 mm at [-54, -65, -13], 135 mm2
+  2.48 mm at [-52, -63, -26], 96 mm2
+  2.48 mm at [-59, -69, 24], 137 mm2
+  2.49 mm at [-64, -67, 93], 25 mm2
+  2.51 mm at [-57, -35, -86], 64 mm2
+  2.59 mm at [-89, -115, 13], 26 mm2

@@ -6,10 +6,23 @@ part "Cam cap and rocker post" {
   param side: count = 1 in -1..1 "1 or -1"
   param top: length = 98.65 in 90..110 "Head top face"
   // why: line-bored with the head; also carries the rocker pin
-  // rough: the two M6 screws are not drawn
-  sketch plan on yz(side * 28) { block = rect(70, 23, center: [-23, top + 11.5], corner: 3) }
+  // why: an M6 screw on each side of the camshaft holds the cap flat. With screws behind the camshaft only, the cap could tilt
+  // why: nothing placed the cap: its screws have 0.4 mm of clearance and the camshaft 0.02 mm (#242). Two 4 mm dowels behind the camshaft now set it on the head, for the line boring and every time after
+  sketch plan on yz(side * 28) { block = rect(78, 23, center: [-27, top + 11.5], corner: 3) }
   cap = extrude(plan, 10, both: true)
   cam_bore = cut(along: [[-40, -42.2351, top], [40, -42.2351, top]], d: 24.02)
   pin_bore = cut(along: [[-40, 2, 111], [40, 2, 111]], d: 12)
+  let screw_seat = top + 18.35
+  frame screw_front = place(origin: [side * 28, -60.5, screw_seat], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_rear = place(origin: [side * 28, -16, screw_seat], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowels = place(origin: [side * 28, 0, top], z: [0, 0, -1], x: [1, 0, 0])
+  dowel_holes = hole(dowels, at: [[0, 25], [0, -8]], d: 4, depth: 5.2)
+  frame dowel_a = place(origin: [side * 28, -25, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_b = place(origin: [side * 28, 8, top], z: [0, 0, 1], x: [1, 0, 0])
+  screw_hole_front = cut(along: [[side * 28, -60.5, top - 1], [side * 28, -60.5, top + 24]], d: 6.4)
+  screw_hole_rear = cut(along: [[side * 28, -16, top - 1], [side * 28, -16, top + 24]], d: 6.4)
+  sketch ledge_plan on xy(top + 23) { ledge = rect(12, 12.5, center: [side * 28, -61.25]) }
+  screw_ledge = cut(ledge_plan, depth: 23 - 18.35)
+  screw_room_rear = cut(along: [[side * 28, -16, screw_seat], [side * 28, -16, top + 24]], d: 11)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,13 @@
+partdown 2
+part "Rocker roller" {
+  material "52100 bearing steel" (density: 0.00785 g/mm3)
+  color "#a9b0b8"
+  bought
+  designation "Roller for a cam follower: ring 14 x 10 x 8 mm on 12 needles of 2 x 6.8 mm"
+  // rough: the ring and its needles are drawn as one body. No catalogue roller was found, so the ring is made to order and the needles are a catalogue size (#233). The ring and the pin need 0.005 to 0.01 mm of radial clearance on the needles
+  // why: it needs a dynamic rating of 2,800 N or more and a surface of HRC 58 or harder (calculated in tools/valvetrain). A ring 7 mm wide bends under the lobe and keeps about 2,600 N; this one keeps about 2,970 N (calculated)
+  param d: length = 14 in 12..18 "Outside diameter"
+  sketch plan on xy { ring = circle(d: d) - circle(d: 6.02) }
+  roller = extrude(plan, 8, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -6,15 +6,26 @@ part "Timing lay shaft" {
   // why: the shaft is 12 mm between the cylinders and goes in from the right through both case walls; the left sprocket is a separate part fitted afterwards
   // The front chain sprocket is cut on the shaft, 19 teeth for 6.35 mm pitch chain
   // rough: sprocket tooth form is drawn as gear teeth
+  // why: the left end carries splines, 22 teeth of module 0.5 inside the 12 mm diameter, so that the left sprocket is driven positively and can be fitted after the cases are closed. An M6 screw holds the sprocket against the shaft's end
   sketch core on yz(-106) { c = circle(d: 12) }
-  shaft = extrude(core, 199)
+  shaft = extrude(core, 184)
+  sketch spline_plan on yz(77) { splines = gear(22, module: 0.5) }
+  spline = extrude(spline_plan, 11)
   sketch j_right on yz(-106) { c = circle(d: 15) }
   journal_right = extrude(j_right, 10)
   sketch seat on yz(-78) { c = circle(d: 20) }
   gear_seat = extrude(seat, 11)
+  // why: the hub is the shoulder that the lay gear is pressed against. It used to stop 1 mm short of the gear
   sketch hub_r on yz(-86) { h = circle(d: 30) }
-  hub_front = extrude(hub_r, 8)
+  hub_front = extrude(hub_r, 9)
   sketch sp_r on yz(-83.4) { s = gear(19, module: 2.0305) }
   sprocket_front = extrude(sp_r, 2.8)
+  // why: a 6 mm bore takes out metal that carries little of the twist. It stops at x = 60, to leave metal for the screw in the left end
+  bore = cut(along: [[-107, 0, 0], [60, 0, 0]], d: 6)
+  frame left_end = place(origin: [88, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  left_tap = hole(left_end, at: [0, 0], thread: "M6", depth: 17, thread_depth: 15)
+  sketch key_plan on xy(12) { key_seat = rect(8.05, 4.02, center: [-72, 0]) }
+  key_slot = cut(key_plan, depth: 4.5)
+  frame gear_key = place(origin: [-72, 0, 7.5], z: [0, 0, 1], x: [1, 0, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

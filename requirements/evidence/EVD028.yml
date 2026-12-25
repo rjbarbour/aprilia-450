@@ -1,0 +1,22 @@
+active: true
+derived: false
+engine: custom
+header: |
+  Fuel at 70 mph
+level: 1.28
+links:
+- REQ012: HO8fHs7kwEZsfU6nrpJamyIG3mbiafhilREjTJH9Nas=
+normative: true
+ref: ''
+references:
+- keyword: Custom | 15/48 | 7,629 | 25.7%
+  path: tools/budgets/results.md
+  type: file
+result: against
+reviewed: NWxjvljh3yQw6potRCSOeX7brQ82RMiCSxcsdWCfbuw=
+source: |
+  tools/budgets/results.md
+status: calculated
+text: |
+  About 3% more fuel than the original at the same power and gearing, because its compression is lower. A 15/44 final drive turns that into about 1% less, but would give the original 4% less. Calculated from an uncalibrated cylinder model.
+version: 1798084603-bdfc

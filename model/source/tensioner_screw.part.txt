@@ -1,0 +1,11 @@
+partdown 2
+part "Tensioner screw" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Socket head cap screw M6 x 14"
+  // rough: the original's screw is M6 at 10 Nm (documented)
+  sketch half on xz { profile = polygon([[0, -14], [3, -14], [3, 0], [5, 0], [5, 6], [2.5, 6], [2.5, 3], [0, 3]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

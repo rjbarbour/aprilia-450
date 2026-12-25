@@ -1,0 +1,30 @@
+Stress in the custom crank's webs round the balance plugs, with the plugs' press fit, model version 1798138598-88ef.
+Calculated 2026-12-24 by tools/strength/crank/crank.py --press. Nothing here has been tested.
+
+Assumed: the fatigue strength at the holes, 390 MPa, which is half of the nitrided crank's 780, because a press fit rubs; the ultimate strength of
+1300 MPa; the target of 1.5. Recalled: the tungsten alloy's stiffness, 330 GPa. The plugs meet their holes without friction and evenly along them.
+The crank is cold, which is when the fit is tightest. The cylinder pressures are the upper torque estimate. Mesh: 1.2 mm round the holes, 168,591
+points. On a mesh of 2.5 mm (85,622 points) the factor for 0.045 mm is also 1.63.
+
+1. The press fit alone, for each interference on the diameter
+  press fit 0.020 mm: pressure 79 MPa on average, 39 to 159 round the holes; highest pull 323 MPa at [-30.4, -1.8, -45.2]
+  press fit 0.035 mm: pressure 138 MPa on average, 69 to 278 round the holes; highest pull 565 MPa at [-30.4, -1.8, -45.2]
+  press fit 0.045 mm: pressure 177 MPa on average, 89 to 358 round the holes; highest pull 726 MPa at [-30.4, -1.8, -45.2]
+
+2. The lowest factor within 6 mm of the holes over the cycle at 9,000 rpm, which is the lowest of the speeds from 3,000 to 9,000 rpm. The place is
+between the two plugs of a web, where 3.6 mm of metal is left
+  round the plug holes, press fit 0.000 mm: factor 17.21 at [-26.9, 1.8, -44.7], up to 73, down to 2, von Mises 71 MPa
+  round the plug holes, press fit 0.020 mm: factor 3.28 at [-29.9, 1.8, -45.3], up to 395, down to -146, von Mises 488 MPa
+  round the plug holes, press fit 0.035 mm: factor 2.04 at [-29.9, 1.8, -45.3], up to 636, down to -257, von Mises 802 MPa
+  round the plug holes, press fit 0.045 mm: factor 1.63 at [-29.9, 1.8, -45.3], up to 796, down to -331, von Mises 1012 MPa
+
+The lowest factor of the crank elsewhere does not change: 1.60 on this mesh, at the corner between the crankpin and the web.
+
+3. What the fit is meant to hold (model/checks/balanceplug.py)
+  Plug 18.2 x 13.9 mm, 61 g. Thinnest metal beside it 3.6 mm, between the two plugs of a web
+  The steel grows more than the plug: 0.013 mm of the fit is lost 110 K hotter
+  loosest fit, 0.020 mm: 58 MPa cold and 20 MPa hot; hoop stress in the steel 182 MPa cold; push needed to move the plug, hot, 1.9 kN
+  tightest fit, 0.035 mm: 102 MPa cold and 64 MPa hot; hoop stress in the steel 318 MPa cold; push needed to move the plug, hot, 6.1 kN
+  Endways shaking of 100 g needs 60 N
+  At 9000 rpm the web carries the plug outward with 2.5 kN. That push alone gives 305 N of grip endways
+  At 10500 rpm the web carries the plug outward with 3.5 kN. That push alone gives 415 N of grip endways

@@ -206,9 +206,10 @@ PLACEMENTS = {
                  "joint gearbox_in = fixed(case_left.world_fix, gearbox.world, same_way: true)",
                  "joint covers_in = fixed(case_left.world_fix, covers.world, same_way: true)",
                  'use case_left = part("case_left.part")', 'use case_right = part("case_right.part")'],
-    "front_cylinder.asm": ['use barrel = part("barrel.part")', 'use head = part("head.part")',
+    # "hand" puts the chain guide and tensioner on one side or the other; it moves no interface feature
+    "front_cylinder.asm": ['use barrel = part("barrel.part", hand: 1)', 'use head = part("head.part", hand: 1)',
                            "joint barrel_on = fixed(world, barrel.base, same_way: true)"],
-    "rear_cylinder.asm": ['use barrel = part("barrel.part")', 'use head = part("head.part")',
+    "rear_cylinder.asm": ['use barrel = part("barrel.part", hand: -1)', 'use head = part("head.part", hand: -1)',
                           "joint barrel_on = fixed(world, barrel.base, same_way: true)"],
     "gearbox.asm": ['use output_shaft = part("output_shaft.part")',
                     'use shift_drum = part("shift_drum.part")',

@@ -1,0 +1,73 @@
+Decompressor in its starting state, on a copy of version 1798076913-7245 with held set to 1 in both cylinders.
+Gaps from the rocker to the lift pin and to the camshaft, mm, from the build tool's --gap command, by crank angle (crank_train.spin, degrees).
+Where the pin is due, the rocker stands on it and is held about 0.8 to 0.9 mm off the lobe; elsewhere it stands on the lobe. A few hundredths of a millimetre is the tool's own error.
+
+Front cylinder
+at 210
+GAP to front.cam (body 1): 0.014 mm at [-13.2, -179.82, 206.27] mm
+GAP to front.decomp_lift_pin (body 0): 6.74 mm at [-10.16, -183.23, 204.42] mm
+at 225
+GAP to front.cam (body 1): 0.031 mm at [-13.2, -179.85, 206.23] mm
+GAP to front.decomp_lift_pin (body 0): 4.921 mm at [-10.15, -183.5, 204.41] mm
+at 240
+GAP to front.cam (body 1): 0.045 mm at [-13.2, -179.85, 206.23] mm
+GAP to front.decomp_lift_pin (body 0): 3.09 mm at [-10.16, -183.23, 204.42] mm
+at 255
+GAP to front.cam (body 1): 0.053 mm at [-13.2, -179.85, 206.23] mm
+GAP to front.decomp_lift_pin (body 0): 1.445 mm at [-10.13, -182.9, 204.51] mm
+at 270
+GAP to front.decomp_lift_pin (body 0): 0.051 mm at [-10.31, -181.87, 204.83] mm
+GAP to front.cam (body 1): 0.053 mm at [-8.51, -179.85, 206.23] mm
+at 285
+GAP to front.decomp_lift_pin (body 0): 0.035 mm at [-10.21, -180.98, 206.34] mm
+GAP to front.cam (body 1): 0.863 mm at [-10.6, -180.52, 206.75] mm
+at 300
+GAP to front.decomp_lift_pin (body 0): 0.018 mm at [-10.69, -180.56, 206.78] mm
+GAP to front.cam (body 1): 0.912 mm at [-8.21, -180.56, 206.78] mm
+at 585
+GAP to front.cam (body 1): 0.036 mm at [-13.2, -183.92, 206.64] mm
+GAP to front.decomp_lift_pin (body 0): 14.793 mm at [-10.35, -182.29, 208] mm
+at 615
+GAP to front.cam (body 1): 0.031 mm at [-13.2, -185.47, 208.14] mm
+GAP to front.decomp_lift_pin (body 0): 17.522 mm at [-10.35, -184.32, 209.29] mm
+
+Rear cylinder
+at 0
+GAP to rear.cam (body 1): 0.019 mm at [7.2, 85.74, 259.89] mm
+GAP to rear.decomp_lift_pin (body 0): 10.298 mm at [10.22, 88.41, 259.29] mm
+at 10
+GAP to rear.cam (body 1): 0.034 mm at [7.2, 85.88, 259.81] mm
+GAP to rear.decomp_lift_pin (body 0): 10.934 mm at [10.26, 87.11, 259.41] mm
+at 25
+GAP to rear.cam (body 1): 0.032 mm at [7.2, 85.66, 259.99] mm
+GAP to rear.decomp_lift_pin (body 0): 11.33 mm at [10.21, 105.27, 245.24] mm
+at 345
+GAP to rear.cam (body 1): 0.011 mm at [7.2, 87.64, 260.32] mm
+GAP to rear.decomp_lift_pin (body 0): 12.718 mm at [10.05, 86.42, 260.75] mm
+at 360
+GAP to rear.cam (body 1): 0.015 mm at [7.2, 86.19, 260.37] mm
+GAP to rear.decomp_lift_pin (body 0): 12.303 mm at [10.23, 86.19, 260.37] mm
+at 375
+GAP to rear.cam (body 1): 0.001 mm at [7.2, 86.1, 260.19] mm
+GAP to rear.decomp_lift_pin (body 0): 12.18 mm at [10.23, 86.1, 260.19] mm
+at 390
+GAP to rear.cam (body 1): 0 mm at [7.2, 86.04, 260.1] mm
+GAP to rear.decomp_lift_pin (body 0): 12.197 mm at [10.05, 86.04, 260.1] mm
+at 208
+GAP to rear.cam (body 1): 0.032 mm at [7.2, 89.43, 265.81] mm
+GAP to rear.decomp_lift_pin (body 0): 19.268 mm at [10.35, 90.18, 265.33] mm
+at 230
+GAP to rear.cam (body 1): 0.009 mm at [7.2, 89.93, 265.82] mm
+GAP to rear.decomp_lift_pin (body 0): 19.928 mm at [12.02, 89.93, 265.82] mm
+at 568
+GAP to rear.decomp_lift_pin (body 0): 0.005 mm at [10.17, 85.17, 261.18] mm
+GAP to rear.cam (body 1): 0.812 mm at [7.5, 86.27, 260.5] mm
+at 590
+GAP to rear.decomp_lift_pin (body 0): 0.008 mm at [11.59, 86.32, 260.58] mm
+GAP to rear.cam (body 1): 0.903 mm at [12.2, 86.32, 260.58] mm
+at 640
+GAP to rear.cam (body 1): 0.043 mm at [7.2, 85.88, 259.81] mm
+GAP to rear.decomp_lift_pin (body 0): 1.668 mm at [10.13, 89.53, 259.43] mm
+
+Overlap check of the whole engine in the same state: no overlapping bodies at
+ 275  285  300  315  330  568  590  610 

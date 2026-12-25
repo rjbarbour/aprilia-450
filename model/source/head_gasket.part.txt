@@ -5,9 +5,24 @@ part "Head gasket" {
   bought
   designation "Multi-layer steel head gasket, {bore} bore, 0.75 thick"
   param bore: length = 76 in 74..82 "Bore"
+  // why: the gasket also goes round the cam chain tunnel, so that the oil in the tunnel is sealed at this joint. It stopped at the cylinder before, which left the tunnel open by the gasket's thickness
+  // why: a hole lets the head's oil through; a pressed ring round it is meant to seal it (the ring is not drawn)
+  let oil_x = 52
+  let oil_y = -32
+  // why: the gasket covered the barrel's jacket all round, so no coolant could reach the head. Two curved slots on the +x side measure the flow, and three small holes on the other side let steam and air out of the barrel. On the exhaust side it is open over the jacket, so that the barrel's coolant reaches the head's face under the exhaust ports
+  // why: the slots are as wide as the barrel's jacket. Round holes hung over the bore wall once the jacket became 3.5 wide
+  let water_in = bore / 2 + 6.5
+  let water_out = water_in + 3.5
+  let vent_r = (water_in + water_out) / 2
+  sketch water_plan on xy(0.75) {
+    slots = (circle(r: water_out) - circle(r: water_in)) & (polygon([[0, 0], [70, -36], [70, -3]]) + polygon([[0, 0], [70, 3], [70, 42]]))
+    exhaust_side = (circle(r: water_out) - circle(r: water_in)) & (polygon([[0, 0], [52.75, 70], [2.5, 70]]) + polygon([[0, 0], [-52.75, 70], [-2.5, 70]]))
+    vents = repeat(circle(d: 3), at: [[-vent_r * cos(15deg), vent_r * sin(15deg)], [-vent_r * cos(15deg), -vent_r * sin(15deg)], [-vent_r * cos(66deg), -vent_r * sin(66deg)]])
+  }
   sketch plan on xy {
-    outline = circle(r: 52) + repeat(circle(r: 9.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) - circle(d: bore + 1) - repeat(circle(d: 10.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]])
+    outline = circle(r: 52) + repeat(circle(r: 9.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) + rect(37.3, 69, center: [62.65, -44.5], corner: 4) - rect(13, 63, center: [71.8, -44.5], corner: 2) - circle(d: bore + 1) - repeat(circle(d: 10.5), at: [[44, 40.5], [-44, 40.5], [44, -40.5], [-44, -40.5]]) - repeat(circle(d: 14.3), at: [[44, 40.5], [-44, -40.5]]) - circle(d: 5, center: [oil_x, oil_y])
   }
   gasket = extrude(plan, 0.75)
+  water = cut(water_plan)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

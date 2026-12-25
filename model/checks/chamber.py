@@ -1,8 +1,9 @@
 # Clearance volume of one cylinder at firing top dead centre, by flood fill of the gas space on a grid of signed distances from the kernel
-import math, sys, subprocess, numpy as np
+import pathlib, math, sys, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 from collections import deque
 cyl = sys.argv[1]; spin = sys.argv[2]; step = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5
-sys.path.insert(0, '/home/claude/gen'); import dims                     # cylinder, head and valve figures are read from the model source
+import dims                     # cylinder, head and valve figures are read from the model source
 B = dims.banks()[cyl]; H = dims.head(); S = dims.stack(); V = dims.valve_heads(); lean = math.radians(B['lean']); ox = B['x']
 if cyl == 'front': X = np.array([-1., 0, 0]); Z = np.array([0, -math.sin(lean), math.cos(lean)])
 else: X = np.array([1., 0, 0]); Z = np.array([0, math.sin(lean), math.cos(lean)])
@@ -10,17 +11,14 @@ Y = np.cross(Z, X); O = np.array([ox, 0, 0])
 xs = np.arange(-40, 40 + 1e-9, step); zs = np.arange(147, 182 + 1e-9, step)
 gx, gy, gz = np.meshgrid(xs, xs, zs, indexing='ij')
 pts = O + gx[..., None]*X + gy[..., None]*Y + gz[..., None]*Z
-f = '/home/claude/gen/q/chamber_%s.txt' % cyl
+f = paths.scratch('chamber_%s.txt' % cyl)
 np.savetxt(f, pts.reshape(-1, 3), fmt='%.3f')
-bodies = ','.join([cyl + '.' + b for b in ('head', 'barrel', 'gasket', 'in_a_valve', 'in_b_valve', 'ex_a_valve', 'ex_b_valve', 'plug')] + ['crank_train.%s_piston' % cyl, 'crank_train.%s_ring_top' % cyl])
+bodies = ','.join([cyl + '.' + b for b in ('head', 'barrel', 'gasket', 'in_a_valve', 'in_b_valve', 'ex_a_valve', 'ex_b_valve', 'in_a_seat', 'in_b_seat', 'ex_a_seat', 'ex_b_seat', 'plug')] + ['crank_train.%s_piston' % cyl, 'crank_train.%s_ring_top' % cyl])
 import os
 SAVE = f + '.npy'
 if len(sys.argv) > 4 and os.path.exists(SAVE): d = np.load(SAVE)
 else:
-    import time; t0 = time.time()
-    run = subprocess.run(['/home/claude/gen/cad', '/home/claude/cad-54f0/project', '--pose', 'crank_train.spin=' + spin, '--probe', bodies + ':' + f], capture_output=True, text=True)
-    # a probe that fails leaves the last run's distances in place, so stop unless this run wrote them
-    if not os.path.exists(f + '.out') or os.path.getmtime(f + '.out') < t0: sys.exit('the probe wrote no distances (exit %s): %s' % (run.returncode, (run.stderr or run.stdout)[-600:]))
+    paths.probe(f, paths.PROJECT, '--pose', 'crank_train.spin=' + spin, of=bodies)
     d = np.loadtxt(f + '.out', usecols=0).reshape(gx.shape); np.save(SAVE, d)
 free = d > 0
 # The valves do not seal on their seats in the model (0.35 mm drawn clearance), so close each port behind its valve head: no gas counts above the closed valve face inside the valve's own cylinder

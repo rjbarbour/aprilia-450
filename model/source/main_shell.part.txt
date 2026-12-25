@@ -1,19 +1,25 @@
 partdown 2
-part "Main bearing shells, pair, grooved" {
+part "Main bearing shells, pair, upper half grooved" {
   material "Steel-backed bearing" (density: 0.0079 g/mm3)
   color "#c9b98a"
   bought
-  designation "Plain main half-shells, pair, {inner} x {outer} x {width}, with an oil groove all round and a feed hole"
+  designation "Plain main half-shells, pair, {inner} x {outer} x {width}, with an oil groove in the upper half only and a feed hole"
   param inner: length = 38 in 30..40 "Journal"
   param outer: length = 41 in 34..44 "Housing"
   param width: length = 24 in 12..30 "Width"
   param groove_at: length = 0 in -8..8 "Groove and hole, from the middle of the width"
   param feed_turn: angle = 0 in -180..180 "Feed hole, turned from this part's X"
-  sketch ring on xy { r = circle(d: outer) - circle(d: inner + 0.05) }
+  // why: the shell was the same size as its bore, so nothing held it, and a warm case lets go of it altogether. 0.070 mm of interference, give or take 0.010, on a bore finished to H6 keeps about 5 to 8 MPa of grip with the case 100 K warmer (calculated, #59). The original's half shells are pressed in too (documented)
+  // why: the bore is finished after pressing, to the journal plus 0.03 mm cold, because the press fit closes it and a warm case opens it by about 0.03 mm (calculated)
+  param press: length = 0.07 in 0..0.1 "Interference on the diameter"
+  param stop_side: count = 1 in -1..1 "End with the notch for the stop pin: 1 or -1"
+  param stop_turn: angle = 80 in 0..180 "Stop pin, turned from this part's X"
+  sketch ring on xy { r = circle(d: outer + press) - circle(d: inner + 0.03) }
   shells = extrude(ring, width, both: true)
-  // why: the groove carries oil from the case's feed hole all round the journal, so the hole in the journal that feeds the rod bearing is supplied at every crank angle
-  sketch groove_plan on xz { g = rect(0.9, 4, center: [inner / 2 + 0.375, groove_at]) }
-  groove = cut(groove_plan, axis: y)
+  // why: the groove runs round the upper half only. The lower half takes the firing load, and without a groove its oil film is about twice as thick (calculated). The crank journal is drilled straight across, so that one end of its drilling is always in the groove
+  sketch groove_plan on xy(groove_at + 2) { half_ring = (circle(d: inner + 1.65) - circle(d: inner - 1)) & rect(outer + 2, outer, center: [0, outer / 2]) }
+  groove = cut(groove_plan, depth: 4)
   feed_hole = cut(along: [[(inner / 2 - 1) * cos(feed_turn), (inner / 2 - 1) * sin(feed_turn), groove_at], [(outer / 2 + 1) * cos(feed_turn), (outer / 2 + 1) * sin(feed_turn), groove_at]], d: 5)
+  stop_notch = cut(along: [[21 * cos(stop_turn), 21 * sin(stop_turn), stop_side * (width / 2 - 5.2)], [21 * cos(stop_turn), 21 * sin(stop_turn), stop_side * (width / 2 + 1)]], d: 2.7)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

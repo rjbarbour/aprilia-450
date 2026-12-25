@@ -1,0 +1,50 @@
+The exhaust rocker of decision D-49, solved with tools/strength/rocker/rocker.py on 2026-12-24. Every figure is calculated. The highest tension allowed is 214.5 MPa: a yield strength of 650 MPa times 0.33, both assumed. The target factor is 1.5.
+
+Exhaust rocker, 1400 N at the roller, 1523 N at the two valves. The pin bends; elements 0.9 mm round the pin; clearance 0.01 mm on the radius
+  mass 205 g, inertia about the pin 111 kg mm2, greatest movement 0.066 mm
+  force on each pin 1447 N
+  tension  128 MPa, factor 1.68, at x 11.8, y -2.1, z 100.1
+  tension  125 MPa, factor 1.72, at x 8.7, y -23.2, z 107.2
+  tension  104 MPa, factor 2.06, at x 4.3, y -23.3, z 106.9
+  tension  102 MPa, factor 2.11, at x 16.0, y -2.1, z 100.1
+  tension   97 MPa, factor 2.21, at x 12.5, y -3.0, z 114.3  in the bore
+  tension   88 MPa, factor 2.43, at x 20.0, y -2.8, z 100.4
+
+Exhaust rocker, 1400 N at the roller, 1523 N at the two valves. The pin bends; elements 0.65 mm round the pin; clearance 0.01 mm on the radius
+  mass 205 g, inertia about the pin 111 kg mm2, greatest movement 0.067 mm
+  force on each pin 1447 N
+  tension  128 MPa, factor 1.68, at x 11.8, y -2.1, z 100.1
+  tension  123 MPa, factor 1.74, at x 8.7, y -23.1, z 107.2
+  tension  105 MPa, factor 2.04, at x 4.3, y -23.3, z 106.9
+  tension  102 MPa, factor 2.10, at x 15.9, y -2.0, z 100.1
+  tension   98 MPa, factor 2.19, at x 12.6, y -3.0, z 114.4  in the bore
+  tension   89 MPa, factor 2.42, at x 19.9, y -2.3, z 100.2
+
+Exhaust rocker, 1400 N at the roller, 1523 N at the two valves. The pin bends; elements 0.9 mm round the pin; clearance 0.02 mm on the radius
+  mass 205 g, inertia about the pin 111 kg mm2, greatest movement 0.081 mm
+  force on each pin 1447 N
+  tension  128 MPa, factor 1.67, at x 11.8, y -2.1, z 100.1
+  tension  125 MPa, factor 1.72, at x 8.7, y -23.2, z 107.2
+  tension  104 MPa, factor 2.06, at x 4.3, y -23.3, z 106.9
+  tension  104 MPa, factor 2.07, at x 16.0, y -2.1, z 100.1
+  tension   98 MPa, factor 2.19, at x 12.5, y -3.0, z 114.3  in the bore
+  tension   89 MPa, factor 2.40, at x 20.2, y -2.4, z 100.2
+
+Exhaust rocker, 1400 N at the roller, 1523 N at the two valves. The pin is rigid; elements 0.9 mm round the pin; clearance 0.01 mm on the radius
+  mass 205 g, inertia about the pin 111 kg mm2, greatest movement 0.062 mm
+  force on each pin 1447 N
+  tension  138 MPa, factor 1.55, at x 11.8, y -2.1, z 100.1
+  tension  125 MPa, factor 1.72, at x 8.7, y -23.2, z 107.2
+  tension  102 MPa, factor 2.10, at x 4.3, y -23.3, z 106.9
+  tension  102 MPa, factor 2.10, at x 16.0, y -2.1, z 100.1
+  tension   94 MPa, factor 2.29, at x 12.5, y -3.0, z 114.3  in the bore
+  tension   82 MPa, factor 2.61, at x 16.5, y -3.1, z 114.2  in the bore
+
+Exhaust rocker, 1400 N at the roller, 1523 N at the two valves. The whole bore is held still; elements 0.9 mm round the pin
+  mass 205 g, inertia about the pin 111 kg mm2, greatest movement 0.052 mm
+  tension  121 MPa, factor 1.77, at x 8.7, y -23.2, z 107.2
+  tension  100 MPa, factor 2.15, at x 4.3, y -23.3, z 106.9
+  tension   74 MPa, factor 2.88, at x 6.5, y -19.9, z 106.3
+  tension   74 MPa, factor 2.91, at x 4.3, y -27.3, z 107.7
+  tension   73 MPa, factor 2.92, at x 11.0, y -20.0, z 106.3
+  tension   71 MPa, factor 3.02, at x 21.5, y -2.3, z 106.8  in the bore

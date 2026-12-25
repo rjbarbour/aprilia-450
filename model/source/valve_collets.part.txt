@@ -1,0 +1,16 @@
+partdown 2
+part "Valve collets, pair" {
+  material "Hardened steel" (density: 0.00785 g/mm3)
+  color "#5f666e"
+  bought
+  designation "Split collets, pair, single bead, for a 5 mm valve stem"
+  param seat: length = 47 in 40..55 "Spring seat above the valve face"
+  param installed: length = 28 in 24..34 "Installed height"
+  // why: two halves with a bead that sits in the stem's groove. The taper is 7.5 degrees a side, so the spring wedges them tighter
+  // rough: a gap of 0.8 mm is left between the halves, and 0.03 mm to the retainer, so that nothing overlaps in the model
+  sketch half on xz { profile = polygon([[2.52, seat + installed - 2.6], [3.52, seat + installed - 2.6], [4.12, seat + installed + 2], [2.52, seat + installed + 2], [2.52, seat + installed + 0.9], [2.13, seat + installed + 0.6], [2.13, seat + installed - 0.2], [2.52, seat + installed - 0.5]]) }
+  pair = revolve(half, axis: y)
+  sketch split_plan on xy(seat + installed + 3) { split = rect(12, 0.8) }
+  split = cut(split_plan, depth: 7)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

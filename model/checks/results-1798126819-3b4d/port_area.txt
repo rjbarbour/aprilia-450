@@ -1,0 +1,52 @@
+Made on a working copy whose ports are those of version 1798126819-3b4d.
+Port flow areas, head AFTER the fork change. Grid 0.25 mm; each figure is good to about 1%. Stems counted as metal.
+
+INLET port (stations run from the valves to the face)
+  station                                along mm  area mm2  as one d  thinnest wall mm, where    note
+  branches,  10% of their length              3.6      1353      41.5    3.1 at [15, -1, 16]      two separate passages, 676 + 676 OPEN TO THE OUTSIDE OF THE GRID, figure not valid
+  branches,  20% of their length              7.3      1061      36.8    3.0 at [-27, -30, 7]     two separate passages, 530 + 531
+  branches,  30% of their length             11.0       947      34.7    3.4 at [-26, -31, 8]     two separate passages, 474 + 474
+  branches,  40% of their length             14.5       953      34.8    5.5 at [-24, -33, 8]     two separate passages, 477 + 477
+  branches,  50% of their length             18.2       958      34.9    8.1 at [-22, -35, 9]     two separate passages, 479 + 479
+  branches,  60% of their length             21.8      1030      36.2    9.0 at [13, -17, 42]     one passage
+  branches,  70% of their length             25.3      1101      37.4   12.3 at [-20, -40, 10]    one passage
+  branches,  80% of their length             28.9      1139      38.1    no other space within reach one passage
+  branches,  90% of their length             32.5       964      35.0    1.8 at [-16, -31, 39]    one passage
+  branches, 100% of their length             35.9       940      34.6    3.8 at [-15, -33, 41]    one passage
+  fork, 25% of its length                    42.6       945      34.7    3.9 at [12, -38, 46]     
+  fork, 50% of its length                    48.8       966      35.1    3.6 at [12, -43, 49]     
+  fork, 75% of its length                    55.1      1001      35.7    6.0 at [2, -68, 24]      
+  face bore, 36.5 mm before the face         61.4      1015      35.9    4.7 at [-2, -73, 27]     
+  face bore, 29.4 mm before the face         68.5      1015      35.9    3.0 at [0, -57, 64]      
+  face bore, 22.3 mm before the face         75.6      1015      35.9    4.7 at [-2, -85, 35]     
+  face bore, 15.2 mm before the face         82.7      1014      35.9    4.1 at [0, -68, 73]      
+  face bore,  8.1 mm before the face         89.8      1014      35.9    7.7 at [4, -97, 42]      
+  face bore,  1.0 mm before the face         96.9      1013      35.9    2.0 at [-2, -102, 48]    
+
+EXHAUST port (stations run from the valves to the face)
+  station                                along mm  area mm2  as one d  thinnest wall mm, where    note
+  branches,  10% of their length              2.7      1106      37.5    4.2 at [17, 31, 2]       two separate passages, 552 + 555
+  branches,  20% of their length              5.4       848      32.9    2.5 at [-7, 10, 17]      two separate passages, 405 + 443
+  branches,  30% of their length              8.2       787      31.7    3.0 at [16, 30, 1]       two separate passages, 370 + 418
+  branches,  40% of their length             10.9       759      31.1    2.2 at [16, 29, 1]       two separate passages, 348 + 411
+  branches,  50% of their length             13.6       796      31.8    1.6 at [17, 29, 1]       two separate passages, 391 + 405
+  branches,  60% of their length             16.3       924      34.3    1.6 at [18, 29, 1]       one passage
+  branches,  70% of their length             19.0       871      33.3    1.8 at [18, 29, 1]       one passage
+  branches,  80% of their length             21.7       713      30.1    1.7 at [15, 28, 28]      one passage
+  branches,  90% of their length             24.4       689      29.6    3.9 at [18, 30, 2]       one passage
+  branches, 100% of their length             27.0       700      29.9    4.2 at [14, 34, 31]      one passage
+  fork, 25% of its length                    32.8       695      29.8    6.0 at [30, 33, 43]      
+  fork, 50% of its length                    38.0       697      29.8    3.3 at [-10, 54, 16]     
+  fork, 75% of its length                    43.5       699      29.8    4.3 at [11, 53, 2]       
+  face bore,  4.9 mm before the face         49.6       714      30.2    7.6 at [-2, 67, 13]      
+  face bore,  4.1 mm before the face         50.3       714      30.2    7.6 at [9, 63, 2]        
+  face bore,  3.3 mm before the face         51.1       714      30.1    6.7 at [0, 68, 10]       
+  face bore,  2.6 mm before the face         51.9       713      30.1    5.3 at [-3, 68, 26]      
+  face bore,  1.8 mm before the face         52.7       713      30.1    4.3 at [27, 55, 4]       
+  face bore,  1.0 mm before the face         53.5       712      30.1    3.5 at [2, 65, 35]       
+
+inlet: smallest area 940 mm2, at "branches, 100% of their length"
+exhaust: smallest area 689 mm2, at "branches,  90% of their length"
+inlet: thinnest wall beside the port 1.8 mm, at "branches,  90% of their length, at [-16, -31, 39]"
+exhaust: thinnest wall beside the port 1.6 mm, at "branches,  50% of their length, at [17, 29, 1]"
+A wall figure is the metal between the port and the nearest other space in the plane of the station: another port, the water, a bolt hole, the chamber or the outside. The wall between the two branches and the valve guide bores are left out.

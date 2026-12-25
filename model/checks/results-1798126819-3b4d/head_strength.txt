@@ -1,0 +1,21 @@
+Temperature and fatigue of one cylinder head by finite elements. Calculated 2026-12-24. Nothing here has been tested.
+Head: the port walls of D-46, solved from commit 196ea63 with tools/strength/head/stress.py. The blind 4 mm dowel holes for the cam caps were added
+to the head's top face after this solve. They are not in the calculation.
+Before: version 1798103462-e7ac (results-1798103462-e7ac/head_strength.txt, which describes the method and its assumptions).
+
+The coolant's film was carried over from the flow simulation of an older coolant space, so the temperatures are approximate.
+
+                                              9,000 rpm, full throttle     steady 70 mph
+between the exhaust valves, highest           263 C (was 258)              202 C (was 201)
+coolant wall, highest                         159 C (was 157)              not recorded
+
+Lowest fatigue factor, counting only places whose cycle reaches tension, with 60% of the clamp on the bead. Target 1.5 (assumed).
+9,000 rpm, full throttle     1.24 (was 1.23)
+all metal at 100 C           1.36 (was 1.31)
+The lowest places are the chamber's edge at (-30.2, -21.5, 0) and the coolant wall at (2.2, 32.9, 41), as before.
+
+Finer mesh, 1 mm at both port floors near (12, 52, 4): the lowest factors stay at 1.24 and 1.36. Round the port floors the lowest is 1.77 at full
+throttle, at (-1.8, 56, 0.4), and 2.33 at 100 C. The coarser mesh gave 2.14 and 2.16.
+
+Heat alone: the stress between the exhaust valves is 2.2 times the yield strength at that temperature at 9,000 rpm and full throttle (was 2.1).
+Positions are in the head's own axes, in mm.

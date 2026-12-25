@@ -1,0 +1,11 @@
+partdown 2
+part "O-ring, spark plug tube" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring 21.95 x 1.78 mm (AS568-020), FKM 75"
+  // why: seals the valve cover to the spark plug's tube. Drawn as squeezed into its 1.4 mm deep groove, from 1.78 mm
+  sketch half on xz { profile = polygon([[11, 0.1], [12.4, 0.1], [12.4, 2.3], [11, 2.3]], corner: 0.4) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

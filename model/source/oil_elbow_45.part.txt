@@ -1,0 +1,21 @@
+partdown 2
+part "Oil hose elbow, 45 degrees" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#c9a23a"
+  bought
+  designation "45 degree hose fitting, M12 x 1.5 with O-ring and lock nut, 7 mm bore, tail for an 11 mm hose"
+  // why: turns the hose up as soon as it leaves the case, so that its bend is wide enough and it clears the tank hoses below
+  // Own axes start on the seat, Z out of the case, X the way the tail turns
+  param rise: length = 28 in 18..30 "Seat to the turn"
+  param reach: length = 28 in 24..40 "Turn to the end of the tail"
+  let k = 0.70711
+  sketch half on xz { stem = polygon([[3.5, -9], [5.1, -9], [5.1, 0], [7.5, 0], [7.5, 2], [6.5, 2], [6.5, rise], [3.5, rise]]) }
+  stem = revolve(half, axis: y)
+  sketch hex_plan on xy(4) { hex = ngon(6, across: 17) - circle(d: 7) }
+  hexagon = extrude(hex_plan, 6)
+  turn = tube(along: [[0, 0, rise - 6], [0, 0, rise], [5 * k, 0, rise + 5 * k]], d: 13, bend: 7)
+  tail = tube(along: [[3 * k, 0, rise + 3 * k], [reach * k, 0, rise + reach * k]], d: 11)
+  way = cut(along: [[0, 0, -10], [0, 0, rise]], d: 7)
+  way_out = cut(along: [[0, 0, rise], [(reach + 1) * k, 0, rise + (reach + 1) * k]], d: 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

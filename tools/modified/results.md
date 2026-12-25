@@ -34,8 +34,8 @@ A lower limiter cuts the inertia load only. The largest rod bearing load comes f
 | Clearance volume at 13:1 | 18.71 cm³ a cylinder |
 | Extra volume for 12:1 | 1.70 cm³ a cylinder |
 | Same change as a drop in crown height over the whole bore | 0.38 mm |
-| Peak pressure at 10,000 rpm, raised inlet | 8.02 to 7.48 MPa (-7%) |
-| Power at 10,000 rpm, raised inlet | 55.0 to 53.9 hp |
+| Peak pressure at 10,000 rpm, raised inlet | 8.01 to 7.47 MPa (-7%) |
+| Power at 10,000 rpm, raised inlet | 54.9 to 53.8 hp |
 | If a thicker gasket gave the drop instead: delay of the camshafts | about 1.0° at the cam, 1.9° at the crank |
 | Reciprocating load at 10,000 rpm with a piston 15% heavier, against the original at 11,500 | 83% |
 | Piston mass that would bring the load at 10,000 rpm back to the original's at 11,500 | 1.50 times the original |
@@ -85,7 +85,7 @@ Criterion: the energy taken from and given back to the crank within one idle cyc
 
 The idle that offsets the taller gearing (1,742 rpm) needs 0.00090 kg m² more, a ring of 299 g at that radius. An idle of 1,400 rpm needs 1,323 g.
 
-The taper can pass about 158 to 237 N m at the documented 98 N m on the nut, if the taper is as assumed. The peak crank torque used is 478 N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.
+The taper can pass about 215 to 315 N m at the documented 98 N m on the nut, if the taper is as the model of the original engine draws it, which is assumed. The peak crank torque used is 478 N m, a strong cycle at full throttle, shared by inertia with no load taken off by the clutch, which overstates it.
 
 ## Oil
 

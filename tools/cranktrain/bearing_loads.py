@@ -138,6 +138,11 @@ def polar(z):
     return abs(z), math.degrees(math.atan2(z.imag, z.real))
 
 
+def under(gap, limit):
+    """A leftover that is only rounding differs between machines, so results.md states the limit that it is under."""
+    return f"under {limit:.0e}" if gap < limit else f"{gap:.0e}"
+
+
 def checks(g, m):
     lines, good = [], True
 
@@ -152,16 +157,16 @@ def checks(g, m):
     p = 1e5 + 6e6 * np.exp(-((np.arange(N) - 14) / 25.0) ** 2)
     a = t.loads(p, 9000)
     gap = np.abs(a["shake"] - t.momentum_shake(9000)).max() / np.abs(a["shake"]).max()
-    say("Momentum", gap < 1e-9, f"Sum of bearing, bore and head forces against the rate of change of momentum: largest gap {gap:.0e} of the peak")
+    say("Momentum", gap < 1e-9, f"Sum of bearing, bore and head forces against the rate of change of momentum: largest gap {under(gap, 1e-9)} of the peak")
     gas = np.abs(sum(a["gas"]))
     b = t.loads(np.full(N, AMBIENT), 9000)
     gap = np.abs(a["shake"] - b["shake"]).max() / gas.max()
-    say("Gas load cancels", gap < 1e-9, f"Gas pressure adds {gap:.0e} of itself to the shaking force; it should add nothing")
+    say("Gas load cancels", gap < 1e-9, f"Gas pressure adds {under(gap, 1e-9)} of itself to the shaking force; it should add nothing")
     dv = np.zeros(N)
     for c in t.cyl:
         dv += (p[(t.x - c["fired"]) % N] - AMBIENT) * t.area * -rate(c["travel"])
     gap = abs(a["torque"].mean() + dv.mean() * -1) / abs(dv.mean())
-    say("Work", gap < 1e-6, f"Mean torque against the work done by the gas: gap {gap:.0e}")
+    say("Work", gap < 1e-6, f"Mean torque against the work done by the gas: gap {under(gap, 1e-6)}")
     # one rod treated as two point masses, by hand formulas
     lam, w2 = t.r / t.l, (9000 * math.pi / 30) ** 2
     ends = t.mr * t.c / t.l
@@ -280,7 +285,10 @@ def report(spec, g, m, t, rows, lines, kept):
         out.append(f"| {rpm:,} | {a['shake_N']:,} | {b['shake_N']:,} | {a['rock_Nm']} |")
     short = best - m["crank_unbalance"]
     dens = value(spec["limits"]["heavy_metal_density"], "heavy_metal_density") - 1e3 * value(spec["limits"]["steel_density"], "steel_density")
-    out += ["", f"The crank is short by {short:,.0f} g mm. Heavy-metal plugs centred 45 mm from the axis would need {short / 45 / dens:,.1f} cm³ in all, replacing steel, and would add {short / 45:,.0f} g (calculated from a recalled density).", ""]
+    if short > 0.02 * best:
+        out += ["", f"The crank is short by {short:,.0f} g mm. Heavy-metal plugs centred 45 mm from the axis would need {short / 45 / dens:,.1f} cm³ in all, replacing steel, and would add {short / 45:,.0f} g (calculated from a recalled density).", ""]
+    else:
+        out += ["", f"The counterweight, with its balance plugs, is within {abs(short) / best:.1%} of the best value.", ""]
     shown = ("full throttle, untuned", "full throttle, raised inlet", "full throttle, raised inlet, fast early burn", "strongest cycle, raised inlet", "no gas load")
     cols = ("Rod bearing", "Left main", "Right main")
     for engine, build, speeds in (("custom", "as drawn", (3000, 5000, 7600, 9000)), ("custom", "best counterweight", (3000, 5000, 7600, 9000)),

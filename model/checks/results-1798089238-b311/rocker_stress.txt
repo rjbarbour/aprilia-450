@@ -1,0 +1,6 @@
+80252 nodes. Each valve 459 N; cam force on the pad 830 N; springs 399 N each times 1.15 (assumed)
+  tension 403 MPa at [10.5, -12.5, 108.5]: factor 1.71 for a load that comes on and off, on recalled strengths
+  tension 384 MPa at [0.3, -31.0, 118.2]: factor 1.79 for a load that comes on and off, on recalled strengths
+  tension 354 MPa at [5.0, -12.5, 116.8]: factor 1.94 for a load that comes on and off, on recalled strengths
+  tension 350 MPa at [4.3, -30.8, 118.1]: factor 1.96 for a load that comes on and off, on recalled strengths
+  pad moves 0.214 mm and the valve tip 0.035 mm

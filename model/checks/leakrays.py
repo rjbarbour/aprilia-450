@@ -1,7 +1,8 @@
 # From points on the axis of each oil drilling, cast rays in all directions. A ray that hits nothing reaches open air: a break-out, or an opening that is meant.
-import re, sys, subprocess, math, numpy as np
+import pathlib, re, sys, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
 body = sys.argv[1]; names = sys.argv[2].split(',')
-root = sys.argv[3] if len(sys.argv) > 3 else '/home/claude/cad-54f0/project'
+root = sys.argv[3] if len(sys.argv) > 3 else str(paths.PROJECT)
 new = open('%s/%s.part.txt' % (root, body)).read()
 lets = dict(re.findall(r'let (\w+) = ([-\d.]+)\n', new)); lets.update(dict(re.findall(r'param (\w+): length = ([-\d.]+)', new)))
 def val(e):
@@ -22,9 +23,9 @@ for n in names:
     for t in np.arange(1.0, L - 0.9, 1.0):
         p = a + u*t
         for dd in dirs: rows.append(np.r_[p, dd]); tag.append((n, t))
-f = '/home/claude/gen/q/leak_%s.txt' % body
+f = paths.scratch('leak_%s.txt' % body)
 np.savetxt(f, np.array(rows), fmt='%.4f')
-subprocess.run(['/home/claude/gen/cad', root, '--only', body + '.part', '--probe', f], capture_output=True)
+paths.probe(f, root, '--only', body + '.part')
 out = [l for l in open(f + '.out').read().split('\n') if not l.startswith('#')]
 hit = np.array([float('inf') if 'Inf' in l.split()[0] else float(l.split()[0]) for l in out if l.strip()])
 rows = np.array(rows)

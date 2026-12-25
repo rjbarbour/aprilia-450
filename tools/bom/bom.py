@@ -28,6 +28,7 @@ STATUSES = {"measured", "documented", "calculated", "recalled", "assumed"}
 USE = re.compile(r'^\s*use (\w+) = (part|assembly)\("([^"]+)"(.*)\)\s*$')
 OPTION = re.compile(r'(\w+): (-?[\d.]+)(?: deg)?(?=\s*(?:,|$))')
 PARAM = re.compile(r'^\s*param (\w+): \w+ = (-?[\d.]+)', re.M)
+LET = re.compile(r'^\s*let (\w+) = (.+?)\s*(?://.*)?$', re.M)
 
 
 class Problem(Exception):
@@ -58,7 +59,21 @@ def read_part(source, name):
     return {"material": first(r'^\s*material "([^"]+)"'),
             "process": "bought" if bought else re.sub(r'^made by | as ".*$|"', "", made),
             "designation": first(r'^\s*designation "([^"]*)"'),
-            "params": {k: number(v) for k, v in PARAM.findall(text)}}
+            "params": {k: number(v) for k, v in PARAM.findall(text)},
+            "lets": LET.findall(text)}
+
+
+def describe(name, fact, sizes):
+    """The part's designation with its sizes filled in, including those the part file works out from others."""
+    known = dict(sizes)
+    for size, sum_ in fact["lets"]:
+        filled = re.sub(r"[A-Za-z_]\w*", lambda m: known.get(m[0], m[0]), sum_)
+        if re.fullmatch(r"[\d.\s()+*/-]+", filled):          # plain arithmetic only; any other sum is left out
+            known[size] = f"{round(eval(filled, {'__builtins__': {}}), 3):g}"
+    missing = [size for size in re.findall(r"\{(\w+)\}", fact["designation"]) if size not in known]
+    if missing:
+        raise Problem(f"{name}: the designation names {', '.join(missing)}, which the script cannot work out")
+    return re.sub(r"\{(\w+)\}", lambda m: known[m[1]], fact["designation"])
 
 
 def read_model(source):
@@ -67,13 +82,17 @@ def read_model(source):
 
     def walk(assembly, times):
         path = source / f"{assembly}.txt"
-        for line in path.read_text(encoding="utf-8").splitlines():
+        text = path.read_text(encoding="utf-8")
+        own = dict(PARAM.findall(text))
+        for line in text.splitlines():
             if not re.match(r"\s*use ", line):
                 continue
             found = USE.match(re.sub(r"\s*//.*$", "", line))
             if not found:
                 raise Problem(f"{path.name}: cannot read {line.strip()!r}")
             _, kind, name, rest = found.groups()
+            # An assembly may hand one of its own sizes on to a part; the drawn state has that size's default
+            rest = re.sub(r"(?<=: )(\w+)\b", lambda m: own.get(m[1], m[1]), rest)
             given = dict(OPTION.findall(rest))
             copies = int(given.pop("copies", 1))
             left = OPTION.sub("", rest).replace(",", "").strip()
@@ -174,7 +193,7 @@ def join(rows, facts, count):
             shown = " ".join(f"{k}={v}" for k, v in sizes.items())
             faults.append(f"{name} ({shown}) matches {len(fits)} lines of the parts file, not 1")
             continue
-        text = re.sub(r"\{(\w+)\}", lambda m: sizes.get(m[1], m[0]), facts[name]["designation"])
+        text = describe(name, facts[name], sizes)
         lines[fits[0]["id"]][text] += quantity
     for row in drawn:
         if row["id"] not in lines and not faults:

@@ -1,14 +1,33 @@
 partdown 2
-part "Water pump" {
-  material "A380 aluminium" (density: 0.0027 g/mm3)
+part "Water pump body" {
+  material "A356-T6" (density: 0.00268 g/mm3)
   color "#8d9197"
-  made by cast then machine as "Die casting"
-  // why: centrifugal pump driven off the lay shaft at about 1.3 times crank speed; outlets face the two barrel spigots across the valley
-  // rough: impeller and seal are not drawn
-  sketch body_plan on yz(103) { b = circle(d: 58) }
-  volute = extrude(body_plan, 20)
-  inlet = tube(along: [[122, 0, 0], [141, 0, 0]], d: 20)
-  outlet_front = tube(along: [[113, 0, 24], [113, -22, 44]], d: 16)
-  outlet_rear = tube(along: [[113, 0, 24], [113, 26, 40]], d: 16)
+  made by cast then heat_treat then machine as "Sand casting"
+  // why: centrifugal pump driven off the lay shaft at about 1.3 times crank speed. The body carries its own shaft in two bearings, so the whole pump comes off the alternator cover as one unit, with its gear
+  // why: the chest's oil and the coolant each have their own seal, and the gap between the seals drains to the outside below the pump. A leak from either is meant to be seen on the ground before one fluid reaches the other (not tested). The original's pump seal is a documented fault (bulletin 2006-Q04)
+  // why: the five screws are not evenly spaced, because one of the cover's own screws and the two outlets are in the way
+  // rough: the O-ring at the joint face and the gasket under the front are not drawn. Aluminium on the magnesium cover needs a coating against corrosion
+  sketch half on xy {
+    profile = polygon([[94, 0], [94, 14.5], [103, 14.5], [103, 29], [107, 29], [107, 17], [116, 17], [122, 23], [135, 23], [135, 0]])
+  }
+  body = revolve(half, axis: x)
+  sketch post_plan on yz(103) { posts = (circle(d: 9.5, center: [0.00, 25]) + circle(d: 9.5, center: [-23.78, 7.73]) + circle(d: 9.5, center: [-14.69, -20.23]) + circle(d: 9.5, center: [7.73, -23.78]) + circle(d: 9.5, center: [23.78, -7.73])) }
+  posts = extrude(post_plan, 32)
+  // why: one outlet to each barrel, each 11 mm in the bore as the barrels' spigots are
+  outlet_front = tube(along: [[127.2, -10, 13.8], [127.2, -25, 34.4]], d: 15)
+  outlet_rear = tube(along: [[127.2, 10, 13.8], [127.2, 25, 34.4]], d: 15)
+  sketch wet_plan on xy { wet = polygon([[127, 0], [127, 20], [136, 20], [136, 0]]) + polygon([[119, 0], [119, 13], [128, 13], [128, 0]]) }
+  wet = cut(wet_plan, axis: x)
+  sketch dry_plan on xy { dry = polygon([[93, 0], [93, 11], [111.5, 11], [111.5, 9.5], [113, 9.5], [113, 8.5], [116, 8.5], [116, 6.5], [120, 6.5], [120, 0]]) + rect(1.1, 0.7, center: [94.95, 11.3]) }
+  dry = cut(dry_plan, axis: x)
+  bore_front = cut(along: [[127.2, -11, 15.2], [127.2, -26, 35.8]], d: 11)
+  bore_rear = cut(along: [[127.2, 11, 15.2], [127.2, 26, 35.8]], d: 11)
+  // why: the drain passed 0.2 mm behind the coolant seal's seat (#242). A smaller hole, midway between the two seals' seats, leaves 0.7 mm on each side
+  drain = cut(along: [[117.5, 0, 0], [117.5, 0, -30]], d: 1.6)
+  // why: a hollow in the flange's edge leaves room for one of the cover's own screws
+  notch = cut(along: [[102, 29.79, 9.55], [109, 29.79, 9.55]], d: 11.6)
+  frame front = place(origin: [135, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_top = place(origin: [135, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(screw_top, at: [[0.00, 25], [-23.78, 7.73], [-14.69, -20.23], [7.73, -23.78], [23.78, -7.73]], d: 5.5, depth: 33)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

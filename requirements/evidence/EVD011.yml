@@ -9,13 +9,13 @@ links:
 - REQ008: BuNyxywl-FLYydx8-p2GKRt4k6HWityjEwvkSK-Zpek=
 normative: true
 ref: ''
-result: against
-reviewed: XdpTXhfn0FfC7dxs9InIiAyIQZ-VmvdwF5Hb49lhZvM=
+result: partial
+reviewed: -RYXXfByY6vW0-an9zvtpNp1r09DJOn4UQ64s-8HGi4=
 source: |
   tools/cranktrain/results.md
   model/README.md
   docs/decisions.md
 status: calculated
 text: |
-  The crank as drawn has 72% of the best counterweight, and shakes with 8.4 kN at 9,000 rpm against 3.6 kN at best (decision D-16). The rest needs heavy-metal plugs or a wider crank chamber.
-version: 1798065286-629b
+  With two tungsten alloy plugs in each web, the crank as drawn has 99% of the best counterweight. The calculated shaking force at 9,000 rpm is 3.9 kN, against 3.8 kN at best (decision D-35). The plugs' press fit is calculated to hold them endways and to leave the webs above the fatigue target (decision D-50), but no plug has been pressed in and pushed out.
+version: 1798089238-b311

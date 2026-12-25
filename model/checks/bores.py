@@ -1,7 +1,9 @@
+# Run:  python3 model/checks/bores.py case_left|case_right <project folder before> [project folder after]
 # For every straight drilling or bore in a case half: is the metal 2.5 mm outside its wall still there after the coring? Compares the cored part with the part before.
-import re, sys, subprocess, math, numpy as np
-body = sys.argv[1]
-new = open('/home/claude/cad-54f0/project/%s.part.txt' % body).read()
+import pathlib, re, sys, math, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import paths
+body, before = sys.argv[1:3]; after = sys.argv[3] if len(sys.argv) > 3 else str(paths.PROJECT)
+new = open('%s/%s.part.txt' % (after, body)).read()
 lets = dict(re.findall(r'let (\w+) = ([-\d.]+)\n', new)); lets.update(dict(re.findall(r'param (\w+): length = ([-\d.]+)', new)))
 def val(e):
     for k, v in lets.items(): e = re.sub(r'\b%s\b' % k, v, e)
@@ -17,11 +19,11 @@ for name, a, b, d in segs:
     for t in np.arange(1.5, L - 1.4, 3):
         for k in range(12):
             an = math.radians(30*k); rows.append(a + u*t + (d/2 + 2.5)*(math.cos(an)*e1 + math.sin(an)*e2)); idx.append(name)
-f = '/home/claude/gen/q/bores_%s.txt' % body
+f = paths.scratch('bores_%s.txt' % body)
 np.savetxt(f, np.array(rows), fmt='%.3f')
 res = {}
-for tag, root in (('before', '/home/claude/t2/project'), ('after', '/home/claude/cad-54f0/project')):
-    subprocess.run(['/home/claude/gen/cad', root, '--only', body + '.part', '--probe', f], capture_output=True)
+for tag, root in (('before', before), ('after', after)):
+    paths.probe(f, root, '--only', body + '.part')
     res[tag] = np.loadtxt(f + '.out', usecols=0)
 idx = np.array(idx); P = np.array(rows)
 for name, a, b, d in segs:

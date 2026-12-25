@@ -9,13 +9,13 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: lowest 1.11, calculated
+- keyword: 1.70 and 1.72 on the 42 N m curve
   path: model/README.md
   type: file
-result: against
-reviewed: jcfJCck_PjPt0IfsHJfQ0W7DiOR85uqQPe0Jjzr5Z-M=
+result: partial
+reviewed: cM480i8VjaU02_w2BXsJG23KgiRSnMna-b22bUVeXGI=
 source: model/README.md
 status: calculated
 text: |
-  The second bearing wall, with reshaped notches, cuts the largest bearing tilt from 45 to 5.3 µm, and most of the wall passes the fatigue target. The lowest points, at the notch ends, read 1.11 left and 1.21 right with the raised inlet against 1.5 (assumed), and 1.52 and 1.65 untuned.
-version: 1798066010-f93a
+  The second bearing wall, with reshaped notches, cuts the largest bearing tilt from 45 to 5.1 µm. The wall is 8 mm thick, with radii at its corners (decisions D-44 and D-47). On a fine mesh, with the main shells pressed in, the lowest factors are 1.70 left and 1.72 right on the 42 N m curve, and 1.54 and 1.58 on the upper torque estimate, against 1.5 (assumed). The fatigue strength is assumed, and no foundry has been asked. The tilt was not calculated again.
+version: 1798137135-009c

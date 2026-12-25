@@ -1,0 +1,17 @@
+partdown 2
+part "Oil cooler elbow" {
+  material "Aluminium" (density: 0.0028 g/mm3)
+  color "#c9a23a"
+  bought
+  designation "Low 90 degree hose fitting, M22 x 1.5 with O-ring, tail for an 11 mm hose, turnable"
+  // Own axes start on the cooler's port face, Z out of the port, X along the hose
+  param rise: length = 18 in 14..30 "Cooler's top face to the middle of the hose"
+  param reach: length = 38 in 30..50 "Port's axis to the end of the tail"
+  let z0 = rise - 8
+  sketch half on xz { stem = polygon([[5.5, -11], [10.9, -11], [10.9, 0], [14.5, 0], [14.5, 3], [9, 3], [9, z0 + 8.5], [0, z0 + 8.5], [0, z0 + 5.5], [5.5, z0 + 5.5]]) }
+  stem = revolve(half, axis: y)
+  arm = tube(along: [[4, 0, z0], [14, 0, z0]], d: 16)
+  tail = tube(along: [[10, 0, z0], [reach, 0, z0]], d: 11)
+  way = cut(along: [[0, 0, z0], [reach + 1, 0, z0]], d: 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

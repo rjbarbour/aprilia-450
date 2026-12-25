@@ -1,0 +1,14 @@
+Every figure is calculated by hand. The loads and strengths are at the head of model/checks/hand_stress.py with their evidence status.
+
+Head studs. The strongest cycle lifts the head with 42.4 kN. A clamp of 2.5 times that is 26.5 kN a stud.
+  Stress in the 8.4 mm waist: 478 MPa cold, 596 MPa hot, against a yield of 1000
+  Thread in the case, 22 mm engaged: shear 68 MPa, factor 1.4 on yield
+  Under a 20 mm nut flange: 145 MPa on the head, against a yield of 165
+
+Barrel. The top of the 6.5 mm bore wall stands free in the open coolant jacket. Hoop stress there 28 MPa on the average cycle, factor 2.62; the wall moves out by 16 micrometres on the radius
+
+Gear teeth, against 430 MPa in repeated bending and 1,500 MPa in contact for case-hardened steel (both recalled)
+  Primary gears: 4227 N at the tooth; bending 426 MPa; contact 1417 MPa
+  Timing gears: 687 N at the tooth; bending 81 MPa; contact 640 MPa
+
+Cam chains: 585 N in each, with half of the lay shaft's torque on each chain; 6.0 times below the breaking load

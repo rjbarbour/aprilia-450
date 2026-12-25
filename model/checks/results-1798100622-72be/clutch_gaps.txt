@@ -1,0 +1,37 @@
+Gaps round the clutch, mm, measured on the drawn parts with the 3D Builds --gap command. Curved faces may be off by a few tenths
+
+arm at rest, new plates: release_turn 28 degrees, clutch_lift 0 mm
+  gearbox.lifter_plate     to covers.right_cover         1.50
+  gearbox.pressure_plate   to gearbox.clutch_basket      1.93
+  gearbox.release_piece    to covers.release_shaft       0.20
+  gearbox.lifter_plate     to gearbox.clutch_nut         3.50
+  covers.release_shaft     to covers.right_cover         0.10
+  overlaps: none
+engaged, new plates: release_turn 7.3 degrees, clutch_lift 0 mm
+  gearbox.lifter_plate     to covers.right_cover         1.50
+  gearbox.pressure_plate   to gearbox.clutch_basket      1.93
+  gearbox.release_piece    to covers.release_shaft       0.02
+  gearbox.lifter_plate     to gearbox.clutch_nut         3.50
+  covers.release_shaft     to covers.right_cover         0.10
+  overlaps: none
+released, new plates: release_turn -17.6 degrees, clutch_lift 1.5 mm
+  gearbox.lifter_plate     to covers.right_cover         3.00
+  gearbox.pressure_plate   to gearbox.clutch_basket      0.50
+  gearbox.release_piece    to covers.release_shaft      -0.01
+  gearbox.lifter_plate     to gearbox.clutch_nut         2.00
+  covers.release_shaft     to covers.right_cover         0.10
+  overlaps: none
+engaged, plates worn by 1 mm: release_turn 24.3 degrees, clutch_lift -1 mm
+  gearbox.lifter_plate     to covers.right_cover         0.50
+  gearbox.pressure_plate   to gearbox.clutch_basket      1.93
+  gearbox.release_piece    to covers.release_shaft       0.01
+  gearbox.lifter_plate     to gearbox.clutch_nut         4.50
+  covers.release_shaft     to covers.right_cover         0.10
+  overlaps: gearbox.clutch_pack and gearbox.pressure_plate: about 1 mm thick at [-100, 148.6, 3.9] mm
+released, plates worn by 1 mm: release_turn -0.9 degrees, clutch_lift 0.5 mm
+  gearbox.lifter_plate     to covers.right_cover         2.00
+  gearbox.pressure_plate   to gearbox.clutch_basket      1.50
+  gearbox.release_piece    to covers.release_shaft       0.00
+  gearbox.lifter_plate     to gearbox.clutch_nut         3.00
+  covers.release_shaft     to covers.right_cover         0.10
+  overlaps: none

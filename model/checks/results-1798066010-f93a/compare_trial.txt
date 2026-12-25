@@ -1,0 +1,56 @@
+# compare.py's output for a trial copy of version 1798066010-f93a with one change: piston.part's comp_h (pin to crown) 28.05 mm in place of 28 mm. Measured 2026-12-23; the trial copy was not kept
+before: 171 bodies, 36.355 kg, 543 gaps, 0 overlaps
+after:  171 bodies, 36.356 kg, 543 gaps, 0 overlaps
+source files that differ: piston.part.txt
+crank_train.front_piston: extents differ by up to 0.04 mm
+crank_train.front_piston: volume 76271 before, 76394 mm3 after
+crank_train.front_piston: mass 210.5 before, 210.8 g after
+crank_train.front_ring_top: extents differ by up to 0.04 mm
+crank_train.front_ring_second: extents differ by up to 0.04 mm
+crank_train.front_ring_oil: extents differ by up to 0.04 mm
+crank_train.rear_piston: extents differ by up to 0.04 mm
+crank_train.rear_piston: volume 76271 before, 76394 mm3 after
+crank_train.rear_piston: mass 210.5 before, 210.8 g after
+crank_train.rear_ring_top: extents differ by up to 0.05 mm
+crank_train.rear_ring_second: extents differ by up to 0.05 mm
+crank_train.rear_ring_oil: extents differ by up to 0.04 mm
+gap front.in_a_valve to crank_train.front_piston, crank at 40: 2.8 before, 2.77 mm after
+gap front.in_b_valve to crank_train.front_piston, crank at 40: 2.8 before, 2.77 mm after
+gap front.ex_a_valve to crank_train.front_piston, crank at 40: 2.55 before, 2.502 mm after
+gap front.ex_b_valve to crank_train.front_piston, crank at 40: 2.55 before, 2.502 mm after
+gap front.in_a_valve to crank_train.front_piston, crank at 45: 2.515 before, 2.498 mm after
+gap front.in_b_valve to crank_train.front_piston, crank at 45: 2.515 before, 2.498 mm after
+gap front.ex_a_valve to crank_train.front_piston, crank at 45: 2.542 before, 2.494 mm after
+gap front.ex_b_valve to crank_train.front_piston, crank at 45: 2.542 before, 2.494 mm after
+gap front.in_a_valve to crank_train.front_piston, crank at 50: 2.478 before, 2.464 mm after
+gap front.in_b_valve to crank_train.front_piston, crank at 50: 2.478 before, 2.464 mm after
+gap front.ex_a_valve to crank_train.front_piston, crank at 50: 2.73 before, 2.682 mm after
+gap front.ex_b_valve to crank_train.front_piston, crank at 50: 2.73 before, 2.682 mm after
+gap front.in_a_valve to crank_train.front_piston, crank at 55: 2.157 before, 2.108 mm after
+gap front.in_b_valve to crank_train.front_piston, crank at 55: 2.157 before, 2.108 mm after
+gap front.ex_a_valve to crank_train.front_piston, crank at 55: 3.115 before, 3.067 mm after
+gap front.ex_b_valve to crank_train.front_piston, crank at 55: 3.115 before, 3.067 mm after
+gap front.in_a_valve to crank_train.front_piston, crank at 60: 2.04 before, 1.992 mm after
+gap front.in_b_valve to crank_train.front_piston, crank at 60: 2.04 before, 1.992 mm after
+gap front.ex_a_valve to crank_train.front_piston, crank at 60: 3.654 before, 3.617 mm after
+gap front.ex_b_valve to crank_train.front_piston, crank at 60: 3.654 before, 3.617 mm after
+gap rear.in_a_valve to crank_train.rear_piston, crank at 323: 2.8 before, 2.77 mm after
+gap rear.in_b_valve to crank_train.rear_piston, crank at 323: 2.8 before, 2.77 mm after
+gap rear.ex_a_valve to crank_train.rear_piston, crank at 323: 2.55 before, 2.502 mm after
+gap rear.ex_b_valve to crank_train.rear_piston, crank at 323: 2.55 before, 2.502 mm after
+gap rear.in_a_valve to crank_train.rear_piston, crank at 328: 2.515 before, 2.498 mm after
+gap rear.in_b_valve to crank_train.rear_piston, crank at 328: 2.515 before, 2.498 mm after
+gap rear.ex_a_valve to crank_train.rear_piston, crank at 328: 2.542 before, 2.494 mm after
+gap rear.ex_b_valve to crank_train.rear_piston, crank at 328: 2.542 before, 2.494 mm after
+gap rear.in_a_valve to crank_train.rear_piston, crank at 333: 2.478 before, 2.464 mm after
+gap rear.in_b_valve to crank_train.rear_piston, crank at 333: 2.478 before, 2.464 mm after
+gap rear.ex_a_valve to crank_train.rear_piston, crank at 333: 2.73 before, 2.682 mm after
+gap rear.ex_b_valve to crank_train.rear_piston, crank at 333: 2.73 before, 2.682 mm after
+gap rear.in_a_valve to crank_train.rear_piston, crank at 338: 2.155 before, 2.107 mm after
+gap rear.in_b_valve to crank_train.rear_piston, crank at 338: 2.155 before, 2.107 mm after
+gap rear.ex_a_valve to crank_train.rear_piston, crank at 338: 3.115 before, 3.067 mm after
+gap rear.ex_b_valve to crank_train.rear_piston, crank at 338: 3.115 before, 3.067 mm after
+gap rear.in_a_valve to crank_train.rear_piston, crank at 343: 2.039 before, 1.991 mm after
+gap rear.in_b_valve to crank_train.rear_piston, crank at 343: 2.039 before, 1.991 mm after
+gap rear.ex_a_valve to crank_train.rear_piston, crank at 343: 3.654 before, 3.617 mm after
+gap rear.ex_b_valve to crank_train.rear_piston, crank at 343: 3.654 before, 3.617 mm after

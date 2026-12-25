@@ -1,0 +1,13 @@
+partdown 2
+part "Water pump gear" {
+  material "Case-hardening steel" (density: 0.00785 g/mm3)
+  color "#a9aeb4"
+  made by machine
+  // 44 teeth on the lay shaft drive these 22, as on the original
+  // why: pressed onto the shaft last, because the circlip that holds the bearings in the body can't be reached with pliers once the gear is on. The pump needs about 0.2 N m (estimated), far less than an 8 mm press fit should hold
+  sketch gear_plan on yz(88) { g = gear(22, module: 1, turn: 1.473 deg) - circle(d: 8) }
+  pump_gear = extrude(gear_plan, 5)
+  sketch hub_plan on yz(93) { hub = circle(r: 6.5) - circle(d: 8) }
+  hub = extrude(hub_plan, 2.5)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
