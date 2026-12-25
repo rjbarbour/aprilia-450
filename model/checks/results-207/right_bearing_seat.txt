@@ -1,0 +1,39 @@
+The seat of the output shaft's bearing in the right case half (issue #207, decision D-63), 2026-12-25.
+Everything here is calculated. Nothing has been built or tested.
+
+SHAPE. The right half as model/generators/cases.py writes it in the commit that holds this file. Decision D-63 lists the changes. They add
+about 80 g to the right half. The selector's plate loses 6 g.
+
+LOADS. First and second gear at 47.5 N m at the crank (the upper torque estimate), from tools/duty: 6.0 kN on the output shaft's right bearing
+and 8.9 kN on the input shaft's right bearing in first gear, 1.9 and 3.4 kN in second. Each load goes from nothing to its full value and back.
+Each bearing pushes on the loaded half of its seat only, because a warm aluminium seat grows away from the steel ring. No shock factor.
+
+MATERIAL. Cast A356-T6: fatigue strength 52.5 MPa (assumed), tensile strength 234 MPa (documented). Target factor 1.5 (assumed).
+
+METHOD. tools/strength/case/gearbox_wall.py HALF.step right --size 2 1.5. The gearbox part of the half is cut at y = 65 mm, and is held there
+and on the joint face.
+
+RESULT, first gear. Places are x, y, z in mm.
+elements of 2 mm, 302,650 nodes     1.50 at (-53, 159, 9), 1.71 at (-53, 150, 8), 1.94 at (-53, 167, 15), 2.00 at (-38, 103, 50)
+elements of 1.5 mm, 410,637 nodes   1.52 at (-53, 160, 10), 1.61 at (-53, 152, 8), 1.84 at (-53, 144, 8), 1.86 at (-53, 167, 15), 2.01 at (-38, 103, 50)
+The first four of the 1.5 mm list are in the corner of the output bearing's seat. (-38, 103, 50) is the ring round the input bearing.
+Second gear gives 3.75 or more on elements of 1.5 mm.
+
+INDEPENDENT CHECK, by another thread with its own mesh of commit 768abc7: first gear 1.49 near (-53, 160, 10) on elements of 2 mm, and 1.60 at
+(-53, 150, 8) and 1.64 at (-53, 160, 10) on 0.5 mm. Every other place has 1.94 or more on the finer mesh. Second gear gives 3.8 or more.
+
+The margin at this corner is small. It rests on the radius of 1 mm in the corner and on the assumed fatigue strength.
+
+STEPS THAT LED HERE, first gear, elements of 2 mm unless stated:
+  ring of 28.5 mm, square corners (version 1798169773-fb0b)               1.14
+  ring of 31 mm, square corner in the seat                                1.64, but 1.37 on 1.5 mm, so a square corner's figure is not usable
+  the same with a radius of 0.5 mm in the seat's corner                   0.88, and 0.87 on 1.5 mm
+  the same with 0.8 mm, and the pocket behind the bearing filled          0.87
+  ring of 38 mm below the bearing, 0.8 or 1 mm in the corner              1.41 at the seat, and 0.64 at (-56, 170, 0) in a narrow gap beside a screw boss
+  that gap filled                                                         1.47
+  ring of 40 mm below the bearing                                         1.50
+
+GAPS. The whole model has 586 bodies, and the build tool found no overlap in its quick look at the meshes. The ring stands 1 mm from the selector's plate.
+The plate keeps 9 mm between the cut and the bore of the drum's bearing, and 4.7 mm to the thread of the screw that keeps that bearing (from the drawn sizes).
+
+LEFT OUT. The whole case, firing at the same time, a snatch of the chain, the strength of the selector's plate, and the stress left by casting.
