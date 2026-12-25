@@ -125,7 +125,7 @@ assembly "Gearbox and clutch" {
   joint release_piece_turn = revolute(release_bearing.outer, release_piece.base, same_way: true, follows: main_turn, ratio: 1, at: 0 deg)
   use main_bearing_left = part("bearing.part", bore: 17, outer: 40, width: 12)
   joint main_bearing_left_in = fixed(left_main_bearing, main_bearing_left.base, same_way: true)
-  use main_bearing_right = part("roller_bearing.part")
+  use main_bearing_right = part("roller_bearing_nj.part")
   joint main_bearing_right_in = fixed(right_main_bearing, main_bearing_right.base, same_way: true)
   use out_bearing_left = part("roller_bearing.part")
   joint out_bearing_left_in = fixed(left_out_bearing, out_bearing_left.base, same_way: true)

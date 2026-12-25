@@ -4,12 +4,13 @@
     python3 tools/strength/case/everywhere.py WHOLE.npz PRESSURES.npz [--spots 12] [--split FOLDER]
 
 walls.py looks only at the two main bearing walls. This script looks at every point, so that a pocket cut elsewhere is judged too.
-Firing: each speed of PRESSURES.npz, shells pressed in, the case cold and 100 K warmer. Chain: from nothing to 8.3 kN and back,
+Firing: each speed of PRESSURES.npz, shells pressed in and cylinder studs tightened, the case cold and 100 K warmer. Chain: from nothing to 8.3 kN and back,
 the pull of issue #14. The two are joined by adding the reciprocals of their factors, as if both were worst on one plane at one
 moment, which should make the result too low and not too high. The target is 1.5 (assumed). Landing: the cases of mounts.py.
 
 --split writes unit.npz and mounts.npz to a folder, in the form that walls.py, joint.py and mounts.py read.
-The mesh of the whole case is coarse at sharp corners, where it gives a factor that is too high. Check the places this script
+Points within 9 mm of a stud's axis, beside its thread, are left out: tools/strength/stud works those out. The studs are left out
+of the landing, as in mounts.py. The mesh of the whole case is coarse at sharp corners, where it gives a factor that is too high. Check the places this script
 lists with place_detail.py.
 """
 import argparse
@@ -21,10 +22,12 @@ import numpy as np
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import mounts  # noqa: E402
+import unit_loads as ul  # noqa: E402
 import walls  # noqa: E402
 import loadcases as lc  # noqa: E402
 
 CHAIN = .83                 # of the 10 kN that whole_case.py solves
+STUD = {0: 21e3, 100: 29.3e3}      # N, pull of each cylinder stud with the case cold, and warm at full throttle: calculated, decision D-53
 BEARING = 75., 28.          # inside this radius and beyond this distance from the joint a point belongs to a main bearing wall, mm
 
 
@@ -41,6 +44,8 @@ def factors(stress, pressed, pressures, chosen=None, loud=True):
     firing = np.full(len(unit), 6.)
     for warm, push in pressed.items():
         steady = sum(push[s]*stress["press" + s] for s in "LR")
+        if "clamp_front" in stress:
+            steady = steady + 4*STUD[warm]/1e4*(stress["clamp_front"] + stress["clamp_rear"])
         for name in chosen or pressures.files:
             history = walls.cycle(train, geometry, pressures[name], int(name.split("_")[1]))
             # only the points whose share of the strength could pass a sixth are worked out in full; the rest stay at 6
@@ -55,6 +60,18 @@ def factors(stress, pressed, pressures, chosen=None, loud=True):
                 print(f"  case {warm} K warmer, {name}: {len(some)} points worked out, lowest {f.min():.2f}", flush=True)
     chain = walls.factor(stress["drive"][:, None].astype(float), np.zeros((len(unit), 6)), np.array([[0, CHAIN]]))
     return firing, chain, 1/(1/firing + 1/chain)
+
+
+def by_thread(points):
+    """Which points lie in the metal round a cylinder stud's thread."""
+    out = np.zeros(len(points), bool)
+    for turn, middle in ((-ul.FRONT, -ul.SIZE["offset"]), (ul.REAR, ul.SIZE["offset"])):
+        up = np.array([0, np.sin(turn), np.cos(turn)])
+        for sx, sy in itertools.product((1, -1), repeat=2):
+            q = points - (np.array([middle + sx*ul.SIZE["stud_x"], 0, 0]) + sy*ul.SIZE["stud_y"]*np.cross(up, [1, 0, 0]))
+            height = q @ up
+            out |= (np.linalg.norm(q - height[:, None]*up, axis=1) < 9) & (height > ul.DECK - ul.DEPTH - 6)
+    return out
 
 
 def landings(d):
@@ -91,7 +108,7 @@ def split(d, folder):
     names = [k[:-2] for k in d if k.endswith("_S")]
     mounts = [n for n in names if n.startswith(("pivot", "rear", "top"))]
     shared = {k: d[k] for k in ("X", "keep", "boreL", "boreR")}
-    for file, wanted in (("unit", [n for n in names if n not in mounts and n != "drive"]), ("mounts", mounts)):
+    for file, wanted in (("unit", [n for n in names if n not in mounts and n != "drive" and not n.startswith("clamp")]), ("mounts", mounts)):
         np.savez(Path(folder)/f"{file}.npz", **shared, **{n + "_S": full(d[n + "_S"]) for n in wanted}, **{n + "_u": d[n + "_u"] for n in wanted})
 
 
@@ -108,8 +125,9 @@ if __name__ == "__main__":
     d = {k: file[k] for k in file.files}
     if a.split:
         split(d, a.split)
-    points = d["X"][d["keep"]]
-    stress = {k[:-2]: d[k] for k in d if k.endswith("_S")}
+    use = ~by_thread(d["X"][d["keep"]].astype(float))
+    points = d["X"][d["keep"]][use]
+    stress = {k[:-2]: d[k][use] for k in d if k.endswith("_S")}
     firing, chain, both = factors(stress, pressures_on_shells(d), np.load(a.pressures), a.only)
     often, once = landing(stress, *landings(d))
     if a.save:

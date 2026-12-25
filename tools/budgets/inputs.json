@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "VERSION", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
+    "model_version": {"value": "1798161279-c80a", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -10,8 +10,7 @@
       ["Gearbox bushes, washers and circlips, not drawn, and the error in the selector's shapes, which are drawn from photographs", 0, 100, 250],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
-      ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165],
-      ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
+      ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165]
     ]},
     "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"},
     "weighed": {"value": 33.0, "unit": "kg", "status": "recalled on a forum: an SXV 550 engine and transmission 'with a small amount of fluid', weighed by a Formula SAE team (cal_len1, 4 March 2013, https://www.fsae.com/forums/archive/index.php/t-4994.html). The parts fitted and the scale are not given"},

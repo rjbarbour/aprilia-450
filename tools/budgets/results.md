@@ -4,20 +4,20 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798158310-d662. 472 bodies, **40.63 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798161279-c80a. 488 bodies, **40.55 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 9.18 | 23% | case right 4.67, case left 4.50, case dowel 16 0.00 |
-| Clutch and gearbox | 7.20 | 18% | mainshaft 1.06, shift drum 0.80, clutch pack 0.79 |
-| Rear cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
-| Front cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
+| Cases | 8.90 | 22% | case right 4.50, case left 4.39, case dowel 16 0.00 |
+| Clutch and gearbox | 7.26 | 18% | mainshaft 1.07, shift drum 0.80, clutch pack 0.79 |
+| Rear cylinder, head and valve gear | 5.29 | 13% | head 2.27, barrel 0.75, cam 0.32 |
+| Front cylinder, head and valve gear | 5.29 | 13% | head 2.27, barrel 0.75, cam 0.32 |
 | Crank, rods and pistons | 4.69 | 12% | crank 2.73, rear piston 0.22, front piston 0.22 |
 | Starter and generator | 3.48 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
-| Oil pump, filter and unions | 2.24 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
+| Oil pump, filter and unions | 2.35 | 6% | cooler 0.89, oil pump 0.20, cooler bracket 0.16 |
 | Covers, guard and spacer | 1.67 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
 | Timing drive | 0.92 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
-| Case screws | 0.43 | 1% | case screw 16 0.03, case screw 4 0.03, case screw 3 0.03 |
+| Case screws | 0.43 | 1% | case screw 16 0.03, case screw 14 0.03, case screw 4 0.03 |
 | Water pump | 0.27 | 1% | water pump 0.10, water pump front 0.03, water pump shaft 0.03 |
 
 Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.
@@ -31,14 +31,13 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | End fittings of the oil cooler's hoses, not drawn | 60 | 100 | 160 |
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn | 50 | 100 | 165 |
-| Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **270** | **780** | **1,535** |
+| **Sum** | **260** | **750** | **1,455** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.6 | +8.2 kg, +25% |
-| And with the parts not drawn | 41.4 (40.9 to 42.2) | +9.0 kg (+8.5 to +9.8), +28% |
-| The same, less parts the claim may leave out | 40.3 | +7.9 kg |
+| As drawn | 40.5 | +8.1 kg, +25% |
+| And with the parts not drawn | 41.3 (40.8 to 42.0) | +8.9 kg (+8.4 to +9.6), +27% |
+| The same, less parts the claim may leave out | 40.2 | +7.8 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
 
@@ -49,8 +48,8 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 | Engine | kg | Basis |
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.10 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.7 (39.3 to 40.4) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
-| **Difference** | **+6.8 (+5.8 to +8.0)** | 21% of the original; 6% of the 122 kg claimed for the dry motorcycle |
+| Custom, as drawn and with the parts not drawn | 39.6 (39.2 to 40.3) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
+| **Difference** | **+6.7 (+5.7 to +7.9)** | 20% of the original; 5% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
@@ -62,11 +61,11 @@ Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cos
 |---|---|---|---|---|---|---|
 | 1 | 1 | Case halves: pocket or core the thick, lightly stressed metal away from the main bearing walls, the swingarm pivot and the mounts | 640 (430 to 850) | All the case loads on issue #14, on the new shape; the engine's natural frequencies on its mounts (tools/resonance); then a foundry's view of the cores | Low if drawn before the first pattern is made | Medium: both main bearing walls are below their fatigue target and must not be thinned |
 | 2 | 1 | Both cylinder heads: core the solid metal down to walls of about 5 mm | 450 (300 to 600) | Head temperature and fatigue on the new shape, by the method of model/checks/results-1798103462-e7ac/head_strength.txt | Low if drawn before the first pattern is made | High near the chamber and the exhaust ports: the head's fatigue factor there is calculated at 1.24 against a target of 1.5, and thinner metal carries less heat away |
-| 3 | 1 | Oil hose unions in aluminium instead of steel | 215 | Tightening torque of the neck and a knock on the hose tail | Low: stock motorsport parts | Low |
+| 3 | 1 | Oil hose unions in aluminium instead of steel | 246 | Tightening torque of the neck and a knock on the hose tail | Low: stock motorsport parts | Low |
 | 4 | 1 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in | 176 (102 to 222) | Cranking torque against compression with one decompressor stuck; the motor's own power figure | None: a starter is bought either way | Low |
 | 5 | 1 | Camshafts bored 13 mm instead of 9 | 110 (77 to 110) | Camshaft bending and twist at 9,000 rpm, the decompressor's pins, and the speed at which oil fills the larger bore after a cold start | Low | Low to medium: the 20 mm shaft keeps 86% of its bending stiffness |
-| 6 | 2 | Head studs in Ti-6Al-4V | 269 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
-| 7 | 2 | Case joint screws in Ti-6Al-4V | 187 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
+| 6 | 2 | Head studs in Ti-6Al-4V | 241 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
+| 7 | 2 | Case joint screws in Ti-6Al-4V | 188 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
 | 8 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
 | 9 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
 | 10 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
@@ -87,10 +86,10 @@ Basis of each saving, by its number:
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 41.4 |
-| After step 1 | 39.8 (39.4 to 40.3) |
-| After steps 1 and 2 | 39.1 (38.6 to 39.6) |
-| After step 1, with half as much crank inertia again | 40.9 (40.3 to 41.6) |
+| Today | 41.3 |
+| After step 1 | 39.7 (39.3 to 40.1) |
+| After steps 1 and 2 | 38.9 (38.5 to 39.5) |
+| After step 1, with half as much crank inertia again | 40.7 (40.1 to 41.4) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 

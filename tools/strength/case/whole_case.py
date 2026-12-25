@@ -4,9 +4,10 @@
     python3 tools/strength/case/whole_case.py CASE.msh OUT.npz
 
 CASE.msh comes from mesh.py. unit_loads.py keeps the stress only near the bearings and the mounts; this script keeps it at the
-corner of every element. Loads: those of unit_loads.py, both sets, and the gearbox with 10 kN of chain pull. A mesh of 660,000
-nodes takes about 25 minutes on four cores and 8 GB. Each finished load is kept in OUT.npz.<load>.npz, so a stopped run carries
-on from there; delete those files after changing the mesh. spare_metal.py reads the result.
+corner of every element. Loads: those of unit_loads.py, both sets, the studs of each cylinder tightened with 10 kN in all, and the
+gearbox with 10 kN of chain pull. A mesh of 700,000 nodes takes about 35 minutes on four cores and 8 GB. Each finished load is
+kept in OUT.npz.<load>.npz, so a stopped run carries on from there; delete those files after changing the mesh. everywhere.py
+reads the result.
 
 Units: mm, N, MPa.
 """
@@ -68,7 +69,7 @@ if __name__ == "__main__":
     count, volume = len(x), weight.sum(1)
     starts, columns, data, unique = stiffness(tets, grad, weight, lam, mu, count)
     loads = Loads(x, tets, weight)
-    forces = loads.all(1e4) | loads.mounts(1e4) | {"drive": gearbox(loads)}
+    forces = loads.all(1e4) | loads.mounts(1e4) | loads.clamp(1e4) | {"drive": gearbox(loads)}
     solver = Solver(x, tets, starts, columns, data, unique)
     corners = tets[:, :4]
     keep = np.unique(corners)

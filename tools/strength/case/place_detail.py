@@ -70,6 +70,7 @@ def loaded(c, normal):
         on |= across & (np.hypot(c[:, 1]-y, c[:, 2]-z) < ul.RADIUS[name] + .3)
     for turn, middle in ((-ul.FRONT, -ul.SIZE["offset"]), (ul.REAR, ul.SIZE["offset"])):
         up = np.array([0, math.sin(turn), math.cos(turn)])
+        on |= (abs(normal @ up) > .99) & (abs(c @ up - ul.DECK) < .05)          # the deck that the barrel stands on
         for sx in (1, -1):
             for sy in (1, -1):
                 q = c - (np.array([middle + sx*ul.SIZE["stud_x"], 0, 0]) + sy*ul.SIZE["stud_y"]*np.cross(up, [1, 0, 0]))
@@ -95,7 +96,7 @@ def solve(step, place, finest, d, tree, names):
     solver = pypardiso.PyPardisoSolver(mtype=2)
     solver.factorize(upper)
     look = part.skin[np.linalg.norm(x[part.skin] - place, axis=1) < NEAR]
-    look = look[cKDTree(x[held]).query(x[look])[0] > 2.5]
+    look = look[(cKDTree(x[held]).query(x[look])[0] > 2.5) & ~everywhere.by_thread(x[look])]
     stress = {}
     for name in names:
         given = np.einsum("nk,nkj->nj", fit, d[name + "_u"][near].astype(float)).ravel()
