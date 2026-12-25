@@ -279,7 +279,7 @@ for n, (tt, m, ph, x, r) in enumerate(((31, 2.616, 0.526, 30, 0.1520737), (25, 2
     g.a('  joint output_gear_%d_turn = revolute(out_axis, output_gear_%d.axis, same_way: true, follows: main_turn, ratio: %.7f, at: 0 deg, offset_a: place(origin: [0, 0, %s], z: [0, 0, 1]))' % (n, n, r / R_MAIN, x))
 g.use('output_collar', 'output_collar'); g.fix('output_collar_on', 'output_shaft.axis', 'output_collar.axis')
 g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.axis', 'output_sprocket.axis')
-for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
+for n in ('clutch_spacer', 'spacer_o_ring', 'clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
     g.use(n, n); g.fix(n + '_on', 'mainshaft.axis', n + '.axis')
 g.use('pressure_plate', 'pressure_plate')
 g.a('  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: 7.3 deg where it meets new plates, -17.6 deg released')
@@ -300,7 +300,7 @@ g.use('bearing_plate', 'bearing_plate'); g.fix('bearing_plate_on', 'plate_seat',
 for i in (1, 2, 3):
     g.use('plate_screw_%d' % i, 'plate_screw'); g.fix('plate_screw_%d_in' % i, 'plate_tap_%d' % i, 'plate_screw_%d.seat' % i)
 g.use('out_seal', 'oil_seal', inner=32, outer=40, width=5); g.fix('out_seal_in', 'out_seal_seat', 'out_seal.base')
-g.use('input_seal', 'oil_seal'); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
+g.use('input_seal', 'oil_seal', inner=30); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
 g.use('shifter_seal', 'oil_seal', inner=15, outer=21, width=3); g.fix('shifter_seal_in', 'shifter_seal_seat', 'shifter_seal.base')
 g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.base')
 

@@ -1,0 +1,16 @@
+partdown 2
+part "Input shaft spacer" {
+  material "8620 steel" (density: 0.00785 g/mm3)
+  color "#9aa0a6"
+  made by turn then heat_treat then grind
+  // why: carries the hub nut's clamp and the push of the clutch release from the basket's bearing sleeve to the inner ring of the shaft's clutch-side bearing. Its flange stops the basket moving inward, and the input shaft's oil seal runs on it. The original has a spacer under its clutch housing (documented), whose sizes are not known, so these are chosen
+  // Case-hardened: the seal needs a hard, ground surface without spiral marks
+  sketch plan on yz(-77.85) { ring = circle(d: 30) - circle(d: 25) }
+  body = extrude(plan, 22.85)
+  sketch flange_plan on yz(-77.85) { ring = circle(d: 40) - circle(d: 25) }
+  flange = extrude(flange_plan, 4.5)
+  // why: an O-ring in this groove is meant to stop engine oil creeping along the shaft, under the spacer, into the gearbox
+  sketch groove_plan on yz(-74.35) { ring = circle(d: 27.7) - circle(d: 24) }
+  groove = cut(groove_plan, depth: 2.7)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
