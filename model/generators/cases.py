@@ -295,6 +295,7 @@ def spare_pockets(hand):
         L.append('  // why: the chain pulls the output shaft\'s left bearing to the rear, which bends the 5 mm end wall between that bearing and the gearbox\'s front and top walls. It is 10 mm thick there, except under the bearing\'s retaining plate (#207)')
         L.append('  sketch end_wall_pad_plan on yz(56.5) { pad = offset(offset((polygon([[out_y, out_z], [168.3, 98.4], [131.7, 97], [105.2, 84.4], [92, 61.8], [92, 26]]) & offset(core_shape(1), -4)) - circle(r: 31, center: [out_y, out_z]) - circle(r: 8.5, center: [out_y - 28.58, out_z + 16.5]), -3), 3) }')
         L.append('  end_wall_pad = extrude(end_wall_pad_plan, 5.5, down: true)')
+        L.append('  end_wall_pad_foot = fillet(edges(near: [56, 162.03, 75]), 2.5)')          # it passes 0.5 mm below the edge of the bearing's retaining plate
         L.append('  end_wall_pad_corners = fillet(edges(near: [51, 96.4, 47.2]) + edges(near: [51, 108, 55.1]), 3)')
     if hand < 0: cut('output_bearing_back', 65, 5.5, pocket_plan('circle(r: 22, center: [out_y, out_z]) & offset(chest_shape(1), -5)'))          # 5.5 mm stays behind the output shaft's right bearing, and 5 mm in the chest's wall
     return '\n'.join(L) + '\n'
