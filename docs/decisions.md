@@ -540,8 +540,8 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Camshaft walls.** The ends of both walls are round, and a 6 mm radius joins them to the floor.
 - **Exhaust outlet.** The tube round the port is 48 mm across instead of 42.2, and has a 4 mm radius where it meets the outer wall. The corners beside the two screw lugs have radii of 2 to 4 mm. The socket, the screw faces and the screw holes stay where they were.
 - **Result.** The lowest fatigue factor is 1.56 at 9,000 rpm and full throttle, and 1.61 with all metal at 100 °C, with the bending strengths of D-48. Two meshes agree: 1.57 and 1.61 with the edges of the coolant space at 1.0 mm, the gasket face at 1.3 mm and the outlet at 1.2 mm, and 1.56 and 1.61 with them at 0.65, 1.0 and 0.9 mm. The lowest place is now the edge of the combustion chamber. The edges above the coolant space were meshed at 1.6 mm in a third run and gave no lower factor.
-- **Lower estimates.** With the tension strengths of D-48 the factors are 1.31 and 1.37. With the bending limit one standard deviation lower they are 1.44 and 1.49. If the gasket's bead takes all of the clamp, instead of the assumed 60%, they are 1.22 and 1.17. These all miss the target.
-- **Weight.** The head weighs 2.265 kg (measured in the model), 3 g more than before.
+- **Lower estimates.** With the tension strengths of D-48 the factors are 1.31 and 1.37. With the bending limit one standard deviation lower they are 1.44 and 1.49. If the gasket's bead takes all of the clamp, instead of the assumed 60%, they are 1.22 and 1.27. These all miss the target.
+- **Weight.** The head weighs 2.285 kg (measured in the model), 3 g more than before.
 
 | Alternative | Why it was not chosen |
 |---|---|
