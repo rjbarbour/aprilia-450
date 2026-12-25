@@ -749,7 +749,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-**Not settled.** The rotors, the ports, the plates and the strainers over the two pickups are not drawn, and no supplier's rotors are chosen. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. The way to the oil cooler still loses more pressure than the allowance.
+**Not settled.** The rotors, the ports, the plates and the strainers over the two pickups are not drawn, and no supplier's rotors are chosen. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
 
 Reversal: bought rotors of another width or offset, a relief cartridge with another outlet, or an oil analysis that shows the filter letting dirt past.
 
