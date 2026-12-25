@@ -29,9 +29,16 @@ part "Cylinder head" {
     outline = rect(116, 126, center: [0, -7], corner: 10) + rect(27, 69, center: [67.8, -44.5], corner: 4)
   }
   block = extrude(plan, top)
+  // why: below the cam box the block ran on to the inlet side, 18 mm past the barrel, as a solid bar of 0.3 kg that carries little (#208). It now follows the barrel and the two inlet studs, and the inlet port stands out of it as a pipe
+  sketch inlet_bay_plan on xy(60.5) { bay = rect(112.3, 40, center: [-1.85, -60]) - circle(r: 52.5) - circle(r: 16.5, center: [44, -40.5]) - circle(r: 16.5, center: [-44, -40.5]) }
+  inlet_bay = cut(inlet_bay_plan, depth: 61)
 
   // Inlet runner to the measured throttle-body face, and exhaust stub to the measured pipe face
   inlet_runner = tube(along: [[0, -50, 36.4], [0, -87.855, 61.952]], d: inlet_d + 10)
+  // why: the port is wide where its two branches meet, so the pipe is oval there and leaves about 5 mm of wall
+  frame inlet_root_at = place(origin: [0, -42, 30.95], z: [0, -0.8285, 0.5600], x: [1, 0, 0])
+  sketch inlet_root_plan on inlet_root_at { root = slot(from: [-5, 0], to: [5, 0], width: 46) }
+  inlet_root = extrude(inlet_root_plan, 20)
   frame inlet_face = place(origin: [0, -92, 64.75], z: [0, -0.829, 0.559], x: [1, 0, 0])
   // why: nothing held the throttle body to the head. The runner ends inside the flange, so that the two do not share a face. The flange has two screw lugs 64 mm apart on a diagonal, as the original has (measured on the engine scan)
   sketch inlet_flange_plan on inlet_face { flange = slot(from: [0, 0], to: [27.9, 16.25], width: 52, end_width: 17) + slot(from: [0, 0], to: [-27.9, -16.25], width: 52, end_width: 17) }
@@ -57,6 +64,9 @@ part "Cylinder head" {
   deep_box = cut(deep_plan, depth: top - 46)
   sketch shallow_plan on xy(top) { pocket = rect(108, 52, center: [0, -40], corner: 6) }
   shallow_box = cut(shallow_plan, depth: top - 72)
+  // why: two bays let the cam box's lower floor run on between the camshaft walls and the outer walls, up to the wells of the inlet studs' nuts
+  sketch side_bay_plan on xy(73) { bays = rect(19, 16, center: [44.5, -19]) + rect(19, 16, center: [-44.5, -19]) - circle(r: 16.3, center: [44, -40.5]) - circle(r: 16.3, center: [-44, -40.5]) }
+  side_bays = cut(side_bay_plan, depth: 27)
   sketch sump_plan on xy(58) { pocket = rect(10, 10, center: [52.5, 48], corner: 3) }
   sump = cut(sump_plan, depth: 14)
   // Walls that carry the camshaft journals and the rocker pins
