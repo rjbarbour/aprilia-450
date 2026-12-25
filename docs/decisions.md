@@ -869,7 +869,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
   - The ring round the input shaft's bearing reaches 33 mm on its upper side.
   - The corners of the two seats have radii of 1 mm (output) and 0.8 mm (input). The bearings are drawn with a 1 mm corner (recalled from the SKF catalogue for the 6303 and NJ 205), which is meant to clear them.
   - The pocket behind the output bearing is filled again.
-  The lowest factor is now 1.50 on elements of 2 mm and 1.52 on 1.5 mm, in first gear, in the corner of the output bearing's seat. Second gear gives 3.5 or more. These come from a model of the gearbox part alone. The [record](../model/checks/results-207/right_bearing_seat.txt) gives the places.
+  The lowest factor is now 1.50 on elements of 2 mm and 1.52 on 1.5 mm, in first gear, in the corner of the output bearing's seat. Second gear gives 3.5 or more. These come from a model of the gearbox part alone. An independent model gives 1.49 on 2 mm and 1.60 on 0.5 mm. The margin is small, and rests on the 1 mm radius in the corner and on the assumed fatigue strength. The [record](../model/checks/results-207/right_bearing_seat.txt) gives the places.
 
 | Alternative | Why it was not chosen |
 |---|---|

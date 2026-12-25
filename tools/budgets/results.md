@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version SAVEVER. 586 bodies, **40.36 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798177608-8e28. 586 bodies, **40.36 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|

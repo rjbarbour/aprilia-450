@@ -19,6 +19,11 @@ elements of 1.5 mm, 410,637 nodes   1.52 at (-53, 160, 10), 1.61 at (-53, 152, 8
 The first four of the 1.5 mm list are in the corner of the output bearing's seat. (-38, 103, 50) is the ring round the input bearing.
 Second gear gives 3.75 or more on elements of 1.5 mm.
 
+INDEPENDENT CHECK, by another thread with its own mesh of commit 768abc7: first gear 1.49 near (-53, 160, 10) on elements of 2 mm, and 1.60 at
+(-53, 150, 8) and 1.64 at (-53, 160, 10) on 0.5 mm. Every other place has 1.94 or more on the finer mesh. Second gear gives 3.8 or more.
+
+The margin at this corner is small. It rests on the radius of 1 mm in the corner and on the assumed fatigue strength.
+
 STEPS THAT LED HERE, first gear, elements of 2 mm unless stated:
   ring of 28.5 mm, square corners (version 1798169773-fb0b)               1.14
   ring of 31 mm, square corner in the seat                                1.64, but 1.37 on 1.5 mm, so a square corner's figure is not usable
