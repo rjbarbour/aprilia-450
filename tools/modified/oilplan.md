@@ -33,17 +33,17 @@ The box is a plain shape chosen for the sum. The space on the motorcycle has not
 
 ## Readings that support a longer interval
 
-The highest reading that would still be inside the limit at the longer interval, if the metal in the oil went on rising at the same rate. Kilometres are turned into hours at 40 km/h (assumed), so 2,500 km is 62.5 hours and 5,000 km is 125 hours. All figures are parts per million.
+The highest reading that would still be inside the limit at the longer interval, if the metal in the oil went on rising at the same rate, rounded down to a whole number. Kilometres are turned into hours at 40 km/h (assumed), so 2,500 km is 62.5 hours and 5,000 km is 125 hours. All figures are parts per million.
 
 | Metal | Limit | Reading at 12 hours, for 25 hours | Reading at 25 hours, for 2,500 km | Reading at 2,500 km, for 5,000 km | One Honda CRF450L at 1,000 miles | Honda average at about 580 miles |
 | --- | --- | --- | --- | --- | --- | --- |
 | Iron | 100 | 48 | 40 | 50 | 29 | 12 |
-| Copper | 20 | 10 | 8 | 10 | 6 | 24 |
+| Copper | 20 | 9 | 8 | 10 | 6 | 24 |
 | Lead | 25 | 12 | 10 | 12 | 0 | 6 |
-| Tin | 10 | 5 | 4 | 5 | 4 | 1 |
-| Aluminium | 20 | 10 | 8 | 10 | 20 | 6 |
-| Chromium | 10 | 5 | 4 | 5 | 1 | 0 |
-| Silicon | 20 | 10 | 8 | 10 | 11 | 7 |
+| Tin | 10 | 4 | 4 | 5 | 4 | 1 |
+| Aluminium | 20 | 9 | 8 | 10 | 20 | 6 |
+| Chromium | 10 | 4 | 4 | 5 | 1 | 0 |
+| Silicon | 20 | 9 | 8 | 10 | 11 | 7 |
 
 The same wear gives a reading 1.68 times as high in the original's 1.25 litres as in 2.1 litres, so readings from the two cannot be compared directly.
 

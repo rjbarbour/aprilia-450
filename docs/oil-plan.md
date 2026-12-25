@@ -73,14 +73,14 @@ For the metals, "good" means that a steady rise would still be inside the limit 
 | Metal | Limit | Good at 12 hours, for 25 hours | Good at 25 hours, for 2,500 km | Good at 2,500 km, for 5,000 km | Where it may come from (inferred) |
 |---|---|---|---|---|---|
 | Iron | 100 | up to 48 | up to 40 | up to 50 | Crank, camshafts, buckets, timing gears, chains, oil pump |
-| Copper | 20 | 10 | 8 | 10 | Main and rod bearing shells, bushes |
+| Copper | 20 | 9 | 8 | 10 | Main and rod bearing shells, bushes |
 | Lead | 25 | 12 | 10 | 12 | Bearing shells |
-| Tin | 10 | 5 | 4 | 5 | Bearing shells |
-| Aluminium | 20 | 10 | 8 | 10 | Pistons, cases |
-| Chromium | 10 | 5 | 4 | 5 | Piston rings |
-| Silicon | 20 | 10 | 8 | 10 | Dust past the air filter; also silicone sealant after a rebuild |
+| Tin | 10 | 4 | 4 | 5 | Bearing shells |
+| Aluminium | 20 | 9 | 8 | 10 | Pistons, cases |
+| Chromium | 10 | 4 | 4 | 5 | Piston rings |
+| Silicon | 20 | 9 | 8 | 10 | Dust past the air filter; also silicone sealant after a rebuild |
 
-The "good" columns are calculated at an average of 40 km/h (assumed), which makes 2,500 km about 62 hours and 5,000 km 125 hours.
+The "good" columns are calculated at an average of 40 km/h (assumed) and rounded down. That speed makes 2,500 km about 62 hours and 5,000 km 125 hours.
 
 | Test | Good | Watch | Act | Basis of the limits |
 |---|---|---|---|---|
@@ -125,5 +125,5 @@ After any work that opens the engine, go back to sample 1.
 ## 7. What would change this plan
 
 - An Aprilia limit, or samples from another RXV or SXV engine, would replace the general limits.
-- An oil temperature above 130 °C on the road would hold the interval at 25 hours or less, whatever the first samples say, until a cooler is fitted (proposed; D-30).
+- An oil temperature above 130 °C on the road would hold the interval at 25 hours or less, whatever the first samples say, until the oil cooler of D-30 is fitted (proposed).
 - A measured spring and seat would settle the filter bypass.

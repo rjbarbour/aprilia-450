@@ -96,9 +96,9 @@ def main():
     name = [f"{h[0]:g} hours", f"{h[1]:g} hours", *(f"{km:,} km" for km in get("analysis", "steps_km"))]
     pairs = [(0, 1), (1, 2), (2, 3)]
     out += ["## Readings that support a longer interval", "",
-            f"The highest reading that would still be inside the limit at the longer interval, if the metal in the oil went on rising at the same rate. Kilometres are turned into hours at {get('analysis', 'speed'):g} km/h (assumed), so {get('analysis', 'steps_km')[0]:,} km is {h[2]:g} hours and {get('analysis', 'steps_km')[1]:,} km is {h[3]:g} hours. All figures are parts per million.", ""]
+            f"The highest reading that would still be inside the limit at the longer interval, if the metal in the oil went on rising at the same rate, rounded down to a whole number. Kilometres are turned into hours at {get('analysis', 'speed'):g} km/h (assumed), so {get('analysis', 'steps_km')[0]:,} km is {h[2]:g} hours and {get('analysis', 'steps_km')[1]:,} km is {h[3]:g} hours. All figures are parts per million.", ""]
     out += table(["Metal", "Limit", *(f"Reading at {name[a]}, for {name[b]}" for a, b in pairs), "One Honda CRF450L at 1,000 miles", "Honda average at about 580 miles"],
-                 [[k, v, *(f"{projected(v, h[a], h[b]):.0f}" for a, b in pairs), *honda[k]] for k, v in limits.items()])
+                 [[k, v, *(f"{math.floor(projected(v, h[a], h[b]) + 1e-9)}" for a, b in pairs), *honda[k]] for k, v in limits.items()])
     total = now + extra
     out += [f"The same wear gives a reading {total / now:.2f} times as high in the original's {now:g} litres as in {total:g} litres, so readings from the two cannot be compared directly.", "",
             "## Correction for oil added between changes", "",
