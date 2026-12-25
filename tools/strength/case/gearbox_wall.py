@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""The gearbox part of the left case half in first and second gear, with bearings that can only push on their seats.
+"""The gearbox part of one case half in first and second gear, with bearings that can only push on their seats.
 
-    python3 tools/strength/case/gearbox_wall.py LEFT.step [--size 2 1.5]
+    python3 tools/strength/case/gearbox_wall.py HALF.step left|right [--size 2 1.5]
 
 A warm aluminium seat grows away from the bearing's steel ring, so the ring pushes on the loaded half of its seat and cannot pull on
 the other half (issue #207). The half is cut at y = CUT, clear of the gearbox, and is held there and on the joint face. The
-loads are the forces of tools/duty on the two left bearings at FULL, from nothing to full and back. --size gives the element size
+loads are the forces of tools/duty on that half's two gearbox bearings at FULL, from nothing to full and back. --size gives the element size
 round the bearings, mm. Two sizes that agree give the figure to use. About a minute and up to 11 GB for each size.
 
-Left out: firing, the right half's push on the joint, the clutch release's push, and the stress left by casting.
+The front of the case is not there, so whole_case.py can give a lower factor in the walls near the cut and the joint.
+Left out: firing, the other half's push on the joint, the clutch release's push, and the stress left by casting.
 Units: mm, N, MPa.
 """
 import argparse
@@ -30,19 +31,19 @@ from whole_case import FULL, GEARS, MAIN, OUT, SEATS  # noqa: E402
 CUT, REST = 65., 8.           # where the half is cut, and the element size away from the bearings, mm
 
 
-def mesh(step, near, out):
+def mesh(step, side, near, out):
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     occ, field = gmsh.model.occ, gmsh.model.mesh.field
     half = [s for s in occ.importShapes(step) if s[0] == 3]
-    pieces = [p for p in occ.intersect(half, [(3, occ.addBox(-5, CUT, -150, 150, 250, 400))])[0] if p[0] == 3]
+    pieces = [p for p in occ.intersect(half, [(3, occ.addBox(-5 if side > 0 else -145, CUT, -150, 150, 250, 400))])[0] if p[0] == 3]
     keep = max(pieces, key=lambda p: occ.getMass(*p))
     occ.remove([p for p in pieces if p != keep], True)
     occ.synchronize()
     fields = []
     for (y, z), radius, size in ((OUT, 50, 1.6*near), (OUT, 34, near), (MAIN, 36, near)):
         fields.append(field.add("Cylinder"))
-        for name, value in dict(Radius=radius, VIn=size, VOut=REST, XCenter=58, YCenter=y, ZCenter=z, XAxis=9, YAxis=0, ZAxis=0).items():
+        for name, value in dict(Radius=radius, VIn=size, VOut=REST, XCenter=58 if side > 0 else -47, YCenter=y, ZCenter=z, XAxis=9, YAxis=0, ZAxis=0).items():
             field.setNumber(fields[-1], name, value)
     least = field.add("Min")
     field.setNumbers(least, "FieldsList", fields)
@@ -57,10 +58,10 @@ def mesh(step, near, out):
     gmsh.finalize()
 
 
-def on_left(forces, bearings):
-    """The share of the left bearing in the forces on a shaft, N in y and z."""
-    left, right = bearings
-    return sum(force*(x - right) for force, x in forces)/(left - right)
+def share(forces, bearings, side):
+    """The force of a shaft on its bearing in this half, N in y and z."""
+    here, other = bearings if side > 0 else bearings[::-1]
+    return sum(force*(x - other) for force, x in forces)/(here - other)
 
 
 def seat(m, name):
@@ -72,23 +73,23 @@ def seat(m, name):
     return faces
 
 
-def solve(step, near):
+def solve(step, side, near):
     with tempfile.TemporaryDirectory() as folder:
-        mesh(step, near, folder + "/wall.msh")
+        mesh(step, side, near, folder + "/wall.msh")
         m = Fem(folder + "/wall.msh", MODULUS, POISSON)
     loads = {}
     for gear in GEARS:
         held = duty.shaft_forces(gear, FULL, duty.FINAL_DRIVES["chosen"][0])
-        for shaft, name in (("out", "outL"), ("main", "shL")):
-            force = np.r_[0, on_left(*held[shaft])]
+        for shaft, name in (("out", "outL" if side > 0 else "outR"), ("main", "shL" if side > 0 else "shR")):
+            force = np.r_[0, share(*held[shaft], side)]
             size = np.linalg.norm(force)
             loads[gear] = loads.get(gear, 0) + m.bearing(seat(m, name), force/size, (0, *SEATS[name][:2]), (1, 0, 0))*size
             print(f"  gear {gear}, {name}: {size/1000:.1f} kN")
     x = m.X
-    pins = np.where((x[:, 1] < CUT + .05) | (x[:, 0] < .05))[0]
+    pins = np.where((x[:, 1] < CUT + .05) | (x[:, 0]*side < .05))[0]
     moves = m.solve(loads, np.concatenate([3*pins + i for i in range(3)]))
     skin = np.array(m.skin)
-    away = (x[skin, 1] > CUT + 5) & (x[skin, 0] > 4)
+    away = (x[skin, 1] > CUT + 5) & (x[skin, 0]*side > 4)
     for gear, u in moves.items():
         s = m.stress(u, skin)[away].astype(float)
         points = x[skin][away]
@@ -101,7 +102,8 @@ def solve(step, near):
 if __name__ == "__main__":
     ask = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ask.add_argument("step")
+    ask.add_argument("half", choices=["left", "right"])
     ask.add_argument("--size", type=float, nargs="+", default=[2., 1.5])
     a = ask.parse_args()
     for near in a.size:
-        solve(a.step, near)
+        solve(a.step, 1 if a.half == "left" else -1, near)

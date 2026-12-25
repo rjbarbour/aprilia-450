@@ -861,7 +861,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
   - The wall round the input shaft's left bearing is 9.5 mm thick instead of 5 mm on its upper front side, and the corner of its seat has a radius of 0.8 mm.
   - The three screws of the output bearing's retaining plate stand 35 mm from the shaft's axis instead of 33 mm, because the lower and the rear screw hole weakened the metal beside the seat.
   - The corner beside the sprocket guard's upper boss has a 1 mm radius.
-  With the wider bearing seat of D-71, the lowest factor is 1.76 in first gear and 1.76 in second gear at 47.5 N m, on elements of 2 and 1.5 mm. The [record](../model/checks/results-207/end_wall.txt) gives the loads and the other places.
+  With the wider bearing seat of D-71, the solve of the whole case gives a lowest factor of 1.51 in second gear and 1.64 in first gear at 47.5 N m, on elements down to 0.6 mm. The weakest place is the lower screw hole of the retaining plate. A model of the gearbox part alone, held where it is cut from the rest of the half, gives 1.76 there. The [record](../model/checks/results-207/end_wall.txt) gives the loads and the other places.
 
 | Alternative | Why it was not chosen |
 |---|---|
