@@ -191,6 +191,51 @@ def spread(three, digits=1):
     return f"{three[1]:.{digits}f} ({three[0]:.{digits}f} to {three[2]:.{digits}f})"
 
 
+def coolant_circuit(flow):
+    """Pressure lost round the coolant circuit at a flow, l/min: (low, middle, high) kPa, the parts of the middle figure, and the front cylinder's share of the flow."""
+    density, viscosity, quarter, entry = (get("heat", "coolant_density"), get("coolant", "viscosity"), get("coolant", "bend"), get("coolant", "entry"))
+
+    def loss(litres, bore, heads, length=0.0, area=None):
+        """kPa lost in a passage of this bore, mm: so many speed heads, and friction over its length (Blasius)."""
+        area = area or math.pi / 4 * bore ** 2
+        speed = litres / 60000 / (area / 1e6)
+        friction = 0.316 * (density * speed * bore / 1000 / viscosity) ** -0.25 * length / bore
+        return density * speed ** 2 / 2000 * (heads + friction)
+
+    def drawn(cylinder):
+        """Length, bends in degrees and bore of a drawn hose."""
+        text = (ROOT / f"model/source/coolant_hose_{cylinder}.part.txt").read_text(encoding="utf-8")
+        line, outer, wall = re.search(r"route = tube\(along: \[(.*)\], d: ([\d.]+), bend: [\d.]+, wall: ([\d.]+)\)", text).groups()
+        points = [tuple(map(float, p.split(","))) for p in re.findall(r"\[([^\[\]]+)\]", line)]
+        runs = [tuple(b - a for a, b in zip(p, q)) for p, q in zip(points, points[1:])]
+        size = [math.hypot(*r) for r in runs]
+        turn = sum(math.degrees(math.acos(sum(a * b for a, b in zip(u, v)) / (m * n))) for u, v, m, n in zip(runs, runs[1:], size, size[1:]))
+        return sum(size), turn, float(outer) - 2 * float(wall)
+
+    spigot, outlet, reach = get("coolant", "spigot"), get("coolant", "outlet"), get("coolant", "spigot_length")
+    jacket, way = get("coolant", "jacket_way"), get("coolant", "head_way")
+
+    def branch(cylinder, litres):
+        length, turn, bore = drawn(cylinder)
+        hot, hot_turn = get("coolant", "hot_hose")[cylinder]
+        wider, narrower = lambda small: (1 - (small / bore) ** 2) ** 2, lambda small: 0.5 * (1 - (small / bore) ** 2)
+        return {"fork, spigots and hose from the pump": loss(litres, spigot, get("coolant", "fork") + wider(spigot) + narrower(spigot), 2 * reach) + loss(litres, bore, quarter * turn / 90, length),
+                "barrel, gasket and head": loss(litres, spigot, 1) + loss(litres, jacket[2], 1, jacket[1], jacket[0]) + loss(litres, 1, way[1], 0, way[0]),
+                "head's outlet and hose to the radiator": loss(litres, outlet, entry + wider(outlet), 32) + loss(litres, bore, quarter * hot_turn / 90 + 1, hot)}
+    share = 0.5
+    for _ in range(40):                                              # the two branches lose the same pressure
+        front, rear = (sum(branch(c, flow * f).values()) for c, f in (("front", share), ("rear", 1 - share)))
+        share += 0.2 * share * (1 - share) * math.log(rear / front) * 2
+    parts = {"pump's neck": loss(flow, get("coolant", "neck"), entry, 45), **branch("front", flow * share)}
+    length, turn = get("coolant", "suction_hose")
+    inlet = float(re.search(r"inlet_bore = cut\(.*d: ([\d.]+), bend", (ROOT / "model/source/water_pump_front.part.txt").read_text(encoding="utf-8")).group(1))
+    parts["hose from the radiator and the pump's inlet"] = loss(flow, get("coolant", "suction_bore"), entry + quarter * turn / 90, length) + loss(flow, inlet, 0.2 + 2 * quarter, 50)
+    radiators, thermostat = get("coolant", "radiators"), get("coolant", "thermostat")
+    fixed = sum(parts.values())
+    parts |= {"radiators": radiators[1], "thermostat": thermostat[1]}
+    return tuple(fixed * k + a + b for k, a, b in zip((0.8, 1, 1.3), radiators, thermostat)), parts, share
+
+
 def water_pump(rpm, flow):
     """Pressure that the drawn water pump can raise at a crank speed, against the coolant flow it is asked for, l/min."""
     def drawn(part, pattern):
@@ -203,10 +248,14 @@ def water_pump(rpm, flow):
     ideal = get("heat", "coolant_density") * rim ** 2 * slip / 1000          # kPa, straight vanes
     low, high = get("heat", "pump_efficiency")
     power = flow / 60000 * ideal * 1000
+    lost, parts, share = coolant_circuit(flow)
     return [f"**Water pump.** It turns at {rpm * ratio:,.0f} rpm when the crank turns at {rpm:,.0f} rpm. The rim of its {across:g} mm impeller then moves at {rim:.1f} m/s. "
             f"With {vanes:.0f} straight vanes it could raise {ideal:.0f} kPa without losses, and between {low * ideal:.0f} and {high * ideal:.0f} kPa at a hydraulic efficiency of {low:.0%} to {high:.0%} (assumed). "
-            f"The circuit is assumed to need {get('heat', 'circuit_loss')} kPa to pass {flow:.0f} l/min. The coolant enters through the {pipe:g} mm inlet at {flow / 60000 / (math.pi / 4 * (pipe / 1000) ** 2):.1f} m/s. "
-            f"The impeller gives the coolant {power:.0f} W, which takes {power / (rpm * ratio * math.pi / 30):.2f} N m, before friction. The circuit's loss has to be calculated or measured with the real radiators and hoses.", ""]
+            f"The circuit is calculated to need {lost[1]:.0f} ({lost[0]:.0f} to {lost[2]:.0f}) kPa to pass {flow:.0f} l/min. The coolant enters through the {pipe:g} mm inlet at {flow / 60000 / (math.pi / 4 * (pipe / 1000) ** 2):.1f} m/s. "
+            f"The impeller gives the coolant {power:.0f} W, which takes {power / (rpm * ratio * math.pi / 30):.2f} N m, before friction.", "",
+            f"The pressure is lost in these places at {flow:.0f} l/min. The hoses from the pump to the barrels are drawn. The other hoses, the radiators and the thermostat are not chosen, so their figures are assumed. The range takes the calculated losses 20% lower to 30% higher (assumed).", "",
+            *table(["Place", "kPa"], [[k, f"{v:.0f}"] for k, v in parts.items()] + [["**Whole circuit**", f"{sum(parts.values()):.0f}"]]),
+            f"The front cylinder gets {share:.0%} of the flow and the rear cylinder {1 - share:.0%}.", ""]
 
 
 def heat():
