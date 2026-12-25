@@ -321,7 +321,7 @@
     {"in": ["cases.py", "left_cover.part.txt"], "text": "lay_y - {water_reach} * sin({water_turn} deg)"},
     {"in": ["cases.py", "left_cover.part.txt"], "text": "lay_z + {water_reach} * cos({water_turn} deg)"},
     {"in": ["cases.py"], "text": "bosses = circle(d: 13, center: [{guard_a_y}, {guard_a_z}]) + circle(d: 14, center: [109.5, 73]) + circle(d: 13, center: [{guard_b_y}, {guard_b_z}])"},
-    {"in": ["cases.py"], "text": "- circle(r: 12, center: [190.3, -33.4]) - circle(r: 9, center: [{guard_b_y}, {guard_b_z}])"},
+    {"in": ["cases.py"], "text": "rear_fork_z]) - circle(r: 9, center: [{guard_b_y}, {guard_b_z}])"},
     {"in": ["cases.py"], "times": 2, "text": "- circle(r: 9, center: [{guard_a_y}, {guard_a_z}]) - circle(r: 9, center: [109.5, 73])"},
     {"in": ["cases.py"], "text": "guard_taps = hole(guard_face, at: [[{guard_a_y}, {guard_a_z}], [{guard_b_y}, {guard_b_z}]]"},
     {"in": ["sprocket_guard.part.txt"], "text": "screw_holes = hole(ear_face, at: [[{guard_a_y}, {guard_a_z}], [{guard_b_y}, {guard_b_z}]]"},
