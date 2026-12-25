@@ -60,7 +60,7 @@ part "Cylinder head" {
 
   // why: lugs outside the cam box take the valve cover's screws, because the camshaft and the decompressor fill the inside. The cover had no screws before
   sketch cover_lug_plan on xy(top) { lugs = slot(from: [-64.5, -48], to: [-56, -48], width: 13) + slot(from: [-64.5, 30], to: [-56, 30], width: 13) + slot(from: [64.5, -3.5], to: [56, -3.5], width: 13) + slot(from: [64.5, 30], to: [56, 30], width: 13) }
-  cover_lugs = extrude(cover_lug_plan, 16, down: true)
+  cover_lugs = extrude(cover_lug_plan, 18, down: true)
 
   // Cam box: deep on the exhaust side for springs and stud nuts, shallow over the inlet runner
   sketch deep_plan on xy(top) { pocket = rect(108, 66, center: [0, 18], corner: 6) }
@@ -224,7 +224,8 @@ part "Cylinder head" {
   sketch tensioner_pad_plan on tensioner_seat { pad = rect(21, 44, center: [-0.5 * hand, 0], corner: 5) }
   tensioner_pad = extrude(tensioner_pad_plan, 7.5, down: true)
   tensioner_bore = hole(tensioner_seat, at: [0, 0], d: 14.02, depth: 12)
-  tensioner_taps = hole(tensioner_seat, at: [[0, 15], [0, -15]], thread: "M6", depth: 7.5, thread_depth: 7)
+  // rough: the holes stop 1 mm short of the chain tunnel, so the point of the drill can break through. The two screws need thread sealant
+  tensioner_taps = hole(tensioner_seat, at: [[0, 15], [0, -15]], thread: "M6", depth: 9, thread_depth: 8.5)
 
   inlet_taps = hole(inlet_face, at: [[27.9, 16.25], [-27.9, -16.25]], thread: "M6", depth: 13, thread_depth: 12)
 
@@ -361,7 +362,7 @@ part "Cylinder head" {
   sketch cover_boss_plan on xy(top) { bosses = circle(r: 6, center: [48, -64]) + circle(r: 6, center: [0, 50]) }
   cover_bosses = extrude(cover_boss_plan, 17, down: true)
   frame cover_face = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
-  cover_taps = hole(cover_face, at: [[-64.5, -48], [-64.5, 30], [64.5, -3.5], [64.5, 30], [48, -64], [0, 50]], thread: "M6", depth: 13, thread_depth: 12)
+  cover_taps = hole(cover_face, at: [[-64.5, -48], [-64.5, 30], [64.5, -3.5], [64.5, 30], [48, -64], [0, 50]], thread: "M6", depth: 15, thread_depth: 14)
   frame cap_joint = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
   cap_taps = hole(cap_joint, at: [[28, -60.5], [28, -16], [-28, -60.5], [-28, -16]], thread: "M6", depth: 20, thread_depth: 17.5)
 
