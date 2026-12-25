@@ -14,7 +14,7 @@ part "Crankshaft" {
   param web_t: length = 13.9 in 10..16 "Web thickness"
   param rev_limit: ratio = 9000 in 6000..13000 "Rev ceiling (rpm)"
   param feed_x: length = 43 in 38..52 "Oil hole in each main journal, from the centre plane (set by the assembly from the case feeds)"
-  param feed_rise: length = 8.5 in 0..10 "Cross hole in the pin, above the pin's centre"
+  param feed_rise: length = 8.5 in 0..10 "Where the drillings meet inside the pin, above its centre"
   let throw = stroke / 2
   let web_in = 20.6
   let web_out = web_in + web_t
@@ -39,8 +39,10 @@ part "Crankshaft" {
   crankpin = extrude(pin_plan, 2 * web_in + 2)
 
   // why: counterweights opposite the pin; radius is limited by the gearbox wall and the piston skirt at bottom dead centre
-  // why: the balance of the crank is worked out for titanium rods; with steel rods the counterweight would be far too light. The web narrows from 50 mm at the main journal to 46 mm at the crankpin, which takes metal off the crankpin side; any narrower and the groove round the crankpin would cut the edge of the web
-  let web_shape = formula(k, is: slot(from: [0, 0], to: [0, throw], width: 50, end_width: 46) + (circle(r: cw_r) & polygon([[0, 12], [-110, -18], [-110, -90], [110, -90], [110, -18]])))
+  // why: the balance of the crank is worked out for titanium rods; with steel rods the counterweight would be far too light. The web narrows from 56 mm at the main journal to 46 mm at the crankpin. The wide end strengthens the corner beside the crankpin, where the factor was 1.37 with 50 mm, and the narrow end keeps metal off the crankpin side; any narrower and the groove round the crankpin would cut the edge of the web (calculated, #299, D-66)
+  param web_main: length = 56 in 46..58 "Web width at the main journal"
+  param web_pin: length = 46 in 44..58 "Web width at the crankpin"
+  let web_shape = formula(k, is: slot(from: [0, 0], to: [0, throw], width: web_main, end_width: web_pin) + (circle(r: cw_r) & polygon([[0, 12], [-110, -18], [-110, -90], [110, -90], [110, -18]])))
   sketch web_r_plan on yz(-web_out) { web = web_shape(1) }
   web_right = extrude(web_r_plan, web_t)
   sketch web_l_plan on yz(web_in) { web = web_shape(1) }
@@ -60,20 +62,20 @@ part "Crankshaft" {
   frame plug_4 = place(origin: [web_in, plug_y, -plug_z], z: [1, 0, 0], x: [0, 1, 0])
 
   // why: a rounded groove cut into each web face round the crankpin and round each main journal, so that no corner is left where the crank bends most. Cut into the web and not built out from it, because the shells stand 1.9 mm (rod) and 0.5 mm (main) from the web faces
-  param fillet_r: length = 2.5 in 1..2.5 "Radius of the groove between web and journals"
+  param fillet_r: length = 2.5 in 1..2.5 "Radius of the groove between web and crankpin"
+  param main_fillet_r: length = 1.5 in 1..2.5 "Radius of the groove between web and main journals. A larger one takes metal from behind the corner beside the crankpin"
   sketch pin_relief on xy(throw) {
     in_r = circle(r: fillet_r, center: [-web_in, pin_d / 2 + fillet_r])
     in_l = circle(r: fillet_r, center: [web_in, pin_d / 2 + fillet_r])
   }
   pin_groove = cut(pin_relief, axis: x)
   sketch main_relief on xy {
-    out_r = circle(r: fillet_r, center: [-web_out, main_d / 2 + fillet_r])
-    out_l = circle(r: fillet_r, center: [web_out, main_d / 2 + fillet_r])
+    out_r = circle(r: main_fillet_r, center: [-web_out, main_d / 2 + main_fillet_r])
+    out_l = circle(r: main_fillet_r, center: [web_out, main_d / 2 + main_fillet_r])
   }
   main_groove = cut(main_relief, axis: x)
 
-  // why: each rod bearing gets pressure oil from its own main journal. The drilling starts on the journal surface, on the side away from the pin, under the groove of the main bearing shell, and runs steeply through the web into the crankpin under the middle of that rod; a cross hole in the pin, square to the throw, lets the oil out on the leading side. Drilled from the journal, so nothing needs plugging. It is aimed feed_rise above the pin's centre, so that it crosses from web to pin well inside the pin: aimed at the centre it broke out at the corner between web and pin. The first drilling of all ran along the outside of the journal and ended blind
-  // rough: the holes' edges are to be radiused and polished; the stress at the edges themselves is not worked out on a fine mesh
+  // why: each rod bearing gets pressure oil from its own main journal. The drilling starts on the journal surface, on the side away from the pin, under the groove of the main bearing shell, and runs steeply through the web into the crankpin under the middle of that rod; a second hole, drilled from the pin's surface, meets it there and lets the oil out on the leading side. Drilled from the journal, so nothing needs plugging. It is aimed feed_rise above the pin's centre, so that it crosses from web to pin well inside the pin: aimed at the centre it broke out at the corner between web and pin. The first drilling of all ran along the outside of the journal and ended blind
   // why: 3 mm and not 5. The drilling passes close under the groove round the crankpin, where the crank is weakest, and a 5 mm one brought the fatigue factor there from 1.66 down to 1.42 against 1.5; this one gives 1.53 (calculated)
   let feed_run = sqrt((feed_x - 10.2) * (feed_x - 10.2) + (throw + feed_rise + main_d / 2) * (throw + feed_rise + main_d / 2))
   let feed_u = (feed_x - 10.2) / feed_run
@@ -83,9 +85,28 @@ part "Crankshaft" {
   // why: the main bearing shells are grooved in their upper half only, so one hole in the journal would lose its supply for half of each turn. This drilling goes straight across the journal from the mouth of the first, so that one of its two ends is always in the groove
   cross_r = cut(along: [[-feed_x, 0, -main_d / 2 - 1], [-feed_x, 0, main_d / 2 + 1]], d: 4)
   cross_l = cut(along: [[feed_x, 0, -main_d / 2 - 1], [feed_x, 0, main_d / 2 + 1]], d: 4)
-  // why: the hole opens only on the leading side of the crankpin. The oil film is thinnest just beside the place where the trailing hole came out (calculated, tools/rodfilm)
-  pin_oil_r = cut(along: [[-10.2, -pin_d / 2 - 1, throw + feed_rise], [-10.2, 1.5, throw + feed_rise]], d: 4)
-  pin_oil_l = cut(along: [[10.2, -pin_d / 2 - 1, throw + feed_rise], [10.2, 1.5, throw + feed_rise]], d: 4)
+  // why: the hole opens only on the leading side of the crankpin, 40 degrees ahead of the throw. With oil going into the film there, one hole passes more than two did at 61 degrees at most speeds, and it stays clear of the thinnest film, which passes beside the trailing hole (calculated, tools/rodfilm, D-66)
+  param pin_lead: angle = 40 in 20..61 "Oil hole in the crankpin, ahead of the throw"
+  let mouth_y = -pin_d / 2 * sin(pin_lead)
+  let mouth_z = pin_d / 2 * cos(pin_lead)
+  let slant = sqrt(mouth_y * mouth_y + (mouth_z - feed_rise) * (mouth_z - feed_rise))
+  let slant_y = mouth_y / slant
+  let slant_z = (mouth_z - feed_rise) / slant
+  pin_oil_r = cut(along: [[-10.2, mouth_y + 2 * slant_y, throw + mouth_z + 2 * slant_z], [-10.2, -1.5 * slant_y, throw + feed_rise - 1.5 * slant_z]], d: 4)
+  pin_oil_l = cut(along: [[10.2, mouth_y + 2 * slant_y, throw + mouth_z + 2 * slant_z], [10.2, -1.5 * slant_y, throw + feed_rise - 1.5 * slant_z]], d: 4)
+  // why: the mouths are rounded, so that no sharp edge meets the bearing or starts a crack. The lowest fatigue factor at an oil hole is in the table of D-66
+  // rough: the edges inside the crank, where the drillings meet, and the mouths on the side of each main journal away from the crankpin are drawn sharp. They are to be smoothed by abrasive flow or by hand
+  pin_mouth_r = fillet(edges(near: [-8.2, mouth_y, throw + mouth_z]), 1)
+  pin_mouth_l = fillet(edges(near: [8.2, mouth_y, throw + mouth_z]), 1)
+  top_mouth_r = fillet(edges(near: [-feed_x, 2, main_d / 2]), 1)
+  top_mouth_l = fillet(edges(near: [feed_x, 2, main_d / 2]), 1)
+  // why: the groove round the crankpin leaves a rim only 0.5 mm wide at the web's outer end, so its corner is taken off
+  rim_r = chamfer(edges(near: [-web_in, 0, throw + 23]), 0.4)
+  rim_l = chamfer(edges(near: [web_in, 0, throw + 23]), 0.4)
+
+  // why: the outer edge of each counterweight passes a 2 mm radius in the right case half's bearing wall. Square, it came within 0.41 mm of it (measured)
+  weight_edge_r = chamfer(edges(near: [-web_out, 0, -cw_r]), 0.5)
+  weight_edge_l = chamfer(edges(near: [web_out, 0, -cw_r]), 0.5)
 
   // why: one parallel key sets the position of the pinion and the timing gear, and a Woodruff key that of the flywheel. The original has a 4 x 6.5 key at its pinion and a 3 x 4.8 key at its flywheel (documented). A 4 x 6.5 Woodruff key is about 16 mm long and does not fit within the 12 mm pinion, so a 4 x 4 key runs through both gears; the flywheel's is drawn 3 x 5, the standard size. The clamped faces and the taper are meant to carry the torque
   // rough: the stress at the ends of the slots is not calculated

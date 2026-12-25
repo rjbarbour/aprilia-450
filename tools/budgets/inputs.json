@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798172564-26d1", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
+    "model_version": {"value": "1798173832-a911", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -78,7 +78,8 @@
     "density": {"value": 820, "unit": "kg/m3", "status": "recalled: engine oil near 100 C"},
     "eccentricity": {"value": 0.85, "unit": "ratio: how far the shaft sits from the middle of its clearance", "status": "assumed: loaded bearings run at 0.7 to 0.95"},
     "stroke": {"from": "model/source/crank.part.txt", "param": "stroke"},
-    "feed_rise": {"from": "model/source/crank.part.txt", "param": "feed_rise", "note": "mm from the crankpin's centre out to its cross drilling"},
+    "pin_lead": {"from": "model/source/crank.part.txt", "match": "param pin_lead: angle = ([\\d.]+)", "note": "degrees from the outward end of the throw to the oil hole in the crankpin"},
+    "pin_hole": {"from": "model/source/crank.part.txt", "match": "pin_oil_r = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, drilling that opens at the crankpin"},
     "main_journal": {"from": "model/source/crank.part.txt", "param": "main_d"},
     "main_width": {"from": "model/source/main_shell.part.txt", "param": "width"},
     "groove_offset": {"from": "model/source/crank_train.asm.txt", "match": "use main_shell_right = .*groove_at: (-?[\\d.]+)", "note": "mm from the middle of the shell's width; the left shell is its mirror image"},

@@ -1,0 +1,79 @@
+On the rods, bolts, pins and case groove of issue #259, drawn on version 1798156838-e9d7. Calculated.
+Printed by tools/strength/crank/rod.py --strongest 1.2. Rod and cap are one piece; the bolts' preload, the pins and the bush's press fit are left out. Strengths assumed; target 1.5 (assumed).
+The average cycle's lowest factor is 2.24, from the same mesh sizes before the corner of the bolt-head pocket went from 1.5 to 1.0 mm. That change left the strongest cycles' lowest factor at 2.03. The pocket was then widened by 0.5 mm and its corner put back to 1.5 mm; this solve was not repeated for that.
+
+
+    1s nodes 55878 tets 31198 volume 29880.7
+    4s rod with cap: 264.7 g, centre 33.57 mm from the big end, inertia about the big end 855842 g mm2
+    7s factorised 162775
+   18s solved 29
+42Nm, 5000 rpm, pressure x1.2: small end push 35.0 kN, pull 2.4 kN; crankpin 33.2 kN; left over 2.7 N; lowest factor 2.33, peak von Mises 268 MPa
+    [8.6, 18.1, 18.0] factor 2.33, up to 209, down to -17, von Mises 182 MPa
+    [8.6, -18.1, 18.0] factor 2.47, up to 199, down to -14, von Mises 166 MPa
+    [1.2, -18.1, 18.0] factor 2.53, up to 199, down to -3, von Mises 150 MPa
+    [1.2, 18.1, 18.0] factor 2.57, up to 196, down to -3, von Mises 145 MPa
+    [0.0, -4.4, 18.5] factor 2.64, up to 182, down to -56, von Mises 212 MPa
+    [0.0, 1.2, 94.6] factor 2.66, up to 181, down to -115, von Mises 259 MPa
+upper, 5000 rpm, pressure x1.2: small end push 37.9 kN, pull 2.3 kN; crankpin 36.1 kN; left over 3.0 N; lowest factor 2.16, peak von Mises 290 MPa
+    [8.6, 18.1, 18.0] factor 2.16, up to 227, down to -17, von Mises 197 MPa
+    [8.6, -18.1, 18.0] factor 2.28, up to 216, down to -14, von Mises 180 MPa
+    [1.2, -18.1, 18.0] factor 2.34, up to 216, down to -3, von Mises 162 MPa
+    [1.2, 18.1, 18.0] factor 2.36, up to 213, down to -3, von Mises 158 MPa
+    [0.0, -4.4, 18.5] factor 2.45, up to 197, down to -61, von Mises 229 MPa
+    [0.0, 1.2, 94.6] factor 2.47, up to 196, down to -124, von Mises 280 MPa
+42Nm, 6000 rpm, pressure x1.2: small end push 34.5 kN, pull 3.5 kN; crankpin 31.8 kN; left over 2.6 N; lowest factor 2.38, peak von Mises 263 MPa
+    [8.6, 18.1, 18.0] factor 2.38, up to 203, down to -25, von Mises 176 MPa
+    [8.6, -18.1, 18.0] factor 2.51, up to 193, down to -21, von Mises 161 MPa
+    [1.2, -18.1, 18.0] factor 2.63, up to 192, down to -5, von Mises 144 MPa
+    [0.0, -4.4, 18.5] factor 2.64, up to 177, down to -54, von Mises 206 MPa
+    [0.0, 1.2, 94.6] factor 2.65, up to 177, down to -113, von Mises 254 MPa
+    [0.0, 4.4, 18.5] factor 2.67, up to 175, down to -55, von Mises 204 MPa
+upper, 6000 rpm, pressure x1.2: small end push 38.8 kN, pull 3.4 kN; crankpin 36.1 kN; left over 2.9 N; lowest factor 2.11, peak von Mises 296 MPa
+    [8.6, 18.1, 18.0] factor 2.11, up to 229, down to -25, von Mises 199 MPa
+    [8.6, -18.1, 18.0] factor 2.23, up to 218, down to -21, von Mises 182 MPa
+    [1.2, -18.1, 18.0] factor 2.32, up to 217, down to -5, von Mises 163 MPa
+    [1.2, 18.1, 18.0] factor 2.36, up to 213, down to -4, von Mises 158 MPa
+    [0.0, -4.4, 18.5] factor 2.36, up to 200, down to -61, von Mises 232 MPa
+    [0.0, 1.2, 94.6] factor 2.37, up to 200, down to -127, von Mises 286 MPa
+42Nm, 7000 rpm, pressure x1.2: small end push 33.9 kN, pull 4.7 kN; crankpin 30.3 kN; left over 2.4 N; lowest factor 2.42, peak von Mises 258 MPa
+    [8.6, 18.1, 18.0] factor 2.42, up to 195, down to -34, von Mises 169 MPa
+    [3.5, 14.9, 22.6] factor 2.52, up to 91, down to -187, von Mises 170 MPa
+    [8.2, -14.9, 22.7] factor 2.55, up to 88, down to -187, von Mises 173 MPa
+    [0.0, -14.9, 22.5] factor 2.60, up to 89, down to -180, von Mises 166 MPa
+    [9.3, -10.7, 88.4] factor 2.61, up to 61, down to -207, von Mises 196 MPa
+    [9.3, 10.7, 88.4] factor 2.63, up to 61, down to -205, von Mises 193 MPa
+upper, 7000 rpm, pressure x1.2: small end push 38.2 kN, pull 4.7 kN; crankpin 34.6 kN; left over 2.7 N; lowest factor 2.15, peak von Mises 292 MPa
+    [8.6, 18.1, 18.0] factor 2.15, up to 222, down to -34, von Mises 192 MPa
+    [8.6, -18.1, 18.0] factor 2.27, up to 212, down to -28, von Mises 177 MPa
+    [3.5, 14.9, 22.6] factor 2.32, up to 91, down to -211, von Mises 192 MPa
+    [0.0, -4.4, 18.5] factor 2.36, up to 195, down to -59, von Mises 226 MPa
+    [5.4, -14.9, 22.5] factor 2.36, up to 91, down to -206, von Mises 190 MPa
+    [0.0, 1.2, 94.6] factor 2.36, up to 196, down to -125, von Mises 282 MPa
+42Nm, 8000 rpm, pressure x1.2: small end push 33.2 kN, pull 6.2 kN; crankpin 28.6 kN; left over 2.1 N; lowest factor 2.30, peak von Mises 253 MPa
+    [4.4, 14.9, 22.5] factor 2.30, up to 123, down to -181, von Mises 162 MPa
+    [5.4, -14.9, 22.5] factor 2.35, up to 120, down to -179, von Mises 165 MPa
+    [8.6, 18.1, 18.0] factor 2.48, up to 186, down to -45, von Mises 162 MPa
+    [9.3, -10.7, 88.4] factor 2.48, up to 80, down to -202, von Mises 191 MPa
+    [9.3, 10.7, 88.4] factor 2.51, up to 81, down to -199, von Mises 187 MPa
+    [8.6, -18.1, 18.0] factor 2.62, up to 179, down to -37, von Mises 149 MPa
+upper, 8000 rpm, pressure x1.2: small end push 36.8 kN, pull 6.2 kN; crankpin 32.1 kN; left over 2.5 N; lowest factor 2.17, peak von Mises 280 MPa
+    [4.4, 14.9, 22.5] factor 2.17, up to 123, down to -200, von Mises 179 MPa
+    [8.2, -14.9, 22.7] factor 2.20, up to 115, down to -203, von Mises 187 MPa
+    [8.6, 18.1, 18.0] factor 2.24, up to 208, down to -45, von Mises 181 MPa
+    [0.0, -14.9, 22.5] factor 2.24, up to 116, down to -196, von Mises 180 MPa
+    [9.3, -10.7, 88.4] factor 2.30, up to 80, down to -224, von Mises 212 MPa
+    [9.3, 10.7, 88.4] factor 2.32, up to 80, down to -221, von Mises 208 MPa
+42Nm, 9000 rpm, pressure x1.2: small end push 31.6 kN, pull 7.9 kN; crankpin 25.7 kN; left over 2.5 N; lowest factor 2.13, peak von Mises 239 MPa
+    [4.4, 14.9, 22.5] factor 2.13, up to 157, down to -173, von Mises 154 MPa
+    [5.4, -14.9, 22.5] factor 2.18, up to 152, down to -170, von Mises 157 MPa
+    [9.3, -10.7, 88.4] factor 2.40, up to 102, down to -190, von Mises 179 MPa
+    [9.3, 10.7, 88.4] factor 2.43, up to 102, down to -186, von Mises 174 MPa
+    [0.0, 18.9, 1.5] factor 2.46, up to 168, down to -85, von Mises 153 MPa
+    [0.0, -18.9, 1.5] factor 2.52, up to 165, down to -81, von Mises 151 MPa
+upper, 9000 rpm, pressure x1.2: small end push 34.6 kN, pull 7.9 kN; crankpin 28.8 kN; left over 2.5 N; lowest factor 2.03, peak von Mises 263 MPa
+    [4.4, 14.9, 22.5] factor 2.03, up to 156, down to -189, von Mises 169 MPa
+    [5.4, -14.9, 22.5] factor 2.07, up to 152, down to -186, von Mises 172 MPa
+    [9.3, -10.7, 88.4] factor 2.25, up to 102, down to -209, von Mises 197 MPa
+    [9.3, 10.7, 88.4] factor 2.28, up to 102, down to -205, von Mises 192 MPa
+    [8.6, 18.1, 18.0] factor 2.38, up to 190, down to -57, von Mises 164 MPa
+    [0.0, 18.9, 1.5] factor 2.43, up to 167, down to -92, von Mises 152 MPa
