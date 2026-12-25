@@ -631,6 +631,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 - **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 121 MPa, 3.5 times below its fatigue strength (recalled). The nylon blade would have reached 46 MPa, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
 - **Tensioner.** Its tip needs a radius of 10 mm, so that it does not press too hard on the steel. No tensioner is chosen yet.
+- **Known fault, still to be corrected.** At 1% wear the chain bends by about 25 degrees over the blade's end. At 9,000 rpm that raises the force at the tensioner to about 395 N, and the contact stress there to about 2,170 MPa, above the limit of 2,055 MPa (calculated by hand). The blade's end needs a wider curve, which stays open on issue #279.
 - **Guide.** It stays in nylon. A foot at its free end stops 0.5 mm from the tunnel's wall, and is meant to limit how far the chain can bend it.
 - **Stator screws.** Their holes in the alternator cover are 8 mm deep instead of 9.5, and the screw heads are sunk 1.5 mm less.
 - **Weight.** The engine is 0.06 kg heavier.
