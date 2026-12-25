@@ -188,6 +188,9 @@ water-pump-shaft-clip,custom,"Water pump circlip, 10 mm shaft",Lubrication and c
 water-pump-oil-seal,custom,"Water pump oil seal, 10 x 17 x 3",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_seal.part,inner=10,,,
 water-pump-seal,custom,Water pump coolant seal,Lubrication and cooling,,off-the-shelf,,,,,,,,water_pump_seal.part,,,,A stand-in. The size must come from a chosen seal
 water-pump-screw,custom,"Water pump screw, M5 x 45",Lubrication and cooling,,off-the-shelf,,,,,,,,water_pump_screw.part,,,,
+coolant-hose-front,custom,"Coolant hose, pump to front barrel",Lubrication and cooling,,off-the-shelf,,,,,,,,coolant_hose_front.part,,,,"Moulded, 16 mm bore, 2.5 mm wall. Made to the drawn route. No supplier has been looked for"
+coolant-hose-rear,custom,"Coolant hose, pump to rear barrel",Lubrication and cooling,,off-the-shelf,,,,,,,,coolant_hose_rear.part,,,,"As the front hose"
+coolant-hose-clip,custom,"Clip for the coolant hoses",Lubrication and cooling,,off-the-shelf,,,,,,,,hose_clip.part,,,,"Spring band for a 21 mm hose, 9 mm wide (assumed)"
 primary-pinion,custom,Primary pinion,"Clutch, gearbox and final drive",,global-bin,,,,,,,,primary_pinion.part,,,,"With the clutch, else custom"
 clutch-basket,custom,Clutch basket with primary gear,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_basket.part,,,,"Complete clutch from one engine. Leads, not chosen: docs/reference/donor-parts.md, section 5"
 clutch-bush,custom,Clutch basket bearing and thrust washer,"Clutch, gearbox and final drive",,global-bin,,,,,,,,clutch_bush.part,,,,As the basket. Drawn as one plain sleeve that stands for a needle bearing

@@ -7,6 +7,7 @@ CHAIN = json.load(open(paths.GENERATORS / 'chainpath.json'))   # written by chai
 FITS = json.load(open(paths.GENERATORS / 'fits.json'))   # written by cases.py
 OIL = json.load(open(paths.GENERATORS / 'oil.json'))   # written by cases.py
 COOLER = json.load(open(paths.GENERATORS / 'cooler.json'))   # written by cooler.py
+COOLANT = json.load(open(paths.GENERATORS / 'coolant.json'))   # written by coolant.py: where the coolant hoses' clips stand
 P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
 
 def read_frames(fname):
@@ -345,8 +346,8 @@ o.use('cooler_hose_in', 'cooler_hose_in'); o.fix('cooler_hose_in_on', 'world', '
 o.use('cooler_hose_out', 'cooler_hose_out'); o.fix('cooler_hose_out_on', 'world', 'cooler_hose_out.world')
 
 # ---------------------------------------------------------------- cooling
-PUMP_SCREWS = ((0.00, 25), (-23.78, 7.73), (-14.69, -20.23), (7.73, -23.78), (23.78, -7.73))          # behind and above the pump's axis; uneven, to clear a cover screw and the two outlets
-w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis',))
+PUMP_SCREWS = ((0.00, 25), (-23.78, 7.73), (-14.69, -20.23), (7.73, -23.78), (23.78, -7.73))          # behind and above the pump's axis; uneven, to clear a cover screw and the outlet neck
+w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis', 'world'))
 w.use('water_pump', 'water_pump'); w.fix('water_pump_on', 'pump_axis', 'water_pump.axis')
 w.use('water_pump_shaft', 'water_pump_shaft')
 w.a('  joint pump_turn = revolute(pump_axis, water_pump_shaft.axis, same_way: true, free: true, at: 0 deg)')
@@ -362,6 +363,9 @@ w.a('  // why: one seal for the oil and one for the coolant, with an open drain 
 w.use('water_pump_oil_seal', 'oil_seal', inner=10, outer=17, width=3); w.fix('water_pump_oil_seal_in', 'water_pump.axis', 'water_pump_oil_seal.base', off='0, 0, 113')
 w.use('water_pump_seal', 'water_pump_seal'); w.fix('water_pump_seal_in', 'water_pump.axis', 'water_pump_seal.axis')
 for i, at in enumerate(PUMP_SCREWS, 1): w.use('water_pump_screw_%d' % i, 'water_pump_screw'); w.fix('water_pump_screw_%d_in' % i, 'water_pump.axis', 'water_pump_screw_%d.seat' % i, off='%g, %g, 139' % at)
+w.a('  // why: one hose from the pump to each barrel. The three hoses to the radiators are not drawn here, because the radiators are not chosen')
+for k in ('front', 'rear'): w.use('coolant_hose_' + k, 'coolant_hose_' + k); w.fix('coolant_hose_%s_on' % k, 'world', 'coolant_hose_%s.world' % k)
+for k, seat in COOLANT.items(): w.a('  frame clip_%s = %s' % (k, seat)); w.use('hose_clip_' + k, 'hose_clip'); w.fix('hose_clip_%s_on' % k, 'clip_' + k, 'hose_clip_%s.seat' % k)
 
 # ---------------------------------------------------------------- starting and charging
 e = sub('starting', 'starting_charging', 'Starting and charging',
