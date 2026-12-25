@@ -73,6 +73,20 @@ def movements(raw):
     return {"names": names, "C": C, "balance": np.array(B)}
 
 
+def landings(d):
+    """Each assumed landing: a description, the force of every load of UNIT.npz for 1 N at the wheel, and the forces at the mounts."""
+    for ratio, lean, one, spring in itertools.product(RATIO, LEAN, ONE_SIDE, SPRING):
+        for heavy in ("L", "R") if one != .5 else ("L",):
+            forward, down = ratio*np.sin(np.radians(lean)), ratio*np.cos(np.radians(lean)) - 1       # for 1 N at the wheel
+            push = {}
+            for s in "LR":
+                share = one if s == heavy else 1-one
+                push[f"pivot{s}y-"], push[f"pivot{s}z-"] = share*forward, share*down
+            held = reactions(d, push, spring)
+            what = f"shock {ratio:g} times, lean {lean}, heavier side {one:.0%} {heavy if one != .5 else ''}, frame {spring/1e3:.0f} kN/mm"
+            yield what, np.array([{**push, **held}.get(n, 0.) for n in d["names"]]), held
+
+
 def main(path):
     file = np.load(path)
     raw = {k: file[k] for k in file.files}
@@ -86,32 +100,23 @@ def main(path):
     unit = np.stack([walls.six(raw[n + "_S"]) for n in names], 1)/UNIT
     region = np.argmin([np.hypot(points[:, 1]-y, points[:, 2]-z) for y, z in MOUNT.values()], axis=0)
     lowest, wrong = {}, 9.
-    for ratio, lean, one, spring in itertools.product(RATIO, LEAN, ONE_SIDE, SPRING):
-        for heavy in ("L", "R") if one != .5 else ("L",):
-            forward, down = ratio*np.sin(np.radians(lean)), ratio*np.cos(np.radians(lean)) - 1       # for 1 N at the wheel
-            push = {}
-            for s in "LR":
-                share = one if s == heavy else 1-one
-                push[f"pivot{s}y-"], push[f"pivot{s}z-"] = share*forward, share*down
-            held = reactions(d, push, spring)
-            force = np.array([{**push, **held}.get(n, 0.) for n in names])
-            stress = np.einsum("nkd,k->nd", unit, force)
-            x, y, z, xy, yz, xz = stress.T
-            mises = np.sqrt(((x-y)**2 + (y-z)**2 + (z-x)**2)/2 + 3*(xy**2 + yz**2 + xz**2))
-            some = np.argsort(-mises)[:4000]
-            f = np.full(len(points), 1e9)
-            f[some] = walls.factor(unit[some], np.zeros((len(some), 6)), np.c_[force*0, force])
-            for k, name in enumerate(MOUNT):
-                for side, sign in (("left", 1), ("right", -1)):
-                    mine = np.where((region == k) & (points[:, 0]*sign > 0))[0]
-                    a, b = mine[np.argmin(f[mine])], mine[np.argmax(mises[mine])]
-                    here = (f[a]/TARGET/1e3, YIELD/mises[b]/1e3)
-                    what = f"shock {ratio:g} times, lean {lean}, heavier side {one:.0%} {heavy if one != .5 else ''}, frame {spring/1e3:.0f} kN/mm"
-                    rear, top = (max(np.hypot(*(v for n, v in held.items() if n.startswith(k + h))) for h in "LR") for k in ("rear", "top"))
-                    wrong = min(wrong, min(v for n, v in held.items() if n.endswith("+")))
-                    for n, (value, j) in enumerate(((here[0], a), (here[1], b))):
-                        if (name, side, n) not in lowest or value < lowest[name, side, n][0]:
-                            lowest[name, side, n] = (value, points[j].round(0).astype(int).tolist(), what, rear, top)
+    for what, force, held in landings(d):
+        stress = np.einsum("nkd,k->nd", unit, force)
+        x, y, z, xy, yz, xz = stress.T
+        mises = np.sqrt(((x-y)**2 + (y-z)**2 + (z-x)**2)/2 + 3*(xy**2 + yz**2 + xz**2))
+        some = np.argsort(-mises)[:4000]
+        f = np.full(len(points), 1e9)
+        f[some] = walls.factor(unit[some], np.zeros((len(some), 6)), np.c_[force*0, force])
+        rear, top = (max(np.hypot(*(v for n, v in held.items() if n.startswith(k + h))) for h in "LR") for k in ("rear", "top"))
+        wrong = min(wrong, min(v for n, v in held.items() if n.endswith("+")))
+        for k, name in enumerate(MOUNT):
+            for side, sign in (("left", 1), ("right", -1)):
+                mine = np.where((region == k) & (points[:, 0]*sign > 0))[0]
+                a, b = mine[np.argmin(f[mine])], mine[np.argmax(mises[mine])]
+                here = (f[a]/TARGET/1e3, YIELD/mises[b]/1e3)
+                for n, (value, j) in enumerate(((here[0], a), (here[1], b))):
+                    if (name, side, n) not in lowest or value < lowest[name, side, n][0]:
+                        lowest[name, side, n] = (value, points[j].round(0).astype(int).tolist(), what, rear, top)
     print("Rear wheel force at which each place reaches its limit, kN, worst of the assumed cases. Calculated.")
     for (name, side, n), (value, at, what, rear, top) in sorted(lowest.items(), key=lambda t: (t[0][2], t[0][0], t[0][1])):
         print(f"  {'once, at yield' if n else 'repeated, factor 1.5'}: {name} {side} {value:.1f} at {at}; {what}; the fuller half carries {rear:.2f} at the rear mount and {top:.2f} at the upper mount, times the wheel force")

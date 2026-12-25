@@ -1,0 +1,12 @@
+partdown 2
+part "Head stud nut" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#5a5f66"
+  bought
+  designation "Flange nut M10 x 1.25, class 10, flange {flange}"
+  // why: the nut was drawn as one piece with the stud. The stud's M12 end does not pass through the 10.5 mm holes in the head and barrel, so the studs go into the case first and the nuts go on last (#252)
+  param flange: length = 20 in 18..22 "Flange diameter"
+  sketch half on xz { profile = polygon([[4.6, 0], [flange / 2, 0], [flange / 2, 2], [7.5, 3.5], [7.5, 10], [4.6, 10]]) }
+  nut = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

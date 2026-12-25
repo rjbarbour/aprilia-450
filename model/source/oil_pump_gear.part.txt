@@ -5,7 +5,7 @@ part "Oil pump drive gear and shaft" {
   made by machine then heat_treat
   // Driven from the clutch gear: 56 to 20 teeth, so the pump turns at 1.1 times crank speed
   sketch shaft_plan on yz(-91) { s = circle(d: 10) }
-  shaft = extrude(shaft_plan, 31)
+  shaft = extrude(shaft_plan, 49.5)
   sketch drive on yz(-90) { g = gear(20, module: 2.5, turn: 14.253 deg) }
   drive_gear = extrude(drive, 12)
   // why: the pump takes little torque, so the web is thinned from both sides to 4 mm, and the teeth are 8 mm wide against the clutch gear's 12 mm

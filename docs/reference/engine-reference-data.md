@@ -275,10 +275,22 @@ Documented, in mm, as bore × outside diameter × width unless marked. "Standard
 | Camshafts, each | AP9150364, AP9150372 | 25 × 37 × 7; 25 × 42 × 9 | 6805, 6905 |
 | Timing lay shaft | AP9150387; AP9150366 or 85106R needle | 12 × 28 × 8; 14 × 22 × 13 | 6001, RNA4900 |
 | Gearbox input shaft | AP9150362, AP9150360 | 17 × 40 × 12; 25 × 52 × 15 (width cut off in print, 15 assumed) | 6203, 6205 |
-| Gearbox output shaft | AP9150361, AP9150363 | 17 × 47 × 14; 25 × 52 × 15 | 6303, 6205 |
+| Gearbox output shaft | AP9150361, AP9150363 | 17 × 47 × 14; 25 × 52 × 15 | 6303; a cylindrical roller bearing of the 205 series, **not 6205**, see below |
 | Selector drum | AP9150365, AP9150364 | 25 × 42 × 9; 25 × 37 × 7 | 6905, 6805 |
 | Clutch-side cover, later engines | 851015 | 10 × 19 × 5 | 6800 |
 | Big end | AP9150323, 454, 455 | 35 × 38 × 16.5 | none found |
+
+**The output shaft's bearing beside the sprocket is a cylindrical roller bearing.** The catalogues (2006–07, 2008 and 2009–11) call AP9150363, later 85103R, a "Ball bearing", and so does the service manual's key on p. 4-4. The manual's photographs show otherwise (documented, workshop manual pp. 3-77, 3-78 and 3-80):
+
+- The outer ring stays in the case with 13 rollers in a plastic cage. It has a lip on both sides.
+- The inner ring is absent, so it comes away with the shaft. That makes it an NU or NJ type (inferred). The photographs do not show which.
+- An internal circlip and a small plate with one screw hold the outer ring.
+
+A seller of replacement parts also lists AP9150363 as a cylindrical roller bearing of 25 × 52 × 15 (documented, [Parts and Parts](https://www.partsandparts.de/en/gearbox-bearing-for-aprilia-rxv-rxv-sxv-sxv_11485_12404/)).
+
+The other gearbox and selector drum bearings that the same photographs show (pp. 3-76 to 3-81) are ball bearings, as the catalogue says: both on the input shaft, the output shaft's far one, both on the selector drum, and the lay shaft's on the clutch side. The manual's text calls the camshaft's timing-side bearing a ball bearing. The other camshaft bearing is not shown clearly. Sizes cannot be read from the photographs.
+
+**Its position is not measured.** Its middle is more likely to stand about 69 mm from the centre plane than the 52.5 mm drawn in the case model. The spacer of D-31 gives 69.4 mm if it touches both the bearing and the sprocket's seat (calculated). The case face at 81.1 mm (section 6), less the 5 mm seal and half the bearing, gives 68.6 mm (calculated). On p. 3-80 the rollers stand directly behind the seal's seat, with a gap of a few millimetres (scaled from the photograph), where 52.5 mm would need about 16 mm (calculated).
 
 Needle cages: clutch housing 28 × 33 × 13 (two); clutch release 12 × 16 × 10 and 8 × 12 × 10; clutch thrust 12 × 26 × 2; output shaft 1st gear 20 × 24 × 10; pump idler gear 11 × 16 × 10; starter gear 26 × 30 × 17 (two).
 
