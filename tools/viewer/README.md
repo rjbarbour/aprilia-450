@@ -36,7 +36,7 @@ A part that Build it adds to a loose sub-assembly leaves the engine with that su
 It does not show that the engine can be taken apart in a workshop:
 
 1. Pairs that already overlap by more than 0.4 mm as drawn (threads, fits, and some places where the meshes are coarse) are left out of the test. `data.json` lists them under `plans.*.fits`.
-2. Walls and washers under about 0.8 mm thick can be passed through unnoticed, because no point can lie 0.4 mm inside them.
+2. Walls and washers under 0.8 mm thick can be passed through unnoticed, because no point can lie 0.4 mm inside them (0.8 mm is **calculated**: twice `DEPTH` in `disassembly.py`, which is itself assumed).
 3. Parts that Build it marks as flexible (chains, rings, clips, gaskets, shells and springs) are not tested.
 4. Only straight moves are tried. There is no rotating, tilting or compressing.
 5. A part with no clear straight line is still moved, and the page says what it meets. The same applies where a move still passes through a part already set down.

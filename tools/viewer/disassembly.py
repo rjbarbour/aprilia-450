@@ -418,7 +418,14 @@ def plan(meshes, moves, members, on, flexible, label=""):
             found_by.append((unit, list(found)))
 
     level(members, (), riders)
-    for carrier, passengers in riders.items():
+    # A carrier that itself rides is taken apart after what it rides on, or its
+    # passengers would be carried off a second time by that later move.
+    on_top = {p: carrier for carrier, passengers in riders.items() for p in passengers}
+
+    def height(part):
+        return 1 + height(on_top[part]) if part in on_top else 0
+
+    for carrier, passengers in sorted(riders.items(), key=lambda item: height(item[0])):
         taken.clear()
         # Parts built on to a passenger stay on it here; they come off in its own turn.
         deeper = with_riders(passengers, riders)

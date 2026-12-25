@@ -137,6 +137,15 @@ class Planner(unittest.TestCase):
         self.assertEqual(disassembly.riding(moves, {"cover", "shaft", "impeller", "pump"}, on),
                          {"pump": ["shaft", "impeller"]})
 
+    def test_a_sub_assembly_inside_another_comes_apart_after_it(self):
+        # The child is built up before the parent, so its own riders are listed first.
+        meshes = {"base": box((-20, -20, -20), (-10, 20, 20)), "grandchild": box((0, 0, 0), (2, 2, 2)),
+                  "child": box((10, 0, 0), (12, 2, 2)), "parent": box((20, 0, 0), (22, 2, 2))}
+        moves = [("a", ["base"], None), ("b", ["grandchild"], X), ("c", ["child"], X), ("d", ["parent"], X)]
+        out = plan(meshes, moves, on={"grandchild": "child", "child": "parent", "parent": "base"})
+        self.assertEqual([sorted(u["parts"]) for u in out["units"]],
+                         [["child", "grandchild", "parent"], ["base"], ["child", "grandchild"], ["grandchild"]])
+
 
 if __name__ == "__main__":
     unittest.main()
