@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798158310-d662. 472 bodies, **40.63 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798161279-c80a. 472 bodies, **40.63 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
@@ -242,7 +242,7 @@ The mixture is held 10% rich, as in the cylinder model, so real figures at a ste
 | Battery charging | 25 (10 to 50) | left out |
 | **All together** | **259 (178 to 360)** | **195 (134 to 267)** |
 | Without the fan | 199 (138 to 270) | 135 (94 to 177) |
-| Generator | 350 | 122 (88 to 175) |
+| Generator | 300 | 105 (75 to 150) |
 
 ## Chain pull on the output shaft
 
