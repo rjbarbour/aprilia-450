@@ -1,18 +1,17 @@
 Build of model version 1798169773-fb0b (model/README.md).
-498 bodies, 40.29 kg. No overlaps at the drawn pose, in the quick look at the meshes.
-The bodies whose mass differs from version 1798162274-6564, or that are new:
+498 bodies, 39.884 kg. No overlaps at the drawn pose, in the quick look at the meshes.
+The bodies whose mass differs from version 1798163275-38eb, or that are new:
 
-"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1636893 mm3, 4.387 kg
-"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1679426 mm3, 4.501 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1641348 mm3, 4.399 kg
+"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1689216 mm3, 4.527 kg
 "case_screw_14": about x -20..72, y 79.75..94.25, z 47.78..62.22 mm, 4075 mm3, 32 g
 "case_dowel_14": about x -6..6, y 81.51..92.5, z 49.5..60.5 mm, 537 mm3, 4.2 g
-"crank_train.timing_gear": about x -77..-67, y -33.58..33.75, z -33.73..33.73 mm, 18696 mm3, 146.8 g
-"timing.lay_gear": about x -77..-67, y -65.55..34.42, z 27.21..127.18 mm, 25256 mm3, 198.3 g
 "timing.front_blade": about x -85..-79, y -153.74..-71.71, z 92.79..154.5 mm, 3640 mm3, 28.6 g
 "timing.front_blade_face": about x -87.5..-76.5, y -153.74..-71.71, z 92.79..157.83 mm, 5189 mm3, 6 g
 "timing.rear_blade": about x 79..85, y -9.99..39.83, z 135.97..225.54 mm, 3640 mm3, 28.6 g
 "timing.rear_blade_face": about x 76.5..87.5, y -9.99..43.54, z 135.97..225.54 mm, 5189 mm3, 6 g
 "front.case_pin": about x 15.2..19.2, y -68.66..-58.43, z 99.88..109.38 mm, 126 mm3, 0.99 g
+"front.head": about x -92..65.8, y -232.2..-69.78, z 44.81..225.58 mm, 762318 mm3, 2.043 kg
 "front.stud_1": about x -60.2..-48.2, y -196.06..-88.11, z 20.02..113.26 mm, 8706 mm3, 68.3 g
 "front.stud_nut_1": about x -64.2..-44.21, y -196.14..-177.22, z 94.06..113.89 mm, 1475 mm3, 11.6 g
 "front.stud_2": about x -60.2..-48.2, y -146.95..-35.93, z 81.98..177.8 mm, 8883 mm3, 69.7 g
@@ -21,10 +20,8 @@ The bodies whose mass differs from version 1798162274-6564, or that are new:
 "front.stud_nut_3": about x 23.8..43.79, y -196.14..-177.22, z 94.06..113.89 mm, 1475 mm3, 11.6 g
 "front.stud_4": about x 27.8..39.8, y -146.95..-35.93, z 81.98..177.8 mm, 8883 mm3, 69.7 g
 "front.stud_nut_4": about x 23.8..43.79, y -147.03..-128.11, z 158.6..178.42 mm, 1475 mm3, 11.6 g
-"front.cam_sprocket": about x -87.6..-76, y -196.27..-141.59, z 170.1..224.72 mm, 8120 mm3, 63.7 g
-"front.plug_cap": about x -20.2..-0.22, y -211.68..-146.04, z 120.91..180.22 mm, 16606 mm3, 26.6 g
-"front.plug_lead": about x -13.7..-6.7, y -243.59..-189.93, z 146.04..184.79 mm, 2971 mm3, 5.1 g
 "rear.case_pin": about x -19.2..-15.2, y 13.98..22.09, z 115.71..126.44 mm, 126 mm3, 0.99 g
+"rear.head": about x -65.8..92, y -3.28..166.65, z 104.66..264.24 mm, 762318 mm3, 2.043 kg
 "rear.stud_1": about x 48.2..60.2, y 70.04..139.81, z 55.28..177.89 mm, 8706 mm3, 68.3 g
 "rear.stud_nut_1": about x 44.21..64.2, y 121..141.13, z 160.38..177.25 mm, 1475 mm3, 11.6 g
 "rear.stud_2": about x 48.2..60.2, y -2.07..69.53, z 92.17..218.35 mm, 8883 mm3, 69.7 g
@@ -33,9 +30,6 @@ The bodies whose mass differs from version 1798162274-6564, or that are new:
 "rear.stud_nut_3": about x -43.79..-23.8, y 121..141.13, z 160.38..177.25 mm, 1475 mm3, 11.6 g
 "rear.stud_4": about x -39.8..-27.8, y -2.07..69.53, z 92.17..218.35 mm, 8883 mm3, 69.7 g
 "rear.stud_nut_4": about x -43.79..-23.8, y 50.71..70.84, z 200.84..217.71 mm, 1475 mm3, 11.6 g
-"rear.cam_sprocket": about x 76..87.6, y 51.84..106.52, z 220.12..274.76 mm, 8120 mm3, 63.7 g
-"rear.plug_cap": about x 0.22..20.2, y 82.27..130.7, z 172.7..243.91 mm, 16606 mm3, 26.6 g
-"rear.plug_lead": about x 6.7..13.7, y 109.83..167.6, z 225.66..256.63 mm, 2971 mm3, 5.1 g
 "gearbox.mainshaft": about x -127.5..52, y 66.58..126.53, z -15.81..44.29 mm, 136666 mm3, 1.073 kg
 "gearbox.clutch_spacer": about x -77.85..-55, y 76.47..116.45, z -5.76..34.24 mm, 7108 mm3, 55.8 g
 "gearbox.spacer_o_ring": about x -76.65..-74.75, y 82.61..110.3, z 0.39..28.09 mm, 212 mm3, 0.39 g
@@ -44,15 +38,9 @@ The bodies whose mass differs from version 1798162274-6564, or that are new:
 "gearbox.shift_drum": about x -34..75.7, y 116..197.8, z -58.95..-19.05 mm, 101674 mm3, 798.1 g
 "lube.oil_pump": about x -76.8..-40, y 20.78..66.75, z -92.59..-39.26 mm, 50148 mm3, 200.6 g
 "lube.oil_pump_gear": about x -91..-41.5, y 14.47..69.43, z -91.08..-36.12 mm, 15943 mm3, 125.2 g
-"lube.feed_union": about x -57.48..-32.5, y -86..-22, z -98.49..-73.51 mm, 9689 mm3, 26.2 g
-"lube.return_union": about x -34.5..-13.5, y -96..-22, z -96.5..-75.5 mm, 8478 mm3, 22.9 g
 "lube.relief_valve": about x -92..-57.5, y -27.05..-5.11, z -65.73..-44.73 mm, 6191 mm3, 48.6 g
-"lube.breather_union": about x -56.5..-35.5, y 193.49..232.75, z 59.66..111.64 mm, 5949 mm3, 16.1 g
 "lube.tank_vent_union": about x -32.5..-11.5, y -76.58..-27.46, z 125.81..169.75 mm, 5949 mm3, 16.1 g
-"lube.crank_breather_union": about x 23.5..44.5, y -76.58..-27.46, z 125.81..169.75 mm, 5949 mm3, 16.1 g
 "lube.separator": about x 13..20, y -49.66..2.74, z 88.49..137.77 mm, 1501 mm3, 11.9 g
 "lube.separator_seal": about x 14..15.5, y -46.21..0.66, z 88.03..138.23 mm, 1296 mm3, 2.5 g
 "lube.separator_screw_a": about x 10.2..21, y -48.57..-41.57, z 108.32..115.32 mm, 208 mm3, 1.6 g
 "lube.separator_screw_b": about x 10.2..21, y -5.4..1.6, z 117.1..124.1 mm, 208 mm3, 1.6 g
-"lube.cooler_feed_union": about x -62.5..-45.5, y -127.27..-63.64, z -78.57..-52.12 mm, 5581 mm3, 15.1 g
-"lube.cooler_return_union": about x -30.13..25.05, y -95.18..-72.5, z -72.11..-49.6 mm, 6188 mm3, 16.7 g
