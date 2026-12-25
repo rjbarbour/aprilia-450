@@ -11,6 +11,7 @@ P3 = lambda x, yz: np.array([x, yz[0], yz[1]])
 up = np.array([-42, 45]) / 61.5549
 dfoot = np.array([-30, -100]) + 44 * up                      # where the inlet port leaves the tower floor
 CO = O['cooler']; inlet = [np.array(p) for p in CO['inlet']]; mouth = CO['valve'][0] - CO['valve'][1]      # x of the gallery's mouth, which the valve closes
+RR = [np.array(p) for p in O['relief_return']]
 import re
 _c = open(root + '/crank.part.txt').read(); rise = float(re.search(r'param feed_rise: length = ([\d.]+)', _c).group(1))
 def _par(name): return float(re.search(r'param %s: length = ([\d.]+)' % name, _c).group(1))
@@ -28,10 +29,11 @@ segs = [
  ('clean gallery, across the joint', P3(TX, G), P3(-fx, G)),
  ('right main feed, clean gallery to the bearing bore', P3(-fx, G), P3(-fx, 22 * rad)),
  ('right journal to the front rod bearing', np.array([-fx, 0, -mainr + 0.5]), np.array([-10.2, 0, throw + rise])),
- ('front rod bearing cross hole', np.array([-10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([-10.2, (pinr ** 2 - rise ** 2) ** 0.5 - 0.2, throw + rise])),
+ ('hole to the front rod bearing', np.array([-10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([-10.2, 1, throw + rise])),
  ('left journal to the rear rod bearing', np.array([fx, 0, -mainr + 0.5]), np.array([10.2, 0, throw + rise])),
- ('rear rod bearing cross hole', np.array([10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([10.2, (pinr ** 2 - rise ** 2) ** 0.5 - 0.2, throw + rise])),
- ('relief valve seat to the pressure drilling', np.array([-64, O['relief'][0], O['relief'][1]]), np.array([px, O['relief'][0], O['relief'][1]])),
+ ('hole to the rear rod bearing', np.array([10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([10.2, 1, throw + rise])),
+ ('pressure drilling to the relief valve\'s nose', P3(px, O['relief']), P3(-57.2, O['relief'])),
+ ('relief valve\'s cavity down into the tank feed slot', *RR[1:]),
  ('breather, outside to the gearbox', np.array(O['breather']) + 1 * np.array([0] + O['bn']), np.array(O['breather']) - 33 * np.array([0] + O['bn'])),
  ('breather passage, crank chamber to the valve port', P3(O['vent'][0][0], O['vent'][0][1:]), P3(O['vent'][1][0], O['vent'][1][1:])),
  ('breather valve port, as far as the petal', P3(O['vent'][1][0], O['reed'][1:]), P3(O['reed'][0] + 1.9, O['reed'][1:])),
@@ -51,7 +53,7 @@ for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
 f = paths.scratch('oilpath.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
-paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b')
+paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b,lube.relief_valve')
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):

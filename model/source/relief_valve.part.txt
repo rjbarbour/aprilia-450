@@ -3,12 +3,12 @@ part "Oil pressure relief valve" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#8a6a35"
   bought
-  designation "Screw-in oil pressure relief valve cartridge, M12 x 1, opening at 500 kPa, with sealing washer"
-  // why: limits the pressure between the pump and the filter by spilling into the clutch chest. Its own axes start on its seat, Z out of the case
-  // rough: a stand-in for a bought cartridge; the opening pressure is assumed, and the spill ports in its body are not drawn
-  sketch half on xz { profile = polygon([[0, -8], [5.95, -8], [5.95, 0], [7, 0], [7, 19], [0, 19]]) }
+  designation "Screw-in oil pressure relief valve cartridge, M16 x 1.5, opening at 500 kPa, side outlet, sealed nose and sealing washer"
+  // why: limits the pressure between the pump and the filter. Oil enters at the nose and leaves through ports in the side of the neck, into a closed cavity that leads back to the pump's inlet. Its own axes start on its washer's seat, Z out of the case
+  // rough: a stand-in for a bought cartridge; the opening pressure is assumed, no maker's part has been chosen, and the ports in the neck, the spring and the nose's O-ring are not drawn
+  sketch half on xz { profile = polygon([[0, -17.5], [5.45, -17.5], [5.45, -13.5], [5, -13.5], [5, -7.5], [7.95, -7.5], [7.95, 0], [10.5, 0], [10.5, 1.5], [7, 1.5], [7, 17], [0, 17]]) }
   body = revolve(half, axis: y)
-  sketch hex_plan on xy { hex = ngon(6, across: 17) }
+  sketch hex_plan on xy(1.5) { hex = ngon(6, across: 19) }
   hexagon = extrude(hex_plan, 6)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
