@@ -1,0 +1,25 @@
+Metal below each stud hole in the case halves, measured on the model by model/checks/studwall.py.
+case_left, front bore stud at x 33.8, across -40.5, line +0 mm aside: hole ends 82.4 mm up the bore axis; metal below it 7.5 mm
+case_left, front bore stud at x 33.8, across -40.5, line +3 mm aside: hole ends 82.4 mm up the bore axis; metal below it 7.5 mm
+case_left, front bore stud at x 33.8, across -40.5, line -3 mm aside: hole ends 82.5 mm up the bore axis; metal below it 7.6 mm
+case_left, front bore stud at x 33.8, across +40.5, line +0 mm aside: hole ends 82.4 mm up the bore axis; metal below it over 12 mm
+case_left, front bore stud at x 33.8, across +40.5, line +3 mm aside: hole ends 82.4 mm up the bore axis; metal below it over 12 mm
+case_left, front bore stud at x 33.8, across +40.5, line -3 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_left, rear bore stud at x 54.2, across -40.5, line +0 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_left, rear bore stud at x 54.2, across -40.5, line +3 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_left, rear bore stud at x 54.2, across -40.5, line -3 mm aside: hole ends 82.4 mm up the bore axis; metal below it over 12 mm
+case_left, rear bore stud at x 54.2, across +40.5, line +0 mm aside: hole ends 82.5 mm up the bore axis; metal below it 7.6 mm
+case_left, rear bore stud at x 54.2, across +40.5, line +3 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_left, rear bore stud at x 54.2, across +40.5, line -3 mm aside: hole ends 82.4 mm up the bore axis; metal below it 7.5 mm
+case_right, front bore stud at x -54.2, across -40.5, line +0 mm aside: hole ends 82.4 mm up the bore axis; metal below it 7.4 mm
+case_right, front bore stud at x -54.2, across -40.5, line +3 mm aside: hole ends 82.4 mm up the bore axis; metal below it 7.4 mm
+case_right, front bore stud at x -54.2, across -40.5, line -3 mm aside: hole ends 82.5 mm up the bore axis; metal below it 7.6 mm
+case_right, front bore stud at x -54.2, across +40.5, line +0 mm aside: hole ends 82.4 mm up the bore axis; metal below it over 12 mm
+case_right, front bore stud at x -54.2, across +40.5, line +3 mm aside: hole ends 82.4 mm up the bore axis; metal below it over 12 mm
+case_right, front bore stud at x -54.2, across +40.5, line -3 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_right, rear bore stud at x -33.8, across -40.5, line +0 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_right, rear bore stud at x -33.8, across -40.5, line +3 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_right, rear bore stud at x -33.8, across -40.5, line -3 mm aside: hole ends 82.4 mm up the bore axis; metal below it over 12 mm
+case_right, rear bore stud at x -33.8, across +40.5, line +0 mm aside: hole ends 82.5 mm up the bore axis; metal below it 7.6 mm
+case_right, rear bore stud at x -33.8, across +40.5, line +3 mm aside: hole ends 82.5 mm up the bore axis; metal below it over 12 mm
+case_right, rear bore stud at x -33.8, across +40.5, line -3 mm aside: hole ends 82.4 mm up the bore axis; metal below it 7.5 mm

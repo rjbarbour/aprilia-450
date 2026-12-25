@@ -4,15 +4,15 @@ part "Selector drum and shaft (stand-in)" {
   color "#70767e"
   bought
   designation "Original selector drum, forks, fork shafts, selector shaft and detent, carried over"
-  // rough: a stand-in for the original selector parts; only the shaft end is at its measured place
-  sketch drum_plan on yz(-34) { d = circle(d: 40, center: [128, -36]) }
+  // rough: a stand-in for the original selector parts; only the shaft end is at its measured place, and the drum is on the axis that cases.py gives it
+  sketch drum_plan on yz(-34) { d = circle(d: 40, center: [136, -39]) }
   drum = extrude(drum_plan, 68)
   sketch shaft_plan on yz(-34) { s = circle(d: 12.5, center: [190.3, -33.4]) }
   shaft = extrude(shaft_plan, 109.7)
   // why: the original's shaft runs in a 15 mm seal where it leaves the case (documented)
   sketch land_plan on yz(37) { land = circle(d: 15, center: [190.3, -33.4]) }
   seal_land = extrude(land_plan, 24)
-  sketch link_plan on yz(20) { l = slot(from: [128, -36], to: [190.3, -33.4], width: 10) }
+  sketch link_plan on yz(20) { l = slot(from: [136, -39], to: [190.3, -33.4], width: 10) }
   link = extrude(link_plan, 5)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

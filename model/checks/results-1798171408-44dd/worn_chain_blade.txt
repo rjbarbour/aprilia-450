@@ -1,0 +1,60 @@
+The blades as they stand when the cam chains have worn 1% longer, with the chains drawn in that position, on a copy of the model made from branch claude/279-blade-end before it was merged.
+472 bodies and no overlaps, in a quick look at the meshes. The gaps are from the 3D Builds command's --gap. Curved faces may be off by 0.2 mm.
+
+From timing.front_blade
+GAP to case_right (body 2): 2.72 mm at [-85, -76.4, 92.98] mm
+GAP to front.barrel (body 0): 3.5 mm at [-79, -80.46, 109.62] mm
+GAP to front.head (body 1): 3.5 mm at [-79, -127.98, 148.68] mm
+GAP to front.tensioner (body 3): 19.964 mm at [-84.74, -144.46, 164.09] mm
+GAP to timing.front_guide (body 4): 19.974 mm at [-79, -110.67, 143.76] mm
+
+From timing.front_blade_face
+GAP to timing.front_chain (body 4): -0.082 mm at [-81.09, -112.94, 149.64] mm
+GAP to front.plunger (body 5): 0.359 mm at [-85.05, -140.67, 161.86] mm
+GAP to front.barrel (body 0): 1 mm at [-76.5, -84.11, 118.73] mm
+GAP to front.head (body 1): 1 mm at [-76.5, -100.55, 129.89] mm
+GAP to case_right (body 2): 1.89 mm at [-87.5, -73.23, 94.91] mm
+GAP to timing.front_guide (body 3): 14.959 mm at [-87.5, -107.37, 147.52] mm
+
+From timing.front_guide
+GAP to timing.front_chain (body 3): -0.082 mm at [-81.71, -69.47, 138.54] mm
+GAP to front.head (body 1): 0.534 mm at [-86, -109.07, 190.5] mm
+GAP to front.barrel (body 0): 0.81 mm at [-76.5, -44.17, 134.71] mm
+GAP to case_right (body 2): 3.048 mm at [-87.5, -50.11, 124.71] mm
+
+From timing.front_face_pin
+GAP to front.head (body 1): 1.5 mm at [-77, -119.61, 146.72] mm
+GAP to front.barrel (body 0): 27.691 mm at [-77, -118.58, 145.84] mm
+
+From front.plunger
+GAP to timing.front_blade (body 0): -0.004 mm at [-81.92, -140.7, 161.89] mm
+GAP to front.head (body 1): 2 mm at [-86.5, -150.78, 146.58] mm
+
+From timing.rear_blade
+GAP to rear.barrel (body 0): 1.66 mm at [79, -9.49, 144.65] mm
+GAP to rear.head (body 1): 3.5 mm at [79, 25.3, 167.27] mm
+GAP to case_left (body 2): 4.803 mm at [79, -7.11, 136.93] mm
+GAP to timing.rear_guide (body 4): 19.974 mm at [79, 35.28, 181.55] mm
+GAP to rear.tensioner (body 3): 20.654 mm at [82.26, 37.83, 199.77] mm
+
+From timing.rear_blade_face
+GAP to timing.rear_chain (body 4): -0.082 mm at [82.91, 40.73, 184.72] mm
+GAP to rear.plunger (body 5): 0.342 mm at [78.95, 47.86, 212.58] mm
+GAP to rear.barrel (body 0): 0.878 mm at [76.5, -9.49, 144.65] mm
+GAP to rear.head (body 1): 1 mm at [76.5, 51.85, 209.75] mm
+GAP to case_left (body 2): 3.052 mm at [76.5, -7.11, 136.93] mm
+GAP to timing.rear_guide (body 3): 14.959 mm at [76.5, 39.51, 178.88] mm
+
+From timing.rear_guide
+GAP to timing.rear_chain (body 3): -0.082 mm at [82.29, 36.58, 140.04] mm
+GAP to rear.head (body 1): 0.539 mm at [79.33, 84.06, 193.99] mm
+GAP to rear.barrel (body 0): 1 mm at [76.5, 39.53, 123.69] mm
+GAP to case_left (body 2): 1.209 mm at [76.5, 34.91, 113.79] mm
+
+From timing.rear_face_pin
+GAP to rear.head (body 1): 1.5 mm at [77, 37.97, 190.48] mm
+GAP to rear.barrel (body 0): 28.355 mm at [77, 36.1, 189.7] mm
+
+From rear.plunger
+GAP to timing.rear_blade (body 0): -0.015 mm at [82.39, 47.58, 211.82] mm
+GAP to rear.head (body 1): 2 mm at [77.5, 30.19, 220.17] mm

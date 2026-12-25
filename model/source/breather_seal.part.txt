@@ -1,0 +1,17 @@
+partdown 2
+part "Breather separator seal" {
+  material "FKM rubber" (density: 0.0019 g/mm3)
+  color "#2b2b2e"
+  made by waterjet
+  designation "Seal, FKM 75 Shore A, 1.5 mm sheet, bonded to the separator plate"
+  let core_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [126, 88], [178, 88], [228, 56], [228, 18], [215, -30], [206, -42], [200.5, -52], [194.7, -66], [194.7, -81.5], [183, -97], [170, -100], [-30, -100], [-72, -55]], corner: [5, 6, 5, 10, 14, 14, 12, 8, 8, 8, 6, 6, 6, 8, 16, 14]))
+  // why: the rubber's edge touches the cast wall all round and closes the gap round the plate, so that the gas is meant to go through the holes. It is cut away round the two bosses, so the plate bears on metal there and the screws stay tight
+  // rough: drawn just clear of the wall. The real part is cut 0.5 mm larger all round and bends as it goes in; that fit is assumed
+  sketch seal_plan on xy {
+    hollow = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - circle(r: 12.5, center: [-15.5655, 77.1964]) - circle(r: 8.5, center: [-23, 112]), -3), 3) & circle(r: 40, center: [-23, 112])
+    window = offset(hollow, -2.2) & polygon([[-23, 112], [-82.26, 102.61], [-71.64, 76.87], [-50.55, 58.70], [-23.52, 52.00], [3.62, 58.23], [25.02, 76.03], [36.09, 101.58]]) - circle(r: 9.9, center: [-23, 112])
+    seal = offset(hollow, -0.03) - window - offset(circle(r: 5.5, center: [-45.07, 111.82]) + rect(6, 6, center: [-49.30, 111.46], turn: 139.9 deg) + circle(r: 5.5, center: [-1.9, 120.6]) + rect(6, 6, center: [2.14, 121.90], turn: 62.9 deg), 0.2)
+  }
+  seal = extrude(seal_plan, 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

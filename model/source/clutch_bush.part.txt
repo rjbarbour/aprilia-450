@@ -5,10 +5,10 @@ part "Clutch basket bearing and thrust washer" {
   // why: comes with the complete clutch, which the basket lists
   bought
   designation ""
-  // why: the basket turns on the input shaft when the clutch is pulled in, so it runs on a bearing; the washer keeps it off the hub. Neither was drawn before, and the basket touched only the primary pinion
+  // why: the basket turns on the input shaft when the clutch is pulled in, so it runs on a bearing; the washer keeps it off the hub. The sleeve is 0.15 mm longer than the basket, so the hub nut clamps the sleeve and leaves the basket free to turn. Neither was drawn before, and the basket touched only the primary pinion
   // rough: a plain sleeve stands in for the needle bearing
   sketch sleeve_plan on yz(-93) { s = circle(d: 32) - circle(d: 25) }
-  sleeve = extrude(sleeve_plan, 15)
+  sleeve = extrude(sleeve_plan, 15.15)
   sketch washer_plan on yz(-95) { w = circle(d: 43) - circle(d: 25) }
   washer = extrude(washer_plan, 2)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

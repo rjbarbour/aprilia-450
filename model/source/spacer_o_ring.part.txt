@@ -1,0 +1,11 @@
+partdown 2
+part "O-ring, input shaft spacer" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring 25.12 x 1.78 mm, FKM 75"
+  // why: seals the spacer to the input shaft. Drawn as squeezed into its 1.35 mm deep groove, from 1.78 mm
+  sketch plan on yz(-76.65) { ring = circle(d: 27.7) - circle(d: 25) }
+  ring = extrude(plan, 1.9)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

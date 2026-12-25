@@ -41,6 +41,11 @@ class Command(unittest.TestCase):
                 self.command(script)
                 self.assertRaises(SystemExit, paths.cad, "project")
 
+    def test_a_pose_is_given_its_unit(self):
+        self.command('echo "$@"')
+        said = paths.cad("project", "--pose", "crank_train.spin=-30", "--pose", "gearbox.clutch_lift=1.6", "--pose", "a.turn=5deg")
+        self.assertEqual(said, "project --pose crank_train.spin=-30deg --pose gearbox.clutch_lift=1.6mm --pose a.turn=5deg\n")
+
     def test_distances_are_asked_for_and_found(self):
         self.command('echo "$@" > "$(dirname "$0")/asked"; echo 1.5 > "$(dirname "$0")/points.txt.out"')
         self.assertEqual(pathlib.Path(paths.probe(self.points, "project", of="crank")).read_text(), "1.5\n")

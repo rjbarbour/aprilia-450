@@ -1,0 +1,34 @@
+least distance from metal along each passage, mm (below 0 means blocked)
+pump to dirty gallery, right case                               86.5 mm long,  87 points, least   1.99
+dirty gallery, across the joint, to the cold thermostat valve  102.5 mm long, 103 points, least   2.00
+round the open valve to the inlet port                           6.7 mm long,   7 points, least   1.50
+inlet port up into the filter tower                              3.8 mm long,   4 points, least   2.38
+out to the oil cooler, past the main feed plug                  19.0 mm long,  20 points, least   2.90
+back from the oil cooler into the filter tower                  13.0 mm long,  14 points, least   5.57
+tower, round the seat to the middle                             10.7 mm long,  11 points, least   4.00
+down the middle of the seat to the clean gallery                15.1 mm long,  16 points, least   2.23
+left main feed, clean gallery to the bearing bore               61.2 mm long,  62 points, least   1.65
+clean gallery, across the joint                                 82.0 mm long,  83 points, least   3.50
+right main feed, clean gallery to the bearing bore              61.1 mm long,  62 points, least   1.56
+right journal to the front rod bearing                          61.3 mm long,  62 points, least   0.50
+hole to the front rod bearing                                   16.1 mm long,  17 points, least   0.60
+left journal to the rear rod bearing                            61.3 mm long,  62 points, least   0.50
+hole to the rear rod bearing                                    16.1 mm long,  17 points, least   0.60
+pressure drilling to the relief valve's nose                     3.2 mm long,   4 points, least   0.50
+relief valve's cavity down into the tank feed slot              24.4 mm long,  25 points, least   3.32
+breather, outside to the gearbox                                34.0 mm long,  35 points, least   3.31
+breather valve port, as far as the petal                        11.9 mm long,  12 points, least   1.00
+oil tank vent union, outside to the first room                  16.0 mm long,  17 points, least   3.98
+outlet union, second room to outside                            16.0 mm long,  17 points, least   3.98
+vent, first room to the clutch chest                             7.5 mm long,   8 points, least   3.36
+vent, second room to the alternator chest                        7.5 mm long,   8 points, least   3.36
+breather passage, crank chamber to the valve port               55.6 mm long,  60 points, least   1.00
+left channel behind the shell                                   19.1 mm long,  60 points, least   1.34
+left shell hole                                                  2.6 mm long,  12 points, least   0.48
+left groove, upper half                                         58.2 mm long,  60 points, least   0.40
+left journal, straight across                                   37.0 mm long,  40 points, least   0.50
+right channel behind the shell                                  19.1 mm long,  60 points, least   1.34
+right shell hole                                                 2.6 mm long,  12 points, least   0.48
+right groove, upper half                                        58.2 mm long,  60 points, least   0.40
+right journal, straight across                                  37.0 mm long,  40 points, least   0.50
+blocked points: 0 of 1157

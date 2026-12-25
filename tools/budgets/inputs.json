@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798163275-38eb", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
+    "model_version": {"value": "1798171408-44dd", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -10,8 +10,7 @@
       ["Selector forks, shafts and detent, less the drum's surplus: it is drawn solid", -250, -100, 100],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
-      ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165],
-      ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
+      ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165]
     ]},
     "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"},
     "weighed": {"value": 33.0, "unit": "kg", "status": "recalled on a forum: an SXV 550 engine and transmission 'with a small amount of fluid', weighed by a Formula SAE team (cal_len1, 4 March 2013, https://www.fsae.com/forums/archive/index.php/t-4994.html). The parts fitted and the scale are not given"},
@@ -22,13 +21,13 @@
     "added_inertia": {"match": "inertia again, which is ([\\d,]+) kg", "from": "tools/cranktrain/twist.md", "unit": "kg mm2", "status": "calculated: half as much crank inertia again, which section 4 of the design basis allows for but does not adopt"},
     "added_radius": {"value": [45, 50, 55], "unit": "mm", "status": "assumed: radius of gyration at which metal can be added to the crank webs"},
     "made": {"unit": "g", "status": "calculated: the difference between the drawn volumes. masses.csv already has these changes in it", "value": [
+      {"part": "Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners", "issue": "#207", "grams": 450, "strength": "Fatigue factor 2.3 or more in first and second gear and 1.5 or more when firing, against 1.5. The left end wall of the gearbox is below that, at 0.8 to 1.0, until a pad of about 20 g goes in with the next save (D-63)", "cost": "None: the same castings with more detail in their cores", "source": "Custom castings, as before"},
+      {"part": "Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls", "issue": "#208", "grams": 444, "strength": "Fatigue factor 1.65 at full throttle with 29.3 kN a stud, and 2.01 at 100 °C with the engine stopped, against 1.5 (D-58)", "cost": "None beyond the cores that the casting needs anyway", "source": "Custom castings, as before"},
       {"part": "Oil hose unions in aluminium instead of steel", "issue": "#210", "grams": 215, "strength": "Neck stretched to 92 to 117 MPa by tightening, against a yield strength of 276 MPa (recalled for 6061-T6). A knock on a hose tail is not calculated", "cost": "Low", "source": "Five turned from bar, because stock aluminium unions have too short a neck. The 45 degree one is bought, with no maker chosen"},
       {"part": "Timing gears with teeth 7 mm wide instead of 10, and the oil pump's gear 8 mm instead of 12", "issue": "#275", "grams": 105, "strength": "Timing teeth, with 32.3 N m on the lay shaft: 142 MPa in bending (100 at the old width) against 430, and 852 MPa in contact (712) against 1,500. Pump gear: about 35 MPa in bending with 5.5 N m, both pump stages at 1 MPa with cold oil (assumed)", "cost": "None", "source": "Custom, as before"},
       {"part": "Camshaft sprockets with a 28 mm hub instead of 40", "issue": "#275", "grams": 89, "strength": "About 5 MPa of shear where the toothed plate meets the hub, from the chain's 724 N", "cost": "None", "source": "Custom, as before"}
     ]},
     "savings": {"unit": "g", "status": "assumed or calculated, as each entry's basis says. 'grams' is a direct estimate of the saving; 'fraction' is the share saved of the bodies in masses.csv whose names match 'bodies'; 'becomes' is the mass that replaces them. Step 1 is proposed, step 2 is held in reserve, step 3 is not proposed", "value": [
-      {"part": "Case halves: pocket or core the thick, lightly stressed metal away from the main bearing walls, the swingarm pivot and the mounts", "step": 1, "grams": [430, 640, 850], "check": "All the case loads on issue #14, on the new shape; the engine's natural frequencies on its mounts (tools/resonance); then a foundry's view of the cores", "cost": "Low if drawn before the first pattern is made", "risk": "Medium: both main bearing walls are below their fatigue target and must not be thinned", "basis": "assumed, from model/checks/results-1798083675-4022/light_metal.txt: cutting that metal down to 6 mm would remove 0.85 kg if all the loads acted at once. The high figure is all of that and the low figure is half, because bearing seats and oilways have to stay"},
-      {"part": "Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls", "step": 1, "grams": [300, 466, 466], "check": "Head temperature and fatigue on the new shape, with the studs' hot force of 29.3 kN", "cost": "None beyond the cores that the casting needs anyway", "risk": "Medium: the present heads are below their fatigue target with hot studs (#249), and the correction may need some of this metal back", "basis": "calculated: 233 g for each head on branch claude/208-head-metal. The low figure is assumed"},
       {"part": "Head studs in Ti-6Al-4V", "step": 2, "fraction": [0.436, 0.436, 0.436], "check": "Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium", "cost": "High for eight made-to-order studs", "risk": "Medium: thread seizure, and a changed clamp load", "basis": "calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model)", "bodies": "(front|rear)\\.stud_\\d"},
       {"part": "Case joint screws in Ti-6Al-4V", "step": 2, "fraction": [0.436, 0.436, 0.436], "check": "Clamp load at the case joint, item 3 of issue #14", "cost": "Medium: standard sizes from a motorsport supplier", "risk": "Low to medium: thread seizure", "basis": "calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model)", "bodies": "case_screw_\\d+"},
       {"part": "Clutch cover walls 3 mm instead of 4", "step": 2, "fraction": [0.12, 0.25, 0.3], "check": "Foundry minimum for magnesium, oil sealing at the joint, and drumming", "cost": "Low", "risk": "Medium: noise and sealing cannot be settled by calculation", "basis": "assumed, from the wall thickness measured in the model", "bodies": "covers\\.right_cover"},
@@ -130,7 +129,14 @@
     "bypass_opens": {"value": 100, "unit": "kPa across the filter", "status": "proposed; makers' usual figures are about 70 to 170, recalled"},
     "spill_share": {"value": 0.5, "unit": "share of a main bearing's oil that leaves on its outer side, into the side chest", "status": "assumed: the groove is close to the middle"},
     "rotor": {"value": [30, 21, 2.5], "unit": "mm: across the tips and the roots of the inner rotor, and thickness of each plate between the sets", "status": "assumed: about the largest that leaves a 4 mm wall in the drawn body"},
+    "outer_rotor": {"value": 38, "unit": "mm across the outer rotor", "status": "assumed: 1.75 mm of rotor outside the lobes, which reach 34.5 mm"},
     "pump_body": {"from": "model/source/oil_pump.part.txt", "match": "housing = extrude\\(body, ([\\d.]+)\\)"},
+    "pump_body_d": {"from": "model/source/oil_pump.part.txt", "match": "b = circle\\(d: ([\\d.]+), center"},
+    "pump_snout": {"from": "model/source/oil_pump.part.txt", "match": "snout = extrude\\(snout_plan, ([\\d.]+)\\)"},
+    "relief_thread": {"from": "model/source/relief_valve.part.txt", "match": "cartridge, M(\\d+) x"},
+    "relief_nose": {"from": "model/source/case_right.part.txt", "match": "relief_nose = cut\\(.*d: ([\\d.]+)\\)"},
+    "relief_bore": {"from": "model/source/case_right.part.txt", "match": "relief_return = cut\\(.*d: ([\\d.]+), bend"},
+    "relief_run": {"value": 36, "unit": "mm, from the relief valve to the tank feed slot", "status": "measured in the model, rounded"},
     "passages": {"unit": "name of the bore above, mm length, then which pump it serves", "status": "lengths measured in the model, rounded", "value": [
       ["Tank feed union (suction)", "tank_union_bore", 66, "feed"],
       ["Tank feed slot to the pump (suction)", ["tank_slot_width", "tank_slot_height"], 90, "feed"],
