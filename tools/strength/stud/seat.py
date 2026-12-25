@@ -11,7 +11,7 @@ barrel is drawn above its spigot. The gasket pushes it down as clamp.py works ou
 up, and the barrel can lift off its seat. The cut faces of the block of case metal move as they moved in the whole case.
 Left out: the spigot, the O-rings, and the barrel growing more than the case when it is hotter.
 
---even-foot uses the push of whole_case.py instead, for comparison. --friction holds the barrel and the seat together sideways
+--even-foot uses the push and the gas force of whole_case.py instead, for comparison. --friction holds the barrel and the seat together sideways
 wherever they touch. --pull-top puts most of a stud's pull near the top of its thread. Units: mm, N, MPa.
 """
 import argparse
@@ -240,7 +240,8 @@ def main(a):
     for name in walls.LOADS + [k[:-2] for k in whole.files if k.startswith(("press", "drive")) and k.endswith("_u")]:
         load = np.zeros((pair.N, 3))
         if name == "gas_" + a.which:
-            load = UNIT*(SHARED*press/press[:, 2].sum() + (1 - SHARED)*pull/pull[:, 2].sum())
+            unloads = 0. if a.even_foot else SHARED         # whole_case.py puts all of the gas force on the stud threads
+            load = UNIT*(unloads*press/press[:, 2].sum() + (1 - unloads)*pull/pull[:, 2].sum())
         found[name] = stress(solve(load, moved(name)))
     shells = everywhere.pressures_on_shells({k: whole[k] for k in whole.files if k == "X" or k.startswith("bore") or k.endswith("_u")})
     _, _, factor = everywhere.factors(found, shells, np.load(a.pressures), loud=False)

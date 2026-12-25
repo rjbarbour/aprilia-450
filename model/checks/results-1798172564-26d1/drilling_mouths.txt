@@ -28,7 +28,7 @@ Rear, 0.6 mm elements, most of each stud's pull near the top of its thread
   2.86 at [53.2, -30.4, -0.0], steady tension 68 MPa
   3.17 at [51.6, -35.3, -0.0], steady tension 67 MPa
 
-Lowest factors of the first form of the script, which gives the same as this one on 1 mm elements at the front:
-  front, 0.6 mm elements 1.92; rear, 1 mm 2.09; rear, 0.6 mm 2.11
+Other runs. The first two lines are from the first form of the script, which gives the same as this one on 1 mm elements at the front:
+  front, 0.6 mm elements 1.92; rear, 1 mm 2.09; rear, 0.6 mm 2.11, with an even pull along the thread
   front, 1 mm elements, barrel and seat held together sideways where they touch (full friction) 3.00
-  front, 1 mm elements, the push of whole_case.py (even within 22 mm of each stud, --even-foot) 0.90, with a steady tension of 255 MPa
+  front, 1 mm elements, the push and gas force of whole_case.py (even within 22 mm of each stud, --even-foot, final script) 0.82, with a steady tension of 254 MPa
