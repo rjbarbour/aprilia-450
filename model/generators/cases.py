@@ -280,7 +280,7 @@ SPARE_R = [('front_joint', 0, 27, [(-44.2, -64.3), (-41.5, -62.8), (-38.6, -57.0
 def spare_pockets(hand):
     """The pockets above, for the left half (1) or the right (-1)."""
     stay, spare = (STAY_L, SPARE_L) if hand > 0 else (STAY_R, SPARE_R)
-    stay_mount = ('circle(r: 12, center: [198, -50])',) if hand > 0 else ()          # the corner above the lower rear mount in the left half, where a square corner in the pocket had a calculated stress that rose without limit (#14)
+    stay_mount = ('circle(r: 12, center: [198, -50])',)          # the corner above the lower rear mount, where the pockets had halved the landing force that it carries (#14, #207)
     L = ['  // why: metal that carries little load is taken out here (#207). The gearbox walls were 10 to 20 mm thick at the top and at the rear, where the round bearing housings had set the shape of the whole box; they are cut back to 5 mm from the outside, first over the full length of the gears and then above and behind the bearings. The other pockets stand in thick corners beside the crank chamber and below the cylinder decks',
          '  // rough: the oil that a pocket below a deck holds is not worked out']
     def cut(name, x, depth, plan):
@@ -871,6 +871,8 @@ part "Crankcase, right half" {
   frame rear_lug_corner_side = place(origin: [-30.5, 193.7, 0], z: [1, 1, 0], x: [-1, 1, 0])
   sketch rear_lug_corner_plan on rear_lug_corner_side { corner = rect(12, 34, center: [6, -83]) + (circle(r: 8, center: [8, -66]) & rect(12, 12, center: [6, -62])) }
   rear_lug_corner = cut(rear_lug_corner_plan, depth: 12, both: true)
+  // why: as in the left half, a radius where the recess for the frame's lug meets the lug's side (#14)
+  rear_lug_roof = fillet(edges(near: [-31.5, 197.6, -55]), 3)
   rear_bore = cut(along: [[1, rear_y, rear_z], [-61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[-67, top_y, top_z], [-80, top_y, top_z]], d: 10.6)
 
