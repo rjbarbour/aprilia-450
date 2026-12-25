@@ -476,6 +476,7 @@
   "oil_pump_gear | oil_pump_pin": 0.0,
   "one_way_clutch | starter_double": 0.95,
   "one_way_clutch | starter_ring": 0.05,
+  "out_bearing_left | out_seal": 0.26,
   "out_bearing_left | output_shaft": 0.01,
   "out_bearing_right | output_shaft": 0.01,
   "out_seal | output_shaft": 0.01,
@@ -563,10 +564,10 @@
   "oil_cooler": ["clutch_cover", 26.41]
  },
  "sources": {
-  "dimensions.csv": "8c5264aed93ab4df",
-  "modified.csv": "66be69e01d061f42",
+  "dimensions.csv": "bc00ad6c467be8d3",
+  "modified.csv": "ac2f9deadb9d532b",
   "geometry.py": "e078f6e860ea081d",
-  "parts.py": "2db1b375589fbfa7",
-  "generate.py": "2622ccebf1027115"
+  "parts.py": "861fc822c8c8d2a0",
+  "generate.py": "6da16ea3344d1c91"
  }
 }
