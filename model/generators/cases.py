@@ -184,6 +184,9 @@ def _bore_rect(turn_deg, a0, a1, c0, c1):
     t = _m.radians(turn_deg); ax = (_m.cos(t), _m.sin(t)); ac = (ax[1], -ax[0])
     a, c = (a0 + a1) / 2, (c0 + c1) / 2
     return 'rect(%s, %s, center: [%.2f, %.2f], turn: %s deg, corner: 4)' % (a1 - a0, c1 - c0, a * ax[0] + c * ac[0], a * ax[1] + c * ac[1], turn_deg)
+# The cylinder studs screw into the deck with an M12 end (#252). Each hole is drilled 33.5 mm deep from the deck, tapped to 31 mm, and opened out for its first 1.5 mm so that the thread does not lift the joint face.
+# The pockets under the studs stop at STUD_FLOOR, measured up the bore axis from the crank, which leaves 6 mm below each hole. The four pockets that had less than 12 mm of height left are filled
+STUD_FLOOR = 76.5
 import re as _re
 _AF, _AR = (float(_re.search(r'let %s = ([\d.]+) deg' % k, COMMON).group(1)) for k in ('af', 'ar'))
 FRONT_T, REAR_T = float('%g' % (90 + _AF)), float('%g' % (90 - _AR))   # bore axes in the yz plane, from the one definition of the cylinder angles in COMMON
@@ -294,7 +297,7 @@ part "Crankcase, left half" {
   // why: each bore is round but the block left for it was square, so four thick columns ran along each bore. Pockets from the chest floor take out the columns below the head stud bosses, clear of the lay shaft, the gearbox, the crank chamber and the joint screws. The front bore ends 33 mm into this half, so its pockets go deeper than the rear bore's
   sketch front_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset(rect(42, 64, center: [-63.49, 53.46], turn: '''+str(FRONT_T)+''' deg, corner: 6) + '''+_bore_rect(FRONT_T, 62, 87, -47, -30)+''' + '''+_bore_rect(FRONT_T, 75, 87, 30, 47)+''', 3), -3)
+    joined = offset(offset(rect(42, 64, center: [-63.49, 53.46], turn: '''+str(FRONT_T)+''' deg, corner: 6) + '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -30)+''', 3), -3)
     strips = joined'''+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
@@ -303,7 +306,7 @@ part "Crankcase, left half" {
   // The side pockets go 13 mm deeper than the middle, where the bore's wall falls away
   sketch front_deep_plan on yz(38.5) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(FRONT_T, 62, 87, -47, -32)+''' + '''+_bore_rect(FRONT_T, 75, 87, 32, 47)+KEEP+'''
+    strips = '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -32)+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -311,7 +314,7 @@ part "Crankcase, left half" {
   // why: the rear bore lies almost wholly in this half and reaches to within 12 mm of the chest floor, so its pocket is shallow in the middle, 5 mm clear of the bore, and deeper at the sides where the bore's wall falls away
   sketch rear_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset('''+_bore_rect(REAR_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(REAR_T, 80, 104, -30, 30)+''' + '''+_bore_rect(REAR_T, 75, 87, -47, -28)+''' + '''+_bore_rect(REAR_T, 50, 77, 28, 47)+''', 3), -3)
+    joined = offset(offset('''+_bore_rect(REAR_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(REAR_T, 80, 104, -30, 30)+''' + '''+_bore_rect(REAR_T, 50, STUD_FLOOR, 28, 47)+''', 3), -3)
     strips = joined'''+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
@@ -319,7 +322,7 @@ part "Crankcase, left half" {
   rear_side_core = cut(rear_side_plan, depth: 6.5)
   sketch rear_deep_plan on yz(58.6) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(REAR_T, 75, 87, -47, -33)+''' + '''+_bore_rect(REAR_T, 50, 77, 33, 47)+KEEP+'''
+    strips = '''+_bore_rect(REAR_T, 50, STUD_FLOOR, 33, 47)+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -361,8 +364,11 @@ part "Crankcase, left half" {
   wall_pocket_tip = fillet(edges(near: [49, 0.2, 43.7]), 2)
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 2.5)
-  front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
-  rear_studs = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], thread: "M10x1.25", depth: 25)
+  // why: the studs' M10 ends had 22 mm of thread, which was too little for the force in a hot stud (#252). An M12 end 30.5 mm deep takes its place, and the hole is opened out for the first 1.5 mm so that the thread does not lift the joint face
+  front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  front_stud_mouths = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], d: 12.6, depth: 2.5)
+  rear_studs = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  rear_stud_mouths = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], d: 12.6, depth: 2.5)
   // Rear cam chain rises through the deck into the barrel tunnel
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
@@ -594,7 +600,7 @@ part "Crankcase, right half" {
   // why: pockets beside each bore, as in the left half, take out the thick columns that the square bore blocks left below the head stud bosses. Here the rear bore is the one that ends 33 mm into the half, so its pockets go deeper
   sketch front_side_plan on yz(-58.5) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset('''+_bore_rect(FRONT_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(FRONT_T, 80, 104, -30, 30)+''' + '''+_bore_rect(FRONT_T, 62, 87, -47, -28)+''' + '''+_bore_rect(FRONT_T, 75, 87, 28, 47)+''', 3), -3)
+    joined = offset(offset('''+_bore_rect(FRONT_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(FRONT_T, 80, 104, -30, 30)+''' + '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -28)+''', 3), -3)
     strips = joined'''+KEEP+''' - circle(r: 34, center: [pump_y, pump_z])
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
@@ -602,14 +608,14 @@ part "Crankcase, right half" {
   front_side_core = cut(front_side_plan, depth: 7)
   sketch front_deep_plan on yz(-44) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(FRONT_T, 62, 87, -47, -33)+''' + '''+_bore_rect(FRONT_T, 75, 87, 33, 47)+KEEP+''' - circle(r: 34, center: [pump_y, pump_z])
+    strips = '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -33)+KEEP+''' - circle(r: 34, center: [pump_y, pump_z])
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
   front_deep_core = cut(front_deep_plan, depth: 14.6)
   sketch rear_side_plan on yz(-38) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset(rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6) + '''+_bore_rect(REAR_T, 75, 87, -47, -30)+''' + '''+_bore_rect(REAR_T, 62, 87, 30, 47)+''', 3), -3)
+    joined = offset(offset(rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6) + '''+_bore_rect(REAR_T, 62, STUD_FLOOR, 30, 47)+''', 3), -3)
     strips = joined'''+KEEP+PASSAGE+'''
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
@@ -618,7 +624,7 @@ part "Crankcase, right half" {
   // The side pockets go 13 mm deeper than the middle, where the bore's wall falls away
   sketch rear_deep_plan on yz(-25) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(REAR_T, 75, 87, -47, -32)+''' + '''+_bore_rect(REAR_T, 62, 87, 32, 47)+KEEP+PASSAGE+'''
+    strips = '''+_bore_rect(REAR_T, 62, STUD_FLOOR, 32, 47)+KEEP+PASSAGE+'''
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -649,8 +655,11 @@ part "Crankcase, right half" {
   rear_mouth = cut(r_mouth_plan, depth: 48)
   sketch r_skirt_plan on rear_cut { m = circle(d: 78.5) }
   rear_skirt = cut(r_skirt_plan, depth: 71)
-  front_studs = hole(front_cut, at: [[44, 40.5], [44, -40.5]], thread: "M10x1.25", depth: 25)
-  rear_studs = hole(rear_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
+  // why: the studs' M10 ends had 22 mm of thread, which was too little for the force in a hot stud (#252). An M12 end 30.5 mm deep takes its place, and the hole is opened out for the first 1.5 mm so that the thread does not lift the joint face
+  front_studs = hole(front_cut, at: [[44, 40.5], [44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  front_stud_mouths = hole(front_cut, at: [[44, 40.5], [44, -40.5]], d: 12.6, depth: 2.5)
+  rear_studs = hole(rear_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  rear_stud_mouths = hole(rear_cut, at: [[-44, 40.5], [-44, -40.5]], d: 12.6, depth: 2.5)
   // Front cam chain rises through the deck into the barrel tunnel
   sketch chain_plan on front_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
