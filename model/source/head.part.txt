@@ -259,10 +259,11 @@ part "Cylinder head" {
     slots = (circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -40], [70, 47]]) + polygon([[0, 0], [-70, -40], [-70, 47]]))
   }
   slots = cut(slot_plan, depth: 12)
-  // Side chambers. The +x one is low at its valley end, so that no air stays there
+  // Side chambers. The +x one runs a little less far into the valley than the other, and is low beyond that
+  // why: the +x chamber kept 6 to 8 cm3 of air with the bike level, because the only way across to the outlet is round the plug on the exhaust side, which is lower (calculated from the drawn space, #13). It now reaches as far as the air drilling at the way out
   sketch side_low_plan on xy(20) { low = polygon([[49.5, -26], [38.5, -27.5], [38.5, -12], [32, 0], [32, 4], [49.5, 4]], corner: [3, 3, 2, 3, 0, 0]) }
   side_low = cut(side_low_plan, depth: 10)
-  sketch side_a_plan on xy(core_top) { side = polygon([[49.5, -6], [35.3, -6], [32, 0], [33.5, 8], [34.5, 17], [31.5, 28], [49.5, 28]], corner: [3, 1, 2, 3, 3, 3, 3]) }
+  sketch side_a_plan on xy(core_top) { side = polygon([[49.5, -16.5], [38.5, -16.5], [38.5, -12], [32, 0], [33.5, 8], [34.5, 17], [31.5, 28], [49.5, 28]], corner: [3, 3, 2, 3, 3, 3, 3, 3]) }
   side_a = cut(side_a_plan, depth: core_top - 10)
   sketch side_b_plan on xy(core_top) { side = polygon([[-52.5, -27.5], [-38.5, -27.5], [-38.5, -12], [-32, 0], [-33.5, 8], [-34.5, 17], [-31.5, 28], [-52.5, 28]], corner: [3, 3, 2, 3, 3, 3, 3, 3]) }
   side_b = cut(side_b_plan, depth: core_top - 10)
@@ -305,6 +306,9 @@ part "Cylinder head" {
   // why: a groove 1.5 mm deep in the face there left 1.16 mm of metal under the exhaust port (#240). The face is now flat, and the port's floor is 4 mm above it
   // The way out, at the highest place, and a vent from the top of the barrel's jacket at its valley side
   coolant_bore = cut(along: [[-45, -21, 39.5], [-77, -21, 39.5]], d: 11)
+  // why: air from the +x chamber crosses to the outlet through this drilling, between the plug and the inlet valve guides. It is drilled through the mouth of the outlet, so it needs no plug. Less than 1 cm3 of air is then left in each head with the bike level (calculated, not tested)
+  // rough: 120 mm deep for a 3 mm drill, 78 mm of it in metal
+  air_way = cut(along: [[-77, -17.4, 39.3], [42, -14.6, 39.3]], d: 3)
   barrel_vent = cut(along: [[-18.5, -41.6, 0], [-40, -22, 14]], d: 3)
 
   // why: the camshaft bearings, the lobes and the rocker pad had no oil. Filtered oil comes up through the barrel to a jet at the foot of a slanted drilling, which measures it. A gallery across the head takes it to a drilling into each camshaft bearing, and to three small holes in the cam box floor that spray up at the lobes. The camshaft carries the lobe's oil on to the rocker pad and the buckets
