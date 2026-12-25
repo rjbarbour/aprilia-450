@@ -1,7 +1,8 @@
 {
  "loose": [
   {"parts": ["starting.thrust_inner"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
-  {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."}
+  {"parts": ["starting.thrust_outer"], "joined_by": "nothing", "reason": "Deliberate: the starter gear's thrust washers are drawn with 0.1 mm of end float on each side."},
+  {"parts": ["covers.stator_lead"], "joined_by": "seals only", "reason": "Deliberate: the wires are part of the bought stator. They are drawn 0.1 mm short of its windings, and the rubber grommet holds them in the cover."}
  ],
  "must_touch": [
   {"parts": ["case_left", "case_right"], "reason": "The case halves bolt together on the joint face."},

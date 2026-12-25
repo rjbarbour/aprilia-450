@@ -372,6 +372,7 @@ e = sub('starting', 'starting_charging', 'Starting and charging',
         ('rotor_seat', 'sprag_seat', 'idler_a', 'idler_b', 'starter_seat'))
 e.use('rotor', 'rotor')
 e.a('  joint rotor_turn = revolute(rotor_seat, rotor.axis, same_way: true, free: true, at: 0 deg)')
+e.use('rotor_magnets', 'rotor_magnets'); e.fix('rotor_magnets_in', 'rotor.axis', 'rotor_magnets.axis')
 e.use('stator', 'stator'); e.fix('stator_on', 'rotor_seat', 'stator.axis')
 for i in range(3):
     e.use('stator_screw_%d' % (i + 1), 'stator_screw'); e.fix('stator_screw_%d_in' % (i + 1), 'stator.seat_face', 'stator_screw_%d.seat' % (i + 1), off='27 * cos(%d deg), 27 * sin(%d deg), 0' % (120 * i, 120 * i))
@@ -404,6 +405,12 @@ k.use('release_bush', 'bearing', bore=12, outer=14, width=10); k.fix('release_bu
 k.use('release_bearing_top', 'bearing', bore=12, outer=16, width=10); k.fix('release_bearing_top_in', 'right_cover.release_top_seat', 'release_bearing_top.base')
 k.use('release_seal', 'oil_seal', inner=12, outer=19, width=5); k.fix('release_seal_in', 'right_cover.release_seal_seat', 'release_seal.base')
 k.use('left_cover', 'left_cover'); k.fix('left_cover_on', 'world', 'left_cover.joint_face')
+k.use('crank_sensor', 'crank_sensor'); k.fix('crank_sensor_in', 'left_cover.sensor_tip', 'crank_sensor.tip')
+k.use('crank_sensor_nut', 'crank_sensor_nut'); k.fix('crank_sensor_nut_on', 'left_cover.sensor_face', 'crank_sensor_nut.seat')
+k.a('  fit crank_sensor_thread = threaded(crank_sensor, left_cover, pitch: 1)')
+k.a('  fit crank_sensor_nut_thread = threaded(crank_sensor, crank_sensor_nut, pitch: 1)')
+k.use('stator_grommet', 'stator_grommet'); k.fix('stator_grommet_in', 'left_cover.lead_seat', 'stator_grommet.seat')
+k.use('stator_lead', 'stator_lead'); k.fix('stator_lead_in', 'left_cover.lead_seat', 'stator_lead.seat')
 COVERS = json.load(open(paths.GENERATORS / 'cover_screws.json'))     # how many screws and ring dowels each side cover has, written by cases.py
 for side, length in (('right', 30), ('left', 25)):     # the left cover's screw 3 has 6 mm of metal behind it, then the way for the front cam chain
     for i in range(1, COVERS[side]['screws'] + 1):
