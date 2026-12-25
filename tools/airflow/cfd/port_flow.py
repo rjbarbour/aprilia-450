@@ -2,7 +2,7 @@
 """Steady air flow through one port of the custom head, valves open by a fixed lift, as on a flow bench (OpenFOAM).
 
     python3 tools/airflow/cfd/port_flow.py WORK_FOLDER [case ...]      runs the cases named in cases.json, or all of them
-    python3 tools/airflow/cfd/port_flow.py WORK_FOLDER --collect       writes port_flow.csv from the finished runs
+    python3 tools/airflow/cfd/port_flow.py WORK_FOLDER --collect       writes port_flow.csv and solved-from.json from the finished runs
 
 Needs OpenFOAM (Ubuntu package `openfoam`, version 1912), NumPy and scikit-image. The flow is taken as incompressible, turbulent
 (k-omega SST, wall functions) and steady. 28 inches of water (6.97 kPa) is applied between still air outside and the static pressure
@@ -26,6 +26,7 @@ import shapes
 
 HERE = Path(__file__).resolve().parent
 RHO, NU, DP = 1.2, 1.5e-5, 6974.0
+STAMP = "solved-from.json"
 
 
 def openfoam():
@@ -134,6 +135,11 @@ def port_flux(root):
     return np.array([abs(flow[k]) for k in sorted(flow) if k][-3:])
 
 
+def solved_from(cases):
+    """The cases and the figures of the model that they are solved on. test_stored.py compares them with the model as it is."""
+    return json.dumps({"cases": cases} | shapes.inputs(), indent=1) + "\n"
+
+
 def collect(work, cases):
     rows = []
     for name, c in cases.items():
@@ -148,6 +154,7 @@ def collect(work, cases):
                          swing_percent=round(100 * (q.max() - q.min()) / mean / 2, 1), cells=int(cells[-1].split()[-1]) if cells else ""))
     with open(HERE / "port_flow.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
+    shutil.copy(work / STAMP, HERE / STAMP)
     for r in rows: print(r)
 
 
@@ -157,6 +164,10 @@ if __name__ == "__main__":
     ap.add_argument("--collect", action="store_true", help="only write port_flow.csv from the finished runs")
     a = ap.parse_args(); work = a.work.resolve(); cases = json.loads((HERE / "cases.json").read_text())["cases"]
     if not a.collect:
+        work.mkdir(parents=True, exist_ok=True); stamp = work / STAMP
+        if stamp.exists() and stamp.read_text() != solved_from(cases): raise SystemExit(f"{work} holds cases solved on other ports or settings: name an empty folder")
+        if not stamp.exists() and any(work.glob("*/done")): raise SystemExit(f"{work} holds solved cases and no {STAMP} to say which ports they were solved on: name an empty folder")
+        stamp.write_text(solved_from(cases))
         for name in a.case or cases:
             if (work / name / "done").exists(): continue
             subprocess.run(["rm", "-rf", str(work / name)]); setup(work / name, cases[name]); solve(work / name); (work / name / "done").touch(); print("done", name, flush=True)

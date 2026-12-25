@@ -79,18 +79,18 @@ The second load case of `tools/loadcases`: the upper end of the torque range tha
 | Engine | rpm | Torque, N m | Least film, average cycle, µm | The same at 42 N m, µm | Least film, strongest cycles, µm | The same at 42 N m, µm |
 |---|---|---|---|---|---|---|
 | Custom | 2,000 | 38.5 | 0.64 | 0.59 | 0.53 | 0.49 |
-| Custom | 3,000 | 42.7 | 0.89 | 0.90 | 0.72 | 0.74 |
+| Custom | 3,000 | 42.3 | 0.89 | 0.90 | 0.73 | 0.74 |
 | Custom | 5,000 | 46.0 | 1.41 | 1.45 | 1.17 | 1.28 |
-| Custom | 7,000 | 48.0 | 1.11 | 1.15 | 1.07 | 1.10 |
+| Custom | 7,000 | 47.7 | 1.11 | 1.15 | 1.07 | 1.10 |
 | Custom | 8,000 | 46.9 | 0.99 | 1.02 | 0.95 | 0.98 |
-| Custom | 9,000 | 44.8 | 0.90 | 0.92 | 0.85 | 0.88 |
-| Modified original | 2,000 | 38.1 | 0.70 | 0.65 | 0.58 | 0.54 |
-| Modified original | 3,000 | 42.2 | 0.94 | 0.94 | 0.78 | 0.78 |
-| Modified original | 5,000 | 46.9 | 1.15 | 1.19 | 1.09 | 1.13 |
-| Modified original | 7,000 | 48.7 | 0.88 | 0.92 | 0.84 | 0.87 |
-| Modified original | 8,000 | 47.2 | 0.78 | 0.81 | 0.75 | 0.77 |
-| Modified original | 9,000 | 44.7 | 0.69 | 0.72 | 0.66 | 0.68 |
-| Modified original | 10,000 | 41.1 | 0.62 | 0.64 | 0.61 | 0.60 |
+| Custom | 9,000 | 45.1 | 0.90 | 0.92 | 0.85 | 0.88 |
+| Modified original | 2,000 | 38.0 | 0.70 | 0.65 | 0.58 | 0.54 |
+| Modified original | 3,000 | 42.0 | 0.94 | 0.94 | 0.78 | 0.78 |
+| Modified original | 5,000 | 47.1 | 1.15 | 1.19 | 1.09 | 1.13 |
+| Modified original | 7,000 | 48.5 | 0.88 | 0.92 | 0.84 | 0.87 |
+| Modified original | 8,000 | 47.3 | 0.78 | 0.81 | 0.74 | 0.77 |
+| Modified original | 9,000 | 44.8 | 0.68 | 0.72 | 0.66 | 0.68 |
+| Modified original | 10,000 | 41.4 | 0.62 | 0.64 | 0.61 | 0.60 |
 
 ## At a fixed viscosity
 
