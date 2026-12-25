@@ -17,7 +17,7 @@ The torque between the alternator rotor and the crank, with the twisting vibrati
 
 | Engine | Limiter, rpm | Peak torque at 2% damping, N m at rpm | Range over the damping and shaft stiffness, N m | What friction can hold, N m | Middle factor | Range of factor |
 |---|---|---|---|---|---|---|
-| Original | 11,500 | 393 at 11,450 | 231 to 685 | 215 to 315 | 0.67 | 0.31 to 1.37 |
+| Original | 11,500 | 393 at 11,450 | 231 to 685 | 215 to 315 | 0.67 | 0.31 to 1.36 |
 | Modified, no weight | 10,000 | 292 at 8,800 | 217 to 639 | 215 to 315 | 0.91 | 0.34 to 1.45 |
 | Modified, 250 g weight | 10,000 | 342 at 8,250 | 257 to 761 | 215 to 315 | 0.78 | 0.28 to 1.23 |
 

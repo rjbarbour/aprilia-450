@@ -1,0 +1,40 @@
+Lighter case halves (issue #207, decision D-63), 2026-12-25. Everything here is calculated. Nothing has been built or tested.
+Fatigue strength of cast A356-T6: 52.5 MPa (assumed). Target factor: 1.5 (assumed). Gear loads: 47.5 N m at the crank, from tools/duty.
+Factors for the gears are for a load that comes and goes. Factors for firing add the gears' load as a steady stress.
+
+1. WEIGHT, from the volumes of the built halves at 2.68 g/cm3, grams
+                                       left    right   both
+version 1798163275-38eb, before        4496    4668    9164
+version 1798171408-44dd                4387    4501    8888
+the same, built without the pockets    4557    4742    9299
+The pockets take out 411 g. Skins and ribs of 4 mm instead of 5 mm take out about 40 g more (from the volumes of an earlier shape).
+Other work in the same save put about 170 g into the halves: the upper mount lugs, the ring dowel, the radii and the tubes and bosses for oil and breathing.
+
+2. WHOLE CASE, coarse mesh (tools/strength/case/whole_case.py, about 714,000 nodes)
+The shape solved is the saved one with two differences: it has the thicker end wall of point 4, and earlier radii on the upper mount lugs.
+Places that the end wall does not touch:
+  first gear   2.44 or more
+  second gear  2.30 or more
+
+3. PLACES ON FINER MESHES (place_detail.py), element size 1.2 and 0.6 mm
+                                                         first gear     second gear
+right, ring round the input shaft's bearing (-39,110,40)   3.54, 3.53     8.22, 8.23
+right, below that bearing (-38,117,-9)                     2.65, 2.65     8.55, 8.58
+right, above that bearing (-38,122,12)                     3.58, 3.50     6.80, 6.80
+left, end wall below the output bearing (57,151,0)         2.74, 2.72     2.19, 2.23
+Before the metal was put back, the ring had 0.96 in first gear.
+
+4. LEFT END WALL OF THE GEARBOX: BELOW THE TARGET IN THIS VERSION
+  as saved, 5 mm thick                                     0.8 to 1.0 in first or second gear, and still falling with the element size
+  with a pad that makes it 10 mm, and radii at its foot, elements 1.2 and 0.6 mm:
+    (60,116,54) outside                                    1.96, 1.95     1.93, 1.87
+    (60,110,42) outside                                    1.95, 1.94     2.00, 1.96
+    (56,160,62) the pad's end                              2.44, 2.41     2.35, 2.34
+    (51,98,48) the pad's corner                            1.52, 1.75     3.52, 3.35
+The pad weighs about 20 g. It is not in this version.
+
+5. FIRING, on an earlier shape of the same pockets (coarse mesh, all loads, cold and 100 K warmer)
+  lowest in the main bearing walls     1.50 at (41,-17,-16); on a fine mesh 1.61 left and 1.75 right, firing only
+  lowest elsewhere                     1.55 at (64,74,45), 1.56 at (61,23,119) on the deck's lip
+  beside every new pocket              1.65 or more
+  The solve of the saved shape for firing and for a landing had not finished when this was written. Its results go on issue #14.

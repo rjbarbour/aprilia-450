@@ -1,0 +1,25 @@
+partdown 2
+part "Selector shaft with arm" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#858b93"
+  bought
+  designation "Original gearshift shaft with its arm, Aprilia AP9150048"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: the pedal's lever turns this shaft; the slot in its arm moves the pin of the pawl carrier. +Y points from the shaft to the drum's axis
+  // The shaft's axis and its left end, 75.7 from the centre plane, are measured on the engine scan. The 15 mm at the seal is documented
+  sketch half on xy { profile = polygon([[-76.5, 0], [-76.5, 6], [-67.9, 6], [-67.9, 7.5], [36.2, 7.5], [36.2, 7.3], [37.35, 7.3], [37.35, 7.5], [61, 7.5], [61, 6.25], [75.7, 6.25], [75.7, 0]]) }
+  shaft = revolve(half, axis: x)
+  sketch arm_plan on yz(-63.5) {
+    outline = circle(r: 9.7) + polygon([[0, -9.7], [20, -13], [30, -12], [58, -8], [58, 8], [30, 12], [20, 13], [0, 9.7]]) + circle(r: 8, center: [64.4, 0]) + rect(8, 16, center: [61, 0])
+    window = (circle(r: 22.5) - circle(r: 13.5)) & polygon([[0, 0], [40 * cos(23 deg), -40 * sin(23 deg)], [40 * cos(23 deg), 40 * sin(23 deg)]])
+    arm = outline - window - slot(from: [58.6, 0], to: [65.4, 0], width: 8.15)
+  }
+  arm = extrude(arm_plan, 3, down: true)
+  sketch boss_plan on yz(-63.05) { b = circle(r: 9.7) }
+  boss = extrude(boss_plan, 4.85, down: true)
+  // the tab stands between the legs of the return spring
+  sketch tab_plan on yz(-57.6) { t = rect(3, 8, center: [25.5, 0]) }
+  tab = extrude(tab_plan, 6.5, down: true)
+  frame circlip = place(origin: [36.25, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

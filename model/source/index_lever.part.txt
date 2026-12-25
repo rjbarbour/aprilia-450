@@ -1,0 +1,22 @@
+partdown 2
+part "Selector index lever" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#737a82"
+  bought
+  designation "Original index lever with roller, Aprilia AP9150044"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: its roller rests in a hollow of the ratchet's rim and holds the drum in the chosen gear
+  let drum_y = 136
+  let drum_z = -39
+  let lever_y = 170.8
+  let lever_z = -49.5
+  let roller_y = drum_y + 22.5 * cos(36.3 deg)
+  let roller_z = drum_z + 22.5 * sin(36.3 deg)
+  sketch plan on yz(-52.9) { lever = slot(from: [lever_y, lever_z], to: [roller_y, roller_z], width: 8) + circle(r: 9, center: [lever_y, lever_z]) + circle(r: 5, center: [roller_y, roller_z]) - circle(r: 6, center: [lever_y, lever_z]) }
+  lever = extrude(plan, 2.5, down: true)
+  sketch rivet_plan on yz(-55) { r = circle(r: 2.2, center: [roller_y, roller_z]) }
+  rivet = extrude(rivet_plan, 5.2, down: true)
+  sketch roller_plan on yz(-55.4) { r = circle(r: 6, center: [roller_y, roller_z]) }
+  roller = extrude(roller_plan, 4.3, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

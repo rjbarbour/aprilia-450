@@ -4,20 +4,20 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798162274-6564. 482 bodies, **40.79 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798173152-fc80. 561 bodies, **40.12 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 9.18 | 23% | case right 4.66, case left 4.50, case dowel 16 0.00 |
-| Clutch and gearbox | 7.20 | 18% | mainshaft 1.06, shift drum 0.80, clutch pack 0.79 |
-| Rear cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
-| Front cylinder, head and valve gear | 5.28 | 13% | head 2.27, barrel 0.75, cam 0.32 |
-| Crank, rods and pistons | 4.73 | 12% | crank 2.75, rear piston 0.23, front piston 0.23 |
+| Cases | 8.94 | 22% | case right 4.53, case left 4.40, case dowel 16 0.00 |
+| Clutch and gearbox | 7.45 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
+| Rear cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
+| Front cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
+| Crank, rods and pistons | 4.70 | 12% | crank 2.75, rear piston 0.23, front piston 0.23 |
 | Starter and generator | 3.48 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
-| Oil pump, filter and unions | 2.24 | 6% | cooler 0.89, oil pump 0.19, cooler bracket 0.16 |
+| Oil pump, filter and unions | 2.07 | 5% | cooler 0.89, oil pump 0.20, cooler bracket 0.16 |
 | Covers, guard and spacer | 1.67 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
-| Timing drive | 0.92 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
-| Case screws | 0.43 | 1% | case screw 16 0.03, case screw 4 0.03, case screw 3 0.03 |
+| Timing drive | 0.88 | 2% | lay shaft 0.20, lay gear 0.20, lay sprocket left 0.11 |
+| Case screws | 0.43 | 1% | case screw 16 0.03, case screw 14 0.03, case screw 4 0.03 |
 | Water pump | 0.37 | 1% | water pump 0.13, coolant hose rear 0.04, water pump front 0.03 |
 
 Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.
@@ -27,18 +27,17 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Gaskets, O-rings and lip seals, less those now drawn | 40 | 80 | 140 |
 | Clutch cable's adjuster and the release arm's return spring; the rest of the release is now drawn | 10 | 20 | 40 |
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
-| Selector forks, shafts and detent, less the drum's surplus: it is drawn solid | -250 | -100 | 100 |
+| Gearbox bushes, washers and circlips, not drawn, and the error in the selector's shapes, which are drawn from photographs | 0 | 100 | 250 |
 | End fittings of the oil cooler's hoses, not drawn | 60 | 100 | 160 |
 | Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn | 50 | 100 | 165 |
-| Crankcase oil separator; the one-way valve is now drawn | 10 | 30 | 80 |
-| **Sum** | **270** | **780** | **1,535** |
+| **Sum** | **510** | **950** | **1,605** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.8 | +8.4 kg, +26% |
-| And with the parts not drawn | 41.6 (41.1 to 42.3) | +9.2 kg (+8.7 to +9.9), +28% |
-| The same, less parts the claim may leave out | 40.5 | +8.1 kg |
+| As drawn | 40.1 | +7.7 kg, +24% |
+| And with the parts not drawn | 41.1 (40.6 to 41.7) | +8.7 kg (+8.2 to +9.3), +27% |
+| The same, less parts the claim may leave out | 40.0 | +7.6 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
 
@@ -49,48 +48,51 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 | Engine | kg | Basis |
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.10 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.8 (39.3 to 40.5) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
-| **Difference** | **+6.9 (+5.8 to +8.1)** | 21% of the original; 6% of the 122 kg claimed for the dry motorcycle |
+| Custom, as drawn and with the parts not drawn | 39.4 (39.0 to 40.0) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
+| **Difference** | **+6.4 (+5.5 to +7.6)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
+### Mass taken off so far
+
+These changes to the custom engine are in the model. Together they save 1,303 g (calculated from the drawn volumes).
+
+| Change | Issue | Saving, g | Strength, calculated | Cost | Source |
+|---|---|---|---|---|---|
+| Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners | #207 | 450 | Fatigue factor 2.3 or more in first and second gear and 1.5 or more when firing, against 1.5. The left end wall of the gearbox is below that, at 0.8 to 1.0, until a pad of about 20 g goes in with the next save (D-63) | None: the same castings with more detail in their cores | Custom castings, as before |
+| Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls | #208 | 444 | Fatigue factor 1.65 at full throttle with 29.3 kN a stud, and 2.01 at 100 °C with the engine stopped, against 1.5 (D-58) | None beyond the cores that the casting needs anyway | Custom castings, as before |
+| Oil hose unions in aluminium instead of steel | #210 | 215 | Neck stretched to 92 to 117 MPa by tightening, against a yield strength of 276 MPa (recalled for 6061-T6). A knock on a hose tail is not calculated | Low | Five turned from bar, because stock aluminium unions have too short a neck. The 45 degree one is bought, with no maker chosen |
+| Timing gears with teeth 7 mm wide instead of 10, and the oil pump's gear 8 mm instead of 12 | #275 | 105 | Timing teeth, with 32.3 N m on the lay shaft: 142 MPa in bending (100 at the old width) against 430, and 852 MPa in contact (712) against 1,500. Pump gear: about 35 MPa in bending with 5.5 N m, both pump stages at 1 MPa with cold oil (assumed) | None | Custom, as before |
+| Camshaft sprockets with a 28 mm hub instead of 40 | #275 | 89 | About 5 MPa of shear where the toothed plate meets the hub, from the chain's 724 N | None | Custom, as before |
+
 ### Where mass could come off
 
-Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.
+Every change of step 1 is now drawn or dropped. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.
 
 | No. | Step | Change | Saving, g | Check it needs | Cost | Risk |
 |---|---|---|---|---|---|---|
-| 1 | 1 | Case halves: pocket or core the thick, lightly stressed metal away from the main bearing walls, the swingarm pivot and the mounts | 640 (430 to 850) | All the case loads on issue #14, on the new shape; the engine's natural frequencies on its mounts (tools/resonance); then a foundry's view of the cores | Low if drawn before the first pattern is made | Medium: both main bearing walls are below their fatigue target and must not be thinned |
-| 2 | 1 | Both cylinder heads: core the solid metal down to walls of about 5 mm | 450 (300 to 600) | Head temperature and fatigue on the new shape, by the method of model/checks/results-1798103462-e7ac/head_strength.txt | Low if drawn before the first pattern is made | High near the chamber and the exhaust ports: the head's fatigue factor there is calculated at 1.24 against a target of 1.5, and thinner metal carries less heat away |
-| 3 | 1 | Oil hose unions in aluminium instead of steel | 215 | Tightening torque of the neck and a knock on the hose tail | Low: stock motorsport parts | Low |
-| 4 | 1 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in | 176 (102 to 222) | Cranking torque against compression with one decompressor stuck; the motor's own power figure | None: a starter is bought either way | Low |
-| 5 | 1 | Camshafts bored 13 mm instead of 9 | 110 (77 to 110) | Camshaft bending and twist at 9,000 rpm, the decompressor's pins, and the speed at which oil fills the larger bore after a cold start | Low | Low to medium: the 20 mm shaft keeps 86% of its bending stiffness |
-| 6 | 2 | Head studs in Ti-6Al-4V | 269 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
-| 7 | 2 | Case joint screws in Ti-6Al-4V | 187 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
-| 8 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
-| 9 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
-| 10 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
+| 1 | 2 | Head studs in Ti-6Al-4V | 241 | Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium | High for eight made-to-order studs | Medium: thread seizure, and a changed clamp load |
+| 2 | 2 | Case joint screws in Ti-6Al-4V | 188 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
+| 3 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
+| 4 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
+| 5 | 3 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in, with a higher gear ratio | 176 (0 to 222) | The motor's own power and pinion, then model/checks/cranking.py with one decompressor stuck; room for a ratio of about 32 to 1 instead of 24 | Low: a starter is bought either way, but the idler and the starter clutch's gear change | High until the motor's power is known: a smaller motor on the present gears is calculated not to turn a cold engine |
+| 6 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
 
 Basis of each saving, by its number:
 
-1. Assumed, from model/checks/results-1798083675-4022/light_metal.txt: cutting that metal down to 6 mm would remove 0.85 kg if all the loads acted at once. The high figure is all of that and the low figure is half, because bearing seats and oilways have to stay.
-2. Assumed, from the same file: 0.83 kg of the two heads lies more than 5 mm below any surface. The high figure is about three quarters of that and the low figure about a third, because the metal near the chamber and the exhaust ports has to stay.
-3. Calculated from the densities, 2.70 and 7.85 g/cm3, for the same shape.
-4. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Its power and pinion are not stated. The outer figures are assumed.
-5. Calculated for a bore 105 mm long; the low figure is for 12 mm.
-6. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-7. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-8. Assumed, from the wall thickness measured in the model.
-9. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-10. Assumed: the same shape would save 32%, and thicker walls would take back about half.
+1. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+2. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+3. Assumed, from the wall thickness measured in the model.
+4. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
+5. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Another seller gives 0.964 kg, which would save nothing. The outer figures are assumed.
+6. Assumed: the same shape would save 32%, and thicker walls would take back about half.
 
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 41.6 |
-| After step 1 | 40.0 (39.6 to 40.4) |
-| After steps 1 and 2 | 39.2 (38.8 to 39.8) |
-| After step 1, with half as much crank inertia again | 41.0 (40.4 to 41.7) |
+| Today | 41.1 |
+| After step 2 | 40.3 (40.3 to 40.4) |
+| Today, with half as much crank inertia again | 42.1 (41.9 to 42.4) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,632 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 
@@ -180,7 +182,7 @@ Pump that covers both the heat and the bearings at every speed above:
 | Taken by the bearings and jets | 1.9 | 5.8 | 7.2 | 7.5 |
 | Left to go over the relief valve or through a cooler | 0.7 | 1.0 | 3.2 | 4.8 |
 
-Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The pump is drawn as a plain block, so neither is drawn.
+Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The four rotor sets below share this out. Their widths fit the drawn pump body, but the rotors are not drawn.
 
 Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:
 
@@ -209,7 +211,7 @@ With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa use
 
 **The filter works hard for its size.** At the rev limit each cm² of paper passes 0.11 l/min, against 0.06 to 0.1 in usual car filters. A longer element would last longer; this one should be changed at every oil change.
 
-**Relief valve.** At the rev limit it has to spill 4.3 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.8 mm. An M12 cartridge has room for that.
+**Relief valve.** At the rev limit it has to spill 4.3 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.8 mm. The drawn cartridge, M16 with a nose 11 mm across, has room for that. The oil goes back to the pump's inlet through a passage of 8 mm bore, which loses 1 kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose 165 kPa, and the pressure at the pump would rise by as much.
 
 **The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep 2.5 times its oil, because it also draws air.
 
@@ -218,11 +220,11 @@ With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa use
 | Feed | from the tank | 9,000 | 12.3 | 1.66 | 4.6 |
 | Crank chamber | half of the main bearings' oil, the rod bearings, the piston jets | 5,000 | 4.1 | 2.46 | 6.8 |
 | Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.9 | 1.39 | 3.9 |
-| Clutch chest | a quarter of the main bearings' oil, the front head, the relief valve's spill with hot oil | 9,000 | 5.8 | 1.96 | 5.4 |
+| Clutch chest | a quarter of the main bearings' oil, the front head | 1,900 | 0.9 | 1.39 | 3.9 |
 
-**The relief valve should spill into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. The clutch chest's set would then have to sweep 3.74 cm³ a turn in place of 1.96, or the chest would fill. If the spill went back to the inlet, as is usual (recalled), that set would need only 1.39.
+**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep 3.74 cm³ a turn in place of 1.39, or the chest would fill.
 
-**Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots, with five plates of 2.5 mm. The four sets need 32 mm if the relief valve spills into the inlet, and 38 mm if it spills into the chest as drawn. The drawn pump body is 26 mm long without its snout, which is too narrow for these rotors, so it is 6 or 12 mm too short.
+**Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots. The four sets are 19.2 mm wide in all, and four plates of 2.5 mm bring that to 29.2 mm. The drawn body is 29.2 mm long, and its snout, 7.6 mm thick, is the fifth plate. The outer rotors turn 2.25 mm off the shaft's axis. The body stands off it by as much, so a 38 mm outer rotor leaves 4 mm of wall. The rotors and ports are not drawn.
 
 The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm. Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.
 
