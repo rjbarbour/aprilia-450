@@ -195,7 +195,8 @@ COMMON='''  param deck: length = 116 in 105..119 "Deck height up each cylinder a
   let sel_room = formula(k, is: offset(offset(circle(r: 26.5, center: [drum_y, drum_z]) + circle(r: 10.5, center: [front_fork_y, front_fork_z]) + circle(r: 9.5, center: [112.5, -57]) + circle(r: 10.5, center: [sel_y, sel_z]) + circle(r: 9.5, center: [lever_y, lever_z]) + polygon([[134, -12.6], [190.3, -22.9], [190.3, -43.9], [176, -58], [150, -59]]), 6), -6))
   // The same with room for the lower two screws of the selector's plate
   let sel_front = formula(k, is: offset(offset(sel_room(1) + circle(r: 7.5, center: [124, -70]) + circle(r: 7.2, center: [145.5, -69]), 6), -6))
-  let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + sel_front(1) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
+  // why: the second circle at the front fork's shaft is room for the fork to swing out of the drum when the engine is put together
+  let box_shape = formula(k, is: circle(r: 33, center: [main_y, main_z]) + circle(r: 47.5, center: [out_y, out_z]) + sel_front(1) + circle(r: 10.5, center: [101.5, -26]) + polygon([[96.45, -18.8], [128, -59], [186, -59], [197, -30], [197, 45], [150.2, 78.3], [96.45, 47.2]], corner: 4))
 '''
 def frames():
     return '''  frame front_deck = place(origin: [-10.2, -deck * sin(af), deck * cos(af)], z: [0, -sin(af), cos(af)], x: [-1, 0, 0])
@@ -365,7 +366,7 @@ part "Crankcase, left half" {
   box_core = cut(box_core_plan, depth: 18)
   // why: this half carries the selector drum's smaller bearing and the left ends of both fork shafts, as the original's does. Blind seats hold the fork shafts endways
   // rough: the seats' depths are drawn to fit
-  sketch fork_seat_front_plan on yz(28.5) { boss = circle(r: 9, center: [front_fork_y, front_fork_z]) + rect(12, 9, center: [front_fork_y - 7, front_fork_z - 3]) }
+  sketch fork_seat_front_plan on yz(28.5) { boss = circle(r: 9, center: [front_fork_y, front_fork_z]) + rect(20, 9, center: [front_fork_y - 11, front_fork_z - 3]) }
   fork_seat_front = extrude(fork_seat_front_plan, 28)
   sketch drum_room_plan on yz(41.9) { room = circle(r: 25, center: [drum_y, drum_z]) + circle(r: 9, center: [147.75, -18.65]) - circle(r: 9, center: [front_fork_y, front_fork_z]) - circle(r: 9, center: [rear_fork_y, rear_fork_z]) }
   drum_room = cut(drum_room_plan, depth: 4.9)
@@ -841,8 +842,8 @@ part "Crankcase, right half" {
   // why: one of the pump's rotor sets draws from the clutch chest, and the chest had no way for gas to come in. This hole vents the chest to the first room, and drains the oil that falls there
   chest_vent = cut(along: [[-59, '''+'%s, %s' % CHEST_VENT+'''], [-66, '''+'%s, %s' % CHEST_VENT+''']], d: '''+str(CHEST_VENT_D)+''')
   mainshaft_bore = cut(along: [[-37, main_y, main_z], [-55, main_y, main_z]], d: 52)
-  mainshaft_pass = cut(along: [[-54, main_y, main_z], [-66, main_y, main_z]], d: 30)
-  // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. The first drafts had an open 30 mm hole here
+  mainshaft_pass = cut(along: [[-54, main_y, main_z], [-66, main_y, main_z]], d: 34)
+  // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. It runs on the spacer that stands between the shaft's bearing and the clutch
   input_seal_bore = cut(along: [[-58, main_y, main_z], [-66, main_y, main_z]], d: 40)
   frame input_seal_seat = place(origin: [-65, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
   output_bore = cut(along: [[-37, out_y, out_z], [-53, out_y, out_z]], d: 47)

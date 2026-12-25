@@ -186,5 +186,6 @@ lay_brg_right,12x28x8,mm,documented,"Timing lay shaft bearing, clutch side",part
 lay_brg_left,14x22x13,mm,documented,"Timing lay shaft needle bearing, generator side",parts catalogue 2006-07
 ring_brg,26x30x17,mm,documented,Needle bearing under the starter ring gear,"parts catalogue 2006-07, group 29.55, which lists two; one is drawn"
 main_bearing,ball,,documented,Kind of bearing at the clutch end of the input shaft,parts catalogue 2006-07
-out_bearing,ball,,documented,Kind of bearing beside the front sprocket,parts catalogue 2006-07
+out_bearing,roller,,documented,Kind of bearing beside the front sprocket,"service manual pp. 3-77, 3-78 and 3-80: the photographs show a cylindrical roller bearing with 13 rollers. The parts catalogue calls it a ball bearing"
+out_brg_left_x,68.6,mm,calculated,"Middle of the output shaft bearing beside the front sprocket, from the centre plane","case face round the seal on the scanned SXV (81.1, measured), less the 5 mm seal and half the bearing; that the two touch and that the RXV's case is the same are inferred. Taking the 14 mm spacer from the collar instead gives 69.4"
 oil_cooler,none,,assumed,Engine oil cooler,none is described in the sources read

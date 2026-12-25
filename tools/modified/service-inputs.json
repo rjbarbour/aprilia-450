@@ -1,0 +1,53 @@
+{
+  "_note": "Inputs to oilplan.py and valve_clearance.py: the oil filter, the oil analysis plan and the check of valve-to-piston clearance on the modified original engine (issues #76 and #73). Each entry carries its evidence status; the scripts stop if one is missing. Oil volumes, the oil interval charts and the speeds are read from inputs.json beside this file, oil and paper properties from tools/budgets/inputs.json, and the shapes of the original engine from its model in model/original. They are not repeated here.",
+  "filter": {
+    "size": {"value": [44, 19, 47.4], "unit": "mm, outside, inside and length of the MAHLE OX 805, sold in place of Aprilia 9150166", "status": "documented, retailer's figures: moto.autodoc.co.uk/mahle-original/11804109; that the 19 mm is the inside of the folded paper is assumed"},
+    "pleat": {"value": [2, 3, 4], "unit": "mm between folds at the inside of the element", "status": "assumed range; no element has been taken apart"},
+    "ends": {"value": 4, "unit": "mm of the length, in all, lost to the two end caps", "status": "assumed"},
+    "flow": {"value": [8, 12.3, 15], "unit": "l/min of hot oil through the filter at the rev limit", "status": "assumed: the middle is the custom engine's feed pump at its rev limit (calculated, tools/budgets); the original's pump has not been measured"},
+    "cold_flow": {"value": 1.6, "unit": "l/min of oil near 0 C", "status": "assumed: the custom engine's figure with its bypass open (calculated, tools/budgets)"},
+    "bypass": {"value": [55, 103], "unit": "kPa across the filter at which a usual bypass valve opens", "status": "documented: 8 to 15 psi, fram.com, the role of the oil filter bypass valve"}
+  },
+  "tank": {
+    "box": {"value": [60, 100], "unit": "mm, two sides of a plain box that holds the added oil", "status": "assumed; the space on the motorcycle has not been measured"},
+    "spare": {"value": 1.15, "unit": "ratio of the box's volume to the added oil", "status": "assumed, room for froth"},
+    "wall": {"value": 2, "unit": "mm of aluminium", "status": "assumed"},
+    "aluminium": {"value": 2.7, "unit": "g/cm3", "status": "recalled"},
+    "fittings": {"value": [100, 250], "unit": "g for ports, brackets and hose", "status": "assumed"}
+  },
+  "analysis": {
+    "speed": {"value": 40, "unit": "km/h, average over a ride", "status": "assumed, as in decision D-15"},
+    "samples": {"value": [12, 25], "unit": "hours, the first two samples", "status": "chosen in D-15"},
+    "steps_km": {"value": [2500, 5000], "unit": "km, the longer intervals of D-15", "status": "chosen in D-15, only if oil analysis supports them"},
+    "limits": {
+      "value": {"Iron": 100, "Copper": 20, "Lead": 25, "Tin": 10, "Aluminium": 20, "Chromium": 10, "Silicon": 20},
+      "unit": "parts per million by mass",
+      "status": "documented as general engine warning limits, not for this engine: Petro-Canada Lubricants, Lube Source Handbook, used oil analysis"
+    },
+    "honda": {
+      "value": {"Iron": [29, 12], "Copper": [6, 24], "Lead": [0, 6], "Tin": [4, 1], "Aluminium": [20, 6], "Chromium": [1, 0], "Silicon": [11, 7]},
+      "unit": "parts per million: one Honda CRF450L after 1,000 miles on its oil, and the laboratory's average for the model after about 580 miles",
+      "status": "documented: Blackstone Laboratories report L63099, 7 October 2019, published at pyr8moto.com/docs/2019%20CRF450L%20-%20NetMagi%20Oil%20Analysis.pdf"
+    },
+    "kit_price": {"value": 35.75, "unit": "pounds for one sample", "status": "documented 2026-12-25: oilsampling.co.uk, engine oil analysis kit; the page does not say whether VAT is included"}
+  },
+  "clearance": {
+    "least": {"value": {"inlet": 1.5, "exhaust": 2.0}, "unit": "mm along the valve, engine cold, valve clearance taken up", "status": "chosen: the larger of two motorcycle camshaft makers' figures for each valve, rounded to 0.1 mm. Megacycle asks 0.060 in for both valves, 0.050 in at the least for an inlet and 0.070 in as safest for an exhaust (megacyclecams.com/catalog/catalog.pdf); Web Cam asks 0.050 in and 0.080 in on a KTM 450 SX-F (webcamshafts.com, timing card 001581)"},
+    "floor": {"value": {"inlet": 1.3, "exhaust": 1.8}, "unit": "mm, below which the piston is refused", "status": "chosen: Megacycle's 0.050 in and 0.070 in, rounded up"},
+    "shift": {"value": [-4, -2, 2, 4], "unit": "crank degrees; plus is a later camshaft", "status": "chosen to compare"},
+    "cam_teeth_out": {"value": 1, "unit": "tooth", "status": "chosen: the usual assembly mistake"},
+    "running": {
+      "value": {
+        "Camshaft timing off by 2 crank degrees": "shift",
+        "Play in the main, rod and piston pin bearings": 0.15,
+        "Stretch of the rod at 10% overspeed": "stretch",
+        "Difference in expansion between the case, barrel, rod, piston and valve": 0.1,
+        "Error of the measurement": 0.1
+      },
+      "unit": "mm, what closes the gap when the engine runs",
+      "status": "assumed, except the two worked out in the script"
+    },
+    "rod_area": {"value": 120, "unit": "mm2, smallest section of the rod", "status": "assumed; the original's rod has not been measured"},
+    "steel": {"value": 206000, "unit": "MPa", "status": "recalled"}
+  }
+}

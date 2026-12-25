@@ -128,8 +128,9 @@ t.use('lay_circlip', 'circlip', bore=21); t.fix('lay_circlip_in', 'lay_circlip_s
 t.use('lay_bearing_right', 'bearing', bore=15, outer=32, width=9); t.fix('lay_bearing_right_in', 'right_lay_bearing', 'lay_bearing_right.base')
 # The guide and blade are drawn in the chain's own axes, so they go on the same frames as the chains (chainpath.py)
 for cy in ('front', 'rear'):
-    for n in ('chain', 'guide', 'blade'):
-        t.use('%s_%s' % (cy, n), {'chain': 'cam_chain'}.get(n, 'chain_' + n)); t.fix('%s_%s_on' % (cy, n), 'chain_' + cy, '%s_%s.base' % (cy, n))
+    for n in ('chain', 'guide', 'blade', 'blade_face'):
+        t.use('%s_%s' % (cy, n), {'chain': 'cam_chain'}.get(n, 'chain_' + n), **({'foot': CHAIN['foot_' + cy]} if n == 'guide' else {})); t.fix('%s_%s_on' % (cy, n), 'chain_' + cy, '%s_%s.base' % (cy, n))
+    t.use(cy + '_face_pin', 'dowel_pin', d=CHAIN['blade']['pin'][1], length=10); t.fix(cy + '_face_pin_in', cy + '_blade.face_pin', cy + '_face_pin.joint_face')
 
 # ---------------------------------------------------------------- cylinders, each in its own axes: origin on the case deck, Z up the bore
 sys.path.insert(0, str(paths.GENERATORS)); import camgeom
@@ -307,7 +308,7 @@ g.use('main_gear_2', 'main_gear_2'); g.fix('main_gear_2_on', 'mainshaft.axis', '
 g.use('output_collar', 'output_collar'); g.fix('output_collar_on', 'output_shaft.axis', 'output_collar.axis')
 g.use('collar_o_ring', 'o_ring', inner=25.12, cord=1.78, r_in=12.51, r_out=13.93, tall=2); g.fix('collar_o_ring_in', 'output_collar.ring_seat', 'collar_o_ring.base')
 g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.axis', 'output_sprocket.axis')
-for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
+for n in ('clutch_spacer', 'spacer_o_ring', 'clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
     g.use(n, n); g.fix(n + '_on', 'mainshaft.axis', n + '.axis')
 g.use('pressure_plate', 'pressure_plate')
 g.a('  // 0 with the clutch engaged, 1.5 with it released, and -1 engaged on plates worn by 1 mm. covers.release_turn is the arm that moves it: 7.3 deg where it meets new plates, -17.6 deg released')
@@ -328,7 +329,7 @@ g.use('bearing_plate', 'bearing_plate'); g.fix('bearing_plate_on', 'plate_seat',
 for i in (1, 2, 3):
     g.use('plate_screw_%d' % i, 'plate_screw'); g.fix('plate_screw_%d_in' % i, 'plate_tap_%d' % i, 'plate_screw_%d.seat' % i)
 g.use('out_seal', 'oil_seal', inner=32, outer=40, width=5); g.fix('out_seal_in', 'out_seal_seat', 'out_seal.base')
-g.use('input_seal', 'oil_seal'); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
+g.use('input_seal', 'oil_seal', inner=30); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
 g.use('shifter_seal', 'oil_seal', inner=15, outer=21, width=3); g.fix('shifter_seal_in', 'shifter_seal_seat', 'shifter_seal.base')
 # ---- gear selector: the original's parts on a new plate
 # why: the parts are carried over from the original engine. Only the plate and its screws are new. Everything except the shaft, its spring and the spring's pin goes in with the plate

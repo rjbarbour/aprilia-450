@@ -233,10 +233,10 @@ Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #17
 - **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
 - **One cylindrical roller bearing, SKF NUP 205 ECP, at the clutch end of the input shaft**, in place of the ball bearing of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open.
   - *Strength.* In the hardest first-gear pull on 15/44 it carries 6.2 kN, or 9.3 kN with the shock factor. The static rating over that load is 0.84 for the ball bearing, against a target of 1, and 2.90 for the roller bearing, against 1.5 (calculated; ratings and targets documented). The original on 15/48 also misses the target, at 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
-  - *Life.* It lifts the four bearings as a set from about 720 to 1,120 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
+  - *Life.* It lifts the four bearings as a set from about 730 to 1,160 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
   - *What holds the shaft endways.* The NUP type can hold a shaft both ways. The clutch hub nut appears to clamp this bearing's inner ring, so the bearing appears to hold the input shaft both ways (inferred). It has to be confirmed on the parts before the bearing is bought.
   - Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
-- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 9.2 kN, and its static rating is 1.96 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 260 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 52.5 mm from the centre plane (assumed). About 69 mm is more likely (reference data, section 11), and there the load is 7.9 kN and the ratio 2.28 (calculated).
+- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 7.9 kN, and its static rating is 2.27 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 340 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 68.6 mm from the centre plane (calculated, not measured; reference data, section 11). The first version of the correction took it at 52.5 mm, where the load would be 9.2 kN and the ratio 1.96 (calculated).
 - **No torque limit, change of sprockets or planned renewal is added for the sake of the bearings.** None is needed for 500 hours on the assumed ride, and the last two change the result very little (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
@@ -578,7 +578,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | A lighter rotor | 500 kg mm² less still leaves 240 N m to pass, and the engine would run less evenly at low speed (D-45) |
 | A bought sensor wheel beside the rotor | It adds a part, and the starter gear and the rotor fill the space beside the crank |
 
-**Not settled.** The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W. A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
+**Not settled.** The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W (assumed), against 350 W for the original's generator (documented). It covers the middle estimate of the load at speed, 259 W, but not the highest, 360 W ([`tools/budgets`](../tools/budgets/results.md)). A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -586,7 +586,7 @@ Reversal: a sample joint that slips below 450 N m; a stator and magnets that can
 
 ## D-53 Clamp, thread and shank of the custom engine's cylinder studs (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-VERSION/stud_clamp.txt).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-STUDSAVE/stud_clamp.txt).
 
 - **Finding.** The old stud was tightened to 26.5 kN. It then pulled with about 35.8 kN at full throttle, because the aluminium grows more than the steel stud. The earlier sums left out most of that rise. The M10 thread in the case, with 22 mm engaged, had a factor of about 0.9 to 1.0 on yield at that force, and it could strip before the stud broke.
 - **Thread.** The stud's lower end is now M12 x 1.25 and reaches 30.5 mm below the deck, with 27.75 mm counted as engaged. The nut end stays M10 x 1.25. The pockets below the studs are shallower or filled, so that 7.4 mm or more of metal stays below each drilled hole, and 8.2 mm or more from the stud's axis to the nearest open space beside it (measured on the model).
@@ -598,6 +598,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Gasket thickness.** The four studs press the bore's edge unevenly. A gasket of one thickness would open midway between the studs, on the two sides that face along the crank. The gasket therefore needs about 0.04 mm more thickness there. Gasket designers already vary the height of the ring round the bore for this reason ([SIMULIA conference paper](https://www.3ds.com/assets/invest/2024-01/designing-cylinder-head-gaskets-powertrains-ramkumar-17.pdf), documented).
 - **Cold engine.** At -10 °C, with the clamp 15% low, only 13 to 20 N/mm is left at the strongest cycle. The engine control unit should therefore hold back full throttle until the coolant is warm. No temperature is set yet.
 - **Assembly.** The M12 end does not pass through the 10.5 mm holes in the barrel and the head. The studs go into the cases before the barrels, and the nuts are now separate parts.
+- **Barrel pin.** The pin that sets each barrel's angle stood 1.1 mm from the wider mouth of a stud's hole. It is now 4 mm in diameter instead of 5 and stands further round the bore, with 2.8 mm or more of case metal round it (measured on the model).
 
 | Alternative | Why it was not chosen |
 |---|---|
@@ -667,3 +668,56 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a measured clamp or friction outside these ranges; a foundry that asks for thicker walls or for draft.
+
+## D-56 Filter, oil analysis plan and valve clearance check for the modified engine (2026-12-25)
+
+Drafting choices made by Claude, not by the owner, for issues #76 and #73. They add to D-15 and do not change its oil volume or intervals. Nothing has been bought, built or measured.
+
+- **Filter.** Keep Aprilia's paper element, and renew it at every oil change and at the first 12-hour sample. Its paper is large enough for the hot oil flow (calculated on an assumed fold spacing and pump flow). The parts catalogue lists no bypass valve, so whether oil can get past a blocked element has to be settled before the interval goes beyond 25 hours. Reversal: an element that proves to have less than about 120 cm² of paper, at which the middle estimate of the pump's flow, about 12 l/min at the rev limit, would pass 0.1 l/min through each cm² (calculated; the flow stands in from the custom engine, and 0.1 is the recalled upper end for usual car filters), or a spring that shows the element cannot lift.
+- **Oil analysis.** Three good samples in a row lengthen the interval by one step, and one result over its limit halves it. The limits are general ones, not Aprilia's (documented). The rules are in the [oil plan](oil-plan.md). Reversal: limits from Aprilia or readings from other engines of this type.
+- **Valve-to-piston clearance.** At least 1.5 mm at each inlet valve and 2.0 mm at each exhaust valve, cold and along the stem. A piston that leaves less than 1.3 or 1.8 mm is refused (chosen from two camshaft makers' figures). The [method](valve-clearance-method.md) subtracts the measured lift from the measured free travel. The custom engine keeps its own targets of 2.0 and 2.5 mm. Reversal: a figure from Aprilia or the piston maker, or an original engine that leaves less with no sign of contact.
+
+No mount, output shaft or port face moves.
+
+## D-62 A spacer and two shoulders that hold the custom engine's input shaft and clutch hub endways (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #278. Nothing has been built or tested. Sizes are chosen in drafting (assumed) unless marked, because no original input shaft was measured. The push, the bearing's load and its life are in [`clutch.txt`](../model/checks/results-278/clutch.txt).
+
+- **Fault.** Nothing was drawn between the clutch basket's bearing sleeve and the clutch-side bearing of the input shaft, 23 mm away. The hub nut had nothing to clamp against, and no drawn face took the inward push of the clutch release. The left bearing stood 2 mm from the shaft's shoulder. The original has a spacer under its clutch housing (documented, reference data section 4, item 14).
+- **Spacer.** A hardened steel spacer, 25 x 30 mm and 22.85 mm long, stands between the sleeve and the bearing's inner ring. A 40 mm flange at its outer end stops the basket moving inward. An O-ring of 25.12 x 1.78 mm in its bore is meant to stop engine oil creeping along the shaft into the gearbox.
+- **Shoulders.** A 31 mm collar on the shaft stands against the inner side of the same ring, so the hub nut clamps the hub, the sleeve, the spacer and the ring together. The shoulder at the left bearing now stands 0.1 mm from that bearing. The shaft can therefore move 0.1 mm endways as drawn, besides the play inside the bearings. A shim sets this on assembly.
+- **Basket.** Its sleeve is 0.15 mm longer than the basket, which is the basket's end clearance.
+- **Oil seal.** It runs on the spacer, so it changes from 25 x 40 x 7 to 30 x 40 x 7 mm. Its seat in the right case half stays, and the hole between the seal and the bearing widens from 30 to 34 mm.
+- **Path of the push.** The release pushes the hub inward with 2.27 kN (calculated). The push passes through the sleeve, the spacer and the shaft to the left bearing, and from there into the left case half. That bearing, a 6203, may carry a steady axial load of up to 2.38 kN, which is half of its static rating (documented, [SKF](https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf)). The push is 96% of that limit. If the clutch is pulled in for 3% of 500 hours (assumed), it uses about 4% of the bearing's life (calculated).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Let the larger clutch-side bearing take the push | Its outer ring goes in from the gearbox, so nothing holds it against an inward push. It would need a plate and screws inside the gearbox |
+| Keep the 25 mm seal and end the spacer outside it | The nut's clamp could then not reach the bearing |
+
+**Not settled.** The margin at the left bearing is small. The clutch to be bought must not push with more than about 2.3 kN, or the bearing has to change. The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch that brings its own spacer or releases outward.
+
+## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-VERSION/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
+
+- **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 121 MPa, 3.5 times below its fatigue strength (recalled). The nylon blade would have reached 46 MPa, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
+- **Tensioner.** Its tip needs a radius of 10 mm, so that it does not press too hard on the steel. No tensioner is chosen yet.
+- **Guide.** It stays in nylon. A foot at its free end stops 0.5 mm from the tunnel's wall, and is meant to limit how far the chain can bend it.
+- **Stator screws.** Their holes in the alternator cover are 8 mm deep instead of 9.5, and the screw heads are sunk 1.5 mm less.
+- **Weight.** The engine is 0.06 kg heavier.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Nylon with 50% glass, moulded, with a plain nylon face | Production engines use it, but a pair of blades would need a mould tool |
+| An aluminium plate of the same shape | Its fatigue strength of 95 MPa ([MakeItFrom](https://makeitfrom.com/material-properties/6082-T6-Aluminum), documented for 6082-T6) is below the stress, and the tensioner's steel tip would dent it |
+| A deeper blade of plain nylon | At 11 mm the stress would be about 14 MPa (from issue #279), too near the hot yield strength for a repeated load |
+| A steel plate in the guide too | The guide's screw holes leave too little depth for one without moving them in the barrel |
+
+**Interface.** No frame mount, output shaft or port face moves. No case half, barrel or head changes shape.
+
+Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
