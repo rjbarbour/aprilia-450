@@ -280,14 +280,15 @@ SPARE_R = [('front_joint', 0, 27, [(-44.2, -64.3), (-41.5, -62.8), (-38.6, -57.0
 def spare_pockets(hand):
     """The pockets above, for the left half (1) or the right (-1)."""
     stay, spare = (STAY_L, SPARE_L) if hand > 0 else (STAY_R, SPARE_R)
+    stay_mount = ('circle(r: 12, center: [198, -50])',) if hand > 0 else ()          # the corner above the lower rear mount in the left half, where a square corner in the pocket had a calculated stress that rose without limit (#14)
     L = ['  // why: metal that carries little load is taken out here (#207). The gearbox walls were 10 to 20 mm thick at the top and at the rear, where the round bearing housings had set the shape of the whole box; they are cut back to 5 mm from the outside, first over the full length of the gears and then above and behind the bearings. The other pockets stand in thick corners beside the crank chamber and below the cylinder decks',
          '  // rough: the oil that a pocket below a deck holds is not worked out']
     def cut(name, x, depth, plan):
         L.append('  sketch %s_plan on yz(%s) { pocket = %s }' % (name, x if hand > 0 else depth - x, plan))
         L.append('  %s = cut(%s_plan, depth: %s)' % (name, name, depth))
-    cut('box_wall_core', BOX_X, BOX_X, box_wall(BOX_TOP + ' + ' + BOX_REAR))
+    cut('box_wall_core', BOX_X, BOX_X, box_wall(BOX_TOP + ' + ' + BOX_REAR, *stay_mount))
     cut('box_top_core', TOP_X, TOP_X - BOX_X + .5, box_wall(BOX_TOP, *stay))
-    cut('box_rear_core', REAR_X, REAR_X - BOX_X + .5, box_wall(BOX_REAR, *stay))
+    cut('box_rear_core', REAR_X, REAR_X - BOX_X + .5, box_wall(BOX_REAR, *stay, *stay_mount))
     for name, x, depth, points in spare:
         cut(name + '_core', x or depth, depth, pocket_plan('polygon([%s])' % ', '.join('[%s, %s]' % q for q in points)))
     if hand < 0: cut('output_bearing_back', 65, 5.5, pocket_plan('circle(r: 22, center: [out_y, out_z]) & offset(chest_shape(1), -5)'))          # 5.5 mm stays behind the output shaft's right bearing, and 5 mm in the chest's wall
@@ -325,12 +326,14 @@ part "Crankcase, left half" {
   // rough: the loads that reach this mount from the frame are not known
   sketch lug_rib_plan on xz(37.8) { rib = polygon([[50, 125], [74, 123], [74, 160], [68, 160], [50, 144]]) }
   lug_rib = extrude(lug_rib_plan, 32.4, both: true)
-  sketch lug_toe_plan on yz(50) { toe = polygon([[-34, 142], [-21.6, 142], [-10, 124], [-10, 117.5], [-34, 117.5]]) }
+  sketch lug_toe_plan on yz(50) { toe = offset(offset(polygon([[-34, 160], [-20.18, 160], [-20.98, 141], [-10, 124], [-10, 117.5], [-34, 117.5]]), 6), -6) }
   // the wedge stops 4.5 mm short of the rear cam chain's side plate, which runs past it at x = 78.5
+  // why: the rib's rear face stood 0.7 mm in front of the lug's, so the radius at their foot stopped in a sharp corner at x = 68 (#14). The wedge now carries one rear face and one 6 mm radius across the rib and the lug, and its top follows the rib's slope
   lug_toe = extrude(lug_toe_plan, 24)
+  sketch lug_toe_top_plan on xz(37.8) { above = polygon([[49, 143.11], [68, 160], [68, 161], [49, 161]]) }
+  lug_toe_top = cut(lug_toe_top_plan, depth: 20, both: true)
   // the wedge passes over the head of case screw 16, at (-23, 112), so it is cut back to let the screw and its key in
   lug_key_way = cut(along: [[65, -23, 112], [80, -23, 112]], d: 16)
-  lug_corner_rear = fillet(edges(near: [73, -21.6, 142]), 6)
   lug_corner_front = fillet(edges(near: [73, -64.6, 104.5]), 4)
 
 '''+frames()+'''
@@ -357,7 +360,8 @@ part "Crankcase, left half" {
   // why: the wall was 6 mm thick until its fatigue factor was found to be 1.22 in the left half and 1.29 in the right, against a target of 1.5 (calculated, #14, D-44). It is now 8 mm thick, and a rim 5 mm wide and 4 mm deep is left behind it round the notch. Behind the places with the highest stress, the metal is left solid from the wall to the outer wall. The corner of the gap in front of the wall is rounded beside the notch, and the upper rib in the gap runs out to the gap's edge, because its free end left a sharp corner with a high stress
   sketch rim_core_plan on yz(49) { behind = offset(offset(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) - circle(r: 14, center: [45, 22]) - rect(16, 36, center: [-5.14, 51.8], turn: -21.5 deg) - circle(r: 5, center: [-16, 52]) - (offset((round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66)), 5) - slot(from: [-13, 24], to: [2.5, 63], width: 26)), -3.5), 3.5) }
   rim_core = cut(rim_core_plan, depth: 4)
-  sketch chamber_core_plan on yz(60) { ring = round(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) - circle(r: 14, center: [45, 22]) - rect(16, 36, center: [-5.14, 51.8], turn: -21.5 deg) - circle(r: 5, center: [-16, 52]), 3.5) + round(round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 59), 3) }
+  // why: on the gearbox side the hollow now reaches the end of the opening in the wall below it, at 66 mm radius. It used to stop at 59 mm, and the ledge that this left met the wall in a square corner where the calculated stress rose without limit (#14)
+  sketch chamber_core_plan on yz(60) { ring = round(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-15.76, 39.47], turn: 111.766 deg) - circle(r: 10, center: [-46.26, -12.80]) - circle(r: 14, center: [45, 22]) - rect(16, 36, center: [-5.14, 51.8], turn: -21.5 deg) - circle(r: 5, center: [-16, 52]), 3.5) + round(round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & (circle(r: 59) + (circle(r: 66) & rect(12, 60, center: [55 * sin(ar) + 25 * cos(ar), 55 * cos(ar) - 25 * sin(ar)], turn: -ar))), 3) }
   chamber_core = cut(chamber_core_plan, depth: 11)
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [45, 20.51, 20.51]) + edges(near: [45, 5, -28.57]) + edges(near: [45, -28.9, 2]), 2.5)
@@ -463,7 +467,7 @@ part "Crankcase, left half" {
   rear_mouth = cut(r_mouth_plan, depth: 48)
   sketch r_skirt_plan on rear_cut { m = circle(d: 78.5) }
   // why: the cylinder bore would cut the second wall and the rib beside it in a square corner, which fell far below the fatigue target. A wider opening with rounded corners is cut first, right through to the bore, so that the bore no longer touches the wall
-  sketch bearing_wall_notch_plan on yz(49) { notch = (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66)) }
+  sketch bearing_wall_notch_plan on yz(49) { notch = round(round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66), 3) }
   bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 14)
   // why: the oil tube for the rear cylinder head ends in a sharp corner on the bearing wall, where the first 8 mm wall had its highest stress (#14), so that corner and the tube's foot are rounded
   head_feed_end = fillet(edges(near: [53, 5, 58.7]), 3)
@@ -535,6 +539,8 @@ part "Crankcase, left half" {
   frame rear_lug_corner_side = place(origin: [30.5, 193.7, 0], z: [1, -1, 0], x: [1, 1, 0])
   sketch rear_lug_corner_plan on rear_lug_corner_side { corner = rect(12, 34, center: [6, -83]) + (circle(r: 8, center: [8, -66]) & rect(12, 12, center: [6, -62])) }
   rear_lug_corner = cut(rear_lug_corner_plan, depth: 12, both: true)
+  // why: the recess for the frame's lug met the lug's side in a square corner, where the calculated stress rose without limit (#14)
+  rear_lug_roof = fillet(edges(near: [31.5, 197.6, -55]), 3)
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
@@ -650,6 +656,7 @@ part "Crankcase, right half" {
   sketch lug_toe_plan on yz(-50) { toe = polygon([[-26, 146], [-29, 146], [-34, 139.7], [-43, 129], [-43, 127], [-36, 123.5], [8, 123.5], [8, 130], [-26, 130]]) }
   lug_toe = extrude(lug_toe_plan, 28.6, down: true)
   lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 8)
+  lug_corner_side = fillet(edges(near: [-74, -37.24, 135.87]), 3)
   // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
   pressure_boss = tube(along: [['''+on_pressure(0)+'''], ['''+on_pressure(19)+''']], d: 18)
   main_feed_boss = tube(along: [[-'''+str(FEED_X)+''', '''+str(GY)+''', '''+str(GZ)+'''], [-'''+str(FEED_X)+''', '''+on_feed(FACE_R + 6.5)+''']], d: 13)
