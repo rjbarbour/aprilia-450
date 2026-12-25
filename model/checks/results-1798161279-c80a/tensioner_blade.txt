@@ -24,6 +24,7 @@ steel plate | worn | rear | 196 | 140 | 57 | 68 | 0.05
 The steel plate's fatigue factor is 3.5 on 430 MPa. The nylon blade's stress was above the 20 MPa at which hot, moist PA66 yields, so its bend is only a sign that it was too weak.
 Tensioner's tip with a radius of 4.5 mm: contact stress 2588 MPa under 140 N, against 2055 MPa at HRC 58
 Tensioner's tip with a radius of 10 mm: contact stress 1534 MPa under 140 N, against 2055 MPa at HRC 58
+  Known fault: this leaves out the force where a worn chain bends sharply over the blade's end. With it the tensioner carries about 395 N, and the stress is above the limit (known fault 20 in model/README.md)
   The contact moves up to 3.2 mm off the tip's middle; the plunger is 4.5 mm in radius
 Nylon face: 0.51 MPa on the plate. When 110 K warmer it grows 0.54 mm more than the plate between the pivot and the pin; the pin's slot leaves 0.7 mm each way
 
