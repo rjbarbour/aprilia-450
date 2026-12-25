@@ -25,7 +25,7 @@ from unit_loads import EDGES, GAUSS, MODULUS, POISSON, Loads, Solver, log, read,
 
 OUT, MAIN = [parameter("case_left", k) for k in ("out_y", "out_z")], [SIZE["main_y"], SIZE["main_z"]]
 # Gearbox bearings: y, z, radius and the x limits of each seat, from cases.py
-SEATS = {"outL": (*OUT, 26, 54, 71), "outR": (*OUT, 23.5, -54, -37), "shL": (*MAIN, 23.5, 37, 54), "shR": (*MAIN, 26, -56, -37)}
+SEATS = {"outL": (*OUT, 26, 54, 71), "outR": (*OUT, 23.5, -54, -37), "shL": (*MAIN, SIZE["input_left_d"] / 2, 37, 40 + SIZE["input_left_w"]), "shR": (*MAIN, 26, -56, -37)}
 CRANK = 47., -47.           # the middles of the main bearings, x
 FULL = 47.5                 # N m at the crank, the upper torque estimate of tools/loadcases
 GEARS = 1, 2                # first gear loads the seats of the clutch side most, and second gear the input shaft's left seat (tools/duty)
