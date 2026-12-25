@@ -485,14 +485,14 @@ A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect th
 | Starter | original, 480 W | about 600 W, a complete drive from one donor engine | original documented, reference data section 2; custom a proposal in [`data/bom.md`](../data/bom.md) |
 | Decompressor | original, kept free | a pin in each exhaust lobe, meant to let go at about 1,540 rpm (D-22) | failure record, failure 8; calculated |
 | Crank position sensor | original | Bosch Motorsport IS-C inductive sensor in the alternator cover, reading eleven teeth and one gap on the rotor (D-52) | drawn, not tried; [`build.txt`](../model/checks/results-1798158310-d662/build.txt) |
-| Generator | 350 W | 350 W | original documented, reference data section 2; custom assumed to match it |
+| Generator | 350 W | 300 W | original documented, reference data section 2; custom is the target of D-52 (assumed), with no stator or magnets chosen |
 | Electrical load at speed | not worked out | 259 W (178 to 360) | calculated from assumed loads, `tools/budgets` |
-| Electrical load at idle, against what the generator gives there | not worked out | 195 W against 122 W | calculated from an assumed share of rated output, `tools/budgets` |
+| Electrical load at idle, against what the generator gives there | not worked out | 195 W against 105 W | calculated from an assumed share of rated output, `tools/budgets` |
 | Injector size | original | 105 g/min or more each | calculated, `tools/budgets` |
 | Fuel pressure | about 3.6 bar | the same (proposal) | documented, reference data section 15 |
 | Engine computer | original, with a new map and the 10,000 rpm limiter | programmable, with knock and mixture control | D-15; proposal, [improvements survey](reference/improvements-since-2006.md) |
 
-1. **The battery may run down at idle with the fan on,** because the load is higher than the generator's output there. Measure the generator's output at idle before choosing one.
+1. **The battery may run down at idle, with or without the fan,** because the load is higher than the generator's output there. Without the fan the load is 135 W. At speed, the upper estimate of the load, 360 W, is above the 300 W target as well. Measure the generator's output at idle before choosing one.
 2. **Ask the maker whether the engine computer supports uneven firing before buying it.** At least one maker lists it as "application dependent" (documented, same survey).
 3. **Whether the original computer accepts a new rev limit is not confirmed.** If it does not, the modified engine needs another computer or another way to hold 10,000 rpm.
 4. **No starting torque has been calculated,** so neither starter is shown to be big enough for a cold engine.
