@@ -1,9 +1,9 @@
 Build of model version STUDSAVE (model/README.md).
-488 bodies, 40.55 kg. No overlaps at the drawn pose, in the quick look at the meshes.
-The bodies whose mass differs from version 1798161279-c80a, or that are new:
+494 bodies, 40.668 kg. No overlaps at the drawn pose, in the quick look at the meshes.
+The bodies whose mass differs from version 1798162274-6564, or that are new:
 
 "case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1636893 mm3, 4.387 kg
-"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1677110 mm3, 4.495 kg
+"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1679426 mm3, 4.501 kg
 "case_screw_14": about x -20..72, y 79.75..94.25, z 47.78..62.22 mm, 4075 mm3, 32 g
 "case_dowel_14": about x -6..6, y 81.51..92.5, z 49.5..60.5 mm, 537 mm3, 4.2 g
 "front.case_pin": about x 15.2..19.2, y -68.66..-58.43, z 99.88..109.38 mm, 126 mm3, 0.99 g

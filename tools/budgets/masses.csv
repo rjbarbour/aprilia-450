@@ -1,6 +1,6 @@
 body,grams
 case_left,4387
-case_right,4495
+case_right,4501
 case_screw_1,23.6
 case_screw_2,30.5
 case_screw_3,30.5
@@ -85,7 +85,7 @@ timing.rear_guide,13.7
 timing.rear_blade,28.8
 timing.rear_blade_face,6.2
 timing.rear_face_pin,0.55
-front.barrel,748.3
+front.barrel,748.4
 front.spigot_ring,2.5
 front.case_pin,0.99
 front.head_dowel_a,6.2
@@ -197,7 +197,7 @@ front.inlet_screw_b,8.8
 front.injector,48.8
 front.fuel_cap,12.5
 front.fuel_cap_screw,4.4
-rear.barrel,748.3
+rear.barrel,748.4
 rear.spigot_ring,2.5
 rear.case_pin,0.99
 rear.head_dowel_a,6.2
