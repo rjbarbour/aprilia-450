@@ -306,7 +306,7 @@ The lives are calculated by ISO 281 with a shock factor of 1.5 (assumed), in [`t
 | Modified engine, as Aprilia fitted them | 1,000 h | 880 h | 780 h |
 | Modified engine, with D-30's roller bearing at the clutch end | 1,940 h | 1,630 h | 1,380 h |
 
-The custom engine's set reaches about 1,690 hours at 42 N m and 1,220 on its upper torque estimate (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). It has the same two roller bearings since decision D-61. That decision also put its gears in the original's order. With a ball bearing at the clutch end the set would reach about 720 hours on the upper estimate (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
+The custom engine's set reaches about 1,690 hours at 42 N m and 1,230 on its upper torque estimate (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). It has the same two roller bearings since decision D-61. That decision also put its gears in the original's order. With a ball bearing at the clutch end the set would reach about 730 hours on the upper estimate (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 
 **Ways to lengthen the modified engine's life.** Each was worked out in [`gearbox.md`](../tools/modified/gearbox.md):
 

@@ -357,6 +357,7 @@ def run(net, rpm, engine, shared, phases, duration, centre, cycles=40, tol=2e-3,
                                 np.array(phases, float), deg, engine["vol"], engine["ain"], engine["aex"], done, shared["burned_fraction"], (b, sp, ah, ap, vd),
                                 (float(shared["wall_head"]), float(shared["wall_piston"]), float(shared["wall_liner"])), tuple(map(float, shared["woschni"])),
                                 (uu, ru, ub, rb), net.air, cycles, tol, cfl, record, 0.0)
+    if record and len(kept) == record: raise ValueError(f"the last cycle at {rpm:g} rpm fills all {record} rows of the recording, so its end may be missing: allow more rows")
     fr = shared["friction"]; out = []
     for w in res:
         imep = w[0] / vd; fmep = (fr[0] + fr[1] * w[4] / 1e5 + fr[2] * sp + fr[3] * sp * sp) * 1e5
