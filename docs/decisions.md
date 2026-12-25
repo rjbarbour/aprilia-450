@@ -588,7 +588,7 @@ Reversal: a sample joint that slips below 450 N m; a stator and magnets that can
 
 ## D-53 Clamp, thread and shank of the custom engine's cylinder studs (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-1798169773-fb0b/stud_clamp.txt).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-1798171408-44dd/stud_clamp.txt).
 
 - **Finding.** The old stud was tightened to 26.5 kN. It then pulled with about 35.8 kN at full throttle, because the aluminium grows more than the steel stud. The earlier sums left out most of that rise. The M10 thread in the case, with 22 mm engaged, had a factor of about 0.9 to 1.0 on yield at that force, and it could strip before the stud broke.
 - **Thread.** The stud's lower end is now M12 x 1.25 and reaches 30.5 mm below the deck, with 27.75 mm counted as engaged. The nut end stays M10 x 1.25. The pockets below the studs are shallower or filled, so that 7.4 mm or more of metal stays below each drilled hole, and 8.2 mm or more from the stud's axis to the nearest open space beside it (measured on the model).
@@ -664,9 +664,10 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
   - The narrow notch between the rear boss of the breather separator and the wall below the left lug is filled.
   - The recess for the frame's lug at each lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame.
   - The gearbox pockets of issue #207 stop short of those mounts.
-  - The hollow behind the left bearing wall reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall.
+  - Next to the left bearing wall, the hollow behind it reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall. The wider part is 4.5 mm deep and leaves 5 mm of metal to the alternator chest's pocket. In version `1798169773-fb0b` it was 11 mm deep, and that made a hole of about 68 mm² between the crank chamber and the chest (measured on the model). That version should not be used.
+  - The alternator chest's pocket beside the same hollow keeps to 63 mm radius, so that 4.0 mm of metal stands between them from x 58.5 to 60 mm. It was 2.0 mm, also before D-55 (measured on the model).
 - **Upper mount lugs.** The rear wheel force that each lug carries at a fatigue factor of 1.5 is now 5.4 kN on the left and 7.1 kN on the right. Elements of 0.6 and 0.3 mm agree within 0.1 kN. The movements at the lugs come from the whole-case solve of an older shape (calculated). The left lug stays below the 6.5 kN taken for a hard landing (assumed).
-- **Still below the target.** The gearbox's end wall in the left half has a fatigue factor of 0.8 to 1.0 in first and second gear at 47.5 N m, against 1.5 (calculated). Version `1798169773-fb0b` still has that wall, and the whole-case solve on its shape had not finished when it was saved. Both are for the next change to the case halves (issue #14).
+- **Still below the target.** The gearbox's end wall in the left half has a fatigue factor of 0.8 to 1.0 in first and second gear at 47.5 N m, against 1.5 (calculated). Version `1798171408-44dd` still has that wall, and the whole-case solve on its shape had not finished when it was saved. Both are for the next change to the case halves (issue #14).
 
 | Alternative | Why it was not chosen |
 |---|---|
@@ -708,7 +709,7 @@ No mount, output shaft or port face moves.
 
 ## D-58 A changed cylinder head for the custom engine, for studs that pull harder when hot (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #249, #208 and #13. It replaces the factors of D-51. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798169773-fb0b/head_strength.txt).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #249, #208 and #13. It replaces the factors of D-51. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798171408-44dd/head_strength.txt).
 
 - **Fault.** D-51 used the cold clamp of the studs, 26.5 kN each, for every case. The head, barrel and case grow more than the steel studs, so the studs pull harder when hot. With those forces the head of D-51 had a lowest factor of 1.28 at full throttle, against a target of 1.5 (assumed).
 - **Stud forces.** Decision D-53 reduced the stud's shank to 7.5 mm and its clamp to 21 kN. Each stud then pulls 29.3 kN at 9,000 rpm and full throttle, 28.5 kN at a steady 70 mph and 27.5 kN with all metal at 100 °C, and up to 1.0 kN more at the strongest gas force. At full throttle 58% of the clamp lies at the bore's edge, and 61% of what the gas leaves. The load there is about 36% above its mean towards the inlet and exhaust sides, and 36% below it between them, with a gasket that is up to 0.04 mm thicker there. The head of D-51 has 1.44 with these forces.
@@ -816,7 +817,7 @@ Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch t
 
 ## D-63 Lighter case halves in the custom engine (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #207. Nothing has been built or tested. The figures are calculated unless marked, and are in [`case_weight.txt`](../model/checks/results-1798169773-fb0b/case_weight.txt). The factors are for fatigue. They use a strength of 52.5 MPa for cast A356-T6 (assumed), against a target of 1.5 (assumed).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #207. Nothing has been built or tested. The figures are calculated unless marked, and are in [`case_weight.txt`](../model/checks/results-1798171408-44dd/case_weight.txt). The factors are for fatigue. They use a strength of 52.5 MPa for cast A356-T6 (assumed), against a target of 1.5 (assumed).
 
 - **Weight.** The two halves are about 450 g lighter for these changes: 411 g from the pockets and about 40 g from thinner skins and ribs. Other work in the same save put about 170 g back, so the halves went from 9.16 to 8.89 kg. The castings keep their number, alloy and process, so the only extra cost should be more detail in their printed cores (assumed; no foundry has been asked).
 - **Gearbox walls.** The top and rear walls of the gearbox were 10 to 20 mm thick (measured in the model), because the round bearing housings had set the shape of the whole box. They are now 5 mm.
@@ -865,7 +866,7 @@ Reversal: bought rotors of another width or offset, a relief cartridge with anot
 
 ## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-1798169773-fb0b/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-1798171408-44dd/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
 
 - **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 145 MPa when it is new and 184 MPa when it is worn by 1%, 2.3 times below the steel's fatigue strength (recalled). The nylon blade would have reached about 51 MPa with a new chain, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
 - **Tensioner.** Its tip needs a radius of 12 mm, so that it does not press too hard on the steel. The contact stress is at most 1,885 MPa against a limit of 2,055. No tensioner is chosen yet.

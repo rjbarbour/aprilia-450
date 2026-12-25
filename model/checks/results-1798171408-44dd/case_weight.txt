@@ -5,7 +5,7 @@ Factors for the gears are for a load that comes and goes. Factors for firing add
 1. WEIGHT, from the volumes of the built halves at 2.68 g/cm3, grams
                                        left    right   both
 version 1798163275-38eb, before        4496    4668    9164
-version 1798169773-fb0b                4387    4501    8888
+version 1798171408-44dd                4387    4501    8888
 the same, built without the pockets    4557    4742    9299
 The pockets take out 411 g. Skins and ribs of 4 mm instead of 5 mm take out about 40 g more (from the volumes of an earlier shape).
 Other work in the same save put about 170 g into the halves: the upper mount lugs, the ring dowel, the radii and the tubes and bosses for oil and breathing.
