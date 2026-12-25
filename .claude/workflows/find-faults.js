@@ -3,28 +3,37 @@ export const meta = {
   description: 'Trial, read-only: pin one pull request commit, list possible faults, keep only those a second agent cannot disprove',
 }
 
-// A trial of saved workflows (issue #124). Three fixed steps, three agents at most, nothing changed.
+// A trial of saved workflows (issue #124). Four agents at most, nothing changed.
 //
 //   /find-faults 111
-//   /find-faults {"pr": 111, "commit": "24daf45e87aacf41750c8d0cc76f2a9761d55e81"}
-//
 //   /find-faults {"pr": 111, "commit": "24daf45e87aacf41750c8d0cc76f2a9761d55e81", "dir": "/path/to/the/clone"}
 //
-// With no commit it reads the pull request's newest commit. Give a commit to read the pull request as it stood earlier.
-// Give dir when the session's working folder is not the clone; every Git command then runs in that folder.
-// It uses only what https://code.claude.com/docs/en/workflows showed on 2026-12-23:
-// agent() with label and schema, phase(), log() and args.
+// Inputs, all but pr optional:
+//   commit     read the pull request as it stood at this commit; without it, its newest commit
+//   dir        the clone's folder, when the session's working folder is not the clone
+//   checks     true to run tools/checks.sh at that commit in a temporary worktree; without it no check is run
+//   pin_model  a model name for step 1, which only runs one command, for example "haiku"
+//
+// Steps: 1 pin the commit; 2 one reviewer lists possible faults while another agent lists every figure the
+// change adds to a document with the status it is marked with; 3 a second reviewer must show each fault
+// from the text. The script, not an agent, decides which figures lack one of the five statuses and which
+// faults were shown.
 
 const HEX40 = /^[0-9a-f]{40}$/
 const MAX_FAULTS = 12
+const MAX_FIGURES = 80
+const STATUSES = ['measured', 'documented', 'calculated', 'recalled', 'assumed']
 
 const input = typeof args === 'object' && args !== null ? args : { pr: args }
 const pr = Number(input.pr)
 const want = input.commit === undefined ? '' : String(input.commit)
-if (!Number.isInteger(pr) || pr < 1) return stopped('input', 'give a pull request number, for example /find-faults 111')
 const dir = input.dir === undefined ? '' : String(input.dir)
+const runChecks = input.checks === true
+const pinModel = input.pin_model === undefined ? '' : String(input.pin_model)
+if (!Number.isInteger(pr) || pr < 1) return stopped('input', 'give a pull request number, for example /find-faults 111')
 if (want && !HEX40.test(want)) return stopped('input', 'the commit must be all 40 characters of its hash')
 if (dir && !/^\/[A-Za-z0-9_.\/-]+$/.test(dir)) return stopped('input', 'dir must be a full path made of letters, digits, dot, dash, underscore and slash')
+if (pinModel && !/^[a-z0-9.-]+$/.test(pinModel)) return stopped('input', 'pin_model must be a model name in small letters')
 const git = dir ? `git -C ${dir}` : 'git'
 
 function stopped(at, why) {
@@ -33,6 +42,21 @@ function stopped(at, why) {
 }
 
 // ---------------------------------------------------------------- step 1: pin the commit, run its checks
+
+const CHECKS = `dir=$(mktemp -d)
+git worktree add -q --detach "$dir/tree" "$commit" || stop "git worktree add failed"
+if [ -f "$dir/tree/tools/checks.sh" ]; then
+  if (cd "$dir/tree" && bash tools/checks.sh) >"$dir/checks.log" 2>&1; then
+    echo "STATE=passed"
+  else
+    echo "STATE=failed"
+    sed -n '/^FAILED:/,$p' "$dir/checks.log" | sed '1d;s/^ *//;/^$/d;s/^/FAILED=/'
+  fi
+else
+  echo "STATE=no check list"
+fi
+git worktree remove --force "$dir/tree"
+rm -rf "$dir"`
 
 const PIN = `set -u
 pr=${pr}
@@ -56,22 +80,9 @@ base=$(git merge-base "$commit" "$main") || stop "no common commit with main"
 echo "COMMIT=$commit"
 echo "BASE=$base"
 git diff --name-only "$base" "$commit" | sed 's/^/FILE=/'
-dir=$(mktemp -d)
-git worktree add -q --detach "$dir/tree" "$commit" || stop "git worktree add failed"
-if [ -f "$dir/tree/tools/checks.sh" ]; then
-  if (cd "$dir/tree" && bash tools/checks.sh) >"$dir/checks.log" 2>&1; then
-    echo "STATE=passed"
-  else
-    echo "STATE=failed"
-    sed -n '/^FAILED:/,$p' "$dir/checks.log" | sed '1d;s/^ *//;/^$/d;s/^/FAILED=/'
-  fi
-else
-  echo "STATE=no check list"
-fi
-git worktree remove --force "$dir/tree"
-rm -rf "$dir"`
+${runChecks ? CHECKS : 'echo "STATE=not asked"'}`
 
-phase('Checks')
+phase('Pin')
 const pinned = await agent(
   `This step only runs one command and copies what it prints. Do not review anything, do not fix anything, and do not run any other command.
 
@@ -81,16 +92,17 @@ Run this${dir ? '' : ' from the top folder of the repository'}, exactly as writt
 ${PIN}
 \`\`\`
 
-It reads from Git and writes only to a temporary folder, which it removes. It fetches from GitHub only if the commit is not already in this clone. If it does fetch and this is the owner's computer, the section "GitHub credentials" in AGENTS.md applies to the fetch.
+${runChecks ? 'It reads from Git, adds a temporary worktree to run the checks in, and removes it.' : 'It only reads from Git.'} It fetches from GitHub only if the commit is not already in this clone. If it does fetch and this is the owner's computer, the section "GitHub credentials" in AGENTS.md applies to the fetch.
 
 Copy its output into the answer: "state" from the STATE line, "why" from the WHY line if there is one, "commit" from COMMIT, "base" from BASE, "files" from every FILE line in order, "failed" from every FAILED line in order. If the command could not be run at all, answer state "not run" and say why.`,
   {
-    label: 'pin and check',
+    label: 'pin',
+    ...(pinModel ? { model: pinModel } : {}),
     schema: {
       type: 'object',
       required: ['state'],
       properties: {
-        state: { type: 'string', enum: ['passed', 'failed', 'no check list', 'not run'] },
+        state: { type: 'string', enum: ['passed', 'failed', 'no check list', 'not asked', 'not run'] },
         why: { type: 'string' },
         commit: { type: 'string' },
         base: { type: 'string' },
@@ -101,12 +113,12 @@ Copy its output into the answer: "state" from the STATE line, "why" from the WHY
   },
 )
 
-if (!pinned) return stopped('checks', 'the step gave no answer')
-if (pinned.state === 'not run') return stopped('checks', pinned.why || 'the command did not run')
-if (!HEX40.test(pinned.commit || '') || !HEX40.test(pinned.base || '')) return stopped('checks', 'the step did not name the commit and its base')
-if (want && pinned.commit !== want) return stopped('checks', `the step pinned ${pinned.commit}, not the commit asked for`)
+if (!pinned) return stopped('pin', 'the step gave no answer')
+if (pinned.state === 'not run') return stopped('pin', pinned.why || 'the command did not run')
+if (!HEX40.test(pinned.commit || '') || !HEX40.test(pinned.base || '')) return stopped('pin', 'the step did not name the commit and its base')
+if (want && pinned.commit !== want) return stopped('pin', `the step pinned ${pinned.commit}, not the commit asked for`)
 const files = pinned.files || []
-if (!files.length) return stopped('checks', 'the commit changes no file')
+if (!files.length) return stopped('pin', 'the commit changes no file')
 
 const commit = pinned.commit
 const base = pinned.base
@@ -118,54 +130,113 @@ ${files.map(f => `- ${f}`).join('\n')}
 
 Read the change with \`${git} diff ${base} ${commit}\`, and a whole file as it stood with \`${git} show ${commit}:PATH\`. Read the rules with \`${git} show ${commit}:AGENTS.md\`.
 
-Read only through those Git commands. The files in the working folder may be a later version in which faults are already put right, so do not read them. Do not open the pull request on GitHub, its comments or its reviews, and do not look at any later commit. Change nothing: no edits, no commits, no comments.`
+Read only through Git commands that name this commit (diff, show, grep and ls-tree are enough). The files in the working folder may be a later version in which faults are already put right, so do not read them. Do not open the pull request on GitHub, its comments or its reviews, and do not look at any later commit. Change nothing: no edits, no commits, no comments.`
 
-// ---------------------------------------------------------------- step 2: one reviewer lists possible faults
+// ---------------------------------------------------------------- step 2: faults and figures, side by side
 
-phase('Find')
-const review = await agent(
-  `Review one change and list its possible faults.
+const FIND = `Review one change and list its possible faults.
 
 ${READING}
 
-Judge the change against the eight numbered rules under "Code Review Rules" in AGENTS.md, and for plain mistakes: a wrong figure, a calculation that does not do what it says, a statement the cited source does not support.
+Go through the eight numbered rules under "Code Review Rules" in AGENTS.md one at a time, in order, and check the whole change against each before moving to the next. Then look for plain mistakes: a wrong figure, a calculation that does not do what it says, a statement that another line of the repository or the cited source contradicts.
 
-List at most ${MAX_FAULTS} faults, the most serious first. A fault must be in a line this change adds or alters. For each one give the file, the line number in the file at this commit, the rule's number (0 for a plain mistake), one sentence saying what is wrong, and the exact text of the line or part of the line that shows it. If you find none, answer with an empty list.`,
-  {
-    label: 'find',
-    schema: {
-      type: 'object',
-      required: ['faults'],
-      properties: {
-        faults: {
-          type: 'array',
-          items: {
-            type: 'object',
-            required: ['file', 'line', 'rule', 'claim', 'quote'],
-            properties: {
-              file: { type: 'string' },
-              line: { type: 'integer' },
-              rule: { type: 'integer' },
-              claim: { type: 'string' },
-              quote: { type: 'string' },
-            },
+List at most ${MAX_FAULTS} faults, the most serious first. A fault must be in a line this change adds or alters. Leave out anything that is only a matter of taste in the wording. For each one give the file, the line number in the file at this commit, the rule's number (0 for a plain mistake), one sentence saying what is wrong, and the exact text of the part of the line that shows it, copied from that one line. If you find none, answer with an empty list.`
+
+const FIGURES = `List the figures that one change adds to documents, with the evidence status each is marked with. Do not judge them; only record what the text says.
+
+${READING}
+
+A document here is a file of prose: a file ending .md, or a text file of instructions. Leave out result files (anything under a folder named results-..., and files named results.md), data files and code.
+
+A figure is a quantity the text states: a number with a unit, a count of parts, a ratio, a factor or a percentage. Leave out dates, version numbers, issue and decision numbers, section numbers, part numbers, file names and the names of sizes such as M8.
+
+Take every figure in a line this change adds or alters, in the order they appear, up to ${MAX_FIGURES}. If one line states several figures of the same kind under one status, give them as one entry. For each entry give:
+- the file and the line number in the file at this commit;
+- "figure": the figure as written, with its unit;
+- "status": the word the text itself uses to say what kind of evidence the figure is, copied as written, for example measured, documented, calculated, recalled, assumed, reported, estimated, claimed. Use the word that applies to this figure, whether it is beside the figure or in a sentence, heading or table column that plainly covers it. If the text gives none, answer with an empty string;
+- "status_line": the line number where that word is, or 0;
+- "source": what the text cites for the figure, copied as written (a file, a link, a numbered reference), or an empty string if it cites nothing.`
+
+function findSchema() {
+  return {
+    type: 'object',
+    required: ['faults'],
+    properties: {
+      faults: {
+        type: 'array',
+        items: {
+          type: 'object',
+          required: ['file', 'line', 'rule', 'claim', 'quote'],
+          properties: {
+            file: { type: 'string' },
+            line: { type: 'integer' },
+            rule: { type: 'integer' },
+            claim: { type: 'string' },
+            quote: { type: 'string' },
           },
         },
       },
     },
-  },
+  }
+}
+
+function figuresSchema() {
+  return {
+    type: 'object',
+    required: ['figures'],
+    properties: {
+      figures: {
+        type: 'array',
+        items: {
+          type: 'object',
+          required: ['file', 'line', 'figure', 'status', 'source'],
+          properties: {
+            file: { type: 'string' },
+            line: { type: 'integer' },
+            figure: { type: 'string' },
+            status: { type: 'string' },
+            status_line: { type: 'integer' },
+            source: { type: 'string' },
+          },
+        },
+      },
+    },
+  }
+}
+
+phase('Find')
+const [review, listed] = await pipeline(['find', 'figures'], kind =>
+  kind === 'find'
+    ? agent(FIND, { label: 'find', schema: findSchema() })
+    : agent(FIGURES, { label: 'figures', schema: figuresSchema() }),
 )
 
 if (!review) return stopped('find', 'the reviewer gave no answer')
 const proposed = (review.faults || []).slice(0, MAX_FAULTS).map((f, i) => ({ id: i + 1, ...f }))
 
-// ---------------------------------------------------------------- step 3: a second agent tries to disprove each one
+// The script decides which figures lack a status: the word must be one of the five in AGENTS.md.
+function statusOf(word) {
+  const w = String(word || '').toLowerCase()
+  return STATUSES.find(s => new RegExp(`\\b${s}\\b`).test(w)) || ''
+}
+const figures = listed ? (listed.figures || []).slice(0, MAX_FIGURES) : []
+const figuresFlagged = figures
+  .map(f => {
+    const why = []
+    if (!String(f.status || '').trim()) why.push('no status')
+    else if (!statusOf(f.status)) why.push(`status "${f.status}" is not one of the five`)
+    if (!String(f.source || '').trim()) why.push('no source')
+    return { ...f, why }
+  })
+  .filter(f => f.why.length)
+
+// ---------------------------------------------------------------- step 3: a second reviewer must show each fault
 
 let verdicts = []
 if (proposed.length) {
-  phase('Disprove')
+  phase('Show')
   const second = await agent(
-    `Another reviewer says the change below has these faults. Your job is to try to prove each one wrong.
+    `Another reviewer says the change below has these faults. Treat each as unproven. It counts only if you can show it from the text of the repository at this commit.
 
 ${READING}
 
@@ -173,11 +244,18 @@ The claimed faults:
 
 ${JSON.stringify(proposed, null, 2)}
 
-For each fault, find the line at this commit and test the claim against it and against the rule it names. A claim is disproved if the quoted text is not in the file at this commit, if the line was not added or altered by this change, if the rule does not say what the claim needs it to say, or if the file already does what the claim says is missing (for example the figure is marked and sourced nearby in a way the rule accepts). If you tried and could not disprove it, it stands. If you could not check it, say "cannot tell".
+For each fault:
+1. Find the line that holds the quoted text. Give its number as "line" and copy the whole line, exactly, as "line_text". If the quoted text is nowhere in that file at this commit, the verdict is "disproved".
+2. Decide the verdict:
+   - "shown": the fault is real, and you can point to what proves it. Either a numbered rule in AGENTS.md that the line breaks as the rule is written (proof_kind "rule", proof_ref the rule's number), or another line of the repository at this commit that the line contradicts (proof_kind "other line", proof_ref FILE:LINE, proof_quote the exact text of that other line or part of it).
+   - "opinion": the point is about wording, emphasis or what would be better, and no rule or other line settles it.
+   - "disproved": the claim is wrong: the line was not added or altered by this change, the rule does not say what the claim needs, or the file already does what the claim says is missing.
+   - "cannot tell": you could not check it.
+3. Give one sentence of reason.
 
-Answer with one verdict for every id, and one sentence of reason each.`,
+Answer with one entry for every id.`,
     {
-      label: 'disprove',
+      label: 'show',
       schema: {
         type: 'object',
         required: ['verdicts'],
@@ -189,7 +267,12 @@ Answer with one verdict for every id, and one sentence of reason each.`,
               required: ['id', 'verdict', 'reason'],
               properties: {
                 id: { type: 'integer' },
-                verdict: { type: 'string', enum: ['stands', 'disproved', 'cannot tell'] },
+                line: { type: 'integer' },
+                line_text: { type: 'string' },
+                verdict: { type: 'string', enum: ['shown', 'opinion', 'disproved', 'cannot tell'] },
+                proof_kind: { type: 'string', enum: ['rule', 'other line', 'none'] },
+                proof_ref: { type: 'string' },
+                proof_quote: { type: 'string' },
                 reason: { type: 'string' },
               },
             },
@@ -203,15 +286,29 @@ Answer with one verdict for every id, and one sentence of reason each.`,
 
 // ---------------------------------------------------------------- result
 
+// The same text whatever the spacing or Markdown marks round it.
+function plain(text) {
+  return String(text || '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim()
+}
+
 const judged = proposed.map(f => {
   const v = verdicts.find(x => x.id === f.id)
-  return { ...f, verdict: v ? v.verdict : 'not checked', reason: v ? v.reason : 'the second agent gave no verdict' }
+  if (!v) return { ...f, verdict: 'not checked', reason: 'the second reviewer gave no verdict' }
+  const out = { ...f, line: v.line || f.line, verdict: v.verdict, reason: v.reason, proof_kind: v.proof_kind || 'none', proof_ref: v.proof_ref || '', proof_quote: v.proof_quote || '' }
+  if (v.verdict !== 'shown') return out
+  // A fault stands only if the script can see the quote in the line the second reviewer copied, and a proof is named.
+  if (!plain(f.quote) || !plain(v.line_text).includes(plain(f.quote))) return { ...out, verdict: 'not checked', reason: 'the quoted text is not in the line the second reviewer copied' }
+  if (out.proof_kind === 'rule' && /[1-8]/.test(out.proof_ref)) return out
+  if (out.proof_kind === 'other line' && plain(out.proof_ref) && plain(out.proof_quote)) return out
+  return { ...out, verdict: 'not checked', reason: 'the second reviewer named no rule and no other line as proof' }
 })
-const survived = judged.filter(f => f.verdict === 'stands')
-const disproved = judged.filter(f => f.verdict === 'disproved')
-const notChecked = judged.filter(f => f.verdict !== 'stands' && f.verdict !== 'disproved')
+const group = name => judged.filter(f => f.verdict === name)
+const survived = group('shown')
+const opinion = group('opinion')
+const disproved = group('disproved')
+const notChecked = judged.filter(f => !['shown', 'opinion', 'disproved'].includes(f.verdict))
 
-log(`Pull request ${pr} at ${commit.slice(0, 8)}: checks ${checks.state}; ${proposed.length} proposed, ${survived.length} stand, ${disproved.length} disproved, ${notChecked.length} not checked.`)
+log(`Pull request ${pr} at ${commit.slice(0, 8)}: ${proposed.length} faults proposed, ${survived.length} shown, ${opinion.length} opinion, ${disproved.length} disproved, ${notChecked.length} not checked; ${figures.length} figures listed, ${figuresFlagged.length} flagged.`)
 
 return {
   outcome: 'done',
@@ -220,9 +317,19 @@ return {
   base,
   files,
   checks,
-  steps: proposed.length ? ['pin and check', 'find', 'disprove'] : ['pin and check', 'find'],
-  counts: { proposed: proposed.length, stand: survived.length, disproved: disproved.length, not_checked: notChecked.length },
+  steps: proposed.length ? ['pin', 'find', 'figures', 'show'] : ['pin', 'find', 'figures'],
+  counts: {
+    proposed: proposed.length,
+    shown: survived.length,
+    opinion: opinion.length,
+    disproved: disproved.length,
+    not_checked: notChecked.length,
+    figures_listed: listed ? figures.length : null,
+    figures_flagged: listed ? figuresFlagged.length : null,
+  },
   survived,
+  opinion,
   disproved,
   not_checked: notChecked,
+  figures_flagged: figuresFlagged,
 }
