@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lowest fatigue factors of the cylinder head, from the output of stress.py.
 
-    python3 tools/strength/head/fatigue.py STRESS.npz [--tension] [share of the clamping force at the bore's edge ...]
+    python3 tools/strength/head/fatigue.py STRESS.npz [--tension] [--even] [share of the clamping force at the bore's edge ...]
 
 Each cycle runs from the clamped head to the clamped head with the cylinder's peak pressure in it. Goodman's line, on the
 worst plane, at the strength for each point's own temperature. Only planes whose cycle reaches tension count, because a crack
@@ -9,7 +9,7 @@ should not open where the metal stays in compression. That argument fails if hot
 cools; warmups.py works out how long such metal lasts. --tension uses the strengths from plain tension tests, which are lower
 than those from bending tests. Heat stress above the yield strength is cut down to it, and the highest ratio of the two is
 printed first. The force of the studs and its share at the bore's edge change with heat and gas: CLAMP holds them. A share
-given on the command line replaces those of the table, before and with the gas.
+given on the command line replaces those of the table, before and with the gas. --even loads the bore's edge evenly.
 """
 import sys
 from pathlib import Path
@@ -35,9 +35,10 @@ HELD = ((-X, Y, 45), (X, Y, 45), (-X, -Y, 49))          # where stress.py holds 
 # One stud's force without gas, N, and what the strongest gas force adds; the share of the clamp at the bore's edge without
 # and with that gas. Calculated for studs with a 7.5 mm shank, tightened to 21 kN (issue #252). The head, barrel and case grow
 # more than the steel studs, so the force rises with heat
-CLAMP = {"9,000 rpm, full throttle": (29300., 1000., .58, .61), "70 mph cruise": (28500., 1000., .54, .56),
+CLAMP = {"9,000 rpm, full throttle": (29300., 1000., .58, .61), "the same, studs 15% tighter": (32400., 1000., .55, .58),
+         "70 mph cruise": (28500., 1000., .54, .56),
          "all metal at 100 C": (27500., 1000., .45, .41), "cold, as tightened": (21000., 1000., .50, .48)}
-HEAT = {"9,000 rpm, full throttle": "full", "70 mph cruise": "cruise"}
+HEAT = {"9,000 rpm, full throttle": "full", "the same, studs 15% tighter": "full", "70 mph cruise": "cruise"}
 UNEVEN = .36                                            # the load at the bore's edge is this much above and below its mean (#252)
 REGION = ["outside", "coolant wall", "exhaust port", "chamber"]
 
@@ -68,6 +69,9 @@ if __name__ == "__main__":
     if "--tension" in words:
         words.remove("--tension")
         ULTIMATE, ENDURANCE = (list(np.array(v)*k) for v, k in zip((ULTIMATE, ENDURANCE), TENSION))
+    if "--even" in words:
+        words.remove("--even")
+        UNEVEN = 0.
     d = np.load(words[0])
     p = d["points"]
     away = np.min([np.linalg.norm(p-np.array(q), axis=1) for q in HELD], axis=0) > 12
