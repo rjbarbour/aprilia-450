@@ -280,7 +280,7 @@ part "Cylinder head" {
   // why: the guides lean, and a round post under each left only 0.6 mm of metal at the top of this space. A sleeve that follows the guide keeps 2.5 mm all round it
   ex_sleeve_a = tube(along: [[ex_x, ex_y + 24 * su, seat_z + 24 * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
   ex_sleeve_b = tube(along: [[-ex_x, ex_y + 24 * su, seat_z + 24 * cu], [-ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
-  // why: the same for the posts round the spark plug and the exhaust valve guides, where they meet the roof. The back wall stands 2 mm further out to leave room for both radii
+  // why: the same for the posts round the spark plug and the exhaust valve guides, where they meet the roof. The back wall stands 2 to 4 mm further out to leave room for both radii
   post_edges = fillet(edges(near: [18.2, 18.3, core_top]) + edges(near: [-18.2, 18.3, core_top]) + edges(near: [0, 14.3, core_top]) + edges(near: [14.5, 33.5, core_top]) + edges(near: [-14.5, 33.5, core_top]), 2)
   // why: the foot of the exhaust guides' posts gave 1.41 with the forces of hot studs, because a radius there stopped where the leaning sleeve meets the upright post. A cone all round each post takes both in (#249, D-58). The radius at the foot of the back wall keeps the metal over the exhaust ports as thick as before
   sketch ex_foot_low on xy(32.2) { feet = circle(r: 10.5, center: [ex_x, 24.3]) }
