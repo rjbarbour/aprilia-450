@@ -39,8 +39,8 @@ Over the whole ride of that tuning. The gearbox figures carry the shock factor o
 | Working life, h | 500 | 1,000 | 1,000 | 500 | 1,000 | 1,000 |
 | The same, km | 21,017 | 59,871 | 59,871 | 21,017 | 59,871 | 59,871 |
 | Firings of each cylinder in that life, millions | 56 | 130 | 130 | 56 | 130 | 130 |
-| Gearbox bearings as a set, h | 444 | 414 | 480 | 814 | 693 | 783 |
-| Shortest of the four, h | 815 | 841 | 947 | 1,012 | 840 | 947 |
+| Gearbox bearings as a set, h | 1,612 | 1,982 | 2,643 | 814 | 693 | 783 |
+| Shortest of the four, h | 2,163 | 3,160 | 4,722 | 1,012 | 840 | 947 |
 | Mean heat to oil, kW | 1.8 | 2.2 | 2.2 | 1.8 | 2.2 | 2.2 |
 | Mean heat to coolant, kW | 4.2 | 5.2 | 5.2 | 4.2 | 5.2 | 5.1 |
 | Fuel, l/100 km | 4.6 | 4.2 | 4.1 | 4.7 | 4.2 | 4.2 |
@@ -48,7 +48,7 @@ Over the whole ride of that tuning. The gearbox figures carry the shock factor o
 
 ## Highest loads in each tuning
 
-Full throttle from 2,000 rpm to the limiter, unless the row says otherwise.
+Full throttle from 2,000 rpm to the limiter, unless the row says otherwise. The bearing walls' factors are the lowest of the present case halves on the 42 N m curve, from `model/checks/results-1798137135-009c/case_strength.txt`.
 
 |  | Modified original, sport | Modified original, adventure | Modified original, adventure at 36 N m | Custom, sport | Custom, adventure | Custom, adventure at 36 N m |
 |---|---|---|---|---|---|---|
@@ -56,13 +56,13 @@ Full throttle from 2,000 rpm to the limiter, unless the row says otherwise.
 | Rod bearing, strongest cycles, MPa | 67 | 67 | 59 | 62 | 62 | 55 |
 | Rod shell rating with 10 to 15% in hand, MPa | 73 to 77 | 73 to 77 | 65 to 68 | 68 to 72 | 68 to 72 | 60 to 63 |
 | Main bearing, highest, kN | not worked out | not worked out | not worked out | 19.0 | 19.0 | 16.7 |
-| Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.23 and 1.46 | 1.23 and 1.47 | 1.38 and 1.67 |
+| Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.70 and 1.72 | 1.70 and 1.72 | more than 1.70 and 1.72 |
 | Inertia load at the limiter, against sport | 100% | 64% | 64% | 100% | 79% | 79% |
 | Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 185 | 171 | 171 |
 | Chain pull, hardest in first gear, kN | 6.0 | 7.2 | 6.2 | 6.0 | 7.2 | 6.2 |
 | Crank torque for it, N m | 35 | 42 | 36 | 35 | 42 | 36 |
 | The same if only the tyre limited it, kN | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m |
-| Output bearing beside the sprocket, kN | 11.3 | 13.6 | 11.6 | 11.3 | 13.6 | 11.6 |
+| Output bearing beside the sprocket, kN | 9.2 | 11.0 | 9.4 | 11.3 | 13.6 | 11.6 |
 
 ## Speed swing at low speed, custom engine
 
@@ -101,13 +101,13 @@ Life if the motorcycle did nothing else. The gearbox figures are ISO 281 rating 
 
 | Engine | Final drive and speed | Crank turns for each km | Gearbox bearings as a set, h, with and without shock | Shortest of the four, h, the same way | km for the crank turns of Aprilia's 3,000 km oil interval | km for the crank turns of its 9,000 km piston interval |
 |---|---|---|---|---|---|---|
-| Modified original | 15/48, 113 km/h | 4,063 | 229 and 773 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
-| Modified original | 15/44, 113 km/h | 3,725 | 193 and 650 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
-| Modified original | 15/42, 113 km/h | 3,556 | 175 and 592 | 304 and 1,026 (input, clutch side) | 3,429 | 10,286 |
+| Modified original | 15/48, 113 km/h | 4,063 | 1,988 and 6,708 | 3,360 and 11,339 (output, right) | 3,000 | 9,000 |
+| Modified original | 15/44, 113 km/h | 3,725 | 1,656 and 5,589 | 2,824 and 9,532 (output, right) | 3,273 | 9,818 |
+| Modified original | 15/42, 113 km/h | 3,556 | 1,501 and 5,065 | 2,572 and 8,681 (output, right) | 3,429 | 10,286 |
 | Custom | 15/48, 113 km/h | 4,063 | 338 and 1,140 | 397 and 1,340 (input, clutch side) | 3,000 | 9,000 |
 | Custom | 15/44, 113 km/h | 3,725 | 284 and 957 | 334 and 1,126 (input, clutch side) | 3,273 | 9,818 |
 | Custom | 15/42, 113 km/h | 3,556 | 258 and 872 | 304 and 1,025 (input, clutch side) | 3,429 | 10,286 |
-| Modified original | 15/42, 130 km/h | 3,556 | 69 and 235 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
+| Modified original | 15/42, 130 km/h | 3,556 | 578 and 1,950 | 1,019 and 3,439 (output, right) | 3,429 | 10,286 |
 | Custom | 15/42, 130 km/h | 3,556 | 102 and 345 | 120 and 406 (input, clutch side) | 3,429 | 10,286 |
 
 Aprilia's intervals are taken as the crank turns of the same distance in fifth gear on the standard sprockets, 4,063 a km. Lower gears make more turns, so this is the least the chart can stand for.
