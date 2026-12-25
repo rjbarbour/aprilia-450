@@ -1,8 +1,8 @@
-Build of model version 1798169773-fb0b (model/README.md).
-498 bodies, 39.884 kg. No overlaps at the drawn pose, in the quick look at the meshes.
+Build of model version 1798171408-44dd (model/README.md).
+498 bodies, 39.886 kg. No overlaps at the drawn pose, in the quick look at the meshes.
 The bodies whose mass differs from version 1798163275-38eb, or that are new:
 
-"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1641348 mm3, 4.399 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1642127 mm3, 4.401 kg
 "case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1689216 mm3, 4.527 kg
 "case_screw_14": about x -20..72, y 79.75..94.25, z 47.78..62.22 mm, 4075 mm3, 32 g
 "case_dowel_14": about x -6..6, y 81.51..92.5, z 49.5..60.5 mm, 537 mm3, 4.2 g
