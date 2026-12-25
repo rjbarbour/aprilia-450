@@ -475,8 +475,8 @@ def assembly(d, title):
     a.fixed('bearing_plate', 'bearing_plate', 'plate_seat')
     a.fixed('plate_screw', 'plate_screw', 'plate_seat')
     a.fixed('shift_drum', 'shift_drum', a.shaft('drum_axis', 0, (d['drum_y'], d['drum_z'])), own='axis')
-    a.fixed('fork_shaft_a', 'fork_shaft', a.shaft('fork_a_seat', 50 - d['fork_len_a'], (d['fork_a_y'], d['fork_a_z'])), own='axis', length=d['fork_len_a'])
-    a.fixed('fork_shaft_b', 'fork_shaft', a.shaft('fork_b_seat', 50 - d['fork_len_b'], (d['fork_b_y'], d['fork_b_z'])), own='axis', length=d['fork_len_b'])
+    a.fixed('fork_shaft_a', 'fork_shaft', a.shaft('fork_a_seat', d['fork_a_end'] - d['fork_len_a'], (d['fork_a_y'], d['fork_a_z'])), own='axis', length=d['fork_len_a'])
+    a.fixed('fork_shaft_b', 'fork_shaft', a.shaft('fork_b_seat', d['fork_b_end'] - d['fork_len_b'], (d['fork_b_y'], d['fork_b_z'])), own='axis', length=d['fork_len_b'])
     a.fixed('selector_shaft', 'selector_shaft', a.shaft('selector_axis', 0, (d['sel_y'], d['sel_z'])), own='axis')
 
     a.add('// Starting and charging')
