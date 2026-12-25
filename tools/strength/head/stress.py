@@ -111,11 +111,11 @@ class Head:
         place = np.repeat(faces, 6, 1).ravel(), np.tile(faces, (1, 6)).ravel()
         return sp.csr_matrix((matrix.ravel(), place), shape=(s.count,)*2), np.bincount(faces.ravel(), load.ravel(), s.count)
 
-    def temperature(self, gas, port, flow):
+    def temperature(self, gas, port, flow, start=None):
         """Steady temperature in C, for (film, gas temperature) in the chamber and the port, and the coolant film's share of full flow."""
         s, zero = self.solid, 273.15
         chamber, ports = self.surface(np.where(self.chamber, gas[0], 0)), self.surface(np.where(self.port, port[0], 0))
-        t, extra = np.full(s.count, 120.), np.zeros(len(self.film))
+        t, extra = np.full(s.count, 120.) if start is None else start, np.zeros(len(self.film))
         for _ in range(8):
             cool = self.surface(np.where(self.wet, self.film*flow + extra, 0))
             upper = sp.triu(self.conduction + chamber[0] + ports[0] + cool[0], format="csr")

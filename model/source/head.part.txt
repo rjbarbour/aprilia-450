@@ -30,8 +30,11 @@ part "Cylinder head" {
   }
   block = extrude(plan, top)
   // why: below the cam box the block ran on to the inlet side, 18 mm past the barrel, as a solid bar of 0.3 kg that carries little (#208). It now follows the barrel and the two inlet studs, and the inlet port stands out of it as a pipe
-  sketch inlet_bay_plan on xy(60.5) { bay = rect(112.3, 40, center: [-1.85, -60]) - circle(r: 52.5) - circle(r: 16.5, center: [44, -40.5]) - circle(r: 16.5, center: [-44, -40.5]) }
+  sketch inlet_bay_plan on xy(60.5) { bay = rect(112.3, 40, center: [-1.85, -60]) - round(circle(r: 52.5) + circle(r: 16.5, center: [44, -40.5]) + circle(r: 16.5, center: [-44, -40.5]), 5) }
   inlet_bay = cut(inlet_bay_plan, depth: 61)
+  // why: beside the inlet port's pipe the bay ended in narrow V-shaped grooves that a casting would not fill well. A flat wall between the two studs' columns closes them
+  sketch inlet_wall_plan on xy(60.5) { wall = rect(66, 12, center: [0, -46.5]) }
+  inlet_wall = extrude(inlet_wall_plan, 50.5, down: true)
 
   // Inlet runner to the measured throttle-body face, and exhaust stub to the measured pipe face
   inlet_runner = tube(along: [[0, -50, 36.4], [0, -87.855, 61.952]], d: inlet_d + 10)
@@ -65,8 +68,11 @@ part "Cylinder head" {
   sketch shallow_plan on xy(top) { pocket = rect(108, 52, center: [0, -40], corner: 6) }
   shallow_box = cut(shallow_plan, depth: top - 72)
   // why: two bays let the cam box's lower floor run on between the camshaft walls and the outer walls, up to the wells of the inlet studs' nuts
-  sketch side_bay_plan on xy(73) { bays = rect(19, 16, center: [44.5, -19]) + rect(19, 16, center: [-44.5, -19]) - circle(r: 16.3, center: [44, -40.5]) - circle(r: 16.3, center: [-44, -40.5]) }
-  side_bays = cut(side_bay_plan, depth: 27)
+  // why: the bay on the -x side stands over the coolant's way out, whose top is at 45, so its floor is 4 mm higher and leaves 5 mm of metal there
+  sketch side_bay_plan on xy(73) { bay = rect(19, 16, center: [44.5, -19]) - circle(r: 16.3, center: [44, -40.5]) }
+  side_bay = cut(side_bay_plan, depth: 27)
+  sketch side_bay_plan_b on xy(73) { bay = rect(19, 16, center: [-44.5, -19]) - circle(r: 16.3, center: [-44, -40.5]) }
+  side_bay_b = cut(side_bay_plan_b, depth: 23)
   sketch sump_plan on xy(58) { pocket = rect(7.5, 7.5, center: [53.75, 49.75], corner: 3) }
   sump = cut(sump_plan, depth: 14)
   // Walls that carry the camshaft journals and the rocker pins
@@ -256,7 +262,7 @@ part "Cylinder head" {
   let slot_out = 48
   // Slots in the gasket face, over the barrel's jacket
   sketch slot_plan on xy(12) {
-    slots = round((circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -38], [70, 47]]) + polygon([[0, 0], [-70, -23], [-70, 47]])), 2)
+    slots = round((circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -31], [70, 47]]) + polygon([[0, 0], [-70, -23], [-70, 47]])), 2)
   }
   slots = cut(slot_plan, depth: 12)
   // Side chambers. The +x one runs a little less far into the valley than the other, and is low beyond that
@@ -316,6 +322,7 @@ part "Cylinder head" {
   // The way out, at the highest place, and a vent from the top of the barrel's jacket at its valley side
   coolant_bore = cut(along: [[-45, -21, 39.5], [-77, -21, 39.5]], d: 11)
   // why: air from the +x chamber crosses to the outlet through this drilling, between the plug and the inlet valve guides. It is drilled through the mouth of the outlet, so it needs no plug. Less than 1 cm3 of air is then left in each head with the bike level (calculated, not tested)
+  // why: it passes 2.4 mm from the bore of the -x inlet guide, so it is to be drilled with a guide bush before that bore is finished
   // rough: 120 mm deep for a 3 mm drill, 78 mm of it in metal
   air_way = cut(along: [[-77, -17.4, 39.3], [42, -14.6, 39.3]], d: 3)
   barrel_vent = cut(along: [[-18.5, -41.6, 0], [-40, -22, 14]], d: 3)
