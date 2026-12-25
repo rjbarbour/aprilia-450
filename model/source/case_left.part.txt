@@ -169,6 +169,7 @@ part "Crankcase, left half" {
   // why: the chain pulls the output shaft's left bearing to the rear, which bends the 5 mm end wall between that bearing and the gearbox's front and top walls. It is 10 mm thick there, except under the bearing's retaining plate (#207)
   sketch end_wall_pad_plan on yz(56.5) { pad = offset(offset((polygon([[out_y, out_z], [131.7, 87.9], [105.2, 84.4], [96.5, 61.8], [92.8, 38.9]]) & offset(core_shape(1), -4)) - circle(r: 31, center: [out_y, out_z]) - circle(r: 8.5, center: [out_y - 28.58, out_z + 16.5]) - circle(r: 27, center: [main_y, main_z]), -3), 3) }
   end_wall_pad = extrude(end_wall_pad_plan, 5.5, down: true)
+  end_wall_pad_corners = fillet(edges(near: [51, 96.4, 47.2]) + edges(near: [51, 108, 55.1]), 3)
   // why: the front bore stops 33 mm into this half, so the metal behind it is cored from the alternator chest, leaving 5 mm round the bore, the deck flange and the stud bosses
   sketch blind_plan on yz(65) { pocket = rect(42, 64, center: [-63.49, 53.46], turn: 139.9 deg, corner: 6) }
   blind_core = cut(blind_plan, depth: 27)
@@ -282,7 +283,7 @@ part "Crankcase, left half" {
   sketch out_boss_plan on yz(half_w) { boss = circle(d: 78, center: [out_y, out_z]) }
   output_boss = extrude(out_boss_plan, 20)
   // why: the same bend on the outside, where the boss meets the wall
-  output_boss_foot = fillet(edges(near: [60, 118.9, 54.5]), 3)
+  output_boss_foot = fillet(edges(near: [60, out_y - 39, out_z]), 3)
   output_bore = cut(along: [[54, out_y, out_z], [70, out_y, out_z]], d: 52)
   output_pass = cut(along: [[37, out_y, out_z], [81, out_y, out_z]], d: 34)
   seal_bore = cut(along: [[76, out_y, out_z], [81, out_y, out_z]], d: 40)
