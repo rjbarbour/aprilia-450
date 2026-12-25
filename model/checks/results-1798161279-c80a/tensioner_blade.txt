@@ -20,7 +20,7 @@ Blade | chain | cylinder | load from the chain, N | at the tensioner, N | at the
 steel plate | new | front | 233 | 127 | 113 | 121 | 0.08
 steel plate | new | rear | 233 | 128 | 109 | 91 | 0.07
 steel plate | worn | front | 196 | 139 | 59 | 90 | 0.06
-steel plate | worn | rear | 196 | 140 | 57 | 104 | 0.05
+steel plate | worn | rear | 196 | 140 | 57 | 68 | 0.05
 The steel plate's fatigue factor is 3.5 on 430 MPa. The nylon blade's stress was above the 20 MPa at which hot, moist PA66 yields, so its bend is only a sign that it was too weak.
 Tensioner's tip with a radius of 4.5 mm: contact stress 2588 MPa under 140 N, against 2055 MPa at HRC 58
 Tensioner's tip with a radius of 10 mm: contact stress 1534 MPa under 140 N, against 2055 MPa at HRC 58

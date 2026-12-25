@@ -51,7 +51,8 @@ def beam(x, load, supports, modulus, second):
     step = x[1] - x[0]
     whole = load.sum() * step
     far = (load * (x - supports[0])).sum() * step / (supports[1] - supports[0])
-    moment = np.array([(whole - far) * max(v - supports[0], 0) - (load[:i] * (v - x[:i])).sum() * step for i, v in enumerate(x)])
+    moment = np.array([(whole - far) * max(v - supports[0], 0) + far * max(v - supports[1], 0) - (load[:i] * (v - x[:i])).sum() * step for i, v in enumerate(x)])
+    assert abs(moment[-1]) < 0.01 * np.abs(moment).max()          # nothing holds the free end, so no moment is left there
     curve = np.cumsum(np.cumsum(moment / (modulus * second)) * step) * step
     first, last = np.interp(supports, x, curve)
     return moment, curve - first - (last - first) * (x - supports[0]) / (supports[1] - supports[0]), whole, far
