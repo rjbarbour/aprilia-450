@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "generators"))
 import pistonjets as pj  # noqa: E402
 
 SIZE = {k: v["value"] for k, v in json.load(open(ROOT / "shared.json"))["dimensions"].items()}
-JETS = {"front": ("front", 1, 1), "rear": ("rear", -1, 1), "front_exhaust": ("front", -1, -1), "rear_exhaust": ("rear", 1, -1)}   # cylinder, side along the crank, side across the bore
+HEADS = {jet: way["path"][-1] for jet, way in json.load(open(ROOT / "generators" / "oil.json"))["piston_jets"].items()}      # the middle of each drawn jet's head
 NAMES = {"front": "front inlet", "rear": "rear inlet", "front_exhaust": "front exhaust", "rear_exhaust": "rear exhaust"}
 SPREAD = 2                      # degrees
 RAY_R = 0.6                     # mm from the jet's axis to the outer rays
@@ -62,6 +62,15 @@ def pose(which, angle):
     return pin, (along + np.sqrt(ROD ** 2 - pin @ pin + along ** 2)) * up
 
 
+def sides(jet):
+    """A jet's cylinder, and its side of the bore's axis along the crank and across the bore, from where its head is drawn."""
+    which = jet.split("_")[0]
+    up, across = bore(which)
+    middle = pj.engine(which, LEAN[which], OFFSET, 0, 0, 0)[0]
+    x, *place = HEADS[jet]
+    return which, np.sign(x - middle), np.sign(np.array(place) @ across)
+
+
 def turn(angle, about, to):
     """A 3 by 4 matrix: turn about the x axis through a point in y and z, then carry that point to another."""
     c, s = np.cos(angle), np.sin(angle)
@@ -90,10 +99,11 @@ def moved(mesh, m):
     return out
 
 
-def beam(which, side_u, side_v, parts):
+def beam(jet, which, side_u, side_v, parts):
     """Share of the rays that land well, parallel and spread, over one turn, and where they land across the bore from the pin's axis."""
     up, across = bore(which)
     start = np.array(pj.engine(which, LEAN[which], OFFSET, side_u * pj.HEAD_U, side_v * pj.HEAD_V, pj.HEAD_W))
+    assert np.linalg.norm(start - HEADS[jet]) < .05, jet + ": the drawn head is not where pistonjets.py puts it"
     aim = np.array(pj.engine(which, LEAN[which], OFFSET, side_u * (pj.HEAD_U - np.tan(np.radians(pj.ALONG))), side_v * (pj.HEAD_V - np.tan(np.radians(pj.ACROSS))), pj.HEAD_W + 1))
     oil = (aim - start) / np.linalg.norm(aim - start)
     start = start + 4 * oil                                         # outside the jet's own head
@@ -136,14 +146,15 @@ if __name__ == "__main__":
     train = {n: m for n, m in built.items() if n.startswith("crank_train.")}
     faults = 0
     print("Oil on the crown over one turn, in steps of %d degrees" % BEAM_STEP)
-    for jet, (which, side_u, side_v) in JETS.items():
+    for jet in HEADS:
+        which, side_u, side_v = sides(jet)
         near = {n: m for n, m in train.items() if n.split(".")[1] in [which + "_" + p for p in ("piston", "pin", "rod", "cap", "bush", "bolt_a", "bolt_b")]}
-        (straight, spread), (low, high) = beam(which, side_u, side_v, near)
+        (straight, spread), (low, high) = beam(jet, which, side_u, side_v, near)
         faults += straight < 1
         print("  %-13s %5.1f%% of the rays, %5.1f%% with the outer rays opened by %d degrees; they land %.0f to %.0f mm from the pin's axis" % (NAMES[jet], 100 * straight, 100 * spread, SPREAD, low, high))
     print("Least gap from each jet to the crank train, in steps of %d degrees" % GAP_STEP)
-    still = {j: solid(built["lube.%s_piston_jet" % j]) for j in JETS}
-    least = {j: {} for j in JETS}
+    still = {j: solid(built["lube.%s_piston_jet" % j]) for j in HEADS}
+    least = {j: {} for j in HEADS}
     for name, mesh in train.items():
         s = solid(mesh)
         for degrees in range(0, 360, GAP_STEP):
@@ -152,7 +163,7 @@ if __name__ == "__main__":
                 gap = body.min_gap(here, NEAR)
                 if gap < least[j].get(name, (NEAR, 0))[0]:
                     least[j][name] = (gap, degrees)
-    for j in JETS:
+    for j in HEADS:
         order = sorted((gap, n.split(".")[1], degrees) for n, (gap, degrees) in least[j].items())
         faults += order[0][0] < 1
         print("  %-13s " % NAMES[j] + ", ".join("%s %.2f mm at %d" % (n, gap, degrees) for gap, n, degrees in order[:4]))
