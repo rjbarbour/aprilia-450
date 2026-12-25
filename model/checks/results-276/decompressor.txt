@@ -1,3 +1,5 @@
+Printed by model/checks/decompressor.py. Every figure is calculated from the model's sizes, unless its line says that it is assumed or documented.
+
 Lift pin, starting: 0.90 mm proud of the 12.4 mm base circle. Running: 0.48 mm below it
 Lift at the exhaust valve, before clearance 0.90 mm, after 0.20 mm of clearance (assumed) 0.70 mm
 Valves held open from 141 to 69 crank degrees before top dead centre on the compression stroke

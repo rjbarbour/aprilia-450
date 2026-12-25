@@ -65,6 +65,7 @@ crank_off = np.arange(-60, 60.5, 1.0)                       # crank degrees eith
 rocker = np.array([valve_lift(out, math.radians(d / 2)) for d in crank_off])
 lift = np.clip(rocker - CLEARANCE, 0, None)
 opened = crank_off[lift > 0.005]
+print('Printed by model/checks/decompressor.py. Every figure is calculated from the model\'s sizes, unless its line says that it is assumed or documented.\n')
 print('Lift pin, starting: %.2f mm proud of the %.1f mm base circle. Running: %.2f mm below it' % (proud, BASE_R, BASE_R - inside))
 print('Lift at the exhaust valve, before clearance %.2f mm, after %.2f mm of clearance (assumed) %.2f mm' % (rocker.max(), CLEARANCE, lift.max()))
 print('Valves held open from %.0f to %.0f crank degrees before top dead centre on the compression stroke' % (hold_at - opened[0], hold_at - opened[-1]))
