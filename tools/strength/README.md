@@ -63,6 +63,7 @@ python3 $S/head/stress.py $W/head.step $W/head.npz $F --edges=-53.5,-8,32,50.5,4
 python3 $S/head/stress.py $W/head.step $W/upper.npz $F --edges=-90,-108,41.6,90,82,99,1.6        # everything above the coolant space
 python3 $S/head/fatigue.py $W/head.npz .6
 python3 $S/head/fatigue.py $W/head.npz --tension .6
+python3 $S/head/fatigue.py $W/head.npz --studs=34700,32800 .6    # the clamp of hot studs: full throttle, all metal at 100 C
 python3 $S/head/warmups.py $W/head.npz
 ```
 
