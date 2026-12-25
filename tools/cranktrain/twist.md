@@ -23,10 +23,10 @@ The lowest is 1,021 Hz, in which the rotor twists against the crank. The next is
 | 10 | 6,128 |
 | 9.5 | 6,451 |
 | 9 | 6,809 |
-| 8.5 | 7,209 |
+| 8.5 | 7,210 |
 | 8 | 7,660 |
 | 7.5 | 8,171 |
-| 7 | 8,754 |
+| 7 | 8,755 |
 | 6.5 | 9,428 |
 
 ## Torque between the rotor and the crank
@@ -39,7 +39,7 @@ Highest over 2,000 to 9,000 rpm at full throttle, average cycle. The untuned eng
 | untuned | 2% | 144 at 8,150 rpm | 68 at 8,250 rpm |
 | untuned | 4% | 123 at 8,050 rpm | 63 at 8,350 rpm |
 | raised inlet | 1% | 245 at 8,150 rpm | 100 at 8,200 rpm |
-| raised inlet | 2% | 185 at 8,150 rpm | 89 at 8,250 rpm |
+| raised inlet | 2% | 186 at 8,150 rpm | 89 at 8,250 rpm |
 | raised inlet | 4% | 159 at 8,200 rpm | 82 at 8,300 rpm |
 
 With a rigid shaft and the raised inlet the rotor's torque would be at most 105 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
@@ -47,7 +47,7 @@ With a rigid shaft and the raised inlet the rotor's torque would be at most 105 
 ## What the joint and the shaft can carry
 
 1. The rotor's taper can pass about 342 to 501 N m by friction. That uses the drawn taper, 200 N m on an M18 nut (chosen, decision D-52) and an assumed range of friction. The key is not counted, because it only sets the rotor's position.
-2. The shear stress at the taper's large end is 138 MPa at 185 N m, with an assumed stress factor of 2 for the keyway and the edge of the rotor's grip. The fatigue factor is 2.2 on an assumed shear fatigue strength of 300 MPa. The target is 1.5 (assumed).
+2. The shear stress at the taper's large end is 138 MPa at 186 N m, with an assumed stress factor of 2 for the keyway and the edge of the rotor's grip. The fatigue factor is 2.2 on an assumed shear fatigue strength of 300 MPa. The target is 1.5 (assumed).
 3. The nut pulls the crank's thread with 56 to 69 kN. At the highest pull and the lowest friction the taper presses on the hub with 225 MPa. The stress at the hub's bore is then 635 MPa (von Mises, a plain ring of 18 mm outer radius), against a yield strength of 800 MPa (recalled): a factor of 1.26. The key slot is left out.
 
 ## The rotor's joint on the strongest cycles
@@ -59,7 +59,7 @@ The engine's torque is held to 42 N m, as in `tools/loadcases`, and the pressure
 | As drawn | 1,021 | 302 at 8,150 rpm | 228 at 8,150 rpm |
 | Rotor 150 kg mm² lighter | 1,044 | 288 at 8,350 rpm | 217 at 8,350 rpm |
 | Rotor 300 kg mm² lighter | 1,069 | 270 at 8,550 rpm | 205 at 8,550 rpm |
-| Rotor 500 kg mm² lighter | 1,109 | 241 at 8,850 rpm | 185 at 8,850 rpm |
+| Rotor 500 kg mm² lighter | 1,109 | 240 at 8,850 rpm | 185 at 8,850 rpm |
 
 The drawn rotor's joint has to pass 302 N m with 1% damping. Friction alone passes at least 342 N m, which is 1.13 times as much. With retaining compound, which adds about 108 N m, the joint passes 1.49 times as much.
 
@@ -69,7 +69,7 @@ Raised inlet, 2% damping. The design basis asks for up to half as much inertia a
 
 | Change | Lowest frequency, Hz | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| As drawn | 1,021 | 185 at 8,150 rpm | 89 |
+| As drawn | 1,021 | 186 at 8,150 rpm | 89 |
 | 250 g ring on the rotor at 55 mm radius | 936 | 273 at 8,650 rpm | 88 |
 | Half as much again, all on the rotor | 826 | 373 at 7,650 rpm | 95 |
 | Half as much again, all on the crank webs | 958 | 158 at 8,850 rpm | 76 |
@@ -81,7 +81,7 @@ Raised inlet, 2% damping.
 
 | Input changed | Lowest frequency, Hz | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| Left shaft 30% softer | 882 | 234 at 8,150 rpm | 95 |
+| Left shaft 30% softer | 882 | 235 at 8,150 rpm | 95 |
 | Left shaft 30% stiffer | 1,125 | 173 at 9,000 rpm | 85 |
 | Gear contact 0.3 as stiff | 986 | 191 at 9,000 rpm | 103 |
 | Clutch basket twice as heavy | 961 | 176 at 8,850 rpm | 125 |

@@ -36,7 +36,7 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.7 | +8.3 kg, +25% |
+| As drawn | 40.6 | +8.2 kg, +25% |
 | And with the parts not drawn | 41.4 (40.9 to 42.2) | +9.0 kg (+8.5 to +9.8), +28% |
 | The same, less parts the claim may leave out | 40.3 | +7.9 kg |
 

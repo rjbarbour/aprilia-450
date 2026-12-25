@@ -1,6 +1,6 @@
 On the rods, bolts, pins and case groove of issue #259, drawn on version 1798156838-e9d7. Calculated.
 Printed by tools/strength/crank/rod.py --strongest 1.2. Rod and cap are one piece; the bolts' preload, the pins and the bush's press fit are left out. Strengths assumed; target 1.5 (assumed).
-The average cycle's lowest factor is 2.24, from the same mesh sizes before the corner of the bolt-head pocket went from 1.5 to 1.0 mm. That change left the strongest cycles' lowest factor at 2.03.
+The average cycle's lowest factor is 2.24, from the same mesh sizes before the corner of the bolt-head pocket went from 1.5 to 1.0 mm. That change left the strongest cycles' lowest factor at 2.03. The pocket was then widened by 0.5 mm and its corner put back to 1.5 mm; this solve was not repeated for that.
 
 
     1s nodes 55878 tets 31198 volume 29880.7
