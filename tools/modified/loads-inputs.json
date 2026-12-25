@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs to loads.py: the crank taper, output bearing and oil temperature of the modified original engine (issue #178, items 3 to 5). Each entry carries its evidence status; the script stops if one is missing. The nut, limiters, sprockets and oil volumes are read from inputs.json beside this file, the shapes of the original engine from its model in model/original, the crank's webs from tools/cranktrain, the ride and the bearing loads from tools/duty, and the cooling areas and heat split from tools/budgets. They are not repeated here.",
+  "_note": "Inputs to loads.py: the crank taper, output bearing and oil temperature of the modified original engine (issue #178, items 3 to 5). Each entry carries its evidence status; the script stops if one is missing. The nut, limiters, sprockets and oil volumes are read from inputs.json beside this file, the shapes of the original engine from its model in model/original, the crank's webs from tools/cranktrain, the ride, the bearing loads and the bearings' ratings from tools/duty, and the cooling areas and heat split from tools/budgets. They are not repeated here.",
   "taper": {
     "target": {"value": 1.5, "unit": "ratio of the torque that friction can hold to the peak torque", "status": "assumed; the same as the fatigue target of the design basis"},
     "stiffness": {"value": [0.7, 1.0, 1.3], "unit": "ratio of the shaft's stiffness between flywheel and crank to that of the shaft drawn in model/original", "status": "assumed range, the same as in tools/cranktrain"},
@@ -10,9 +10,7 @@
     "ball_target": {"value": 1.0, "unit": "ratio of static rating to load, ball bearing that turns, normal running", "status": "documented: JTEKT, table 5-10, jtekt.co.jp/products/bearing/en/support/bearing-knowledge/5-5000.html"},
     "roller_target": {"value": 1.5, "unit": "the same for a roller bearing", "status": "documented: same table"},
     "ball_impact": {"value": 1.5, "unit": "the same table's figure for a ball bearing under impact load, against the load without a shock factor", "status": "documented: same table"},
-    "roller_impact": {"value": 3.0, "unit": "the same for a roller bearing", "status": "documented: same table"},
-    "roller": {"value": [32.5, 27.0], "unit": "kN, dynamic and static ratings of SKF NUP 205 ECP, 25 x 52 x 15 mm", "status": "documented: uk.rs-online.com/web/p/roller-bearings/2101450"},
-    "roller_exponent": {"value": 3.3333, "unit": "power of load in the rating life of a roller bearing", "status": "recalled: 10/3, ISO 281"}
+    "roller_impact": {"value": 3.0, "unit": "the same for a roller bearing", "status": "documented: same table"}
   },
   "oil": {
     "limit": {"value": 130, "unit": "C, highest oil temperature allowed", "status": "documented for another engine: Rotax 912 ULS, operator's manual section 10.1.2, manualslib.com/manual/1083170/Rotax-912-Ul.html?page=35; no Aprilia figure was found, so its use here is assumed"},
