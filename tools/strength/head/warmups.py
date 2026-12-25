@@ -30,6 +30,8 @@ if __name__ == "__main__":
     d = np.load(sys.argv[1])
     p = d["points"]
     away = np.min([np.linalg.norm(p-np.array(q), axis=1) for q in HELD], axis=0) > 12
+    if "doubtful" in d.files:
+        away &= ~d["doubtful"]
     amplitudes = {}
     for name, words in (("full", "9,000 rpm, full throttle"), ("cruise", "steady 70 mph")):
         s, t = mises(d["S_"+name].astype(float)), d["T_"+name]
