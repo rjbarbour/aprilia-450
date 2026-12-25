@@ -141,8 +141,8 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Cam chain tensioner blade, nylon face | 2 |  | PA66 nylon, molybdenum filled | mold | Custom |  | One on each blade |
 | Dowel pin, tensioner blade | 2 | Dowel pin 3 x 10, m6 | Hardened steel | bought | Off the shelf |  | Pressed into the blade's plate |
 | Shoulder screw for the chain guide and blade | 6 | Shoulder screw, 8 mm shoulder 16 long, M6 x 11, with sealing washer | Steel | bought | Off the shelf |  |  |
-| Cam chain tensioner | 2 | Cam chain tensioner, spring and one-way catch, two M6 screws 30 apart, 14 mm spigot | 6061-T6 | bought | Global parts bin |  | Needs 16.6 mm of reach at the front and 18.6 mm at the rear with a new chain, and 12.9 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen |
-| Tensioner plunger, front | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | Part of the tensioner. Drawn on its own so that it can stand at two lengths. Its tip needs a radius of 10 mm (D-65) |
+| Cam chain tensioner | 2 | Cam chain tensioner, spring and one-way catch, two M6 screws 30 apart, 14 mm spigot | 6061-T6 | bought | Global parts bin |  | Needs 16.5 mm of reach at the front and 18.5 mm at the rear with a new chain, and 13.9 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen |
+| Tensioner plunger, front | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | Part of the tensioner. Drawn on its own so that it can stand at two lengths. Its tip needs a radius of 12 mm (D-65) |
 | Tensioner plunger, rear | 1 | Plunger of the cam chain tensioner, 9 mm | Case-hardened steel | bought | Global parts bin |  | As the front |
 | Tensioner screw | 4 | Socket head cap screw M6 x 14 | Steel | bought | Off the shelf |  |  |
 | Lay shaft bearing, left | 1 | Deep-groove ball bearing 12 x 21 x 5 | Bearing steel | bought | Off the shelf |  |  |
