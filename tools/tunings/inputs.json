@@ -26,6 +26,5 @@
   "faster": {"value": 130, "unit": "km/h", "status": "chosen as a second motorway speed: the usual limit in much of Europe (recalled)"},
   "ratio_trial": {"value": 11.0, "unit": "to 1", "status": "chosen to compare with the custom engine's ratio as drawn"},
   "tank": {"value": 7.8, "unit": "litres of fuel", "status": "documented, secondary source: RXV 450 of 2006, motorcyclespecs.co.za/model/aprilia/aprilia-rxv-450-06.html"},
-  "wall_9000": {"value": [1.67, 1.93], "unit": "fatigue factors of the left and right bearing walls, untuned, 9,000 rpm", "status": "calculated, model/checks/results-1798071962-5505/wall_fatigue.txt; the file by speed beside it leaves this case out"},
   "chart": {"value": {"oil": 3000, "pistons": 9000}, "unit": "km", "status": "documented: Aprilia's chart for the restricted road version, reference data section 8"}
 }
