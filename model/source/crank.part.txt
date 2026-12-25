@@ -26,8 +26,9 @@ part "Crankshaft" {
   }
   right_shaft = revolve(shaft_half, axis: x)
   // why: 26 mm under the starter gear, for the needle cage the original uses, then the flywheel's taper on the same line as before, from x = 95 to 120
+  // why: the end thread is M18 x 1.5. The original's M14 x 1 could not press the rotor onto the taper hard enough for this engine's twisting vibration (calculated, #243, D-52)
   sketch left_half on xy {
-    profile = polygon([[web_out - 1, 0], [web_out - 1, main_d / 2], [60, main_d / 2], [60, 15], [78.4, 15], [78.4, 13], [95, 13], [95, 11.9737], [120, 10], [120, 7], [132, 7], [132, 0]], corner: [0, 0, 0, 0, 0, 0.8, 0, 0.8, 0, 0.8, 0, 0])
+    profile = polygon([[web_out - 1, 0], [web_out - 1, main_d / 2], [60, main_d / 2], [60, 15], [78.4, 15], [78.4, 13], [95, 13], [95, 11.9737], [120, 10], [120, 9], [132, 9], [132, 0]], corner: [0, 0, 0, 0, 0, 0.8, 0, 0.8, 0, 0.8, 0, 0])
   }
   left_shaft = revolve(left_half, axis: x)
 

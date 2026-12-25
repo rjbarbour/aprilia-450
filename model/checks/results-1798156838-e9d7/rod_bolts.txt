@@ -1,0 +1,11 @@
+On the rods, bolts, pins and case groove of issue #259, drawn on version 1798156838-e9d7. Calculated.
+Printed by model/checks/rod_bolts.py.
+
+Rod bolt M8 x 1, necked to 6.6 mm, 11 mm of thread engaged in titanium. By hand; most strengths recalled.
+  Preload 32.3 kN (D-35): 944 MPa in the neck, 48% of its tensile strength. The bolt is then 93 micrometres longer.
+  The maker's stretch, 127 to 152 micrometres, would give 44 to 53 kN if the neck is as drawn
+  Lost as the joint beds in (6 micrometres) 1.6 kN; lost when 100 K warmer 2.4 kN; left 28.3 kN
+  Pressure under the head 548 MPa, against 830 MPa yield of the titanium
+  Load that would strip the titanium thread about 79 kN, 2.5 times the preload
+  9,000 rpm: pull on the joint 13.1 kN, on each bolt with bending 8.5 kN. Factor against the joint opening 3.6; stress in the bolt swings 25 MPa either side of its mean, factor 2.0
+  9,900 rpm: pull on the joint 15.8 kN, on each bolt with bending 10.3 kN. Factor against the joint opening 3.0; stress in the bolt swings 31 MPa either side of its mean, factor 1.6

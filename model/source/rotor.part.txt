@@ -1,16 +1,20 @@
 partdown 2
 part "Alternator rotor" {
-  material "Steel with magnets" (density: 0.0073 g/mm3)
+  // why: made to order, because no maker publishes a rotor's taper, inertia and nut torque together. A made hub follows this crank's own taper, so the joint does not depend on a maker's figures (#243, D-52)
+  // rough: the electrical output of the magnets and stator is not calculated. Its maker has to confirm 300 W
+  material "34CrNiMo6 steel, hardened and tempered" (density: 0.00785 g/mm3)
   color "#44484e"
-  bought
-  designation "Permanent-magnet flywheel rotor, 350 W class, taper bore"
-  // why: the flywheel mass sets how fast the engine gains and loses speed; kept small here
-  // why: the bore follows the crank's taper (13 to 10 mm radius over 38 mm), drawn 0.01 mm clear. It was a plain 24 mm bore, which cut 0.05 mm into the taper
-  // why: the rotor gripped only 6 mm of the taper; a hub now carries the taper to its end, inside the stator
+  made by machine then heat_treat then grind
+  // why: the hub carries the crank's taper (13 to 10 mm radius over 38 mm), drawn 0.01 mm clear, to its small end inside the stator. The last 8 mm of the hub's outside is threaded M36 x 1.5 for a puller
   // why: the starter clutch's ring sits in a 1 mm recess in the inner face and is held by six countersunk M6 screws, as the original's ring is held by M6 screws. Their heads lie flush, clear of the stator
-  // why: the slot takes the 3 mm Woodruff key in the crank. The key sets the rotor's position for the ignition; the taper carries the torque
-  sketch half on xy { profile = polygon([[1, 13], [2.1, 11.898], [26.5, 9.971], [26.5, 17], [6, 17], [6, 50], [38, 50], [38, 56], [0, 56], [0, 39.02], [1, 39.02]], corner: [0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0, 0]) }
+  // why: the shell is 4.5 mm of steel, to carry the magnets' flux round from one pole to the next. The magnets are glued inside it
+  sketch half on xy { profile = polygon([[1, 13], [2.1, 11.898], [26.5, 9.971], [26.5, 18], [6, 18], [6, 49.5], [36, 49.5], [36, 54], [0, 54], [0, 39.02], [1, 39.02]], corner: [0, 0, 0, 0, 1.5, 0, 0, 0, 0, 0, 0]) }
   rotor = revolve(half, axis: x)
+  // why: eleven teeth, 30 degrees apart with one left out, tell the ignition unit where the crank is. The gap passes the sensor 90 degrees after the front cylinder's top dead centre, away from both compression strokes. The sensor stands 30 degrees above the rearward axis, so the gap is 110 degrees below the key (#241)
+  frame tooth_face = place(origin: [23, 0, 0], z: [1, 0, 0], x: [0, cos(110 deg), -sin(110 deg)])
+  sketch tooth_plan on tooth_face { teeth = (spin(rect(6, 10, center: [56, 0]), count: 12) - rect(8, 12, center: [56, 0])) & circle(r: 57.4) }
+  teeth = extrude(tooth_plan, 13)
+  // why: the slot takes the 3 mm Woodruff key in the crank. The key sets the rotor's position for the ignition; the taper carries the torque
   sketch key_plan on yz(28) { slot = rect(4.55, 3.02, center: [10.275, 0]) }
   key_slot = cut(key_plan, depth: 29)
   frame outer_face = place(origin: [6, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

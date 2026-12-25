@@ -17,11 +17,11 @@
   },
   "masses": {
     "piston_group": {"value": 296.64, "status": "measured in the model at version 1798089238-b311", "note": "Piston 224.3, pin 51.2, rings 20.2, clips 0.94"},
-    "rod_parts": {"value": [["rod half", 192.7, 52.299, 281.7], ["cap", 73.1, -16.354, 28.25], ["small-end bush", 9.1, 104, 0.74], ["shell pair", 22.7, 0, 7.6], ["bolt", 16.76, -2.53, 2.22, 25.5], ["bolt", 16.76, -2.53, 2.22, 25.5]], "status": "measured in the model at version 1798089238-b311, titanium rod and cap; inertia of the shell and the bush calculated as thin rings", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
+    "rod_parts": {"value": [["rod half", 192.4, 52.383, 280.7], ["cap", 72.4, -16.454, 27.70], ["small-end bush", 9.1, 104, 0.74], ["shell pair", 22.7, 0, 7.6], ["bolt", 18.16, -3.95, 3.06, 25.5], ["bolt", 18.16, -3.95, 3.06, 25.5], ["pin", 0.31, 0, 0, 25.5], ["pin", 0.31, 0, 0, 25.5]], "status": "measured in the model with the bolt and pins of issue #259, titanium rod and cap; inertia of the shell and the bush calculated as thin rings", "note": "Name, mass, centre from the big end towards the small end, inertia about its own centre in the plane of motion, and sideways offset"},
     "crank_mass": {"value": 2964, "status": "measured in the model at version 1798089238-b311", "note": "Steel 2,718, four tungsten alloy balance plugs 246"},
     "crank_unbalance": {"value": 20096, "unit": "g mm", "status": "measured in the model at version 1798089238-b311, with the balance plugs", "note": "Its moment about the centre plane is zero, so the two main bearings share it equally"},
     "crank_inertia": {"value": 3098, "status": "measured in the model at version 1798089238-b311, about the crank's axis, with the balance plugs"},
-    "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced"}
+    "attached_inertia": {"value": 2176, "status": "measured in the model: alternator rotor 1,991, timing gear 110, primary pinion 76", "note": "Assumed balanced. The rotor of decision D-52 has 2,007, which adds 0.3% to the crank train and is not put in here"}
   },
   "original_masses": {
     "stand_in": {
@@ -43,7 +43,7 @@
     "pinion_x": {"from": "model/source/crank.part.txt", "match": "frame pinion_seat = place\\(origin: \\[-([\\d.]+),", "note": "Outer face of the pinion; its middle is half a face width nearer"},
     "taper_grip": {"value": 10, "status": "assumed: length of the rotor's taper from its large end that still twists with the crank before the rotor takes the torque"},
     "shear_modulus": {"value": 80000, "unit": "MPa", "status": "recalled, steel; to be checked against the crank steel's data sheet"},
-    "rotor_side": {"value": 2183, "status": "measured in the model: alternator rotor 1,991; calculated from drawn masses: starter clutch ring 170, its screws 20, nut 2"},
+    "rotor_side": {"value": 2203, "status": "calculated from the drawn sizes and masses: alternator rotor with its magnets and teeth 2,007, starter clutch ring 170, its screws 20, nut and washer 6"},
     "timing_gear": {"value": 110, "status": "measured in the model"},
     "primary_pinion": {"value": 76, "status": "measured in the model"},
     "clutch_basket": {"value": 3040, "status": "calculated from the drawn stand-in: basket and primary gear 1,990, the half of the plates that turns with them 1,050; about the clutch's own axis. No clutch is chosen"},
@@ -54,8 +54,14 @@
     "face_width": {"from": "model/source/primary_pinion.part.txt", "match": "gear_body = extrude\\(plan, ([\\d.]+)\\)"},
     "damping": {"value": [0.01, 0.02, 0.04], "status": "assumed: share of critical damping. Not measured on any engine of this kind"},
     "ranges": {"value": {"left shaft 30% softer": {"left": 0.7}, "left shaft 30% stiffer": {"left": 1.3}, "gear contact 0.3 as stiff": {"mesh": 0.3}, "clutch basket twice as heavy": {"basket": 2.0}}, "status": "assumed range of the uncertain inputs"},
-    "rotor_lighter": {"value": [150, 300, 500], "unit": "kg mm2", "status": "assumed: rotors to compare. No alternator is chosen"},
-    "nut_tighter": {"value": 120, "unit": "N m", "status": "assumed: a tighter nut to compare, if the alternator's maker allows it"},
+    "rotor_lighter": {"value": [150, 300, 500], "unit": "kg mm2", "status": "assumed: rotors to compare"},
+    "nut_torque": {"value": 200, "unit": "N m", "status": "chosen in decision D-52, for the made hub and the crank's M18 x 1.5 thread"},
+    "nut_thread": {"from": "model/shared.json", "key": "dimensions.rotor_thread", "note": "M size of the thread at the crank's left end, chosen in decision D-52"},
+    "nut_factor": {"value": [0.16, 0.20], "unit": "ratio", "status": "assumed range, lightly oiled to dry"},
+    "taper_friction": {"value": [0.10, 0.15], "unit": "ratio", "status": "assumed range, clean dry steel"},
+    "compound": {"value": 108, "unit": "N m", "status": "calculated in decision D-45 from the Loctite 648 data sheet, with one third of its hot strength counted, which is assumed"},
+    "hub_radius": {"from": "model/source/rotor.part.txt", "match": "\\[26.5, ([\\d.]+)\\], \\[6, "},
+    "hub_yield": {"value": 800, "unit": "MPa", "status": "recalled, least yield strength of 34CrNiMo6 hardened and tempered, 40 to 100 mm thick; to be checked against a steel maker's sheet"},
     "stress_factor": {"value": 2.0, "status": "assumed, for the keyway and the edge of the rotor's grip"},
     "shear_fatigue": {"value": 300, "unit": "MPa", "status": "assumed: 0.58 of half the 1,300 MPa tensile strength in crank.part.txt, taken down by a fifth for surface and size"}
   },
