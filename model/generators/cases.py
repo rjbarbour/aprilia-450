@@ -88,7 +88,7 @@ DOWEL_M7 = (11, 8)   # the ring dowel round an M7 screw: outside diameter and bo
 def dowel_d(i): return DOWEL_M7[0] if SCREWS[i - 1][2] == 7 else DOWEL_D
 DOWEL_SETS = [(name, [i for i in DOWELLED if SCREWS[i - 1][2] == d]) for name, d in (('case_dowels', 6), ('case_dowels_m7', 7))]
 STOP_TURN = 80       # the main shells' stop pins, from the rear horizontal, over the top: clear of the oil channel and of the firing load
-CASE_PIN = (-35.5, -35.5)   # the pin that sets each barrel's angle, in the barrel's own axes
+CASE_PIN = (-27.4, -39.1)   # the pin that sets each barrel's angle, in the barrel's own axes. It stood 1.1 mm from the wider mouth of a stud's hole (#252)
 STOP_PIN = '%.3f, %.3f' % (21 * math.cos(math.radians(STOP_TURN)), 21 * math.sin(math.radians(STOP_TURN)))
 # Screws of the two side covers: y, z, whether a ring dowel stands round the screw, and, for a boss outside the chest, the point in the chest's wall that its web runs to
 # why: placed where a 13 mm boss clears the chains, the gears, the starter, the oil valve and the barrels. The gaps between neighbouring screws are 40 to 85 mm
@@ -200,6 +200,12 @@ COMMON='''  param deck: length = 116 in 105..119 "Deck height up each cylinder a
 def frames():
     return '''  frame front_deck = place(origin: [-10.2, -deck * sin(af), deck * cos(af)], z: [0, -sin(af), cos(af)], x: [-1, 0, 0])
   frame rear_deck = place(origin: [10.2, deck * sin(ar), deck * cos(ar)], z: [0, sin(ar), cos(ar)], x: [1, 0, 0])
+  // The selector's shafts. The selector shaft's second axis points to the drum, and the pawl carrier's points the same way
+  frame selector_axis = place(origin: [0, sel_y, sel_z], z: [1, 0, 0], x: [0, drum_y - sel_y, drum_z - sel_z])
+  frame carrier_axis = place(origin: [0, drum_y, drum_z], z: [1, 0, 0], x: [0, drum_y - sel_y, drum_z - sel_z])
+  frame drum_axis = place(origin: [0, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame front_fork_axis = place(origin: [0, front_fork_y, front_fork_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame rear_fork_axis = place(origin: [0, rear_fork_y, rear_fork_z], z: [1, 0, 0], x: [0, 1, 0])
   // Cuts start 1 mm above each deck so that no skin is left on the face
   frame front_cut = place(origin: [-10.2, -(deck + 1) * sin(af), (deck + 1) * cos(af)], z: [0, -sin(af), cos(af)], x: [-1, 0, 0])
   frame rear_cut = place(origin: [10.2, (deck + 1) * sin(ar), (deck + 1) * cos(ar)], z: [0, sin(ar), cos(ar)], x: [1, 0, 0])
@@ -371,8 +377,8 @@ part "Crankcase, left half" {
   frame left_drum_bearing = place(origin: [41.9, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
   frame drum_keeper = place(origin: [41.9, 147.75, -18.65], z: [-1, 0, 0], x: [0, 1, 0])
   drum_keeper_tap = hole(drum_keeper, at: [0, 0], thread: "M5", depth: 13, thread_depth: 11)
-  frame gear_sensor = place(origin: [60, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
-  sensor_taps = hole(gear_sensor, at: [[13.44, -13.44], [-13.44, 13.44]], thread: "M5", depth: 11, thread_depth: 9.5)
+  frame gear_sensor_seat = place(origin: [60, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
+  sensor_taps = hole(gear_sensor_seat, at: [[13.44, -13.44], [-13.44, 13.44]], thread: "M5", depth: 8, thread_depth: 7)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil gallery and the main bearing feed, the lay shaft, the starter, the idler, the oil filter seat, the guard screws and the rear mount
   sketch face_core_plan on yz(56) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+TISLAND+''' - '''+STRIP+''' - rect(4, 420, center: [-105, 40]) - rect(4, 420, center: [-60, 40]) - rect(4, 420, center: [60, 40]) - rect(4, 420, center: [105, 40]) - rect(4, 420, center: [150, 40]) - rect(420, 4, center: [40, -45]) - rect(420, 4, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - '''+FILTER_ISLAND+''' - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
@@ -477,7 +483,7 @@ part "Crankcase, left half" {
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
+  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 4, depth: 6.3)
 
   // Shafts and bearings
   main_bore = cut(along: [[30, 0, 0], [66, 0, 0]], d: 41)
@@ -535,12 +541,14 @@ part "Crankcase, left half" {
   // why: these two holes go through to the starter gear's chest. They used to stop 1.5 mm short of it, which the point of a real drill would break. The screws need thread sealant, because oil lies on the other side
   starter_taps = hole(starter_face, at: '''+at([(y, -z) for y, z in STARTER_SCREWS])+''', thread: "M6", depth: 12.5, thread_depth: 12)
   // why: the oil filter stands in a tower cast on the front lower face, closed by a screwed cap, with its top below the starter and its lowest point above the sump floor. Oil from the pump arrives in the dirty gallery and rises through the inlet port into the tower, round the outside of the element; filtered oil leaves down the middle, through the raised seat, into the clean gallery and on up the same drilling to the left main bearing. The clean gallery carries the rest across the joint to the right main bearing
-  // rough: where the two galleries cross the joint they are sealed only by the joint sealant; hollow dowels or O-rings there are not drawn. The element's end seals, its spring and the cap's O-ring are not drawn. No bypass valve is drawn
+  // rough: the element's end seals are part of the bought element and are not drawn
   // why: beyond the tower the thermostat valve's bore runs outside the case's front lower face, so it has a boss of its own there
   thermostat_boss = tube(along: [['''+str(TVX - TVD - 4)+''', '''+str(DY)+''', '''+str(DZ)+'''], ['''+str(TVX - 3)+''', '''+str(DY)+''', '''+str(DZ)+''']], d: 26)
   filter_tower = tube(along: [['''+str(TX)+''', '''+out_from_foot(-4)+'''], ['''+str(TX)+''', '''+out_from_foot(30)+''']], d: 40)
   filter_bore = cut(along: [['''+str(TX)+''', '''+out_from_foot(0)+'''], ['''+str(TX)+''', '''+out_from_foot(31)+''']], d: 32)
   filter_mouth = cut(along: [['''+str(TX)+''', '''+out_from_foot(20)+'''], ['''+str(TX)+''', '''+out_from_foot(31)+''']], d: 34.6)
+  // why: a bevel round the mouth holds the cap's O-ring
+  filter_bevel = chamfer(edges(near: ['''+'%s, %s' % (TX + 17.3, out_from_foot(30))+''']), 2)
   filter_seat_boss = tube(along: [['''+str(TX)+''', '''+out_from_foot(-1)+'''], ['''+str(TX)+''', '''+out_from_foot(4)+''']], d: 14)
   gallery = cut(along: [[-1, '''+str(GY)+''', '''+str(GZ)+'''], ['''+str(TX + 3.5)+''', '''+str(GY)+''', '''+str(GZ)+''']], d: 8)
   // why: the dirty gallery is now the way past the oil cooler. While the oil is cold a thermostat valve, screwed in from the alternator chest, leaves the gallery's mouth open and most of the oil goes straight to the filter. As the oil warms the valve closes the mouth, and the pump's delivery has to go out through the cooler. It is meant to keep cold, thick oil out of the cooler, and to stop the cooler holding the oil too cold (not tested)
@@ -623,13 +631,13 @@ part "Crankcase, right half" {
   chest = extrude(chest_plan, chest_w - half_w, down: true)
   sketch chest_pocket_plan on yz(-half_w - 5) { pocket = offset(chest_shape(1), -5) }
   chest_pocket = cut(chest_pocket_plan, depth: chest_w - half_w - 5)
-  // why: the selector's ratchet stands outside the drum's bearing on the clutch side, as in the original, and needs 8 mm more depth than the gears. The wall steps out round it, partly into the clutch chest, about 5 mm short of the clutch basket
+  // why: the selector's ratchet stands outside the drum's bearing on the clutch side, as in the original, and needs 8 mm more depth than the gears. The wall steps out round it, partly into the clutch chest, 4.5 mm short of the clutch basket
   // rough: the step is drawn to fit; its corners are sharp and its stress is not calculated
-  sketch selector_house_plan on yz(-half_w) { house = offset(sel_room(1), 4.5) }
-  selector_house = extrude(selector_house_plan, 13, down: true)
+  sketch selector_house_plan on yz(-half_w) { house = offset(sel_room(1), 5) }
+  selector_house = extrude(selector_house_plan, 13.5, down: true)
   // Bosses for the pin that the selector's return spring stands on, and for the right end of the selector shaft
-  sketch selector_boss_plan on yz(-half_w) { bosses = circle(r: 8.5, center: [172.4, -35.2]) + circle(r: 10, center: [sel_y, sel_z]) }
-  selector_bosses = extrude(selector_boss_plan, 20, down: true)
+  sketch selector_boss_plan on yz(-half_w) { bosses = circle(r: 10, center: [172.4, -35.2]) + circle(r: 11.1, center: [sel_y, sel_z]) }
+  selector_bosses = extrude(selector_boss_plan, 22.5, down: true)
 '''+cover_bosses(RIGHT_COVER, -95, 1)+'''  sketch lug_plan on yz(-68) {
     lug = polygon([[-32.39, 114], [22, 114], [19, 122], [6, 140], [top_y + 12.8, top_z + 2.3], [top_y - 12.7, top_z - 2.9]]) + circle(r: 13, center: [top_y, top_z])
   }
@@ -697,15 +705,15 @@ part "Crankcase, right half" {
   selector_deep = cut(selector_deep_plan, depth: 15.3)
   sketch selector_floor_plan on yz(-52) { floor = sel_room(1) - circle(r: 31, center: [main_y, main_z]) }
   selector_floor = cut(selector_floor_plan, depth: 16.5)
-  sketch plate_boss_plan on yz(-52.3) { bosses = circle(r: 7.5, center: [134, -8]) + circle(r: 7.5, center: [172, -8]) + circle(r: 7.5, center: [124, -70]) + circle(r: 7.5, center: [145.5, -69]) }
+  sketch plate_boss_plan on yz(-52.3) { bosses = circle(r: 7.5, center: [134, -8]) + circle(r: 8, center: [172, -8]) + circle(r: 8, center: [124, -70]) + circle(r: 7.5, center: [145.5, -69]) }
   plate_bosses = extrude(plate_boss_plan, 17, down: true)
   frame selector_plate = place(origin: [-52.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   selector_taps = hole(selector_plate, at: [[134, -8], [145.5, -69]], thread: "M6", depth: 14, thread_depth: 12)
   selector_dowel_holes = hole(selector_plate, at: [[172, -8], [124, -70]], d: 8, depth: 4.2)
-  selector_taps_dowelled = hole(selector_plate, at: [[172, -8], [124, -70]], thread: "M6", depth: 15.5, thread_depth: 14)
+  selector_taps_dowelled = hole(selector_plate, at: [[172, -8], [124, -70]], thread: "M6", depth: 13, thread_depth: 12)
   // why: the pin for the return spring screws in from inside, before the plate goes in; its thread is the original's, M10 x 1.25
-  frame spring_pin = place(origin: [-68.5, 172.4, -35.2], z: [1, 0, 0], x: [0, 1, 0])
-  spring_pin_tap = hole(spring_pin, at: [0, 0], thread: "M10x1.25", depth: 8.5, thread_depth: 8)
+  frame spring_pin_seat = place(origin: [-68.5, 172.4, -35.2], z: [1, 0, 0], x: [0, 1, 0])
+  spring_pin_tap = hole(spring_pin_seat, at: [0, 0], thread: "M10x1.25", depth: 8.5, thread_depth: 8)
   selector_end_bore = cut(along: [[-68, sel_y, sel_z], [-77, sel_y, sel_z]], d: 12.1)
   // why: as in the left half, a pocket in the solid wall below the swingarm pivot and one in the lower rear mount lug
   // rough: neither the pivot wall nor the lug has been stress-tested with its pocket
@@ -803,7 +811,7 @@ part "Crankcase, right half" {
   sketch chain_plan on front_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
+  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 4, depth: 6.3)
 
   // why: room for the lay gear's tips next to the front deck wall, carried out to the mouth of the chest so that the gear can go in. The recess used to stop at x = -78, and the wall outside it stood 0.6 mm inside the gear's tips. Reaching past the upper mount lug's outer face, it also leaves no thin skin under the lug
   lay_gear_room = cut(along: [[-chest_w - 1, lay_y, lay_z], [-65.6, lay_y, lay_z]], d: 102)

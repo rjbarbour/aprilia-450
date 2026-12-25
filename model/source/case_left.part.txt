@@ -77,6 +77,12 @@ part "Crankcase, left half" {
 
   frame front_deck = place(origin: [-10.2, -deck * sin(af), deck * cos(af)], z: [0, -sin(af), cos(af)], x: [-1, 0, 0])
   frame rear_deck = place(origin: [10.2, deck * sin(ar), deck * cos(ar)], z: [0, sin(ar), cos(ar)], x: [1, 0, 0])
+  // The selector's shafts. The selector shaft's second axis points to the drum, and the pawl carrier's points the same way
+  frame selector_axis = place(origin: [0, sel_y, sel_z], z: [1, 0, 0], x: [0, drum_y - sel_y, drum_z - sel_z])
+  frame carrier_axis = place(origin: [0, drum_y, drum_z], z: [1, 0, 0], x: [0, drum_y - sel_y, drum_z - sel_z])
+  frame drum_axis = place(origin: [0, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame front_fork_axis = place(origin: [0, front_fork_y, front_fork_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame rear_fork_axis = place(origin: [0, rear_fork_y, rear_fork_z], z: [1, 0, 0], x: [0, 1, 0])
   // Cuts start 1 mm above each deck so that no skin is left on the face
   frame front_cut = place(origin: [-10.2, -(deck + 1) * sin(af), (deck + 1) * cos(af)], z: [0, -sin(af), cos(af)], x: [-1, 0, 0])
   frame rear_cut = place(origin: [10.2, (deck + 1) * sin(ar), (deck + 1) * cos(ar)], z: [0, sin(ar), cos(ar)], x: [1, 0, 0])
@@ -125,8 +131,8 @@ part "Crankcase, left half" {
   frame left_drum_bearing = place(origin: [41.9, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
   frame drum_keeper = place(origin: [41.9, 147.75, -18.65], z: [-1, 0, 0], x: [0, 1, 0])
   drum_keeper_tap = hole(drum_keeper, at: [0, 0], thread: "M5", depth: 13, thread_depth: 11)
-  frame gear_sensor = place(origin: [60, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
-  sensor_taps = hole(gear_sensor, at: [[13.44, -13.44], [-13.44, 13.44]], thread: "M5", depth: 11, thread_depth: 9.5)
+  frame gear_sensor_seat = place(origin: [60, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
+  sensor_taps = hole(gear_sensor_seat, at: [[13.44, -13.44], [-13.44, 13.44]], thread: "M5", depth: 8, thread_depth: 7)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil gallery and the main bearing feed, the lay shaft, the starter, the idler, the oil filter seat, the guard screws and the rear mount
   sketch face_core_plan on yz(56) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - circle(r: 9, center: [-62.0, -55.31]) - circle(r: 13, center: [-54.83, -62.99]) - rect(44, 12, center: [-54.15, -48.30], turn: -138.3 deg) - rect(4, 420, center: [-105, 40]) - rect(4, 420, center: [-60, 40]) - rect(4, 420, center: [60, 40]) - rect(4, 420, center: [105, 40]) - rect(4, 420, center: [150, 40]) - rect(420, 4, center: [40, -45]) - rect(420, 4, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - circle(r: 21, center: [-67.30, -60.04]) - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84]) - circle(r: 7.5, center: [-108, 20]) - circle(r: 7.5, center: [-84, -12]) - circle(r: 7.5, center: [-66, -40]) - circle(r: 7.5, center: [-33, -66]) - circle(r: 7.5, center: [8, -93]) - circle(r: 7.5, center: [58, -88]) - circle(r: 7.5, center: [106, -88]) - circle(r: 7.5, center: [148, -85]) - circle(r: 7.5, center: [207, -28]) - circle(r: 7.5, center: [212, 12]) - circle(r: 7.5, center: [204, 60]) - circle(r: 7.5, center: [180, 76]) - circle(r: 7.5, center: [131, 81.3]) - circle(r: 8.5, center: [87, 55]) - circle(r: 7.5, center: [60, -35]) - circle(r: 8.5, center: [-23, 112]) - circle(r: 7.5, center: [67.1, -13.6]), -3), 3) }
@@ -248,7 +254,7 @@ part "Crankcase, left half" {
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  front_pin_hole = hole(front_cut, at: [-35.5, -35.5], d: 5, depth: 6.3)
+  front_pin_hole = hole(front_cut, at: [-27.4, -39.1], d: 4, depth: 6.3)
 
   // Shafts and bearings
   main_bore = cut(along: [[30, 0, 0], [66, 0, 0]], d: 41)
@@ -345,12 +351,14 @@ part "Crankcase, left half" {
   // why: these two holes go through to the starter gear's chest. They used to stop 1.5 mm short of it, which the point of a real drill would break. The screws need thread sealant, because oil lies on the other side
   starter_taps = hole(starter_face, at: [[-142.64, 8.32], [-90.42, 44.89]], thread: "M6", depth: 12.5, thread_depth: 12)
   // why: the oil filter stands in a tower cast on the front lower face, closed by a screwed cap, with its top below the starter and its lowest point above the sump floor. Oil from the pump arrives in the dirty gallery and rises through the inlet port into the tower, round the outside of the element; filtered oil leaves down the middle, through the raised seat, into the clean gallery and on up the same drilling to the left main bearing. The clean gallery carries the rest across the joint to the right main bearing
-  // rough: where the two galleries cross the joint they are sealed only by the joint sealant; hollow dowels or O-rings there are not drawn. The element's end seals, its spring and the cap's O-ring are not drawn. No bypass valve is drawn
+  // rough: the element's end seals are part of the bought element and are not drawn
   // why: beyond the tower the thermostat valve's bore runs outside the case's front lower face, so it has a boss of its own there
   thermostat_boss = tube(along: [[43, -54.83, -62.99], [62, -54.83, -62.99]], d: 26)
   filter_tower = tube(along: [[39, -64.38, -57.31], [39, -89.23, -80.51]], d: 40)
   filter_bore = cut(along: [[39, -67.30, -60.04], [39, -89.96, -81.19]], d: 32)
   filter_mouth = cut(along: [[39, -81.92, -73.68], [39, -89.96, -81.19]], d: 34.6)
+  // why: a bevel round the mouth holds the cap's O-ring
+  filter_bevel = chamfer(edges(near: [56.3, -89.23, -80.51]), 2)
   filter_seat_boss = tube(along: [[39, -66.57, -59.36], [39, -70.22, -62.77]], d: 14)
   gallery = cut(along: [[-1, -62.0, -55.31], [42.5, -62.0, -55.31]], d: 8)
   // why: the dirty gallery is now the way past the oil cooler. While the oil is cold a thermostat valve, screwed in from the alternator chest, leaves the gallery's mouth open and most of the oil goes straight to the filter. As the oil warms the valve closes the mouth, and the pump's delivery has to go out through the cooler. It is meant to keep cold, thick oil out of the cooler, and to stop the cooler holding the oil too cold (not tested)
