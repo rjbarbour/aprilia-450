@@ -61,7 +61,8 @@ module = read("primary_pinion", r"gear\(\d+, module: ([\d.]+)")
 width = min(read("primary_pinion", r"= extrude\(plan, ([\d.]+)"), read("clutch_basket", r"primary_gear = extrude\(gear_plan, ([\d.]+)"))
 teeth("Primary gears", int(read("primary_pinion", r"gear\((\d+),")), int(read("clutch_basket", r"gear\((\d+),")), PINION_TORQUE, width, module)
 driver, driven = int(read("timing_gear", r"gear\((\d+),")), int(read("lay_gear", r"gear\((\d+),"))
-width = min(read("timing_gear", r"= extrude\(plan, ([\d.]+)"), read("lay_gear", r"= extrude\(plan, ([\d.]+)"))
+width = min(read("timing_gear", r"= extrude\(plan, ([\d.]+)") - read("timing_gear", r"narrow_plan on yz\(([\d.]+)\)"),
+            read("lay_gear", r"= extrude\(plan, ([\d.]+)") - read("lay_gear", r"web_near_plan on yz\(([\d.]+)\)"))      # the near side is cut back through the teeth
 teeth("Timing gears", driver, driven, LAY_TORQUE * driver / driven, width, read("timing_gear", r"module: ([\d.]+)"))
 
 # cam chains: one chain drives one cylinder's camshaft
