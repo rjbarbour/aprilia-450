@@ -16,10 +16,8 @@ part "Gearbox mainshaft" {
   right_end = extrude(right, 80.5)
   sketch left on yz(38) { c = circle(d: 17) }
   left_end = extrude(left, 14)
-  // first and second gear are one piece with the shaft; third slides on it, and fourth and fifth turn on it (sliding_gear and output_gear)
+  // first gear is one piece with the shaft. The others go on from the generator end: fifth and fourth turn on it (output_gear), third slides on it (sliding_gear) and second is fixed (main_gear_2)
   sketch g1_plan on yz(-37.3) { g = gear(12, module: 2.6160, arcs: true) }
   gear_1 = extrude(g1_plan, 9.5)
-  sketch g2_plan on yz(26.9) { g = gear(13, module: 2.9602, arcs: true) }
-  gear_2 = extrude(g2_plan, 9.5)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

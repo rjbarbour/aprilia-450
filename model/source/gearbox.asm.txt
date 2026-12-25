@@ -62,6 +62,8 @@ assembly "Gearbox and clutch" {
   joint main_gear_4_turn = revolute(main_axis, main_gear_4.axis, same_way: true, follows: main_turn, ratio: out_ratio * -1.2631578, at: 0 deg, offset_a: place(origin: [0, 0, 18.15], z: [0, 0, 1]))
   use main_gear_5 = part("output_gear.part", teeth: 21, pitch_size: 2.616, phase: 0 deg, bore: 20.05, side: 1, dog_in: 12.5, dog_out: 17)
   joint main_gear_5_turn = revolute(main_axis, main_gear_5.axis, same_way: true, follows: main_turn, ratio: out_ratio * -1.0476189, at: 0 deg, offset_a: place(origin: [0, 0, -19.05], z: [0, 0, 1]))
+  use main_gear_2 = part("main_gear_2.part")
+  joint main_gear_2_on = fixed(mainshaft.axis, main_gear_2.axis, same_way: true, offset_a: place(origin: [0, 0, 31.65], z: [0, 0, 1]))
   use output_collar = part("output_collar.part")
   joint output_collar_on = fixed(output_shaft.axis, output_collar.axis, same_way: true)
   use collar_o_ring = part("o_ring.part", inner: 25.12, cord: 1.78, r_in: 12.51, r_out: 13.93, tall: 2)

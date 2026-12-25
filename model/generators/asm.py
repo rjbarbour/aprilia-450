@@ -303,6 +303,7 @@ for n, tt, m in ((4, 19, 2.616), (5, 21, 2.616)):
     x, r = PAIRS[n - 1][3:]
     g.use('main_gear_%d' % n, 'output_gear', teeth=tt, pitch_size=m, phase='0 deg', bore=20.05, side=1 if n == 5 else -1, dog_in=12.5, dog_out=17)
     g.a('  joint main_gear_%d_turn = revolute(main_axis, main_gear_%d.axis, same_way: true, follows: main_turn, ratio: out_ratio * %.7f, at: 0 deg, %s)' % (n, n, R_MAIN / r, along(x)))
+g.use('main_gear_2', 'main_gear_2'); g.fix('main_gear_2_on', 'mainshaft.axis', 'main_gear_2.axis', off='0, 0, %s' % PAIRS[1][3])
 g.use('output_collar', 'output_collar'); g.fix('output_collar_on', 'output_shaft.axis', 'output_collar.axis')
 g.use('collar_o_ring', 'o_ring', inner=25.12, cord=1.78, r_in=12.51, r_out=13.93, tall=2); g.fix('collar_o_ring_in', 'output_collar.ring_seat', 'collar_o_ring.base')
 g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.axis', 'output_sprocket.axis')
