@@ -238,4 +238,4 @@ Quoted from [`INTENT.md`](../INTENT.md).
 
 **Still needed:** A casting review by a foundry, and quotations. Both are outside contact, so they need the owner.
 
-`model/README.md` gives the model as version `1798170000-13c0`, with any exceptions. Evidence taken on another version says so, and may not describe what is there now.
+`model/README.md` gives the model as version `1798162274-6564`, with any exceptions. Evidence taken on another version says so, and may not describe what is there now.

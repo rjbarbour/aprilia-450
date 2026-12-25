@@ -9,22 +9,25 @@ def unit(v): n = math.dist(v, (0, 0, 0)); return tuple(a / n for a in v)
 def along(p, d, t): return tuple(a + t * b for a, b in zip(p, d))
 def pt(p): return '[%s]' % ', '.join('%.2f' % (v + 0.0) for v in p)
 def number(file, name): return float(re.search(r'%s = ([-\d.]+)' % name, (P / file).read_text()).group(1))
+SHARED = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'shared.json').read_text())['dimensions']
 
 BORE, WALL, BEND = 16, 2.5, 24                                          # the hose, and the radius of its bends on the centre line
 TUBE, WET = 16, 11                                                      # the spigots under it: outside and bore
 GRIP, REACH = 16, 34                                                    # how far the hose goes on, and how far a pump spigot stands out from the fork
 # Pump: one neck goes up and forward, and forks. The rear outlet of its own pointed at the frame's casting and ended 5 mm from it, so no hose could go on
 lay_y, lay_z = number('cooling.asm.txt', 'let lay_y'), number('cooling.asm.txt', 'let lay_z')
-AXIS = (0, lay_y - 33 * math.sin(math.radians(11.4)), lay_z + 33 * math.cos(math.radians(11.4)))    # as pump_axis in cooling.asm
+reach, turn = SHARED['water_reach']['value'], math.radians(SHARED['water_turn']['value'])
+AXIS = (0, lay_y - reach * math.sin(turn), lay_z + reach * math.cos(turn))    # as pump_axis in cooling.asm
 NECK, NECK_WET = 21, 15
 FORK = (114, -62, 153.5)
 OUT = {'front': unit((-0.91, -0.08, 0.40)), 'rear': unit((-0.05, -0.43, 0.90))}
 # Barrel: one casting for both cylinders, so one direction for both spigots
 ROOT, SPIGOT, LONG = (-22, -43, 17), unit((0, -1, 0.39)), 36
-offset, deck = 10.2, 116
+offset, deck = SHARED['offset']['value'], number('case_left.part.txt', 'param deck: length')
+LEAN = {'front': math.radians(number('case_left.part.txt', 'let af')), 'rear': math.radians(number('case_left.part.txt', 'let ar'))}
 def on_barrel(cylinder, v, point=True):
     """From a barrel's own axes to the engine's. The front barrel is turned half a turn about its bore."""
-    a = math.radians({'front': 49.9, 'rear': 27.1}[cylinder]); k = {'front': -1, 'rear': 1}[cylinder]; x, y, z = v[0], v[1], v[2]
+    a = LEAN[cylinder]; k = {'front': -1, 'rear': 1}[cylinder]; x, y, z = v[0], v[1], v[2]
     if point: x, z = x + offset, z + deck
     return (k * x, k * (y * math.cos(a) + z * math.sin(a)), -y * math.sin(a) + z * math.cos(a))
 # Each hose: the straight length from the fork, the corners of the route, and the straight length out of the barrel's spigot
