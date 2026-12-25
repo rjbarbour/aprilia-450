@@ -588,7 +588,7 @@ Reversal: a sample joint that slips below 450 N m; a stator and magnets that can
 
 ## D-53 Clamp, thread and shank of the custom engine's cylinder studs (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-STUDSAVE/stud_clamp.txt).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-1798169773-fb0b/stud_clamp.txt).
 
 - **Finding.** The old stud was tightened to 26.5 kN. It then pulled with about 35.8 kN at full throttle, because the aluminium grows more than the steel stud. The earlier sums left out most of that rise. The M10 thread in the case, with 22 mm engaged, had a factor of about 0.9 to 1.0 on yield at that force, and it could strip before the stud broke.
 - **Thread.** The stud's lower end is now M12 x 1.25 and reaches 30.5 mm below the deck, with 27.75 mm counted as engaged. The nut end stays M10 x 1.25. The pockets below the studs are shallower or filled, so that 7.4 mm or more of metal stays below each drilled hole, and 8.2 mm or more from the stud's axis to the nearest open space beside it (measured on the model).
@@ -705,7 +705,7 @@ No mount, output shaft or port face moves.
 
 ## D-58 A changed cylinder head for the custom engine, for studs that pull harder when hot (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #249, #208 and #13. It replaces the factors of D-51. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-STUDSAVE/head_strength.txt).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #249, #208 and #13. It replaces the factors of D-51. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798169773-fb0b/head_strength.txt).
 
 - **Fault.** D-51 used the cold clamp of the studs, 26.5 kN each, for every case. The head, barrel and case grow more than the steel studs, so the studs pull harder when hot. With those forces the head of D-51 had a lowest factor of 1.28 at full throttle, against a target of 1.5 (assumed).
 - **Stud forces.** Decision D-53 reduced the stud's shank to 7.5 mm and its clamp to 21 kN. Each stud then pulls 29.3 kN at 9,000 rpm and full throttle, 28.5 kN at a steady 70 mph and 27.5 kN with all metal at 100 °C, and up to 1.0 kN more at the strongest gas force. At full throttle 58% of the clamp lies at the bore's edge, and 61% of what the gas leaves. The load there is about 36% above its mean towards the inlet and exhaust sides, and 36% below it between them, with a gasket that is up to 0.04 mm thicker there. The head of D-51 has 1.44 with these forces.
@@ -805,7 +805,7 @@ Reversal: bought rotors of another width or offset, a relief cartridge with anot
 
 ## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-STUDSAVE/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-1798169773-fb0b/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
 
 - **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 145 MPa when it is new and 184 MPa when it is worn by 1%, 2.3 times below the steel's fatigue strength (recalled). The nylon blade would have reached about 51 MPa with a new chain, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
 - **Tensioner.** Its tip needs a radius of 12 mm, so that it does not press too hard on the steel. The contact stress is at most 1,885 MPa against a limit of 2,055. No tensioner is chosen yet.
