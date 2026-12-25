@@ -1,0 +1,45 @@
+Written by tools/strength/gears/primary.py on 25 December 2026, for issue #251. Every figure is calculated unless marked. Nothing has been built or tested.
+The two gears are as drawn in version 1798156838-e9d7, except for their roots.
+
+Teeth 22 and 56, module 2.5, face 12 mm. Contact ratio 1.68
+
+Highest root stress for 1 N on each mm of face, with a hobbed root of 0.95 mm radius on the hob
+                                  element size   load at the tip   where one pair carries it all
+  pinion                              0.12             1.447             1.038
+  pinion                              0.06             1.444             1.037
+  pinion, slot under the tooth        0.06             1.435             1.028
+  pinion, slot under the space        0.06             1.450             1.046
+  wheel                               0.12             1.333             0.962
+  wheel                               0.06             1.329             0.960
+
+Torque between crank and clutch on the upper torque estimate, N m at the crank (calculated; the damping is assumed)
+  rpm                                         2000  4000  6000  7000  7500  8000  8200  8300  8400  8500  8700  9000
+  1% damping                                    61    71    80    88    83    87   106   107    97    93    88    89
+  2% damping                                    61    71    79    86    81    85    94    97    94    92    87    85
+  4% damping                                    61    70    77    83    82    84    88    89    89    89    87    83
+  strongest single cycles, 1% damping           77    89    98   108   107   108   126   128   118   113   107   106
+  clutch basket twice as heavy, 2% damping      78    88   104   112   119   127   131   129   121   115   126   127
+
+In 500 hours each tooth takes about 3.4 million loads at full throttle, past the 3 million at which the bending strength levels out (recalled)
+The load is multiplied by 1.25 for tooth errors and by the factors below for 20 micrometres of misalignment across the face (assumed)
+
+                                           highest  uneven load       root stress, MPa  lowest factor   highest contact  factor
+                                           torque   bending contact   pinion   wheel    in bending      stress, MPa      in contact
+  1% damping                                 107     1.18    1.32        533     489         1.60            1851          1.01
+  2% damping                                  97     1.20    1.36        490     449         1.74            1783          1.02
+  4% damping                                  89     1.21    1.39        458     421         1.86            1733          1.03
+  strongest single cycles, 1% damping        128     1.15    1.27        624     572         1.36            1985          0.94
+  clutch basket twice as heavy, 2% damping   131     1.15    1.26        636     584         1.34            2003          0.91
+
+These factors are for case-hardened steel of grade MQ, core at least 25 HRC, lower
+The target in bending is 1.5 on the average cycle at 1% damping (chosen for this project). In contact it is 1.0 over the life, on a strength that 99 in 100 gears reach
+
+Factors for each grade in ISO 6336-5, average cycle at 1% damping
+                                      allowed root stress, MPa   factor   contact strength, MPa   factor
+  ML                                           624              1.17            1300            0.88
+  MQ, core at least 25 HRC, lower              850              1.60            1500            1.01
+  MQ, core at least 25 HRC, upper              922              1.73            1500            1.01
+  MQ, core at least 30 HRC                    1000              1.88            1500            1.01
+  ME                                          1050              1.97            1650            1.11
+
+Lowest nominal bending stress number that meets the target: 400 MPa
