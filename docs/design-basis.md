@@ -1,6 +1,6 @@
 # Design basis: draft
 
-What each engine is designed to do and the figures it is designed from, in engine-design order. Written for issue #8 on 2026-12-23 and corrected on 2026-12-24 after the [independent review](https://github.com/rjbarbour/aprilia-450/issues/31#issuecomment-8014089418) (#146). It covers the modified original engine and the custom engine and does not choose between them: that choice (#7) is the owner's.
+What each engine is designed to do and the figures it is designed from, in engine-design order. Written for issue #8 on 2026-12-23, corrected on 2026-12-24 after the [independent review](https://github.com/rjbarbour/aprilia-450/issues/31#issuecomment-8014089418) (#146), and brought up to date on 2026-12-25 with the work that had closed by then. It covers the modified original engine and the custom engine and does not choose between them: that choice (#7) is the owner's.
 
 Each figure carries its evidence status. "Calculated" here nearly always means calculated from assumed inputs, rank 4 in [`design-review-method.md`](design-review-method.md). Nothing has been built or tested, and a qualified engine designer must check the design before anything is made.
 
@@ -8,18 +8,35 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 
 1. **Neither engine is shown to reach the owner's service interval.** The target is about 6,500 km between oil changes. The modified engine starts at 25 hours, which is about 1,050 km, and the custom engine has no estimate of its own (section 2).
 2. **Design for light load and many turns.** The reference ride needs 14 kW at 70 mph and under 2 kW on the lanes, yet the crank turns about 5.6 million times in 25 hours (calculated).
-3. **Check strength on the load cases in section 3.** Full throttle at low speed sets the rod bearing load. The limiter sets the pull on the rods. The hardest pull in first gear sets the load on the gearbox output bearing.
+3. **Check strength on the load cases in section 3.** Full throttle at low speed sets the rod bearing load. The limiter sets the pull on the rods. The hardest pull in first gear sets the load on the gearbox output bearing. The highest torque that the pipe model allows, near 7,000 rpm, sets the load on the main bearings, their walls and the heads.
 4. **The modified engine's gearbox bearings reach 500 hours in the calculation, on assumed riding.** The earlier figure of about 340 hours took the bearing beside the sprocket for a ball bearing. Aprilia fitted a roller bearing there (documented, reference data section 11). As fitted, the four bearings reach about 720 hours as a set at 48 N m, and about 1,120 with the roller bearing that D-30 adds at the clutch end of the input shaft (calculated, section 6). Harder riding than assumed would bring both figures below 500.
-5. **The oil system is the least finished part of the custom engine.** The main bearings need a thicker oil film. The engine oil and gearbox oil can mix in the present model. The oil receives more heat than its tank and pipes are calculated to lose.
+5. **The custom engine's oil and coolant circuits are not finished** (#13). The separate engine and gearbox oils, the feeds to the heads, the water pump, the filter bypass and the oil cooler are drawn. The drawn oil pump is too short for the rotors it needs, the oil's way to the cooler loses too much pressure at high speed, and the coolant hoses outside the engine are not drawn (sections 7 and 8).
 6. **The custom engine's exhaust rocker now has a roller** (draft, D-41). The calculated contact stress is above the guide limit for a sliding follower and about two thirds of a documented limit for a rolling one. No catalogue roller fits, so its ring has to be made to order (D-49). The gentler inlet lobe and its spring, which meet the targets on paper (D-21), still need a cam grinder's and a spring maker's view.
 7. **At the same road speed, both engines put no more heat into the coolant and oil than the original does.** This is a comparison on one model, not proof that the original's cooling is enough.
 8. **The modified engine depends on the condition of its original parts.** Their stresses have not been checked, because their shapes and alloys are not known.
-9. **Three material choices should be looked at again:** the piston alloy, magnesium for covers that carry a joint or a bearing, and the head's strength when hot.
+9. **These material choices should be looked at again:** the piston alloy, and magnesium for covers that carry a joint or a bearing (section 13).
 10. **An adventure tuning is proposed beside the sport one.** It would make an oil cooler necessary on both engines for hours at 70 mph, and would need planned renewal of the modified engine's pistons (section 15). The custom engine's gearbox bearings fall short of its proposed life. The owner has not confirmed its figures.
+11. **These parts of the custom engine are calculated to be below their strength target, or have almost nothing in hand.** The factors are calculated and the target of 1.5 is assumed. The section named in each line gives the sources:
+   - The piston has a fatigue factor of 1.20 away from the pin and 1.02 in the pin bore, against 1.5 (#250, section 13).
+   - The primary gears have about 1% in hand in bending (#251, section 10).
+   - The alternator rotor's joint passes 1.13 times its highest torque by friction, and 1.49 times with retaining compound (D-52, section 4).
+   - The cylinder stud threads in the cases have a factor of 1.4 on yield (#252, section 9).
+   - The right upper mount lug is not shown to carry its load on any frame stiffness tried (D-42, section 9).
+   - The cylinder heads have a fatigue factor of 1.28 at full throttle and 1.40 with all metal at 100 °C, against 1.5, because the studs pull harder when the engine is hot (#249, section 9).
 
-**How far to trust each section.** The figures come from merged results on the main branch. Work on #11, #98, #13, #138 and #14 is still changing the valve gear, bearings, lubrication and cases of the custom engine, so sections 4, 5, 6, 7 and 9 will need an update when those issues close. Sections 10 to 12 are short because their parts are bought or carried over.
+**How far to trust each section.** The figures come from results that are merged on the main branch. The work on the valve gear (#11, #98), the crank (#12), the separate oils (#138) and the gearbox output bearing (#116) has closed, and sections 4, 5, 6 and 10 include its results. These parts of the custom engine are still being worked on, so what is said about them is unsettled:
 
-**What can be run again.** `tools/checks.sh` rebuilds every result quoted from `tools/`. The stress sums for the cases, crank and rods, and the oil film sum for the main bearings, have no script in this repository. Their results are recorded in `model/checks` and on #13, and cannot be rebuilt from it.
+| Unsettled part | Issue | Where it matters |
+|---|---|---|
+| Cylinder heads: strength, coolant space and ports | #249 | Sections 5, 9 and 13 |
+| Oil and coolant circuits: pump, relief valve, way to the cooler, vents and hoses | #13 | Sections 6, 7 and 8 |
+| Cases: tightening of the joint, clamp of the studs, casting draft and cores | #14, #252 | Section 9 |
+| Alternator: stator, magnets and electrical output; a test of the rotor's joint and of the crank position sensor | none yet (D-52) | Sections 4 and 11 |
+| Piston round its pin; primary gears | #250, #251 | Sections 13 and 10 |
+
+Sections 10 to 12 are short because their parts are bought or carried over.
+
+**What can be run again.** `tools/checks.sh` rebuilds every result quoted from `tools/`, except those of [`tools/strength`](../tools/strength/README.md). That folder holds the stress scripts for the bearing walls, crank, rods, heads, rocker and upper mount lugs. They need the 3D Builds command and up to 11 GB of memory, so their results are saved by hand in `model/checks`. The scripts for the piston, studs, gears and rod bolts are in [`model/checks`](../model/checks). The oil film sum for the main bearings has no script in this repository. Its results are recorded in `model/checks` and on #13.
 
 ## 2. Requirements and duty cycle
 
@@ -33,7 +50,7 @@ The requirements are the owner's, in [`INTENT.md`](../INTENT.md), and their evid
 | First oil interval | 25 h | 25 h, to compare like with like | chosen, D-15; assumed |
 | Working life of cases, crank and rods | 500 h, about 21,000 km | the same | assumed here, see below |
 
-**The custom engine's compression ratio fell from 11.78:1 to 11.32:1** when the valve seats were drawn (D-27). The custom engine's pressures, loads and powers in this document were worked out at 11.78:1 and are left as they were. At 11.32:1 the peak pressures and bearing loads are 2 to 4% lower, the highest power is 51 hp instead of 52, and fuel use at 70 mph is about 1% higher (calculated). The files in [`tools/`](../tools/) hold the present figures.
+**The custom engine's compression ratio fell from 11.78:1 to 11.32:1** when the valve seats were drawn (D-27). The pressures, loads, heat and powers in this document are worked out at 11.32:1, except where a paragraph says otherwise.
 
 **Service interval.** The owner asks for intervals about halfway between the RXV's and a Honda CRF300L's ([`INTENT.md`](../INTENT.md)). Neither engine is shown to reach that.
 
@@ -48,7 +65,7 @@ The first oil interval is therefore about a sixth of the target. What would clos
 
 ### Reference ride
 
-No ride by the owner has been logged, so the ride below is assumed. It averages 42 km/h. The sums and all inputs are in [`tools/duty`](../tools/duty/README.md). Figures are for the modified original; at the same gearing the custom engine is within 0.5 kW and 0.2 MPa of them.
+No ride by the owner has been logged, so the ride below is assumed. It averages 42 km/h. The sums and all inputs are in [`tools/duty`](../tools/duty/README.md). Figures are for the modified original; at the same gearing the custom engine is within 0.8 kW and 0.4 MPa of them.
 
 | State | Share of time (assumed) | rpm | Crank power, kW | Peak cylinder pressure, MPa | Heat to coolant, kW | Heat to oil, kW |
 |---|---|---|---|---|---|---|
@@ -74,8 +91,8 @@ Both options keep the original's bore and stroke, which are defined in [D-02](de
 
 | Set, full throttle, middle burn | Custom, 3,000 rpm | Custom, 9,000 rpm | Original at 13:1, 3,000 rpm | Original at 13:1, 11,500 rpm |
 |---|---|---|---|---|
-| Untuned: peak pressure, torque | 5.9 MPa, 32 N m | 6.0 MPa, 30 N m | 6.1 MPa, 31 N m | 6.1 MPa, 24 N m |
-| Raised inlet: peak pressure, torque | 7.7 MPa, 47 N m | 7.5 MPa, 41 N m | 8.5 MPa, 48 N m | 7.6 MPa, 34 N m |
+| Untuned: peak pressure, torque | 5.7 MPa, 32 N m | 5.8 MPa, 30 N m | 6.1 MPa, 31 N m | 6.1 MPa, 24 N m |
+| Raised inlet: peak pressure, torque | 7.5 MPa, 46 N m | 7.3 MPa, 41 N m | 8.5 MPa, 48 N m | 7.6 MPa, 34 N m |
 
 All calculated ([`tools/cylinder`](../tools/cylinder/results.md)). The untuned set has no pipe tuning. The raised set lifts the inlet pressure until the original makes a claimed 55 hp. Single strong cycles are taken as 1.2 times the average peak (assumed). At 12:1 the modified engine's peak falls from 8.5 to 8.0 MPa at 3,000 rpm (calculated, [`tools/modified`](../tools/modified/results.md)).
 
@@ -131,13 +148,13 @@ Each part is judged by the case that loads it most. The targets are assumed unle
 | E. Hardest pull in first gear | tyre about to slip | chain pull of about 6.0 kN on 15/44 | gearbox output bearing, case, mounts | load below the static rating |
 | F. Reference ride | section 2 | section 2 | gearbox bearings, wear, heat | 500 hours |
 
-The crank is judged on case A. Its factor in case B was calculated with the raised set as 1.29 at 3,000 rpm ([criteria](../model/checks/results-1798065286-629b/criteria.md)). Strong cycles are rare, so 1.5 is not asked of them, but the factor should stay above 1.0 with the final drilling (proposal).
+The crank is judged on case A. Strong cycles are rare, so 1.5 is not asked of the crank in case B, but its factor should stay above 1.0 there (proposal). It is calculated at 1.32 (section 4).
 
-Cases A and B start at 2,000 rpm because full throttle below that is not expected (assumed). The stress results quoted below were run at 3,000 and 9,000 rpm with the untuned and raised sets, so the crank, rods and walls still have to be run on this curve.
+Cases A and B start at 2,000 rpm because full throttle below that is not expected (assumed). The crank and the bearing walls have been run on both curves from 2,000 to 9,000 rpm. The rods have been run on the upper torque estimate from 3,000 to 9,000 rpm, in the strongest cycles.
 
 **Basis**
 
-1. **Power against the owner's allowance.** `INTENT.md` accepts 5 to 10 hp less than the original. On the same set, the custom engine gives about 1 to 3 hp less than the original: 38 against 39 hp untuned, and 52 against 55 raised. The modified engine gives 37 against 39, and 55 against 55 (calculated, each at its limiter, `tools/cylinder` and `tools/modified`). Both are inside the allowance. The better published figure for the original is 51.3 hp (documented as a claim, #29).
+1. **Power against the owner's allowance.** `INTENT.md` accepts 5 to 10 hp less than the original. On the same set, the custom engine gives about 2 to 4 hp less than the original: 37 against 39 hp untuned, and 51 against 55 raised. The modified engine gives 37 against 39, and 55 against 55 (calculated, each at its limiter, `tools/cylinder` and `tools/modified`). Both are inside the allowance. The better published figure for the original is 51.3 hp (documented as a claim, #29).
 2. **Mean piston speed** is 14.9 m/s at 9,000 rpm and 16.5 m/s at 10,000, against 19.0 at the original's 11,500 (calculated from D-02; `tools/modified`).
 
 ## 4. Configuration, crank and balance
@@ -146,28 +163,38 @@ Both engines keep the original's V angle ([README](../README.md)), with both rod
 
 | Quantity | Custom engine | Modified original |
 |---|---|---|
-| Counterweight against the best value | 72% | not known; the crank has not been measured |
-| Shaking force at 9,000 rpm | 8.5 kN; it would be 3.6 kN with the best counterweight | not known |
-| Lowest crank fatigue factor, 3,000 rpm, raised inlet; target 1.5 (assumed) | 1.53 with the 3 mm oil drilling of D-20; about 1.69 at 42 N m (interpolated between 2.10 untuned and 1.53) | not known |
-| The same in the strongest cycles, no target | 1.27 with the raised inlet | not known |
-| Rod pull and cap pull at 9,000 rpm; target 1.5 (assumed) | 1.86 and 1.95 | inertia load cut to 76% of that at 11,500 rpm |
-| The same at 10,500 rpm | 1.36 and 1.43: fails | not applicable |
+| Counterweight against the best value | 99%, with two tungsten alloy plugs in each web (D-35) | not known; the crank has not been measured |
+| Shaking force at 9,000 rpm | 3.9 kN; it would be 3.8 kN with the best counterweight | not known |
+| Lowest crank fatigue factor, average cycle; target 1.5 (assumed) | 1.61 on the upper torque estimate, at 6,000 and 7,000 rpm; 1.75 at 42 N m, at 2,000 rpm | not known |
+| The same in the strongest cycles; proposed limit 1.0 | 1.32 on the upper torque estimate, at 7,000 rpm | not known |
+| Lowest factor round the balance plugs, with their press fit (D-50) | 2.04 on the upper torque estimate | not applicable |
+| Lowest factor of the rod with its cap, strongest cycles; target 1.5 (assumed) | 2.04 on the upper torque estimate, at 9,000 rpm | inertia load cut to 76% of that at 11,500 rpm |
+| The same at 9,900 rpm with no gas load | 2.27 | not worked out |
+| Rod bolts, fatigue factor | 1.7 at 9,000 rpm, 1.4 at 9,900 rpm | not worked out |
 
-Calculated ([`tools/cranktrain`](../tools/cranktrain/results.md), [crank and rod criteria](../model/checks/results-1798065286-629b/criteria.md), [crank with each drilling](../model/checks/results-1798071962-5505/crank_drilling.txt), `tools/modified`). Strengths are assumed.
+All are calculated: balance in [`tools/cranktrain`](../tools/cranktrain/results.md); the crank on the [average cycle](../model/checks/results-1798103462-e7ac/wall_crank_upper_torque.txt), in the [strongest cycles, with the rod](../model/checks/results-1798116223-cf5a/crank_rod_strongest.txt), and [round the plugs](../model/checks/results-1798138598-88ef/crank_plug_fit.txt); the [rod at 9,900 rpm](../model/checks/results-1798089238-b311/rod_fatigue.txt); the [rod bolts](../model/checks/results-1798089238-b311/rod_bolts.txt); and the modified engine in [`tools/modified`](../tools/modified/results.md). The strengths are assumed or recalled.
 
 **Basis**
 
-1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the inertia loads on the rods by 21% (calculated, load rising with the square of speed). The factors would then be about 1.54 and 1.61 (calculated), only just above the target.
-2. **The crank's oil drilling sets its strength.** The 5 mm drilling drawn before gave 1.42 on a finer mesh, below the target, where a coarser one had given 1.55. The drilling is now 3 mm, which gives 1.53 (calculated, [drillings compared](../model/checks/results-1798071962-5505/crank_drilling.txt), D-20).
-3. **The custom crank has a twisting resonance inside its speed range.** The alternator rotor twists against the crank at about 1,022 Hz, and pulses of the gas pressure meet that frequency near 7,660, 8,170 and 8,760 rpm. At full throttle with the raised inlet, the torque between the rotor and the crank then peaks at 159 to 245 N m, for damping of 4% to 1% (assumed), against 105 N m with a rigid shaft. On the strongest cycles it reaches 302 N m. The rotor's taper can pass 342 to 501 N m by friction with the larger nut of decision D-52, and about 108 N m more with retaining compound (calculated, [`tools/cranktrain`](../tools/cranktrain/twist.md)). The shaft itself has a fatigue factor of about 2.2 there, on assumed strength and stress figures. The modified engine cannot be calculated until its crank is measured, so the same sum was run with the flywheel and shaft drawn in [`model/original`](../model/original/README.md) and the custom crank's webs. A 250 g flywheel weight raises the torque at the taper by 16% to 18%, and friction then holds 0.76 of it in the middle case (calculated, [`tools/modified`](../tools/modified/loads.md)). D-30 therefore proposes no weight for the first build.
-4. **A new piston changes the modified engine's balance.** D-15 allows a new piston to be up to 15% heavier than the original. That adds about 43 g to each cylinder. At 10,000 rpm the two cylinders together then add up to about 1.5 kN of unbalanced force (calculated, [`tools/loadcases`](../tools/loadcases/results.md), using the custom model's piston in place of the unweighed original). Ask the piston maker for the original's weight first. If the maker cannot match it, have the crank rebalanced.
-5. **Low-speed running has no settled target yet.** The owner wants good behaviour at low speed and at idle. The custom engine's crank, rotor and gears hold 0.0050 kg m² (measured in the model). Within one cycle the speed swings by about 18% at a 1,900 rpm idle, 13% on a firm lane and 22% on a soft climb (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). At full throttle, or with a tenth of the throttle open, at 2,000 and 3,000 rpm the swing is calculated as far above 30%, which means that the inertia is too small for the sum to hold (`tools/cranktrain`). These figures leave out the clutch basket, which always turns with the crank, so the real swing should be smaller.
+1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the inertia loads on the rods by 21% (calculated, load rising with the square of speed). The rod keeps a factor of 2.27 there, but the rod bolts fall to 1.4 (table above). An earlier and simpler test, which allows a repeated pull of 0.33 of the yield strength (assumed), gives the rod 1.86 at 9,000 rpm and 1.36 at 10,500, which is below the target (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)). The limiter stays at 9,000 rpm until a titanium supplier's fatigue figure is held (proposal).
+2. **The crank is weakest at the grooves beside the crankpin.** The oil drilling passes close under one of them. On the crank before the plugs, a 5 mm drilling gave a factor of 1.42 and the 3 mm drilling now drawn gave 1.53, in the same load case (calculated, [drillings compared](../model/checks/results-1798071962-5505/crank_drilling.txt), D-20). The plugs change the factor there by about 1% (calculated, [record](../model/checks/results-1798089238-b311/crank_fatigue.txt)).
+3. **The custom crank has a twisting resonance inside its speed range, and it sets the strength that the rotor's joint needs.** The alternator rotor twists against the crank at about 1,022 Hz. Pulses of the gas pressure meet that frequency near 7,660, 8,170 and 8,760 rpm (calculated, [`twist.md`](../tools/cranktrain/twist.md)).
+   - *Load.* At full throttle with the raised inlet, the torque between the rotor and the crank peaks at 159 to 245 N m, for damping of 4% to 1% (assumed). With a rigid shaft it would be at most 105 N m. In the strongest cycles at 42 N m it reaches 302 N m with 1% damping.
+   - *Strength.* With 200 N m on its larger nut, the rotor's taper can pass 342 to 501 N m by friction (D-52). Retaining compound adds about 108 N m. The shaft itself has a fatigue factor of about 2.2 there, on assumed strength and stress figures.
+   - *Rotor (D-52).* The rotor is drawn as a made part of 2,007 kg mm², because no maker publishes a rotor that fits this joint. Friction alone passes at least 1.13 times the 302 N m, and friction and compound together 1.49 times (calculated). A sample joint still has to be twisted before the figures are relied on.
+   - *Modified engine.* It cannot be calculated until its crank is measured, so the same sum was run with the flywheel and shaft drawn in [`model/original`](../model/original/README.md) and the custom crank's webs. A 250 g flywheel weight raises the torque at the taper by 16% to 18%, and friction then holds 0.76 of it in the middle case (calculated, [`tools/modified`](../tools/modified/loads.md)). D-30 therefore proposes no weight for the first build.
 
-**Proposal for the custom engine:** idle at 1,900 rpm, inside the original's 1,800 to 2,000 (documented, reference data section 2). Allow no less inertia than is drawn. Aim for a swing of 15% or less at idle and on the soft climb, which needs up to about half as much inertia again (calculated from the 22%, as swing falls in proportion to inertia). The clutch basket, once chosen, supplies part of that. Add the rest at the crank webs and not on the rotor. Half as much inertia again on the rotor would raise its torque at 2% damping from 199 to 389 N m, more than the taper can pass, while the same amount on the webs would lower it to 170 N m (calculated, [`tools/cranktrain`](../tools/cranktrain/twist.md)). Whether the webs have room for it has not been checked (#12). The original's own inertia has not been measured, so whether this equals its behaviour is not known.
+   The figures for the custom engine are calculated in [`tools/cranktrain`](../tools/cranktrain/twist.md).
+4. **A new piston changes the modified engine's balance.** D-15 allows a new piston to be up to 15% heavier than the original. That adds about 43 g to each cylinder. At 10,000 rpm the two cylinders together then add up to about 1.5 kN of unbalanced force (calculated, [`tools/loadcases`](../tools/loadcases/results.md), using the custom model's piston in place of the unweighed original). Ask the piston maker for the original's weight first. If the maker cannot match it, have the crank rebalanced.
+5. **Low-speed running has no settled target yet.** The owner wants good behaviour at low speed and at idle. The custom engine's crank, rotor and gears hold 0.0053 kg m² (measured in the model, with the balance plugs). Within one cycle the speed swings by about 17% at a 1,900 rpm idle, 12% on a firm lane and 21% on a soft climb (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). At full throttle, or with a tenth of the throttle open, at 2,000 and 3,000 rpm the swing is calculated as far above 30%, which means that the inertia is too small for the sum to hold (`tools/cranktrain`). These figures leave out the clutch basket, which always turns with the crank, so the real swing should be smaller.
+
+**Proposal for the custom engine:** idle at 1,900 rpm, inside the original's 1,800 to 2,000 (documented, reference data section 2). Allow no less than the 0.0050 kg m² that the crank had before the plugs (D-35). Aim for a swing of 15% or less at idle and on the soft climb, which needs about 40% more inertia (calculated from the 21%, as swing falls in proportion to inertia). The clutch basket, once chosen, supplies part of that. Leave the rest out until riding shows that it is needed (D-35).
+
+If more inertia is needed, it should not go on the rotor. The tools work out the case of half as much again. On the rotor, it would raise the torque at the joint at 2% damping from 186 to 374 N m, more than friction in the taper is sure to pass. On the crank webs, it would lower that torque to 158 N m (calculated, [`tools/cranktrain`](../tools/cranktrain/twist.md)). D-35 found no room in the crank chamber for a larger counterweight, so where to put it is not settled. The original's own inertia has not been measured, so whether the custom engine's equals it is not known.
 
 ## 5. Chamber, valves and cam drive
 
-The port figures were read from model version 1798042194-40a8, the gap figures from 1798072148-e299 and the chamber figures from 1798084603-bdfc.
+The ports, the chamber and the coolant space beside them belong to the cylinder heads, which are still being changed (#249). The figures for the custom engine's ports and chamber are therefore provisional. The cam lobes, springs and rockers are drawn and their issues are closed (#11, #98, #248).
 
 | Item | Custom engine | Modified original |
 |---|---|---|
@@ -181,19 +208,20 @@ The port figures were read from model version 1798042194-40a8, the gap figures f
 
 **Springs, custom engine.** Each spring must hold the valve gear on the cam with 1.3 times the force needed at 9,000 rpm, and reach a fatigue factor of 1.2 (both assumed). Calculated in [`tools/valvetrain`](../tools/valvetrain/results.md):
 
-| | Inlet, lobe before D-21 | Inlet, lobe as drawn | Exhaust |
-|---|---|---|---|
-| Force shut and at full lift, N | 170 and 619 | 70 and 464 | 135 and 480 |
-| Force margin at 9,000 rpm | 1.31 | 1.32 | 1.30 |
-| Fatigue factor | 1.05: fails | 1.21 | 1.20 |
+| | Inlet | Exhaust |
+|---|---|---|
+| Force shut and at full lift, N | 65 and 459 | 125 and 470 |
+| Force margin at 9,000 rpm | 1.31 | 1.30 |
+| Fatigue factor | 1.22 | 1.22 |
 
 **Basis**
 
-1. **Inlet lobe: the gentler one from #98 is now drawn** (draft, D-21). It has about 1% less area under its lift curve (calculated, [`tools/cam`](../tools/cam/inlet-proposal.md)), and a spring in the search meets both targets with it. No spring tried meets both with the lobe it replaced.
-2. **Exhaust lobe: a 14 mm roller on the rocker replaces the sliding pad** (draft, D-41 and D-49). The 6 mm wide lobe reaches about 1,350 MPa with cylinder pressure included (calculated, [`tools/valvetrain`](../tools/valvetrain/results.md)). RBC Bearings gives 2,055 MPa as the limit for unlimited life of rolling contact at a hardness of HRC 58 (documented). Both the lobe and the roller must be at least that hard. The teaching source's limit of 600 to 750 MPa for a sliding follower would not be met even by a 10 mm wide lobe, which would reach about 850 MPa from the springs alone (calculated). The roller's bearing is calculated to last about 1,090 hours over the reference ride, with a calculated rating of 2,970 N, and about 160 hours at 9,000 rpm and full throttle. The rocker's fatigue factor is about 1.7 with its pin free to turn (calculated, strength assumed).
+1. **Inlet lobe: the gentler one from #98 is now drawn** (draft, D-21). It has about 1% less area under its lift curve (calculated, D-21), and its spring meets both targets. No spring tried met both with the lobe it replaced (D-21).
+2. **Exhaust lobe: a 14 mm roller on the rocker replaces the sliding pad** (draft, D-41 and D-49). The 6 mm wide lobe reaches about 1,350 MPa with cylinder pressure included (calculated, [`tools/valvetrain`](../tools/valvetrain/results.md)). RBC Bearings gives 2,055 MPa as the limit for unlimited life of rolling contact at a hardness of HRC 58 (documented). Both the lobe and the roller must be at least that hard. The teaching source's limit of 600 to 750 MPa for a sliding follower would not be met even by a sliding pad on a 10 mm wide lobe, which would reach about 850 MPa from the springs alone (calculated, D-41). The roller's bearing is calculated to last about 1,090 hours over the reference ride, with a calculated rating of 2,970 N, and about 160 hours at 9,000 rpm and full throttle. The rocker's fatigue factor is about 1.7 with its pin free to turn and to bend, and 1.55 if the pin is taken as rigid (calculated, strength assumed, [record](../model/checks/results-1798138273-d8d2/rocker_stress.txt)). The roller's ring has to be made to order, and no maker has been asked (#233).
 3. **At 10% over the limiter the spring margin falls to about 1.08** (calculated). The valves should still follow the cam. The remaining margin for spring vibration, which has not been calculated, is small.
 4. **The lobe centres have been moved apart** (draft, D-21). The calculation gives 2 to 4% more torque at part throttle, and less leftover exhaust gas at small throttle openings ([`lobe-centres.md`](../tools/cylinder/lobe-centres.md)).
-5. **Modified engine:** the original springs stay for a first build if they measure within limits (D-15). The inlet buckets are to be DLC-coated and the oil jets cleaned (draft, D-18).
+5. **The custom head's valve pockets hold back the air at full lift.** Opening them out is calculated to add about 3.6 N m at 9,000 rpm and to take away 1 to 2 N m below 5,000 rpm, because the compression ratio would fall to about 10.2:1 ([`tools/airflow`](../tools/airflow/README.md)). A higher piston crown could restore the ratio, and has not been studied. No change is proposed while the heads are unsettled.
+6. **Modified engine:** the original springs stay for a first build if they measure within limits (D-15). The inlet buckets are to be DLC-coated and the oil jets cleaned (draft, D-18).
 
 ## 6. Bearings
 
@@ -206,11 +234,12 @@ Both engines use plain shells on a 35 mm crankpin and 38 mm main journals (docum
 | Highest load, custom, full throttle, raised inlet, average cycle, 3,000 rpm | 31.8 kN, 54 MPa | 20.1 kN, 22 MPa | calculated, [`cranktrain`](../tools/cranktrain/results.md) |
 | The same, strongest single cycles | 38.6 kN, 65 MPa | 24.2 kN, 27 MPa | calculated, same |
 | Modified original, 12:1, average cycle, 3,000 rpm | 33.7 kN, 58 MPa over 16.5 mm | not worked out; about 23 kN, 25 MPa for the original at 5,000 rpm | calculated, [`modified`](../tools/modified/results.md) and `cranktrain` |
-| Highest load on the 42 N m curve, strongest cycles, 2,000 rpm | 62 MPa custom, 67 MPa modified | not worked out | calculated, [`tools/loadcases`](../tools/loadcases/results.md) |
-| Least oil film, custom, 3,000 rpm, oil at 7 mPa·s (assumed for the main bearing; from a heat balance for the rod bearing) | 0.9 µm, and 0.7 µm in the strongest cycles ([`tools/rodfilm`](../tools/rodfilm/results.md)) | 2.0 to 2.2 µm with the half groove now drawn (D-20); 1.0 µm with the full groove drawn before. At the clearance of a warm case, 46 µm on the radius, 1.1 to 1.2 µm | calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075) |
+| Highest load on the 42 N m curve, strongest cycles, 2,000 rpm | 62 MPa custom, 67 MPa modified | average cycle, custom: 19.0 kN, 21 MPa | calculated, [`tools/loadcases`](../tools/loadcases/results.md) |
+| Highest load on the upper torque estimate, custom, strongest cycles | 60 MPa, from 3,000 to 6,000 rpm | 24.5 kN, 27 MPa, at 6,000 and 7,000 rpm; average cycle 20.2 kN | calculated, same, and [strongest cycles](../model/checks/results-1798116223-cf5a/crank_rod_strongest.txt) |
+| Least oil film, custom, 3,000 rpm, oil at 7 mPa·s (assumed for the main bearing; from a heat balance for the rod bearing) | 0.9 µm, and 0.7 µm in the strongest cycles ([`tools/rodfilm`](../tools/rodfilm/results.md)) | 1.7 to 1.8 µm with the half groove (D-20), at 31 µm of clearance on the radius, close to the 29 µm of the warm case. 1.0 µm with the full groove drawn before, at 25 µm | calculated, [film at each clearance](../model/checks/results-1798071962-5505/oil_film_warm.txt) and [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075) |
 | Tilt of the housing across the bearing, custom | not worked out | 5.1 µm | calculated, D-20 |
 
-Pressures are load over projected area. The shell's oil groove, feed hole and chamfers reduce that area and are not allowed for. The raised inlet stands for the original's claimed power; at 3,000 rpm the real inlet is unlikely to be helped that much (inferred), and without it the custom rod bearing sees 40 MPa. The film figures predate the crank change of D-16, which moves the loads by about 4% at 3,000 rpm (calculated, same comment). They also assume no tilt and an oil viscosity of 7 mPa·s. At 4.5 mPa·s the half-groove film falls to 1.4 µm (calculated, same comment).
+Pressures are load over projected area. The shell's oil groove, feed hole and chamfers reduce that area and are not allowed for. The raised inlet stands for the original's claimed power; at 3,000 rpm the real inlet is unlikely to be helped that much (inferred), and without it the custom rod bearing sees 40 MPa. The film figures for the main bearing predate the crank change of D-16, which moves the loads by about 4% at 3,000 rpm (calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075)). They also assume no tilt and an oil viscosity of 7 mPa·s. At 4.5 mPa·s the least film at 31 µm falls to about 1.2 µm (calculated, same record). The main bearing's film has not been calculated on the two torque curves of section 3.
 
 **Shell material.** One maker, King, [rates its materials](https://www.minimania.com/pdfile/Engine_Bearing_Materials.pdf) and asks for at least 10 to 15% in hand (documented; the table was partly garbled in the copy read, so confirm it with the maker). Converted from psi:
 
@@ -226,9 +255,9 @@ Pressures are load over projected area. The shell's oil groove, feed hole and ch
 Basis for either engine:
 
 1. **Rod shells:** rated at 72 MPa or more in the custom engine and 77 MPa or more in the modified one. That leaves 15% over the strongest cycles on the 42 N m curve; 10% would need 68 and 73 MPa (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). The upper torque estimate asks for less, 66 to 69 MPa and 70 to 73 MPa, because its torque is lower at 2,000 rpm. If the raised set stays as the load, the strongest cycles at 3,000 rpm reach 65 MPa and about 71 MPa, and 15% over them needs 75 and 82 MPa (calculated). The strength of Aprilia's own shells is not known. The Kawasaki shells that owners fit (reported, reference data) need their rating found before they are recommended.
-2. **Main shells:** every material in the table carries the load. The film decides. The same source prefers aluminium-silicon to tri-metal shells with a thin overlay where the film is often 1.5 µm or less, and the custom engine's film was 1.0 µm with the full groove. The half groove of D-20 brings it to 2.0 to 2.2 µm (section 7).
+2. **Main shells:** every material in the table carries the load. The film decides. The same source prefers aluminium-silicon to tri-metal shells with a thin overlay where the film is often 1.5 µm or less, and the custom engine's film was 1.0 µm with the full groove. The half groove of D-20 and the present clearance bring it to 1.7 to 1.8 µm, only just above that limit (calculated, table above).
 3. **A lower limiter does not relieve the rod bearing, and limiting torque at low speed barely does.** Its worst load is full throttle at the lowest speed. On the 42 N m curve its average-cycle load is 51 MPa at 2,000 rpm and still 44 MPa at 5,000 (calculated, custom). On the upper torque estimate the load stays between 48 and 50 MPa from 2,000 to 6,000 rpm. The shell has to be strong enough. The reference ride never uses full throttle that low.
-4. **Clearance.** The custom mains are drawn with 50 µm on diameter. The original's grading gives 9 to 32 µm (calculated from sizes reported by an owner, reference data section 10). A tighter bearing usually carries a thicker film at low speed and runs hotter at high speed (recalled). An aluminium case that warms by 100 K (assumed) adds about 21 µm on the radius to the 25 µm drawn, which halves the film at 3,000 rpm to 1.1 to 1.2 µm. At 31 µm warm it is 1.7 to 1.8 µm (calculated, [film at each clearance](../model/checks/results-1798071962-5505/oil_film_warm.txt)). **Proposal:** draw about 10 µm on the radius cold, inside the original's range, and check that it still turns freely in frost.
+4. **Main bearing clearance.** The custom main bearings are drawn with 15 µm on the radius when cold, which is 30 µm on the diameter (D-29). That is inside the original's grading of 9 to 32 µm on the diameter (calculated from sizes reported by an owner, reference data section 10). The aluminium case grows more than the steel shells and crank, so the clearance opens to about 29 µm when the case is warm (calculated, [`tools/budgets`](../tools/budgets/results.md)). The first drawing had 25 µm cold, which would have opened to 46 µm and thinned the film to 1.1 to 1.2 µm (calculated, [film at each clearance](../model/checks/results-1798071962-5505/oil_film_warm.txt)). Whether the shaft still turns freely in frost has not been checked. The shells are pressed in with 0.070 mm of interference, so that they should stay held when the case is warm (D-29).
 5. **Dirt.** Coolant in the oil is the commonest route to bearing failure in the owners' accounts (failure record, failure 1). No figure above allows for it.
 6. **Rod bearing oil film.** It is thinner than wanted in both engines over most of the full-throttle curve (calculated, [`tools/rodfilm`](../tools/rodfilm/results.md), #196). The next part gives the figures and what follows from them.
 
@@ -246,7 +275,7 @@ The film wanted is 1.5 µm, because King says that mixed lubrication, with some 
 | Steady 70 mph, both tunings | 1.4 | 1.1 |
 | The same, with oil arriving at 140 °C | 1.1 | 0.9 |
 
-All are calculated. The clearance on the radius when warm is 21 µm in the custom engine and 15 µm in the modified one, the middle of Aprilia's range. Both tunings give the same film at the same speed and torque. On six published cases the method gives films 5% to 16% thinner than the published calculation. The sum takes the bearing as rigid, round, parallel and always full of oil. Tilt and a poor oil supply would make the film thinner. Oil thickens under pressure, which would make the film thicker (recalled).
+All are calculated. The clearance on the radius when warm is 21 µm in the custom engine and 15 µm in the modified one, the middle of Aprilia's range. Both tunings give the same film at the same speed and torque. On six published cases the method gives films 5% to 16% thinner than the published calculation. The sum takes the bearing as rigid, round, parallel and always full of oil. Tilt and a poor oil supply would make the film thinner. The custom engine's big-end bore is also calculated to close in by about 50 µm across the joint at 9,000 rpm ([`model/README.md`](../model/README.md), known faults), which is more than its warm clearance of 42 µm on the diameter. Its effect on the film has not been calculated. Oil thickens under pressure, which would make the film thicker (recalled).
 
 1. **Compare the figures with the original's.** The same sum gives the unmodified original 0.6 µm at 2,000 rpm and 0.6 µm at 11,500 rpm in the average cycle (calculated). The custom engine's film is therefore about as thin as that of a bearing already in service, but neither engine reaches the 1.5 µm wanted.
 2. **Hours at 70 mph need cool oil.** The custom engine reaches 1.5 µm there if the oil arrives at 115 °C or less (calculated). The modified engine would need about 85 °C, which is lower than such an engine is likely to run (inferred). **Proposal:** size the custom engine's oil cooler to deliver oil at 115 °C or less at a steady 70 mph, and not the 120 °C of section 7.
@@ -306,6 +335,8 @@ The custom model draws the collar and seats the sprocket against it, so the spro
 
 ## 7. Lubrication
 
+**The custom engine's oil circuit is unsettled** (#13). The routes are drawn, but the pump, the relief valve's return and the way to the cooler have to change. The list at the end of this section names what is open.
+
 Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, and the oil tank in the frame. The oil is SAE 10W-60 (documented for the original, reference data section 2; taken for the custom engine).
 
 | Item | Modified original | Custom engine |
@@ -313,23 +344,36 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Oil volume at a change | 2.1 litres (chosen, D-15), against 1.25 (documented, reference data section 8) | at least the same (proposal) |
 | Heat into the oil at 70 mph | 4.3 kW (calculated, [`tools/duty`](../tools/duty/results.md)) | 4.3 kW (calculated, same) |
 | Oil flow needed to carry the heat for a 20 °C rise | not worked out | 8 l/min at 70 mph on 15/48, 12 l/min at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)) |
-| Pump output | not known | not calculated; the pump is drawn as a block |
+| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 7.4 l/min at 9,000 rpm (calculated, same). The piston jets are counted but not drawn |
+| Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same); the pump is drawn as a block |
 | Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
-| Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | the same or more (proposal) |
+| Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.2 to 1 if the relief valve spills into the pump's inlet. If it spills into the clutch chest as drawn, 3.5 to 1 is enough with hot oil, and about 4.6 to 1 is needed with oil near 0 °C. The ratios come from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
+| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.11 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** change it at every oil change |
 
-**Basis, custom engine.** The oil route was redrawn on #13 (decision D-20). These are the requirements for it. Items 1 to 3 are drawn, except for the drains in item 3.
+**Basis, custom engine.** These requirements are drawn:
 
-1. **Feed the main bearings on the unloaded side, with the groove in that half only.** This doubles the least film at 3,000 rpm from 1.0 to between 2.0 and 2.2 µm (calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075)). Housing tilt of 5.1 µm over the bearing is not in that figure, so the bearing should be recalculated with it. The calculation assumed a viscosity of 7 mPa·s, and thinner oil gives a thinner film (section 6).
-2. **Keep the rod bearings fed all the way round.** With a half groove, a single drilling supplies the rod bearing for only half of each turn. The crank is therefore cross-drilled (D-20). Feeding the rods through the crank's nose, as on the original (documented, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8012578868)), needs the same drilling into the crankpin and would not make the crank stronger.
-3. **Close the vent between crank chamber and gearbox** and fit a one-way valve to the breather. The vent drawn before choked, wasted 60 to 110 W and pushed engine oil into the gearbox (calculated, #13). It is now closed. Drains from the side covers must not let air back into the crank chamber ([#60](https://github.com/rjbarbour/aprilia-450/issues/60#issuecomment-8013058137), 2.3).
-4. **Keep the engine and gearbox oils apart** with seals on the input and selector shafts, and give each space its own breather (#138).
-5. **Draw a bypass for the oil filter, and a seal where the oil galleries cross the case joint.** The model has no bypass, and only sealant at the joint. A blocked filter or a leak at the joint would starve the bearings (inferred).
-6. **Leave space for an oil-to-coolant heat exchanger** (#138). Section 8 gives the reason.
-7. **Set a design oil temperature.** None has been set, so nothing yet shows that 7 mPa·s is the right viscosity. **Proposal:** design for 120 °C in the tank at a steady 70 mph (assumed), take the viscosity of the chosen 10W-60 from its data sheet at the temperature in the bearing, which will be higher, and repeat the film calculations with it.
+1. **Feed the main bearings on the unloaded side, with the groove in that half only** (D-20). This doubles the least film at 3,000 rpm: at a clearance of 25 µm it rises from 1.0 to between 2.0 and 2.2 µm (calculated, [#13](https://github.com/rjbarbour/aprilia-450/issues/13#issuecomment-8011854075)). Section 6 gives the film at the present clearance. Housing tilt of 5.1 µm over the bearing is not in that figure, so the bearing should be recalculated with it.
+2. **Keep the rod bearings fed all the way round.** With a half groove, a single drilling supplies the rod bearing for only half of each turn. The crank is therefore cross-drilled (D-20). The oil has to be pushed to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm, and about 465 kPa is calculated to reach the main bearings there ([`tools/budgets`](../tools/budgets/results.md)).
+3. **Keep the crank chamber closed to the gearbox, with a one-way valve on its breather** (D-20). The vent drawn before choked, wasted 60 to 110 W and pushed engine oil into the gearbox (calculated, #13). The side chests have their own pair of scavenge rotors, so that no drain lets air back into the crank chamber (D-24).
+4. **Keep the engine and gearbox oils apart** with seals on the input and selector shafts, and give each space its own breather (D-22). The clutch runs in the engine oil.
+5. **Feed both cylinder heads through drillings, each with a 1.1 mm jet** (D-24). The two heads take 1.3 to 2.1 l/min (calculated, [`tools/budgets`](../tools/budgets/results.md)).
+6. **Let oil past a blocked filter.** A valve in the filter element opens at 100 kPa (proposed, not tested, D-36). It stands in for a bought valve that has not been chosen.
+7. **Cool the oil with air** (D-37). The owner requires an oil cooler. The core drawn is calculated to pass about 49 W/K with air at 5 m/s (assumed), against the 45 W/K of section 15.
+
+These points are **unsettled** and wait for #13:
+
+1. **The oil pump is too short.** Its four rotor sets need 32 mm if the relief valve spills into the pump's inlet, and 38 mm if it spills into the clutch chest as drawn. The drawn body is 26 mm long (calculated, [`tools/budgets`](../tools/budgets/results.md)).
+2. **The relief valve should spill into the pump's inlet** (D-36). With cold oil at high speed, spilling into the clutch chest could fill it (calculated, same).
+3. **The way to the cooler loses too much pressure.** It is calculated to lose 98 kPa at 9,000 rpm, without the core, against an allowance of 50 kPa (assumed). The drillings, unions and elbows should be wider. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
+4. **The oil galleries cross the case joint with only sealant between them.** A leak there would starve the bearings (inferred). The seal belongs with the joint's tightening on #14.
+5. **The crankpin should be drilled to its leading side only** (proposal, section 6). The crank's strength and the oil supply have to be checked first.
+6. **The design oil temperature is still a proposal:** 120 °C in the tank at a steady 70 mph (assumed), or 115 °C where the oil reaches the rod bearings (section 6). The rod bearing's film is calculated with the viscosity of a 10W-60 oil at the temperature in the bearing. The main bearing's film still uses an assumed 7 mPa·s.
 
 **Basis, modified engine.** Keep Aprilia's circuit. Renew the pump shaft seals if the rebuild did not, clean the head jets (draft, D-18), and fit the larger oil volume. Start from 25 hours between changes, with an oil sample at about 12 (D-15).
 
 ## 8. Cooling
+
+**The custom engine's coolant circuit is unsettled** (#13). The water pump, the barrel jackets (D-32) and the head jackets are drawn. The head jackets may still change (#249). The hoses, the outlets and a vent at the highest point of each head jacket are not drawn, so the circuit's resistance is assumed.
 
 ### Heat to be carried
 
@@ -354,10 +398,11 @@ All are calculated in [`tools/duty`](../tools/duty/results.md). The whole-engine
 | Steady cooling point | 12 kW to coolant at 70 mph in 35 °C air with coolant at 100 °C: 185 W/K from the radiators | calculated from the 9.6 kW above with 25% in hand (chosen) |
 | Low-speed point | 3 kW at 17 km/h with the fan, same temperatures: 46 W/K | calculated from the 2.6 kW above, rounded up |
 | Water pump | 41 l/min at 10,000 rpm; 38 l/min at 9,000 rpm | calculated for a rise of 8 °C (assumed). Flow is taken as proportional to speed, so at 5,000 rpm and full throttle the custom engine's coolant would rise about 10 °C, and at 3,000 rpm about 12 °C (calculated from the heat on #13) |
+| Pressure from the custom engine's water pump | 74 to 117 kPa at 9,000 rpm, against 60 kPa assumed for the circuit | calculated for the 28 mm impeller of D-36 at an assumed efficiency of 35% to 55%, [`tools/budgets`](../tools/budgets/results.md) |
 | Coolant | 50% antifreeze, 1.1 litres | mixture documented, service manual; volume documented, SXV handbook 2008, and taken for the RXV (inferred) |
 | Boiling margin | 7 °C above the 100 °C limit before cap pressure is counted | documented boiling point of 107 °C for a 50% mixture by volume ([source](https://engineeringtoolbox.com/ethylene-glycol-d_146.html)) |
 
-1. **Full power is treated as a burst.** If the radiators shed only half of the overtaking heat, the coolant warms by about 32 °C a minute (calculated, with 12 kg of metal warming alongside, assumed). An overtake of ten seconds is covered. Minutes at the limiter are not, and would need 296 to 324 W/K.
+1. **Full power is treated as a burst.** If the radiators shed only half of the overtaking heat, the coolant warms by about 32 °C a minute (calculated, with 12 kg of metal warming alongside, assumed). An overtake of ten seconds is covered. Minutes at the limiter are not, and would need 295 to 324 W/K.
 2. **The lanes may run the engine too cold.** The lane state gives the coolant only 2.1 kW. Radiators that pass the steady point, taken at half their conductance at lane speed (assumed), would shed that with the coolant about 23 °C above the air (calculated). Cold running lets fuel and water collect in the oil (recalled), which works against a longer oil interval. A search of the service manual's text and the SXV handbook found no thermostat (documented as absent from the text; drawings not checked). **Proposal:** fit a thermostat to the custom engine, and look for one on the owner's.
 3. **Oil heat.** At 70 mph 4.3 kW has to leave through the tank and cases. The owner requires an oil cooler (2026-12-24); an air cooler is drawn, calculated to pass about 49 W/K with air at 5 m/s, a speed that is assumed (issue #156, decision D-37). [`tools/budgets`](../tools/budgets/results.md) estimates that the cases, covers and tank shed only 0.7 to 2.1 kW (calculated from assumed air cooling), which would leave half of the heat or more for the coolant or a cooler. The original faces the same sum with slightly more heat, so either it runs hot or the assumed split is too high (inferred). With some heat passing to the coolant, the modified engine's oil would settle at about 162 °C at 70 mph, with a range of 118 to 331 °C (calculated, [`tools/modified`](../tools/modified/loads.md)). **Proposal for the modified engine:** fit an oil cooler of about 45 W/K with a thermostat (D-30), unless a reading on an original engine shows that it stays at 120 °C or less.
 4. **Keep coolant away from the case joint.** This is the original's commonest reported failure. The custom engine has no coolant passage in its cases (checked in the model, failure record), and that is to be kept. The modified engine keeps the original joint. The owner regards sealing it as a solved problem (recalled by the owner, D-18).
@@ -377,19 +422,24 @@ The firing forces act out to the ring where the gasket seals. They are given for
 | Check, custom engine | Result | Target |
 |---|---|---|
 | Bearing wall fatigue factor, upper torque estimate, 2,000 to 9,000 rpm in steps of 1,000 | 1.54 or more left, 1.58 or more right | 1.5 (assumed) |
-| The same on the 42 N m curve | 1.59 or more, except at two of those corners, lowest 1.32 left and 1.44 right | 1.5 |
+| The same on the 42 N m curve | 1.70 or more left, 1.72 or more right | 1.5 |
 | Bearing tilt over 24 mm | 5.1 µm | none set |
-| Head walls | down to 0.1 mm read beside the exhaust branches ([port check](../model/checks/results-1798042194-40a8/port_area_after.txt)) | not acceptable; to be redrawn |
+| Top of the barrel's bore wall, fatigue factor, average cycle | 2.62; the wall moves out by 16 µm on the radius | 1.5 (assumed) |
+| Cylinder stud thread in the case, 22 mm engaged, factor on yield | 1.4 | none set (#252) |
+| Cylinder head, lowest fatigue factor with the studs' hot pull | 1.28 at full throttle, 1.40 with all metal at 100 °C; below target (calculated, [#249](https://github.com/rjbarbour/aprilia-450/issues/249#issuecomment-8050707522)) | 1.5 (assumed) |
+| Least metal between a port and the coolant, and between the inlet port and the cam box | 4.09 mm and 3.37 mm, provisional (#249) | 4 mm is a sand casting's usual least wall, and 2 mm can be reached (documented, [aluminium-guide.com](https://aluminium-guide.com/aluminum-sand-casting/)) |
 
-The fatigue factors are calculated for the 8 mm walls of D-44, on a fine mesh, with the bearing shells pressed in and the case both cold and 100 K warmer ([record](../model/checks/results-1798116223-cf5a/walls.txt)). The tilt is calculated for D-20 ([tilt](../model/checks/results-1798071962-5505/bearing_tilt.txt)), on assumed casting strength, except the head walls, which were measured in the model.
+The bearing wall factors are calculated for the walls of D-44 with the radii of D-47, on a fine mesh, with the bearing shells pressed in and the case both cold and 100 K warmer ([record](../model/checks/results-1798137135-009c/case_strength.txt)). The tilt is calculated for the thinner walls of D-20 and has not been calculated again ([tilt](../model/checks/results-1798071962-5505/bearing_tilt.txt)). The barrel and the stud thread are calculated by hand ([record](../model/checks/results-1798089238-b311/hand_stress.txt)). The metal beside the ports is measured in the model ([record](../model/checks/results-1798126819-3b4d/portwalls.txt)). The head's factors with the cold pull of the studs have their own [record](../model/checks/results-1798156838-e9d7/head_strength.txt). Every casting strength is assumed or recalled, except the head's, which comes from published tests (D-48).
 
 **Basis**
 
 1. **The bearing walls meet the target only just.** The walls were made 8 mm thick (D-44), and radii and solid metal then took away three weak corners (D-47). The lowest factor is now 1.54 at every speed from 2,000 rpm, on both torque curves (calculated). A foundry's fatigue figure (section 13) is still needed, because the strength is assumed.
-2. **The head gasket needs a stud clamp load, and the barrel height needs a tolerance.** Neither has been worked out. A wrong barrel height is the reported cause of the original's gasket failures (failure record, failure 2). The clamp calculation should use the highest strongest-cycle force above, 44 kN, on the maker's sealing diameter.
+2. **The stud clamp on the head gasket, and a tolerance on the barrel height, are unsettled** (#14, #252). A hand sum takes a clamp of 2.5 times the strongest cycle's force of 42.4 kN, which is 26.5 kN a stud when cold. Item 6 below gives the higher pull when the engine is hot. The stud is then well inside its strength, at 596 MPa hot against a yield of 1,000, but its thread in the case has a factor of only 1.4 on yield, and the nut presses on the head with 145 MPa against a yield of 165 (calculated on recalled strengths, [record](../model/checks/results-1798089238-b311/hand_stress.txt)). The sum used A356-T6 for the head, before D-48. The upper torque estimate now gives 44 kN, so the sum has to be repeated with that force and the gasket maker's sealing diameter. A wrong barrel height is the reported cause of the original's gasket failures (failure record, failure 2).
 3. **On a landing, the weakest place found at the mounts was a square corner beside the lower rear mount, and it now has a radius (D-47).** It reaches the 1.5 target when a rear wheel force of 5.7 kN is repeated without limit, and it yields at 15.5 kN. Of the other places at the mounts, the lowest are the left upper lug, at 5.2 kN repeated on a soft frame of 50 kN/mm, and the right lower rear mount, at 6.0 kN repeated on the coarse mesh (calculated, [record](../model/checks/results-1798138598-88ef/mounts_landing.txt)). The sum gives the case the whole load of the swingarm's shaft, although the frame's side plates hold the same shaft and should carry part of it. No measured landing load was found. A force of 6.5 kN, three times the weight of a 220 kg motorcycle and rider, is a working figure for a hard landing (assumed). The chain pull was solved separately and has not been added. Under that alone, the lower rear mount and the swingarm pivot wall meet the target, and also under the shaking force ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765), calculated). Each upper mount lug carries 1.3 kN or more fore and aft at that target ([calculated](../model/checks/results-1798103462-e7ac/lug_load.txt)), against a rough need of 0.65 to 1.3 kN that rests on an assumed frame stiffness (decisions D-23 and D-42). That estimate leaves out resonance, and the next part gives higher forces.
-4. **Mass** is 40.6 kg as drawn (measured in model version 1798158310-d662), with an oil cooler, and about 41.4 kg, from 40.8 to 42.1, with the parts not yet drawn (assumed); both are in [`tools/budgets`](../tools/budgets/results.md). The original is claimed at 32.4 kg (documented, for the SXV 4.5 in a launch report cited in reference data section 14; what that includes is unknown). On the same list of parts, without the cooler, the custom engine is 6.7 kg (5.7 to 8.0) heavier (calculated in the same file). The working target is 39 kg for the complete, dry engine with its oil cooler (decision D-43). Claude chose that figure and the owner has not confirmed it. The same file lists the changes that would meet it, and none has been drawn.
-5. **Modified engine:** its castings are used within the original's own limits. Its lower rev limit cuts inertia loads, and 12:1 cuts the peak pressure by about 6% at 3,000 rpm (calculated). A casting that is already cracked or corroded may still fail, so the castings have to be inspected before they are reused.
+4. **Mass** is 40.6 kg as drawn (measured in model version VERSION), with an oil cooler, and about 41.4 kg, from 40.8 to 42.1, with the parts not yet drawn (assumed); both are in [`tools/budgets`](../tools/budgets/results.md). The original is claimed at 32.4 kg (documented, for the SXV 4.5 in a launch report cited in reference data section 14; what that includes is unknown). On the same list of parts, without the cooler, the custom engine is 6.7 kg (5.7 to 8.0) heavier (calculated in the same file). The working target is 39 kg for the complete, dry engine with its oil cooler (decision D-43). Claude chose that figure and the owner has not confirmed it. The same file lists the changes that would meet it, and none has been drawn.
+5. **The joint between the case halves has no stated tightening** (#14). Friction at joint screw 16, between the cylinders, is calculated to hold only 0.66 of the sliding force there, so a ring dowel is drawn to carry it (D-47). The casting draft and cores are not drawn, and no foundry has been asked.
+6. **Cylinder heads.** The heads are below their strength target, so either the studs or the heads have to change (#249). The heads, barrels and case grow more than the steel studs as they warm. The pull of each stud therefore rises from 26.5 kN cold to about 34.7 kN at 9,000 rpm and full throttle, and to 32.8 kN with all metal at 100 °C. The lowest fatigue factor is then 1.28 at full throttle and 1.40 at 100 °C. For a factor of 1.5, a stud may pull at most about 28.0 kN at full throttle and 29.7 kN at 100 °C (all calculated, [#249](https://github.com/rjbarbour/aprilia-450/issues/249#issuecomment-8050707522)). The least clamp that seals the gasket is still needed before the choice can be made (#252). Someone who did not draw the present shape also still has to check it. The figures in the rest of this item use the cold pull of 26.5 kN. An earlier factor of 1.56 was wrong, because the mesh was too coarse to show sharp edges where the factor was 0.82 to 1.23. Those edges now have radii (D-51), and two meshes agree on 1.56 and 1.61 (calculated, [record](../model/checks/results-1798156838-e9d7/head_strength.txt)). The figures rest on the strengths from published bending tests of the alloy in D-48. With the strengths from tension tests the lowest factor is 1.31. If the gasket's bead takes all of the studs' clamp, instead of the assumed 60%, it is 1.17. The metal between the exhaust valves is calculated to reach 260 °C and to yield each time the engine warms fully, so the drawing has to limit pores there (D-48). The coolant flow through the changed space has not been simulated.
+7. **Modified engine:** its castings are used within the original's own limits. Its lower rev limit cuts inertia loads, and 12:1 cuts the peak pressure by about 6% at 3,000 rpm (calculated). A casting that is already cracked or corroded may still fail, so the castings have to be inspected before they are reused.
 
 ### Vibration of the custom engine on its mounts
 
@@ -418,10 +468,12 @@ The gearbox is carried over on both engines (D-06), so only its interface is set
 | Item | Figure | Status |
 |---|---|---|
 | Primary drive | 22 to 56 teeth | documented, reference data section 3 |
+| Primary gears, custom engine | Case-hardened steel of ISO 6336-5 grade MQ, 12 mm face. Lowest factor 1.60 in bending (target 1.5) and 1.01 against pitting over 500 hours (target 1.0), on the upper torque estimate | strength documented, D-54; factors calculated, `tools/strength` |
 | Distance between the gearbox shafts | from `mainshaft` in [`tools/duty/inputs.json`](../tools/duty/inputs.json) to the output shaft in reference data section 6 | measured on the engine scan, #17; the custom model agrees within about 1 mm |
 | Output shaft position | unchanged | an interface point, D-04 and reference data section 6 |
 | Torque at the clutch | 107 N m at 42 N m of engine torque; 125 N m at 49, the upper torque estimate for the modified engine | calculated from the torques in section 3 and the primary drive |
-| Clutch capacity to ask a supplier for | 180 N m or more | proposal. This is about 1.5 times the 122 N m that the custom engine reaches on the upper torque estimate, and 1.44 times the modified engine's 125 N m (calculated). The factor of 1.5 is assumed. The custom engine's clutch springs are sized for 180 N m (D-40), so the figure is kept |
+| Clutch capacity to ask a supplier for | 180 N m or more | proposal. This is about 1.5 times the 122 N m that the custom engine reaches on the upper torque estimate, and 1.44 times the modified engine's 125 N m (calculated). The factor of 1.5 is assumed. The custom engine's clutch springs are sized for 180 N m (D-40), so the figure is kept. In a low-friction oil they are calculated to hold 191 N m with new plates and 174 with worn ones ([`model/README.md`](../model/README.md#clutch-release-and-springs-issue-183)) |
+| Primary gear teeth, custom engine, bending | 426 MPa against 430 MPa allowed, about 1% in hand; unsettled (#251) | calculated by hand ([record](../model/checks/results-1798089238-b311/hand_stress.txt)); the allowed stress is recalled and names no steel. **Proposal:** a steel with a documented bending strength of at least 500 MPa, or wider gears |
 | Gearbox oil | 75W-90, kept apart from the engine oil | documented, reference data section 2 |
 
 A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect third and fifth gears first in any used gearbox: one owner reports wear there (failure record, failure 12). Bearing life is in section 6.
@@ -431,7 +483,8 @@ A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect th
 | Item | Modified original | Custom engine | Status |
 |---|---|---|---|
 | Starter | original, 480 W | about 600 W, a complete drive from one donor engine | original documented, reference data section 2; custom a proposal in [`data/bom.md`](../data/bom.md) |
-| Decompressor | original, kept free | needed, being drawn (#15) | failure record, failure 8; proposal |
+| Decompressor | original, kept free | a pin in each exhaust lobe, meant to let go at about 1,540 rpm (D-22) | failure record, failure 8; calculated |
+| Crank position sensor | original | Bosch Motorsport IS-C inductive sensor in the alternator cover, reading eleven teeth and one gap on the rotor (D-52) | drawn, not tried; [`build.txt`](../model/checks/results-1798158310-d662/build.txt) |
 | Generator | 350 W | 350 W | original documented, reference data section 2; custom assumed to match it |
 | Electrical load at speed | not worked out | 259 W (178 to 360) | calculated from assumed loads, `tools/budgets` |
 | Electrical load at idle, against what the generator gives there | not worked out | 195 W against 122 W | calculated from an assumed share of rated output, `tools/budgets` |
@@ -458,6 +511,7 @@ The list, with sources, prices and availability on the day they were read, is [`
 | Rod and main bearing shells | Crankpin and main journal diameters and widths, bores in the rods and cases, oil grooves and feed holes |
 | Clutch | Primary gear, input shaft splines, clutch chest and right cover |
 | Valve springs | Spring seats and pockets in the head, retainers, cam lobes |
+| Alternator and its rotor | Taper and nut on the crank, starter clutch, trigger teeth for the crank sensor, stator mounting |
 | Starter drive | Rotor and one-way clutch, idler positions, bosses in the case and left cover |
 
 One lead for the piston, JE 284718, has a crown about 5 mm shorter than the model's piston (calculated from a documented height, `data/bom.md`). It would need a longer rod or a shorter barrel. Choose the piston first, because the most other dimensions depend on it.
@@ -468,12 +522,12 @@ The custom engine's materials are as drawn in the model and listed with their pr
 
 | Part | Material now | Governing point | Basis |
 |---|---|---|---|
-| Heads and barrels | Heads AlSi7Cu0.5Mg0.3-T7 (D-48, D-51), barrels A356-T6 (custom) | Strength when hot, and pores in the metal between the exhaust valves. Lowest fatigue factor of the head 1.56 against a target of 1.5 (calculated from documented strengths, [record](../model/checks/results-1798156838-e9d7/head_strength.txt)). In the related T7 temper, yield falls from 211 MPa cold to 184 at 150 °C, 158 at 200 °C and 122 at 250 °C, and cylinder heads reach up to 250 °C (documented, [PMC7085052](https://pmc.ncbi.nlm.nih.gov/articles/PMC7085052/)) | Check the head with the strength at its own temperature. Room-temperature figures overstate it. A first conduction sum gives 209 to 368 °C between the exhaust valves at 70 mph, which is too hot at its upper end (calculated on assumed heat, not calibrated, [`model/README.md`](../model/README.md), "Corrected cylinder head") |
+| Heads and barrels | Heads AlSi7Cu0.5Mg0.3-T7 (D-48, D-51), barrels A356-T6 (custom) | Strength when hot, and pores in the metal between the exhaust valves. Lowest fatigue factor of the head 1.28 with the studs' hot pull, against a target of 1.5 (calculated from documented strengths, [#249](https://github.com/rjbarbour/aprilia-450/issues/249#issuecomment-8050707522)). In the related T7 temper, yield falls from 211 MPa cold to 184 at 150 °C, 158 at 200 °C and 122 at 250 °C, and cylinder heads reach up to 250 °C (documented, [PMC7085052](https://pmc.ncbi.nlm.nih.gov/articles/PMC7085052/)) | Check the head with the strength at its own temperature. Room-temperature figures overstate it. A first conduction sum gives 209 to 368 °C between the exhaust valves at 70 mph, which is too hot at its upper end (calculated on assumed heat, not calibrated, [`model/README.md`](../model/README.md), "Corrected cylinder head") |
 | Cases | A356-T6 (custom) | Fatigue at the bearing wall. Lowest factor 1.54 on the upper torque estimate, against a target of 1.5 (calculated on an assumed strength, section 9) | Ask a foundry for the fatigue strength of its own castings and whether it can cast the radii of D-47. Unknown alloy on the original |
-| Piston | 2618 (custom); 12:1 forging not chosen (modified) | Life against strength. 4032 has about 12% silicon, wears less and needs less cold clearance, because 2618 expands about 15% more. 2618 is stronger and more tolerant of knock (documented, [JE Pistons](https://info.jepistons.com/2618-vs.-4032-material-differences)) | **Proposal:** ask for 4032 first on both engines, as the ride is lightly loaded. Keep 2618 if the pin bosses do not pass in 4032: broken bosses are a known fault |
-| Crank | 32CrMoV13, nitrided (custom); original forging kept (modified) | Fatigue factor 1.53 against 1.5 (calculated on assumed strengths, D-20). Strong tri-metal shells also call for a hard journal (recalled) | A supplier's fatigue figure is needed. Do not regrind a nitrided journal without renewing the case (recalled) |
-| Rods | Titanium 6Al-4V (custom); original kept (modified) | Titanium wears against steel | Coated side faces and a small-end bush are required, D-16 |
-| Valves | 21-4N steel (custom); titanium, not to be ground (original, documented, Aprilia's 2003 course) | Mass against wear | The inlet valve and bucket are the heaviest moving parts at the valve (34.5 and 31.1 g, calculated in `tools/valvetrain`), so lighter ones would ease the spring. Steel stays until a spring maker has answered |
+| Piston | 2618 (custom); 12:1 forging not chosen (modified) | Life against strength. 4032 has about 12% silicon, wears less and needs less cold clearance, because 2618 expands about 15% more. 2618 is stronger and more tolerant of knock (documented, [JE Pistons](https://info.jepistons.com/2618-vs.-4032-material-differences)) | **Proposal:** ask for 4032 first on both engines, as the ride is lightly loaded. Keep 2618 if the pin bosses do not pass in 4032: broken bosses are a known fault. The custom piston as drawn does not pass: its lowest fatigue factor is 1.20 away from the pin and 1.02 in the pin bore, against 1.5 (calculated on recalled strengths, cold, without the oil drain holes added since, [record](../model/checks/results-1798089238-b311/piston_stress.txt)). Its shape and alloy are unsettled (#250) |
+| Crank | 32CrMoV13, nitrided (custom); original forging kept (modified) | Fatigue factor 1.61 on the upper torque estimate, against 1.5 (calculated on assumed strengths, section 4). Strong tri-metal shells also call for a hard journal (recalled) | A supplier's fatigue figure is needed. Do not regrind a nitrided journal without renewing the case (recalled) |
+| Rods | Titanium 6Al-4V (custom); original kept (modified) | Titanium wears against steel | Coated side faces are required (D-16). A copper alloy bush in the small end is drawn (D-35) |
+| Valves | 21-4N steel (custom); titanium, not to be ground (original, documented, Aprilia's 2003 course) | Mass against wear | The inlet valve and bucket are the heaviest moving parts at the valve (34.1 and 31.1 g, calculated in `tools/valvetrain`), so lighter ones would ease the spring. Steel stays until a spring maker has answered |
 | Covers | AZ91 magnesium (custom); magnesium on the original's head, clutch and flywheel covers (documented, same course) | AZ alloys lose strength and creep above about 120 °C (documented, [review](https://www.hereon.de/imperia/md/content/gkss/zentrale_einrichtungen/bibliothek/journals/2018/mo_36063.pdf)), so bolted joints relax. Hot oil can come near that (recalled) | **Proposal:** magnesium only for covers that seal splash. Use aluminium where a cover carries a bearing, an oil feed or coolant |
 | Buckets | Case-hardened steel with DLC (custom); chrome plated on the inlet side (original, reported) | Flaking chrome is a repeated fault (failure record, failure 3) | DLC on both engines |
 
@@ -490,7 +544,7 @@ The custom engine's materials are as drawn in the model and listed with their pr
 | Drag, weight and tyre size | Power and rpm at 70 mph | A coast-down test; the rolling circumference |
 | How the heat splits between coolant, oil and exhaust | Section 8 | Coolant flow and temperatures on the original |
 | Radiator and tank capacity | Whether either engine stays cool | Size and temperatures of the original's |
-| Fatigue strengths of the casting, the crank steel and the titanium, and the effect of nitriding | Every fatigue factor in sections 4 and 9. In nitrided 4340 the crank's factor would be about 1.3 in place of 1.53 (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)) | Figures from the foundry, the steel supplier and the titanium supplier |
+| Fatigue strengths of the casting, the crank steel and the titanium, and the effect of nitriding | Every fatigue factor in sections 4 and 9. In nitrided 4340 the crank's factor would be about 1.3 in place of 1.53 (calculated for the crank before the balance plugs, [criteria](../model/checks/results-1798065286-629b/criteria.md)) | Figures from the foundry, the steel supplier and the titanium supplier |
 | The frame's stiffness at the mounts, and the damping | Whether the engine resonates on its mounts, and the load on the upper lugs (section 9) | A tap test on the motorcycle with the engine in the frame |
 | Oil temperature, and the viscosity of the oil that is chosen | Bearing films | The original's oil temperature after a steady run; the chosen oil's data sheet |
 | Positions of the bearings and gears along the gearbox shafts | Gearbox bearing lives and the load in the hardest pull | Measurements from an opened gearbox |
@@ -515,17 +569,17 @@ The owner said on 2026-12-24 that the motorcycles will not cover high mileages, 
 | Pistons kept for the whole life | Modified | Aprilia renews them at 9,000 km (documented, reference data section 8), against a proposed life of about 60,000 km | Plan to renew them, or accept a shorter life |
 | 1,000 hours without a rebuild | Modified | The best reported life on major original parts is about 600 hours (reported, section 2), and new crankcases, cranks and heads are no longer listed (section 12) | Open and inspect the engine at 500 hours |
 | 2618 alloy for the piston | Custom, as drawn | It wears faster than 4032 (section 13) | 4032, if the pin bosses pass |
-| Exhaust cam lobe as drawn | Custom | Its contact stress is about 1,100 MPa at 9,000 rpm (section 5). A spring made for 8,000 rpm would lower it to about 980 MPa, still above the 600 to 750 MPa guide | Redraw it for either tuning (#11) |
 | Output bearing beside the sprocket | Custom | The hardest pull with luggage loads it to 13.6 kN, against 11.3 kN in the sport tuning and a static rating of 7.8 kN (section 6) | The custom engine's roller bearing has a static rating of 27 kN, 2.0 times this load and 1.3 times it with the shock factor (calculated, #116). The modified engine has the same size of bearing, so measure its position before using this tuning (section 6) |
 
 The adventure use does not rule out the crank, rods, bore, stroke, V angle or gearbox ratios of either engine. The mounts still have to be checked with its harder pull in first gear (last table below). That is a result of the sums made so far, not proof that they will last.
 
-Four other choices in the custom engine become more doubtful with a longer life. None is ruled out yet.
+These other choices in the custom engine become more doubtful with a longer life. None is ruled out yet.
 
 1. **The clutch runs in the engine oil** (D-22). Clutch debris then collects in the oil that feeds the crank bearings, which works against a long oil interval (recalled).
 2. **The rods are titanium.** Their side faces and small ends depend on a coating and a bush (D-16), and no wear life has been found for either.
 3. **The magnesium covers** are closer to their temperature limit when the oil stays hot for hours (section 13).
 4. **The alternator rotor's joint to the crank** has a twisting resonance at 7,661 rpm (section 4). In fifth gear on 15/42, that speed is about 129 km/h (calculated), so holding 130 km/h would keep the engine close to it. The torque there has been calculated only at full throttle.
+5. **The exhaust rocker's roller** is calculated to last about 1,090 hours over the sport ride (section 5). That is little more than the 1,000 hours proposed here, and its life over the adventure ride, which has a higher average engine speed, has not been calculated.
 
 ### Settings
 
@@ -610,15 +664,15 @@ The owner requires the adventure motorcycle to be able to use motorways. 70 mph 
 | Heat to coolant, kW | 10.8 | 10.2 | 10.0 | 13.3 |
 | Heat to oil, kW | 4.9 | 4.4 | 4.2 | 5.5 |
 | Oil heat left for a cooler, kW | 3.5 (2.8 to 4.2) | 3.0 (2.3 to 3.7) | 2.8 (2.1 to 3.5) | 4.1 (3.4 to 4.8) |
-| Rod bearing, average cycle, MPa | 18 | 20 | 22 | 26 |
+| Rod bearing, average cycle, MPa | 19 | 18 | 20 | 24 |
 | Gearbox bearings as a set, hours at this speed alone, with the shock factor of 1.5 and without it | 338 and 1,140 | 284 and 957 | 258 and 872 | 102 and 345 |
 
-The modified engine is within 0.2 kW and 7 MPa of these figures. With D-30, its gearbox bearings last about six times as long as a set: 1,988, 1,656, 1,501 and 578 hours with the shock factor (calculated, [`tools/tunings`](../tools/tunings/results.md)).
+The modified engine is within 0.2 kW and 6 MPa of these figures. With D-30, its gearbox bearings last about six times as long as a set: 1,988, 1,656, 1,501 and 578 hours with the shock factor (calculated, [`tools/tunings`](../tools/tunings/results.md)).
 
 1. **Engine speed.** The five-speed gearbox has no taller gear for the motorway. 15/42 lowers the engine speed by 12% from the standard 15/48. A 16-tooth front sprocket stays set aside, because of a report that it touches the swingarm (D-15).
 2. **Coolant.** The radiators have to pass about 155 W/K. With the 25% in hand of section 8 that becomes about 195 W/K, a little above the sport tuning's 185. The capacity of the original's radiators is not known.
 3. **Oil.** A cooler has to pass about 35 W/K (26 to 44), with the oil at 110 °C in 30 °C air (both assumed, `tools/budgets`). **Proposal:** size it for 45 W/K at 70 mph, with a thermostat so that the oil still warms up on the lanes.
-4. **Crank bearings.** The load on the rod bearing is about a third of the load at full throttle. Hours of hot, thin oil are the greater concern. With oil arriving at 120 °C the least film is 1.4 µm in the custom engine and 1.1 µm in the modified one, against the 1.5 µm wanted (calculated, section 6). These figures do not give a wear life.
+4. **Crank bearings.** The load on the rod bearing is about 40% of its highest average-cycle load at full throttle. Hours of hot, thin oil are the greater concern. With oil arriving at 120 °C the least film is 1.4 µm in the custom engine and 1.1 µm in the modified one, against the 1.5 µm wanted (calculated, section 6). These figures do not give a wear life.
 5. **Pistons.** The mean piston speed is well below the 14.9 and 16.5 m/s that the engines reach at the sport limiters (section 3). No wear life has been calculated for the pistons or rings. Aprilia's 9,000 km on the standard sprockets has the same number of crank turns as 10,300 km at this speed on 15/42.
 6. **Gearbox bearings.** In the custom engine the input shaft's clutch-side bearing is the shortest-lived of the four. In the modified engine with D-30 it is the output shaft's right bearing. The shock factor is harsh for steady running (inferred), so the true life should lie nearer the longer figure. A taller final drive shortens these lives, because the gearbox has to carry more torque at the same speed.
 7. **130 km/h** is too close to the limiter to be used as a steady speed, because the engine runs at 96% of it. In the calculation, the modified engine needs help from inlet tuning to hold it.
@@ -639,4 +693,4 @@ If one engine has to accept either tuning, each part needs the higher of the two
 | Clutch | Sport, because the adventure tuning limits the torque | 180 N m (section 10) |
 | Radiators | Sport for short full-power bursts, adventure for steady running | 195 W/K at 70 mph |
 | Oil cooler | Adventure | 45 W/K at 70 mph |
-| Crank inertia | Adventure | The speed swings by 37% within a cycle on the loaded climb at 2,192 rpm, against 22% on the sport ride's soft climb. Half as much inertia again would leave about 25%, so the rider would also have to slip the clutch or climb faster |
+| Crank inertia | Adventure | The speed swings by 34% within a cycle on the loaded climb at 2,192 rpm, against 21% on the sport ride's soft climb. Half as much inertia again would leave about 23%, so the rider would also have to slip the clutch or climb faster |

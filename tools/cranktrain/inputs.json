@@ -56,7 +56,7 @@
     "ranges": {"value": {"left shaft 30% softer": {"left": 0.7}, "left shaft 30% stiffer": {"left": 1.3}, "gear contact 0.3 as stiff": {"mesh": 0.3}, "clutch basket twice as heavy": {"basket": 2.0}}, "status": "assumed range of the uncertain inputs"},
     "rotor_lighter": {"value": [150, 300, 500], "unit": "kg mm2", "status": "assumed: rotors to compare"},
     "nut_torque": {"value": 200, "unit": "N m", "status": "chosen in decision D-52, for the made hub and the crank's M18 x 1.5 thread"},
-    "nut_thread": {"value": 18, "unit": "mm", "status": "chosen in decision D-52; drawn in model/source/crank.part.txt"},
+    "nut_thread": {"from": "model/shared.json", "key": "dimensions.rotor_thread", "note": "M size of the thread at the crank's left end, chosen in decision D-52"},
     "nut_factor": {"value": [0.16, 0.20], "unit": "ratio", "status": "assumed range, lightly oiled to dry"},
     "taper_friction": {"value": [0.10, 0.15], "unit": "ratio", "status": "assumed range, clean dry steel"},
     "compound": {"value": 108, "unit": "N m", "status": "calculated in decision D-45 from the Loctite 648 data sheet, with one third of its hot strength counted, which is assumed"},
