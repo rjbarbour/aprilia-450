@@ -757,7 +757,7 @@ Reversal: bought rotors of another width or offset, a relief cartridge with anot
 
 ## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-VERSION/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-STUDSAVE/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
 
 - **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 145 MPa when it is new and 184 MPa when it is worn by 1%, 2.3 times below the steel's fatigue strength (recalled). The nylon blade would have reached about 51 MPa with a new chain, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
 - **Tensioner.** Its tip needs a radius of 12 mm, so that it does not press too hard on the steel. The contact stress is at most 1,885 MPa against a limit of 2,055. No tensioner is chosen yet.
