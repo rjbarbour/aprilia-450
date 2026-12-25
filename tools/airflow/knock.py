@@ -103,9 +103,20 @@ def latest(need, torque, centres, fuel):
     return c, float(np.interp(c, centres, torque) / torque.max())
 
 
+def full_throttle(name, rpm, hotter, centres, A):
+    """A row of knock.csv. A holds the octane number needed and the torque, by set of inputs and burn centre."""
+    return dict(engine=name, load="full throttle", rpm=rpm, hotter_K=hotter, **{f"needs_at_{c}": round(float(np.median(A[:, k, 0])), 1) for k, c in enumerate(centres)},
+                low=round(float(A[:, 0, 0].min()), 1), high=round(float(A[:, 0, 0].max()), 1), **{f"torque_at_{c}": round(float(np.median(A[:, k, 1])), 1) for k, c in enumerate(centres)})
+
+
+def best_sets(count):
+    """The sets of inputs that match the published torque and power best."""
+    return [int(i) for i in np.argsort(-af.weights(af.read_samples()))[:count]]
+
+
 def engines(workers):
     S = {k: v["value"] for k, v in K["engine_cases"].items()}; cen = S["burn_centres"]
-    best = [int(i) for i in np.argsort(-af.weights(af.read_samples()))[:S["sets"]]]; hot = (0.0, float(S["hotter"]))
+    best = best_sets(S["sets"]); hot = (0.0, float(S["hotter"]))
     rpm, kW = S["steady"]; torque = kW * 1000 / (rpm * math.pi / 30)
     keys = [(n, r, h) for n in S["engines"] for r in S["speeds"] for h in hot if r <= af.LIMIT[n]]
     with ProcessPoolExecutor(workers) as pool:
@@ -115,10 +126,7 @@ def engines(workers):
         loss = list(pool.map(steady_loss, light)); part = [(n, i, rpm, h, cen[0], x) for (n, i, _, _, h), x in zip(light, loss)]
         light = dict(zip(part, pool.map(cycle_need, part)))
     rows = []
-    for n, r, h in keys:
-        A = np.array([[got[n, i, r, h, c, None] for c in cen] for i in best])
-        rows.append(dict(engine=n, load="full throttle", rpm=r, hotter_K=h, **{f"needs_at_{c}": round(float(np.median(A[:, k, 0])), 1) for k, c in enumerate(cen)},
-                         low=round(float(A[:, 0, 0].min()), 1), high=round(float(A[:, 0, 0].max()), 1), **{f"torque_at_{c}": round(float(np.median(A[:, k, 1])), 1) for k, c in enumerate(cen)}))
+    for n, r, h in keys: rows.append(full_throttle(n, r, h, cen, np.array([[got[n, i, r, h, c, None] for c in cen] for i in best])))
     for n in S["engines"]:
         for h in hot:
             A = np.array([v for k, v in light.items() if k[0] == n and k[3] == h])

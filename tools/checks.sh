@@ -31,6 +31,7 @@ run python3 -m unittest discover -s model/checks
 run python3 -m unittest discover -s model/generators
 run python3 -m unittest discover -s model/original
 run python3 -m unittest discover -s tools/viewer
+run python3 -m unittest discover -s tools/airflow
 run python3 tools/interface/check_interface.py
 run python3 model/generators/shared.py --check
 run python3 model/checks/contacts.py check

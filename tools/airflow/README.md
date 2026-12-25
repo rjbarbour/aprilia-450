@@ -19,6 +19,8 @@ The port flow needs OpenFOAM (Ubuntu package `openfoam`, version 1912) and `scik
 python3 tools/airflow/cfd/port_flow.py FOLDER_OUTSIDE_THE_REPOSITORY
 ```
 
+Run it again whenever a port, a valve or the chamber changes in the model source. It records the figures it was solved on in `cfd/solved-from.json`, and `test_stored.py` fails when the model source no longer matches them. Then run `airflow.py --samples`, `knock.py --engines`, `airflow.py`, `knock.py` and `model/generators/tryit.py`, in that order.
+
 The script finds the Ubuntu package by itself. For another installation, set `WM_PROJECT_DIR` to the folder that holds its `etc/controlDict`.
 
 ## Files
@@ -30,7 +32,8 @@ The script finds the Ubuntu package by itself. For another installation, set `WM
 | `wave.py` | The pipe and cylinder solver |
 | `airflow.py` | The three engines, the sampling and the report |
 | `checks.py` | The numerical checks and the comparison with the published engine |
-| `cfd/` | Shapes, cases and results of the port flow |
+| `cfd/` | Shapes, cases and results of the port flow, and the figures of the model it was solved on |
+| `test_stored.py` | Checks that the stored results match the model source and a recalculated sample of rows. `tools/checks.sh` runs it |
 | `knock.py`, `knock.json` | The knock calculation, its inputs and the published test-engine cases |
 | `knock.csv`, `knock.md` | Written by `knock.py` |
 | `samples.csv`, `inlet-length.csv` | Written by `airflow.py --samples` |
