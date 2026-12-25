@@ -1,6 +1,6 @@
 """Checks on the take-apart planner with shapes whose answer is known.
 
-    python3 -m unittest discover tools/viewer     (needs numpy, scipy, python-fcl)
+    python3 -m unittest discover tools/viewer     (needs numpy, scipy, python-fcl, trimesh, rtree)
 """
 import unittest
 
@@ -104,6 +104,38 @@ class Planner(unittest.TestCase):
         for s in np.linspace(0, 1, 2000):
             off = s * np.array(second["by"])
             self.assertFalse(disassembly.boxes_meet(low + off + 0.5, high + off - 0.5, parked.min(0), parked.max(0)))
+
+    def test_a_thin_wall_that_touches_nothing_is_not_in_the_way(self):
+        # A cap with 0.4 mm walls goes over a boss with 0.1 mm to spare. Shrinking
+        # the cap carries its outer face past the boss's side, which on its own
+        # reads as a clash.
+        cap = together(box((9, -5.6, -5.6), (9.4, 5.6, 5.6)), box((0, 5.2, -5.6), (9, 5.6, 5.6)),
+                       box((0, -5.6, -5.6), (9, -5.2, 5.6)), box((0, -5.2, 5.2), (9, 5.2, 5.6)),
+                       box((0, -5.2, -5.6), (9, 5.2, -5.2)))
+        solids = {n: disassembly.Solid(*m) for n, m in
+                  {"cap": cap, "boss": box((-10, -5.1, -5.1), (8.9, 5.1, 5.1))}.items()}
+        found, _ = disassembly.blockers(solids, ["cap"], ["boss"], X, set())
+        self.assertEqual(found, [])
+
+    def test_an_overlap_deeper_than_the_allowance_is_in_the_way(self):
+        solids = {"block": disassembly.Solid(*box((0, 0, 0), (10, 10, 10))),
+                  "rib": disassembly.Solid(*box((20, 9.3, -5), (25, 20, 15)))}
+        found, _ = disassembly.blockers(solids, ["block"], ["rib"], X, set())
+        self.assertEqual(found, ["rib"])
+
+    def test_a_part_on_a_part_of_a_loose_sub_assembly_leaves_with_the_sub_assembly(self):
+        # A seal on a guide that is already in a head which has not yet gone on.
+        moves = [("a", ["base"], None), ("b", ["guide"], X), ("c", ["seal"], X), ("d", ["head"], X)]
+        on = {"guide": "head", "seal": "guide", "head": "base"}
+        self.assertEqual(disassembly.riding(moves, {"base", "guide", "seal", "head"}, on),
+                         {"head": ["guide", "seal"]})
+
+    def test_a_part_added_once_its_carrier_is_fitted_belongs_to_what_holds_the_carrier(self):
+        # An impeller screwed on to a shaft that is already in a loose pump.
+        moves = [("a", ["cover"], None), ("b", ["shaft"], X), ("c", ["impeller"], X), ("d", ["pump"], X)]
+        on = {"shaft": "pump", "impeller": "shaft", "pump": "cover"}
+        self.assertEqual(disassembly.riding(moves, {"cover", "shaft", "impeller", "pump"}, on),
+                         {"pump": ["shaft", "impeller"]})
 
 
 if __name__ == "__main__":
