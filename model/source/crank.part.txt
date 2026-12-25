@@ -85,6 +85,11 @@ part "Crankshaft" {
   // why: the hole opens only on the leading side of the crankpin. The oil film is thinnest just beside the place where the trailing hole came out (calculated, tools/rodfilm)
   pin_oil_r = cut(along: [[-10.2, -pin_d / 2 - 1, throw + feed_rise], [-10.2, 1.5, throw + feed_rise]], d: 4)
   pin_oil_l = cut(along: [[10.2, -pin_d / 2 - 1, throw + feed_rise], [10.2, 1.5, throw + feed_rise]], d: 4)
+  let hole_y = sqrt(pin_d * pin_d / 4 - feed_rise * feed_rise)
+  pin_mouth_r = fillet(edges(near: [-10.2, -hole_y, throw + feed_rise + 2]), 1)
+  pin_mouth_l = fillet(edges(near: [10.2, -hole_y, throw + feed_rise + 2]), 1)
+  top_mouth_r = fillet(edges(near: [-feed_x, 2, main_d / 2]), 1)
+  top_mouth_l = fillet(edges(near: [feed_x, 2, main_d / 2]), 1)
 
   // why: one parallel key sets the position of the pinion and the timing gear, and a Woodruff key that of the flywheel. The original has a 4 x 6.5 key at its pinion and a 3 x 4.8 key at its flywheel (documented). A 4 x 6.5 Woodruff key is about 16 mm long and does not fit within the 12 mm pinion, so a 4 x 4 key runs through both gears; the flywheel's is drawn 3 x 5, the standard size. The clamped faces and the taper are meant to carry the torque
   // rough: the stress at the ends of the slots is not calculated

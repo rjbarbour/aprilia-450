@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fatigue of the crank over the firing cycle, from the bearing loads of tools/cranktrain.
 
-    python3 tools/strength/crank/crank.py CRANK.msh PRESSURES.npz [--strongest 1.2] [--press 0.030 0.045]
+    python3 tools/strength/crank/crank.py CRANK.msh PRESSURES.npz [--strongest 1.2] [--press 0.030 0.045] [--mouths]
 
 CRANK.msh comes from crank_mesh.py and PRESSURES.npz from tools/strength/pressures.py. The crank turns freely: its bearing
 loads, its own mass turning and the torque taken off at the right end balance, and the force left over is printed. The four
@@ -9,7 +9,9 @@ balance plugs pull on the outer half of their holes. --strongest scales the pres
 --press adds the plugs' press fit, given as one or more interferences on the diameter in mm, and reports the metal within 6 mm of
 their holes. The pressure round each hole is a sum of waves, up to six round the hole and even along it, and is worked out so that the
 hole and the plug, as both give, meet without friction. The material is nitrided 32CrMoV13 (strengths assumed). At the plug holes half its endurance is used, because a press fit
-rubs (fretting) and the holes are ground. The target factor is 1.5 (assumed).
+rubs (fretting) and the holes are ground.
+--mouths reports the lowest factor at the edges of each oil hole, for a mesh made with crank_mesh.py --mouths. The holes are taken as smooth and
+nitrided like the outside, and the oil's own pressure is left out. The target factor is 1.5 (assumed).
 """
 import argparse
 import sys
@@ -21,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "loadcases")]
 import loadcases as lc  # noqa: E402
 from fem import Fem, fatigue, log, worst  # noqa: E402
-from sizes import SIZE, parameter  # noqa: E402
+from sizes import MOUTHS, SIZE, parameter  # noqa: E402
 
 ENDURANCE, ULTIMATE = 780., 1300.              # MPa, assumed
 HOLE_ENDURANCE = ENDURANCE/2                   # at a press fit, assumed
@@ -60,6 +62,7 @@ if __name__ == "__main__":
     ask.add_argument("pressures")
     ask.add_argument("--strongest", type=float, default=1.)
     ask.add_argument("--press", type=float, nargs="+", default=[], help="interferences of the balance plugs on the diameter, mm")
+    ask.add_argument("--mouths", action="store_true", help="report the edges of the oil holes")
     a = ask.parse_args()
     _, size = lc.custom_train()
     throw = size["stroke"]/2
@@ -147,5 +150,10 @@ if __name__ == "__main__":
             j = some[0].argmin()
             print("    round the plug holes, press fit %.3f mm: factor %.2f at %s, up to %.0f, down to %.0f, von Mises %.0f MPa" % (
                 fit, some[0][j], X[keep][round_hole][j].round(1).tolist(), some[1][j], some[2][j], some[3].max()))
+        for name, places in (MOUTHS if a.mouths else {}).items():
+            for place in places:
+                close = np.where(np.linalg.norm(X[keep]-place, axis=1) < 5)[0]
+                j = close[factor[close].argmin()]
+                print("    oil hole", name, "at", np.round(place, 1).tolist(), "factor %.2f at %s, up to %.0f, down to %.0f, von Mises %.0f MPa" % (factor[j], X[keep][j].round(1).tolist(), high[j], low[j], mises[j]))
         for j in worst(X[keep], factor, 5, 5):
             print("   ", X[keep][j].round(1).tolist(), "factor %.2f, up to %.0f, down to %.0f, von Mises %.0f MPa" % (factor[j], high[j], low[j], mises[j]), flush=True)
