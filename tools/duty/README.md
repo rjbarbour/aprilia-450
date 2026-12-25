@@ -19,6 +19,7 @@ It takes about 15 seconds. It stops if an input has no evidence status or a chec
 |---|---|
 | `inputs.json` | The ride, road load, coolant and gearbox figures, each with its evidence status. What other tools or the model already hold is read from there; the note at the top of the file lists it |
 | `results.md` | Written by the script |
+| `test_duty.py` | Tests of the shaft loads and the bearing lives |
 
 ## Method
 
