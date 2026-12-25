@@ -31,7 +31,6 @@ It takes about three minutes, most of it on the bending rod. `--check` runs the 
 - The mobility comes from Reynolds' equation for the bearing's real width. Oil pressure is ambient at both edges, and negative pressures are set to zero.
 - The oil's temperature in the film comes from a heat balance. All the bearing's friction heat goes into the oil that `tools/budgets` calculates to flow through it. Because some heat leaves through the metal, the temperature is an upper estimate for that flow.
 - The custom engine's warm clearance comes from `tools/budgets`. The titanium rod grows less than the steel crankpin, so its bearing tightens as it warms.
-
 - **Bending.** For the custom engine, five cases are worked out again with a rod that bends. The finite element sum of the rod gives the shape of its bore under each wave of pressure round it and under each load from the rod's own mass. At each moment the shaft and the bore move at the speeds that make the oil's pressure carry the load and fit the bore's shape. With the rod made 1,000 times as stiff, this sum gives the same film as the mobility method. It was not compared with a published case of a bending rod.
 
 ## What it leaves out
