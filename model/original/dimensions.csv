@@ -12,10 +12,12 @@ lay_y,-14.6,mm,scaled,"Timing lay shaft, fore and aft",case photographs fitted t
 lay_z,76.1,mm,scaled,Timing lay shaft above the crank,case photographs fitted to the scan
 drum_y,136.0,mm,scaled,"Selector drum, fore and aft","case photographs fitted to the scan, within 2 mm"
 drum_z,-39.5,mm,scaled,"Selector drum, height","case photographs fitted to the scan, within 2 mm"
-fork_a_y,110.1,mm,scaled,"Front fork shaft, fore and aft","case photographs, within 5 mm"
-fork_a_z,-19.0,mm,scaled,"Front fork shaft, height","case photographs, within 5 mm"
-fork_b_y,160.0,mm,scaled,"Rear fork shaft, fore and aft","case photographs, within 5 mm"
-fork_b_z,-15.5,mm,scaled,"Rear fork shaft, height","case photographs, within 5 mm"
+fork_a_y,108,mm,scaled,"Front fork shaft, fore and aft","service manual pp. 3-77, 3-78, 3-80 and 4-5, two separate solutions, within 3 mm"
+fork_a_z,-25.5,mm,scaled,"Front fork shaft, height","service manual pp. 3-77, 3-78, 3-80 and 4-5, two separate solutions, within 3 mm"
+fork_a_end,47,mm,scaled,"Front fork shaft, generator end from the joint","service manual p. 4-5, 44 to 50"
+fork_b_y,159.5,mm,scaled,"Rear fork shaft, fore and aft","service manual pp. 3-80 and 4-5, within 2 mm"
+fork_b_z,-18,mm,scaled,"Rear fork shaft, height","service manual pp. 3-80 and 4-5, within 3 mm, and clear of first gear"
+fork_b_end,50,mm,scaled,"Rear fork shaft, generator end from the joint","service manual p. 4-5, 45 to 55"
 sel_y,190.3,mm,measured,"Gear lever shaft, fore and aft",engine scan
 sel_z,-33.4,mm,measured,"Gear lever shaft, height",engine scan
 sel_end,75.7,mm,measured,Gear lever shaft end from the centre plane,engine scan
@@ -132,8 +134,8 @@ x2,31.8,mm,assumed,Second gear plane,order of the gears from the parts catalogue
 out_end,107.4,mm,calculated,Output shaft end from the centre plane,"115.4 on the scanned SXV, less the 8 mm between its 22 mm spacer and the RXV's 14 mm one (parts catalogue); that the shaft end moves by the same amount is assumed"
 collar_end,90.9,mm,calculated,Output shaft collar end,"98.9 on the scanned SXV, less the 8 mm between its 22 mm spacer and the RXV's 14 mm one (parts catalogue)"
 front_teeth,15,,documented,"Front sprocket teeth, RXV","service manual data table, 15/48; its p. 4-4 prints 16 for the RXV"
-fork_len_a,93,mm,documented,Longer fork shaft,parts catalogue 2006-07
-fork_len_b,72.5,mm,documented,Shorter fork shaft,parts catalogue 2006-07
+fork_len_a,72.5,mm,documented,"Front fork shaft, which carries the fork for fourth and fifth gear","parts catalogue 2006-07 p. 102, AP9150062"
+fork_len_b,93,mm,documented,"Rear fork shaft, which carries the two identical forks","parts catalogue 2006-07 p. 102, AP9150061"
 drum_r,22,mm,assumed,Selector drum radius,
 friction_n,8,,documented,Friction plates,service manual
 friction_t,2.75,mm,documented,Friction plate thickness,service manual

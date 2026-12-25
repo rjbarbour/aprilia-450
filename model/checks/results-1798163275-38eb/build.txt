@@ -1,0 +1,27 @@
+Build of model version 1798163275-38eb (model/README.md).
+482 bodies, 40.402 kg. No overlaps at the drawn pose, in a quick look at the meshes. Other crank angles were not repeated.
+The bodies that differ from version 1798162274-6564 (results-1798162274-6564/build.txt), or are new:
+
+"crank_train.timing_gear": about x -77..-67, y -33.58..33.75, z -33.73..33.73 mm, 18696 mm3, 146.8 g
+"timing.lay_gear": about x -77..-67, y -65.55..34.42, z 27.21..127.18 mm, 25256 mm3, 198.3 g
+"front.cam_sprocket": about x -87.6..-76, y -196.27..-141.59, z 170.1..224.72 mm, 8120 mm3, 63.7 g
+"front.plug_cap": about x -20.2..-0.22, y -211.68..-146.04, z 120.91..180.22 mm, 16606 mm3, 26.6 g
+"front.plug_lead": about x -13.7..-6.7, y -243.59..-189.93, z 146.04..184.79 mm, 2971 mm3, 5.1 g
+"rear.cam_sprocket": about x 76..87.6, y 51.84..106.52, z 220.12..274.76 mm, 8120 mm3, 63.7 g
+"rear.plug_cap": about x 0.22..20.2, y 82.27..130.7, z 172.7..243.91 mm, 16606 mm3, 26.6 g
+"rear.plug_lead": about x 6.7..13.7, y 109.83..167.6, z 225.66..256.63 mm, 2971 mm3, 5.1 g
+"lube.oil_pump_gear": about x -91..-60, y 14.47..69.43, z -91.08..-36.12 mm, 14490 mm3, 113.8 g
+"lube.feed_union": about x -57.48..-32.5, y -86..-22, z -98.49..-73.51 mm, 9689 mm3, 26.2 g
+"lube.return_union": about x -34.5..-13.5, y -96..-22, z -96.5..-75.5 mm, 8478 mm3, 22.9 g
+"lube.breather_union": about x -56.5..-35.5, y 193.49..232.75, z 59.66..111.64 mm, 5949 mm3, 16.1 g
+"lube.crank_breather_union": about x -32.5..-11.5, y -76.58..-27.46, z 125.81..169.75 mm, 5949 mm3, 16.1 g
+"lube.cooler_feed_union": about x -62.5..-45.5, y -127.27..-63.64, z -78.57..-52.12 mm, 5581 mm3, 15.1 g
+"lube.cooler_return_union": about x -30.13..25.05, y -95.18..-72.5, z -72.11..-49.6 mm, 6188 mm3, 16.7 g
+
+Least gaps, in mm, between the built meshes (measured; front and rear cylinders alike):
+  lead to the valve cover                          0.78
+  lead to the spark plug's tube                    0.70
+  lead to the tube's O-ring                        1.80
+  cap to the cylinder head                         1.12
+  cap to the rocker's pins                         1.83
+The cap touches the spark plug, the lead and, at its lip, the tube, as intended.

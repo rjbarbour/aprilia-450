@@ -4,13 +4,14 @@ Idea {"title":"Try it","about":"Turn the crank and watch the gears, cams and pis
 Idea {"title":"Build it","about":"Cast, machine and assemble the parts","hash":"r3048572524"}
 Idea {"title":"Estimate balance","about":"Estimate the shaking force of the 77° V","hash":"r175576091"}
 Idea hashes of saved tabs: r2519518796,r1641900431. If they chose one, look it up with --refs.
-WARNING case_left.part:106 A radius of 5 mm doesn't fit at 2 of 12 corners. The one at [57.83, -5.34] gets only 3 mm.
-WARNING case_left.part:114 A radius of 3.5 mm doesn't fit at 6 of 21 corners. The one at [-18.25, 37.62] gets only 0.69 mm.
-WARNING head.part:268 It adds nothing: all of it lies in the part.
+WARNING case_left.part:108 A radius of 5 mm doesn't fit at 2 of 12 corners. The one at [57.83, -5.34] gets only 3 mm.
+WARNING case_left.part:117 A radius of 3.5 mm doesn't fit at 6 of 21 corners. The one at [-18.25, 37.62] gets only 0.69 mm.
+WARNING case_left.part:117 A radius of 3 mm doesn't fit at 2 of 4 corners. The one at [45.71, 47.61] gets only 2.6 mm.
+WARNING head.part:286 It adds nothing: all of it lies in the part.
 WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
 WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
 WARNING camshaft.part:43 It removes nothing: there is no material where it cuts.
-WARNING head.part:268 It adds nothing: all of it lies in the part.
+WARNING head.part:286 It adds nothing: all of it lies in the part.
 WARNING camshaft.part:43 It removes nothing: there is no material where it cuts.
 WARNING sliding_gear.part:27 It adds nothing: all of it lies in the part.
 WARNING sliding_gear.part:32 It adds nothing: all of it lies in the part.
@@ -22,12 +23,11 @@ WARNING rotor_magnets.part:10 The finished part is 12 separate pieces. Let its f
 WARNING stator_lead.part:11 The finished part is 3 separate pieces. Let its features overlap, or make each piece a part.
 WARNING case_left.part A fillet or chamfer is wider than a face beside it, and has taken that face away.
 WARNING case_right.part A fillet or chamfer is wider than a face beside it, and has taken that face away.
-WARNING head.part A fillet or chamfer is wider than a face beside it, and has taken that face away.
-WARNING head.part A fillet or chamfer is wider than a face beside it, and has taken that face away.
 WARNING oil_cooler.part The part has a closed cavity.
 NOTE case_left.part: the round's shape may be wrong here
 NOTE case_left.part: the round may not be built the way that was meant
 NOTE case_left.part: the round may run on further than was meant
+NOTE case_left.part: a hair-thin gap or wall is left here
 NOTE case_left.part: the round or bevel uses up a whole face
 NOTE case_left.part: the round runs into another face
 NOTE case_left.part: the round or bevel runs on past the end of its edge
@@ -35,11 +35,12 @@ NOTE case_left.part: the round cuts through the far edge of a face
 NOTE case_left.part: a very thin wall or gap is left here
 NOTE case_left.part: the picture of this body may be wrong or coarse
 NOTE case_left.part: the step leaves a sealed cavity
-NOTE case_left.part: these notes begin at line 117
+NOTE case_left.part: these notes begin at line 79
 NOTE case_right.part: the round's shape may be wrong here
 NOTE case_right.part: the round may not be built the way that was meant
 NOTE case_right.part: this edge lies slightly off its faces or corners
 NOTE case_right.part: the round or bevel runs on past the end of its edge
+NOTE case_right.part: the round runs into another face
 NOTE case_right.part: a very thin wall or gap is left here
 NOTE case_right.part: the round or bevel ends at a step, and the edge beyond the step stays sharp; if that leaves a lip in a groove, cut the groove afterwards
 NOTE case_right.part: the round cuts through the far edge of a face
@@ -49,19 +50,19 @@ NOTE case_right.part: the step leaves a sealed cavity
 NOTE case_right.part: these notes begin at line 79
 NOTE crank.part: separate solids have become one
 NOTE cam_chain.part: separate solids have become one
+NOTE head.part: the round may run on further than was meant
 NOTE head.part: the round's shape may be wrong here
 NOTE head.part: the round may not be built the way that was meant
 NOTE head.part: a thin gap or wall was closed here
+NOTE head.part: a very thin wall or gap is left here
+NOTE head.part: the round or bevel runs on past the end of its edge
 NOTE head.part: a corner of the round or bevel has two lawful shapes; one was taken
 NOTE head.part: faces that nearly touch were made to touch
 NOTE head.part: the round rests on the far edge of a face
-NOTE head.part: a very thin wall or gap is left here
-NOTE head.part: the round or bevel runs on past the end of its edge
-NOTE head.part: the round or bevel uses up a whole face
 NOTE head.part: the round runs into another face
 NOTE head.part: a hair-thin gap or wall is left here
 NOTE head.part: separate solids have become one
-NOTE head.part: these notes begin at line 83
+NOTE head.part: these notes begin at line 82
 NOTE camshaft.part: a very thin wall or gap is left here
 NOTE throttle_body.part: separate solids have become one
 NOTE mainshaft.part: separate solids have become one
@@ -79,9 +80,9 @@ NOTE main_gear_2.part: line 9: A gear of under 17 teeth needs undercut roots, wh
 NOTE output_sprocket.part: line 10: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
 NOTE starter_idler_a.part: line 10: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
 NOTE starter.part: line 17: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
-557 bodies, 40.483 kg
-"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1636893 mm3, 4.387 kg
-"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1679426 mm3, 4.501 kg
+557 bodies, 40.063 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1641065 mm3, 4.398 kg
+"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1684808 mm3, 4.515 kg
 "case_screw_1": about x -18.4..72.6, y -113.97..-102, z 14.01..25.99 mm, 3010 mm3, 23.6 g
 "case_screw_2": about x -15..72, y -91.22..-76.75, z -19.24..-4.76 mm, 3883 mm3, 30.5 g
 "case_screw_3": about x -15..72, y -73.22..-58.75, z -47.24..-32.76 mm, 3883 mm3, 30.5 g
@@ -141,7 +142,8 @@ NOTE starter.part: line 17: A gear of under 17 teeth needs undercut roots, which
 "crank_train.rear_rod_shell": about x 1.7..18.7, y -19..18.99, z 5.75..43.74 mm, 2877 mm3, 22.7 g
 "crank_train.rear_bolt_a": about x 4.21..16.2, y 6.68..34.53, z -7.61..27.97 mm, 2135 mm3, 16.8 g
 All 557 are in bodies.txt
-No overlaps were found in a quick look at the meshes.
+Whether anything overlaps is UNKNOWN.
+The look for overlaps ran out of time, so some pairs weren't tried.
 Tab try_it.tab
 With "revs = 30000 deg/s (5,000 rpm)"
 Tab build_it.tab
@@ -181,15 +183,16 @@ Its shopping list already has these parts of the model:
   It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
   It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 7970 to 8220.
   It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
-NOTE 171 more lines of detail are in /root/.cache/claude-cad/builds-facts-25372.txt
+NOTE 171 more lines of detail are in /root/.cache/claude-cad/builds-facts-820.txt
 WARNING Still open, as earlier runs said: whether parts collide as joints move; whether parts collide between the positions that --move tries; whether the parts can go in; whether changed tests still fit the design; what cutters can reach; what friction costs the drive
 NOTE ["breather_separator.part","cooler_guard.part","cooler_shield.part"] Whether it's safe to bend depends on its temper, so add `modulus` and `yield` beside its density.
 NOTE ["try_it.tab"] The main result is only illustrated, so a bad design would look as good. If a formula could estimate it, use one. Otherwise tell the person.
+WARNING UNKNOWN whether parts overlap, since time ran out.
 WARNING ["try_it.tab"] UNKNOWN whether its scenes still work, since this run doesn't play them. If you changed the tab, or a part in a way that could affect them, run --try PICTURE.png --tab NAME once you're done.
 WARNING This design has files in an older format, which still work. Before you edit it, download all its text files and run --migrate. If you've already edited it, do that now and check your lines, since it rewrites those too.
 WARNING Units aren't checked in partdown 2. Before you edit a part or assembly, run --migrate without --tab or --test, unless that already left them in partdown 2.
 WARNING This design is on an older kernel, here and on their page. Leave it there, unless you need something that fails on it. Then run --upgrade.
-WARNING The build's own warnings are near the start (21 in all).
+WARNING The build's own warnings are near the start (20 in all).
 WARNING ["try_it.tab","build_it.tab"] It's in an older format, which still works, so you needn't mention it. But formulas that you write there aren't converted or checked. If you edit it or already have, or change the unit of a value that it reads, run --migrate --tab NAME, unless that has said that it stays older. Otherwise leave it.
 WARNING ["try_it.tab"] Its figures follow only what their formulas name. Editing anything else can leave its figures wrong.
 WARNING ["try_it.tab"] If the person asked for a redesign (a different object, mechanism or construction) and you haven't saved its model yet, add "outdated": true to the tab, unless it's closed, and save them first.

@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sizes import SIZE  # noqa: E402
 
 THICK = SIZE["gasket"]
-SLOTS = ([(0, 0), (70, -36), (70, -3)], [(0, 0), (70, 3), (70, 42)])       # each cut from the ring from 44.5 to 48 mm radius
+SLOTS = ([(0, 0), (70, -30), (70, -2)], [(0, 0), (70, 2), (70, 45)])       # each cut from the ring from 44.5 to 48 mm radius. wall_film.npz was made
+# with the slots of version 1798156838-e9d7, 1% larger in all and up to 3 mm nearer the inlet side
 VENTS, VENT_RADIUS, VENT_AT = ((-15, 1), (-15, -1), (-66, -1)), 1.5, 46.25  # degrees from the -x side, and which side
 
 if __name__ == "__main__":
