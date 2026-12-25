@@ -731,7 +731,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves. The selector shaft leaves the case where the original's does, within the 5 mm to which its place was scaled.
 
-**Not settled.** At 47.5 N m in second gear the left ball bearing of the input shaft carries 5.2 kN against a static rating of 4.75 kN (calculated, `gear_loads.txt`). The first drafts' order put 6.4 kN on it in first gear. The original has a bearing of the same size there and second gear at the same end (documented), so it should see a similar load. A roller bearing there could not take the clutch release's push. The strength of the case halves was worked out with first gear at the other end and has to be checked again.
+**Not settled.** At 47.5 N m in second gear the left ball bearing of the input shaft carries 5.2 kN against a static rating of 4.75 kN (calculated, `gear_loads.txt`). The first drafts' order put 6.4 kN on it in first gear. The original has a bearing of the same size there and second gear at the same end (documented), so it should see a similar load. A roller bearing there could not take the clutch release's push. Issue #294 asks for a larger ball bearing. The strength of the case halves was worked out with first gear at the other end and has to be checked again.
 
 The places of the drum and of the fork shafts were scaled from photographs to about 5 mm and then moved by up to 5 mm to fit. An original gear set and selector have to be measured before the case is made.
 
