@@ -7,7 +7,10 @@ part "Ball bearing" {
   param bore: length = 25 in 8..40 "Bore"
   param outer: length = 52 in 12..80 "Outside diameter"
   param width: length = 15 in 4..20 "Width"
+  param corner: length = 0.3 in 0.1..1.5 "Corner of the outer ring"
   sketch plan on xy { ring = circle(d: outer) - circle(d: bore + 0.02) }
   bearing = extrude(plan, width, both: true)
+  // why: the seat in the case has a corner radius of 0.8 mm, which this corner is meant to clear
+  outer_corners = chamfer(edges(near: [outer / 2, 0, width / 2]) + edges(near: [outer / 2, 0, -width / 2]), corner)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

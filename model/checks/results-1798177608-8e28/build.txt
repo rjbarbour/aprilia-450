@@ -1,0 +1,13 @@
+Build of model version 1798177608-8e28 (model/README.md).
+586 bodies, 40.363 kg. No overlaps at the drawn pose, in the quick look at the meshes. No problem in the build steps.
+The bodies whose mass differs from version 1798175547-90c2, in grams:
+
+case_right: 4613 (was 4531)
+gearbox.selector_plate: 80.3 (was 86.2)
+gearbox.main_bearing_left: 163.5 (was 164.6)
+gearbox.main_bearing_right: 189.7 (was 191)
+gearbox.out_bearing_right: 163.5 (was 164.6)
+gearbox.drum_bearing_left: 31.8 (was 31.9)
+timing.lay_bearing_left: 9 (was 9.1)
+timing.lay_bearing_right: 43.9 (was 44)
+covers.release_bush: 3.1 (was 3.2)
