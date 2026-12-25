@@ -4,11 +4,11 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version SELSAVE. 557 bodies, **40.06 kg as drawn**, against 32.4 kg claimed for the original.
+Model version SELSAVE. 557 bodies, **40.08 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.93 | 22% | case right 4.51, case left 4.40, case dowel 16 0.00 |
+| Cases | 8.94 | 22% | case right 4.53, case left 4.40, case dowel 16 0.00 |
 | Clutch and gearbox | 7.45 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
 | Rear cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
@@ -92,7 +92,7 @@ Basis of each saving, by its number:
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
 | Today | 41.0 |
-| After step 1 | 40.5 (40.5 to 40.7) |
+| After step 1 | 40.6 (40.6 to 40.7) |
 | After steps 1 and 2 | 39.8 (39.8 to 40.1) |
 | After step 1, with half as much crank inertia again | 41.6 (41.4 to 42.0) |
 

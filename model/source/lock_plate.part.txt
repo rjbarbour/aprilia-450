@@ -8,15 +8,17 @@ part "Selector lock plate" {
   // why: keeps the pawl carrier in the ratchet. In the original the edge of its window also lifts the pawl that is not wanted; that edge is not worked out here
   let drum_y = 136
   let drum_z = -39
+  let front_fork_y = 110
+  let front_fork_z = -24
   sketch plan on yz(-60.5) {
-    outline = circle(r: 17.5, center: [drum_y, drum_z]) + circle(r: 6.3, center: [110, -24]) + circle(r: 6, center: [112.5, -57]) + polygon([[111.5, -30], [113.5, -18.8], [141, -22.2], [143, -55], [114, -62.8], [110, -52], [112.5, -41]])
+    outline = circle(r: 17.5, center: [drum_y, drum_z]) + circle(r: 6.3, center: [front_fork_y, front_fork_z]) + circle(r: 6, center: [112.5, -57]) + polygon([[111.5, -30], [113.5, -18.8], [141, -22.2], [143, -55], [114, -62.8], [110, -52], [112.5, -41]])
     window = circle(r: 7.5, center: [drum_y, drum_z]) + slot(from: [drum_y + 10.4 * cos(155 deg), drum_z + 10.4 * sin(155 deg)], to: [drum_y + 10.4 * cos(185.9 deg), drum_z + 10.4 * sin(185.9 deg)], width: 6.8) + slot(from: [drum_y + 10.4 * cos(216.8 deg), drum_z + 10.4 * sin(216.8 deg)], to: [drum_y + 10.4 * cos(185.9 deg), drum_z + 10.4 * sin(185.9 deg)], width: 6.8) + circle(r: 3.4, center: [drum_y + 10.4 * cos(125.9 deg), drum_z + 10.4 * sin(125.9 deg)]) + slot(from: [drum_y + 10.4 * cos(125.9 deg), drum_z + 10.4 * sin(125.9 deg)], to: [drum_y + 10.4 * cos(155 deg), drum_z + 10.4 * sin(155 deg)], width: 6.8) + slot(from: [drum_y + 10.4 * cos(245.9 deg), drum_z + 10.4 * sin(245.9 deg)], to: [drum_y + 10.4 * cos(216.8 deg), drum_z + 10.4 * sin(216.8 deg)], width: 6.8)
     plate = outline - window
   }
   plate_body = extrude(plan, 1.5, down: true)
   frame screw_face = place(origin: [-62, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  screw_holes = hole(screw_face, at: [[110, -24], [112.5, -57]], d: 6.4)
-  frame screw_a = place(origin: [-62, 110, -24], z: [-1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(screw_face, at: [[front_fork_y, front_fork_z], [112.5, -57]], d: 6.4)
+  frame screw_a = place(origin: [-62, front_fork_y, front_fork_z], z: [-1, 0, 0], x: [0, 1, 0])
   frame screw_b = place(origin: [-62, 112.5, -57], z: [-1, 0, 0], x: [0, 1, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

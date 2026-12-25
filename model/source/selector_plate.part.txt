@@ -7,6 +7,10 @@ part "Selector plate" {
   // rough: drawn to fit; its strength and the fits are not worked out
   let drum_y = 136
   let drum_z = -39
+  let front_fork_y = 110
+  let front_fork_z = -24
+  let rear_fork_y = 161
+  let rear_fork_z = -18.3
   let main_y = 96.45
   let main_z = 14.24
   let out_y = 150.2
@@ -14,19 +18,19 @@ part "Selector plate" {
   let lever_y = 170.8
   let lever_z = -49.5
   sketch plan on yz(-42.3) {
-    ends = circle(r: 25.2, center: [drum_y, drum_z]) + circle(r: 9.2, center: [110, -24]) + circle(r: 7.6, center: [112.5, -57]) + circle(r: 7.2, center: [134, -8]) + circle(r: 7.4, center: [172, -8]) + circle(r: 6.4, center: [124, -70]) + circle(r: 6.2, center: [145.5, -69]) + circle(r: 8.4, center: [lever_y, lever_z]) + circle(r: 9, center: [161, -18.3])
+    ends = circle(r: 25.2, center: [drum_y, drum_z]) + circle(r: 9.2, center: [front_fork_y, front_fork_z]) + circle(r: 7.6, center: [112.5, -57]) + circle(r: 7.2, center: [134, -8]) + circle(r: 7.4, center: [172, -8]) + circle(r: 6.4, center: [124, -70]) + circle(r: 6.2, center: [145.5, -69]) + circle(r: 8.4, center: [lever_y, lever_z]) + circle(r: 9, center: [rear_fork_y, rear_fork_z])
     webs = polygon([[105.5, -31], [109, -15], [134, -1], [172, -1], [179, -9], [172, -28], [177, -45], [168, -57.4], [150, -57.6], [150.5, -66], [145.5, -70], [135, -68.5], [124, -71], [118.5, -66], [112, -64.4], [106, -61], [113.5, -43]])
     body = offset(offset(ends + webs, 1), -1) - circle(r: 32, center: [main_y, main_z]) - circle(r: 30, center: [out_y, out_z])
   }
   plate_body = extrude(plan, 10, down: true)
   sketch bearing_boss_plan on yz(-40.5) { boss = circle(r: 23, center: [drum_y, drum_z]) }
   bearing_boss = extrude(bearing_boss_plan, 5, down: true)
-  sketch front_seat_plan on yz(-28.5) { boss = circle(r: 9, center: [110, -24]) - circle(r: 32, center: [main_y, main_z]) }
+  sketch front_seat_plan on yz(-28.5) { boss = circle(r: 9, center: [front_fork_y, front_fork_z]) - circle(r: 32, center: [main_y, main_z]) }
   front_seat = extrude(front_seat_plan, 15, down: true)
-  sketch rear_seat_plan on yz(-38.5) { boss = circle(r: 8.5, center: [161, -18.3]) }
+  sketch rear_seat_plan on yz(-38.5) { boss = circle(r: 8.5, center: [rear_fork_y, rear_fork_z]) }
   rear_seat = extrude(rear_seat_plan, 5, down: true)
   // posts for the lock plate, on the clutch side
-  sketch post_plan on yz(-52) { posts = circle(r: 6.3, center: [110, -24]) + circle(r: 6, center: [112.5, -57]) }
+  sketch post_plan on yz(-52) { posts = circle(r: 6.3, center: [front_fork_y, front_fork_z]) + circle(r: 6, center: [112.5, -57]) }
   posts = extrude(post_plan, 8.5, down: true)
   // a step round the index lever's pivot leaves room for its spring, with a post for the lever to turn on
   sketch step_plan on yz(-46.3) { step = circle(r: 10.5, center: [lever_y, lever_z]) + slot(from: [172.03, -48.64], to: [166.87, -41.27], width: 14) }
@@ -35,15 +39,15 @@ part "Selector plate" {
   lever_post = extrude(lever_post_plan, 10.5, down: true)
   bearing_bore = cut(along: [[-42.8, drum_y, drum_z], [-53, drum_y, drum_z]], d: 42)
   bearing_shoulder = cut(along: [[-40, drum_y, drum_z], [-43, drum_y, drum_z]], d: 35)
-  front_bore = cut(along: [[-28, 110, -24], [-36.4, 110, -24]], d: 12)
-  rear_bore = cut(along: [[-38, 161, -18.3], [-46.6, 161, -18.3]], d: 12)
+  front_bore = cut(along: [[-28, front_fork_y, front_fork_z], [-36.4, front_fork_y, front_fork_z]], d: 12)
+  rear_bore = cut(along: [[-38, rear_fork_y, rear_fork_z], [-46.6, rear_fork_y, rear_fork_z]], d: 12)
   frame seat = place(origin: [-52.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame inner_face = place(origin: [-42.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   case_screw_holes = hole(inner_face, at: [[134, -8], [172, -8], [124, -70], [145.5, -69]], d: 6.6)
   sketch dowel_plan on yz(-48.1) { d = circle(d: 8, center: [172, -8]) + circle(d: 8, center: [124, -70]) }
   dowel_holes = cut(dowel_plan, depth: 4.9)
   frame post_face = place(origin: [-60.5, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
-  lock_taps = hole(post_face, at: [[110, 24], [112.5, 57]], thread: "M6", depth: 12, thread_depth: 11)
+  lock_taps = hole(post_face, at: [[front_fork_y, -front_fork_z], [112.5, 57]], thread: "M6", depth: 12, thread_depth: 11)
   frame lever_face = place(origin: [-55.5, lever_y, lever_z], z: [-1, 0, 0], x: [0, 1, 0])
   lever_tap = hole(lever_face, at: [0, 0], thread: "M6", depth: 14)
   // a screw's head holds the outer ring of the drum's bearing
