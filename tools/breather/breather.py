@@ -159,7 +159,7 @@ def main():
     L += [f"The strip was tested in dry air at room temperature, and here it works in oil mist at about {I['temperature']:g} °C. The limit for the landing speed is the one that A. Futakawa and K. Namura recommend for the suction valve they tested in 1982 ([Impact Fatigue Behaviour of Flapper Valve Steel](https://core.ac.uk/download/4956087.pdf)). Their valve was of plain carbon steel, struck a stop in air, and its thickness could not be read. For 7C27Mo2 strip, mainly 0.305 mm thick, a paper of 2008 gives an impact strength of 6.6 to 7.4 m/s ([Persson, Mueller and Chai](https://core.ac.uk/download/4957638.pdf)). {stop_note}The first petal drawn, 0.3 mm thick with a flat stop 5 mm away, had a first natural frequency of {leaf(0.3)['f'][0]:.0f} Hz. It needed {1e-6 / leaf(0.3)['tip_per_pa']:.0f} kPa for each millimetre of lift, and its stress at that stop would have been about {round(old_free, -2):,.0f} MPa.", "",
           f"**Other choices, at {top:,} rpm**", ""]
     half = I["plate_count"] * area(I["plate_hole"]) / 2
-    others = [("As drawn", {}), ("Petal 0.10 mm", {"thick": 0.10}), ("Petal 0.15 mm", {"thick": 0.15}), ("Petal 0.20 mm", {"thick": 0.20}),
+    others = [("As drawn", {}), ("Petal 0.10 mm", {"thick": 0.10}), ("Petal 0.18 mm", {"thick": 0.18}), ("Petal 0.20 mm", {"thick": 0.20}),
               ("Petal 0.30 mm", {"thick": 0.30}), ("Stop at 1.5 mm", {"stop": 1.5}), ("No drain hole beside the valve", {"drain": 0.0}),
               ("Half of the separator's holes blocked", {"holes": half})]
     rows = []

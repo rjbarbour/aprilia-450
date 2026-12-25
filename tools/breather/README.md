@@ -28,11 +28,13 @@ The first takes about 15 seconds and the second about 80 (both measured). `breat
 
 1. The crank chamber's volume follows both pistons. Blow-by flows in, the scavenge pump draws gas and oil out, and the valve lets gas out through its passage.
 2. The scavenge pump sends its gas to the oil tank. The tank's vent hose brings it back to the first room, ahead of the separator.
-3. The first room leads through the separator's holes to the second room, and through a vent to the clutch chest. The second room leads to the air box, and through a vent to the alternator chest.
-4. The petal's mass, stiffness and pressure area come from the bending shape that the gas gives it. It loses most of its speed when it lands.
+3. The passage and the petal both hold the flow back, one after the other, and the gas in the passage has mass.
+4. The first room leads through the separator's holes to the second room, and through a vent to the clutch chest. The second room leads to the air box, and through a vent to the alternator chest.
+5. The petal's mass, stiffness and pressure area come from the bending shape that the gas gives it. It loses most of its speed when it lands.
 
 ## What it leaves out
 
+- The gas that the petal itself pushes aside as it moves.
 - The oil in the gas, the oil film that holds a petal to its seat, and heat passed to the walls.
 - The pressure waves in the hoses, and the pressure in the air box and the tank, which are taken as the outside pressure.
 - The oil surface's movement while riding. The tilts are steady.
