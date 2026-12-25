@@ -10,8 +10,7 @@
       ["Selector forks, shafts and detent, less the drum's surplus: it is drawn solid", -250, -100, 100],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
-      ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165],
-      ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
+      ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165]
     ]},
     "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"},
     "weighed": {"value": 33.0, "unit": "kg", "status": "recalled on a forum: an SXV 550 engine and transmission 'with a small amount of fluid', weighed by a Formula SAE team (cal_len1, 4 March 2013, https://www.fsae.com/forums/archive/index.php/t-4994.html). The parts fitted and the scale are not given"},
