@@ -32,6 +32,20 @@ class Gas(unittest.TestCase):
         self.assertAlmostEqual(gas.nozzle(1e5, 9e4, 1e-4, 300.0), -gas.nozzle(9e4, 1e5, 1e-4, 300.0))
         self.assertAlmostEqual(gas.nozzle(1e5, 5e4, 1e-4, 300.0), 0.6847 * 1e5 * 1e-4 / math.sqrt(gas.R_AIR * 300), delta=3e-6)
 
+    def test_passage_flow_settles_and_restrains_the_valve(self):
+        """Started from rest, the flow settles where the push equals the loss, and a narrower passage raises the chamber's pressure."""
+        flow = 0.0
+        for _ in range(2000):
+            flow = gas.through(5000.0, flow, 1 / (2 * 0.97 * 2e-5 ** 2), 1000 / 1e-6)
+        self.assertAlmostEqual(flow / (2e-5 * math.sqrt(2 * 0.97 * 5000)), 1, delta=0.01)
+        wide = breather.OIL["vent_d"]
+        usual = breather.case(5000, 38.0)["mean"]
+        try:
+            breather.OIL["vent_d"] = 4
+            self.assertGreater(breather.case(5000, 38.0)["mean"], usual + 0.03)
+        finally:
+            breather.OIL["vent_d"] = wide
+
     def test_volume_changes_at_its_own_rate(self):
         size = (0.001, 0.076, 0.0495, 0.104, 2.4, 1.1)
         for angle in np.linspace(0, 6, 7):

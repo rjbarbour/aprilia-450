@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Oil that lies in the side chests and in the hollow between the cylinders, where it cannot run to a drain (issue #260).
 
+Stops with a fault if one of these spaces is open to the crank chamber or to the gearbox.
+
 Fills the whole engine into a grid of 1 mm cells, then finds, for each cell of a chest, the lowest level that oil there must rise to
 before it runs away to the drain. Cells below that level hold oil. Passages under about 3 mm wide are closed on such a grid, so the
 amounts are on the high side near narrow gaps. The surface tension and the oil that clings to walls are left out.
@@ -30,6 +32,7 @@ SHAPE = (330, 480, 430)
 FIXED = ("case_left", "case_right", "case_screw", "cooling.", "covers.", "lube.", "crank_train.main_shell")
 FIXED_WORDS = (".barrel", ".head", ".cover", ".gasket", "seal", "starting.starter", "starting.stator")
 TILTS = {"upright": (0, 0), "nose up 20": (20, 0), "nose down 20": (-20, 0), "leant left 15": (0, -15), "leant right 15": (0, 15)}
+APART = {"crank chamber": (0, -10, -70), "gearbox": (0, 150, -15)}        # a point in each space that must not be open to a chest or a breather room
 LEAST = 0.5         # cm3; smaller pools are only added to the total
 
 
@@ -149,6 +152,9 @@ def space(grid, seed, keep):
     edge = np.argwhere(room)
     if (edge.min(0) == 0).any() or (edge.max(0) == np.array(SHAPE) - 1).any():
         raise SystemExit(f"the space round {seed} reaches the edge of the grid, so part of it would be left out: widen the grid")
+    for name, point in APART.items():
+        if room[cell(point)]:
+            raise SystemExit(f"FAULT: the space round {seed} is open to the {name}")
     return room
 
 
@@ -185,6 +191,9 @@ def main():
             file = pathlib.Path(folder) / "all.json"
             paths.cad(paths.PROJECT, "--built", file)
             grid = engine(file)
+    for name, point in APART.items():
+        if grid[cell(point)]:
+            raise SystemExit(f"{point}, the point that stands for the {name}, is in metal: choose another")
     x = (LOW[0] + np.arange(SHAPE[0]))[:, None, None]
     y, z, across = OIL["chest_vent"]
     row, column = LOW[1] + np.arange(SHAPE[1]), LOW[2] + np.arange(SHAPE[2])

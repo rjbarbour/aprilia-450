@@ -193,7 +193,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Rubber mount, oil cooler | 4 | Rubber mount 15 x 12, M6 stud both ends | Natural rubber and steel | bought | Off the shelf |  | The hardness of the rubber is not chosen |
 | Flange nut M6, oil cooler | 8 | Flange nut M6, self-locking | Steel | bought | Off the shelf |  |  |
 | Screw M6, oil cooler bracket | 4 | Flange screw M6 x 14, class 8.8, with thread-locker | Steel | bought | Off the shelf |  |  |
-| Crankcase breather reed valve | 1 | Reed valve, one petal, 12 mm port, on a 2 mm plate; petal of 0.178 mm 7C27Mo2 valve strip | Aluminium | machine | Custom |  | Made to the drawing. The petal is 0.178 mm compressor valve strip, 7C27Mo2 (Alleima), and is calculated in tools/breather/. No maker chosen, and no ready-made valve of this size was found |
+| Crankcase breather reed valve | 1 | Reed valve, one petal, 12 mm port, on a 2 mm plate; petal of 0.15 mm 7C27Mo2 valve strip | Aluminium | machine | Custom |  | Made to the drawing. The petal is 0.15 mm compressor valve strip, 7C27Mo2 (Alleima), and is calculated in tools/breather/. No maker chosen, and no ready-made valve of this size was found |
 | Breather separator plate | 1 | Separator plate, 1 mm 1.4301 sheet, with a target strip welded behind its holes | Stainless steel | laser then bend then weld | Custom |  | Laser cut and welded from 1 mm stainless sheet |
 | Breather separator seal | 1 | Seal, FKM 75 Shore A, 1.5 mm sheet, bonded to the separator plate | FKM rubber | waterjet | Custom |  | Cut from 1.5 mm FKM sheet and bonded to the plate |
 | Screw M4 x 8, breather valve and separator | 4 | Low head screw M4 x 8, with thread-locker | Steel | bought | Off the shelf |  |  |

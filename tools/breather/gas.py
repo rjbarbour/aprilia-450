@@ -46,6 +46,14 @@ def nozzle(p0, p1, area, temperature):
 
 
 @nb.njit(cache=True)
+def through(push, before, loss, inertia):
+    """Flow after one step in a pipe whose gas has mass: inertia (flow - before) = push - loss flow |flow|."""
+    drive = push + inertia * before
+    size = 2 * abs(drive) / (inertia + math.sqrt(inertia * inertia + 4 * loss * abs(drive)))
+    return math.copysign(size, drive)
+
+
+@nb.njit(cache=True)
 def run(omega, turns, steps, geo, gas, port, petal, link, blow, draw, keep):
     """Returns rows of angle, pressures, petal lift and flows for the last `keep` turns, the averages over them, and the petal's
     fastest landing on its seat, its fastest arrival at the stop and its highest lift.
@@ -91,18 +99,18 @@ def run(omega, turns, steps, geo, gas, port, petal, link, blow, draw, keep):
         # the petal's opening: the gap round its rim, and never more than the port
         gap = port[4] * max(lift, 0.0) * port[5]
         opening = port[1] * gap / math.sqrt(1 + (gap / port[0]) ** 2)
-        # passage in series with the petal: the column of gas in the passage has mass
+        # the passage in series with the petal: both lose pressure, and the column of gas in the passage has mass. The step is implicit,
+        # because the petal's loss changes very fast while the gap is small. mouth is the pressure under the petal
         rho = p / RT
         if opening > 1e-9:
-            loss = flow_pass * abs(flow_pass) / (2 * rho * opening * opening)
-            flow_pass += dt * ((p - p1) - loss) / inert_p
-            most = nozzle(p, p1, opening, T) if p > p1 else nozzle(p1, p, opening, T)
-            if flow_pass > 1.2 * most:
-                flow_pass = 1.2 * most
-            if flow_pass < -1.2 * most:
-                flow_pass = -1.2 * most
+            both = 1 / math.sqrt(1 / opening ** 2 + 1 / port[3] ** 2)
+            flow_pass = through(p - p1, flow_pass, 1 / (2 * rho * both * both), inert_p / dt)
+            most = 1.2 * abs(nozzle(p, p1, both, T))
+            flow_pass = min(max(flow_pass, -most), most)
+            mouth = p1 + flow_pass * abs(flow_pass) / (2 * rho * opening * opening)
         else:
             flow_pass = 0.0
+            mouth = p
         bleed = nozzle(p1, p, port[6], T)
         plate = nozzle(p1, p2, link[0], T)
         left = nozzle(p2, p3, link[4], T)
@@ -119,7 +127,7 @@ def run(omega, turns, steps, geo, gas, port, petal, link, blow, draw, keep):
         m[4] += dt * (right - out4)
         # petal: the pressure across it acts on the port while it is shut, and falls as it opens and the drop moves to the passage's mouth
         share = 1 / (1 + (gap / port[0]) ** 2)
-        force = (p - p1) * petal[2] * share - petal[1] * lift - c * speed
+        force = (mouth - p1) * petal[2] * share - petal[1] * lift - c * speed
         if lift > petal[3]:
             force -= petal[5] * (lift - petal[3])
         speed += dt * force / petal[0]
