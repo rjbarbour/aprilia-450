@@ -624,3 +624,24 @@ Drafting choices made by Claude, not by the owner, for issues #76 and #73. They 
 - **Valve-to-piston clearance.** At least 1.5 mm at each inlet valve and 2.0 mm at each exhaust valve, cold and along the stem. A piston that leaves less than 1.3 or 1.8 mm is refused (chosen from two camshaft makers' figures). The [method](valve-clearance-method.md) subtracts the measured lift from the measured free travel. The custom engine keeps its own targets of 2.0 and 2.5 mm. Reversal: a figure from Aprilia or the piston maker, or an original engine that leaves less with no sign of contact.
 
 No mount, output shaft or port face moves.
+
+## D-57 Spark plug heat range, and a plug cap inside its tube, for the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #285. It completes the spark plug of D-46. Nothing has been built or tested. The search, with its sources, is on [issue #285](https://github.com/rjbarbour/aprilia-450/issues/285).
+
+- **Heat range.** The plug stays the NGK MAR8B-JDS, heat range 8. NGK lists the same number for every RXV and SXV 450 (documented). The custom engine has the same bore and should make less power, 47 hp against 53 (calculated), so its plug should run no hotter than the original's. The MAR9B-JDS is the colder plug to try if the first plugs show overheating. This compares engines and does not calculate the plug's temperature.
+- **Cap.** A cap with a 5 kΩ resistor sits wholly inside the tube, 0.7 mm clear of it all round, with a rubber lip that seals in the bore. No published cap was found with a size that is shown to fit the 20 mm tube, so it is drawn to be made.
+- **Lead and coils.** A 7 mm lead turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
+- **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there is good to about 1.5 mm, and the shock's shape is a guess.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A coil that stands on the plug | The oil tank passes about 10 mm above the front cylinder's cover. The Bosch Motorsport S19 coil enters the tube but stands 33 mm above the cover (documented size) |
+| A stick coil on the rear cylinder only | The two cylinders would need different ignition parts |
+| A colder plug from the start | It would foul more easily at the low loads of lane riding (recalled) |
+
+**Not settled.** The inside of the cap, the clip on the plug's terminal, and the lead's least bend radius. The height of this plug's terminal was not found, so the older CR8EB's is drawn. Water can stand in the mouth of the front tube above the lip. The front plug still has to be reached with the oil tank off.
+
+**Interface.** No frame mount, output shaft or port face moves. The two coils need a place on the frame.
+
+Reversal: a published cap that fits the tube; a lead that cannot take the bend; or plugs that show the wrong heat range.

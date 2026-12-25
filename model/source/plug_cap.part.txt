@@ -1,0 +1,16 @@
+partdown 2
+part "Spark plug cap" {
+  material "Glass-filled polyester, silicone rubber ends" (density: 0.0016 g/mm3)
+  color "#2b2d31"
+  made by mold
+  // why: the whole cap stays inside the plug's tube, because the oil tank passes about 10 mm above the front cylinder's cover. No coil that stands on the plug fits there, and no maker's published cap size was found for a 20 mm tube, so this one is drawn to be made (#285, D-57)
+  // why: it holds a 5 kOhm resistor, as the original's cap does (documented, Aprilia's technical course, page 63)
+  // why: a rubber lip touches the tube all round, to keep water off the plug. Water can still stand in the tube's mouth above the lip
+  // rough: the squeeze of the lip, the walls inside, the resistor and the spring clip on the plug's terminal are not drawn
+  param outer: length = 18.6 in 16..19 "Outside diameter, inside the 20 mm tube"
+  sketch half on xz { profile = polygon([[5, 15], [outer / 2, 15], [outer / 2, 76], [10, 77], [10, 79], [outer / 2, 80], [outer / 2, 85], [outer / 2 - 1, 86], [0, 86], [0, 44], [3, 44], [5, 40]]) }
+  body = revolve(half, axis: y)
+  // why: the lead's hole is 3 mm off the centre line, away from the exhaust side, so that the lead has more room to bend before it crosses the tube's mouth
+  lead_hole = cut(along: [[0, -3, 70], [0, -3, 87]], d: 7)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

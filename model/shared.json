@@ -167,6 +167,9 @@
     "sensor_d": {"value": 10, "status": "documented", "about": "Bosch data sheet for the IS-C sensor: thread of the crank position sensor, M size at 1 mm pitch, in the sensor, its nut, its washer and the alternator cover"},
     "grommet_d": {"value": 13, "status": "assumed", "about": "Grommet for the stator's wires, and its hole in the alternator cover"},
     "stator_wire_d": {"value": 3, "status": "assumed", "about": "Stator's wires, and their holes in the grommet"},
+    "plug_tube_bore": {"value": 20, "status": "assumed", "about": "Spark plug tube, bore, and the plug cap's rubber lip that seals in it"},
+    "lead_d": {"value": 7, "status": "assumed", "about": "Ignition lead, outside, and its hole in the plug cap"},
+    "lead_off": {"value": 3, "status": "assumed", "about": "Ignition lead in the plug cap, distance off the cap's centre line, away from the exhaust side"},
     "sensor_turn": {"value": 30, "status": "assumed", "about": "Crank position sensor, angle above the rearward axis, degrees"},
     "rotor_key_top": {"value": 12.3, "status": "assumed", "about": "Woodruff key at the alternator rotor, its top from the crank's centre line"},
     "lay_key_len": {"value": 8, "status": "assumed", "about": "Lay gear's key, length"},
@@ -693,6 +696,10 @@
     {"in": ["stator_lead.part.txt"], "text": "[-0.9, 1.56, 12]], d: {stator_wire_d}, bend"},
     {"in": ["stator_lead.part.txt"], "text": "[-0.9, -1.56, 12]], d: {stator_wire_d}, bend"},
     {"in": ["left_cover.part.txt"], "text": "sensor_tap = hole(sensor_face, at: [0, 0], thread: \"M{sensor_d}x1\", depth: 16)"},
-    {"in": ["left_cover.part.txt"], "text": "lead_mouth = cut(along: [[136, 66 * lead_c, 66 * lead_s], [136, 75 * lead_c, 75 * lead_s]], d: {grommet_d})"}
+    {"in": ["left_cover.part.txt"], "text": "lead_mouth = cut(along: [[136, 66 * lead_c, 66 * lead_s], [136, 75 * lead_c, 75 * lead_s]], d: {grommet_d})"},
+    {"in": ["plug_tube.part.txt"], "text": "param inner: length = {plug_tube_bore} in 19.5..24 \"Bore\""},
+    {"in": ["plug_cap.part.txt"], "text": "[{plug_tube_bore / 2}, 77], [{plug_tube_bore / 2}, 79]"},
+    {"in": ["plug_cap.part.txt"], "text": "lead_hole = cut(along: [[0, {-lead_off}, 70], [0, {-lead_off}, 87]], d: {lead_d})"},
+    {"in": ["plug_lead.part.txt"], "text": "lead = tube(along: [[0, {-lead_off}, 70], [0, {-lead_off}, 123.2], [0, 42.6, 94.3]], d: {lead_d}, bend: 20)"}
   ]
 }
