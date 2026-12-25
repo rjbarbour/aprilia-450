@@ -211,7 +211,7 @@
   "case_left | case_screw_9": 0.0,
   "case_left | double_pin": 0.2,
   "case_left | drum_bearing_left": 0.01,
-  "case_left | fork_shaft_a": 0.0,
+  "case_left | fork_shaft_a": 0.05,
   "case_left | fork_shaft_b": 0.0,
   "case_left | front_barrel": 0.0,
   "case_left | front_chain": 0.5,
@@ -239,9 +239,8 @@
   "case_left | rear_head_bolt_1": 0.04,
   "case_left | rear_head_bolt_2": 0.04,
   "case_left | rear_o_ring": 0.06,
-  "case_left | secondary_gear_2": 0.2,
   "case_left | selector_shaft": 0.05,
-  "case_left | shift_drum": 0.5,
+  "case_left | shift_drum": 0.31,
   "case_left | starter": 0.05,
   "case_left | starter_double": 0.1,
   "case_left | starter_idler": 0.2,
@@ -265,6 +264,7 @@
   "case_right | crank": 0.7,
   "case_right | drum_bearing_right": 0.01,
   "case_right | fork_shaft_a": 0.05,
+  "case_right | fork_shaft_b": 0.05,
   "case_right | front_barrel": 0.0,
   "case_right | front_gasket": 0.0,
   "case_right | front_head": 1.0,
@@ -291,6 +291,7 @@
   "case_right | rear_o_ring": 0.06,
   "case_right | secondary_gear_1": 0.7,
   "case_right | selector_shaft": 0.05,
+  "case_right | shift_drum": 0.31,
   "case_right | starter": 0.69,
   "clutch_basket | clutch_hub": 0.5,
   "clutch_basket | friction_plate_1": 0.49,
@@ -363,7 +364,7 @@
   "filter_cap | oil_filter": 0.09,
   "flywheel | one_way_clutch": 0.0,
   "flywheel | starter_ring": 1.0,
-  "fork_shaft_a | mainshaft": 0.85,
+  "fork_shaft_b | secondary_gear_1": 0.96,
   "friction_plate_1 | pressure_plate": 0.04,
   "friction_plate_1 | steel_plate_1": 0.02,
   "friction_plate_2 | steel_plate_1": 0.02,
@@ -570,10 +571,10 @@
  },
  "nearest": {},
  "sources": {
-  "dimensions.csv": "114bbc935492fe63",
+  "dimensions.csv": "5fc03caca7c10c11",
   "modified.csv": "ac2f9deadb9d532b",
   "geometry.py": "e078f6e860ea081d",
   "parts.py": "aded5666dc035594",
-  "generate.py": "cdb081eb1e400110"
+  "generate.py": "96a0fbc0baa48b29"
  }
 }

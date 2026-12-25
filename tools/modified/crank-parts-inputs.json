@@ -1,0 +1,38 @@
+{
+  "_note": "Inputs to crank_parts.py and crank_parts_fem.py (issue #178, items 1 and 2). Each entry carries its evidence status. Bore, stroke, rod length, pin, shell and screw sizes and the ring grooves come from model/original, and are not repeated here.",
+  "masses": {
+    "piston": {"value": {"unmodified": 155.6, "modified": 151.0}, "unit": "g", "status": "measured in model/original, whose piston shape is mostly assumed; the original's piston has not been weighed"},
+    "pin": {"value": 53.1, "unit": "g", "status": "measured in model/original"},
+    "rings": {"value": 15, "unit": "g", "status": "calculated: one ring 1 mm and one 2 mm high, 2.8 mm deep, as steel"},
+    "rod_parts": {"value": [["rod", 235.4, 42.46, 223.9], ["cap", 70.0, -13.59, 24.9], ["shell pair", 21.6, 0, 7.2], ["screw", 13.2, 0, 1.2, 24.8], ["screw", 13.2, 0, 1.2, 24.8]], "unit": "g, mm from the big end, kg mm2 about its own centre, mm to the side", "status": "measured in model/original, whose rod outline is assumed; inertias of the shell and the screws calculated"}
+  },
+  "piston": {
+    "zone_boss": {"value": 200, "unit": "C", "status": "assumed: temperature from the pin upwards to the top of its bore. No measured figure for this engine"},
+    "zone_crown": {"value": 280, "unit": "C", "status": "assumed: temperature of the crown's surface; the metal between is taken in proportion"},
+    "fatigue": {"value": [[20, 123], [150, 100], [200, 82], [260, 65], [315, 49]], "unit": "C, MPa at 100 million cycles, reversed", "status": "documented: forged 2618-T6, Giacopini, Sissa, Rosi and Fantoni, Proc. IMechE Part D 229(9), 2015, table 7, https://iris.unimo.it/retrieve/e31e1250-9de7-987f-e053-3705fe0a095a/Manuscript_Rev2.pdf"},
+    "yield_new": {"value": [[20, 321], [100, 311], [200, 306], [250, 237], [300, 147]], "unit": "C, MPa", "status": "documented: the same paper, table 6, as forged"},
+    "yield_aged": {"value": [[20, 321], [100, 311], [200, 228], [250, 111], [300, 54]], "unit": "C, MPa", "status": "documented: the same paper, table 6, after long heating"},
+    "groove_notch": {"value": 2.0, "unit": "ratio", "status": "assumed: stress at the root of the ring groove over the plain bending stress"},
+    "modulus": {"value": 68200, "unit": "MPa", "status": "documented: the same paper, table 6, at 200 C"}
+  },
+  "pin": {
+    "fatigue": {"value": 550, "unit": "MPa", "status": "recalled: case-hardened pin steel, as in model/checks/piston_stress.py"},
+    "tensile": {"value": 1400, "unit": "MPa", "status": "recalled, the same"}
+  },
+  "rod": {
+    "fatigue": {"value": 350, "unit": "MPa", "status": "assumed: reversed, forged steel with a machined or shot-peened surface; the original's steel is not known"},
+    "tensile": {"value": 900, "unit": "MPa", "status": "assumed, the same"}
+  },
+  "screw": {
+    "yield": {"value": 1100, "unit": "MPa", "status": "recalled: class 12.9; the original's class was not found"},
+    "swing": {"value": 50, "unit": "MPa", "status": "recalled: reversed stress that a rolled M8 thread takes, as in model/checks/rod_bolts.py"},
+    "torque": {"value": 15, "unit": "N m", "status": "documented: reference data section 4"},
+    "turn": {"value": [48, 50], "unit": "degrees", "status": "documented: reference data section 4"},
+    "friction": {"value": [0.12, 0.16], "unit": "torque over preload and diameter", "status": "assumed: greased with molybdenum disulphide paste"},
+    "tightened": {"value": 0.8, "unit": "share of yield left as pull once the screw yields while it is turned", "status": "recalled: the turning itself uses part of the strength"},
+    "crush": {"value": 5000, "unit": "N on each screw", "status": "assumed: presses the shells into their bore, as in model/checks/rod_bolts.py"},
+    "pry": {"value": 1.3, "unit": "ratio", "status": "assumed: the cap bends, as in model/checks/rod_bolts.py"},
+    "share": {"value": 0.2, "unit": "share of the working load that the screw feels", "status": "assumed: usual for a short screw in stiff steel ears"}
+  },
+  "target": {"value": 1.5, "unit": "fatigue factor", "status": "assumed: the design basis, section 3"}
+}
