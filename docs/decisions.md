@@ -850,8 +850,8 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Metal put back.** The calculation showed that some of the first pockets went too far:
   - The ring round the input shaft's bearing in the right half keeps its full thickness out to a radius of 31 mm. A pocket had cut its corner, and the factor in first gear was 0.96. It is now 3.5 on two mesh sizes.
   - Both halves keep the metal within 12 mm of the point y 198, z -50 mm, above the lower rear mounts. The pockets there had halved the landing force that these mounts carry.
-- **Strength.** In first and second gear at 47.5 N m the case has a factor of 2.3 or more, except in the left end wall of the gearbox. Firing gives 1.5 or more, on an earlier shape of the same pockets, and 1.65 or more beside every new pocket. The solve of the saved shape for firing and for a landing had not finished when this was written, and its results go on issue #14.
-- **Still below the target.** The left end wall of the gearbox is 5 mm thick between the output shaft's bearing and the front and top walls. The chain pulls that bearing to the rear and bends the wall, and its factor is 0.8 to 1.0. A pad that makes the wall 10 mm thick there, and weighs about 20 g, gives 1.75 or more when solved on elements of 0.6 mm. It goes into the next save of the case halves.
+- **Strength.** In first and second gear at 47.5 N m the case has a factor of 2.3 or more, except in the left end wall of the gearbox, described next. Firing gives 1.5 or more, on an earlier shape of the same pockets, and 1.65 or more beside every new pocket. The solve of the saved shape for firing and for a landing had not finished when this was written, and its results go on issue #14.
+- **Left end wall of the gearbox.** It is 5 mm thick between the output shaft's bearing and the front and top walls. The chain pulls that bearing to the rear and bends the wall, and without more metal its factor was 0.8 to 1.0. A pad of about 20 g makes the wall about 10 mm thick there. With the pad, and with the wider bearing seat of D-71, the lowest factor is 1.79 in first and second gear at 47.5 N m, on elements of 1.2 and 0.6 mm. The corner beside the sprocket guard's upper boss has a 1 mm radius and gives 1.96. The movements at the edges of these models come from a solve of the whole case without the oil jet drillings of D-72.
 
 | Alternative | Why it was not chosen |
 |---|---|
@@ -1035,7 +1035,7 @@ The left end of the gearbox input shaft now runs in a 6303 ball bearing, 17 x 47
 | Keep the 6203 | The margins in the table above |
 | A roller bearing of the 6203's size, NUP 203 ECP, 14.3 kN static (documented, [SKF](https://uk.rs-online.com/web/p/roller-bearings/2101448)) | Its ribs should not carry the release's push while no radial load is on the bearing (recalled), and no other bearing holds the shaft against that push |
 
-**Not settled.** The shoulder on the shaft that takes the push is drawn 20 mm across, which leaves a step of 1.5 mm round the 17 mm end. SKF asks for a wider shoulder for a 6303, about 22.6 mm (recalled). The original shaft has to be measured, and a hardened washer may be needed. The strength of the left case half was not solved again with the wider seat.
+**Not settled.** The shoulder on the shaft that takes the push is drawn 20 mm across, which leaves a step of 1.5 mm round the 17 mm end. SKF asks for a wider shoulder for a 6303, about 22.6 mm (recalled). The original shaft has to be measured, and a hardened washer may be needed. The strength of the left case half was solved with the wider seat for the gearbox's left end wall only (D-63).
 
 **Interface.** No frame mount, output shaft or port face moves.
 
