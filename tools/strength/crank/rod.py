@@ -1,32 +1,56 @@
 #!/usr/bin/env python3
 """Fatigue of the titanium connecting rod and its cap over the firing cycle.
 
-    python3 tools/strength/crank/rod.py ROD.msh PRESSURES.npz [--strongest 1.2]
+    python3 tools/strength/crank/rod.py ROD.msh PRESSURES.npz [--strongest 1.2] [--bore tools/rodfilm/bore-shape.json]
 
 ROD.msh is half the rod with its cap, from rod_mesh.py, with the big end at the origin and the small end up z. PRESSURES.npz
 comes from tools/strength/pressures.py. The rod and cap are one piece: the bolts' preload and the bush's press fit are left
 out. The material is Ti-6Al-4V (strengths assumed). The target factor is 1.5 (assumed).
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "loadcases")]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1] / "loadcases")]
 import loadcases as lc  # noqa: E402
+from rod_loads import histories  # noqa: E402
 from fem import Fem, fatigue, log, worst  # noqa: E402
 from sizes import SIZE  # noqa: E402
 
 MODULUS, POISSON, DENSITY = 114000., .33, 4.43e-9
 ENDURANCE, ULTIMATE = 350., 900.               # MPa, assumed
 BIG, SMALL = SIZE["big_end"]/2, SIZE["small_bush"]/2        # radii of the two bores as drawn, mm
+WAVES = [(0, "cos")] + [(n, f) for n in range(1, 9) for f in ("cos", "sin")]       # pressure and shape round the big-end bore, for --bore
 
 
-def rate(f):
-    """The change per radian of a repeating 720-degree history."""
-    return np.fft.ifft(np.fft.fft(f)*(1j*np.fft.fftfreq(720, 1/720)/2)).real
+def wave(angle, n, f):
+    return getattr(np, f)(n*angle)
+
+
+def bore_shape(path, moved, F, faces, rod):
+    """Write how far the big-end bore's wall moves out under each load, averaged over its width, as WAVES round the bore.
+
+    Its first wave is the bore moving as a whole, which the shaft follows."""
+    nodes = np.unique(F.faces[faces])
+    p = F.X[nodes]
+    out, angle = p[:, 1:]/np.linalg.norm(p[:, 1:], axis=1)[:, None], np.arctan2(p[:, 2], p[:, 1])
+    fit = np.column_stack([wave(angle, n, f) for n, f in WAVES])
+    shapes = {k: [float("%.4g" % v) for v in np.linalg.lstsq(fit, (moved[k][nodes, 1:]*out).sum(1), rcond=None)[0]] for k in moved}
+    lines = ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(v)) for k, v in shapes.items())
+    Path(path).write_text("""{
+ "about": "Written by tools/strength/crank/rod.py --bore; do not edit by hand. Movement outward of the big-end bore's wall, mm, for one unit of each load: a pressure of 1 MPa in one wave round the bore, or a load of rod_loads.py. Each row gives the size of the waves in the order of the first line, at angles from the joint toward the small end.",
+ "waves": %s,
+ "area": %.6g,
+ "rod": %s,
+ "shapes": {
+%s
+ }
+}
+""" % (json.dumps([[n, f] for n, f in WAVES]), 2*F.area[faces].sum(), json.dumps({k: float("%.6g" % v) for k, v in rod.items()}), lines))
 
 
 if __name__ == "__main__":
@@ -34,6 +58,7 @@ if __name__ == "__main__":
     ask.add_argument("mesh")
     ask.add_argument("pressures")
     ask.add_argument("--strongest", type=float, default=1.)
+    ask.add_argument("--bore", help="write how the big-end bore changes shape under each unit load, for tools/rodfilm")
     a = ask.parse_args()
     spec = lc.json.loads((lc.ROOT/"tools/cranktrain/inputs.json").read_text())
     _, size = lc.custom_train()
@@ -51,6 +76,9 @@ if __name__ == "__main__":
     cases["az"] = F.body(DENSITY, lambda p: p*0 + [0, 0, 1])
     cases["turn"] = F.body(DENSITY, lambda p: np.c_[p[:, 0]*0, -p[:, 2], p[:, 1]])
     cases["spin"] = F.body(DENSITY, lambda p: np.c_[p[:, 0]*0, -p[:, 1], -p[:, 2]])
+    if a.bore:
+        for n, f in WAVES:
+            cases["wave", n, f] = F.surface(ends["b"][0], lambda p: p*[0, 1, 1]/np.hypot(p[:, 1], p[:, 2])[:, None]*wave(np.arctan2(p[:, 2], p[:, 1]), n, f)[:, None])
     mass = 2*DENSITY*F.W.sum()
     middle = cases["spin"][:, 2].sum()*2/mass
     inertia = -2*(cases["turn"]*np.c_[X[:, 0]*0, -X[:, 2], X[:, 1]]).sum()
@@ -60,24 +88,14 @@ if __name__ == "__main__":
         return int(np.argmin(((X-np.array(p))**2).sum(1)))
     one, two = near(0, 0, 30), near(0, 0, 80)
     moved = F.solve(cases, np.r_[3*np.where(np.abs(X[:, 0]) < 1e-6)[0], 3*one+1, 3*one+2, 3*two+1])
-    names, stress = list(cases), np.stack([F.stress(moved[k], F.skin) for k in cases])
-    pressures, t = np.load(a.pressures), np.radians(np.arange(720))
-    lean = np.arcsin(throw*np.sin(t)/length)
+    names = [k for k in cases if k[0] != "wave"]
+    stress = np.stack([F.stress(moved[k], F.skin) for k in names])
+    if a.bore:
+        bore_shape(a.bore, {k if k in names else "%s %d" % k[:0:-1]: u for k, u in moved.items() if k[0] != "b"}, F, ends["b"][0], dict(mass=mass, middle=middle, inertia=inertia))
+    pressures = np.load(a.pressures)
     for name in pressures.files:
         rpm, p = int(name.split("_")[1]), pressures[name]*a.strongest
-        w, gas = rpm*np.pi/30, (p-101325)*1e-6*area
-        travel = throw*np.cos(t) + length*np.cos(lean)
-        up, along, speed, turning = rate(rate(travel))*w*w, np.c_[-np.sin(lean), np.cos(lean)], rate(lean)*w, rate(rate(lean))*w*w
-        side = np.c_[np.cos(lean), np.sin(lean)]
-        big = np.c_[-throw*w*w*np.sin(t), -throw*w*w*np.cos(t)]                    # the crankpin's acceleration, cylinder's axes
-        ay, az = (big*side).sum(1), (big*along).sum(1)                              # the same in the rod's axes
-        bore = -(piston*up + gas)                                                   # on the small end, along the bore
-        sy = -(inertia*turning - mass*middle*ay)/length                             # from moments about the big end
-        sz = (bore - sy*side[:, 1])/along[:, 1]
-        by, bz = mass*(ay - middle*turning) - sy, mass*(az - middle*speed**2) - sz
-        h = {"ay": ay, "az": az, "turn": turning, "spin": speed**2}
-        for k, v in (("by", by), ("bz", bz), ("sy", sy), ("sz", sz)):
-            h[k+"+"], h[k+"-"] = v.clip(0), (-v).clip(0)
+        h, (by, bz, sy, sz) = histories(p, rpm, mass, middle, inertia, piston, length, throw, area)
         H = np.stack([h[k] for k in names])
         left = np.abs(np.einsum("kni,kt->ti", np.stack([cases[k] for k in names]), H)[:, 1:]).max()
         factor, high, low, mises = fatigue(stress, H[:, ::4], ENDURANCE, ULTIMATE)

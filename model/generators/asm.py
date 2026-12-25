@@ -96,6 +96,7 @@ for cy, deck, rod_at, pis_at, same in (('front', 'front_deck', 60.39, 2.2, False
     c.use(cy + '_rod_shell', 'shell', inner=35, outer=38, width=17); c.fix(cy + '_rod_shell_in', cy + '_rod.big', cy + '_rod_shell.base')
     c.use(cy + '_bolt_a', 'rod_bolt'); c.fix(cy + '_bolt_a_in', cy + '_cap.bolt_a', cy + '_bolt_a.head', same=False)
     c.use(cy + '_bolt_b', 'rod_bolt'); c.fix(cy + '_bolt_b_in', cy + '_cap.bolt_b', cy + '_bolt_b.head', same=False)
+    for nm in ('a', 'b'): c.use('%s_cap_pin_%s' % (cy, nm), 'dowel_pin', d=2.5, length=8); c.fix('%s_cap_pin_%s_in' % (cy, nm), '%s_rod.dowel_%s' % (cy, nm), '%s_cap_pin_%s.joint_face' % (cy, nm))
     c.use(cy + '_piston', 'piston')
     c.a('  joint %s_stroke = prismatic(%s, %s_piston.slide, same_way: true, free: true, limit: -40..14, at: %s)' % (cy, deck, cy, pis_at))
     c.a('  close %s_small_end = revolute(%s_rod.small, %s_piston.pin%s)' % (cy, cy, cy, ', same_way: true' if same else ''))

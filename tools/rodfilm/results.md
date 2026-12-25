@@ -129,6 +129,20 @@ Least film in µm, by clearance on the radius when warm, with oil arriving at 12
 | Modified original | 15 | 0.5 (139 °C) | 0.6 (171 °C) | 1.1 (157 °C) |
 | Modified original | 22.5 | 0.4 (129 °C) | 0.5 (150 °C) | 1.0 (140 °C) |
 
+## Bending of the custom rod
+
+The sums above take the bearing as rigid and round. Here the rod's big end bends under the film's own pressure and the rod's own mass, and the film is solved for the bent bore (`shaped.py`). How far the bore bends for each load comes from the finite element sum of the rod and its cap as one piece (`bore-shape.json`). The bolts' preload, the shell, the bolts' own mass and bending of the crankpin are left out. The closing across the joint is the change of the bore's diameter there that the loads would cause with the load spread as one wave of pressure round the bore.
+
+| Case | Most that the bore closes across the joint, µm | Least film, rigid, µm | Least film with bending, µm | At, degrees after firing top dead centre | Highest oil pressure, MPa |
+|---|---|---|---|---|---|
+| 2,000 rpm, strongest cycles | 2 | 0.5 | 0.9 | 99 | 189 |
+| 5,000 rpm, strongest cycles | 11 | 1.3 | 1.6 | 83 | 172 |
+| 9,000 rpm, average cycle | 36 | 0.9 | 1.4 | 415 | 97 |
+| 9,000 rpm, no gas load | 37 | 1.2 | 1.5 | 279 | 72 |
+| 70 mph, adventure | 20 | 1.4 | 1.9 | 640 | 64 |
+
+As a check, the same method with the rod made 1,000 times as stiff gives 0.9 µm at 9,000 rpm, where the mobility method gives 0.9 µm.
+
 ## What changes the answer
 
 | Change | Case | Least film before, µm | After, µm |

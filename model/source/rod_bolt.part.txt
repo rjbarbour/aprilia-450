@@ -1,10 +1,18 @@
 partdown 2
 part "Rod bolt M8 x 1" {
-  material "4340 steel" (density: 0.00785 g/mm3)
+  // why: a bolt that can be bought. Its length under the head (33.0 mm) and the height of its head (6.73 mm) are in sellers' lists of the maker's part (documented), and the maker's bolts of this type are of an alloy with a tensile strength of 1,965 MPa (285 ksi, documented by two sellers). Sources are in docs/reference/rod-bolts.md
+  // rough: the maker publishes no drawing. The head is drawn 12 mm across, the neck 6.6 mm and the thread 12 mm long, all scaled from a seller's photograph (assumed). The case groove leaves room for a head up to 13 mm across. Confirm every size with the maker before the cap's pockets are machined
+  // why: the maker necks the shank, so it can't locate the cap. Two pins in the joint do that
+  material "Multiphase alloy MP35N" (density: 0.00843 g/mm3, modulus: 233000 MPa, yield: 1896 MPa)
   color "#3d4147"
   bought
-  designation "Connecting-rod bolt M8 x 1 x 32, fitted shank 8 h6 for 18 mm under the head, 12-point head 12 mm across its flange and 5 mm high"
-  sketch half on xz { profile = polygon([[0, 0], [6, 0], [6, -3.5], [4.5, -5], [0, -5]]) + rect(4, 32, center: [2, 16]) }
+  designation "CP-Carrillo BLT-CARR8M-1 (head marked SM81), M8 x 1, 33.0 mm under the head, 12-point head 6.73 mm high"
+  param head_d: length = 12 in 11.5..13 "Diameter of the flange under the head"
+  let head_h = 6.73
+  let under = 33.02
+  let neck_r = 3.3
+  let thread_from = 21
+  sketch half on xz { profile = polygon([[0, -head_h], [head_d / 2 - 0.5, -head_h], [head_d / 2, 0.5 - head_h], [head_d / 2, 0], [4, 0], [4, 1.5], [neck_r, 7], [neck_r, thread_from - 1], [4, thread_from], [4, under], [0, under]]) }
   bolt = revolve(half, axis: y)
   frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -21,9 +21,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(ROOT / "tools" / t) for t in ("tunings", "budgets", "loadcases", "duty", "modified", "cranktrain", "cylinder")]
+sys.path[:0] = [str(ROOT / "tools" / t) for t in ("strength/crank", "tunings", "budgets", "loadcases", "duty", "modified", "cranktrain", "cylinder")]
 import bearing_loads as bl  # noqa: E402
 import film  # noqa: E402
+import rod_loads  # noqa: E402
+import shaped  # noqa: E402
 
 SPEC = json.loads((HERE / "inputs.json").read_text())
 OIL = {k: bl.value(v, k) for k, v in SPEC["oil"].items()}
@@ -118,6 +120,17 @@ class Rod:
         least, where = b.least(place)
         gap = (1 - np.abs(place)) * c
         return dict(least=least, where=where, celsius=celsius, mu=viscosity_now, heat=heat.mean(), thin=float((gap < WANTED).mean()), places=by_place(place, self.train.pin, c), load=np.abs(push).max() / (4e6 * self.radius * self.width / 2))
+
+
+def bending(rod, geometry, piston, pressure, rpm, mu, stiffer=1.0):
+    """The film round the custom rod's bore, um, and its pressure, MPa, with the rod bending. Angles are in the rod's own axes, from the joint toward the small end."""
+    w, front = rpm * math.pi / 30, rod.train.cyl[0]
+    bore = shaped.Bore(json.loads((HERE / "bore-shape.json").read_text()), stiffer)
+    loads, _ = rod_loads.histories(pressure, rpm, bore.rod["mass"], bore.rod["middle"], bore.rod["inertia"], piston / 1e6, geometry["rod"], geometry["stroke"] / 2, math.pi / 4 * geometry["bore"] ** 2)
+    push = -rod.train.loads(pressure, rpm)["rod"][0] / (front["u"] * front["along"])          # the pin on the rod; real part along the rod
+    spin = -w * (1 + bl.rate(front["lean"]))                                                 # rod_loads turns the crank from the small end toward +y
+    films, middle, own = bore.film(loads, np.c_[push.imag, push.real], spin, rpm, rod.radius * 1e3, rod.width * 1e3, rod.clearance / 1e3, mu * 1e-9)
+    return films * 1e3, middle, own @ bore.waves * 1e3
 
 
 def oil_flow(rpm, mu, clearance, rod):
@@ -251,6 +264,27 @@ def main():
             low, top = speeds[e][0], speeds[e][-1]
             rows.append([e, f"{c:g}", show(rod.solve(lc.strongest(history[e, low], strong), low, supply, clearance=c)), show(rod.solve(history[e, top], top, supply, clearance=c)), show(rod.solve(p0, n0, supply, clearance=c))])
     out += table(["Engine", "Clearance, µm", "2,000 rpm, strongest cycles", "Limiter, full throttle, average cycle", "70 mph, adventure"], rows)
+
+    four = {"2,000 rpm, strongest cycles": (lc.strongest(history["Custom", 2000], strong), 2000, found["Custom", 2000][1]),
+            "5,000 rpm, strongest cycles": (lc.strongest(history["Custom", 5000], strong), 5000, found["Custom", 5000][1]),
+            "9,000 rpm, average cycle": (history["Custom", 9000], 9000, found["Custom", 9000][0]),
+            "9,000 rpm, no gas load": (still, 9000, found["Custom", 9000][2]),
+            "70 mph, adventure": held["Custom", "Adventure"][:3]}
+    out += ["## Bending of the custom rod", "", "The sums above take the bearing as rigid and round. Here the rod's big end bends under the film's own pressure and the rod's own mass, and the film is solved for the bent bore (`shaped.py`). "
+            "How far the bore bends for each load comes from the finite element sum of the rod and its cap as one piece (`bore-shape.json`). The bolts' preload, the shell, the bolts' own mass and bending of the crankpin are left out. "
+            "The closing across the joint is the change of the bore's diameter there that the loads would cause with the load spread as one wave of pressure round the bore.", ""]
+    piston, rows = bl.value(crank["masses"]["piston_group"], "piston_group"), []
+    for name, (p, rpm, before) in four.items():
+        films, inside, own = bending(rods["Custom"], g, piston, p, rpm, before["mu"])
+        half = shaped.AROUND // 2
+        i = int(films.min(1).argmin())
+        rows.append([name, f"{-(own[:, 0] + own[:, half]).min():.0f}", um(before["least"]), um(films.min()), str(i), f"{inside.max():.0f}"])
+    out += table(["Case", "Most that the bore closes across the joint, µm", "Least film, rigid, µm", "Least film with bending, µm", "At, degrees after firing top dead centre", "Highest oil pressure, MPa"], rows)
+    p, rpm, before = four["9,000 rpm, average cycle"]
+    check = bending(rods["Custom"], g, piston, p, rpm, before["mu"], 1000)[0].min()
+    if abs(check / before["least"] - 1) > 0.1:
+        raise SystemExit(f"with a stiff rod, shaped.py gives {check:.2f} um and film.py {before['least']:.2f}")
+    out += [f"As a check, the same method with the rod made 1,000 times as stiff gives {check:.1f} µm at 9,000 rpm, where the mobility method gives {before['least']:.1f} µm.", ""]
 
     p2 = lc.history(lc.capped(specs["Custom"], 2000, tn.ADV["torque_cap_lower"])[0])
     lower = rods["Custom"].solve(lc.strongest(p2, strong), 2000, supply)

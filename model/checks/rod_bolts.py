@@ -15,11 +15,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "model"))
 import paths
 
-YIELD, FATIGUE = 1100, 50        # MPa, recalled: 12.9 class bolt steel; stress swing either side of the mean that a rolled M8 thread takes
-SHARE = 0.75                     # of yield used for the preload, assumed: usual for a bolt set by its stretch
+PRELOAD = 32.3e3                 # N on each bolt, decision D-35
+TENSILE, FATIGUE = 1965, 50      # MPa. Tensile: 285 ksi, documented (docs/reference/rod-bolts.md). Fatigue: recalled, the stress swing either side of the mean that a rolled M8 thread takes
+MAKER = (0.127, 0.152)           # mm of stretch that CP-Carrillo's sheet gives for this bolt in its steel rods, documented (same page)
 SETTLE = 0.006                   # mm lost as the faces bed in, recalled: usual guide figure for a machined joint
-WARM, STEEL, TITANIUM = 100, 12, 8.6      # K; millionths for each K, recalled
-MODULUS, MODULUS_TI = 205000, 113800      # MPa, recalled; titanium as in rod.part
+WARM, BOLT, TITANIUM = 100, 12.8, 8.6     # K; millionths for each K, recalled
+MODULUS, MODULUS_TI = 233000, 113800      # MPa, recalled; titanium as in rod.part
 CRUSH = 5000                     # N on each bolt to press the bearing shells into their bore, assumed
 PRY = 1.3                        # load on the bolt over half the pull, because the cap bends; assumed
 TI_YIELD = 830                   # MPa, rod.part
@@ -29,12 +30,16 @@ def number(part, pattern):
     return float(re.search(pattern, (paths.PROJECT / f"{part}.part.txt").read_text(encoding="utf-8")).group(1))
 
 
-pitch, d = 1.0, number("rod_bolt", r"rect\(([\d.]+), 32") * 2
-under = number("rod", r"bolt_ream_a = hole\(bolt_a, at: \[0, 0\], d: 8, depth: (\d+)")
-hold = number("rod", r"thread: \"M8x1\", depth: (\d+)") - under
-head = 2 * number("rod_bolt", r"\[\[0, 0\], \[([\d.]+), 0\]")
-ear = number("rod", r"param width: length = ([\d.]+)") * 12 - math.pi / 4 * d ** 2       # mm2 squeezed: the ear is about 12 mm wide
-shank, core = math.pi / 4 * d ** 2, math.pi / 4 * (d - 0.9382 * pitch) ** 2
+pitch, d = 1.0, 8.0                                                       # M8 x 1
+clear = number("rod", r"bolt_clear_a = hole\(bolt_a, at: \[0, 0\], d: ([\d.]+)")
+under = number("rod", r"bolt_clear_a = hole\(bolt_a, at: \[0, 0\], d: [\d.]+, depth: (\d+)")
+seat_top = under + 14                                                     # the shoulder's top: rod.part taps 14 mm
+length, neck, start = (number("rod_bolt", rf"let {k} = ([\d.]+)") for k in ("under", "neck_r", "thread_from"))
+hold = min(length, seat_top) - max(start, under)                          # thread engaged
+head = number("rod_bolt", r"param head_d: length = ([\d.]+)")
+ear = number("rod", r"param width: length = ([\d.]+)") * 12 - math.pi / 4 * clear ** 2     # mm2 squeezed: the ear is about 12 mm wide
+shank, necked, core = math.pi / 4 * d ** 2, math.pi * neck ** 2, math.pi / 4 * (d - 0.9382 * pitch) ** 2
+grip = max(start, under)                                                  # head to first engaged thread
 limit = number("crank", r"param rev_limit: ratio = (\d+)")
 
 inputs = json.loads((ROOT / "tools/cranktrain/inputs.json").read_text())
@@ -52,18 +57,19 @@ def pull(rpm):
     return w2 * crank * ((masses["piston_group"] + bush[1]) * (1 + ratio) + half[1] * (1 + ratio * share)) / 1000
 
 
-preload = SHARE * YIELD * core
-give = (under / shank + (hold / 3) / core) / MODULUS                     # mm for each N; a third of the thread's length stretches too
+preload = PRELOAD
+give = (4 / shank + (start - 4) / necked + (grip - start + hold / 3) / core) / MODULUS     # mm for each N; the flare under the head counts as 4 mm of full shank, and a third of the engaged thread stretches too
 seat = under / (MODULUS_TI * ear)
 share = seat / (seat + give)                                             # part of the working load that the bolt feels
 stretch = preload * give
 settled = SETTLE / (give + seat)
-warmed = (STEEL - TITANIUM) * 1e-6 * WARM * under / (give + seat)
+warmed = (BOLT - TITANIUM) * 1e-6 * WARM * grip / (give + seat)
 left = preload - settled - warmed
-print(f"Rod bolt M{d:g} x {pitch:g}, {under:g} mm under the head to the thread, {hold:g} mm of thread in titanium. By hand; strengths recalled.")
-print(f"  Preload {preload / 1e3:.1f} kN, {SHARE:.0%} of yield. The bolt is then {stretch * 1000:.0f} micrometres longer.")
+print(f"Rod bolt M{d:g} x {pitch:g}, necked to {2 * neck:g} mm, {hold:g} mm of thread engaged in titanium. By hand; most strengths recalled.")
+print(f"  Preload {preload / 1e3:.1f} kN (D-35): {preload / necked:.0f} MPa in the neck, {preload / necked / TENSILE:.0%} of its tensile strength. The bolt is then {stretch * 1000:.0f} micrometres longer.")
+print(f"  The maker's stretch, {MAKER[0] * 1000:.0f} to {MAKER[1] * 1000:.0f} micrometres, would give {MAKER[0] / give / 1e3:.0f} to {MAKER[1] / give / 1e3:.0f} kN if the neck is as drawn")
 print(f"  Lost as the joint beds in ({SETTLE * 1000:.0f} micrometres) {settled / 1e3:.1f} kN; lost when {WARM} K warmer {warmed / 1e3:.1f} kN; left {left / 1e3:.1f} kN")
-print(f"  Pressure under the head {preload / (math.pi / 4 * (head ** 2 - d ** 2)):.0f} MPa, against {TI_YIELD} MPa yield of the titanium")
+print(f"  Pressure under the head {preload / (math.pi / 4 * (head ** 2 - clear ** 2)):.0f} MPa, against {TI_YIELD} MPa yield of the titanium")
 strip = math.pi * d * hold * 0.6 * 0.577 * TI_YIELD
 print(f"  Load that would strip the titanium thread about {strip / 1e3:.0f} kN, {strip / preload:.1f} times the preload")
 for rpm in (limit, 1.1 * limit):
