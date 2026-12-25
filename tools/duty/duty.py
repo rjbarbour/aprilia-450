@@ -191,10 +191,13 @@ def shaft_loads(gear, torque, sprocket, planes=PLANES):
 
 
 def rating_of(build, shaft, side):
-    """Dynamic rating in kN and life exponent of a gearbox bearing: a roller bearing where the build has one, else a ball bearing."""
+    """Dynamic rating in kN and life exponent of a gearbox bearing: a roller bearing where the build has one, else a ball bearing.
+
+    `balls` holds a build's own ratings where its ball bearings are not of the original's sizes."""
     if [shaft, side] in build.rollers:
         return BOX["roller"]["dynamic"], BOX["roller"]["exponent"]
-    return BOX["ratings"][shaft][side], 3
+    balls = getattr(build, "balls", {})
+    return balls.get(shaft, BOX["ratings"][shaft])[side], 3
 
 
 def bearing_life(build, runs, states=STATES, shock=None):

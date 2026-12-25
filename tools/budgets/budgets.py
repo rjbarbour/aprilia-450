@@ -397,7 +397,7 @@ def demand(pressure, viscosity, half, rpm, hot=True):
     c = clearance("rod", hot)
     rods = 2 * (bearing_flow(d, [width / 2] * 2, c, at_pin, viscosity, e, True) + pumped(d, width, c, rpm / 60))
     return dict(mains=mains, rods=rods, heads=2 * head_flow(pressure, viscosity, rpm, hot)[0],
-                pistons=2 * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
+                pistons=get("oil", "piston_jets") * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
 
 
 def pipe_loss(name, length, flow, viscosity, entry=1.5):
@@ -484,8 +484,9 @@ def pressure_side(speeds, deliver):
               f"The oil goes back to the pump's inlet through a passage of {get('oil', 'relief_bore'):g} mm bore, which loses {pipe_loss('relief_bore', get('oil', 'relief_run'), spare, hot):.0f} kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose {pipe_loss('relief_bore', get('oil', 'relief_run'), most, freezing):.0f} kPa, "
               "and the pressure at the pump would rise by as much.", ""]
     share, scav = get("oil", "spill_share"), get("oil", "scavenge")
-    tip, root, plate = get("oil", "rotor")
-    per_mm = math.pi / 4 * (tip ** 2 - root ** 2) / 1000
+    tip, root, plate, end_plate = get("oil", "rotor")
+    plates = 3 * plate + end_plate
+    per_mm = get("oil", "rotor_sweep")
 
     def entering(i):
         """Oil that each rotor set has to move at speed number i, l/min."""
@@ -501,7 +502,17 @@ def pressure_side(speeds, deliver):
         sweeps = [(1000 * entering(i)[name] * (1 if name == "Feed" else scav) / (n * get("oil", "pump_ratio")) / efficiency, n, entering(i)[name]) for i, n in enumerate(speeds)]
         sets.append((name, *max(sweeps)))
     lines += [f"**The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep {scav} times its oil, because it also draws air.", ""]
-    lines += table(["Set", "Where the oil comes from", "Speed that sets the size, rpm", "Oil at that speed, l/min", "Sweep, cm³ a turn", "Rotor width, mm"], [[n, origin[n], f"{rpm:,.0f}", f"{q:.1f}", f"{v:.2f}", f"{v / per_mm:.1f}"] for n, v, rpm, q in sets])
+    lines += table(["Set", "Where the oil comes from", "Speed that sets the size, rpm", "Oil at that speed, l/min", "Sweep needed, cm³ a turn", "Rotor width needed, mm", "Width drawn, mm", "Sweep drawn, cm³ a turn"], [[n, origin[n], f"{rpm:,.0f}", f"{q:.1f}", f"{v:.2f}", f"{v / per_mm:.1f}", f"{get('oil', 'drawn_rotors')[n]:.1f}", f"{get('oil', 'drawn_rotors')[n] * per_mm:.2f}"] for n, v, rpm, q in sets])
+    # With cold oil the ways to the scavenge sets decide how much they can draw
+    rows, frozen = [], solved[1][0]
+    side = frozen["mains"] / 2 * share + frozen["heads"] / 2
+    arrives = {"Crank chamber": frozen["mains"] * (1 - share) + frozen["rods"] + frozen["pistons"], "Alternator chest": side, "Clutch chest": side}
+    for name, way in get("oil", "scavenge_ways").items():
+        each = sum(128 * freezing * length / 1000 / math.pi / (bore / 1000) ** 4 for bore, length in way) / 60000 / 1000      # kPa for each l/min
+        full = get("oil", "drawn_rotors")[name] * per_mm * idle * get("oil", "pump_ratio") / 1000
+        rows.append([name, f"{arrives[name]:.2f}", f"{each * arrives[name]:.0f}", f"{full:.1f}", f"{each * full:.0f}", f"{get('oil', 'suction_limit') / each:.1f}"])
+    lines += [f"**Filling the scavenge sets with oil near 0 °C.** At {idle:,.0f} rpm and {freezing * 1000:,.0f} mPa s. The oil that arrives needs little pressure. A set that had to fill with nothing but oil, for example just after a start with oil standing in the chest, needs more. The last column is the oil that {get('oil', 'suction_limit')} kPa would push into the set (assumed limit).", ""]
+    lines += table(["Set", "Oil that arrives, l/min", "Pressure needed for it, kPa", "Oil to fill the set, l/min", "Pressure needed for that, kPa", "Oil at the limit, l/min"], rows)
     cold_spill = []
     for i, n in enumerate(speeds):
         spill = settle(freezing, i, True)[3]
@@ -511,8 +522,8 @@ def pressure_side(speeds, deliver):
     body, snout, across = get("oil", "pump_body"), get("oil", "pump_snout"), get("oil", "pump_body_d")
     outer_rotor, off = get("oil", "outer_rotor"), (tip - root) / 4
     lines += [f"**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills {spill_cold:.1f} l/min at {rpm:,.0f} rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep {worst:.2f} cm³ a turn in place of {sets[-1][1]:.2f}, or the chest would fill.", "",
-              f"**Length of the pump.** The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots. The four sets are {widths:.1f} mm wide in all, and four plates of {plate} mm bring that to {widths + 4 * plate:.1f} mm. The drawn body is {body:g} mm long{'' if body >= widths + 4 * plate - 0.05 else ', which is too short'}, and its snout, {snout:g} mm thick, is the fifth plate. "
-              f"The outer rotors turn {off:.2f} mm off the shaft's axis. The body stands off it by as much, so a {outer_rotor:g} mm outer rotor leaves {(across - outer_rotor) / 2:g} mm of wall. The rotors and ports are not drawn.", ""]
+              f"**Length of the pump.** The widths are for an inner rotor {tip} mm across its tips and {root} mm across its roots. The four sets are {widths:.1f} mm wide in all, and three plates of {plate} mm and the body's inner end of {end_plate} mm bring that to {widths + plates:.1f} mm. The drawn body is {body:g} mm long{'' if body >= widths + plates - 0.05 else ', which is too short'}, and its snout, {snout:g} mm thick, is the fifth plate. "
+              f"The outer rotors turn {off:.2f} mm off the shaft's axis. The body stands off it by as much, so a {outer_rotor:g} mm outer rotor leaves {(across - outer_rotor) / 2:g} mm of wall. The drawn rotors sweep {per_mm:.3f} cm³ a turn for each mm of width (calculated from their shapes).", ""]
     return lines
 
 
@@ -525,7 +536,7 @@ def oil(cruise, full):
     heat_flow = [carry(cruise), carry(full)]
     use = [demand(p, visc[1], True, n) for n, p in zip(speeds, pressures)]
     total = [sum(u.values()) for u in use]
-    names = {"mains": "Two main bearings, groove in the upper half", "rods": "Two rod bearings", "heads": "Two cylinder heads, each through its jet", "pistons": "Two piston jets (not drawn)"}
+    names = {"mains": "Two main bearings, groove in the upper half", "rods": "Two rod bearings", "heads": "Two cylinder heads, each through its jet", "pistons": "Four piston jets, two for each piston"}
     lines = ["## Oil flow", "", "What the bearings and jets would take from the pump, with the oil hot. Litres a minute.", ""]
     heads = ["Idle", "Middle", "70 mph", "Rev limit"]
     rows = [[label] + [f"{u[k]:.1f}" for u in use] for k, label in names.items()]
@@ -553,7 +564,7 @@ def oil(cruise, full):
     lines += table(["Item", *heads], [["Feed pump delivery, l/min"] + [f"{d:.1f}" for d in deliver], ["Taken by the bearings and jets"] + [f"{t:.1f}" for t in total],
                                       ["Left to go over the relief valve or through a cooler"] + [f"{abs(d - t):.1f}" for d, t in zip(deliver, total)]])
     scav = get("oil", "scavenge")
-    lines += [f"Feed displacement **{size:.1f} cm³ a turn** of the pump, and scavenge displacement about {scav * size:.1f} cm³. The four rotor sets below share this out. Their widths fit the drawn pump body, but the rotors are not drawn.", ""]
+    lines += [f"Feed displacement **{size:.1f} cm³ a turn** of the pump, and scavenge displacement about {scav * size:.1f} cm³. The four rotor sets below share this out. Their widths fit the drawn pump body.", ""]
     lines += ["Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:", ""]
     rows, cold = [], get("oil", "cold_viscosity")
     for name, bore, length, side in get("oil", "passages"):
@@ -570,6 +581,10 @@ def oil(cruise, full):
         freezing = 32 * cold * length / 1000 * q_cold / (area * 1e-6) / (bore / 1000) ** 2 / 1000
         suction = "suction" in name
         rows.append([name, f"{bore:g}" if width == height else f"{width:g} x {height:g}", f"{q:.0f}", f"{v:.1f}", f"{hot:.0f}" if suction else "", f"{freezing:.0f}" if suction else ""])
+    # the scavenge rotors draw through the well's strainer before the drilling. Its holes are short, so only the speed in them counts
+    q, mixed = deliver[end] * scav, rho / scav
+    v = q / 60000 / (get("oil", "well_strainer") * 1e-6)
+    rows.append(["Strainer in the well (suction)", f"{get('oil', 'well_strainer'):g} mm² of holes", f"{q:.0f}", f"{v:.1f}", f"{mixed * (v / get('oil', 'jet_flow')) ** 2 / 2 / 1000:.0f}", ""])
     lines += table(["Passage", "Bore or slot, mm", "Flow with any air, l/min", "Speed, m/s", "Loss hot, kPa", "Loss at idle speed with the oil near 0 °C, kPa"], rows)
     lines += ["Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.", ""]
     lines += pressure_side(speeds, deliver)

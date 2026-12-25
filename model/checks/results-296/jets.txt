@@ -1,0 +1,11 @@
+Oil on the crown over one turn, in steps of 5 degrees
+  front inlet   100.0% of the rays,  94.7% with the outer rays opened by 2 degrees; they land 12 to 24 mm from the pin's axis
+  rear inlet    100.0% of the rays,  94.7% with the outer rays opened by 2 degrees; they land 12 to 24 mm from the pin's axis
+  front exhaust 100.0% of the rays,  94.7% with the outer rays opened by 2 degrees; they land 12 to 24 mm from the pin's axis
+  rear exhaust  100.0% of the rays,  94.7% with the outer rays opened by 2 degrees; they land 12 to 24 mm from the pin's axis
+Least gap from each jet to the crank train, in steps of 6 degrees
+  front inlet   front_piston 1.62 mm at 132, rear_rod 5.27 mm at 342, front_rod 5.43 mm at 18, rear_bolt_b 6.90 mm at 348
+  rear inlet    rear_piston 1.29 mm at 210, front_rod 4.87 mm at 354, rear_rod 5.39 mm at 318
+  front exhaust front_piston 1.60 mm at 132, crank 4.56 mm at 36, front_rod 5.38 mm at 246
+  rear exhaust  rear_piston 1.39 mm at 210, front_cap 4.71 mm at 60, rear_rod 5.38 mm at 96, front_bolt_a 6.04 mm at 54
+0 faults

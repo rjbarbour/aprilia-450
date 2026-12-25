@@ -1,0 +1,18 @@
+partdown 2
+part "Oil pump plate 2" {
+  material "Steel, hardened and ground" (density: 0.00785 g/mm3)
+  color "#8f979f"
+  made by machine then heat_treat then grind
+  // Written by model/generators/pump.py, so change that file and not this one
+  // why: parts the feed's rotors from the alternator chest's
+  sketch disc_plan on yz(-59.58) { disc = circle(r: 19, center: [1.92, 1.44]) + polygon([[12.176, 16.303], [13.826, 19.161], [11.314, 20.611], [9.664, 17.753]]) + polygon([[-14.083, 9.808], [-17.120, 11.097], [-18.253, 8.428], [-15.216, 7.138]]) + polygon([[16.783, -8.816], [19.641, -10.466], [21.091, -7.954], [18.233, -6.304]]) - circle(d: 10.1) }
+  disc = extrude(disc_plan, 2.2)
+  // Three feet as long as the next set of rotors is wide, and 0.04 mm more
+  sketch feet_plan on yz(-63.52) { feet_shape = polygon([[12.736, 17.273], [13.826, 19.161], [11.314, 20.611], [10.224, 18.723]]) + polygon([[-15.113, 10.246], [-17.120, 11.097], [-18.253, 8.428], [-16.247, 7.576]]) + polygon([[17.753, -9.376], [19.641, -10.466], [21.091, -7.954], [19.203, -6.864]]) }
+  feet = extrude(feet_plan, 4.44)
+  sketch feed_in_plan on yz(-57.38) { feed_in_shape = ((circle(r: 17.35, center: [1.92, 1.44]) - circle(r: 11, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-30.873, -48.806], [-0.833, -58.497], [29.968, -51.601], [53.007, -30.026], [61.908, 0.257]])) + ((circle(r: 20, center: [1.92, 1.44]) - circle(r: 16.45, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-25.319, -52.020], [-3.309, -58.332], [19.462, -55.938]])) }
+  feed_in = cut(feed_in_plan, depth: 1.7)
+  sketch feed_out_plan on yz(-57.38) { feed_out_shape = ((circle(r: 17.35, center: [1.92, 1.44]) - circle(r: 11, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [17.581, 59.360], [-13.983, 59.294], [-41.146, 43.217], [-56.390, 15.579], [-55.498, -15.972]])) + ((circle(r: 20, center: [1.92, 1.44]) - circle(r: 16.45, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-20.556, 57.071], [-50.042, 31.440]])) }
+  feed_out = cut(feed_out_plan, depth: 1.7)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

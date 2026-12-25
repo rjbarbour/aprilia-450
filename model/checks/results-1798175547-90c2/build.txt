@@ -1,0 +1,42 @@
+Build of model version 1798175547-90c2 (model/README.md).
+586 bodies, 40.291 kg. No overlaps at the drawn pose, in the quick look at the meshes. No problem in the build steps.
+The bodies whose mass differs from version 1798173832-a911, or that are new, in grams:
+
+case_left: 4445 (was 4401)
+case_right: 4531 (was 4527)
+front.barrel: 748 (was 748.4)
+rear.barrel: 748 (was 748.4)
+gearbox.main_bearing_left: 164.6 (was 96.3)
+gearbox.bearing_plate: 35.2 (was 38.7)
+lube.oil_pump: 37.4 (was 198.8)
+lube.oil_pump_gear: 122.5 (was 125.2)
+lube.pump_inner_crank: new, 22.8
+lube.pump_outer_crank: new, 20.9
+lube.pump_inner_feed: new, 14
+lube.pump_outer_feed: new, 12.8
+lube.pump_plate_1: new, 13.6
+lube.pump_inner_left: new, 11.4
+lube.pump_outer_left: new, 10.4
+lube.pump_plate_2: new, 13.4
+lube.pump_inner_right: new, 11.4
+lube.pump_outer_right: new, 10.4
+lube.pump_plate_3: new, 12.9
+lube.pump_cover: new, 20.2
+lube.pump_screw_1: new, 4
+lube.pump_screw_2: new, 4
+lube.pump_screw_3: new, 4
+lube.crank_strainer: new, 2.5
+lube.left_chest_strainer: new, 1.1
+lube.right_chest_strainer: new, 0.35
+lube.jet_valve: new, 8.4
+lube.exhaust_jet_valve: new, 8.4
+lube.jet_pipe: new, 8.8
+lube.pipe_valve: new, 8.2
+lube.front_piston_jet: new, 1.5
+lube.rear_piston_jet: new, 1.8
+lube.front_exhaust_piston_jet: new, 1.6
+lube.rear_exhaust_piston_jet: new, 1.6
+covers.guard_screw_a: 7 (was 8.8)
+covers.guard_screw_b: 7 (was 8.8)
+
+No longer there: lube.oil_pump_o_ring

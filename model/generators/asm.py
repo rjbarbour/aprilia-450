@@ -6,6 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import pat
 CHAIN = json.load(open(paths.GENERATORS / 'chainpath.json'))   # written by chainpath.py
 FITS = json.load(open(paths.GENERATORS / 'fits.json'))   # written by cases.py
 OIL = json.load(open(paths.GENERATORS / 'oil.json'))   # written by cases.py
+PUMP = json.load(open(paths.GENERATORS / 'pump.json'))   # written by pump.py
 COOLER = json.load(open(paths.GENERATORS / 'cooler.json'))   # written by cooler.py
 COOLANT = json.load(open(paths.GENERATORS / 'coolant.json'))   # written by coolant.py: where the coolant hoses' clips stand
 P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
@@ -324,7 +325,7 @@ for i in range(1, 7):
 g.use('release_bearing', 'release_bearing'); g.fix('release_bearing_in', 'lifter_plate.bearing_seat', 'release_bearing.base')
 g.use('release_piece', 'release_piece')
 g.a('  joint release_piece_turn = revolute(release_bearing.outer, release_piece.base, same_way: true, follows: main_turn, ratio: 1, at: 0 deg)')
-g.use('main_bearing_left', 'bearing', bore=17, outer=40, width=12); g.fix('main_bearing_left_in', 'left_main_bearing', 'main_bearing_left.base')
+g.use('main_bearing_left', 'bearing', bore=17, outer=47, width=14); g.fix('main_bearing_left_in', 'left_main_bearing', 'main_bearing_left.base')
 # why: with first gear at the clutch end, a ball bearing here would be overloaded in the hardest first-gear pull (tools/duty). It has one rib, so it takes no part of the clutch release's push
 g.use('main_bearing_right', 'roller_bearing_nj'); g.fix('main_bearing_right_in', 'right_main_bearing', 'main_bearing_right.base')
 g.use('out_bearing_left', 'roller_bearing'); g.fix('out_bearing_left_in', 'left_out_bearing', 'out_bearing_left.base')
@@ -380,20 +381,38 @@ g.use('sensor_spring', 'sensor_spring'); g.fix('sensor_spring_in', 'shift_drum.c
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
-        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'tank_vent_seat', 'crank_breather_seat', 'reed_seat', 'separator_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'world'))
+        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'tank_vent_seat', 'crank_breather_seat', 'reed_seat', 'separator_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'jet_valve_seat', 'front_jet_seat', 'rear_jet_seat', 'exhaust_valve_seat', 'front_exhaust_jet_seat', 'pipe_valve_seat', 'rear_exhaust_jet_seat', 'well_strainer', 'drain_strainer', 'world'))
 o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.axis')
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
+o.a("  // The pump's rotors and plates, from the inner end outwards. The outer rotors turn 4 times for 5 turns of the shaft")
+for n, (name, (at, wide)) in enumerate(PUMP['sets'].items()):
+    o.use('pump_inner_' + name, 'oil_pump_inner', wide=wide); o.fix('pump_inner_%s_on' % name, 'oil_pump_gear.axis', 'pump_inner_%s.axis' % name, off='0, 0, %g' % at)
+    o.use('pump_outer_' + name, 'oil_pump_outer', wide=wide)
+    o.a('  joint pump_outer_%s_turn = revolute(oil_pump.rotor_axis, pump_outer_%s.axis, same_way: true, follows: pump_turn, ratio: 0.8, at: 0 deg, offset_a: place(origin: [0, 0, %g], z: [0, 0, 1]))' % (name, name, at))
+    if n: o.use('pump_plate_%d' % n, 'oil_pump_plate_%d' % n); o.fix('pump_plate_%d_in' % n, 'oil_pump.axis', 'pump_plate_%d.axis' % n)
+o.use('pump_cover', 'oil_pump_cover'); o.fix('pump_cover_on', 'oil_pump.cover_face', 'pump_cover.body_face')
+for i in (1, 2, 3): o.use('pump_screw_%d' % i, 'low_head_screw', d=5, pitch=0.8, length=16, head_d=8.5, head_h=3.5); o.fix('pump_screw_%d_in' % i, 'pump_cover.screw_%d' % i, 'pump_screw_%d.seat' % i)
 o.use('filter_element', 'filter_element'); o.fix('filter_element_in', 'filter_seat', 'filter_element.base')
 o.use('filter_bypass', 'filter_bypass'); o.fix('filter_bypass_in', 'filter_element.outer_end', 'filter_bypass.seat')
 o.use('filter_cap_o_ring', 'cap_o_ring'); o.fix('filter_cap_o_ring_in', 'filter_seat', 'filter_cap_o_ring.base')
 o.use('filter_spring', 'filter_spring'); o.fix('filter_spring_in', 'filter_seat', 'filter_spring.base')
-o.use('oil_pump_o_ring', 'o_ring', inner=42.5, cord=1.8, r_in=21.62, r_out=23.04, tall=2); o.fix('oil_pump_o_ring_in', 'oil_pump.ring_seat', 'oil_pump_o_ring.base')
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
 o.use('feed_union', 'oil_spigot', reach=26, thread=18, bore=12); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
 o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
 o.use('main_feed_plug', 'oil_plug_flush', d=6); o.fix('main_feed_plug_in', 'main_plug_seat', 'main_feed_plug.seat')
 o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', 'relief_valve.seat')
+o.a('  // Strainers over the three places that the scavenge rotors draw from')
+o.use('crank_strainer', 'oil_strainer', d=12); o.fix('crank_strainer_in', 'well_strainer', 'crank_strainer.seat')
+o.use('left_chest_strainer', 'oil_strainer', d=6.95, sunk=8, out=9, hole=2); o.fix('left_chest_strainer_in', 'drain_strainer', 'left_chest_strainer.seat')
+o.use('right_chest_strainer', 'pickup_strainer'); o.fix('right_chest_strainer_in', 'pump_cover.strainer_seat', 'right_chest_strainer.seat')
+o.a("  // The pistons' oil jets, two for each piston, and the valves that shut them below 200 kPa")
+o.use('jet_valve', 'jet_valve'); o.fix('jet_valve_in', 'jet_valve_seat', 'jet_valve.seat')
+o.use('exhaust_jet_valve', 'jet_valve'); o.fix('exhaust_jet_valve_in', 'exhaust_valve_seat', 'exhaust_jet_valve.seat')
+o.use('jet_pipe', 'jet_pipe'); o.fix('jet_pipe_in', 'world', 'jet_pipe.world')
+o.use('pipe_valve', 'pipe_valve'); o.fix('pipe_valve_in', 'pipe_valve_seat', 'pipe_valve.seat', off='0, 0, %g' % OIL['jet_pipe_eye'])
+for which, jet in OIL['piston_jets'].items():
+    o.use(which + '_piston_jet', 'piston_jet', reach=jet['reach'], turn='%s deg' % jet['turn']); o.fix(which + '_piston_jet_in', which + '_jet_seat', which + '_piston_jet.seat')
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
 o.a('  // The crank chamber breathes through its own valve into the hollow between the cylinders. The separator divides that hollow into two rooms. The oil tank vents into the first, and the second has the outlet')
 o.use('tank_vent_union', 'oil_spigot', reach=16); o.fix('tank_vent_union_in', 'tank_vent_seat', 'tank_vent_union.base')
@@ -551,6 +570,10 @@ M.a('  fit thermostat_thread = threaded(lube.thermostat, case_left, pitch: 1.5)'
 for i in (1, 2, 3, 4): M.a('  fit cooler_screw_%d_thread = threaded(lube.cooler_screw_%d, case_right, pitch: 1)' % (i, i))
 M.a('  fit main_feed_plug_thread = threaded(lube.main_feed_plug, case_right, pitch: 1)')
 M.a('  fit relief_valve_thread = threaded(lube.relief_valve, case_right, pitch: 1.5)')
+for i in (1, 2, 3): M.a('  fit pump_screw_%d_thread = threaded(lube.pump_screw_%d, case_right, pitch: 0.8)' % (i, i))
+M.a('  fit jet_valve_thread = threaded(lube.jet_valve, case_left, pitch: 1)')
+M.a('  fit exhaust_jet_valve_thread = threaded(lube.exhaust_jet_valve, case_right, pitch: 1)')
+M.a('  fit pipe_valve_thread = threaded(lube.pipe_valve, case_left, pitch: 1)')
 M.a('  fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)')
 M.a('  fit tank_vent_union_thread = threaded(lube.tank_vent_union, case_right, pitch: 1.5)')
 M.a('  fit crank_breather_union_thread = threaded(lube.crank_breather_union, case_left, pitch: 1.5)')
