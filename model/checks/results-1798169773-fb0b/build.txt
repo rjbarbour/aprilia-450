@@ -1,4 +1,4 @@
-Build of model version STUDSAVE (model/README.md).
+Build of model version 1798169773-fb0b (model/README.md).
 498 bodies, 40.29 kg. No overlaps at the drawn pose, in the quick look at the meshes.
 The bodies whose mass differs from version 1798162274-6564, or that are new:
 
