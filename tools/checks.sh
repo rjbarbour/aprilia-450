@@ -2,8 +2,8 @@
 # Every test and check in the repository, then every generated result, rebuilt and compared with the committed one.
 # Run from anywhere: bash tools/checks.sh. CI runs the same file (.github/workflows/checks.yml).
 # Everything runs on every change, so a change to one tool's data is always tried against the tools that read it.
-# Numbers may differ by rounding (tools/compare_results.py). Plots (*.png) and array files (*.npz) are rebuilt but not
-# compared, because their bytes differ between runs or machines.
+# Numbers may differ by rounding (tools/compare_results.py). Plots (*.png) are rebuilt but not compared, because
+# their bytes differ between machines.
 cd "$(dirname "$0")/.." || exit 2
 export MPLBACKEND=Agg
 failed=()
@@ -25,6 +25,7 @@ snapshot "$work/before"
 
 run python3 -m unittest discover -s tools -p 'test_compare_results.py'
 run python3 -m unittest discover -s tools/bom
+run python3 -m unittest discover -s tools/duty
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
 run python3 -m unittest discover -s model/checks
@@ -54,6 +55,8 @@ run python3 tools/tunings/tunings.py
 run python3 tools/budgets/budgets.py
 run python3 tools/rodfilm/rodfilm.py
 run python3 tools/modified/loads.py
+run python3 tools/modified/oilplan.py
+run python3 tools/modified/valve_clearance.py
 run python3 tools/modified/gearbox.py
 
 echo
