@@ -319,7 +319,8 @@ part "Crankcase, right half" {
   // why: as at the mainshaft's left end, a relief 1 mm deep behind the shaft and the bearing's inner ring
   output_relief = cut(along: [[-52, out_y, out_z], [-54, out_y, out_z]], d: 34)
 
-  sketch pivot_relief on yz(-54.6) { r = rect(40, 80, center: [214, 35]) }
+  // why: the recess runs up past the case's sloping top, so that no thin edge of metal is left above it
+  sketch pivot_relief on yz(-54.6) { r = rect(40, 100, center: [214, 45]) }
   pivot_faces = cut(pivot_relief, depth: 5.4)
   pivot_bore = cut(along: [[1, pivot_y, pivot_z], [-61, pivot_y, pivot_z]], d: 17.2)
   // why: the frame's two mount lugs rise beside the case as they run back to the beam, so the recess for them climbs with them. A web across the empty lower corner of the gearbox keeps 5 mm of wall above the recess
