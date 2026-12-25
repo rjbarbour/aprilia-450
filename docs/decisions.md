@@ -588,3 +588,20 @@ This replaces the hand sum of 426 MPa against a recalled 430 MPa. That sum put t
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a chosen clutch with a heavier basket, a narrower gear or a softer steel; or a measured crank damping or torque that differs from these.
+
+## D-57 The modified engine's first build keeps sound original pistons, and what a 12:1 piston must meet (2026-12-25)
+Drafting choices made by Claude, not by the owner, for items 1 and 2 of issue #178. They change D-15, whose 12:1 pistons the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured, and no maker has been asked. Hand sums are in [`crank_parts.md`](../tools/modified/crank_parts.md) and the stress results in [`crank_parts_fem.md`](../tools/modified/crank_parts_fem.md). The parts' shapes are those of [`model/original`](../model/original/README.md), most of them assumed.
+
+- **Keep the original 13:1 pistons for the first build**, if they measure within limits and are not the early flat-top type. D-15 and D-18 already allow this as a reversal; it becomes the first choice. The calculation cannot show that a 12:1 piston is strong enough. As drawn, its lowest fatigue factor is 0.78 in the pin bore and 0.28 at the corner where the pin boss meets the crown, against a target of 1.5 (calculated; target assumed). The original in the same assumed shape gives 0.77 and 0.27, so these low figures come mainly from the assumed shape, temperature and alloy and do not predict a failure (inferred). The lower rev limit cuts the original piston's pull on the pin from 10.2 to 7.7 kN (calculated for the drawn mass). Reversal: a 12:1 piston whose maker supplies a strength check for the loads below, or knock on the original pistons.
+- **A 12:1 piston has to come with its maker's own strength check** for these loads (calculated, uncalibrated): 8.4 MPa peak pressure on the average cycle and 10.1 MPa on the strongest cycles; 34 and 41 kN of push on the pin; 7.5 kN of pull at 10,000 rpm.
+  - *Bosses:* they have to widen where they meet the crown. A trial shape that does so raises the factor there from 0.28 to 0.55 (calculated). It still misses the target, at the top of the crown.
+  - *Metal between the two ring grooves:* 2.8 mm or more, against 1.9 mm drawn (assumed). The factor there is 0.85 on the average cycle as drawn, and 2.8 mm gives 1.5 on the strongest cycles (calculated, on an assumed notch factor and temperature).
+  - *Mass:* aim for the original's. The 15% of D-15 stays as the limit, but it lowers the factor of the rod's shank from 1.55 to 1.39 (calculated).
+- **The original rods stay**, crack-tested, with new screws. At 10,000 rpm on 12:1 the rod carries less than the original does at 11,500 rpm on 13:1. Its lowest factors rise from 1.20 to 1.55 in the shank and from 0.82 to 1.02 in the big end above the joint (calculated on an assumed outline and steel). The big end therefore misses the target in both engines. The cap is not judged, because the model draws it with less than 2 mm of metal beside the screw heads (assumed shape). Reversal: a crack, or a measured rod that gives a lower factor than the original's use supports.
+- **The rod shells need no change to D-15.** The strongest cycles load them to 67 MPa, against 71 MPa in the original (calculated). The rating to ask for is 74 to 77 MPa, which agrees with section 6 of the [design basis](design-basis.md). A piston 15% heavier does not change it.
+
+- **The piston pin needs no change to the drawn size.** Its factor is 1.52 on the average cycle and 1.26 on the strongest cycles (calculated; steel recalled).
+
+On a finer mesh the factors of the drawn piston and of the rod change by 0.04 or less. The trial piston's pin bore falls from 0.80 to 0.71 (calculated).
+
+No mount, output shaft or port face moves.
