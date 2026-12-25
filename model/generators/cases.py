@@ -283,7 +283,7 @@ def spare_pockets(hand):
     cut('box_rear_core', REAR_X, REAR_X - BOX_X + .5, box_wall(BOX_REAR, *stay))
     for name, x, depth, points in spare:
         cut(name + '_core', x or depth, depth, pocket_plan('polygon([%s])' % ', '.join('[%s, %s]' % q for q in points)))
-    if hand < 0: cut('output_bearing_back', 65, 5.5, 'circle(r: 22, center: [out_y, out_z])')          # 5.5 mm stays behind the output shaft's right bearing
+    if hand < 0: cut('output_bearing_back', 65, 5.5, pocket_plan('circle(r: 22, center: [out_y, out_z]) & offset(chest_shape(1), -5)'))          # 5.5 mm stays behind the output shaft's right bearing, and 5 mm in the chest's wall
     return '\n'.join(L) + '\n'
 # The hollow between the cylinders: the pocket that face_core_plan cuts there. The bosses for the separator's plate stand in two of its corners, from its end wall to SEP_X
 def _corner(c, turn, y, z):
