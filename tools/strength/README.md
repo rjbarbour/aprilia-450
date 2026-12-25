@@ -38,6 +38,15 @@ python3 $S/case/mounts_detail.py $W/right.step right $W/mounts.npz
 python3 $S/case/wall_thickness.py $W/left.step
 ```
 
+**Every place in the case halves at once**, for metal taken out or added anywhere (about 35 minutes, 8 GB)
+
+```
+python3 $S/case/mesh.py $W/left.step $W/right.step $W/whole.msh --size 9 --fine 3.5 --per-turn 7 --finest 1.4
+python3 $S/case/whole_case.py $W/whole.msh $W/whole.npz
+python3 $S/case/everywhere.py $W/whole.npz $W/pressures.npz --split $W        # also writes unit.npz and mounts.npz for the scripts above
+python3 $S/case/place_detail.py $W/left.step $W/whole.npz $W/pressures.npz 53,4,57      # one place that everywhere.py lists, on finer meshes
+```
+
 **Crank and rod**
 
 ```
@@ -99,6 +108,7 @@ python3 $S/rocker/rocker.py $W/rocker.step
 - **Bearing walls.** The two halves are one solid body: the joint and its screws are left out. The case is not held by its mounts, so each load is balanced by the case's own mass. The main shells are pressed in by 0.070 mm (assumed). The mesh of the whole case is too coarse at a sharp inside corner: it once gave 1.21 at a corner where a finer mesh gave 0.78. `wall_detail.py` therefore meshes the block round each wall again, more finely, and its result is the one to quote.
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp comes from the torque at the head of the script. The friction is assumed.
+- **Whole case.** `whole_case.py` solves 23 loads, with the chain's pull shared between the bearings by simple beams. The barrel is taken to press evenly on the deck within 22 mm of each stud (assumed). `everywhere.py` adds the reciprocals of the firing and chain factors, which should make the result too low and not too high.
 - **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
 - **Head's mesh.** A coarse mesh hides sharp edges: the head's lowest factor once read 1.55 and then 1.56, while sharp edges elsewhere gave less than 1.0 on a finer mesh. `--edges` therefore meshes every edge inside a box finely. Run it for each part of the head, and quote a factor only when two meshes agree. The mesher makes a few hundred nearly flat elements where two surfaces meet at a very small angle. They are made softer, and the points beside them are left out of the search.

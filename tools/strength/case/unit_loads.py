@@ -32,7 +32,8 @@ from sizes import SIZE, bore, parameter  # noqa: E402
 
 MODULUS, POISSON = 72000., .33            # A356-T6
 MID, HALF = 47., 12.                      # main bearing bore: its middle from the centre plane, and half its length
-THREAD, DEPTH = 5.3, 24.                  # radius that takes in a stud thread's end face, and the thread's depth from the deck
+THREAD, DEPTH, MOUTH = 6.1, 32., 2.       # a stud's hole in the case: radius that takes in its wall, and where its thread ends and starts below the deck
+FOOT = 22.                                # assumed: the barrel presses the deck evenly within this distance of each stud's axis, mm
 TRAIN = json.loads((HERE.parents[1] / "cranktrain/inputs.json").read_text())["geometry"]
 FRONT, REAR = (math.radians(value(TRAIN[k], k)) for k in ("front_axis", "rear_axis"))
 MOUNT = {k: (parameter("case_left", k + "_y"), parameter("case_left", k + "_z")) for k in ("pivot", "rear", "top")}
@@ -153,6 +154,28 @@ class Loads:
     def bore(self, side):
         return (np.abs(self.radius - SIZE["main_housing"]/2) < .4) & (np.abs(side*self.centre[:, 0] - MID) < HALF)
 
+    def studs(self, size):
+        """For each cylinder: a pull on its four stud threads, size N in all, and the barrel's equal push on the deck round them."""
+        out = {}
+        for name, turn, middle in (("front", -FRONT, -SIZE["offset"]), ("rear", REAR, SIZE["offset"])):
+            up = np.array([0, math.sin(turn), math.cos(turn)])
+            across, pull, away = np.cross(up, [1, 0, 0]), np.zeros(self.x.shape), []
+            flat = np.abs(self.normal @ up) / self.area
+            for sx in (1, -1):
+                for sy in (1, -1):
+                    q = self.centre - (np.array([middle + sx*SIZE["stud_x"], 0, 0]) + sy*SIZE["stud_y"]*across)
+                    height = q @ up
+                    away.append(np.linalg.norm(q - height[:, None]*up, axis=1))
+                    f = self.surface((away[-1] < THREAD) & (height < DECK - MOUTH) & (height > DECK - DEPTH) & (flat < .3), lambda p: np.ones((len(p), 1))*up)
+                    pull += f*size/4/(f.sum(0) @ up)
+            push = self.surface((np.min(away, 0) < FOOT) & (np.abs(self.centre @ up - DECK) < .05) & (flat > .99), lambda p: -np.ones((len(p), 1))*up)
+            out[name] = pull, push*size/-(push.sum(0) @ up)
+        return out
+
+    def clamp(self, size):
+        """The studs of each cylinder tightened: size N in all from its four studs, with nothing left over to hold."""
+        return {"clamp_" + name: self.balanced(pull + push) for name, (pull, push) in self.studs(size).items()}
+
     def all(self, size):
         def outward(p):
             r = p*[0, 1, 1]
@@ -163,17 +186,8 @@ class Loads:
                 # push and pull shared round the whole bore: no gap opens on the unloaded side, because the shell is pressed in
                 f = self.surface(self.bore(side), lambda p, u=u: (outward(p) @ u)[:, None]*outward(p))
                 out["main" + s + name] = self.balanced(f*size/(f.sum(0) @ u))
-        for name, turn, middle in (("front", -FRONT, -SIZE["offset"]), ("rear", REAR, SIZE["offset"])):
-            up = np.array([0, math.sin(turn), math.cos(turn)])
-            across, total = np.cross(up, [1, 0, 0]), np.zeros(self.x.shape)
-            for sx in (1, -1):
-                for sy in (1, -1):
-                    q = self.centre - (np.array([middle + sx*SIZE["stud_x"], 0, 0]) + sy*SIZE["stud_y"]*across)
-                    height = q @ up
-                    thread = (np.linalg.norm(q - height[:, None]*up, axis=1) < THREAD) & (height < DECK - .5) & (height > DECK - DEPTH)
-                    f = self.surface(thread & (np.abs(self.normal @ up) < .3*self.area), lambda p: np.ones((len(p), 1))*up)
-                    total += f*size/4/(f.sum(0) @ up)
-            out["gas_" + name] = self.balanced(total)
+        for name, (pull, _) in self.studs(size).items():
+            out["gas_" + name] = self.balanced(pull)
         for side, s in ((1, "L"), (-1, "R")):
             out["press" + s] = self.balanced(self.surface(self.bore(side), outward))
         return out
