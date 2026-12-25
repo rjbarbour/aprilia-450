@@ -37,17 +37,17 @@ Aprilia fitted a roller bearing beside the sprocket and a ball bearing at the cl
 
 | Bearing | Engine and sprockets | Kind | Chain pull, kN | Load, kN | Load with the shock factor of 1.5, kN | Static rating, kN | Factor with shock | Target | Factor without shock | Rating life over the ride, h |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Output shaft, sprocket side | Original, 15/48 | roller, as fitted | 5.5 | 8.4 | 12.6 | 27 | 2.14 | 1.5 | 3.20 | 6,443 |
-| Output shaft, sprocket side | Modified original, 15/44 | roller, as fitted | 6.0 | 9.2 | 13.8 | 27 | 1.96 | 1.5 | 2.94 | 6,488 |
-| Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.5 | 7.8 | 0.91 | 1 | 1.37 | 1,929 |
-| Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.2 | 9.3 | 7.8 | 0.84 | 1 | 1.26 | 1,775 |
-| Input shaft, clutch side | Modified original, 15/44 | roller, D-30 | 6.0 | 6.2 | 9.3 | 27 | 2.90 | 1.5 | 4.35 | 38,788 |
+| Output shaft, sprocket side | Original, 15/48 | roller, as fitted | 5.5 | 7.3 | 10.9 | 27 | 2.48 | 1.5 | 3.71 | 10,529 |
+| Output shaft, sprocket side | Modified original, 15/44 | roller, as fitted | 6.0 | 7.9 | 11.9 | 27 | 2.27 | 1.5 | 3.40 | 10,603 |
+| Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.6 | 7.8 | 0.90 | 1 | 1.36 | 1,746 |
+| Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.3 | 9.4 | 7.8 | 0.83 | 1 | 1.24 | 1,618 |
+| Input shaft, clutch side | Modified original, 15/44 | roller, D-30 | 6.0 | 6.3 | 9.4 | 27 | 2.87 | 1.5 | 4.31 | 34,737 |
 
 The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for 1.5 on a ball bearing and 3 on a roller bearing under impact load. Those compare with the factor without shock.
 
-**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at 52.5 mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at 69.4 mm instead, if the spacer touches both the bearing and the sprocket (assumed). The load on 15/44 would then be 7.9 kN, and the factor with shock 2.28.
+**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at 68.6 mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at 69.4 mm instead, if the spacer touches both the bearing and the sprocket (assumed). The load on 15/44 would then be 7.9 kN, and the factor with shock 2.28.
 
-With the sprocket at the far end of its shaft the load beside it is 9.8 kN, and the factor with shock is 1.83.
+With the sprocket at the far end of its shaft the load beside it is 8.5 kN, and the factor with shock is 2.12.
 
 The static rating marks the load that starts to dent the bearing's tracks, not the load that breaks it. A bearing past it runs rougher and wears out sooner.
 

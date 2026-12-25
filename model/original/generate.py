@@ -48,8 +48,8 @@ def names(rows):
     d.update(sin=sin, cos=cos, wall=d['wall'])
     # A bearing or seal is one row, bore x outside x width, so its shaft and its seat follow the same row
     for k in rows:
-        if re.fullmatch(r'\d+x\d+x\d+', str(d[k])):
-            d[f'{k}_bore'], d[f'{k}_od'], d[f'{k}_w'] = map(int, d[k].split('x'))
+        if re.fullmatch(r'\d+x\d+x\d+(\.\d+)?', str(d[k])):
+            d[f'{k}_bore'], d[f'{k}_od'], d[f'{k}_w'] = map(value, d[k].split('x'))
     # Heights scanned on the 550 count from its own, higher deck; from here on they count from the 450's
     d['drop'] = round(d['deck_scan'] - d['deck'], 3)
     for k in ('ex_z', 'in_z', 'cam_z', 'joint_z', 'top_z', 'plug_z'):
@@ -254,7 +254,7 @@ def ring(d, key, inside='bore'):
 
 def write_parts(out, d, rows):
     """Every part file. Each lists the sourced dimensions it uses, with their status."""
-    left_out = (set() if 'roller' in (d['main_bearing'], d['out_bearing']) else {'roller_bearing'}) | ({'oil_cooler'} if d['oil_cooler'] == 'none' else set())
+    left_out = {k for k, kind in (('nup_bearing', d['main_bearing']), ('roller_bearing', d['out_bearing'])) if kind != 'roller'} | ({'oil_cooler'} if d['oil_cooler'] == 'none' else set())
     for key, (name, color, material, body, made, params) in parts.PARTS.items():
         if key in left_out:
             (out / f'{key}.part.txt').unlink(missing_ok=True)
@@ -454,15 +454,26 @@ def assembly(d, title):
         a.turning(f'secondary_gear_{i}', 'output_gear', a.shaft(f'secondary_seat_{i}', gx, out), main_ratio * -n1 / n2, teeth=n2, pitch_size=f'{m:.5f}', phase=f'{turn:.4f}')
     a.fixed('front_sprocket', 'front_sprocket', 'output_shaft.sprocket_seat', own='axis')
     drum = d['drum_y'], d['drum_z']
-    for n, gx, yz in (('main_bearing_right', -50.4, main), ('main_bearing_left', 47.9, main), ('out_bearing_right', -48.9, out),
-                      ('out_bearing_left', 52.5, out), ('drum_bearing_right', -47.3, drum), ('drum_bearing_left', 45.4, drum)):
+    for n, gx, yz in (('main_bearing_right', -50.4, main), ('main_bearing_left', d['main_brg_left_x'], main), ('out_bearing_right', -48.9, out),
+                      ('out_bearing_left', d['out_brg_left_x'], out), ('drum_bearing_right', -47.3, drum), ('drum_bearing_left', 45.4, drum)):
         key = n.replace('bearing', 'brg')
-        if {'main_bearing_right': d['main_bearing'], 'out_bearing_left': d['out_bearing']}.get(n) == 'roller':
-            assert d[key] == d['out_brg_left'], 'the one roller bearing part is drawn at the size of out_brg_left'
-            a.fixed(n, 'roller_bearing', a.shaft(n + '_seat', gx, yz))
+        kind, roller = {'main_bearing_right': (d['main_bearing'], 'nup_bearing'), 'out_bearing_left': (d['out_bearing'], 'roller_bearing')}.get(n, ('ball', None))
+        if kind == 'roller':
+            assert d[key] == d['out_brg_left'], 'both roller bearing parts are drawn at the size of out_brg_left'
+            a.fixed(n, roller, a.shaft(n + '_seat', gx, yz))
         else:
             a.fixed(n, 'bearing', a.shaft(n + '_seat', gx, yz), **ring(d, key))
-    a.fixed('out_seal', 'oil_seal', a.shaft('out_seal_seat', 76, out), **ring(d, 'out_seal', 'inner'))
+    a.fixed('out_seal', 'oil_seal', a.shaft('out_seal_seat', d['out_brg_left_x'] + (d['out_brg_left_w'] + d['out_seal_w']) / 2, out), **ring(d, 'out_seal', 'inner'))
+    # The ring stands between the bearing and the gearbox floor. A plate with one screw holds it in
+    face = d['out_brg_left_x'] - d['out_brg_left_w'] / 2
+    assert abs(face - d['out_ring_w'] - d['box_floor_x']) < 0.01, 'the retaining ring has to fill the space from the gearbox floor to the bearing'
+    a.fixed('out_ring', 'bearing_ring', a.shaft('out_ring_seat', d['box_floor_x'], out))
+    py, pz = d['plate_y'], d['plate_z']
+    reach = math.hypot(out[0] - py, out[1] - pz)
+    toward = (0, round((out[0] - py) / reach, 6), round((out[1] - pz) / reach, 6))
+    a.frame('plate_seat', (d['box_floor_x'], py, pz), (1, 0, 0), toward)
+    a.fixed('bearing_plate', 'bearing_plate', 'plate_seat')
+    a.fixed('plate_screw', 'plate_screw', 'plate_seat')
     a.fixed('shift_drum', 'shift_drum', a.shaft('drum_axis', 0, (d['drum_y'], d['drum_z'])), own='axis')
     a.fixed('fork_shaft_a', 'fork_shaft', a.shaft('fork_a_seat', 50 - d['fork_len_a'], (d['fork_a_y'], d['fork_a_z'])), own='axis', length=d['fork_len_a'])
     a.fixed('fork_shaft_b', 'fork_shaft', a.shaft('fork_b_seat', 50 - d['fork_len_b'], (d['fork_b_y'], d['fork_b_z'])), own='axis', length=d['fork_len_b'])
@@ -517,10 +528,10 @@ BASIS = {
     'measured': ('Measured on a scan', 'green', 'The outside faces and shaft positions were measured on a scan of an SXV 550 engine. The inside is assumed.',
                  'cover generator_cover clutch_casing clutch_cover filter_cap pump_cover head output_shaft selector_shaft'),
     'documented': ('Size from Aprilia', 'blue', 'The main size, tooth count or number of parts is in the service manual or the parts catalogue. The detail is simplified.',
-                   'shell bearing o_ring head_bolt rod_bolt gudgeon_pin rocker_shaft bucket friction_plate steel_plate fork_shaft oil_seal plug primary_pinion '
+                   'shell bearing roller_bearing o_ring head_bolt rod_bolt gudgeon_pin rocker_shaft bucket friction_plate steel_plate fork_shaft oil_seal plug primary_pinion '
                    'lay_gear lay_sprocket small_gear starter_double starter_idler case_screw cam_sprocket mainshaft output_gear front_sprocket clutch_basket hex_nut'),
     'scaled': ('Scaled from pictures', 'yellow', "Scaled from Aprilia's section drawing or from photographs, to about 1 to 3 mm.",
-               'original_left original_right crank barrel flywheel stator cam_chain lay_shaft cam_front cam_rear starter_ring starter valve'),
+               'original_left original_right crank barrel flywheel stator cam_chain lay_shaft cam_front cam_rear starter_ring starter valve bearing_ring bearing_plate plate_screw'),
     'assumed': ('Assumed shape', 'red', 'The shape is assumed. It fits the space and the documented numbers, but no source shows it.', None)}
 
 
@@ -542,7 +553,7 @@ def accuracy_tab(a, d, rows):
 
 
 D18 = 'Not yet accepted (D-18, proposed by Claude).'
-D30 = 'Not yet accepted (D-30, proposed by Claude).'
+D30 = 'Accepted on 25 December 2026 (D-30).'
 
 
 def changes_tab(d, o):
@@ -559,12 +570,10 @@ def changes_tab(d, o):
         drawn.append(('Proposal: later starter gears', ['starter_double', 'starter_idler', 'starter_ring'], teeth, f"Aprilia's later set, from engine 2439, in place of {others[0]}/{ring}, {' and '.join(others[1:])} teeth. Fit it only if the early set is there. {D18}"))
     if d['fly_added']:
         drawn.append(('Flywheel', ['flywheel'], f"+{d['fly_added']} g", 'Metal added to the rim. Only after the crank taper has been measured (D-15). It clears the drawn cover by about 1.5 mm, but the inside of the cover is assumed.'))
-    if d['out_bearing'] == 'roller':
-        drawn.append(('Proposal: roller bearing', ['out_bearing_left'], 'NUP 205 ECP', f'In place of the ball bearing of the same size beside the sprocket. The ball bearing is calculated to be overloaded. What holds the shaft endways is not settled. {D30}'))
     if d['main_bearing'] == 'roller':
-        drawn.append(('Proposal: input shaft bearing', ['main_bearing_right'], 'NUP 205 ECP', f'In place of the ball bearing of the same size at the clutch end. The ball bearing is calculated to reach 0.84 of its target in the hardest pull in first gear. What holds the shaft endways is not settled. {D30}'))
+        drawn.append(('Input shaft bearing', ['main_bearing_right'], 'NUP 205 ECP', f'In place of the ball bearing of the same size at the clutch end. The ball bearing is calculated to reach 0.83 of its target in the hardest pull in first gear. What holds the shaft endways is not settled. {D30}'))
     if d['oil_cooler'] != 'none':
-        drawn.append(('Proposal: oil cooler', ['oil_cooler'], 'About 45 W/K', f"A stand-in for size only. It is drawn beside the engine to keep it out of the front tyre's path. Its place is not chosen, and it has not been checked against the frame, the radiator or the rider's leg. The thermostat and hoses are not drawn. {D30}"))
+        drawn.append(('Oil cooler', ['oil_cooler'], 'About 45 W/K', f"A stand-in for size only. It is drawn beside the engine to keep it out of the front tyre's path. Its place is not chosen, and it has not been checked against the frame, the radiator or the rider's leg. The thermostat and hoses are not drawn. {D30}"))
     rest = [
         ('Rev limit', '10,000 rpm', 'In place of 11,500, set in the engine computer (D-15).'),
         ('Rear sprocket', '44 teeth', 'In place of 48. The front sprocket stays at 15 teeth. The rear sprocket is not part of the engine, so it is not drawn (D-15).'),
@@ -576,7 +585,7 @@ def changes_tab(d, o):
         ('Proposal: generator fixings', 'Check', f'Refit the stator screws with fresh thread lock, and check the flywheel nut. {D18}'),
         ('Proposal: starting', 'Free the valves', f'Free the decompression valves, and crank for no more than 6 seconds. {D18}')]
     if not d['fly_added']:
-        rest.insert(0, ('Proposal: flywheel weight', 'None', f'No added weight on the first build, in place of up to 250 g under D-15. {D30}'))
+        rest.insert(0, ('Flywheel weight', 'None', f'No added weight on the first build, in place of up to 250 g under D-15. {D30}'))
     rows = [{'name': n, 'parts': p, 'color': c, 'value': v, 'note': t} for (n, p, v, t), c in zip(drawn, ('yellow', 'blue', 'green', 'orange', 'red', 'purple', 'cyan'))]
     rows += [{'name': n, 'value': v, 'note': t} for n, v, t in rest]
     return {'title': 'Changes', 'about': 'Shows what differs from the unmodified engine', 'show': 'model', 'format': '3.148',

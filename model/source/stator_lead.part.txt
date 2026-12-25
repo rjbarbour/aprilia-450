@@ -1,0 +1,13 @@
+partdown 2
+part "Stator lead" {
+  material "Copper wire and insulation" (density: 0.0045 g/mm3)
+  color "#c9c04a"
+  bought
+  designation "Three 3 mm wires, part of the stator"
+  // why: the wires run from the back of the stator along a groove in the cover's end wall and out through the grommet. The connector is outside the engine and is not drawn
+  // The origin is the outer end of the grommet's hole; Z points outwards
+  wire_a = tube(along: [[-7.9, 0, -34.5], [1.8, 0, -34.5], [1.8, 0, 12]], d: 3, bend: 1.6)
+  wire_b = tube(along: [[-7.9, 1.56, -31], [-0.9, 1.56, -31], [-0.9, 1.56, 12]], d: 3, bend: 1.6)
+  wire_c = tube(along: [[-7.9, -1.56, -31], [-0.9, -1.56, -31], [-0.9, -1.56, 12]], d: 3, bend: 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

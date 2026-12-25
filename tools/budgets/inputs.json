@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798156838-e9d7", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-24"},
+    "model_version": {"value": "1798161279-c80a", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -10,7 +10,7 @@
       ["Selector forks, shafts and detent, less the drum's surplus: it is drawn solid", -250, -100, 100],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],
       ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
-      ["Sensors, switches and leads", 80, 130, 200],
+      ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165],
       ["Crankcase oil separator; the one-way valve is now drawn", 10, 30, 80]
     ]},
     "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"},
@@ -27,7 +27,6 @@
       {"part": "Oil hose unions in aluminium instead of steel", "step": 1, "fraction": [0.656, 0.656, 0.656], "check": "Tightening torque of the neck and a knock on the hose tail", "cost": "Low: stock motorsport parts", "risk": "Low", "basis": "calculated from the densities, 2.70 and 7.85 g/cm3, for the same shape", "bodies": "lube\\..*_union"},
       {"part": "Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in", "step": 1, "check": "Cranking torque against compression with one decompressor stuck; the motor's own power figure", "cost": "None: a starter is bought either way", "risk": "Low", "basis": "documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Its power and pinion are not stated. The outer figures are assumed", "bodies": "starting\\.starter", "becomes": [800, 726, 680]},
       {"part": "Camshafts bored 13 mm instead of 9", "step": 1, "fraction": [0.12, 0.17, 0.17], "check": "Camshaft bending and twist at 9,000 rpm, the decompressor's pins, and the speed at which oil fills the larger bore after a cold start", "cost": "Low", "risk": "Low to medium: the 20 mm shaft keeps 86% of its bending stiffness", "basis": "calculated for a bore 105 mm long; the low figure is for 12 mm", "bodies": "(front|rear)\\.cam"},
-      {"part": "Alternator rotor with 300 kg mm2 less inertia, which decision D-35 already asks for", "step": 1, "grams": [90, 107, 125], "check": "None beyond D-35, because the crank's balance plugs make up the inertia", "cost": "None: a rotor is bought either way", "risk": "Low, if a rotor with the right taper can be found", "basis": "calculated: the inertia divided by the square of the rim radius, 53 mm in the model. The outer figures are for 58 and 49 mm"},
       {"part": "Head studs in Ti-6Al-4V", "step": 2, "fraction": [0.436, 0.436, 0.436], "check": "Clamp load, thread stress and stretch on the sums of issue #170, with the lower stiffness of titanium", "cost": "High for eight made-to-order studs", "risk": "Medium: thread seizure, and a changed clamp load", "basis": "calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model)", "bodies": "(front|rear)\\.stud_\\d"},
       {"part": "Case joint screws in Ti-6Al-4V", "step": 2, "fraction": [0.436, 0.436, 0.436], "check": "Clamp load at the case joint, item 3 of issue #14", "cost": "Medium: standard sizes from a motorsport supplier", "risk": "Low to medium: thread seizure", "basis": "calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model)", "bodies": "case_screw_\\d+"},
       {"part": "Clutch cover walls 3 mm instead of 4", "step": 2, "fraction": [0.12, 0.25, 0.3], "check": "Foundry minimum for magnesium, oil sealing at the joint, and drumming", "cost": "Low", "risk": "Medium: noise and sealing cannot be settled by calculation", "basis": "assumed, from the wall thickness measured in the model", "bodies": "covers\\.right_cover"},
@@ -126,7 +125,7 @@
     "density": {"value": 0.745, "unit": "kg per litre", "status": "recalled: petrol"}
   },
   "electrical": {
-    "generator": {"value": 350, "unit": "W", "status": "documented, reference data section 2; the speed it applies at is not given"},
+    "generator": {"value": 300, "unit": "W", "status": "assumed: the target of decision D-52 for the custom engine. No stator or magnets are chosen. The original's generator is given as 350 W (documented, reference data section 2)"},
     "idle_share": {"value": [0.25, 0.35, 0.50], "unit": "ratio of rated output", "status": "assumed: permanent-magnet generator at idle"},
     "volts": {"value": 14, "unit": "V", "status": "assumed"},
     "injector_ohms": {"value": 12, "unit": "ohm", "status": "documented: Aprilia technical course 2003, page 62"},

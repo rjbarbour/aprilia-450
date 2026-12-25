@@ -30,13 +30,13 @@ The two case halves are not here. They are traced from photographs and from the 
 |---|---|---|
 | Measured | Read from the scan of an SXV 550 engine | 35 |
 | Documented | In the service manual, the parts catalogue or Aprilia's technical course | 57 |
-| Calculated | Worked out from other dimensions, or inferred | 13 |
-| Scaled | Read from a section drawing or from photographs, to about 1 to 3 mm | 47 |
+| Calculated | Worked out from other dimensions, or inferred | 14 |
+| Scaled | Read from a section drawing or from photographs, to about 1 to 3 mm | 52 |
 | Assumed | No source. Chosen to fit the space and the other dimensions | 37 |
 
 "Scaled" is a narrower label for a figure that the repository's rules call calculated: a length in a picture multiplied by a scale worked out from a known dimension in it. Issue #175 asks for the separate label, because these figures are less certain than the other calculated ones.
 
-Each part file that `generate.py` writes lists its own dimensions with their status and source. The Accuracy tab of each 3D Builds page colours every part by what its shape mainly rests on. In the unmodified engine that is 11 parts measured, 93 with the main size from Aprilia, 22 scaled and 58 assumed.
+Each part file that `generate.py` writes lists its own dimensions with their status and source. The Accuracy tab of each 3D Builds page colours every part by what its shape mainly rests on. In the unmodified engine that is 11 parts measured, 93 with the main size from Aprilia, 25 scaled and 58 assumed.
 
 The scan is of an SXV 550, and the engine modelled is an RXV 450. Decision D-31 gives the two corrections made for this: the heads stand 7.4 mm closer to the crank than in the scan, and the front sprocket stands 8 mm further in. The rest of the outside is taken to be the same (assumed).
 
@@ -47,12 +47,13 @@ The scan is of an SXV 550, and the engine modelled is an RXV 450. Decision D-31 
 | Pistons for 12:1 in place of 13:1 | A shallow dish in the crown | D-15 |
 | DLC-coated inlet buckets | Same shape, different finish | D-18, proposed by Claude and not yet accepted by the owner |
 | Later starter gears, 9/55, 22 and 52 teeth, in place of 10/55, 21 and 53 | Three gears drawn with the later tooth counts | D-18, proposed by Claude and not yet accepted by the owner |
-| No added flywheel weight on the first build | Same flywheel as the original | D-30, proposed by Claude and not yet accepted by the owner |
-| Roller bearing NUP 205 ECP beside the sprocket | Replaces the ball bearing of the same size | D-30, proposed by Claude and not yet accepted by the owner |
-| Roller bearing NUP 205 ECP at the clutch end of the input shaft | Replaces the ball bearing of the same size | D-30, proposed by Claude and not yet accepted by the owner |
-| Oil cooler | A stand-in. It is drawn beside the engine, because the front tyre would reach it ahead of the engine. Its size, shape and place are assumed; the thermostat and hoses are not drawn | D-30, proposed by Claude and not yet accepted by the owner |
+| No added flywheel weight on the first build | Same flywheel as the original | D-30, accepted by the owner on 2026-12-25 |
+| Roller bearing NUP 205 ECP at the clutch end of the input shaft | Replaces the ball bearing of the same size | D-30, accepted by the owner on 2026-12-25 |
+| Oil cooler | A stand-in. It is drawn beside the engine, because the front tyre would reach it ahead of the engine. Its size, shape and place are assumed; the thermostat and hoses are not drawn | D-30, accepted by the owner on 2026-12-25 |
 
 To take out a proposal, or to draw the 250 g flywheel weight of D-15, change its row in `modified.csv`; the row says what to write. A test fails if any other part differs between the engines. The Changes tab also lists the changes that alter no drawn shape, such as the rev limit, the rear sprocket and the oil quantity.
+
+The original already has a cylindrical roller bearing on the output shaft beside the sprocket (documented: photographs in the service manual, pp. 3-77 to 3-80), although the parts catalogue calls it a ball bearing. Both engines draw it. That bearing is therefore not a change in the modified engine, and the roller bearing of D-30 at the clutch end of the input shaft is the only bearing that differs.
 
 ## Results
 
@@ -64,7 +65,7 @@ Measured in both engines as generated from this source:
 | Parts that touch nothing | None | The oil cooler, which would hang on the frame |
 | Compression ratio, both cylinders | 12.96:1 to 12.97:1 (13:1 documented) | 11.97:1 (12:1 chosen) |
 | Least gap, inlet and exhaust valves to piston | 1.48 mm | 1.48 mm |
-| Mass as drawn | 34.0 kg | 34.9 kg, of which the oil cooler stand-in is about 1 kg |
+| Mass as drawn | 33.8 kg | 34.8 kg, of which the oil cooler stand-in is about 1 kg |
 
 - The turned positions are every 60° of two crank turns for the unmodified engine and every 120° for the modified one, which differs in no part that the crank moves except the pistons and starter gears.
 - The volume above the piston is counted on a 0.75 mm grid. The size of the combustion chamber was set so that the unmodified engine comes to 13:1, so this result does not confirm the chamber's shape.
@@ -82,8 +83,9 @@ Measured in both engines as generated from this source:
 7. The contact check shows that parts touch in one position. It does not show that they are fastened.
 8. These catalogued parts are not drawn: the fifteenth case screw, one M6x25 screw per head, the head bolt washers, the crank thrust washers, valve stem seals, lower spring cups, exhaust valve shims, piston pin clips, the flywheel washer and shaft keys, the oil pressure and non-return valves, the selector index lever, and the water pump flange and seals.
 9. These sizes differ from the parts catalogue or the scan: the gear lever shaft is 13.9 mm where its seal is 15 mm inside; the oil pump idler pin is 10.4 mm where its needle cage is 11 mm inside; one needle bearing is drawn under the starter ring gear where the catalogue lists two; the primary gearbox shaft has a 21 mm core where its circlips are for 25 mm; the oil pump housing is 12 mm long, although its rotors are 19 and 8 mm wide; and the starter motor is 42 mm in diameter, although the scan gives about 48.7 mm, because the larger body runs into the case halves as they are drawn.
-10. The output bearing beside the sprocket stands 52.5 mm from the centre plane, where the case halves have its seat. A sum from the seal and spacer gives about 69 mm (calculated, issue #176). This is not resolved, and it affects the bearing's load.
-11. The cam chain needs about 79 links at the assumed 6.35 mm pitch (calculated). The number on an RXV 450 is not known.
+10. The position of the output shaft bearing beside the sprocket is inferred. It is drawn 68.6 mm from the centre plane, against the oil seal, because the service manual's photograph of the outside of the case (p. 3-80) shows the rollers directly behind the seal's seat. The figure is calculated from the scanned case face (81.1 mm, measured), the 5 mm seal and half the bearing. The RXV's 14 mm spacer gives 69.4 mm instead (calculated), so a gap of 0.8 mm is left there. The photographs of the inside (pp. 3-77 and 3-78) show the bearing only a few millimetres below the ring round it. The ring that fills the space from the gearbox floor to the bearing is drawn, with one plate and screw that hold it. The circlip is not drawn, because its place cannot be read. A measurement on a bare case half would settle the position.
+11. The gearbox floor in the generator half stands 57 mm from the joint round the output shaft bearing and 50 mm round the input shaft bearing. Both are scaled from three photographs in the service manual (pp. 3-77 and 3-78), solved together. The ranges are 53 to 60 mm and 47 to 54 mm, and nobody has measured either on a case. Round the shift drum the floor stays at 45 mm (assumed), because the scan has the outside of the case at 51 to 53 mm there (measured). The input shaft bearing is drawn flush with the floor round it, so its middle stands at 56 mm. The same photographs put the drum bearing's face at 45 to 53 mm, where 42 mm is drawn. It has not been moved, because the scanned outside leaves no room for it more than about 3 mm deeper.
+12. The cam chain needs about 79 links at the assumed 6.35 mm pitch (calculated). The number on an RXV 450 is not known.
 
 ## Build and check
 

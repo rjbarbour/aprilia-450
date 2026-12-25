@@ -158,6 +158,9 @@
   "drum_bearing_right": "Bearing steel",
   "drum_bearing_left": "Bearing steel",
   "out_seal": "NBR",
+  "out_ring": "Steel",
+  "bearing_plate": "Steel",
+  "plate_screw": "Steel",
   "shift_drum": "Aluminium",
   "fork_shaft_a": "Steel",
   "fork_shaft_b": "Steel",
@@ -189,6 +192,9 @@
   "oil_cooler": "Aluminium and oil"
  },
  "gaps": {
+  "bearing_plate | case_left": 0.0,
+  "bearing_plate | out_ring": 0.0,
+  "bearing_plate | plate_screw": 0.0,
   "case_left | case_right": 0.0,
   "case_left | case_screw_1": 0.0,
   "case_left | case_screw_10": 0.0,
@@ -221,11 +227,13 @@
   "case_left | idler_pin": 0.2,
   "case_left | lay_bearing_left": 0.01,
   "case_left | lay_shaft": 0.99,
-  "case_left | main_bearing_left": 0.01,
+  "case_left | main_bearing_left": 0.0,
   "case_left | main_shell_left": 0.01,
   "case_left | mainshaft": 0.1,
   "case_left | out_bearing_left": 0.0,
+  "case_left | out_ring": 0.01,
   "case_left | out_seal": 0.01,
+  "case_left | plate_screw": 0.01,
   "case_left | rear_barrel": 0.0,
   "case_left | rear_gasket": 0.0,
   "case_left | rear_head": 0.85,
@@ -476,6 +484,8 @@
   "oil_pump_gear | oil_pump_pin": 0.0,
   "one_way_clutch | starter_double": 0.95,
   "one_way_clutch | starter_ring": 0.05,
+  "out_bearing_left | out_ring": 0.0,
+  "out_bearing_left | out_seal": 0.26,
   "out_bearing_left | output_shaft": 0.01,
   "out_bearing_right | output_shaft": 0.01,
   "out_seal | output_shaft": 0.01,
@@ -563,10 +573,10 @@
   "oil_cooler": ["clutch_cover", 26.41]
  },
  "sources": {
-  "dimensions.csv": "8c5264aed93ab4df",
-  "modified.csv": "66be69e01d061f42",
+  "dimensions.csv": "114bbc935492fe63",
+  "modified.csv": "ac2f9deadb9d532b",
   "geometry.py": "e078f6e860ea081d",
-  "parts.py": "2db1b375589fbfa7",
-  "generate.py": "2622ccebf1027115"
+  "parts.py": "aded5666dc035594",
+  "generate.py": "cdb081eb1e400110"
  }
 }

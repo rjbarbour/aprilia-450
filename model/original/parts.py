@@ -457,14 +457,14 @@ part('push_rod', 'Clutch lifter', '#8f959c', STEEL, '''
 part('mainshaft', 'Gearbox primary shaft with gears', '#858b93', STEEL, '''
   // Order from the generator side: 2nd, 4th, 3rd, 5th (documented, manual p. 137), then 1st cut on the shaft. rough: gear planes, widths and modules are assumed or calculated; dogs, bushes and circlips are not drawn
   sketch core_plan on yz(-42.8) { c = circle(d: 21) }
-  core = extrude(core_plan, 84.4)
+  core = extrude(core_plan, $main_brg_left_x - main_brg_left_w/2 - 0.3 + 42.8$)
   sketch right on yz(-112) { c = circle(d: $main_brg_right_bore$) }
   right_end = extrude(right, 69.3)
   // Clutch nut thread
   sketch nut_plan on yz(-119) { c = circle(d: $clutch_nut_d$) }
   nut_end = extrude(nut_plan, 7.1)
-  sketch left on yz(41.6) { c = circle(d: $main_brg_left_bore$) }
-  left_end = extrude(left, 12.3)
+  sketch left on yz($main_brg_left_x - main_brg_left_w/2 - 0.3$) { c = circle(d: $main_brg_left_bore$) }
+  left_end = extrude(left, $main_brg_left_w + 0.2$)
   $main_gears$
   frame clutch_nut_seat = place(origin: [-117.04, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   $spring_frames$
@@ -478,8 +478,8 @@ part('output_shaft', 'Gearbox secondary shaft', '#858b93', STEEL, '''
   sketch left on yz(44.8) { c = circle(d: $out_brg_left_bore$) }
   left_end = extrude(left, $out_end - 44.8$)
   // The collar runs in the 32 x 40 x 5 seal and stops the sprocket (measured)
-  sketch collar_plan on yz(60.2) { c = circle(d: $out_seal_bore$) - circle(d: $out_brg_left_bore - 0.1$) }
-  collar = extrude(collar_plan, $collar_end - 60.2$)
+  sketch collar_plan on yz($out_brg_left_x + out_brg_left_w/2 + 0.05$) { c = circle(d: $out_seal_bore$) - circle(d: $out_brg_left_bore - 0.1$) }
+  collar = extrude(collar_plan, $collar_end - out_brg_left_x - out_brg_left_w/2 - 0.05$)
   frame sprocket_seat = place(origin: [$collar_end + 0.05$, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   end_hole = cut(along: [[$out_end + 1$, 0, 0], [$out_end - 22$, 0, 0]], d: 10)
   ''' + AXIS, 'made by forge then machine then heat_treat')
@@ -499,17 +499,24 @@ part('bearing', 'Ball or needle bearing', '#c8ccd1', 'material "Bearing steel" (
   param outer: length = 52 in 12..80 "Outside diameter"
   param width: length = 15 in 4..30 "Width"''')
 
-part('roller_bearing', 'Proposed roller bearing, NUP 205 ECP', '#d08a3c', 'material "Bearing steel" (density: 0.0078 g/mm3)', '''
-  // In place of a ball bearing of the same documented size. rough: ring thickness, rollers and their number are assumed, and the cage is not drawn
+ROLLERS = '''
   sketch rings_plan on xy { rings = circle(d: $out_brg_left_od - 0.02$) - circle(d: 46.5) + circle(d: 31.5) - circle(d: $out_brg_left_bore + 0.02$) }
   rings = extrude(rings_plan, $out_brg_left_w$, both: true)
   sketch rollers_plan on xy { rollers = spin(circle(r: 3.74, center: [19.5, 0]), count: 13) }
   rollers = extrude(rollers_plan, 11, both: true)
-  // The lips that hold the shaft endways stand just clear of the rollers
-  sketch lip_plan on xy(5.55) { lip = circle(d: $out_brg_left_od - 0.02$) - circle(d: 44) + circle(d: 34) - circle(d: $out_brg_left_bore + 0.02$) }
+  // The lips stand just clear of the rollers
+  sketch lip_plan on xy(5.55) { lip = circle(d: $out_brg_left_od - 0.02$) - circle(d: 44)%s }
   lip = extrude(lip_plan, 1.95)
   lip_far = mirror(lip, across: xy)
-  ''' + BASE, 'bought')
+  ''' + BASE
+
+part('roller_bearing', 'Output shaft roller bearing', '#c8ccd1', 'material "Bearing steel" (density: 0.0078 g/mm3)', '''
+  // The outer ring's lips and the 13 rollers are documented (service manual pp. 3-77 to 3-80). rough: ring thickness and roller size are assumed. The photographs do not show the inner ring, so it is drawn without lips (assumed). The cage is not drawn'''
+     + ROLLERS % '', 'bought')
+
+part('nup_bearing', 'Input shaft roller bearing, NUP 205 ECP', '#d08a3c', 'material "Bearing steel" (density: 0.0078 g/mm3)', '''
+  // In place of a ball bearing of the same documented size (decision D-30). rough: ring thickness, rollers and their number are assumed, and the cage is not drawn'''
+     + ROLLERS % ' + circle(d: 34) - circle(d: $out_brg_left_bore + 0.02$)', 'bought')
 
 part('shift_drum', 'Selector drum', '#70767e', 'material "Aluminium" (density: 0.0027 g/mm3)', '''
   // Aluminium is documented (course p. 38). rough: the drum and the runs of its three tracks are assumed; the bearing sizes are documented
@@ -554,6 +561,26 @@ part('oil_seal', 'Oil seal', '#26282b', 'material "NBR" (density: 0.0014 g/mm3)'
   ''' + BASE, 'bought', '''param inner: length = 32 in 8..40 "Inside"
   param outer: length = 40 in 14..52 "Outside"
   param width: length = 5 in 3..8 "Width"''')
+
+part('bearing_ring', 'Retaining ring for the output shaft bearing', '#c3c7cc', STEEL, '''
+  // Base: the gearbox floor. The circlip in the photograph is not drawn, because its place cannot be read
+  sketch plan on xy { ring = circle(d: $out_ring_od - 0.02$) - circle(d: $out_ring_bore$) }
+  ring = extrude(plan, $out_ring_w$)
+  ''' + BASE, 'bought')
+
+part('bearing_plate', 'Plate for the retaining ring', '#c9a53c', STEEL, '''
+  // Base: the gearbox floor at the screw, X toward the output shaft. rough: outline simplified from the photograph, thickness assumed
+  sketch plan on xy(-2) { plate = polygon([[10.5, -6], [10.5, 6], [-2, 8.5], [-6.5, 4], [-6.5, -4], [-2, -8.5]], corner: 1.5) - circle(d: 6) }
+  plate = extrude(plan, 2)
+  ''' + BASE, 'bought')
+
+part('plate_screw', 'Screw for the retaining plate', '#3d4147', STEEL, '''
+  // rough: size and length are assumed. The thread is drawn plain at its tapping size
+  sketch head_plan on xy(-5) { head = circle(d: 10.5) }
+  head = extrude(head_plan, 3)
+  sketch shank_plan on xy(-2) { shank = circle(d: 4.96) }
+  shank = extrude(shank_plan, 10)
+  ''' + BASE, 'bought')
 
 # ---------------------------------------------------------------- starting and charging
 part('starter', 'Starter motor', '#2d3035', 'material "Starter motor" (density: 0.0042 g/mm3)', '''
