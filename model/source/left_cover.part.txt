@@ -39,7 +39,8 @@ part "Alternator cover" {
   sketch stator_ring_plan on yz(face + 31) { ring = circle(r: 19.9) - circle(r: 17) }
   stator_ring = extrude(stator_ring_plan, 10)
   frame stator_face = place(origin: [face + 33, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
-  stator_taps = hole(stator_face, at: ring(center: [0, 0], d: 54, count: 3), thread: "M5", depth: 9.5, thread_depth: 9)
+  // why: the holes were 9.5 mm deep and left 1.5 mm to the outside, most of which the drill's point would have taken. Finish them with a bottoming tap
+  stator_taps = hole(stator_face, at: ring(center: [0, 0], d: 54, count: 3), thread: "M5", depth: 8, thread_depth: 7)
   frame sensor_face = place(origin: [124, 70 * sensor_c, 70 * sensor_s], z: [0, sensor_c, sensor_s], x: [1, 0, 0])
   sensor_tap = hole(sensor_face, at: [0, 0], thread: "M10x1", depth: 16)
   frame sensor_tip = place(origin: [124, 58.2 * sensor_c, 58.2 * sensor_s], z: [0, sensor_c, sensor_s], x: [1, 0, 0])

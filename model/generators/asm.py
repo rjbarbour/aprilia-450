@@ -129,8 +129,9 @@ t.use('lay_circlip', 'circlip', bore=21); t.fix('lay_circlip_in', 'lay_circlip_s
 t.use('lay_bearing_right', 'bearing', bore=15, outer=32, width=9); t.fix('lay_bearing_right_in', 'right_lay_bearing', 'lay_bearing_right.base')
 # The guide and blade are drawn in the chain's own axes, so they go on the same frames as the chains (chainpath.py)
 for cy in ('front', 'rear'):
-    for n in ('chain', 'guide', 'blade'):
-        t.use('%s_%s' % (cy, n), {'chain': 'cam_chain'}.get(n, 'chain_' + n)); t.fix('%s_%s_on' % (cy, n), 'chain_' + cy, '%s_%s.base' % (cy, n))
+    for n in ('chain', 'guide', 'blade', 'blade_face'):
+        t.use('%s_%s' % (cy, n), {'chain': 'cam_chain'}.get(n, 'chain_' + n), **({'foot': CHAIN['foot_' + cy]} if n == 'guide' else {})); t.fix('%s_%s_on' % (cy, n), 'chain_' + cy, '%s_%s.base' % (cy, n))
+    t.use(cy + '_face_pin', 'dowel_pin', d=CHAIN['blade']['pin'][1], length=10); t.fix(cy + '_face_pin_in', cy + '_blade.face_pin', cy + '_face_pin.joint_face')
 
 # ---------------------------------------------------------------- cylinders, each in its own axes: origin on the case deck, Z up the bore
 sys.path.insert(0, str(paths.GENERATORS)); import camgeom

@@ -647,3 +647,25 @@ Drafting choices made by Claude, not by the owner, for issue #259. They complete
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a measured bolt whose head is wider than 13 mm or higher than 6.73 mm, or a rod maker who supplies rods with other bolts.
+
+## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-1798161279-c80a/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
+
+- **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 121 MPa, 3.5 times below its fatigue strength (recalled). The nylon blade would have reached 46 MPa, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
+- **Tensioner.** Its tip needs a radius of 10 mm, so that it does not press too hard on the steel. No tensioner is chosen yet.
+- **Known fault, still to be corrected.** At 1% wear the chain bends by about 25 degrees over the blade's end. At 9,000 rpm that raises the force at the tensioner to about 395 N, and the contact stress there to about 2,170 MPa, above the limit of 2,055 MPa (calculated by hand). The blade's end needs a wider curve, which stays open on issue #279.
+- **Guide.** It stays in nylon. A foot at its free end stops 0.5 mm from the tunnel's wall, and is meant to limit how far the chain can bend it.
+- **Stator screws.** Their holes in the alternator cover are 8 mm deep instead of 9.5, and the screw heads are sunk 1.5 mm less.
+- **Weight.** The engine is 0.06 kg heavier.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Nylon with 50% glass, moulded, with a plain nylon face | Production engines use it, but a pair of blades would need a mould tool |
+| An aluminium plate of the same shape | Its fatigue strength of 95 MPa ([MakeItFrom](https://makeitfrom.com/material-properties/6082-T6-Aluminum), documented for 6082-T6) is below the stress, and the tensioner's steel tip would dent it |
+| A deeper blade of plain nylon | At 11 mm the stress would be about 14 MPa (from issue #279), too near the hot yield strength for a repeated load |
+| A steel plate in the guide too | The guide's screw holes leave too little depth for one without moving them in the barrel |
+
+**Interface.** No frame mount, output shaft or port face moves. No case half, barrel or head changes shape.
+
+Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
