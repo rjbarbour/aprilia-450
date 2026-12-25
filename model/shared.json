@@ -584,6 +584,7 @@
     {"in": ["oil_elbow_45.part.txt"], "text": "[{cooler_feed_thread / 2 - 0.9}, -9], [{cooler_feed_thread / 2 - 0.9}, 0], [7.5, 0]"},
     {"in": ["cases.py"], "text": "cooler_return_tap = hole(cooler_return_seat, at: [0, 0], thread: \"M{oil_union_thread}x1.5\""},
     {"in": ["cases.py"], "text": "'''+on_roof(-15)+''']], d: {oil_union_thread - 1.5})", "why": "drilled for a 1.5 mm pitch"},
+    {"in": ["cases.py"], "text": "'''+on_roof(-15, OUT_X)+''']], d: {oil_union_thread - 1.5})", "why": "drilled for a 1.5 mm pitch"},
     {"in": ["cases.py"], "text": "'''+on_breather(-13)+''']], d: {oil_union_thread - 1.5})"},
     {"in": ["cases.py"], "text": "'''+str(RETURN_UX)+''', -20, -86]], d: {oil_union_thread - 1.5})"},
     {"in": ["cases.py"], "text": "'''+str(FEED_UX)+''', -20, -86]], d: {oil_feed_thread - 1.5})"},

@@ -9,6 +9,7 @@ Run from the repository root:
 Needs what tools/cylinder needs, and pressures.npz beside this script. Every result is calculated from inputs with the
 status given in the inputs files, most of them assumed. Nothing has been built or measured.
 """
+import copy
 import json
 import math
 import sys
@@ -98,60 +99,53 @@ def taper():
 
 # Gearbox bearings
 
-PLACES = {SIDE: ("out", 0), "Output shaft, right": ("out", 1), "Input shaft, left": ("main", 0), CLUTCH: ("main", 1)}
+PLACES = {SIDE: ["out", 0], "Output shaft, right": ["out", 1], "Input shaft, left": ["main", 0], CLUTCH: ["main", 1]}
 
 
-def rating_life(build, runs, place, dynamic, power):
-    """Hours of rating life of one gearbox bearing over the ride, as in duty.bearing_life. `place` is its shaft and side."""
-    shaft, side = place
-    damage = 0
-    for s, r in zip(duty.STATES, runs):
-        if s["gear"]:
-            a, b = duty.TEETH[s["gear"] - 1]
-            rpm = r["rpm"] * duty.PRIMARY[0] / duty.PRIMARY[1] * (a / b if shaft == "out" else 1)
-            load = duty.BOX["shock"] * duty.shaft_loads(s["gear"], r["torque"], build.sprockets[0], PLANES)[shaft][side]
-            damage += s["share"] * rpm * 60 / 1e6 * (load / dynamic / 1000) ** power
-    return 1 / damage
+def lives(build, runs, rollers):
+    """Hours of rating life of each gearbox bearing over the ride, with roller bearings in the places listed."""
+    build = copy.copy(build)
+    build.rollers = rollers
+    found = duty.bearing_life(build, runs)
+    return {name: found[tuple(place)][0] for name, place in PLACES.items()}
 
 
 def bearing(builds, runs):
-    shock = duty.BOX["shock"]
-    dynamic, roller = get("bearing", "roller")
-    ball = lambda place: duty.BOX["ratings"][place[0]][place[1]]  # noqa: E731
+    shock, roller = duty.BOX["shock"], duty.BOX["roller"]["static"]
+    fitted = builds["Original"].rollers
+    kinds = {"ball": (duty.BOX["static_rating"], get("bearing", "ball_target")), "roller": (roller, get("bearing", "roller_target"))}
     rows, factors = [], {}
-    for where in (SIDE, CLUTCH):
-        kinds = [("ball, as fitted", ball(PLACES[where]), duty.BOX["static_rating"], 3, get("bearing", "ball_target")),
-                 ("roller, NUP 205 ECP", dynamic, roller, get("bearing", "roller_exponent"), get("bearing", "roller_target"))]
-        for name in ("Original", "Modified original"):
-            b = builds[name]
-            pull, _, loads = duty.hardest_pull(b.sprockets, PLANES)
-            load = loads[where] / 1000
-            for kind, c, c0, power, target in kinds[:1] if name == "Original" else kinds:
-                factors[where, name, kind] = c0 / load / shock
-                rows.append([where, f"{name}, {b.sprockets[0]}/{b.sprockets[1]}", kind, f"{pull / 1000:.1f}", f"{load:.1f}", f"{load * shock:.1f}", f"{c0:g}", f"{c0 / load / shock:.2f}", f"{target:g}", f"{c0 / load:.2f}", f"{rating_life(b, runs[name], PLACES[where], c, power):,.0f}"])
+    for where, name, kind, note in ((SIDE, "Original", "roller", "as fitted"), (SIDE, "Modified original", "roller", "as fitted"),
+                                    (CLUTCH, "Original", "ball", "as fitted"), (CLUTCH, "Modified original", "ball", "as fitted"), (CLUTCH, "Modified original", "roller", "D-30")):
+        b, (c0, target) = builds[name], kinds[kind]
+        pull, _, loads = duty.hardest_pull(b.sprockets, PLANES)
+        load = loads[where] / 1000
+        hours = lives(b, runs[name], fitted if note == "as fitted" else b.rollers)[where]
+        factors[where, name, kind] = c0 / load / shock
+        rows.append([where, f"{name}, {b.sprockets[0]}/{b.sprockets[1]}", f"{kind}, {note}", f"{pull / 1000:.1f}", f"{load:.1f}", f"{load * shock:.1f}", f"{c0:g}", f"{c0 / load / shock:.2f}", f"{target:g}", f"{c0 / load:.2f}", f"{hours:,.0f}"])
     b = builds["Modified original"]
     most = original.D["out_end"] - (PLANES["sprocket"] - original.D["collar_end"])
     worst = duty.hardest_pull(b.sprockets, PLANES | {"sprocket": most})[2][SIDE] / 1000
-    # The spacer runs from the bearing to the sprocket's seat, if it touches both
-    near = original.D["collar_end"] - get("bearing", "spacer") - float(original.D["out_brg_left"].split("x")[2]) / 2
+    near = near_seat()
     closer = duty.hardest_pull(b.sprockets, PLANES | {"out": (near, PLANES["out"][1])})[2][SIDE] / 1000
     seat, factors["near"] = PLANES["out"][0], roller / closer / shock
-    ball_near = duty.BOX["static_rating"] / closer / shock
-    lives = {name: rating_life(b, runs["Modified original"], place, ball(place), 3) for name, place in PLACES.items()}
-    rollers = [rating_life(b, runs["Modified original"], place, dynamic, get("bearing", "roller_exponent")) if name in (SIDE, CLUTCH) else lives[name] for name, place in PLACES.items()]
     out = ["## Gearbox bearings", "",
            "The two bearings of 25 x 52 x 15 mm in the hardest first-gear pull: all the weight of motorcycle and rider on the rear wheel and the tyre about to slip. The positions of the gears, bearings and sprocket are those drawn in the model of the original engine. "
-           "First gear is at the clutch end there, as the service manual shows it (documented, reference data section 4, item 17). The exact positions of the gears and bearings are assumed.", ""]
+           "First gear is at the clutch end there, as the service manual shows it (documented, reference data section 4, item 17). The exact positions of the gears and bearings are assumed.", "",
+           "Aprilia fitted a roller bearing beside the sprocket and a ball bearing at the clutch end of the input shaft (documented, reference data section 11). D-30 puts a roller bearing of the same size, NUP 205 ECP, at the clutch end. The roller bearings' ratings are SKF's; that Aprilia's bearing has the same ones is inferred.", ""]
     out += mod.table(["Bearing", "Engine and sprockets", "Kind", "Chain pull, kN", "Load, kN", f"Load with the shock factor of {shock:g}, kN", "Static rating, kN", "Factor with shock", "Target", "Factor without shock", "Rating life over the ride, h"], rows)
     out += [f"The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for {get('bearing', 'ball_impact'):g} on a ball bearing and {get('bearing', 'roller_impact'):g} on a roller bearing under impact load. Those compare with the factor without shock.", "",
             f"**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at {seat:g} mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at {near:.1f} mm instead, if the spacer touches both the bearing and the sprocket (assumed). "
-            f"The load on 15/44 would then be {closer:.1f} kN, and the factor with shock {ball_near:.2f} for the ball bearing and {factors['near']:.2f} for the roller bearing.", "",
-            f"With the sprocket at the far end of its shaft the load beside it is {worst:.1f} kN, and the roller bearing's factor with shock is {roller / worst / shock:.2f}.", "",
+            f"The load on 15/44 would then be {closer:.1f} kN, and the factor with shock {factors['near']:.2f}.", "",
+            f"With the sprocket at the far end of its shaft the load beside it is {worst:.1f} kN, and the factor with shock is {roller / worst / shock:.2f}.", "",
             "The static rating marks the load that starts to dent the bearing's tracks, not the load that breaks it. A bearing past it runs rougher and wears out sooner.", "",
-            "Rating life of the ball bearings in the modified engine over the ride:", ""]
-    out += mod.table(["Bearing", "Life, h"], [[n, f"{h:,.0f}"] for n, h in lives.items()] + [["The four as a set", f"{duty.set_life(list(lives.values())):,.0f}"], ["The set, with roller bearings beside the sprocket and at the clutch", f"{duty.set_life(rollers):,.0f}"]])
-    out += ["`tools/duty` gives other lives for the modified engine, because it uses the positions drawn in the custom engine, where first gear is at the sprocket end.", ""]
+            "The life of the four bearings together, and the ways to lengthen it, are in [`gearbox.md`](gearbox.md).", ""]
     return out, factors
+
+
+def near_seat():
+    """Middle of the bearing beside the sprocket, mm from the centre plane, if the spacer touches both the bearing and the sprocket's seat."""
+    return original.D["collar_end"] - get("bearing", "spacer") - float(original.D["out_brg_left"].split("x")[2]) / 2
 
 
 # Oil temperature

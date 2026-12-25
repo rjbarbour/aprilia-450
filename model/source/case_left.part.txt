@@ -161,6 +161,12 @@ part "Crankcase, left half" {
   sketch chest_drain_foot_plan on yz(14) { foot = slot(from: [65.5, -78.5], to: [54.41, -78.76], width: 13) }
   chest_drain_foot = extrude(chest_drain_foot_plan, 14, down: true)
 
+  // why: the hollow between the cylinders is the breather chamber. A plate screwed to these two bosses closes the hollow across its width and is the oil separator, so the gas that leaves the engine has to pass the plate's holes. The bosses stand in two corners of the hollow, clear of its lowest corner, where the oil runs away
+  // rough: the bosses' faces are machined when the joint face is
+  sketch separator_boss_plan on yz(61) { bosses = circle(r: 5.5, center: [-45.07, 111.82]) + rect(6, 6, center: [-49.30, 111.46], turn: 139.9 deg) + circle(r: 5.5, center: [-1.9, 120.6]) + rect(6, 6, center: [2.14, 121.90], turn: 62.9 deg) }
+  separator_bosses = extrude(separator_boss_plan, 47, down: true)
+  outlet_boss = tube(along: [[34, -39.03, 136.89], [34, -26.78, 126.60]], d: 21)
+
   // Cylinder mouths: barrel spigot, then clearance for the piston skirt
   sketch f_mouth_plan on front_cut { m = circle(d: 86.2) }
   front_mouth = cut(f_mouth_plan, depth: 48)
@@ -318,6 +324,14 @@ part "Crankcase, left half" {
   cooler_return_boss = tube(along: [[22.55, -79.19, -65.29], [13.84, -80.84, -63.74]], d: 22)
   frame cooler_return_seat = place(origin: [13.84, -80.84, -63.74], z: [-0.96782, -0.18324, 0.17245], x: [0, -0.68232, 0.73105])
   cooler_return_tap = hole(cooler_return_seat, at: [0, 0], thread: "M14x1.5", depth: 11, thread_depth: 8)
+  frame separator_seat = place(origin: [14, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame separator_tap_face = place(origin: [14, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  separator_taps = hole(separator_tap_face, at: [[-45.07, -111.82], [-1.9, -120.6]], thread: "M4", depth: 10, thread_depth: 9)
+  // why: this union is the engine's outlet for gas. It stands in the second room, behind the separator
+  outlet_thread = cut(along: [[34, -39.80, 137.53], [34, -26.01, 125.96]], d: 12.5)
+  frame crank_breather_seat = place(origin: [34, -39.03, 136.89], z: [0, -0.766, 0.6428], x: [1, 0, 0])
+  // why: one of the pump's rotor sets draws oil and gas from the alternator chest, and the chest had no way for gas to come in. The pressure there would have fallen to half of the air's in about 5 seconds (calculated). This hole lets gas in from the second room, at the hollow's lowest corner, so the oil that the separator stops is meant to run out through it
+  chest_vent = cut(along: [[59, -25.5, 94], [66, -25.5, 94]], d: 7)
   frame world_fix = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame crank_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_axis = place(origin: [0, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])

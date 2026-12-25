@@ -12,6 +12,7 @@ up = np.array([-42, 45]) / 61.5549
 dfoot = np.array([-30, -100]) + 44 * up                      # where the inlet port leaves the tower floor
 CO = O['cooler']; inlet = [np.array(p) for p in CO['inlet']]; mouth = CO['valve'][0] - CO['valve'][1]      # x of the gallery's mouth, which the valve closes
 RR = [np.array(p) for p in O['relief_return']]
+VT = [np.array(p) for p in O['vent']]; CV = O['chest_vent'][:2]; rn = np.array([0] + O['rn']); roof = np.array(O['roof']); shift = np.array([O['outlet_x'] - O['roof'][0], 0, 0])
 import re
 _c = open(root + '/crank.part.txt').read(); rise = float(re.search(r'param feed_rise: length = ([\d.]+)', _c).group(1))
 def _par(name): return float(re.search(r'param %s: length = ([\d.]+)' % name, _c).group(1))
@@ -35,15 +36,17 @@ segs = [
  ('pressure drilling to the relief valve\'s nose', P3(px, O['relief']), P3(-57.2, O['relief'])),
  ('relief valve\'s cavity down into the tank feed slot', *RR[1:]),
  ('breather, outside to the gearbox', np.array(O['breather']) + 1 * np.array([0] + O['bn']), np.array(O['breather']) - 33 * np.array([0] + O['bn'])),
- ('breather passage, crank chamber to the valve port', P3(O['vent'][0][0], O['vent'][0][1:]), P3(O['vent'][1][0], O['vent'][1][1:])),
- ('breather valve port, as far as the petal', P3(O['vent'][1][0], O['reed'][1:]), P3(O['reed'][0] + 1.9, O['reed'][1:])),
- ('breather union, hollow to outside', np.array(O['roof']) - 15 * np.array([0] + O['rn']), np.array(O['roof']) + 1 * np.array([0] + O['rn'])),
+ ('breather valve port, as far as the petal', P3(VT[-1][0], O['reed'][1:]), P3(O['reed'][0] + 1.9, O['reed'][1:])),
+ ('oil tank vent union, outside to the first room', roof - 15 * rn, roof + 1 * rn),
+ ('outlet union, second room to outside', roof + shift - 15 * rn, roof + shift + 1 * rn),
+ ('vent, first room to the clutch chest', P3(-58, CV), P3(-65.5, CV)),
+ ('vent, second room to the alternator chest', P3(58, CV), P3(65.5, CV)),
 ]
 rows = []; tag = []
 # round the channel behind each main shell, through the shell's hole, and once round the groove in its upper half
 a0, a1 = O['feed_turn'] + 360, O['shell_turn']
 arc = lambda x, rr, u, v: [np.array([x, rr * math.cos(math.radians(t)), rr * math.sin(math.radians(t))]) for t in np.linspace(u, v, 60)]
-routes = []
+routes = [('breather passage, crank chamber to the valve port', [a + (b - a) * t for a, b in zip(VT, VT[1:]) for t in np.linspace(0, 1, 20)])]
 for side, x in (('left', fx), ('right', -fx)):
     routes += [('%s channel behind the shell' % side, arc(x, 22, a0, a1)), ('%s shell hole' % side, [P3(x, np.array([math.cos(math.radians(a1)), math.sin(math.radians(a1))]) * q) for q in np.linspace(22, 19.45, 12)]), ('%s groove, upper half' % side, arc(x, 19.4, 4, 176))]
     routes += [('%s journal, straight across' % side, [np.array([x, 0, z]) for z in np.linspace(-mainr + .5, mainr - .5, 40)])]
@@ -53,7 +56,7 @@ for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
 f = paths.scratch('oilpath.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
-paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.reed_valve,lube.crank_breather_union,lube.reed_screw_a,lube.reed_screw_b,lube.relief_valve')
+paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.reed_valve,lube.crank_breather_union,lube.tank_vent_union,lube.separator,lube.reed_screw_a,lube.reed_screw_b,lube.relief_valve')
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):

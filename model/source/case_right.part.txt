@@ -171,10 +171,10 @@ part "Crankcase, right half" {
     pockets = offset(offset(raw, -4), 2.5)
   }
   rear_deep_core = cut(rear_deep_plan, depth: 13.5)
-  // why: the crank chamber breathes out through a one-way valve, so that it runs below the pressure of the air and the pistons waste less work pumping. It used to breathe into the gearbox, which pushed engine oil mist into the gearbox oil on every stroke. The hollow between the cylinders, which was already there, is the breather chamber: the gas slows down in it and the oil is meant to drop out and run back through a small hole in the valve's plate
-  // rough: the valve's area and the drain are sized by a simple pressure model, not tested; the passage is cast with a core
-  sketch valve_seat_plan on yz(-17) { seat = slot(from: [-17.75, 90.43], to: [5.30, 125.55], width: 17) & core_shape(1) }
-  valve_seat = extrude(valve_seat_plan, 26, down: true)
+  // why: the crank chamber breathes out through a one-way valve, so that it runs below the pressure of the air and the pistons waste less work pumping. It used to breathe into the gearbox, which pushed engine oil mist into the gearbox oil on every stroke. The hollow between the cylinders is the breather chamber. In this half it is the first room, ahead of the separator, where the gas slows down and the larger drops are meant to fall out
+  // rough: the valve, the passage and the hoses are sized by a calculated model (tools/breather/), not tested
+  sketch valve_seat_plan on yz(-10) { seat = slot(from: [-17.75, 90.43], to: [5.30, 125.55], width: 20) & core_shape(1) }
+  valve_seat = extrude(valve_seat_plan, 22, down: true)
   roof_boss = tube(along: [[-22, -39.03, 136.89], [-22, -26.78, 126.60]], d: 21)
 
   // why: the oil drilling for the front cylinder head passes through hollows on its way up, so it has a cast tube of metal round it
@@ -222,15 +222,19 @@ part "Crankcase, right half" {
   frame thrust_outer = place(origin: [-66.9, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   tolerance main_bore_size = size(main_bore.wall, fit: "H6")
   lay_bore = cut(along: [[1, lay_y, lay_z], [-66, lay_y, lay_z]], d: 13)
-  breather_passage = cut(along: [[-33, 8, 57], [-25.5, -7.6, 105.9]], d: 12)
-  breather_port = cut(along: [[-16, -7.6, 105.9], [-26.5, -7.6, 105.9]], d: 12)
-  breather_drain = cut(along: [[-16, -9.22, 96.98], [-27.5, -9.22, 96.98]], d: 2)
+  // why: the passage is cored and bends twice, so that it passes between the lay shaft's bore, the rear barrel's mouth and the hole for that barrel's stud. A straight passage 12 mm wide came within 1.2 mm of the stud's axis (measured on the model). At 7 mm it changes the calculated pressure in the crank chamber by less than 0.01 bar
+  breather_passage = cut(along: [[-27, 2.5, 54], [-30.6, 0.8, 72.5], [-20.1, -2.7, 86.1], [-20, -8, 104.5]], d: 7, bend: 8)
+  breather_port = cut(along: [[-9, -7.6, 105.9], [-21, -7.6, 105.9]], d: 12)
+  breather_drain = cut(along: [[-9, -7.70, 97.00], [-21, -7.70, 97.00]], d: 2)
   sketch reed_room_plan on yz(1) { room = slot(from: [-15.01, 94.61], to: [-0.19, 117.19], width: 16) }
-  reed_room = cut(reed_room_plan, depth: 18)
-  frame reed_seat = place(origin: [-17, -7.6, 105.9], z: [1, 0, 0], x: [0, 0.5488, 0.836])
+  reed_room = cut(reed_room_plan, depth: 11)
+  frame reed_seat = place(origin: [-10, -7.6, 105.9], z: [1, 0, 0], x: [0, 0.5488, 0.836])
   reed_taps = hole(reed_seat, at: [[-13.5, 0], [13.5, 0]], thread: "M4", depth: 9, thread_depth: 7.5)
-  crank_breather_thread = cut(along: [[-22, -39.80, 137.53], [-22, -26.01, 125.96]], d: 12.5)
-  frame crank_breather_seat = place(origin: [-22, -39.03, 136.89], z: [0, -0.766, 0.6428], x: [1, 0, 0])
+  // why: the hose from the oil tank's vent joins here, in the first room, so the gas that the scavenge pumps carry to the tank passes the separator on its way out
+  tank_vent_thread = cut(along: [[-22, -39.80, 137.53], [-22, -26.01, 125.96]], d: 12.5)
+  frame tank_vent_seat = place(origin: [-22, -39.03, 136.89], z: [0, -0.766, 0.6428], x: [1, 0, 0])
+  // why: one of the pump's rotor sets draws from the clutch chest, and the chest had no way for gas to come in. This hole vents the chest to the first room, and drains the oil that falls there
+  chest_vent = cut(along: [[-59, -25.5, 94], [-66, -25.5, 94]], d: 7)
   mainshaft_bore = cut(along: [[-37, main_y, main_z], [-55, main_y, main_z]], d: 52)
   mainshaft_pass = cut(along: [[-54, main_y, main_z], [-66, main_y, main_z]], d: 30)
   // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. The first drafts had an open 30 mm hole here
