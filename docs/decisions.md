@@ -538,7 +538,7 @@ Reversal: a trial plug that moves with less force than calculated; or a crank th
 
 ## D-51 Radii on the sharp edges of the custom engine's cylinder heads (2026-12-24)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #249. It replaces the round pocket and the factors of D-48. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798156838-e9d7/head_strength.txt).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #249. It replaces the round pocket and the factors of D-48. D-58 replaces the factors given here, because they left out the higher pull of hot studs. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798156838-e9d7/head_strength.txt).
 
 - **Fault.** The upper edge of the coolant space over the exhaust ports was drawn sharp. The review on issue #249 meshed it finely and found factors of 0.90 to 1.23 against a target of 1.5, still falling as the mesh got finer. The mesh behind D-48 was too coarse there. The same kind of fault was then found on the other side of that wall: the two walls that carry the camshaft stand on the cam box floor with square ends, and a 1.0 mm mesh gave 0.82 to 0.97 there. With those two corrected, a fine mesh of the exhaust outlet gave 1.40 to 1.50 at three sharp corners: on both sides where the outlet meets the outer wall, and beside the lower screw lug of the exhaust pipe.
 - **Coolant space.** Its whole upper edge now has a 4 mm radius. The posts round the spark plug and the exhaust valve guides have 1.5 mm where they meet the roof, and the guides' posts have 1.5 mm at the foot. The back wall stands 2 to 4 mm further out, so that the coolant drilling opens in the flat roof, and has a 2 mm radius at its foot. This replaces the pocket. The least metal between the coolant and the exhaust ports stays 4.1 mm.
@@ -702,6 +702,32 @@ Drafting choices made by Claude, not by the owner, for items 1 and 2 of issue #1
 On a finer mesh the factors of the drawn piston and of the rod change by 0.04 or less. The trial piston's pin bore falls from 0.80 to 0.71 (calculated).
 
 No mount, output shaft or port face moves.
+
+## D-58 A changed cylinder head for the custom engine, for studs that pull harder when hot (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #249, #208 and #13. It replaces the factors of D-51. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-STUDSAVE/head_strength.txt).
+
+- **Fault.** D-51 used the cold clamp of the studs, 26.5 kN each, for every case. The head, barrel and case grow more than the steel studs, so the studs pull harder when hot. With those forces the head of D-51 had a lowest factor of 1.28 at full throttle, against a target of 1.5 (assumed).
+- **Stud forces.** Decision D-53 reduced the stud's shank to 7.5 mm and its clamp to 21 kN. Each stud then pulls 29.3 kN at 9,000 rpm and full throttle, 28.5 kN at a steady 70 mph and 27.5 kN with all metal at 100 °C, and up to 1.0 kN more at the strongest gas force. At full throttle 58% of the clamp lies at the bore's edge, and 61% of what the gas leaves. The load there is about 36% above its mean towards the inlet and exhaust sides, and 36% below it between them, with a gasket that is up to 0.04 mm thicker there. The head of D-51 has 1.44 with these forces.
+- **Coolant slots.** The end of the slot in the gasket face on the -x side stood beside the weakest place. The slot now stops 10 mm short of it. The slot on the +x side stops about 4 mm earlier than before, and the gasket's two openings move by up to 3 mm with it. Their area is 1% smaller. The ends of the slots are round.
+- **Coolant space.** The upper edge has a 5 mm radius instead of 4, and the posts have 2 mm instead of 1.5. A cone stands round the foot of each exhaust guide's post, because the radius there stopped where the leaning sleeve meets the upright post, and gave 1.41.
+- **Exhaust outlet.** The corner beside the lower screw lug has a 3.5 mm radius instead of 2.
+- **Mass.** Metal that carries little is taken away below the cam box on the inlet side, and from two bays beside the camshaft walls (#208). The bay on the -x side is 4 mm less deep, so that 5 mm of metal stays over the coolant's way out. The head weighs 2.04 kg instead of 2.27 kg.
+- **Air in the coolant.** The +x side chamber reaches 10.5 mm further towards the inlet side, and a 3 mm drilling leads the air from it to the coolant's way out (#13).
+- **Oil pocket.** The small pocket in the cam box floor left 0.3 mm of metal beside a stud hole. It is smaller and leaves about 4 mm.
+- **Result.** The lowest factor is 1.65 and 1.67 at 29.3 kN a stud and full throttle on the finer and the coarser mesh. The next figures are from the finer one. With studs tightened 15% more it is 1.62, at a steady 70 mph 1.78, and with all metal at 100 °C 2.01. With an even load round the bore's edge it is 1.63. A separate check with its own mesh gave 1.56 before the exhaust outlet's radius was made larger. The metal between the exhaust valves still reaches 260 °C, and its life in full warm-ups is the same as in D-51.
+- **Uncertainty.** With the strengths from plain tension tests the lowest factor is 1.41, below the target. If the whole clamp lay at the bore's edge it would be 1.39. With 40% to 80% there it is 1.62.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A lower clamp | The gasket needs about 20 kN a stud to seal a cold engine (calculated, #252; the need of 30 N/mm is assumed) |
+| A stud alloy that grows more with heat | It is not needed at 29.3 kN. Keep it for a gasket that needs more clamp than assumed |
+
+**Not covered.** The coolant's flow through the changed space has not been simulated; its film is carried over from the space before D-42. The 3 mm drilling is 120 mm long, passes 2.4 mm from an inlet guide's bore and needs a guide bush. The drilling between the exhaust valves leaves a thin edge where it enters the coolant space, which needs deburring. About 150 cm² of the walls is thinner than 3.5 mm, most of it as before, and a foundry has to say whether it can cast them. The tensioner's screw holes stop 1 mm from the chain tunnel, so their screws need thread sealant. The present shape was solved with the throttle flange's holes 1 mm deeper than they are now.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured stud force above 32.4 kN; a gasket maker's figure for the clamp or its share at the bore's edge outside the range above; a foundry that cannot cast the thin walls.
 
 ## D-59 Oil separator, thinner valve petal and vented side chests in the custom engine (2026-12-25)
 
