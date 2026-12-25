@@ -390,7 +390,7 @@ part "Cylinder head" {
   web_root = fillet(edges(near: [39, 56, 5.9]), 3)
   sketch ex_socket_plan on exhaust_face { ring = round(circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]), 4) - circle(d: 38.2) }
   ex_socket = extrude(ex_socket_plan, 6.4)
-  lug_root_a = fillet(edges(near: [26.41, 65.73, 1.22]), 2)
+  lug_root_a = fillet(edges(near: [26.41, 65.73, 1.22]), 3.5)
   lug_root_b = fillet(edges(near: [35.02, 59.24, 9.92]), 2)
   lug_root_c = fillet(edges(near: [10.91, 67.84, 40.2]), 2)
   lug_root_d = fillet(edges(near: [2.3, 74.32, 31.5]), 2)
