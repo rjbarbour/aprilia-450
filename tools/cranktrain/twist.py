@@ -23,7 +23,7 @@ SPEC = json.loads((bl.HERE / "inputs.json").read_text())
 G = {k: bl.value(v, k) for k, v in SPEC["geometry"].items()}
 M = {k: bl.value(v, k) for k, v in SPEC["masses"].items()}
 T = {k: bl.value(v, k) for k, v in SPEC["twist"].items() if k != "_note"}
-FLY = {k: bl.value(v, k) for k, v in json.loads((bl.ROOT / "tools/modified/inputs.json").read_text())["flywheel"].items()}
+FLY = {k: bl.value(v, k) for k, v in json.loads((bl.ROOT / "tools/modified/inputs.json").read_text())["flywheel"].items() if k.startswith("ring_")}
 CRANK = (bl.ROOT / "model/source/crank.part.txt").read_text()
 TRAIN = bl.Train(G, M)
 PRESSURES = np.load(bl.ROOT / "tools/cylinder/pressure-histories.npz")
@@ -211,27 +211,31 @@ def main():
     (x1, big), (x2, small) = TAPER
     angle, mean = math.atan((big - small) / (x2 - x1)), (big + small) / 2e3
 
-    def grip(nut):
-        """Torque that the taper passes by friction, N m, lowest and highest, for a torque on the nut."""
-        return [mu * nut / (factor * FLY["nut_thread"] / 1e3) * mean / (math.sin(angle) + mu * math.cos(angle))
-                for factor, mu in zip(sorted(FLY["nut_factor"], reverse=True), sorted(FLY["taper_friction"]))]
-    passes = grip(FLY["nut_torque"])
+    wedge = lambda mu: math.sin(angle) + mu * math.cos(angle)
+    frictions, factors = sorted(T["taper_friction"]), sorted(T["nut_factor"])
+    pulls = [T["nut_torque"] / (f * T["nut_thread"] / 1e3) for f in factors[::-1]]                 # on the crank's thread, N, lowest and highest
+    passes = [mu * pull * mean / wedge(mu) for mu, pull in zip(frictions, pulls)]
+    area = 2 * math.pi * mean * 1e3 * (x2 - x1) / math.cos(angle)                                   # of the taper, mm2
+    press = pulls[1] / (area * wedge(frictions[0]))                                                 # highest pressure on the taper, MPa
+    k2 = (T["hub_radius"] / mean / 1e3) ** 2
+    hoop = press * (k2 + 1) / (k2 - 1)                                                              # thick ring, at its bore
+    hub = math.sqrt(hoop ** 2 + hoop * press + press ** 2)                                          # von Mises, with the pressure across it
     ref = worst[LEVELS[-1], middle]["rotor"]
     tau = 16 * ref * 1e3 / (math.pi * (2 * big) ** 3) * T["stress_factor"]
     out.extend(["## What the joint and the shaft can carry", "",
-                f"1. The rotor's taper can pass about {passes[0]:.0f} to {passes[1]:.0f} N m by friction. That uses the drawn taper, the original's {FLY['nut_torque']} N m on the nut (documented) and an assumed range of friction. The key is not counted, because it only sets the rotor's position.",
-                f"2. The shear stress at the taper's large end is {tau:.0f} MPa at {ref:.0f} N m, with an assumed stress factor of {T['stress_factor']:g} for the keyway and the edge of the rotor's grip. The fatigue factor is {T['shear_fatigue'] / tau:.1f} on an assumed shear fatigue strength of {T['shear_fatigue']} MPa. The target is 1.5 (assumed).", ""])
+                f"1. The rotor's taper can pass about {passes[0]:.0f} to {passes[1]:.0f} N m by friction. That uses the drawn taper, {T['nut_torque']:g} N m on an M{T['nut_thread']:g} nut (chosen, decision D-52) and an assumed range of friction. The key is not counted, because it only sets the rotor's position.",
+                f"2. The shear stress at the taper's large end is {tau:.0f} MPa at {ref:.0f} N m, with an assumed stress factor of {T['stress_factor']:g} for the keyway and the edge of the rotor's grip. The fatigue factor is {T['shear_fatigue'] / tau:.1f} on an assumed shear fatigue strength of {T['shear_fatigue']} MPa. The target is 1.5 (assumed).",
+                f"3. The nut pulls the crank's thread with {pulls[0] / 1e3:.0f} to {pulls[1] / 1e3:.0f} kN. At the highest pull and the lowest friction the taper presses on the hub with {press:.0f} MPa. The stress at the hub's bore is then {hub:.0f} MPa (von Mises, a plain ring of {T['hub_radius']:g} mm outer radius), against a yield strength of {T['hub_yield']} MPa (recalled): a factor of {T['hub_yield'] / hub:.2f}. The key slot is left out.", ""])
 
-    lighter, tighter = T["rotor_lighter"], T["nut_tighter"]
-    top = [r for r in range(7500, int(LIMIT) + 1, 100)]
+    lighter = T["rotor_lighter"]
+    top = [r for r in range(7500, int(LIMIT) + 1, 50)]
     joint = {n: [sweep(HELD, z, top, rotor=-cut) for z in (low, middle)] for n, cut in (("As drawn", 0), *((f"Rotor {c} kg mm² lighter", c) for c in lighter))}
-    more = grip(tighter)
     out.extend(["## The rotor's joint on the strongest cycles", "",
                 f"The engine's torque is held to {cases().CAP:g} N m, as in `tools/loadcases`, and the pressures are those of the strongest single cycles, {STRONG - 1:.0%} above the mean cycle. Speeds from {top[0]:,} to {top[-1]:,} rpm, where the resonance is.", ""])
     table(["Rotor", "Lowest frequency, Hz", f"Rotor to crank with {low:.0%} damping, N m", f"With {middle:.0%} damping, N m"],
           [[n, f"{a['hz'][0]:,.0f}", f"{a['rotor']:.0f} at {a['rotor_rpm']:,.0f} rpm", f"{b['rotor']:.0f} at {b['rotor_rpm']:,.0f} rpm"] for n, (a, b) in joint.items()])
-    out.extend([f"With {FLY['nut_torque']} N m on the nut the taper passes {passes[0]:.0f} to {passes[1]:.0f} N m by friction, and with {tighter} N m it would pass {more[0]:.0f} to {more[1]:.0f} N m. "
-                f"The joint should not slip when the lowest of these is above the torque in the table.", ""])
+    need = joint["As drawn"][0]["rotor"]
+    out.extend([f"The drawn rotor's joint has to pass {need:.0f} N m with {low:.0%} damping. Friction alone passes at least {passes[0]:.0f} N m, which is {passes[0] / need:.2f} times as much. With retaining compound, which adds about {T['compound']} N m, the joint passes {(passes[0] + T['compound']) / need:.2f} times as much.", ""])
 
     half = 0.5 * TRAIN.inertia * 1e6
     ring = FLY["ring_masses"][0] * FLY["ring_radius"] ** 2 / 1e3
@@ -248,7 +252,7 @@ def main():
     out.extend(["## Limits", "",
                 "1. The stiffness of the crank webs comes from a formula for engine cranks (Carter's, recalled), and that of the shaft from its drawn diameters. Neither has been checked with a solid model of the crank.",
                 "2. The damping is assumed. At a resonance the torque depends directly on it.",
-                "3. The rotor and the clutch are drawn stand-ins. The clutch's own cushion springs, the gearbox and the play in the gears are left out.",
+                "3. The clutch is a drawn stand-in. The rotor is drawn, but not made or measured. The clutch's own cushion springs, the gearbox and the play in the gears are left out.",
                 "4. The pressure histories have one value for each crank degree, so the high harmonics that matter here depend on how fast the assumed burn is.",
                 "5. The original engine's crank has not been measured, so nothing here applies to it directly."])
     (bl.HERE / "twist.md").write_text("\n".join(out) + "\n")
