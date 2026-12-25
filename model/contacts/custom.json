@@ -1,5 +1,5 @@
 {
- "project": "../work/csrc3",
+ "project": "model/source",
  "touch": 0.06,
  "parts": {
   "case_left": "A356-T6",
