@@ -21,16 +21,16 @@ import scipy.sparse as sp
 from matplotlib.tri import LinearTriInterpolator, Triangulation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sizes import parameter  # noqa: E402
+from sizes import parameter, rod_thread  # noqa: E402
 
 PRELOAD, BOLT_CHANGE, PULL_CHANGE = 32300., 1900., 8500.   # N on each bolt: decision D-60; rod_joint.txt; and rod_bolts.py, which adds 30% for the bending of the cap
-RADIUS, PITCH = 4., 1.                                      # the thread M8 x 1
+SIZE, PITCH, CLEAR, TAPPED_FROM, TAPPED_TO = rod_thread()    # the thread, the clearance hole below it, and the thread's ends above the joint, from rod.part
+RADIUS = SIZE/2
 SLOPE, SHARP = np.tan(np.pi/6), RADIUS + .8660254*PITCH/8   # a flank's slope, and the radius at which two flanks would meet
 ROOT = .8660254*PITCH/8                                     # the tap's rounded crest, the largest that fits the thread's standard outline, assumed
-INNER, OUTER = RADIUS - .5413*PITCH, 3.93                   # the flanks touch between these radii
+INNER, OUTER = RADIUS - .5413*PITCH, RADIUS - .07         # the flanks touch between these radii
 BOLT_ROOT, PLAY = 3.387, .05                                # the bolt's root, and the gap on the flank that carries nothing, assumed
 SEAT, THREAD_FROM, LENGTH, NECK = [parameter(*p) for p in (("rod", "seat_z"), ("rod_bolt", "thread_from"), ("rod_bolt", "under"), ("rod_bolt", "neck_r"))]
-TAPPED_FROM, TAPPED_TO = 4., 18.                            # above the joint, as in rod.part
 TITANIUM, BOLT = (114000., .33), (233000., .3)              # MPa and Poisson's ratio: rod.part and rod_bolt.part; the ratios are recalled
 DEPTHS = (.05, .1, .2, .4, .8)
 STIFF = 3e7                                                 # MPa per mm between flanks that touch
@@ -67,8 +67,8 @@ def draw(fine, outer):
     def near(z):
         """The first turns carry the most, so they get the smallest elements."""
         return fine if z < engaged[0]+3.1 else 4*fine
-    foot = point(4.15, 0, .5)
-    last = point(4.15, TAPPED_FROM-.1, .15)
+    foot = point(CLEAR/2, 0, .5)
+    last = point(CLEAR/2, TAPPED_FROM-.1, .15)
     line(foot, last)
     low = SHARP - 1.5*ROOT                                  # where a flank meets the rounded root
     for z in turns:

@@ -9,7 +9,7 @@ The scripts take from under a minute to about 45 minutes each, and the case need
 ## Run
 
 ```
-pip install numpy scipy numba meshio gmsh pypardiso cantera
+pip install numpy scipy numba meshio gmsh pypardiso cantera matplotlib
 export ENGINE_CAD=...          # the 3D Builds command, see model/README.md, "Set up the build tool"
 S=tools/strength; M=model/source; W=model/scratch
 python3 $S/pressures.py $W/pressures.npz 2000 3000 4000 5000 6000 7000 8000 9000
