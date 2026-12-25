@@ -5,6 +5,8 @@ assembly "Gearbox and clutch" {
   let main_z = 14.24
   let out_y = 150.2
   let out_z = 30.8
+  let sel_y = 190.3
+  let sel_z = -33.4
   frame main_axis = place(origin: [0, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
   frame out_axis = place(origin: [0, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   frame left_main_bearing = place(origin: [46, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
@@ -17,7 +19,7 @@ assembly "Gearbox and clutch" {
   frame plate_tap_3 = place(origin: [52, out_y + 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
   frame out_seal_seat = place(origin: [76, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   frame input_seal_seat = place(origin: [-65, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame shifter_seal_seat = place(origin: [57, 190.3, -33.4], z: [1, 0, 0], x: [0, 1, 0])
+  frame shifter_seal_seat = place(origin: [57, sel_y, sel_z], z: [1, 0, 0], x: [0, 1, 0])
   use mainshaft = part("mainshaft.part")
   joint main_turn = revolute(main_axis, mainshaft.axis, same_way: true, free: true, at: 0 deg)
   use output_shaft = part("output_shaft.part")

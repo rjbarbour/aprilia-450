@@ -24,7 +24,7 @@ It takes about 45 seconds. It stops if an input has no evidence status or if the
 
 - The ride, the gearbox bearing lives and the first-gear pull are worked out by `tools/duty`, and the bearing loads by `tools/loadcases`, with the adventure tuning's figures in place of the sport ones.
 - Full throttle is held to each tuning's torque limit at every speed. `tools/duty` uses the higher raised inlet instead, so its gearbox bearing lives for the sport ride are shorter than the ones here.
-- The bearing wall's fatigue factors lie between two sets already solved for the case halves, in proportion to torque. They are not a new stress calculation. The untuned set was not solved at 8,000 rpm, so that speed is taken from its neighbours.
+- The bearing walls' fatigue factors are read from the stress calculation of the present case halves (decision D-47, [`case_strength.txt`](../../model/checks/results-1798137135-009c/case_strength.txt)), on its 42 N m curve and up to each tuning's limiter. The tuning with the lower torque limit has not been solved, so its factors are given as higher than those at 42 N m.
 - The heat left for an oil cooler uses the case and tank areas of `tools/budgets`.
 
 ## What it leaves out

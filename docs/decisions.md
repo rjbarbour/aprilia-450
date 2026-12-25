@@ -223,18 +223,21 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
 
-## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, two roller gearbox bearings and an oil cooler (2026-12-24)
+## D-30 Three changes to the modified engine's draft: no flywheel weight, a roller gearbox bearing and an oil cooler (2026-12-24)
 Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
 
 **Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
 
+**Corrected on 2026-12-25 (#263).** This entry first asked for a roller bearing beside the sprocket as well, in place of a ball bearing. Aprilia already fitted a roller bearing there: the service manual's photographs show it, and only the parts catalogue calls it a ball bearing (documented, reference data section 11). That half of the change falls away. The half at the clutch end stands. The owner accepted the entry on 2026-12-25, before this correction.
+
 - **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
-- **Two cylindrical roller bearings, SKF NUP 205 ECP**, in place of the two ball bearings of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open. The loads are those of the hardest first-gear pull on 15/44, against a ball bearing's static rating of 7.8 kN and a roller bearing's 27 kN (documented). The targets are 1 for a ball bearing and 1.5 for a roller bearing (documented).
-  - *Output shaft, beside the sprocket:* 9.2 kN, or 13.8 kN with the shock factor. The factor with shock is 0.57 for the ball bearing and 1.96 for the roller bearing (calculated). This takes the bearing at 52.5 mm from the centre plane, where the case model has its seat (assumed). The spacer's length would put it at about 69 mm, where the load is 7.9 kN and the factors are 0.66 and 2.28 (calculated).
-  - *Input shaft, clutch end:* 6.2 kN, or 9.3 kN with the shock factor. The factor with shock is 0.84 for the ball bearing and 2.90 for the roller bearing (calculated).
-  - The original on 15/48 also misses the target at both places, at 0.62 and 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
-  - Without the shock factor, the bearing beside the sprocket reaches 2.94 against the maker's figure of 3 for impact loads (documented).
-  - What holds each shaft endways has to be settled before a roller bearing is bought. Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
+- **One cylindrical roller bearing, SKF NUP 205 ECP, at the clutch end of the input shaft**, in place of the ball bearing of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open.
+  - *Strength.* In the hardest first-gear pull on 15/44 it carries 6.2 kN, or 9.3 kN with the shock factor. The static rating over that load is 0.84 for the ball bearing, against a target of 1, and 2.90 for the roller bearing, against 1.5 (calculated; ratings and targets documented). The original on 15/48 also misses the target, at 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
+  - *Life.* It lifts the four bearings as a set from about 720 to 1,120 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
+  - *What holds the shaft endways.* The NUP type can hold a shaft both ways. The clutch hub nut appears to clamp this bearing's inner ring, so the bearing appears to hold the input shaft both ways (inferred). It has to be confirmed on the parts before the bearing is bought.
+  - Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
+- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 9.2 kN, and its static rating is 1.96 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 260 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 52.5 mm from the centre plane (assumed). About 69 mm is more likely (reference data, section 11), and there the load is 7.9 kN and the ratio 2.28 (calculated).
+- **No torque limit, change of sprockets or planned renewal is added for the sake of the bearings.** None is needed for 500 hours on the assumed ride, and the last two change the result very little (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
 No mount, output shaft or port face moves.
@@ -291,7 +294,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Balance.** Two tungsten alloy plugs in each web, 18.2 mm across and as long as the web is thick, add 246 g. The counterweight reaches 99% of its best value (it was 72%), and the shaking force at 9,000 rpm falls from 8.5 to 3.9 kN ([`tools/cranktrain`](../tools/cranktrain/results.md)). A larger counterweight was not chosen, because the crank chamber has no room for it. The lowest fatigue factor of the crank is 1.57 on the average full-throttle cycle and 1.30 on the strongest cycles, against a target of 1.5 on the average cycle (assumed; [record](../model/checks/results-1798089238-b311/crank_fatigue.txt)).
 - **Inertia.** The crank with its rotor and gears should have no less than the 0.0050 kg m² it had before the plugs. The plugs add 298 kg mm² (0.0003 kg m²). A rotor lighter by the same amount keeps the total. More inertia is left until riding, or a chosen clutch, shows that it is needed, because section 4 of the [design basis](design-basis.md) asks for up to half as much again and every added gram works against the mass target.
-- **Rotor joint.** (D-45 proposes a replacement for this item.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
+- **Rotor joint.** (Replaced by D-52.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
 - **Rods.** A copper alloy bush 1 mm thick is pressed into each small end, because titanium wears badly against a steel pin. The big ends guide the rods sideways, with 0.5 mm of movement. The small ends stand 1.0 mm clear of the piston on each side. The rods' side faces are to be coated with sprayed molybdenum or chromium nitride.
 - **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm.
 
@@ -412,7 +415,7 @@ Reversal: a foundry's fatigue strength well above 52.5 MPa, which would let the 
 
 ## D-45 Proposed: keep the alternator rotor's inertia and strengthen its joint in the custom engine (2026-12-24)
 
-**Status: proposed by Claude for issue #243, not adopted.** It would replace the "Rotor joint" item of D-35, which was also Claude's drafting choice and not the owner's. Nothing has been drawn, built or tested.
+**Status: replaced by D-52, which keeps the inertia and the compound but not the bought rotor or the 120 N m.** It was proposed by Claude for issue #243. It would replace the "Rotor joint" item of D-35, which was also Claude's drafting choice and not the owner's. Nothing has been drawn, built or tested.
 
 - **Rotor.** Look for a rotor of 1,700 to 2,000 kg mm² with a stator of the 300 W class. Both targets are assumed. The range runs from about the figure in D-35 to the drawn rotor's figure, and the stator figure allows some reserve over the engine's electrical loads of about 259 W at 9,000 rpm (calculated from assumed loads, [`tools/budgets`](../tools/budgets/results.md)). The drawn stand-in has 1,991 kg mm² (measured in the model). D-35 asked for about 1,690, and no bought rotor with that figure was found.
 - **Joint.** Tighten the nut to 120 N m, if the maker allows it, and bond the taper with a retaining compound. The joint has to pass up to 300 N m on the strongest cycles with 1% damping (calculated, [`twist.md`](../tools/cranktrain/twist.md)). Friction carries at least 264 N m, on an assumed range of friction, and the compound about 108 N m more (calculated from the [Loctite 648 data sheet](https://static.rapidonline.com/pdf/565367_v1.pdf), with one third of its hot strength counted, which is assumed). The two together are about 1.2 times the torque.
@@ -554,6 +557,116 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The exhaust pipe's socket and screw faces are unchanged. The new radii beside the screw lugs start on the ring round the socket, 4.6 mm below the screw faces, so a flat flange should clear them.
 
 Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.
+
+## D-52 A made alternator rotor on a larger crank thread, and a crank position sensor, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #243 and #241. It replaces the "Rotor joint" item of D-35 and the proposal D-45. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`twist.md`](../tools/cranktrain/twist.md) and the sizes and gaps in [`build.txt`](../model/checks/results-1798158310-d662/build.txt).
+
+- **Rotor made to order.** No maker was found that publishes a rotor's taper, inertia and nut torque. The owner decided on 2026-12-25 that no maker is to be asked. The rotor is therefore drawn as one made part: a hub, web and shell of 34CrNiMo6 steel, with twelve bought magnets glued into the shell. Its hub is ground to this crank's own taper, so the joint does not wait for the choice of an alternator. Its inertia is 2,007 kg mm², against 1,991 for the stand-in before it. The low-speed swing of the engine therefore stays the same.
+- **Crank end.** The thread for the rotor's nut is M18 x 1.5 instead of M14 x 1. The nut is tightened to 200 N m instead of 98. The taper does not change.
+- **Joint.** On the strongest cycles, with the torque held to 42 N m and 1% damping (assumed), the joint has to pass 302 N m. Friction passes 342 to 501 N m, on an assumed range of friction. That is at least 1.13 times the need. Retaining compound adds about 108 N m, which brings the least figure to 1.49 times.
+- **Hub.** The pressure of the taper stresses the hub's bore to at most 635 MPa, against a yield strength of 800 MPa (recalled): a factor of 1.26. The key slot is left out of that sum.
+- **Sensor.** A Bosch Motorsport IS-C inductive sensor, M10 x 1, screws into a boss on the alternator cover, 30 degrees above the rearward axis. It reads eleven teeth on the rotor, 30 degrees apart with one left out. The gap to a tooth is 0.8 mm, the middle of Bosch's range (documented). The missing tooth passes the sensor 90 degrees after the front cylinder's top dead centre.
+- **Why not the Hall sensor.** The Mini-HA-P was the first choice on issue #241. Bosch allows 0.3 mT of outside field on it (documented). The magnets are about 9 mm from the sensor's tip, behind 4.5 mm of steel that they nearly saturate (estimated), so more field than that is likely.
+- **Wires.** The sensor's wire is outside the engine. The stator's three wires run in a groove in the cover's end wall and leave through a rubber grommet.
+- **Weight.** The engine weighs 40.58 kg, 0.08 kg more than before (measured in the model). The saving of about 0.11 kg that D-43 expected from a lighter rotor is given up.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep M14 x 1 and tighten to 120 N m | Friction would pass 264 N m at least, less than the 302 N m needed |
+| Tighten the M18 nut to 220 N m | Friction would pass 376 N m at least, but the hub's factor on yield would fall to about 1.15 |
+| A lighter rotor | 500 kg mm² less still leaves 240 N m to pass, and the engine would run less evenly at low speed (D-45) |
+| A bought sensor wheel beside the rotor | It adds a part, and the starter gear and the rotor fill the space beside the crank |
+
+**Not settled.** The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W. A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a sample joint that slips below 450 N m; a stator and magnets that cannot give 300 W in this space; or a sensor signal that the ignition unit cannot read. The version to go back to is `1798156838-e9d7`.
+
+## D-53 Clamp, thread and shank of the custom engine's cylinder studs (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-VERSION/stud_clamp.txt).
+
+- **Finding.** The old stud was tightened to 26.5 kN. It then pulled with about 35.8 kN at full throttle, because the aluminium grows more than the steel stud. The earlier sums left out most of that rise. The M10 thread in the case, with 22 mm engaged, had a factor of about 0.9 to 1.0 on yield at that force, and it could strip before the stud broke.
+- **Thread.** The stud's lower end is now M12 x 1.25 and reaches 30.5 mm below the deck, with 27.75 mm counted as engaged. The nut end stays M10 x 1.25. The pockets below the studs are shallower or filled, so that 7.4 mm or more of metal stays below each drilled hole, and 8.2 mm or more from the stud's axis to the nearest open space beside it (measured on the model).
+- **Shank.** The shank is 7.5 mm in diameter instead of 8.4. A slimmer stud stretches with less force, so the hot engine pulls less hard on the head and the thread.
+- **Clamp.** Each stud is tightened to 21 kN, which needs about 37 N m with a friction of 0.12 (assumed), or about 75 degrees of nut turn. The force rises to 27.5 kN with all metal at 100 °C, 28.5 kN at the 70 mph cruise and 29.3 kN at 9,000 rpm and full throttle. The strongest gas force, 44 kN, adds up to 1.0 kN a stud.
+- **Target.** The factor of the thread on yield is to be 1.5 or more at the full-throttle force, and 1.2 or more when the stud is 15% too tight, 40 K cooler than the metal beside it and loaded by the strongest cycle. The stud should break before the thread strips, as [Nord-Lock](https://www.nord-lock.com/learnings/bolting-tips/2011/thread-engagement-in-tapped-hole-avoid-stripped-thread/) describes. Claude set these targets after a first rough sum, not before.
+- **Result.** The thread's factor is 1.66 at the full-throttle force and 1.32 in the worst case, on the least yield of 165 MPa at room temperature (documented, D-47). With 10% of that yield lost at 110 °C (recalled) they are 1.50 and 1.19, so the worst case is then 0.01 below its target. The shank reaches 66% and 83% of its yield (1,000 MPa, assumed). It should break at about 49 kN, and the thread should strip at about 72 kN.
+- **Gasket.** The bore's edge is to carry half of the cold clamp. A spokesman of the gasket maker MAHLE names 50% as the aim ([Performance Racing Industry](https://performanceracing.com/magazine/featured/09-01-2023/sealing-science), documented). With the strongest cycle pushing, the edge is to keep at least 30 N/mm. That need is assumed. It is of the same size as the loads of 30 to 125 N/mm that [US patent 9869271](https://patents.google.com/patent/US9869271) gives for the layers of such a gasket (documented). The edge keeps 48 N/mm on an engine at 20 °C and 88 N/mm at full throttle. With the clamp 15% low it keeps 37 and 80 N/mm. These are from the coarser of two meshes. The finer one gives 52, 97, 35 and 88 N/mm, and the same stud forces within 0.1 kN.
+- **Gasket thickness.** The four studs press the bore's edge unevenly. A gasket of one thickness would open midway between the studs, on the two sides that face along the crank. The gasket therefore needs about 0.04 mm more thickness there. Gasket designers already vary the height of the ring round the bore for this reason ([SIMULIA conference paper](https://www.3ds.com/assets/invest/2024-01/designing-cylinder-head-gaskets-powertrains-ramkumar-17.pdf), documented).
+- **Cold engine.** At -10 °C, with the clamp 15% low, only 13 to 20 N/mm is left at the strongest cycle. The engine control unit should therefore hold back full throttle until the coolant is warm. No temperature is set yet.
+- **Assembly.** The M12 end does not pass through the 10.5 mm holes in the barrel and the head. The studs go into the cases before the barrels, and the nuts are now separate parts.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep M10 and cut the thread 4 mm deeper | The factor stays below the target |
+| Thread inserts of steel wire | A 20 mm insert carries about as much as the old thread, and it is an extra part to fit |
+| Keep 26.5 kN | The head's fatigue factor falls to 1.28 with the hot stud force and 60% of the clamp at the bore's edge |
+| 18 kN | Too little load stays at the bore's edge of a cold engine |
+| A stud alloy that grows more with heat, such as A286 | It would cut the rise by about half. Keep this in reserve, because it costs more and is harder to source |
+
+**Not covered.** The gasket's stiffness is assumed. With a stiffer gasket the load left at 20 °C and 15% low clamp is 27 N/mm, just below the need. A common rule asks for about three times the gas force in clamp ([Engine Builder](https://www.enginebuildermag.com/2005/07/perfect-engine-sealing-starts-with-proper-head-bolt-use/), documented). This clamp is 1.9 times the strongest cycle when cold and 2.7 times at full throttle. The joint was solved on a plain block of case metal, not on the real case. The sealing of the oil and coolant openings, knock and creep of the hot aluminium are left out.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a gasket maker who asks for more clamp or cannot vary the thickness; a measured stud force or friction outside these ranges; or a casting whose yield is below 165 MPa.
+
+## D-54 Steel and strength target for the custom engine's primary gears (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #251. Nothing has been built or tested. The figures are calculated and are in [`primary_gears.txt`](../model/checks/results-1798156838-e9d7/primary_gears.txt), unless marked.
+
+- **Steel.** Both primary gears must be case-hardened alloy steel of grade MQ in ISO 6336-5, with a surface hardness of 660 to 800 HV and a core of at least 25 HRC. 18CrNiMo7-6 and 20MnCr5 are usual choices (recalled), and the model names 8620. The gears are to be bought with the clutch, so this is what to ask the seller for, and to measure on a second-hand pair.
+- **Allowed bending stress.** ISO 6336-5:2016, table 1, gives a nominal bending stress number of 425 to 500 MPa for this grade (documented; the [standard's free sample](https://cdn.standards.iteh.ai/samples/55353/ba79aa11e5ed453fbde881d3514241bc/ISO-6336-5-2016.pdf) shows the table). The lowest, 425 MPa, is used. The highest stress at the root may be twice that, 850 MPa, because the standard's test gears had a stress concentration of 2 (recalled).
+- **Target.** The lowest factor in bending is to be 1.5 on the upper torque estimate, on the average cycle at full throttle. The factor against pitting of the tooth faces is to be 1.0 over 500 hours. The strengths are ones that 99 gears in 100 are expected to reach (recalled).
+- **Bending result.** The lowest factor is 1.60. The torque between crank and clutch peaks at 107 N m near 8,300 rpm, where the crank twists most, with 1% damping (assumed). The highest root stress is then 533 MPa. Two element sizes agree within 1%.
+- **Pitting result.** The factor is 1.01. It is only just met, so pitting and not bending limits these gears. Grade ME steel gives 1.11.
+- **Face width.** It stays at 12 mm, so no clearance changes.
+
+This replaces the hand sum of 426 MPa against a recalled 430 MPa. That sum put the whole load at the tooth's tip, used no root radius and compared the result with a strength for no named steel.
+
+| Case | Highest torque, N m | Factor in bending | Factor against pitting |
+|---|---|---|---|
+| Average cycle, 1% damping | 107 | 1.60 | 1.01 |
+| Average cycle, 2% damping | 97 | 1.74 | 1.02 |
+| Strongest single cycles throughout, 1% damping | 128 | 1.36 | 0.94 |
+| Clutch basket with twice the drawn inertia, 2% damping | 131 | 1.34 | 0.91 |
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Wider gears | Bending does not need them, and the width comes with the clutch that is bought. If the owner has the gears made, a wider face is the first change to consider against pitting |
+| Grade ME steel | It needs closer control and more inspection. It is worth paying for if the gears are made for this engine |
+
+**Limits.** The load is raised by 1.25 for tooth errors and for 20 µm of misalignment across the face, both assumed. The drawn teeth have sharp roots, because the drawing tool leaves the root curve out. The calculation uses the root that a standard hob cuts, so a gear with a smaller root radius would be weaker. No clutch is chosen. One whose basket and gear have twice the drawn inertia would miss the target.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a chosen clutch with a heavier basket, a narrower gear or a softer steel; or a measured crank damping or torque that differs from these.
+
+## D-55 Tightening of the case joint, a fourth ring dowel and the casting rules of the custom engine's case halves (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #14. Nothing has been built or tested, and no foundry or screw maker has been asked. The figures on the joint are calculated and are in [`case_joint.txt`](../model/checks/results-1798156838-e9d7/case_joint.txt).
+
+- **Tightening.** The ten M6 screws are tightened to 9 N m and the seven M7 screws to 15 N m. The screws are to have a coating that keeps the friction in the thread and under the head between 0.10 and 0.14 (assumed; to be asked of the maker). VDI 2230 advises a wider class, 0.08 to 0.16 ([Bossard](https://media.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-045-en.pdf), documented).
+- **Clamp.** Each M6 screw then clamps with 7.7 to 10.2 kN and each M7 with 10.4 to 13.9 kN, less 0.5 to 0.6 kN as the faces settle. When the case is 100 K warmer the most is 13.2 and 18.1 kN. The least factor on yield is then 1.39 for the screws, and 1.11 for the thread in the case, at the M7 screws.
+- **Sliding.** The least friction is 1.5 times the sliding force or more at every screw in running, except at screws 1, 14 and 16. Screws 1 and 16 already have a ring dowel. Screw 14, behind the crank chamber, had only friction, at 0.94 times the sliding force. It now has a ring dowel 11 mm outside, like the one at screw 16. The dowel is meant to carry the 1.2 kN there, which presses on the case with 18 MPa.
+- **Landing.** With 6.5 kN at the rear wheel (assumed), friction at screw 10, beside the swingarm pivot, is 0.50 times the sliding force of 1.6 kN. No dowel is added there. The pivot shaft passes through both halves about 25 mm away and should hold them, and the calculation gives the case the whole load of that shaft. No screw's clamp is pulled open.
+- **Casting process.** The halves are sand castings with printed cores, as the design basis has it. Every core pulls along the crank axis, from the joint face or from the side chest.
+- **Draft.** No draft is drawn, because printed sand needs none ([ZHY Casting](https://www.zhycasting.com/sand-3d-printing-in-engine-block-casting/), documented). If patterns are made later, the draft is 1.5 degrees, within the 1 to 2 degrees given for gas-cured sand ([Fundimoldes](https://www.fundimoldes.com/en/casting/), documented). It would narrow the pockets with depth and add at most about 0.8 kg to the two halves (calculated from the straight walls in the model).
+- **Least wall.** New walls are 4 mm or more, and 5 mm where they hold oil, gas, a bearing or a screw. Fundimoldes gives 3 to 4 mm for gas-cured sand and 4 to 5 mm for green sand. Inside corners are 3 mm or more, and faces to be machined need about 2 mm of extra metal ([Metal Castings](https://metal-castings.com/sand-casting-design-guidelines-draft-angles-wall-thickness-tolerances/), documented).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| More torque instead of a dowel at screw 14 | The thread in the case has a factor of only 1.11 on yield now |
+| Ordinary uncoated screws at the same torque | With friction of 0.08 to 0.16 the hot M7 clamp would reach the yield of the case's thread (factor 0.96) |
+| Longer screws | They would make the thread stronger, at the cost of weight. Keep this for a case whose thread proves weaker than assumed |
+
+**Not covered.** The sealing of the joint between the screws, the chain's pull and running loads during a landing. Some existing walls are thinner than 4 mm ([`wall_thickness.txt`](../model/checks/results-1798116223-cf5a/wall_thickness.txt)); each one has to be thickened, or shown to be machined, before a foundry is asked.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured clamp or friction outside these ranges; a foundry that asks for thicker walls or for draft.
 
 ## D-62 A spacer and two shoulders that hold the custom engine's input shaft and clutch hub endways (2026-12-25)
 

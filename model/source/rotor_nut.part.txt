@@ -3,11 +3,11 @@ part "Rotor nut and washer" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#70757c"
   bought
-  designation "Nut M14 x 1, 22 across the flats, with washer 15 x 28 x 2.5"
-  // why: the original's sizes (documented), tightened to 98 Nm there. A loose nut was a known fault on early engines
-  sketch washer_plan on yz { w = circle(d: 28) - circle(d: 15) }
-  washer = extrude(washer_plan, 2.5)
-  sketch nut_plan on yz(2.5) { n = ngon(6, across: 22) - circle(d: 14) }
+  designation "Nut M18 x 1.5, class 10, 27 across the flats, 8 high, with hardened washer 18.5 x 32 x 3"
+  // why: tightened to 200 Nm. The original has M14 x 1 at 98 Nm (documented), which presses the rotor on with too little force for this engine's twisting vibration (calculated, #243, D-52). A loose nut was a known fault on early engines
+  sketch washer_plan on yz { w = circle(d: 32) - circle(d: 18.5) }
+  washer = extrude(washer_plan, 3)
+  sketch nut_plan on yz(3) { n = ngon(6, across: 27) - circle(d: 18) }
   nut = extrude(nut_plan, 8)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
