@@ -1,4 +1,4 @@
-"""Do the oil pump's ways join where they should, and nowhere else, as its rotors turn? (issue #296)
+"""Does each of the oil pump's ways reach its own rotors, and nothing else, as its rotors turn? (issue #296)
 
     python3 model/checks/pumpways.py BUILD.json [step in mm]
 
@@ -26,6 +26,11 @@ LOW, HIGH = np.array([-78.5, 5., -96.]), np.array([-19., 74., -33.])
 # One point in each oilway, away from the pump. The clutch chest's is in the pickup, and the feed's in the slot from the tank.
 SEEDS = {"tank feed": (-51, Y, -90), "to the filter": (-54, 18, -48.5), "crank chamber": (-30, 32.5, -66.4), "alternator chest": (-25, 59.5, -79),
          "clutch chest": (-73, Y, Z - 24), "back to the tank": (-30, Y + PUMP["back_mouth"][0], -82.7)}
+
+
+# The rotor sets that each oilway should reach.
+SETS = {"tank feed": ["feed"], "to the filter": ["feed"], "crank chamber": ["crank"], "alternator chest": ["left"], "clutch chest": ["right"],
+        "back to the tank": ["crank", "left", "right"]}
 
 
 def bodies(path):
@@ -117,6 +122,10 @@ def main():
                     print(f"shaft at {a} degrees: '{k}' is open to '{other}'")
                     faults += 1
         reach = {k: sorted({s for s, (at, wide) in PUMP["sets"].items() if (label[int((at - wide / 2 - LOW[0]) / step)][disc(label.shape, step)] == v).any()}) for k, v in found.items() if v}
+        for k, sets in reach.items():
+            if sets != SETS[k]:
+                print(f"shaft at {a} degrees: '{k}' reaches {', '.join(sets) or 'no rotors'} where it should reach {', '.join(SETS[k])}")
+                faults += 1
         print(f"shaft at {a} degrees: " + "; ".join(f"{k}: {', '.join(v) or 'no rotors'}" for k, v in reach.items()))
     for name, (_, wide) in PUMP["sets"].items():
         one = sweep(parts["lube.pump_inner_" + name], parts["lube.pump_outer_" + name])
