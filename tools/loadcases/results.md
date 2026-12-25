@@ -91,9 +91,9 @@ Rating life over the reference ride of `tools/duty`, on the same method and shoc
 | Custom | 42 N m limit | 42.0 | 1,012 | 814 |
 | Custom | Upper estimate | 47.5 | 806 | 649 |
 | Custom | Raised inlet, as in `tools/duty` | 44.0 | 934 | 751 |
-| Modified original | 42 N m limit | 42.0 | 815 | 444 |
-| Modified original | Upper estimate | 48.0 | 606 | 339 |
-| Modified original | Raised inlet, as in `tools/duty` | 45.0 | 701 | 387 |
+| Modified original | 42 N m limit | 42.0 | 2,163 | 1,612 |
+| Modified original | Upper estimate | 48.0 | 1,467 | 1,121 |
+| Modified original | Raised inlet, as in `tools/duty` | 45.0 | 1,766 | 1,336 |
 
 The upper estimate's highest torque puts 122 N m on the clutch (custom), 125 N m on the clutch (modified original), against 107 N m at 42 N m. The hardest pull in first gear does not change in the sport tuning: the tyre slips at 6.0 kN of chain pull, which needs only 35 N m at the crank.
 

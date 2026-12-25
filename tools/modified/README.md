@@ -4,6 +4,8 @@
 
 `loads.py` sets four loads on that engine against their limits: the torque through the crank taper with a flywheel weight, the loads on the gearbox bearings beside the sprocket and at the clutch with 15/44 sprockets, and the oil temperature with no cooler (issue #178). Its proposals are in decision D-30.
 
+`gearbox.py` compares ways to lengthen the life of that engine's gearbox bearings (issue #263).
+
 Every result is calculated from inputs that are mostly assumed. The original's piston, rod, crank, rotor, springs and crank taper have not been measured. Nothing has been built or tested.
 
 ## Run
@@ -12,9 +14,10 @@ Every result is calculated from inputs that are mostly assumed. The original's p
 pip install numpy
 python3 tools/modified/modified.py
 python3 tools/modified/loads.py
+python3 tools/modified/gearbox.py
 ```
 
-`--pressures` first runs `tools/cylinder` again, and then needs what that tool needs. `loads.py` always needs it.
+`--pressures` first runs `tools/cylinder` again, and then needs what that tool needs. `loads.py` and `gearbox.py` always need it.
 
 ## Files
 
@@ -24,6 +27,7 @@ python3 tools/modified/loads.py
 | `results.md` | Written by the script |
 | `original.py` | Reads the original engine's flywheel, crank shaft, taper and gearbox positions from [`model/original`](../../model/original/README.md) |
 | `loads-inputs.json`, `loads.md` | The limits and assumptions of `loads.py`, and its results |
+| `gearbox-inputs.json`, `gearbox.md` | The other bearings, sprockets, rides and limits that `gearbox.py` compares, and its results |
 | `pressures.npz`, `performance.csv` | Written by `--pressures` |
 
 ## What it leaves out

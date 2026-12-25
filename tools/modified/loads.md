@@ -33,35 +33,25 @@ The levels are probably too high. They put the original's own joint short of its
 
 The two bearings of 25 x 52 x 15 mm in the hardest first-gear pull: all the weight of motorcycle and rider on the rear wheel and the tyre about to slip. The positions of the gears, bearings and sprocket are those drawn in the model of the original engine. First gear is at the clutch end there, as the service manual shows it (documented, reference data section 4, item 17). The exact positions of the gears and bearings are assumed.
 
+Aprilia fitted a roller bearing beside the sprocket and a ball bearing at the clutch end of the input shaft (documented, reference data section 11). D-30 puts a roller bearing of the same size, NUP 205 ECP, at the clutch end. The roller bearings' ratings are SKF's; that Aprilia's bearing has the same ones is inferred.
+
 | Bearing | Engine and sprockets | Kind | Chain pull, kN | Load, kN | Load with the shock factor of 1.5, kN | Static rating, kN | Factor with shock | Target | Factor without shock | Rating life over the ride, h |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Output shaft, sprocket side | Original, 15/48 | ball, as fitted | 5.5 | 8.4 | 12.6 | 7.8 | 0.62 | 1 | 0.93 | 406 |
-| Output shaft, sprocket side | Modified original, 15/44 | ball, as fitted | 6.0 | 9.2 | 13.8 | 7.8 | 0.57 | 1 | 0.85 | 408 |
-| Output shaft, sprocket side | Modified original, 15/44 | roller, NUP 205 ECP | 6.0 | 9.2 | 13.8 | 27 | 1.96 | 1.5 | 2.94 | 6,488 |
+| Output shaft, sprocket side | Original, 15/48 | roller, as fitted | 5.5 | 8.4 | 12.6 | 27 | 2.14 | 1.5 | 3.20 | 6,443 |
+| Output shaft, sprocket side | Modified original, 15/44 | roller, as fitted | 6.0 | 9.2 | 13.8 | 27 | 1.96 | 1.5 | 2.94 | 6,488 |
 | Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.5 | 7.8 | 0.91 | 1 | 1.37 | 1,929 |
 | Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.2 | 9.3 | 7.8 | 0.84 | 1 | 1.26 | 1,775 |
-| Input shaft, clutch side | Modified original, 15/44 | roller, NUP 205 ECP | 6.0 | 6.2 | 9.3 | 27 | 2.90 | 1.5 | 4.35 | 38,788 |
+| Input shaft, clutch side | Modified original, 15/44 | roller, D-30 | 6.0 | 6.2 | 9.3 | 27 | 2.90 | 1.5 | 4.35 | 38,788 |
 
 The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for 1.5 on a ball bearing and 3 on a roller bearing under impact load. Those compare with the factor without shock.
 
-**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at 52.5 mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at 69.4 mm instead, if the spacer touches both the bearing and the sprocket (assumed). The load on 15/44 would then be 7.9 kN, and the factor with shock 0.66 for the ball bearing and 2.28 for the roller bearing.
+**The output bearing's position is uncertain.** The table takes the bearing beside the sprocket at 52.5 mm from the centre plane, where the model of the case has its seat. The spacer's length puts it at 69.4 mm instead, if the spacer touches both the bearing and the sprocket (assumed). The load on 15/44 would then be 7.9 kN, and the factor with shock 2.28.
 
-With the sprocket at the far end of its shaft the load beside it is 9.8 kN, and the roller bearing's factor with shock is 1.83.
+With the sprocket at the far end of its shaft the load beside it is 9.8 kN, and the factor with shock is 1.83.
 
 The static rating marks the load that starts to dent the bearing's tracks, not the load that breaks it. A bearing past it runs rougher and wears out sooner.
 
-Rating life of the ball bearings in the modified engine over the ride:
-
-| Bearing | Life, h |
-|---|---|
-| Output shaft, sprocket side | 408 |
-| Output shaft, right | 14,626 |
-| Input shaft, left | 1,766 |
-| Input shaft, clutch side | 1,775 |
-| The four as a set | 299 |
-| The set, with roller bearings beside the sprocket and at the clutch | 1,336 |
-
-`tools/duty` gives other lives for the modified engine, because it uses the positions drawn in the custom engine, where first gear is at the sprocket end.
+The life of the four bearings together, and the ways to lengthen it, are in [`gearbox.md`](gearbox.md).
 
 ## Oil temperature
 
