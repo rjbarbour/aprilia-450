@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798161279-c80a. 488 bodies, **40.55 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798170000-13c0. 478 bodies, **40.75 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
@@ -17,8 +17,8 @@ Model version 1798161279-c80a. 488 bodies, **40.55 kg as drawn**, against 32.4 k
 | Oil pump, filter and unions | 2.35 | 6% | cooler 0.89, oil pump 0.20, cooler bracket 0.16 |
 | Covers, guard and spacer | 1.67 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
 | Timing drive | 0.92 | 2% | lay gear 0.24, lay shaft 0.20, lay sprocket left 0.11 |
-| Case screws | 0.43 | 1% | case screw 16 0.03, case screw 14 0.03, case screw 4 0.03 |
-| Water pump | 0.27 | 1% | water pump 0.10, water pump front 0.03, water pump shaft 0.03 |
+| Case screws | 0.43 | 1% | case screw 16 0.03, case screw 4 0.03, case screw 3 0.03 |
+| Water pump | 0.37 | 1% | water pump 0.13, coolant hose rear 0.04, water pump front 0.03 |
 
 Parts that are not drawn, or drawn too light or too heavy. Every figure is assumed.
 
@@ -35,11 +35,11 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.5 | +8.1 kg, +25% |
-| And with the parts not drawn | 41.3 (40.8 to 42.0) | +8.9 kg (+8.4 to +9.6), +27% |
-| The same, less parts the claim may leave out | 40.2 | +7.8 kg |
+| As drawn | 40.7 | +8.3 kg, +26% |
+| And with the parts not drawn | 41.5 (41.0 to 42.3) | +9.1 kg (+8.6 to +9.9), +28% |
+| The same, less parts the claim may leave out | 40.4 | +8.0 kg |
 
-The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil, coolant and hoses are in none of these figures.
+The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
 
 ### Both engines on the same list of parts
 
@@ -48,8 +48,8 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 | Engine | kg | Basis |
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.10 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.6 (39.2 to 40.3) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts |
-| **Difference** | **+6.7 (+5.7 to +7.9)** | 20% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+| Custom, as drawn and with the parts not drawn | 39.8 (39.3 to 40.5) | measured in the model, plus the assumed parts above, less 1.7 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
+| **Difference** | **+6.8 (+5.8 to +8.1)** | 21% of the original; 6% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
@@ -86,10 +86,10 @@ Basis of each saving, by its number:
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 41.3 |
-| After step 1 | 39.7 (39.3 to 40.1) |
-| After steps 1 and 2 | 38.9 (38.5 to 39.5) |
-| After step 1, with half as much crank inertia again | 40.7 (40.1 to 41.4) |
+| Today | 41.5 |
+| After step 1 | 39.9 (39.5 to 40.4) |
+| After steps 1 and 2 | 39.2 (38.7 to 39.7) |
+| After step 1, with half as much crank inertia again | 41.0 (40.4 to 41.7) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 
@@ -121,7 +121,22 @@ What that asks of the radiators, with coolant 60 K above the air, and of the wat
 | Custom, 70 mph, final drive 15/44 | 164 | 20 |
 | Custom, slow running, 3,000 rpm | 58 | 7 |
 
-**Water pump.** It turns at 11,842 rpm when the crank turns at 9,000 rpm. The rim of its 28 mm impeller then moves at 17.4 m/s. With 6 straight vanes it could raise 212 kPa without losses, and between 74 and 117 kPa at a hydraulic efficiency of 35% to 55% (assumed). The circuit is assumed to need 60 kPa to pass 39 l/min. The coolant enters through the 15 mm inlet at 3.7 m/s. The impeller gives the coolant 139 W, which takes 0.11 N m, before friction. The circuit's loss has to be calculated or measured with the real radiators and hoses.
+**Water pump.** It turns at 11,842 rpm when the crank turns at 9,000 rpm. The rim of its 28 mm impeller then moves at 17.4 m/s. With 6 straight vanes it could raise 212 kPa without losses, and between 74 and 117 kPa at a hydraulic efficiency of 35% to 55% (assumed). The circuit is calculated to need 68 (48 to 97) kPa to pass 39 l/min. The coolant enters through the 15 mm inlet at 3.7 m/s. The impeller gives the coolant 139 W, which takes 0.11 N m, before friction.
+
+The pressure is lost in these places at 39 l/min. The hoses from the pump to the barrels are drawn. The other hoses, the radiators and the thermostat are not chosen, so their figures are assumed. The range takes the calculated losses 20% lower to 30% higher (assumed).
+
+| Place | kPa |
+|---|---|
+| pump's neck | 4 |
+| fork, spigots and hose from the pump | 11 |
+| barrel, gasket and head | 14 |
+| head's outlet and hose to the radiator | 8 |
+| hose from the radiator and the pump's inlet | 11 |
+| radiators | 10 |
+| thermostat | 10 |
+| **Whole circuit** | 68 |
+
+The front cylinder gets 51% of the flow and the rear cylinder 49%.
 
 Oil account at 70 mph on the standard final drive, before the oil cooler. The cooler drawn gives its heat to the air, so it adds nothing to the coolant.
 
