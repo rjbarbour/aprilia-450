@@ -556,7 +556,7 @@ Four other choices in the custom engine become more doubtful with a longer life.
 | Highest main bearing load, custom | 19.0 kN | 16.7 kN |
 | Bearing wall fatigue factor, custom; target 1.5 | 1.70 left, 1.72 right (D-47) | not calculated for the walls of D-47; higher than at 42 N m |
 | Chain pull, hardest in first gear | 7.2 kN | 6.2 kN |
-| Load on the output bearing in that pull | 11.0 kN modified, 13.6 kN custom | 9.4 kN modified, 11.6 kN custom |
+| Load on the output bearing in that pull | 9.5 kN modified, 13.6 kN custom | 8.1 kN modified, 11.6 kN custom |
 | Gearbox bearings as a set | about 1,930 hours modified with D-30, 690 custom | 2,490 hours modified with D-30, 780 custom |
 | Acceleration in reserve at 70 mph on 15/42 | 1.6 m/s² | 1.1 m/s² |
 
@@ -613,7 +613,7 @@ The owner requires the adventure motorcycle to be able to use motorways. 70 mph 
 | Rod bearing, average cycle, MPa | 18 | 20 | 22 | 26 |
 | Gearbox bearings as a set, hours at this speed alone, with the shock factor of 1.5 and without it | 338 and 1,140 | 284 and 957 | 258 and 872 | 102 and 345 |
 
-The modified engine is within 0.2 kW and 7 MPa of these figures. With D-30, its gearbox bearings last about six times as long as a set: 1,988, 1,656, 1,501 and 578 hours with the shock factor (calculated, [`tools/tunings`](../tools/tunings/results.md)).
+The modified engine is within 0.2 kW and 7 MPa of these figures. With D-30, its gearbox bearings last about five times as long as a set: 1,630, 1,363, 1,237 and 482 hours with the shock factor (calculated, [`tools/tunings`](../tools/tunings/results.md)).
 
 1. **Engine speed.** The five-speed gearbox has no taller gear for the motorway. 15/42 lowers the engine speed by 12% from the standard 15/48. A 16-tooth front sprocket stays set aside, because of a report that it touches the swingarm (D-15).
 2. **Coolant.** The radiators have to pass about 155 W/K. With the 25% in hand of section 8 that becomes about 195 W/K, a little above the sport tuning's 185. The capacity of the original's radiators is not known.
@@ -634,7 +634,7 @@ If one engine has to accept either tuning, each part needs the higher of the two
 | Rod shells | Equal at 42 N m | 68 to 72 MPa custom, 73 to 77 modified (section 6) |
 | Alternator rotor joint | Sport | 185 N m at 2% damping, against 171 below 8,000 rpm |
 | Pistons, rings, cam lobes, valve seats and shells, for wear | Adventure | 1,000 hours and about 260 million crank turns, against about 112 million |
-| Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain, against 6.0. At the bearing, 11.0 kN modified and 13.6 kN custom, against 9.2 and 11.3. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with a chain pull that repeats from 0 to 8.3 kN ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765)), which is more than 7.2 kN. The lowest factors were 4.8 at the lower rear mount and 2.3 at the pivot, against 1.5 (calculated) |
+| Output bearing, chain, case and mounts, hardest pull in first gear | Adventure | 7.2 kN at the chain, against 6.0. At the bearing, 9.5 kN modified and 13.6 kN custom, against 7.9 and 11.3. With luggage the tyre grips more. The mounts and the swingarm pivot wall were checked with a chain pull that repeats from 0 to 8.3 kN ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14#issuecomment-8016376765)), which is more than 7.2 kN. The lowest factors were 4.8 at the lower rear mount and 2.3 at the pivot, against 1.5 (calculated) |
 | Gearbox bearings, for life | Adventure | 1,000 hours |
 | Clutch | Sport, because the adventure tuning limits the torque | 180 N m (section 10) |
 | Radiators | Sport for short full-power bursts, adventure for steady running | 195 W/K at 70 mph |
