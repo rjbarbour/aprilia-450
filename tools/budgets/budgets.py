@@ -56,7 +56,7 @@ def mass():
     groups = {}
     for body, g in rows:
         key = body.split(".")[0]
-        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") else key
+        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") or key in ("gallery_o_ring", "drain_o_ring") else key
         groups.setdefault(key, []).append((g, body.split(".")[-1]))
     maybe = tuple(get("mass", "perhaps_excluded"))
     names = [(b.split(".")[-1], g) for b, g in rows]
