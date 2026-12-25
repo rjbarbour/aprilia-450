@@ -1,5 +1,5 @@
 body,grams
-case_left,4415
+case_left,4438
 case_right,4524
 case_screw_1,23.6
 case_screw_2,30.5
@@ -360,7 +360,7 @@ gearbox.main_bearing_left,164.6
 gearbox.main_bearing_right,191
 gearbox.out_bearing_left,191
 gearbox.out_bearing_right,164.6
-gearbox.bearing_plate,36
+gearbox.bearing_plate,35.2
 gearbox.plate_screw_1,3.1
 gearbox.plate_screw_2,3.1
 gearbox.plate_screw_3,3.1
