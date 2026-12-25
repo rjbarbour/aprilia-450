@@ -362,7 +362,7 @@ part "Crankcase, left half" {
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [45, 20.51, 20.51]) + edges(near: [45, 5, -28.57]) + edges(near: [45, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [60, 20.51, 20.51]) + edges(near: [60, 5, -28.57]) + edges(near: [60, -28.9, 2]), 2.5)
-  sketch box_core_plan on yz(56) { deep = box_shape(1) - circle(r: 25, center: [main_y, main_z]) - circle(r: 12, center: [sel_y, sel_z]) - circle(r: 24.5, center: [drum_y, drum_z]) - circle(r: 7, center: [147.75, -18.65]) - circle(r: 9, center: [front_fork_y, front_fork_z]) - circle(r: 9, center: [rear_fork_y, rear_fork_z]) - circle(r: 9, center: [108.83, -10.57]) - rect(14, 40, center: [main_y + 2, main_z - 40]) - rect(6, 34, center: [out_y, out_z - 60]) - rect(24, 110, center: [201, 35]) }
+  sketch box_core_plan on yz(56) { deep = box_shape(1) - circle(r: 28.5, center: [main_y, main_z]) - circle(r: 12, center: [sel_y, sel_z]) - circle(r: 24.5, center: [drum_y, drum_z]) - circle(r: 7, center: [147.75, -18.65]) - circle(r: 9, center: [front_fork_y, front_fork_z]) - circle(r: 9, center: [rear_fork_y, rear_fork_z]) - circle(r: 9, center: [108.83, -10.57]) - rect(14, 40, center: [main_y + 2, main_z - 40]) - rect(6, 34, center: [out_y, out_z - 60]) - rect(24, 110, center: [201, 35]) }
   box_core = cut(box_core_plan, depth: 18)
   // why: this half carries the selector drum's smaller bearing and the left ends of both fork shafts, as the original's does. Blind seats hold the fork shafts endways
   // rough: the seats' depths are drawn to fit
@@ -498,9 +498,10 @@ part "Crankcase, left half" {
   lay_boss = extrude(lay_boss_plan, 12)
   lay_bearing_seat = cut(along: [[68.5, lay_y, lay_z], [78, lay_y, lay_z]], d: 21)
   lay_circlip_groove = cut(along: [[73.5, lay_y, lay_z], [74.6, lay_y, lay_z]], d: 22)
-  mainshaft_bore = cut(along: [[37, main_y, main_z], [52, main_y, main_z]], d: 40)
+  // why: a 6303 bearing, 17 x 47 x 14. The original's 6203 has too low a static rating for full torque in second gear, and here it also takes the push of the clutch release (decision D-71)
+  mainshaft_bore = cut(along: [[37, main_y, main_z], [54, main_y, main_z]], d: 47)
   // why: the shaft's end and the bearing's inner ring touched the floor of this bore. A relief 1 mm deep gives them room
-  mainshaft_relief = cut(along: [[51, main_y, main_z], [53, main_y, main_z]], d: 28)
+  mainshaft_relief = cut(along: [[53, main_y, main_z], [55, main_y, main_z]], d: 30)
   // why: the output bearing goes in from inside the gearbox, as in the original, against a shoulder on its outer side; a plate with three screws holds it, and the oil seal goes in from outside. The first draft's pocket was closed on both sides
   sketch out_boss_plan on yz(half_w) { boss = circle(d: 78, center: [out_y, out_z]) }
   output_boss = extrude(out_boss_plan, 20)
@@ -513,8 +514,8 @@ part "Crankcase, left half" {
   sketch guard_boss_plan on yz(57) { bosses = circle(d: 13, center: [116.23, 78.42]) + circle(d: 14, center: [109.5, 73]) + circle(d: 13, center: [108.83, -10.57]) }
   guard_bosses = extrude(guard_boss_plan, 9)
   frame guard_face = place(origin: [66, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  // why: 15.5 deep, so that the 20 mm guard screws do not bottom in their holes
-  guard_taps = hole(guard_face, at: [[116.23, 78.42], [108.83, -10.57]], thread: "M6", depth: 15.5, thread_depth: 14)
+  // why: 8 deep, so that the lower hole stops short of the input shaft's bearing seat. The guard's screws go 6 mm into the case
+  guard_taps = hole(guard_face, at: [[116.23, 78.42], [108.83, -10.57]], thread: "M6", depth: 8, thread_depth: 6.8)
   // why: the selector shaft leaves the case through a lip seal of the original's size, pressed in from outside. The first drafts had no seal here
   shifter_bore = cut(along: [[37, sel_y, sel_z], [61, sel_y, sel_z]], d: 15.1)
   shifter_seal_bore = cut(along: [[57, sel_y, sel_z], [61, sel_y, sel_z]], d: 21)
@@ -592,7 +593,7 @@ part "Crankcase, left half" {
   frame main_shell = place(origin: [47, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_bearing = place(origin: [71, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
   frame lay_circlip_seat = place(origin: [73.55, lay_y, lay_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame main_bearing = place(origin: [46, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame main_bearing = place(origin: [47, main_y, main_z], z: [1, 0, 0], x: [0, 1, 0])
   frame out_bearing = place(origin: [62.5, out_y, out_z], z: [1, 0, 0], x: [0, 1, 0])
   frame plate_tap_1 = place(origin: [52, out_y, out_z - 33], z: [-1, 0, 0], x: [0, 1, 0])
   frame plate_tap_2 = place(origin: [52, out_y - 28.58, out_z + 16.5], z: [-1, 0, 0], x: [0, 1, 0])
