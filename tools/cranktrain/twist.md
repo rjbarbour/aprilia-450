@@ -12,22 +12,22 @@ Written by `twist.py`; do not edit by hand. Every figure is calculated. The pres
 
 ## Natural frequencies
 
-The lowest is 1,024 Hz, in which the rotor twists against the crank. The next is 1,940 Hz, in which the clutch basket and the crank move against each other. The gas pressure drives the crank at every multiple of half its speed. A resonance falls where such a multiple meets a natural frequency.
+The lowest is 1,024 Hz, in which the rotor twists against the crank. The next is 1,939 Hz, in which the clutch basket and the crank move against each other. The gas pressure drives the crank at every multiple of half its speed. A resonance falls where such a multiple meets a natural frequency.
 
 | Pulses in each turn | Speed at which it meets the lowest frequency, rpm |
 |---|---|
-| 12 | 5,122 |
-| 11.5 | 5,345 |
-| 11 | 5,588 |
-| 10.5 | 5,854 |
+| 12 | 5,121 |
+| 11.5 | 5,344 |
+| 11 | 5,587 |
+| 10.5 | 5,853 |
 | 10 | 6,146 |
-| 9.5 | 6,470 |
+| 9.5 | 6,469 |
 | 9 | 6,829 |
-| 8.5 | 7,231 |
-| 8 | 7,683 |
-| 7.5 | 8,195 |
-| 7 | 8,781 |
-| 6.5 | 9,456 |
+| 8.5 | 7,230 |
+| 8 | 7,682 |
+| 7.5 | 8,194 |
+| 7 | 8,780 |
+| 6.5 | 9,455 |
 
 ## Torque between the rotor and the crank
 
@@ -40,7 +40,7 @@ Highest over 2,000 to 9,000 rpm at full throttle, average cycle. The untuned eng
 | untuned | 4% | 122 at 8,050 rpm | 63 at 8,350 rpm |
 | raised inlet | 1% | 242 at 8,200 rpm | 101 at 8,250 rpm |
 | raised inlet | 2% | 185 at 8,150 rpm | 89 at 8,300 rpm |
-| raised inlet | 4% | 158 at 8,200 rpm | 83 at 8,350 rpm |
+| raised inlet | 4% | 158 at 8,200 rpm | 82 at 8,350 rpm |
 
 With a rigid shaft and the raised inlet the rotor's torque would be at most 105 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
 
@@ -56,8 +56,8 @@ The engine's torque is held to 42 N m, as in `tools/loadcases`, and the pressure
 | Rotor | Lowest frequency, Hz | Rotor to crank with 1% damping, N m | With 2% damping, N m |
 |---|---|---|---|
 | As drawn | 1,024 | 300 at 8,200 rpm | 227 at 8,200 rpm |
-| Rotor 150 kg mm² lighter | 1,047 | 282 at 8,400 rpm | 216 at 8,400 rpm |
-| Rotor 300 kg mm² lighter | 1,073 | 266 at 8,600 rpm | 203 at 8,600 rpm |
+| Rotor 150 kg mm² lighter | 1,047 | 281 at 8,400 rpm | 216 at 8,400 rpm |
+| Rotor 300 kg mm² lighter | 1,073 | 265 at 8,600 rpm | 203 at 8,600 rpm |
 | Rotor 500 kg mm² lighter | 1,113 | 241 at 8,900 rpm | 184 at 8,900 rpm |
 
 With 98 N m on the nut the taper passes 216 to 316 N m by friction, and with 120 N m it would pass 264 to 387 N m. The joint should not slip when the lowest of these is above the torque in the table.
@@ -82,7 +82,7 @@ Raised inlet, 2% damping.
 |---|---|---|---|
 | Left shaft 30% softer | 885 | 232 at 8,150 rpm | 95 |
 | Left shaft 30% stiffer | 1,128 | 171 at 9,000 rpm | 83 |
-| Gear contact 0.3 as stiff | 989 | 186 at 9,000 rpm | 102 |
+| Gear contact 0.3 as stiff | 988 | 186 at 9,000 rpm | 102 |
 | Clutch basket twice as heavy | 964 | 174 at 8,850 rpm | 125 |
 
 ## Limits

@@ -296,7 +296,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 - **Inertia.** The crank with its rotor and gears should have no less than the 0.0050 kg m² it had before the plugs. The plugs add 298 kg mm² (0.0003 kg m²). A rotor lighter by the same amount keeps the total. More inertia is left until riding, or a chosen clutch, shows that it is needed, because section 4 of the [design basis](design-basis.md) asks for up to half as much again and every added gram works against the mass target.
 - **Rotor joint.** (D-45 proposes a replacement for this item.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
 - **Rods.** A copper alloy bush 1 mm thick is pressed into each small end, because titanium wears badly against a steel pin. The big ends guide the rods sideways, with 0.5 mm of movement. The small ends stand 1.0 mm clear of the piston on each side. The rods' side faces are to be coated with sprayed molybdenum or chromium nitride.
-- **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm.
+- **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm. (D-60 keeps the preload and changes the bolt and its stretch.)
 
 **Interface.** No frame mount, output shaft or port face changes.
 
@@ -598,3 +598,26 @@ Drafting choices made by Claude, not by the owner, for issues #76 and #73. They 
 - **Valve-to-piston clearance.** At least 1.5 mm at each inlet valve and 2.0 mm at each exhaust valve, cold and along the stem. A piston that leaves less than 1.3 or 1.8 mm is refused (chosen from two camshaft makers' figures). The [method](valve-clearance-method.md) subtracts the measured lift from the measured free travel. The custom engine keeps its own targets of 2.0 and 2.5 mm. Reversal: a figure from Aprilia or the piston maker, or an original engine that leaves less with no sign of contact.
 
 No mount, output shaft or port face moves.
+
+## D-60 A rod bolt that can be bought, pins for the rod cap and a deeper groove in the custom engine's cases (2026-12-25)
+
+Drafting choices made by Claude, not by the owner, for issue #259. They complete the rod items of D-35. Nothing has been bought or built. The sources are in [rod bolts](reference/rod-bolts.md).
+
+- **Bolt.** The rods use CP-Carrillo's M8 x 1 bolt BLT-CARR8M-1, 33.0 mm long under the head (documented). Its head is 6.73 mm high (documented), and the head drawn before was 5 mm. No bolt on sale was found with a head that low. The head is drawn 12 mm across, scaled from a photograph (assumed).
+- **Pins.** Two 2.5 mm pins in each joint are meant to locate the cap. The bought bolt has a necked shank, so it cannot do that.
+- **Groove in the cases.** The groove that the bolt heads run in is now 64.1 mm in radius (was 62.5), except beside the gearbox, where the wall behind it is thinnest. The nearest bolt head comes 1.85 mm from a case over a crank turn (calculated, [record](../model/checks/results-1798156838-e9d7/rodsweep.txt)); 1.5 mm is wanted (assumed). A head 13 mm across would leave 1.49 mm ([record](../model/checks/results-1798156838-e9d7/boltreach.txt)).
+- **Preload.** It stays at 32.3 kN. This bolt is then about 0.093 mm longer (calculated, with an assumed neck). The maker's own stretch of 0.127 to 0.152 mm is for steel rods and must not be used: it would load the titanium under the head to about its yield strength (calculated).
+- **Strength.** The bolt's lowest fatigue factor is 2.0 at 9,000 rpm and 1.6 at 9,900 rpm (calculated by hand, strengths mostly recalled, [record](../model/checks/results-1798156838-e9d7/rod_bolts.txt)). The old bolt gave 1.7 and 1.4. The lowest factor of the rod and cap is 2.03 in the strongest cycles, against 2.04 before ([record](../model/checks/results-1798156838-e9d7/rod_fatigue.txt)).
+- **Coating.** D-35 allows sprayed molybdenum or chromium nitride on the rods' side faces. Both are in use on titanium motorcycle rods (documented).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| An ARP M8 bolt with a 12-point head | Its head is 7.4 mm high on a 15 mm collar (documented), so it needs a deeper groove and a wider pocket in the cap |
+| A bolt made with a 5 mm head | It avoids the deeper groove, but it is a special part in the most heavily loaded joint |
+| A sleeve round each bolt in place of the pins | It needs a larger hole in the 2.5 mm wall between the bolt and the bearing's bore |
+
+**Limits.** The bolt's neck, thread length and head diameter are not published. Measure one bolt before the rods are made. The pins' fits are not chosen, and the load that slides the cap along the joint has not been worked out.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured bolt whose head is wider than 13 mm or higher than 6.73 mm, or a rod maker who supplies rods with other bolts.

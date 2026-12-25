@@ -51,11 +51,11 @@ Clearance 21 µm on the radius when warm: 25 µm as drawn, less what the titaniu
 
 | rpm | Highest load, average cycle, MPa | Oil in the film, °C | Viscosity, mPa·s | Least film, average cycle, µm | At, degrees after firing top dead centre | Least film, strongest cycles, µm | Least film, no gas load, µm | Strongest cycles, oil arriving at 140 °C, µm |
 |---|---|---|---|---|---|---|---|---|
-| 2,000 | 51 | 130 | 7.8 | 0.6 | 47 | 0.5 | 5.6 | 0.4 |
-| 3,000 | 49 | 133 | 7.3 | 0.9 | 51 | 0.7 | 4.0 | 0.6 |
-| 5,000 | 44 | 139 | 6.6 | 1.5 | 279 | 1.3 | 2.5 | 1.0 |
-| 7,000 | 39 | 144 | 6.1 | 1.1 | 277 | 1.1 | 1.7 | 0.9 |
-| 8,000 | 35 | 146 | 5.8 | 1.0 | 275 | 1.0 | 1.4 | 0.8 |
+| 2,000 | 51 | 130 | 7.8 | 0.6 | 47 | 0.5 | 5.5 | 0.4 |
+| 3,000 | 49 | 133 | 7.3 | 0.9 | 50 | 0.7 | 4.0 | 0.6 |
+| 5,000 | 44 | 139 | 6.6 | 1.4 | 279 | 1.3 | 2.5 | 1.0 |
+| 7,000 | 39 | 144 | 6.1 | 1.1 | 276 | 1.1 | 1.7 | 0.9 |
+| 8,000 | 35 | 147 | 5.8 | 1.0 | 275 | 1.0 | 1.4 | 0.8 |
 | 9,000 | 30 | 149 | 5.6 | 0.9 | 274 | 0.9 | 1.2 | 0.7 |
 
 ### Modified original
@@ -79,11 +79,11 @@ The second load case of `tools/loadcases`: the upper end of the torque range tha
 | Engine | rpm | Torque, N m | Least film, average cycle, µm | The same at 42 N m, µm | Least film, strongest cycles, µm | The same at 42 N m, µm |
 |---|---|---|---|---|---|---|
 | Custom | 2,000 | 38.5 | 0.64 | 0.59 | 0.53 | 0.49 |
-| Custom | 3,000 | 42.7 | 0.89 | 0.90 | 0.72 | 0.74 |
-| Custom | 5,000 | 46.0 | 1.41 | 1.45 | 1.17 | 1.28 |
-| Custom | 7,000 | 48.0 | 1.11 | 1.15 | 1.07 | 1.10 |
-| Custom | 8,000 | 46.9 | 0.99 | 1.02 | 0.95 | 0.98 |
-| Custom | 9,000 | 44.8 | 0.90 | 0.92 | 0.85 | 0.88 |
+| Custom | 3,000 | 42.7 | 0.89 | 0.90 | 0.73 | 0.74 |
+| Custom | 5,000 | 46.0 | 1.41 | 1.44 | 1.17 | 1.28 |
+| Custom | 7,000 | 48.0 | 1.10 | 1.14 | 1.06 | 1.10 |
+| Custom | 8,000 | 46.9 | 0.99 | 1.01 | 0.95 | 0.97 |
+| Custom | 9,000 | 44.8 | 0.89 | 0.91 | 0.85 | 0.87 |
 | Modified original | 2,000 | 38.1 | 0.70 | 0.65 | 0.58 | 0.54 |
 | Modified original | 3,000 | 42.2 | 0.94 | 0.94 | 0.78 | 0.78 |
 | Modified original | 5,000 | 46.9 | 1.15 | 1.19 | 1.09 | 1.13 |
@@ -99,7 +99,7 @@ The same strongest cycles with the viscosities that issue #13 used for the main 
 | Engine | rpm | 4.5 mPa·s, µm | 7 mPa·s, µm | 10 mPa·s, µm |
 |---|---|---|---|---|
 | Custom | 2,000 | 0.3 | 0.4 | 0.6 |
-| Custom | 9,000 | 0.7 | 1.1 | 1.6 |
+| Custom | 9,000 | 0.7 | 1.1 | 1.5 |
 | Modified original | 2,000 | 0.4 | 0.6 | 0.8 |
 | Modified original | 10,000 | 0.7 | 1.1 | 1.5 |
 
@@ -109,8 +109,8 @@ In fifth gear on level road. The last column is the hottest oil that may reach t
 
 | Engine and tuning | rpm | Highest load, MPa | Oil in the film, arriving at 120 °C, °C | Least film, µm | Heat made in one bearing, W | Oil in the film, arriving at 140 °C, °C | Least film, µm | Share of the cycle under 1.5 µm, oil arriving at 120 °C | Hottest oil that may arrive for a least film of 1.5 µm, °C |
 |---|---|---|---|---|---|---|---|---|---|
-| Custom, sport | 6,994 | 16 | 142 | 1.4 | 209 | 157 | 1.1 | 5% | 114 |
-| Custom, adventure | 6,676 | 20 | 142 | 1.4 | 195 | 157 | 1.1 | 6% | 113 |
+| Custom, sport | 6,994 | 16 | 142 | 1.4 | 210 | 157 | 1.1 | 5% | 113 |
+| Custom, adventure | 6,676 | 20 | 142 | 1.4 | 196 | 157 | 1.1 | 6% | 112 |
 | Modified original, sport | 6,994 | 21 | 158 | 1.1 | 209 | 171 | 0.9 | 23% | 85 |
 | Modified original, adventure | 6,676 | 19 | 157 | 1.1 | 194 | 171 | 0.9 | 19% | 85 |
 
@@ -120,7 +120,7 @@ Least film in µm, by clearance on the radius when warm, with oil arriving at 12
 
 | Engine | Clearance, µm | 2,000 rpm, strongest cycles | Limiter, full throttle, average cycle | 70 mph, adventure |
 |---|---|---|---|---|
-| Custom | 10 | 0.6 (154 °C) | 1.0 (194 °C) | 1.5 (180 °C) |
+| Custom | 10 | 0.6 (154 °C) | 1.0 (194 °C) | 1.4 (180 °C) |
 | Custom | 15 | 0.6 (139 °C) | 1.0 (166 °C) | 1.5 (156 °C) |
 | Custom | 20 | 0.5 (131 °C) | 0.9 (151 °C) | 1.4 (143 °C) |
 | Custom | 25 | 0.4 (127 °C) | 0.8 (142 °C) | 1.3 (136 °C) |
@@ -137,9 +137,9 @@ The sums above take the bearing as rigid and round. Here the rod's big end bends
 |---|---|---|---|---|---|
 | 2,000 rpm, strongest cycles | 2 | 0.5 | 0.9 | 99 | 189 |
 | 5,000 rpm, strongest cycles | 11 | 1.3 | 1.6 | 83 | 172 |
-| 9,000 rpm, average cycle | 36 | 0.9 | 1.4 | 415 | 97 |
-| 9,000 rpm, no gas load | 37 | 1.2 | 1.5 | 279 | 72 |
-| 70 mph, adventure | 20 | 1.4 | 1.9 | 640 | 64 |
+| 9,000 rpm, average cycle | 37 | 0.9 | 1.4 | 376 | 96 |
+| 9,000 rpm, no gas load | 37 | 1.2 | 1.5 | 279 | 73 |
+| 70 mph, adventure | 20 | 1.4 | 1.8 | 640 | 64 |
 
 As a check, the same method with the rod made 1,000 times as stiff gives 0.9 µm at 9,000 rpm, where the mobility method gives 0.9 µm.
 
@@ -167,14 +167,14 @@ The cross drilling leaves the crankpin at two places, 61° either side of the ou
 | Part of the pin | 2,000 rpm, strongest cycles | 5,000 rpm, strongest cycles | 9,000 rpm, average cycle | 70 mph, adventure |
 |---|---|---|---|---|
 | -180° to -150° | 1.5 | 1.6 | 1.3 | 1.8 |
-| -150° to -120° | 1.2 | 1.8 | 2.3 | 2.8 |
+| -150° to -120° | 1.2 | 1.8 | 2.2 | 2.8 |
 | -120° to -90° | 0.8 | 1.7 | 3.9 | 4.2 |
-| -90° to -60° (oil hole) | 0.6 | 1.3 | 4.4 | 4.8 |
+| -90° to -60° (oil hole) | 0.6 | 1.4 | 4.4 | 4.8 |
 | -60° to -30° | 0.5 | 1.3 | 4.3 | 4.7 |
 | -30° to 0° | 0.5 | 1.4 | 5.3 | 5.4 |
 | 0° to 30° | 1.2 | 3.0 | 12.7 | 10.2 |
-| 30° to 60° | 2.6 | 5.0 | 17.0 | 14.4 |
-| 60° to 90° (oil hole) | 3.6 | 4.2 | 17.1 | 14.5 |
-| 90° to 120° | 3.6 | 2.6 | 16.0 | 12.3 |
+| 30° to 60° | 2.6 | 5.1 | 17.0 | 14.4 |
+| 60° to 90° (oil hole) | 3.6 | 4.5 | 17.1 | 14.5 |
+| 90° to 120° | 3.5 | 2.6 | 15.9 | 12.2 |
 | 120° to 150° | 3.5 | 1.4 | 0.9 | 1.4 |
 | 150° to 180° | 1.6 | 1.4 | 0.9 | 1.4 |
