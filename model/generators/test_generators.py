@@ -56,6 +56,25 @@ class Generators(Copy):
         after = self.files()
         self.assertEqual([name for name in before if before[name] != after.get(name)], [])
 
+    def test_the_lobes_and_the_try_it_tab_reproduce_the_committed_files(self):
+        """These two also read tools/. Their figures are not all rounded, so each may differ by one in the fourth decimal place."""
+        for name in ("cam", "cylinder", "airflow"):
+            shutil.copytree(paths.REPO / "tools" / name, self.model.parent / "tools" / name, ignore=shutil.ignore_patterns("__pycache__", "*.npz", "*.png"))
+        before = self.files()
+        environment = {name: value for name, value in os.environ.items() if not name.startswith("ENGINE_")}
+        for script in ("camlobes.py", "tryit.py"):
+            # -E and not -I: camlobes.py imports the camgeom.py that stands beside it
+            subprocess.run([sys.executable, "-E", self.folders["generators"] / script], check=True, capture_output=True, cwd=self.model,
+                           env=environment)
+        after = self.files()
+        number = re.compile(r"-?\d+(?:\.\d+)?(?:e[-+]?\d+)?")
+        for name in before:
+            if before[name] != after[name]:
+                old, new = before[name].decode(), after[name].decode()
+                self.assertEqual(number.sub("0", old), number.sub("0", new), name)
+                for one, other in zip(number.findall(old), number.findall(new)):
+                    self.assertAlmostEqual(float(one), float(other), delta=1.01e-4, msg=name)
+
     def test_no_script_holds_a_path_of_its_own(self):
         found = [path.name for path in paths.MODEL.glob("*/*.py") if path != pathlib.Path(__file__).resolve()
                  and re.search(r"/home/|/tmp/|/mnt/", path.read_text(encoding="utf-8"))]
