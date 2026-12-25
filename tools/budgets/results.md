@@ -4,15 +4,15 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version SELSAVE. 586 bodies, **40.23 kg as drawn**, against 32.4 kg claimed for the original.
+Model version SELSAVE. 586 bodies, **40.25 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.95 | 22% | case right 4.52, case left 4.41, case dowel 16 0.00 |
+| Cases | 8.96 | 22% | case right 4.52, case left 4.42, case dowel 16 0.00 |
 | Clutch and gearbox | 7.52 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
 | Rear cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
-| Crank, rods and pistons | 4.67 | 12% | crank 2.73, rear piston 0.23, front piston 0.23 |
+| Crank, rods and pistons | 4.70 | 12% | crank 2.76, rear piston 0.23, front piston 0.23 |
 | Starter and generator | 3.48 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
 | Oil pump, filter and unions | 2.14 | 5% | cooler 0.89, cooler bracket 0.16, oil pump gear 0.12 |
 | Covers, guard and spacer | 1.66 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
@@ -34,9 +34,9 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.2 | +7.8 kg, +24% |
-| And with the parts not drawn | 40.9 (40.6 to 41.4) | +8.5 kg (+8.2 to +9.0), +26% |
-| The same, less parts the claim may leave out | 39.8 | +7.4 kg |
+| As drawn | 40.3 | +7.9 kg, +24% |
+| And with the parts not drawn | 41.0 (40.6 to 41.5) | +8.6 kg (+8.2 to +9.1), +26% |
+| The same, less parts the claim may leave out | 39.9 | +7.5 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.09 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
 
@@ -48,7 +48,7 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.09 kg it may leave out (assumed) |
 | Custom, as drawn and with the parts not drawn | 39.2 (38.9 to 39.7) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
-| **Difference** | **+6.3 (+5.4 to +7.3)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+| **Difference** | **+6.3 (+5.5 to +7.3)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
@@ -89,11 +89,11 @@ Basis of each saving, by its number:
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 40.9 |
+| Today | 41.0 |
 | After step 2 | 40.2 (40.2 to 40.3) |
-| Today, with half as much crank inertia again | 42.0 (41.8 to 42.2) |
+| Today, with half as much crank inertia again | 42.0 (41.8 to 42.3) |
 
-The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,637 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
+The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,632 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 
 ## Heat
 

@@ -767,10 +767,11 @@ Reversal: a measured blow-by well above 38 l/min; oil found in the air box; a pe
 Drafting choices made by Claude, not by the owner, for issue #259. They complete the rod items of D-35. Nothing has been bought or built. The sources are in [rod bolts](reference/rod-bolts.md).
 
 - **Bolt.** The rods use CP-Carrillo's M8 x 1 bolt BLT-CARR8M-1, 33.0 mm long under the head (documented). Its head is 6.73 mm high (documented), and the head drawn before was 5 mm. No bolt on sale was found with a head that low. The head is drawn 12 mm across, scaled from a photograph (assumed).
-- **Pins.** Two 2.5 mm pins in each joint are meant to locate the cap. The bought bolt has a necked shank, so it cannot do that.
+- **Pins.** Two pins in each joint, 2.5 mm across, are meant to locate the cap. Their diameter is chosen in drafting to fit the metal beside each bolt hole (assumed), and no load on them has been worked out. The bought bolt has a necked shank, so it cannot locate the cap.
 - **Groove in the cases.** The groove that the bolt heads run in is now 64.1 mm in radius (was 62.5), except beside the gearbox, where the wall behind it is thinnest. The nearest bolt head comes 1.85 mm from a case over a crank turn (calculated, [record](../model/checks/results-1798156838-e9d7/rodsweep.txt)); 1.5 mm is wanted (assumed). A head 13 mm across would leave 1.49 mm ([record](../model/checks/results-1798156838-e9d7/boltreach.txt)).
 - **Preload.** It stays at 32.3 kN. This bolt is then about 0.093 mm longer (calculated, with an assumed neck). The maker's own stretch of 0.127 to 0.152 mm is for steel rods and must not be used: it would load the titanium under the head to about its yield strength (calculated).
-- **Strength.** The bolt's lowest fatigue factor is 2.0 at 9,000 rpm and 1.6 at 9,900 rpm (calculated by hand, strengths mostly recalled, [record](../model/checks/results-1798156838-e9d7/rod_bolts.txt)). The old bolt gave 1.7 and 1.4. The lowest factor of the rod and cap is 2.03 in the strongest cycles, against 2.04 before ([record](../model/checks/results-1798156838-e9d7/rod_fatigue.txt)).
+- **Strength.** The bolt's lowest fatigue factor is 2.0 at 9,000 rpm and 1.6 at 9,900 rpm (calculated by hand, strengths mostly recalled, [record](../model/checks/results-1798156838-e9d7/rod_bolts.txt)). The old bolt gave 1.7 and 1.4. With the rod and cap taken as one piece, the lowest factor is 2.03 in the strongest cycles, against 2.04 before ([record](../model/checks/results-1798156838-e9d7/rod_fatigue.txt)).
+- **Bolt pocket.** The pocket for each bolt head is 16 mm across (was 15), with a 1.5 mm radius where it meets the seat. A solve of the rod and cap as two parts, with the bolts' preload, gives a lowest factor there of 1.56 on one mesh and 1.57 on a finer one, at 9,000 rpm on the upper torque estimate (calculated, [record](../model/checks/results-1798161279-c80a/rod_joint.txt)). A bolt head 13 mm across would bring it down to 1.51 (calculated with the stiffer shank of the earlier bolt). A 1 mm radius under that head gave 1.21 to 1.29, below the target of 1.5.
 - **Coating.** D-35 allows sprayed molybdenum or chromium nitride on the rods' side faces. Both are in use on titanium motorcycle rods (documented).
 
 | Alternative | Why it was not chosen |
@@ -779,7 +780,7 @@ Drafting choices made by Claude, not by the owner, for issue #259. They complete
 | A bolt made with a 5 mm head | It avoids the deeper groove, but it is a special part in the most heavily loaded joint |
 | A sleeve round each bolt in place of the pins | It needs a larger hole in the 2.5 mm wall between the bolt and the bearing's bore |
 
-**Limits.** The bolt's neck, thread length and head diameter are not published. Measure one bolt before the rods are made. The pins' fits are not chosen, and the load that slides the cap along the joint has not been worked out.
+**Limits.** The bolt's neck, thread length and head diameter are not published. Measure one bolt before the rods are made. The thread in the titanium has not been worked out: its stress needs the thread's real shape and the load on each turn (#303). The pins' fits are not chosen, and the load that slides the cap along the joint has not been worked out.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -911,30 +912,33 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
 
-## D-66 One oil hole in each half of the custom crankpin, 40° ahead of the throw (2026-12-25)
+## D-66 One oil hole in each half of the custom crankpin, 40° ahead of the throw, and stronger crank webs (2026-12-25)
 
-Drafting choice made by Claude, not by the owner, for issue #258. It replaces the pair of oil holes to each rod bearing, 61° either side of the outward end of the throw. Nothing has been built.
+Drafting choice made by Claude, not by the owner, for issues #258 and #299. One oil hole to each rod bearing replaces the pair 61° either side of the outward end of the throw. The webs change because the crank was weaker than recorded beside the crankpin. Nothing has been built.
 
 - **Layout.** Each rod bearing gets oil from one 4 mm hole, 40° ahead of the throw in the direction the crank turns. The 3 mm drilling from the main journal and the 4 mm hole across that journal (D-20) stay as they were.
 - **Oil supply.** The film's own pressure pushes oil out of the bearing's sides, and the holes have to replace it. The new hole passes 24% to 73% of that loss, and the old pair passed 18% to 37% ([`tools/rodfilm`](../tools/rodfilm/results.md), calculated for five cases). In one case, the strongest cycles at 2,000 rpm, the old pair passed more: 32% against 24%.
 - **Oil film.** The thinnest film in the strongest cycles at 2,000 rpm passes beside the old trailing hole. The film's pressure there reaches 91 MPa, so the hole would let the load press oil out of the film. At the new hole it reaches 43 MPa (calculated).
-- **Edges.** The mouths in the crankpin, and those of the main journals on the crankpin's side, have a 1 mm radius. The rim beside the crankpin's groove, which was 0.5 mm wide, is chamfered.
-- **Strength.** The lowest fatigue factors at the holes, on the upper torque estimate from 5,000 to 9,000 rpm, are in the table ([record](../model/checks/results-1798161279-c80a/crank_oil_holes.txt)). All are above the target of 1.5 (assumed). The groove beside the crankpin still sets the crank's strength.
-- **Balance.** The crank's unbalance does not change: 8,980 g mm for the steel before and after (measured in the model). The heavier piston of #250 and the bolts of D-60 move the best counterweight by 1.5%, so the shaking force at 9,000 rpm is 4.1 kN, and the best possible is 3.8 kN (calculated).
+- **Webs.** Each web is 56 mm wide at the main journal (was 50) and still 46 mm at the crankpin. The groove round each main journal has a radius of 1.5 mm (was 2.5), because the larger one took metal from behind the corner beside the crankpin.
+- **Crank strength.** The lowest fatigue factor is at that corner. It is 1.56 and 1.57 on two meshes, on the upper torque estimate at 7,000 rpm, and 1.70 at 42 N m and 2,000 rpm. The target is 1.5 (calculated; strengths and target assumed, [record](../model/checks/results-1798161279-c80a/crank_fatigue.txt)). The grooves round the main journals give 1.67 and 1.70. In the strongest cycles the lowest factor is 1.29. Someone who did not draw the crank solved it again on another mesh and also found 1.56 ([issue #299](https://github.com/rjbarbour/aprilia-450/issues/299)). The crank before this change gave 1.37, 1.49 and 1.13. The factors of 1.61 and 1.75 recorded earlier were wrong, because the mesh lost the oil drillings and the grooves round the main journals (#299).
+- **Edges.** The mouths in the crankpin, and those of the main journals on the crankpin's side, have a 1 mm radius. The rim beside the crankpin's groove, which was 0.5 mm wide, is chamfered. So is the outer edge of each counterweight, which came within 0.41 mm of the right case half (measured).
+- **Strength at the holes.** The lowest fatigue factors, on the upper torque estimate from 5,000 to 9,000 rpm, are in the table ([record](../model/checks/results-1798161279-c80a/crank_oil_holes.txt)). All are above the target of 1.5 (assumed).
+- **Balance and mass.** The crank is 28 g heavier (measured in the model). Its unbalance with the plugs is 19,898 g mm (was 20,096), which is 98% of the best value for the heavier piston of #250 and the bolts of D-60. The shaking force at 9,000 rpm is 4.2 kN, and the best possible is 3.8 kN (calculated).
 
 | Place | Lowest factor, coarser mesh | Lowest factor, finer mesh |
 |---|---|---|
-| Mouth in the crankpin (0.33 and 0.2 mm) | 3.19 | 3.17 |
-| Where the drillings meet inside the crankpin (0.4 and 0.28 mm) | 4.26 | 4.30 |
-| Mouth of the main journal's hole, crankpin's side (0.4 and 0.25 mm) | 4.82 | 4.81 |
-| The same, the other side, drawn sharp (0.4 and 0.25 mm) | 6.66 | 6.93 |
-| Metal between the drilling and the crankpin's groove (0.4 and 0.28 mm) | 1.59 | 1.59 |
+| Mouth in the crankpin (0.33 and 0.2 mm) | 3.21 | 3.17 |
+| Where the drillings meet inside the crankpin (0.4 and 0.28 mm) | 5.84 | 5.31 |
+| Mouth of the main journal's hole, crankpin's side (0.4 and 0.25 mm) | 4.81 | 4.78 |
+| The same, the other side, drawn sharp (0.4 and 0.25 mm) | 6.69 | 6.53 |
+| Metal between the drilling and the crankpin's groove (0.4 and 0.28 mm) | 1.55 | 1.57 |
 
 | Alternative | Why it was not chosen |
 |---|---|
 | One hole at 61° | It passes only 15% to 22% of the loss |
 | Two holes, 40° either side | They pass the most oil, 50% or more. But the trailing one lies where the film is thinnest, under up to 165 MPa |
 | One hole at 30° | It passes more oil, 27% to 106%, but under up to 64 MPa at 2,000 rpm |
+| Webs 50 mm wide at both ends, or 56 and 52 mm | The first gives 1.51 and the second 1.55 at the weakest corner (calculated for the crank with the old oil holes, #299). Both put more metal on the crankpin's side, which costs 1,500 to 2,400 g mm of balance |
 
 **Limits.** The hole does not replace the whole loss, so the real film is thinner than `tools/rodfilm` says. By how much is not worked out. The oil that the moving surface drags out of the hole is left out, which makes the supply here a low figure. The holes' surfaces are taken as smooth and nitrided, and the edges inside the crank are drawn sharp and need smoothing.
 
@@ -1065,3 +1069,50 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Not settled.** The springs of the three valves are not calculated. The jets are held by a bond and by staking, and a jet that came loose would fall into the crank chamber. The oil's cooling of the crown is calculated for a flat plate, and a piston that moves may be cooled less or more. The margin in the ring grooves is small and follows this cooling closely: on an earlier piston with less metal under the top ring, the factor was 1.46 at 2,650 W/(m² K) and 1.40 at 2,300 (calculated). A smaller hole, or a jet on one side only, should therefore be expected to bring the grooves below 1.5. The ways between the pump's body and its pocket are closed only by a gap of 0.05 mm and sealing compound.
 
 Reversal: a piston that is measured to run cool enough without the exhaust jets, a jet that loosens in a test, or bought rotors that fit.
+
+## D-73 Rounded pin bosses, opened pin bores and narrower rings for the custom engine's piston (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #250. Nothing has been built or tested. The figures are calculated and are in [`piston_pin.txt`](../model/checks/results-1798161279-c80a/piston_pin.txt), unless marked.
+
+**Result.** Every place meets the target factor of 1.5 on the average cycle when two oil jets cool the crown of each piston, one on each side of the pin. The jets are being drawn for issue #296 and are not in the model yet. Without them the roots of the ring grooves reach only 1.26, so the piston depends on oil reaching both sides of the crown. Issue #250 stays open until the jets are settled.
+
+| Place, average cycle, target 1.5 | No jets | Jets on both sides of the pin, first and finer mesh |
+|---|---|---|
+| Roots of the ring grooves | 1.26, **missed** | 1.51, 1.53 |
+| Pin bores | 1.46, **missed** | 1.56, 1.56 |
+| Everything else: crown, bosses, skirt | 1.71 | 1.86, 2.04 on two of the seven load states |
+| Gudgeon pin, on a recalled strength | 1.82 | 1.71, 1.84 on the same two |
+| Temperature at the crown's centre | 309 °C | 280 °C |
+
+- **Alloy.** The piston stays in forged 2618. Its hot fatigue strength now has sources: at 10 million cycles 116 MPa at 200 °C, 95 at 250 and 63 at 300 (documented, read from figure 12 of [Han and others, 2026](https://doi.org/10.1002/adem.202503187)), and at 100 million cycles 82 MPa at 200 °C and 49 at 315 (documented, [Giacopini and others, 2015](https://iris.unimo.it/retrieve/e31e1250-9de7-987f-e053-3705fe0a095a/Manuscript_Rev2.pdf)). No equal data was found for 4032, so it is not chosen.
+- **Fault.** The earlier piston had a rounded root on the right boss and a sharp one on the left. The inner edges of its pin bores, its circlip grooves and its ring grooves were sharp too, so no stress there could settle.
+- **Bosses and bores.** Both bosses have the same radii: 4.5 mm where they meet the crown on the inside, 3 mm on the outside and 5 mm at the panels. The circlip grooves are round. Each pin bore opens towards its ends, by 0.015 mm on the radius at the inner end and 0.011 mm at the end of the pin, because the loaded pin bends. The bore should be made to within 0.004 mm of that shape (assumed).
+- **Rings and grooves.** The two compression rings are 2.6 mm wide on the radius instead of 2.9. The gas presses the top ring down on the land below it, and the land bends about the root of the groove. A narrower ring makes that lever shorter. The two upper grooves are 3.3 mm deep instead of 3.5, and their roots are fully round, with a radius of 0.5 mm. The land under the top ring is 3.4 mm thick instead of 3.0, so the second ring sits 0.4 mm lower. The oil ring's groove has a radius of 0.4 mm. Each radius starts 0.23 mm behind its ring. A ring maker lists 1.0 mm rings of 2.6 mm for a 75 mm bore (documented, [RIK ring size list, volume 22](https://www.daitomoparts.com/CostaRica/img/catalogos/Rik/Lista%20de%20Medidas%20Anillos%20RIK%20(Ring%20Size%20List)%20Vol.22.pdf)). None was found listed for 76 mm.
+- **Skirt.** The corner where the skirt's side cut meets the ring belt has a radius of 3 mm. It was drawn sharp and reached 1.42 when the piston is pulled down at 9,000 rpm.
+- **Small-end bush.** Its bore opens towards each end by 0.016 mm on the radius. The pin's highest pressure on the bush falls from about 440 to about 170 MPa.
+- **Mass.** The piston weighs 228.5 g, 4.3 g more than before, and its two compression rings weigh about 1 g less together.
+- **Method.** The pin, the bosses and the small end are solved in contact, at the temperatures of full throttle.
+- **Heat.** The heat that each face takes up or gives off is taken from two published piston models, without adjustment, and the burning gas heats the crown alone. Without a jet the crown's centre comes out at 309 °C and the metal above the pin at 235 °C. Both lie inside the ranges documented for car engines with port injection, 270 to 310 °C and 200 to 250 °C ([DieselNet](https://dieselnet.com/tech/combustion_piston-cool.php)). An earlier version of this sum also heated the side of the crown and the top groove with the burning gas. It gave 1.45 at the crown and 1.15 in the grooves of the wider rings.
+
+**What the groove figure depends on.**
+
+1. Each piston has two jets with 1.05 mm holes. Each cools the crown's underside at 2,650 W/(m² K) where its oil lands, between the bosses (calculated for issue #296). Splashed oil cools the rest at 1,000 (documented for a petrol engine). Before the land was made thicker, the grooves reached 1.56 at 3,100, 1.46 at 2,650 and 1.40 at 2,300, so the result follows the cooling closely. The cooling of 2,650 is for the oil pressure at 9,000 rpm. At 5,000 rpm it is 2,220. The gas also heats the piston less there, but that case has not been solved.
+2. One jet on one side is not enough. Even at 3,100 the grooves reached only 1.28 on the land of 3.0 mm, because the other side stays hot.
+3. Part of the stress in the grooves is steady and comes from uneven heat. Hot aluminium creeps, so this part fades. On published creep tests of the alloy at 230 °C ([data](https://doi.org/10.5281/zenodo.15864549)), the factor of 1.51 becomes about 1.7 after 15 hours at full throttle, which is about what 500 hours of riding contain ([`fade.py`](../tools/strength/piston/fade.py)). The table does not count this gain.
+
+**Strongest single cycles at 7,000 rpm.** With jets on both sides the factors are 1.35 in the grooves, 1.58 at the crown, 1.10 in the bores and 1.45 in the pin.
+
+**Life.** The strength at 10 million cycles is used, because the engine needs about 3.4 million cycles at full throttle in 500 hours (calculated from the share in section 2 of the design basis). On the strength at 100 million cycles the factors with jets on both sides are 1.29 in the grooves, 1.32 at the crown and 1.11 in the bores.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Rings of 2.3 mm on the radius | A quick solve gave 0.05 more in the grooves. Fewer such rings are listed |
+| A powder alloy such as DISPAL S232 | It is stronger at 200 °C and expands less ([data sheet](https://www.granges.com/globalassets/09.-kampanjer/04.-granges-powder-metallurgy/03.-portfolio/granges_dispal-s232.pdf)), but no fatigue strength was found for it at 200 to 300 °C, and it stretches only 1% before it breaks when cold |
+| A larger radius under the crown, 6 mm | It added 1.3 g and did not raise the factor in the grooves |
+| Bores opened by 0.025 mm at the inner end | The pin then pressed on a shorter length, and the factor in the bores fell to 1.15 |
+
+**Not covered.** The side force on the skirt, the stress of warming up and cooling down, and the oil film in the bores. How well a narrower ring seals and scrapes has not been worked out. No piston or ring maker has been asked.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.6 mm.

@@ -1,6 +1,6 @@
 # Stress and fatigue of the custom engine's main parts
 
-These scripts work out the stress in the custom engine's main bearing walls, crank, rods, cylinder head and its studs, exhaust rocker, primary gears and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14, #170 and #251). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the piston, the timing gears and the rod bolts.
+These scripts work out the stress in the custom engine's main bearing walls, crank, rods, pistons, cylinder head and its studs, exhaust rocker, primary gears and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14, #170, #250 and #251). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the timing gears and the rod bolts.
 
 Every result is calculated, most of it from assumed strengths and an uncalibrated cylinder model. Nothing has been built or tested. A result above the target does not show that a part is safe.
 
@@ -60,6 +60,8 @@ sh $ENGINE_CAD $M --only rod.part --body crank_train.front_cap --step $W/cap.ste
 python3 $S/crank/rod_mesh.py $W/rod.msh 4 0.7 16 $W/rod.step $W/cap.step
 python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz
 python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz --strongest 1.2 --bore tools/rodfilm/bore-shape.json    # also writes how the big-end bore bends, for tools/rodfilm
+python3 $S/crank/rod_joint_mesh.py $W/rod.step $W/cap.step $W/joint.msh      # rod and cap as two parts, fine at the bolt pockets
+python3 $S/crank/rod_joint.py $W/joint.msh $W/pressures.npz
 ```
 
 **Cylinder head**
@@ -103,6 +105,16 @@ python3 $S/rocker/rocker.py $W/rocker.step
 
 `--finest 0.65` gives a finer mesh, and `--pin held` holds the bore still, as the build tool's own stress test does.
 
+**Piston and gudgeon pin**
+
+```
+for P in piston wrist_pin rod small_end_bush; do sh $ENGINE_CAD $M --only $P.part --step $W/$P.step; done
+python3 $S/piston/piston.py $W/piston.step $W/wrist_pin.step $W/rod.step $W/small_end_bush.step $W/pressures.npz $W/piston.npz --size 3.2 --fine 0.75
+python3 $S/piston/fatigue.py $W/piston.npz
+```
+
+`--ball X,Y,Z,RADIUS,SIZE` meshes one place more finely. The ring grooves need it, because their root radius is 0.5 mm: the recorded runs put a place of 0.9 mm radius at every 3° of the top groove, from 58° to 91° from the pin's axis on both sides. `--film 0.7` gives a hotter piston, `--film 1.4` a cooler one. `--jet` adds an oil jet that cools the whole inside of the piston, and `--jet 1750` sets its cooling in W/(m² K).
+
 **Primary gears**
 
 ```
@@ -115,6 +127,8 @@ python3 $S/gears/primary.py
 - **Pressures.** Average cycles on the 42 N m curve and on the upper torque estimate, both from `tools/loadcases`. `--strongest 1.2` scales them for the strongest single cycles of the crank and rod.
 - **Bearing walls.** The two halves are one solid body: the joint and its screws are left out. The case is not held by its mounts, so each load is balanced by the case's own mass. The main shells are pressed in by 0.070 mm (assumed). The mesh of the whole case is too coarse at a sharp inside corner: it once gave 1.21 at a corner where a finer mesh gave 0.78. `wall_detail.py` therefore meshes the block round each wall again, more finely, and its result is the one to quote.
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
+- **Crank's mesh.** Until issue #299 the oil drillings and the grooves round the main journals had elements larger than themselves. The lowest factor then came out about 0.2 too high. The script now stops if the elements' volume is more than 0.1% off the part's.
+- **Rod's joint.** `rod.py` takes the rod and cap as one piece. `rod_joint.py` lets the joint open and holds it with the bolts' preload, so it shows the seat under each bolt head. The bolt's thread in the titanium is not judged: a plain hole stands in for it, and the stress at its edge keeps rising on finer meshes.
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp comes from the torque at the head of the script. The friction is assumed.
 - **Whole case.** `whole_case.py` solves 23 loads, with the chain's pull shared between the bearings by simple beams. The barrel is taken to press evenly on the deck within 22 mm of each stud (assumed). `everywhere.py` counts a gear's load as a steady stress while the engine fires, and as a load that comes and goes on its own.
 - **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
@@ -125,6 +139,7 @@ python3 $S/gears/primary.py
 - **Studs.** `joint.py` solves the head, and the barrel on a plain block of case metal, for one unit of each load. `clamp.py` then joins them through the gasket and the studs. Each patch of the gasket can press but not pull. The gasket's stiffness and the share of the clamp at the bore's edge are assumed, and `clamp.py` prints the result for other values. The thread follows VDI 2230.
 - **Rocker.** The bore bears on the pin only where the two touch, without friction. The pin bends as a beam that the cam cap holds rigidly. The stress close to the roller's pin and the valves is left out, because it depends on how the load is spread. The allowance is 0.33 of an assumed yield strength of 650 MPa, as in decision D-41.
 - **Primary gears.** The drawn teeth have sharp roots, so the script draws them again as a standard hob cuts them. It solves the section of each gear, not the whole gear. One pair of teeth carries the whole load at the worst point of the turn; with tooth errors so large that the tip carries it alone, the stress would be 39% higher. The share for uneven load assumes 20 µm of misalignment. The formulas for pitting life and uneven load are those of ISO 6336, recalled.
+- **Piston and pin.** One half is solved. The pin presses on the bosses and on the small-end bush only where they touch, without friction, and it bends freely. The oil film between them is left out, so the pressure at the ends of the bores is higher than it should be in a running engine. The heat at each face is taken from two published piston models, named at the head of the script, and was not adjusted. The crown and the metal round the pin bores come out inside the range measured in car engines. The cooling by an oil jet is assumed. The side force on the skirt is left out. The full cylinder pressure is put in the top ring's groove, which is more than reaches it.
 - **Lugs.** The highest stress is at corners and still changes with the mesh, so use the range from several element sizes.
 - **Mesh.** The solvers were not compared with a second program. Each script was run again in this form on 24 December 2026 and gave the result that it had given before (the crank 1.75 at 2,000 rpm on the 42 N m curve, the head 1.23, the left lug 3.0 kN and the right 2.1 kN up and down). The force left over on each balanced part is printed, and it should be small beside the loads. `head/gas.py` then had its clearance volume corrected, which lowers the gas film from 575 to 571 W/m²K; the head's lowest factors stay at 1.23 and 1.31.
 
@@ -140,6 +155,7 @@ python3 $S/gears/primary.py
 | `head/` | Gas film, coolant flow, temperature, stress and fatigue of the head, and how many full warm-ups the metal between its exhaust valves lasts |
 | `stud/` | Forces in the cylinder studs, cold and hot, the load left on the head gasket, and the strength of the stud's thread in the case |
 | `rocker/` | Stress and fatigue factor of the exhaust rocker on a loose pin |
+| `piston/` | Temperature, contact pressure, stress and fatigue factors of the piston, its pin bores and its gudgeon pin |
 | `gears/` | Root stress, contact stress and factors of the primary gears |
 | `lug/` | Load that each upper mount lug carries at the target factor |
 | `head/gas.json` | Written by `head/gas.py` |
