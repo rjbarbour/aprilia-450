@@ -6,12 +6,16 @@ part "Oil pump, feed and scavenge" {
   designation "Gerotor pump with four rotor sets on one shaft: feed, crank scavenge and one scavenge set for each side chest"
   // why: dry sump kept; the pump sits in the right case wall and is driven from the clutch gear
   // why: the two side chests had no way out for the oil that falls into them. A set of rotors for each draws it out: one through a snout that reaches down to the floor of the clutch chest, the other through a drilling from the floor of the alternator chest. Joining the chests to the crank chamber instead would let gas past the crankcase breather valve
-  // rough: the rotors are not drawn, and the widths of the four sets are not worked out; a pump like this may have to be made. The strainers over the two pickups are not drawn
-  sketch body on yz(-66) { b = circle(d: 46) }
-  housing = extrude(body, 26)
-  sketch snout_plan on yz(-74) { snout_shape = circle(d: 24) + slot(from: [0, 0], to: [0, -21], width: 16) }
-  snout = extrude(snout_plan, 8)
-  pickup = cut(along: [[-69.8, 0, -30], [-69.8, 0, -8.5]], d: 6)
-  shaft_bore = cut(along: [[-75, 0, 0], [-59.9, 0, 0]], d: 10.1)
+  // why: from the inner end outwards the body holds a plate of 2.5 mm, the crank chamber's rotors 6.8 mm wide, a plate, the feed rotors 4.6 mm, a plate, the alternator chest's rotors 3.9 mm, a plate and the clutch chest's rotors 3.9 mm. The snout is the outer plate. The feed rotors then stand at the feed port and the pressure drilling in the case. The widths are calculated for an inner rotor 30 mm across its tips (tools/budgets)
+  // why: the outer rotors turn 2.25 mm off the shaft's axis, so the body stands off it as well, up and to the rear, and keeps 4 mm of wall round a 38 mm outer rotor. The body used to be 26 mm long, too short for these rotors
+  // rough: the rotors, plates and ports are not drawn, and neither are the strainers over the two pickups; a pump like this may have to be made
+  sketch body on yz(-69.2) { b = circle(d: 46, center: [1.8, 1.35]) }
+  housing = extrude(body, 29.2)
+  sketch snout_plan on yz(-76.8) { snout_shape = circle(d: 24) + slot(from: [0, 0], to: [0, -21], width: 16) }
+  snout = extrude(snout_plan, 7.6)
+  // why: a flat pickup, because a round one of the same area would break through the thin snout
+  sketch pickup_plan on xy(-8.5) { mouth = rect(4.6, 11, center: [-73, 0], corner: 2.2) }
+  pickup = cut(pickup_plan, depth: 21.5)
+  shaft_bore = cut(along: [[-77, 0, 0], [-41, 0, 0]], d: 10.1)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

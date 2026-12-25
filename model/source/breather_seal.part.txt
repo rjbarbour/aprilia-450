@@ -9,7 +9,7 @@ part "Breather separator seal" {
   // rough: drawn just clear of the wall. The real part is cut 0.5 mm larger all round and bends as it goes in; that fit is assumed
   sketch seal_plan on xy {
     hollow = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - circle(r: 12.5, center: [-15.5655, 77.1964]) - circle(r: 8.5, center: [-23, 112]), -3), 3) & circle(r: 40, center: [-23, 112])
-    window = offset(hollow, -2.2) & polygon([[-23, 112], [-82.67, 118.27], [-78.63, 89.52], [-61.57, 66.04], [-35.47, 53.31], [-6.46, 54.32], [18.68, 68.84], [34.06, 93.46]]) - circle(r: 9.9, center: [-23, 112])
+    window = offset(hollow, -2.2) & polygon([[-23, 112], [-82.26, 102.61], [-71.64, 76.87], [-50.55, 58.70], [-23.52, 52.00], [3.62, 58.23], [25.02, 76.03], [36.09, 101.58]]) - circle(r: 9.9, center: [-23, 112])
     seal = offset(hollow, -0.03) - window - offset(circle(r: 5.5, center: [-45.07, 111.82]) + rect(6, 6, center: [-49.30, 111.46], turn: 139.9 deg) + circle(r: 5.5, center: [-1.9, 120.6]) + rect(6, 6, center: [2.14, 121.90], turn: 62.9 deg), 0.2)
   }
   seal = extrude(seal_plan, 1.5)

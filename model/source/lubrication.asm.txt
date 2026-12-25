@@ -10,7 +10,7 @@ assembly "Lubrication" {
   frame breather_seat = place(origin: [-46, 204.00, 71.36], z: [0, 0.53905, 0.84227], x: [1, 0, 0])
   frame cooler_feed_seat = place(origin: [-54, -73.46, -66.72], z: [0, -0.98053, -0.19638], x: [0, -0.19638, 0.98053])
   frame main_plug_seat = place(origin: [-43, -72.15, -64.36], z: [0, -0.74622, -0.66570], x: [1, 0, 0])
-  frame relief_seat = place(origin: [-65, -19.03, -55.82], z: [-1, 0, 0], x: [0, 1, 0])
+  frame relief_seat = place(origin: [-75, -16.08, -55.23], z: [-1, 0, 0], x: [0, 1, 0])
   frame tank_vent_seat = place(origin: [-22, -39.03, 136.89], z: [0, -0.766, 0.6428], x: [1, 0, 0])
   frame crank_breather_seat = place(origin: [34, -39.03, 136.89], z: [0, -0.766, 0.6428], x: [1, 0, 0])
   frame reed_seat = place(origin: [-10, -7.6, 105.9], z: [1, 0, 0], x: [0, 0.5488, 0.836])

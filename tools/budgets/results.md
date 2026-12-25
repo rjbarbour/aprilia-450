@@ -167,7 +167,7 @@ Pump that covers both the heat and the bearings at every speed above:
 | Taken by the bearings and jets | 1.9 | 5.8 | 7.2 | 7.4 |
 | Left to go over the relief valve or through a cooler | 0.7 | 1.1 | 3.3 | 4.9 |
 
-Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The pump is drawn as a plain block, so neither is drawn.
+Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The four rotor sets below share this out. Their widths fit the drawn pump body, but the rotors are not drawn.
 
 Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:
 
@@ -196,7 +196,7 @@ With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa use
 
 **The filter works hard for its size.** At the rev limit each cm² of paper passes 0.11 l/min, against 0.06 to 0.1 in usual car filters. A longer element would last longer; this one should be changed at every oil change.
 
-**Relief valve.** At the rev limit it has to spill 4.3 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.8 mm. An M12 cartridge has room for that.
+**Relief valve.** At the rev limit it has to spill 4.3 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.8 mm. The drawn cartridge, M16 with a nose 11 mm across, has room for that. The oil goes back to the pump's inlet through a passage of 8 mm bore, which loses 1 kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose 165 kPa, and the pressure at the pump would rise by as much.
 
 **The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep 2.5 times its oil, because it also draws air.
 
@@ -205,11 +205,11 @@ With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa use
 | Feed | from the tank | 9,000 | 12.3 | 1.66 | 4.6 |
 | Crank chamber | half of the main bearings' oil, the rod bearings, the piston jets | 5,000 | 4.1 | 2.46 | 6.8 |
 | Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.9 | 1.39 | 3.9 |
-| Clutch chest | a quarter of the main bearings' oil, the front head, the relief valve's spill with hot oil | 9,000 | 5.9 | 1.98 | 5.5 |
+| Clutch chest | a quarter of the main bearings' oil, the front head | 1,900 | 0.9 | 1.39 | 3.9 |
 
-**The relief valve should spill into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. The clutch chest's set would then have to sweep 3.74 cm³ a turn in place of 1.98, or the chest would fill. If the spill went back to the inlet, as is usual (recalled), that set would need only 1.39.
+**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep 3.74 cm³ a turn in place of 1.39, or the chest would fill.
 
-**Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots, with five plates of 2.5 mm. The four sets need 32 mm if the relief valve spills into the inlet, and 38 mm if it spills into the chest as drawn. The drawn pump body is 26 mm long without its snout, which is too narrow for these rotors, so it is 6 or 12 mm too short.
+**Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots. The four sets are 19.2 mm wide in all, and four plates of 2.5 mm bring that to 29.2 mm. The drawn body is 29.2 mm long, and its snout, 7.6 mm thick, is the fifth plate. The outer rotors turn 2.25 mm off the shaft's axis. The body stands off it by as much, so a 38 mm outer rotor leaves 4 mm of wall. The rotors and ports are not drawn.
 
 The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm. Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.
 

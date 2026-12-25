@@ -557,3 +557,27 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The exhaust pipe's socket and screw faces are unchanged. The new radii beside the screw lugs start on the ring round the socket, 4.6 mm below the screw faces, so a flat flange should clear them.
 
 Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.
+
+## D-52 Tightening of the case joint, a fourth ring dowel and the casting rules of the custom engine's case halves (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #14. Nothing has been built or tested, and no foundry or screw maker has been asked. The figures on the joint are calculated and are in [`case_joint.txt`](../model/checks/results-1798156838-e9d7/case_joint.txt).
+
+- **Tightening.** The ten M6 screws are tightened to 9 N m and the seven M7 screws to 15 N m. The screws are to have a coating that keeps the friction in the thread and under the head between 0.10 and 0.14 (assumed; to be asked of the maker). VDI 2230 advises a wider class, 0.08 to 0.16 ([Bossard](https://media.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-045-en.pdf), documented).
+- **Clamp.** Each M6 screw then clamps with 7.7 to 10.2 kN and each M7 with 10.4 to 13.9 kN, less 0.5 to 0.6 kN as the faces settle. When the case is 100 K warmer the most is 13.2 and 18.1 kN. The least factor on yield is then 1.39 for the screws, and 1.11 for the thread in the case, at the M7 screws.
+- **Sliding.** The least friction is 1.5 times the sliding force or more at every screw in running, except at screws 1, 14 and 16. Screws 1 and 16 already have a ring dowel. Screw 14, behind the crank chamber, had only friction, at 0.94 times the sliding force. It now has a ring dowel 11 mm outside, like the one at screw 16. The dowel is meant to carry the 1.2 kN there, which presses on the case with 18 MPa.
+- **Landing.** With 6.5 kN at the rear wheel (assumed), friction at screw 10, beside the swingarm pivot, is 0.50 times the sliding force of 1.6 kN. No dowel is added there. The pivot shaft passes through both halves about 25 mm away and should hold them, and the calculation gives the case the whole load of that shaft. No screw's clamp is pulled open.
+- **Casting process.** The halves are sand castings with printed cores, as the design basis has it. Every core pulls along the crank axis, from the joint face or from the side chest.
+- **Draft.** No draft is drawn, because printed sand needs none ([ZHY Casting](https://www.zhycasting.com/sand-3d-printing-in-engine-block-casting/), documented). If patterns are made later, the draft is 1.5 degrees, within the 1 to 2 degrees given for gas-cured sand ([Fundimoldes](https://www.fundimoldes.com/en/casting/), documented). It would narrow the pockets with depth and add at most about 0.8 kg to the two halves (calculated from the straight walls in the model).
+- **Least wall.** New walls are 4 mm or more, and 5 mm where they hold oil, gas, a bearing or a screw. Fundimoldes gives 3 to 4 mm for gas-cured sand and 4 to 5 mm for green sand. Inside corners are 3 mm or more, and faces to be machined need about 2 mm of extra metal ([Metal Castings](https://metal-castings.com/sand-casting-design-guidelines-draft-angles-wall-thickness-tolerances/), documented).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| More torque instead of a dowel at screw 14 | The thread in the case has a factor of only 1.11 on yield now |
+| Ordinary uncoated screws at the same torque | With friction of 0.08 to 0.16 the hot M7 clamp would reach the yield of the case's thread (factor 0.96) |
+| Longer screws | They would make the thread stronger, at the cost of weight. Keep this for a case whose thread proves weaker than assumed |
+
+**Not covered.** The sealing of the joint between the screws, the chain's pull and running loads during a landing. Some existing walls are thinner than 4 mm ([`wall_thickness.txt`](../model/checks/results-1798116223-cf5a/wall_thickness.txt)); each one has to be thickened, or shown to be machined, before a foundry is asked.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured clamp or friction outside these ranges; a foundry that asks for thicker walls or for draft.

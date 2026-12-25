@@ -9,6 +9,10 @@ FU = (-42 / 61.5549, 45 / 61.5549); NI = (45 / 61.5549, 42 / 61.5549)   # up the
 def on_face(t, depth): return (-30 + t * FU[0] + depth * NI[0], -100 + t * FU[1] + depth * NI[1])
 GY, GZ = [round(v, 2) for v in on_face(54.5, 7.1)]
 DY, DZ = [round(v, 2) for v in on_face(44, 7.1)]
+# The groove round the crank chamber for the rods' bolt heads. The heads reach 62.6 mm from the crank's axis with the widest head allowed for (model/checks/boltreach.py).
+# Toward the gearbox they reach less than 61 mm, so there the groove stays at its smaller radius and keeps the wall behind it.
+BOLT_GROOVE_R = '62.5'
+BOLT_GROOVE = 'circle(r: %s) + (circle(r: 64.1) - rect(20, 80, center: [65.88, -12.21], turn: -10.5 deg))' % BOLT_GROOVE_R
 FEED_X = 43          # both main bearing feeds where they enter the bearings, and the hole in each crank journal
 TX = 39              # the filter tower's axis: its 40 mm cap has to clear the alternator chest, which starts at x = 60
 PX = -54             # the pump's pressure drilling
@@ -38,7 +42,7 @@ OUT_X = 34           # the outlet's hose union, on the same slope in the left ha
 def on_roof(h, x=RX): return '%s, %.2f, %.2f' % (x, RY + h * RN[0], RZ + h * RN[1])
 SEP_X = 14           # the bosses' faces that the separator's plate is screwed to
 SEP_SCREWS = [(-45.07, 111.82), (-1.9, 120.6)]          # y, z: in the hollow's front corner and its rear corner, 4.5 mm from both walls
-SEP_ROW, SEP_HOLE, SEP_FIRST, SEP_STEP, SEP_COUNT = 13.8, 3, 188, 20, 8       # the separator's holes: radius of their arc round joint screw 16, diameter, first angle, step and number
+SEP_ROW, SEP_HOLE, SEP_FIRST, SEP_STEP, SEP_COUNT = 13.8, 3, 203, 19, 8       # the separator's holes: radius of their arc round joint screw 16, diameter, first angle, step and number
 CHEST_VENT = (-25.5, 94); CHEST_VENT_D = 7            # the hole through each end wall of the hollow, at its lowest corner
 DISLAND = 'circle(r: 8, center: [%s, %s])' % (DY, DZ)
 TISLAND = 'circle(r: 13, center: [%s, %s])' % (DY, DZ)          # left half: metal round the oil cooler's thermostat valve, which screws in along the dirty gallery from the alternator chest
@@ -62,8 +66,12 @@ PY0, PZ0 = 30, -46
 _d = math.hypot(DY - PY0, DZ - PZ0); PU = ((DY - PY0) / _d, (DZ - PZ0) / _d)
 def on_pressure(t): return '%s, %.2f, %.2f' % (PX, DY + t * PU[0], DZ + t * PU[1])
 PSTRIP_C = '%.2f, %.2f' % ((DY + PY0) / 2 - 2 * PU[0], (DZ + PZ0) / 2 - 2 * PU[1]); PSTRIP_A = math.degrees(math.atan2(-PU[1], -PU[0]))
-# Relief valve: screwed into the pressure drilling from the clutch chest floor, 50 mm from the pump along the drilling
-RVY, RVZ = PY0 + 50 * PU[0], PZ0 + 50 * PU[1]
+# Relief valve: screwed into the pressure drilling from the clutch chest floor, RV_T from the pump along the drilling, where its boss clears the head of the joint screw at (-33, -66).
+# The cavity round the valve is closed by the valve's own washer, and a cored passage takes the oil from it down into the tank feed slot, which is the pump's inlet
+RV_T = 47
+RVY, RVZ = PY0 + RV_T * PU[0], PZ0 + RV_T * PU[1]
+RV_SEAT = -75        # the face that the valve's washer sits on
+RV_PATH = [[-65, round(RVY, 2), -58], [-65, round(RVY, 2), -67], [-50, round(RVY - 3, 2), -86]]
 # Breather: on the sloping face behind the gearbox, right half. That face runs from (178, 88) to (228, 56)
 BN = (32 / 59.3633, 50 / 59.3633); BY, BZ = 204, 88 - 26 * 32 / 50; BX = -46
 def on_breather(h): return '%s, %.2f, %.2f' % (BX, BY + h * BN[0], BZ + h * BN[1])
@@ -74,7 +82,7 @@ SCREWS = [(-108, 20, 6, 65), (-84, -12, 7, 65), (-66, -40, 7, 65), (-33, -66, 7,
           (207, -28, 6, 60), (212, 12, 6, 54.6), (204, 60, 6, 54.6), (180, 76, 6, 60), (131, 81.3, 6, 60), (87, 55, 7, 65), (60, -35, 7, 65), (-23, 112, 7, 65),
           (67.1, -13.6, 6, 65)]
 # why: the last screw stands beside the narrow strip of joint face between the crank chamber and the gearbox, whose nearest screws were 44 and 52 mm away. The rear cylinder's bore leaves no room for one on the strip's other side
-DOWELLED = (1, 11, 16)   # joint screws with a ring dowel round them: the first two are far apart, so that a small gap at each turns one half very little on the other. The third carries sliding force between the cylinders
+DOWELLED = (1, 11, 14, 16)   # joint screws with a ring dowel round them: the first two are far apart, so that a small gap at each turns one half very little on the other. The others carry sliding force, beside the crank chamber and between the cylinders
 DOWEL_D, DOWEL_IN = 10, 6
 DOWEL_M7 = (11, 8)   # the ring dowel round an M7 screw: outside diameter and bore (assumed)
 def dowel_d(i): return DOWEL_M7[0] if SCREWS[i - 1][2] == 7 else DOWEL_D
@@ -122,16 +130,16 @@ def cover_part(name, S, face, out, thick):
         t, n = _re.subn(r'(  // %s, written by cases.py\n).*?(  // end of %s\n)' % (mark, mark), lambda m: m[1] + body + '\n' + m[2], t, flags=_re.S)
         if n != 1: raise SystemExit('%s: the marked lines for its %s are missing' % (name, mark))
     open(q, 'w').write(t)
-SCREW_ISLANDS = ''.join(' - circle(r: %s, center: [%s, %s])' % (8.5 if i == 16 else 7.5, y, z) for i, (y, z, d, x) in enumerate(SCREWS, 1))   # 3 mm of metal round the dowel at screw 16, and no thin slot beside it in the right half
+SCREW_ISLANDS = ''.join(' - circle(r: %s, center: [%s, %s])' % (8.5 if i in (14, 16) else 7.5, y, z) for i, (y, z, d, x) in enumerate(SCREWS, 1))   # 3 mm of metal round the dowels at screws 14 and 16, and no thin slot beside it in the right half
 def left_screws():
     L = ['  // why: seventeen screws hold the halves together, seven M7 and ten M6 (the original has fifteen). Each passes through a full-depth boss in this half, with its head on the outer face or the alternator chest floor, and screws into the right half. The seats are to be spot-faced when the case is machined; the spot faces are not drawn. Positions are assumed, not taken from the original',
-         '  // rough: the clamp load and the sealing of the joint between screws are not calculated. The two screws on the swingarm pivot face stand 23 and 26 mm from the pivot centre; the swingarm is not drawn, so their room beside its boss is unchecked']
+         '  // why: the clamp of the screws is worked out for 9 N m on M6 and 15 N m on M7 (tools/strength/case/joint.py, D-52)', '  // rough: the sealing of the joint between screws is not calculated. The two screws on the swingarm pivot face stand 23 and 26 mm from the pivot centre; the swingarm is not drawn, so their room beside its boss is unchecked']
     for seat, name in ((65, 'chest'), (60, 'side'), (54.6, 'pivot')):
         L.append('  frame joint_seat_%s = place(origin: [%s, 0, 0], z: [1, 0, 0], x: [0, 1, 0])' % (name, seat))
         for d, clear, face in ((7, 7.6, 16), (6, 6.6, 13)):
             pts = ['[%s, %s]' % (y, z) for y, z, dd, x in SCREWS if dd == d and x == seat]
             if pts: L.append('  joint_holes_%s_m%d = hole(joint_seat_%s, at: [%s], d: %s)' % (name, d, name, ', '.join(pts), clear))
-    L.append('  // why: two ring dowels, round joint screws %d and %d, are meant to line the halves up. The third, round screw %d between the cylinders, is meant to carry the sliding force there, because the friction under that screw is calculated to be about two thirds of it (#14). The shared bores are finished with the halves dowelled and bolted together' % DOWELLED)
+    L.append('  // why: two ring dowels, round joint screws %d and %d, are meant to line the halves up. Two more, round screw %d behind the crank chamber and screw %d between the cylinders, are meant to carry the sliding force there, because the friction under those screws is calculated to be less than it (#14, D-52). The shared bores are finished with the halves dowelled and bolted together' % DOWELLED)
     L.append('  frame dowel_face = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])')
     for name, on in DOWEL_SETS: L.append('  %s = hole(dowel_face, at: [%s], d: %s, depth: %s)' % (name, ', '.join('[%s, %s]' % (SCREWS[i - 1][0], -SCREWS[i - 1][1]) for i in on), dowel_d(on[0]), DOWEL_IN + 0.3))
     for i in DOWELLED: L.append('  frame case_dowel_%d = place(origin: [0, %s, %s], z: [1, 0, 0], x: [0, 1, 0])' % (i, SCREWS[i - 1][0], SCREWS[i - 1][1]))
@@ -186,6 +194,9 @@ def _bore_rect(turn_deg, a0, a1, c0, c1):
     t = _m.radians(turn_deg); ax = (_m.cos(t), _m.sin(t)); ac = (ax[1], -ax[0])
     a, c = (a0 + a1) / 2, (c0 + c1) / 2
     return 'rect(%s, %s, center: [%.2f, %.2f], turn: %s deg, corner: 4)' % (a1 - a0, c1 - c0, a * ax[0] + c * ac[0], a * ax[1] + c * ac[1], turn_deg)
+# The cylinder studs screw into the deck with an M12 end (#252). Each hole is drilled 33.5 mm deep from the deck, tapped to 31 mm, and opened out for its first 1.5 mm so that the thread does not lift the joint face.
+# The pockets under the studs stop at STUD_FLOOR, measured up the bore axis from the crank, which leaves 6 mm below each hole. The four pockets that had less than 12 mm of height left are filled
+STUD_FLOOR = 76.5
 import re as _re
 _AF, _AR = (float(_re.search(r'let %s = ([\d.]+) deg' % k, COMMON).group(1)) for k in ('af', 'ar'))
 FRONT_T, REAR_T = float('%g' % (90 + _AF)), float('%g' % (90 - _AR))   # bore axes in the yz plane, from the one definition of the cylinder angles in COMMON
@@ -212,8 +223,9 @@ LUG_POCKET = 'offset(offset(offset(core_shape(1), -5) & rect(14, 33, center: [16
 # The hollow between the cylinders: the pocket that face_core_plan cuts there. The bosses for the separator's plate stand in two of its corners, from its end wall to SEP_X
 def _corner(c, turn, y, z):
     t = _m.radians(turn); return 'circle(r: 5.5, center: [%s, %s]) + rect(6, 6, center: [%.2f, %.2f], turn: %s deg)' % (*c, c[0] + 3 * (y * _m.cos(t) - z * _m.sin(t)), c[1] + 3 * (y * _m.sin(t) + z * _m.cos(t)), turn)
+LAY = [float(_re.search(r'let lay_%s = ([-\d.]+)' % k, COMMON).group(1)) for k in 'yz']
 SEP_BOSSES = _corner(SEP_SCREWS[0], FRONT_T, 1, 1) + ' + ' + _corner(SEP_SCREWS[1], REAR_T, 1, -1)
-HOLLOW = 'offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(89, 104, center: [-61.57, 51.85], turn: %s deg) - rect(89, 104, center: [36.67, 71.66], turn: %s deg) - circle(r: 12.5, center: [-15.5655, 77.1964]) - circle(r: 8.5, center: [%s, %s]), -3), 3) & circle(r: 40, center: [%s, %s])' % (FRONT_T, REAR_T, *SCREWS[15][:2], *SCREWS[15][:2])
+HOLLOW = 'offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(89, 104, center: [-61.57, 51.85], turn: %s deg) - rect(89, 104, center: [36.67, 71.66], turn: %s deg) - circle(r: 12.5, center: [%s, %s]) - circle(r: 8.5, center: [%s, %s]), -3), 3) & circle(r: 40, center: [%s, %s])' % (FRONT_T, REAR_T, *LAY, *SCREWS[15][:2], *SCREWS[15][:2])
 left='''partdown 2
 part "Crankcase, left half" {
   material "A356-T6" (density: 0.00268 g/mm3)
@@ -253,13 +265,13 @@ part "Crankcase, left half" {
   // Crank chamber and gearbox, kept apart so the gearbox runs in its own oil
   sketch chamber_plan on yz(35) { chamber = circle(r: 61) + rect(44, 26, center: [8, -61]) }
   chamber = cut(chamber_plan, depth: 35)
-  // why: a groove 1.5 mm deep round the crank chamber, in line with the rod's bolt heads, gives the heads 1.5 mm of running clearance with their seats 14 mm below the big-end joint. Without it the seats had to sit at 11 mm, which left 2.1 mm of metal between each head pocket and the big-end bore, and the cap failed its stress test there. The wall to the gearbox is 2.0 mm at its thinnest behind the groove (measured by rays; it was 3.5 mm)
-  sketch bolt_groove_plan on yz(17) { bolt_groove_ring = circle(r: 62.5) }
+  // why: a groove round the crank chamber, in line with the rod's bolt heads, is meant to give the heads 1.5 mm of running clearance with their seats 14 mm below the big-end joint. Without it the seats had to sit at 11 mm, which left 2.1 mm of metal between each head pocket and the big-end bore, and the cap failed its stress test there. The groove is 3.1 mm deep, for the head of a bolt that can be bought (#259). Toward the gearbox, where the wall is thinnest and the heads pass about 2 mm further in, it stays 1.5 mm deep
+  sketch bolt_groove_plan on yz(17) { bolt_groove_ring = '''+BOLT_GROOVE+''' }
   bolt_groove = cut(bolt_groove_plan, depth: 14)
   sketch box_plan on yz(38) { box = box_shape(1) }
   gearbox = cut(box_plan, depth: 38)
   // why: the strip of joint face between the crank chamber and the gearbox was 3.5 mm wide, and it has to hold crankcase pressure and keep two oils apart. A land beside the joint widens it to about 5 mm. The land is limited in the right half by fifth gear, which has to pass it as the shafts go in. It runs 17.5 mm into each half, because the wall behind the groove for the rod's bolts was 2.0 mm thick; the land makes it 3.5 mm (#14)
-  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: 62.5) }
+  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: '''+BOLT_GROOVE_R+''') }
   joint_land = extrude(joint_land_plan, 17.5)
 
   // why: the side walls are cored to about 5 mm. The crank chamber is deepened to the alternator chest floor round the main bearing boss, with three ribs, one of them carrying the bearing's oil drilling; the gearbox is deepened to 5 mm from the outer face, leaving a boss round the mainshaft bearing, the selector shaft and the guard screw; the output bearing sits in the outer boss
@@ -282,10 +294,10 @@ part "Crankcase, left half" {
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil gallery and the main bearing feed, the lay shaft, the starter, the idler, the oil filter seat, the guard screws and the rear mount
-  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+TISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - '''+FILTER_ISLAND+''' - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
+  sketch face_core_plan on yz(55) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+TISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - '''+FILTER_ISLAND+''' - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
   face_core = cut(face_core_plan, depth: 55)
   // why: inside the alternator chest the pockets stopped 10 mm short of the chest floor, twice the wall used elsewhere. They now run on to 5 mm from the floor. The same islands stay under the screws, the starter, the idler, the lay shaft and the oil filter
-  sketch floor_core_plan on yz(60) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+TISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - '''+FILTER_ISLAND+''' - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
+  sketch floor_core_plan on yz(60) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+TISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - '''+FILTER_ISLAND+''' - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
   floor_core = cut(floor_core_plan, depth: 5.5)
   // why: the wall behind the gearbox, below the swingarm pivot, was solid for 30 mm. A pocket from the joint face leaves 5 mm walls, and stops 5 mm short of the pivot's faced area and of the joint screw below it. The metal round the pivot bore is not touched
   // rough: the pivot carries chain pull and suspension loads; the boxed wall that is left has not been stress-tested
@@ -301,7 +313,7 @@ part "Crankcase, left half" {
   // why: each bore is round but the block left for it was square, so four thick columns ran along each bore. Pockets from the chest floor take out the columns below the head stud bosses, clear of the lay shaft, the gearbox, the crank chamber and the joint screws. The front bore ends 33 mm into this half, so its pockets go deeper than the rear bore's
   sketch front_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset(rect(42, 64, center: [-63.49, 53.46], turn: '''+str(FRONT_T)+''' deg, corner: 6) + '''+_bore_rect(FRONT_T, 62, 87, -47, -30)+''' + '''+_bore_rect(FRONT_T, 75, 87, 30, 47)+''', 3), -3)
+    joined = offset(offset(rect(42, 64, center: [-63.49, 53.46], turn: '''+str(FRONT_T)+''' deg, corner: 6) + '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -30)+''', 3), -3)
     strips = joined'''+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
@@ -310,7 +322,7 @@ part "Crankcase, left half" {
   // The side pockets go 13 mm deeper than the middle, where the bore's wall falls away
   sketch front_deep_plan on yz(38.5) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(FRONT_T, 62, 87, -47, -32)+''' + '''+_bore_rect(FRONT_T, 75, 87, 32, 47)+KEEP+'''
+    strips = '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -32)+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -318,7 +330,7 @@ part "Crankcase, left half" {
   // why: the rear bore lies almost wholly in this half and reaches to within 12 mm of the chest floor, so its pocket is shallow in the middle, 5 mm clear of the bore, and deeper at the sides where the bore's wall falls away
   sketch rear_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset('''+_bore_rect(REAR_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(REAR_T, 80, 104, -30, 30)+''' + '''+_bore_rect(REAR_T, 75, 87, -47, -28)+''' + '''+_bore_rect(REAR_T, 50, 77, 28, 47)+''', 3), -3)
+    joined = offset(offset('''+_bore_rect(REAR_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(REAR_T, 80, 104, -30, 30)+''' + '''+_bore_rect(REAR_T, 50, STUD_FLOOR, 28, 47)+''', 3), -3)
     strips = joined'''+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
@@ -326,7 +338,7 @@ part "Crankcase, left half" {
   rear_side_core = cut(rear_side_plan, depth: 6.5)
   sketch rear_deep_plan on yz(58.6) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(REAR_T, 75, 87, -47, -33)+''' + '''+_bore_rect(REAR_T, 50, 77, 33, 47)+KEEP+'''
+    strips = '''+_bore_rect(REAR_T, 50, STUD_FLOOR, 33, 47)+KEEP+'''
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -374,8 +386,11 @@ part "Crankcase, left half" {
   wall_pocket_tip = fillet(edges(near: [49, 0.2, 43.7]), 2)
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 2.5)
-  front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
-  rear_studs = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], thread: "M10x1.25", depth: 25)
+  // why: the studs' M10 ends had 22 mm of thread, which was too little for the force in a hot stud (#252). An M12 end 30.5 mm deep takes its place, and the hole is opened out for the first 1.5 mm so that the thread does not lift the joint face
+  front_studs = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  front_stud_mouths = hole(front_cut, at: [[-44, 40.5], [-44, -40.5]], d: 12.6, depth: 2.5)
+  rear_studs = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  rear_stud_mouths = hole(rear_cut, at: [[44, 40.5], [44, -40.5]], d: 12.6, depth: 2.5)
   // Rear cam chain rises through the deck into the barrel tunnel
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
@@ -514,6 +529,9 @@ part "Crankcase, right half" {
   made by cast then heat_treat then machine as "Sand casting"
 '''+COMMON+'''  let pump_y = 41.95
   let pump_z = -63.6
+  // why: the pump's outer rotors turn 2.25 mm off the shaft's axis, so the pump's body and its pocket stand off it too, up and to the rear. The body then has the same wall all round its rotors
+  let pocket_y = pump_y + 1.8
+  let pocket_z = pump_z + 1.35
   let chest_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [40, -100], [-30, -86], [-72, -50]], corner: [5, 6, 8, 12, 14, 12]) + circle(r: 80, center: [main_y, main_z]) + circle(r: 37, center: [pump_y, pump_z]))
 
   sketch core_plan on yz { outline = core_shape(1) }
@@ -542,28 +560,28 @@ part "Crankcase, right half" {
 '''+frames()+'''
   sketch chamber_plan on yz { chamber = circle(r: 61) + rect(44, 26, center: [8, -61]) }
   chamber = cut(chamber_plan, depth: 35)
-  // why: a groove 1.5 mm deep round the crank chamber, in line with the rod's bolt heads, gives the heads 1.5 mm of running clearance with their seats 14 mm below the big-end joint. Without it the seats had to sit at 11 mm, which left 2.1 mm of metal between each head pocket and the big-end bore, and the cap failed its stress test there. The wall to the gearbox is 2.0 mm at its thinnest behind the groove (measured by rays; it was 3.5 mm)
-  sketch bolt_groove_plan on yz(-3) { bolt_groove_ring = circle(r: 62.5) }
+  // why: a groove round the crank chamber, in line with the rod's bolt heads, is meant to give the heads 1.5 mm of running clearance with their seats 14 mm below the big-end joint. Without it the seats had to sit at 11 mm, which left 2.1 mm of metal between each head pocket and the big-end bore, and the cap failed its stress test there. The groove is 3.1 mm deep, for the head of a bolt that can be bought (#259). Toward the gearbox, where the wall is thinnest and the heads pass about 2 mm further in, it stays 1.5 mm deep
+  sketch bolt_groove_plan on yz(-3) { bolt_groove_ring = '''+BOLT_GROOVE+''' }
   bolt_groove = cut(bolt_groove_plan, depth: 14)
   sketch box_plan on yz { box = box_shape(1) }
   gearbox = cut(box_plan, depth: 38)
   // why: the strip of joint face between the crank chamber and the gearbox was 3.5 mm wide, and it has to hold crankcase pressure and keep two oils apart. A land beside the joint widens it to about 5 mm. The land is limited in the right half by fifth gear, which has to pass it as the shafts go in. It runs 17.5 mm into each half, because the wall behind the groove for the rod's bolts was 2.0 mm thick; the land makes it 3.5 mm (#14)
-  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: 62.5) }
+  sketch joint_land_plan on yz { land = (circle(r: 34, center: [main_y, main_z]) - circle(r: 31.5, center: [main_y, main_z])) & rect(20, 44, center: [68.7, 10.1], turn: 8.4 deg) - circle(r: '''+BOLT_GROOVE_R+''') }
   joint_land = extrude(joint_land_plan, 17.5, down: true)
 
   // why: the side walls are cored to about 5 mm, as in the left half. Bosses stay round the main bearing, the oil pump, both gearbox bearings and the oil drillings
   // why: with only the 5 mm outer wall, each main bearing leaned about 40 micrometres over its 24 mm width under firing load and the wall fell below the fatigue target (calculated). A second wall, from 37 to 45 mm from the centre plane, is meant to hold the inner end of the bearing boss. It stands 2.5 mm clear of the crank webs, and three openings let oil drain back and the core be cleared
   // why: the upper rib is turned 17 degrees from its place in the left half, so that the front cylinder bore does not cut through it
   // rough: the oil held behind the wall and the drag on the crank are not worked out; the size of the openings is a first guess
-  sketch bearing_gap_plan on yz(-35) { gap = circle(r: 61) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(37, 6, center: [-3.96, 45.33], turn: 95 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 9.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
+  sketch bearing_gap_plan on yz(-35) { gap = circle(r: 61) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(37, 6, center: [-3.96, 45.33], turn: 95 deg) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 11.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
   bearing_gap = cut(bearing_gap_plan, depth: 2)
   gap_corner = fillet(edges(near: [-37, -46.73, 39.21]), 4)
   sketch bearing_wall_plan on yz(-35) { openings = circle(d: 20, center: [40.4, 14.7]) + circle(d: 10, center: [-43, -19]) + circle(d: 9, center: [2, -37]) }
   bearing_wall_openings = cut(bearing_wall_plan, depth: 10)
   // why: the wall was 6 mm thick until its fatigue factor was found to be 1.22 in the left half and 1.29 in the right, against a target of 1.5 (calculated, #14, D-44). It is now 8 mm thick, and a rim 5 mm wide and 4 mm deep is left behind it round the notch. Behind the places with the highest stress, the metal is left solid from the wall to the outer wall. The corner of the gap in front of the wall is rounded beside the notch, and the upper rib in the gap runs out to the gap's edge, because its free end left a sharp corner with a high stress
-  sketch rim_core_plan on yz(-45) { behind = offset(offset(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-3.70, 42.34], turn: 95 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 9.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) - circle(r: 12, center: [-9, 47]) - circle(r: 10, center: [-53, -2]) - offset((round(rect(60, 62, center: [-70 * sin(af), 70 * cos(af)], turn: af), 9) & circle(r: 66)), 5), -3.5), 3.5) }
+  sketch rim_core_plan on yz(-45) { behind = offset(offset(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-3.70, 42.34], turn: 95 deg) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 11.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) - circle(r: 12, center: [-9, 47]) - circle(r: 10, center: [-53, -2]) - offset((round(rect(60, 62, center: [-70 * sin(af), 70 * cos(af)], turn: af), 9) & circle(r: 66)), 5), -3.5), 3.5) }
   rim_core = cut(rim_core_plan, depth: 4)
-  sketch chamber_core_plan on yz(-49) { ring = offset(offset(round(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-3.70, 42.34], turn: 95 deg) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 9.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) - circle(r: 12, center: [-9, 47]) - circle(r: 10, center: [-53, -2]), 3.5) + ((round(rect(60, 62, center: [-70 * sin(af), 70 * cos(af)], turn: af), 9) & circle(r: 66)) & circle(r: 59)), -3), 3) }
+  sketch chamber_core_plan on yz(-49) { ring = offset(offset(round(circle(r: 56) - circle(r: 29) - '''+RIB+''' - rect(31, 6, center: [42.06, -6.09], turn: -8.23383 deg) - rect(31, 6, center: [-3.70, 42.34], turn: 95 deg) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 14, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - circle(r: 11.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) - circle(r: 12, center: [-9, 47]) - circle(r: 10, center: [-53, -2]), 3.5) + ((round(rect(60, 62, center: [-70 * sin(af), 70 * cos(af)], turn: af), 9) & circle(r: 66)) & circle(r: 59)), -3), 3) }
   chamber_core = cut(chamber_core_plan, depth: 11)
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [-45, 20.51, 20.51]) + edges(near: [-45, 5, -28.57]) + edges(near: [-45, -28.9, 2]), 2.5)
@@ -572,10 +590,10 @@ part "Crankcase, right half" {
   box_core = cut(box_core_plan, depth: 17)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 5 mm outer skin, with ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
-  sketch face_core_plan on yz { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+DISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 16, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66])'''+SCREW_ISLANDS+''', -3), 3) }
+  sketch face_core_plan on yz { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+DISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 16, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66])'''+SCREW_ISLANDS+''', -3), 3) }
   face_core = cut(face_core_plan, depth: 55)
   // why: inside the clutch chest the pockets and the gearbox core stopped 10 mm short of the chest floor, twice the wall used elsewhere. They now run on to 5 mm from the floor, with the same islands round the bearings, the pump, the screws and the oil drillings. Outside the chest the outer skin is already 5 mm, so nothing changes there
-  sketch floor_core_plan on yz(-54.5) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+DISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 29, center: [pump_y, pump_z]) - rect(96, 16, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66])'''+SCREW_ISLANDS+''', -3), 3) }
+  sketch floor_core_plan on yz(-54.5) { deeper = offset(chest_shape(1), -5) & offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+DISLAND+''' - '''+STRIP+''' - rect(5, 420, center: [-105, 40]) - rect(5, 420, center: [-60, 40]) - rect(5, 420, center: [60, 40]) - rect(5, 420, center: [105, 40]) - rect(5, 420, center: [150, 40]) - rect(420, 5, center: [40, -45]) - rect(420, 5, center: [40, 10]) - circle(r: 29, center: [pocket_y, pocket_z]) - rect(96, 16, center: ['''+PSTRIP_C+'''], turn: '''+'%.2f' % PSTRIP_A+''' deg) - rect(160, 32, center: [-10, -86]) - rect(34, 20, center: [30, -66])'''+SCREW_ISLANDS+''', -3), 3) }
   floor_core = cut(floor_core_plan, depth: 5.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
@@ -601,11 +619,11 @@ part "Crankcase, right half" {
     pocket = offset(offset(raw, -2.5), 2.5)
   }
   floor_slab_core = cut(floor_slab_plan, depth: 16)
-  // why: between the end of the scavenge well and the clutch chest the floor block was solid, 25 mm by 20 mm in section and 30 mm long. A pocket from the chest takes out its middle and leaves 5 mm to the end of the well, 5 mm round the pressure drilling and the relief valve's thread, 5 mm round the pump pocket and 5 mm above the tank feed drilling
+  // why: between the end of the scavenge well and the clutch chest the floor block was solid, 25 mm by 20 mm in section and 30 mm long. A pocket from the chest takes out its middle and leaves 5 mm to the end of the well, 5 mm round the pressure drilling, the relief valve and its return passage, 5 mm round the pump pocket and 5 mm above the tank feed drilling
   // rough: the pocket opens into the clutch chest, so oil will lie in it; a drain for it is not drawn
   sketch feed_block_plan on yz(-40) {
     inside = offset(chest_shape(1), -5)
-    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 11, center: [-19.03, -55.82]) - circle(r: 28.1, center: [pump_y, pump_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
+    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 12.5, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) - slot(from: ['''+'%.2f, -58], to: [%.2f, -86' % (RVY, RVY - 3)+'''], width: 18) - circle(r: 28.1, center: [pocket_y, pocket_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   feed_block_core = cut(feed_block_plan, depth: 25.5)
@@ -615,22 +633,22 @@ part "Crankcase, right half" {
   // why: pockets beside each bore, as in the left half, take out the thick columns that the square bore blocks left below the head stud bosses. Here the rear bore is the one that ends 33 mm into the half, so its pockets go deeper
   sketch front_side_plan on yz(-58.5) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset('''+_bore_rect(FRONT_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(FRONT_T, 80, 104, -30, 30)+''' + '''+_bore_rect(FRONT_T, 62, 87, -47, -28)+''' + '''+_bore_rect(FRONT_T, 75, 87, 28, 47)+''', 3), -3)
-    strips = joined'''+KEEP+''' - circle(r: 34, center: [pump_y, pump_z])
+    joined = offset(offset('''+_bore_rect(FRONT_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(FRONT_T, 80, 104, -30, 30)+''' + '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -28)+''', 3), -3)
+    strips = joined'''+KEEP+''' - circle(r: 34, center: [pocket_y, pocket_z])
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   front_side_core = cut(front_side_plan, depth: 7)
   sketch front_deep_plan on yz(-44) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(FRONT_T, 62, 87, -47, -33)+''' + '''+_bore_rect(FRONT_T, 75, 87, 33, 47)+KEEP+''' - circle(r: 34, center: [pump_y, pump_z])
+    strips = '''+_bore_rect(FRONT_T, 62, STUD_FLOOR, -47, -33)+KEEP+''' - circle(r: 34, center: [pocket_y, pocket_z])
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
   front_deep_core = cut(front_deep_plan, depth: 14.6)
   sketch rear_side_plan on yz(-38) {
     inside = offset(chest_shape(1), -5)
-    joined = offset(offset(rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6) + '''+_bore_rect(REAR_T, 75, 87, -47, -30)+''' + '''+_bore_rect(REAR_T, 62, 87, 30, 47)+''', 3), -3)
+    joined = offset(offset(rect(42, 64, center: [37.81, 73.89], turn: '''+str(REAR_T)+''' deg, corner: 6) + '''+_bore_rect(REAR_T, 62, STUD_FLOOR, 30, 47)+''', 3), -3)
     strips = joined'''+KEEP+PASSAGE+'''
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
@@ -639,7 +657,7 @@ part "Crankcase, right half" {
   // The side pockets go 13 mm deeper than the middle, where the bore's wall falls away
   sketch rear_deep_plan on yz(-25) {
     inside = offset(chest_shape(1), -5)
-    strips = '''+_bore_rect(REAR_T, 75, 87, -47, -32)+''' + '''+_bore_rect(REAR_T, 62, 87, 32, 47)+KEEP+PASSAGE+'''
+    strips = '''+_bore_rect(REAR_T, 62, STUD_FLOOR, 32, 47)+KEEP+PASSAGE+'''
     raw = inside & strips
     pockets = offset(offset(raw, -4), 2.5)
   }
@@ -670,8 +688,11 @@ part "Crankcase, right half" {
   rear_mouth = cut(r_mouth_plan, depth: 48)
   sketch r_skirt_plan on rear_cut { m = circle(d: 78.5) }
   rear_skirt = cut(r_skirt_plan, depth: 71)
-  front_studs = hole(front_cut, at: [[44, 40.5], [44, -40.5]], thread: "M10x1.25", depth: 25)
-  rear_studs = hole(rear_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M10x1.25", depth: 25)
+  // why: the studs' M10 ends had 22 mm of thread, which was too little for the force in a hot stud (#252). An M12 end 30.5 mm deep takes its place, and the hole is opened out for the first 1.5 mm so that the thread does not lift the joint face
+  front_studs = hole(front_cut, at: [[44, 40.5], [44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  front_stud_mouths = hole(front_cut, at: [[44, 40.5], [44, -40.5]], d: 12.6, depth: 2.5)
+  rear_studs = hole(rear_cut, at: [[-44, 40.5], [-44, -40.5]], thread: "M12x1.25", depth: 34.5, thread_depth: 32)
+  rear_stud_mouths = hole(rear_cut, at: [[-44, 40.5], [-44, -40.5]], d: 12.6, depth: 2.5)
   // Front cam chain rises through the deck into the barrel tunnel
   sketch chain_plan on front_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
@@ -732,7 +753,7 @@ part "Crankcase, right half" {
 
   // Oil: the pump sits in this wall. Scavenge from the well under the crank; feed from the tank; pressure to the gallery
   // rough: the porting at the pump is drawn in outline only
-  pump_pocket = cut(along: [[-66, pump_y, pump_z], [-40, pump_y, pump_z]], d: 46.1)
+  pump_pocket = cut(along: [[-66, pocket_y, pocket_z], [-40, pocket_y, pocket_z]], d: 46.1)
   scavenge = cut(along: [[-20, 22, -68], [-46, pump_y, pump_z]], d: 9)
   // why: the clean gallery brings filtered oil across the joint from the left half; the dirty gallery takes the pump's delivery the other way, to the filter
   gallery = cut(along: [[1, '''+str(GY)+''', '''+str(GZ)+'''], [-'''+str(FEED_X + 4)+''', '''+str(GY)+''', '''+str(GZ)+''']], d: 8)
@@ -756,10 +777,16 @@ part "Crankcase, right half" {
   pressure_tap = hole(cooler_feed_seat, at: [0, 0], thread: "M12x1.5", depth: 12, thread_depth: 11)
 '''+''.join('''  frame cooler_tap_%d = place(origin: [%s, %s], z: [0, %.5f, %.5f], x: [1, 0, 0])
   cooler_thread_%d = hole(cooler_tap_%d, at: [0, 0], thread: "M6", depth: 12, thread_depth: 11)
-''' % (i + 1, x, on_front(q, CB_H), *CB_N, i + 1, i + 1) for i, (x, q) in enumerate(CB_AT))+'''  // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and spills into the chest when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
-  // rough: the opening pressure, 500 kPa, is assumed; the valve is a bought cartridge and its seat in the case is drawn as a plain tapped hole
-  frame relief_seat = place(origin: [-65, '''+'%.2f, %.2f' % (RVY, RVZ)+'''], z: [-1, 0, 0], x: [0, 1, 0])
-  relief_tap = hole(relief_seat, at: [0, 0], thread: "M12x1", depth: 10, thread_depth: 8)
+''' % (i + 1, x, on_front(q, CB_H), *CB_N, i + 1, i + 1) for i, (x, q) in enumerate(CB_AT))+'''  // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and opens when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
+  // why: the valve used to spill into the clutch chest. With cold oil that is up to 16 l/min, more than the chest's scavenge rotors can take away (calculated, tools/budgets). The valve now stands in a closed cavity: its nose seals in the bore to the drilling, its washer seals the outer end, and the oil leaves through a passage into the tank feed slot, back to the pump's inlet
+  // rough: the opening pressure, 500 kPa, is assumed. The passage and the slot are one core, which the bore for the valve opens at the top; the core's supports are not worked out
+  sketch relief_boss_plan on yz(-60) { boss = circle(r: 11, center: ['''+'%.2f, %.2f' % (RVY, RVZ)+''']) }
+  relief_boss = extrude(relief_boss_plan, '''+'%g' % (-60 - RV_SEAT)+''', down: true)
+  relief_rib = tube(along: '''+str(RV_PATH)+''', d: 15, bend: 10)
+  frame relief_seat = place(origin: ['''+'%g, %.2f, %.2f' % (RV_SEAT, RVY, RVZ)+'''], z: [-1, 0, 0], x: [0, 1, 0])
+  relief_tap = hole(relief_seat, at: [0, 0], thread: "M16x1.5", depth: 13.5, thread_depth: 7.5)
+  relief_nose = cut(along: [['''+'%g, %.2f, %.2f' % (RV_SEAT + 13, RVY, RVZ)+'''], [-55, '''+'%.2f, %.2f' % (RVY, RVZ)+''']], d: 11)
+  relief_return = cut(along: '''+str(RV_PATH)+''', d: 8, bend: 10)
   // why: the breather outlet stands on the sloping face behind the gearbox, in this half, more than 80 mm from the rear exhaust port, with its hose tail pointing up and back, away from the pipe. The first outlet stood on the flat top under that port
   // why: this is now the gearbox's own breather. The crank chamber has one of its own, and the two hoses are meant to join on the engine, so that one hose still goes to the bike
   // rough: the hoses are not drawn and their room under the frame is unchecked
@@ -777,7 +804,7 @@ part "Crankcase, right half" {
   return_seat = cut(along: [['''+str(RETURN_UX)+''', -80, -86], ['''+str(RETURN_UX)+''', -32, -86]], d: 24)
   return_thread = cut(along: [['''+str(RETURN_UX)+''', -33, -86], ['''+str(RETURN_UX)+''', -20, -86]], d: 12.5)
   tank_return = cut(along: [['''+str(RETURN_UX)+''', -21, -86], ['''+str(RETURN_UX)+''', 46.5, -86]], d: 9)
-  return_cross = cut(along: [['''+str(RETURN_UX + 4)+''', pump_y, -83], [-40.5, pump_y, -83]], d: 9)
+  return_cross = cut(along: [['''+str(RETURN_UX + 4)+''', pump_y, -82], [-40.5, pump_y, -82]], d: 9)
   // why: the second half of the alternator chest's drain, from the joint face to the inner end of the pump's pocket
   chest_drain = cut(along: [['''+'%s, %s, %s' % DRAIN_J+'''], ['''+'%s, %s, %s' % DRAIN_R+''']], d: 7)
 
@@ -798,7 +825,7 @@ _at = SCREWS[15][:2]
 def _turn(r, a): return '[%.2f, %.2f]' % (_at[0] + r * _m.cos(_m.radians(a)), _at[1] + r * _m.sin(_m.radians(a)))
 def _sector(a0, a1, r=60): return 'polygon([[%s, %s], %s])' % (*_at, ', '.join(_turn(r, a0 + (a1 - a0) * i / 6) for i in range(7)))
 def _tab(w, h, r, a): return 'rect(%s, %s, center: %s, turn: %.1f deg)' % (w, h, _turn(r, a), a)
-SEP_LAST = SEP_FIRST + SEP_STEP * (SEP_COUNT - 1); SEP_ENDS = SEP_FIRST - 9, SEP_LAST + 9
+SEP_LAST = SEP_FIRST + SEP_STEP * (SEP_COUNT - 1); SEP_ENDS = SEP_FIRST - 8, SEP_LAST + 8
 SEP_HOLES = ''.join(' - circle(d: %s, center: %s)' % (SEP_HOLE, _turn(SEP_ROW, SEP_FIRST + SEP_STEP * i)) for i in range(SEP_COUNT))
 SEP_TABS = ' + '.join((_tab(4, 1, SEP_ROW, SEP_ENDS[0] + 2.2), _tab(1, 3.4, SEP_ROW + 3.1, (SEP_FIRST + SEP_LAST) / 2), _tab(4, 1, SEP_ROW, SEP_ENDS[1] - 2.2)))
 open(P + 'breather_separator.part.txt', 'w').write('''partdown 2
@@ -842,7 +869,7 @@ part "Breather separator seal" {
 import json
 json.dump(SCREWS, open(paths.GENERATORS / 'screws.json', 'w'))
 json.dump({'dowelled': list(DOWELLED), 'dowel_d': [dowel_d(i) for i in DOWELLED], 'dowel_m7': list(DOWEL_M7), 'stop_turn': STOP_TURN, 'case_pin': list(CASE_PIN)}, open(paths.GENERATORS / 'fits.json', 'w'))
-json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': VENT, 'vent_d': VENT_D, 'vent_x': VENT_X, 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'outlet_x': OUT_X, 'chest_vent': [*CHEST_VENT, CHEST_VENT_D], 'separator_screws': SEP_SCREWS, 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)],
+json.dump({'head_feeds': {'front': [list(FEED_F), [round(v, 2) for v in DECK_F]], 'rear': [list(FEED_R), [round(v, 2) for v in DECK_R]]}, 'chest_drain': [list(DRAIN_L), list(DRAIN_J), list(DRAIN_R)], 'feed_turn': round(GA, 3), 'shell_turn': SHELL_TURN, 'reed': [VF, *VB], 'reed_x': list(VW), 'reed_screw': VS, 'reed_port': VP, 'reed_drain': [*VD, VDD], 'vent': VENT, 'vent_d': VENT_D, 'vent_x': VENT_X, 'roof': [RX, round(RY + 2 * RN[0], 2), round(RZ + 2 * RN[1], 2)], 'outlet_x': OUT_X, 'chest_vent': [*CHEST_VENT, CHEST_VENT_D], 'separator_screws': SEP_SCREWS, 'rn': list(RN), 'feed_x': FEED_X, 'G': [GY, GZ], 'D': [DY, DZ], 'foot': [round(FY, 2), round(FZ, 2)], 'px': PX, 'tx': TX, 'relief_return': RV_PATH, 'relief': [round(RVY, 2), round(RVZ, 2)], 'breather': [BX, BY, round(BZ, 2)], 'out': [round(-NI[0], 5), round(-NI[1], 5)], 'bn': [round(BN[0], 5), round(BN[1], 5)], 'pu': [round(PU[0], 5), round(PU[1], 5)],
            'cooler': {'feed': [[PX, DY + 19 * PU[0], DZ + 19 * PU[1]], [0, *PU]], 'return': [[a + CR_L * d for a, d in zip(_cr, CR_D)], CR_D], 'bosses': CB_AT, 'boss_h': CB_H, 'inlet': [[TX + 7, DFY - NI[0], DFZ - NI[1]], [TX + 12, DY, DZ]], 'valve': [TVX, TVD], 'face': [-128.66, 27.30], 'down': CB_U, 'ahead': CB_N}}, open(paths.GENERATORS / 'oil.json', 'w'))
 print('ok')
 cover_part('left_cover', LEFT_COVER, 95, 1, 8)

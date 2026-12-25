@@ -62,7 +62,7 @@ crankcase-right,custom,"Crankcase, right half",Cases,,custom,,,,,,,,case_right.p
 case-screw-m6,custom,Case joint screw M6,Cases,,off-the-shelf,,,,,,,,case_screw_m6.part,,,,
 case-screw-m7,custom,Case joint screw M7,Cases,,off-the-shelf,,,,,,,,case_screw_m7.part,,,,
 case-dowel,custom,"Ring dowel, case joint",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=10,,,
-case-dowel-large,custom,"Ring dowel, case joint at screw 16",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=11,,,
+case-dowel-large,custom,"Ring dowel, case joint at screws 14 and 16",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=11,,,
 head-dowel,custom,"Ring dowel, cylinder head",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=14,,,
 barrel-pin,custom,"Dowel pin, barrel to case",Cases,,off-the-shelf,,,,,,,,dowel_pin.part,d=5,,,
 spigot-o-ring,custom,"O-ring, barrel spigot",Cases,,off-the-shelf,,,,,,,,spigot_ring.part,,,,"AS568 size 152, 82.22 x 2.62 (recalled)"
@@ -167,8 +167,10 @@ oil-cooler-shield,custom,Oil cooler heat shield,Lubrication and cooling,,custom,
 oil-cooler-mount,custom,"Rubber mount, oil cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,rubber_mount.part,,,,The hardness of the rubber is not chosen
 oil-cooler-nut,custom,"Flange nut M6, oil cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,flange_nut_m6.part,,,,
 oil-cooler-screw,custom,"Screw M6, oil cooler bracket",Lubrication and cooling,,off-the-shelf,,,,,,,,cooler_screw.part,,,,
-breather-valve,custom,Crankcase breather reed valve,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_valve.part,,,,One petal over a 12 mm port. No supplier or part chosen; the petal's natural frequency and life are not worked out
-breather-valve-screw,custom,Crankcase breather reed valve screw,Lubrication and cooling,,off-the-shelf,,,,,,,,reed_screw.part,,,,
+breather-valve,custom,Crankcase breather reed valve,Lubrication and cooling,,custom,,,,,,,,reed_valve.part,,,,"Made to the drawing. The petal is 0.15 mm compressor valve strip, 7C27Mo2 (Alleima), and is calculated in tools/breather/. No maker chosen, and no ready-made valve of this size was found"
+breather-separator,custom,Breather separator plate,Lubrication and cooling,,custom,,,,,,,,breather_separator.part,,,,Laser cut and welded from 1 mm stainless sheet
+breather-seal,custom,Breather separator seal,Lubrication and cooling,,custom,,,,,,,,breather_seal.part,,,,Cut from 1.5 mm FKM sheet and bonded to the plate
+breather-valve-screw,custom,"Screw M4 x 8, breather valve and separator",Lubrication and cooling,,off-the-shelf,,,,,,,,reed_screw.part,,,,
 head-oil-jet,custom,Oil jet to the cylinder head,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_jet.part,,,,M5 x 0.8 with a 1.1 mm hole. A carburettor main jet with this thread may serve (recalled); none is chosen
 head-oil-ring,custom,"O-ring, head oil riser",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_ring.part,,,,
 oil-plug,custom,Oilway plug,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_plug_flush.part,,,,
