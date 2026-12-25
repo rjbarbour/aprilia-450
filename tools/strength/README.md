@@ -33,7 +33,8 @@ python3 $S/case/joint.py $W/case.msh $W/unit.npz $W/pressures.npz
 ```
 python3 $S/case/unit_loads.py $W/case.msh $W/mounts.npz --mounts
 python3 $S/case/mounts.py $W/mounts.npz
-python3 $S/case/mounts_detail.py $W/left.step $W/mounts.npz
+python3 $S/case/mounts_detail.py $W/left.step left $W/mounts.npz
+python3 $S/case/mounts_detail.py $W/right.step right $W/mounts.npz
 python3 $S/case/wall_thickness.py $W/left.step
 ```
 
@@ -56,7 +57,10 @@ python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz
 ```
 python3 $S/head/gas.py
 sh $ENGINE_CAD $M --only head.part --body front.head --step $W/head.step
-python3 $S/head/stress.py $W/head.step $W/head.npz --size 5 --fine=-30.2,-21.5,0,6,.8 --fine=0,33,41,9,.8 --fine=24.7,0,6.6,5,.8
+F="--size 5 --fine=-30.2,-21.5,0,5,.8 --fine=30.1,-21.6,0,5,.8 --fine=24.7,0,6.6,5,.8 --fine=-24.7,-1.5,6.6,5,.8"
+# the coolant space, the gasket face and the exhaust outlet; repeat with 1.0, 1.3 and 1.2 and compare
+python3 $S/head/stress.py $W/head.step $W/head.npz $F --edges=-53.5,-8,32,50.5,40.5,41.5,0.65 --edges=-60,-60,-.5,60,60,.5,1.0 --edges=-20,54,-8.5,50,82,40,0.9
+python3 $S/head/stress.py $W/head.step $W/upper.npz $F --edges=-90,-108,41.6,90,82,99,1.6        # everything above the coolant space
 python3 $S/head/fatigue.py $W/head.npz .6
 python3 $S/head/fatigue.py $W/head.npz --tension .6
 python3 $S/head/warmups.py $W/head.npz
@@ -89,7 +93,7 @@ python3 $S/rocker/rocker.py $W/rocker.step
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp and the friction are assumed.
 - **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
-- **Head's mesh.** On a coarse mesh the head's lowest factor was 1.55, and it missed the weakest place, which read 1.29 on a mesh of 0.8 mm. Mesh the places with the lowest factors finely with `--fine`, and look again at what is then the lowest.
+- **Head's mesh.** A coarse mesh hides sharp edges: the head's lowest factor once read 1.55 and then 1.56, while sharp edges elsewhere gave less than 1.0 on a finer mesh. `--edges` therefore meshes every edge inside a box finely. Run it for each part of the head, and quote a factor only when two meshes agree. The mesher makes a few hundred nearly flat elements where two surfaces meet at a very small angle. They are made softer, and the points beside them are left out of the search.
 - **Head's warm-ups.** `warmups.py` compares the strain between the exhaust valves with published tests that heat and strain a specimen together. The tests are on A356 and not on the head's own alloy.
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).
 - **Rocker.** The bore bears on the pin only where the two touch, without friction. The pin bends as a beam that the cam cap holds rigidly. The stress close to the roller's pin and the valves is left out, because it depends on how the load is spread. The allowance is 0.33 of an assumed yield strength of 650 MPa, as in decision D-41.

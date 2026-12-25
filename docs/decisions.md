@@ -455,7 +455,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 - **Right bearing wall.** The corner under the rib has a radius of 2 mm, and the corner of the gap beside the cylinder bore has a radius of 2.5 mm.
 - **Bearing walls, result.** On the finer mesh, the lowest factor at any speed from 2,000 rpm is 1.54 on the left and 1.58 on the right with the upper torque estimate. It was 1.24 and 1.31. On the 42 N m curve it is 1.70 and 1.72. The target is 1.5 (assumed).
 - **Lower rear mounts.** The rib beside each mount no longer ends in a square corner. It slopes into the lug, and the cut beside it ends on a radius of 8 mm.
-- **Landing, result.** On a mesh of 0.6 mm, the corner beside the left mount reaches the 1.5 target at a repeated rear wheel force of 5.8 kN and yields at 15.7 kN. It was 3.7 and 9.8 kN. The movements at the edge of this mesh come from the whole-case solve of the earlier shape, and that solve has not been repeated.
+- **Landing, result.** On a mesh of 0.6 mm, the corner beside the left mount reaches the 1.5 target at a repeated rear wheel force of 5.7 kN and yields at 15.5 kN. It was 3.7 and 9.8 kN. The corner beside the right mount reaches them at 7.1 and 18.0 kN. The lowest place at any mount is now the left upper lug on a soft frame of 50 kN/mm, at 5.2 kN repeated ([record](../model/checks/results-1798138598-88ef/mounts_landing.txt), from a whole-case solve of the new shape).
 - **Case joint.** A ring dowel, 11 mm outside and 12 mm long, stands round joint screw 16, between the two cylinders. The friction there is only 0.66 of the sliding force that the screw's share of the joint has to carry (calculated, with an assumed clamp and friction of 0.12). The dowel is meant to carry the sliding force of 1.9 kN instead, which presses on each half with about 29 MPa (calculated on the 6 mm of dowel in each half). The screw is 5 mm longer, and its boss in each half is 1 mm larger in radius.
 - **Wall between the crank chamber and the gearbox.** The strip beside the joint face now runs 17.5 mm into each half instead of 8 and 6 mm. The wall behind the groove for the rod's bolts was 2.0 mm thick, and it is now about 3.5 mm.
 - **Mass.** The two halves gain 19 g (measured in the model).
@@ -472,6 +472,7 @@ A drafting choice made by Claude under section 6 of `INTENT.md`, not by the owne
 
 - **Alloy.** The heads are to be cast in AlSi7Cu0.5Mg0.3 with the T7 heat treatment instead of A356-T6. It is A356 with about 0.5% of copper, and car makers use it for sand-cast cylinder heads (documented, [Koutiri and others](https://hal.science/hal-00809340)).
 - **Strength.** Specimens cut from sand-cast heads of this alloy had a strength of 318 to 330 MPa, a yield strength of 250 to 260 MPa and a fatigue limit of 83 MPa in bending, with a standard deviation of 18 MPa (documented, same paper). The hot strengths keep the ratios measured on A356 with 0.5% copper (documented, [Natesan](https://research.chalmers.se/publication/507834)).
+- **Correction.** The factors of 1.56, 1.63, 1.33 and 1.39 below were not the lowest. The review on issue #249 found sharp edges that this mesh had missed, with factors below 1.0. D-51 replaces the shape and the factors. The alloy, the choice of test strengths and the warm-ups stand.
 - **Shape.** One coolant drilling came through the roof of the coolant space exactly at its edge. On a fine mesh the factor there is 1.29, even with the new alloy. A round pocket, 13 mm across, now moves the edge away from the drilling. The head weighs 2.26 kg, as before.
 - **Fatigue, result.** On a mesh of 0.8 mm at the weakest places, the lowest factor is 1.56 at full throttle and 1.63 with all metal at 100 °C, against a target of 1.5 (assumed). For A356-T6 a coarser mesh gave 1.24 and 1.36.
 - **Fatigue, lower estimate.** The same paper's plain tension tests gave lower strengths. With those the factors are 1.33 and 1.39, which miss the target.
@@ -486,7 +487,7 @@ A drafting choice made by Claude under section 6 of `INTENT.md`, not by the owne
 | Press the castings hot to close the pores (hot isostatic pressing) | It should help the warm-ups, but it adds a supplier and a cost. It stays as the next step if a foundry cannot meet the pore limit |
 | Change only the shape of the head | The wall between the exhaust ports has no room for a larger coolant passage (D-27), so shape alone does not reach the target. The one local change that helps is made |
 
-**Not covered.** The pocket's effect on the coolant flow was not simulated. The edges of the coolant space are still drawn without a casting radius. No test of repeated warm-ups was found for this alloy itself. The heat input and the coolant film are not calibrated against an engine.
+**Not covered.** The pocket's effect on the coolant flow was not simulated. The edges of the coolant space were still drawn without a casting radius (D-51 adds the ones that matter to the strength). No test of repeated warm-ups was found for this alloy itself. The heat input and the coolant film are not calibrated against an engine.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -529,3 +530,27 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a trial plug that moves with less force than calculated; or a crank that runs so hot that the loosest fit is lost, which happens at about 165 K above the temperature at which the parts are measured.
+
+## D-51 Radii on the sharp edges of the custom engine's cylinder heads (2026-12-24)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #249. It replaces the round pocket and the factors of D-48. Nothing has been built or tested. The figures are calculated and are in [`head_strength.txt`](../model/checks/results-1798156838-e9d7/head_strength.txt).
+
+- **Fault.** The upper edge of the coolant space over the exhaust ports was drawn sharp. The review on issue #249 meshed it finely and found factors of 0.90 to 1.23 against a target of 1.5, still falling as the mesh got finer. The mesh behind D-48 was too coarse there. The same kind of fault was then found on the other side of that wall: the two walls that carry the camshaft stand on the cam box floor with square ends, and a 1.0 mm mesh gave 0.82 to 0.97 there. With those two corrected, a fine mesh of the exhaust outlet gave 1.40 to 1.50 at three sharp corners: on both sides where the outlet meets the outer wall, and beside the lower screw lug of the exhaust pipe.
+- **Coolant space.** Its whole upper edge now has a 4 mm radius. The posts round the spark plug and the exhaust valve guides have 1.5 mm where they meet the roof, and the guides' posts have 1.5 mm at the foot. The back wall stands 1 to 2 mm further out, so that the coolant drilling opens in the flat roof, and has a 2 mm radius at its foot. This replaces the pocket. The least metal between the coolant and the exhaust ports stays 4.1 mm.
+- **Camshaft walls.** The ends of both walls are round, and a 6 mm radius joins them to the floor.
+- **Exhaust outlet.** The tube round the port is 48 mm across instead of 42.2, and has a 4 mm radius where it meets the outer wall. The corners beside the two screw lugs have radii of 2 to 4 mm. The socket, the screw faces and the screw holes stay where they were.
+- **Result.** The lowest fatigue factor is 1.56 at 9,000 rpm and full throttle, and 1.61 with all metal at 100 °C, with the bending strengths of D-48. Two meshes agree: 1.57 and 1.61 with the edges of the coolant space at 1.0 mm, the gasket face at 1.3 mm and the outlet at 1.2 mm, and 1.56 and 1.61 with them at 0.65, 1.0 and 0.9 mm. The lowest place is now the edge of the combustion chamber. The edges above the coolant space were meshed at 1.6 mm in a third run and gave no lower factor.
+- **Lower estimates.** With the tension strengths of D-48 the factors are 1.31 and 1.37. With the bending limit one standard deviation lower they are 1.44 and 1.49. If the gasket's bead takes all of the clamp, instead of the assumed 60%, they are 1.22 and 1.17. These all miss the target.
+- **Weight.** The head weighs 2.265 kg (measured in the model), 3 g more than before.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A 1 mm radius on the upper edge | The review tried it: 1.09 to 1.18 |
+| A 3 mm radius on the upper edge | 1.42 near the outer end of the edge |
+| A thicker roof | It adds weight, and the sharp edges would remain |
+
+**Not covered.** The changed space's coolant flow was not simulated. The coolant film was carried over from an older space, and 17 cm² of its 217 cm² has no wall near it in the new one. The remaining edges of the cores, the draft and the core prints are not drawn (issue #14 holds the same work for the case). Points beside nearly flat elements, which the mesher makes where two surfaces meet at a very small angle, are left out of the search. There are 640 to 700 of them on each mesh.
+
+**Interface.** No frame mount, output shaft or port face moves. The exhaust pipe's socket and screw faces are unchanged. The new radii beside the screw lugs start on the ring round the socket, 4.6 mm below the screw faces, so a flat flange should clear them.
+
+Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.

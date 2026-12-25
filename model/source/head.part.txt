@@ -1,6 +1,6 @@
 partdown 2
 part "Cylinder head" {
-  // why: A356-T6 gave a lowest fatigue factor of 1.24 against a target of 1.5. This alloy, with the pocket in the coolant space, gives 1.56 on the bending strengths measured on specimens cut from sand-cast cylinder heads (calculated, #249, D-48)
+  // why: A356-T6 gave a lowest fatigue factor of 1.24 against a target of 1.5. This alloy, with the radii in the coolant space and at the feet of the camshaft walls, is meant to reach the target on the bending strengths measured on specimens cut from sand-cast cylinder heads (#249, D-48, D-51)
   material "AlSi7Cu0.5Mg0.3-T7" (density: 0.00268 g/mm3)
   color "#b9bcc0"
   made by cast then heat_treat then machine as "Low-pressure sand casting"
@@ -36,7 +36,8 @@ part "Cylinder head" {
   // why: nothing held the throttle body to the head. The runner ends inside the flange, so that the two do not share a face. The flange has two screw lugs 64 mm apart on a diagonal, as the original has (measured on the engine scan)
   sketch inlet_flange_plan on inlet_face { flange = slot(from: [0, 0], to: [27.9, 16.25], width: 52, end_width: 17) + slot(from: [0, 0], to: [-27.9, -16.25], width: 52, end_width: 17) }
   inlet_flange = extrude(inlet_flange_plan, 15, down: true)
-  exhaust_stub = tube(along: [[7.6, 47.6, 17.35], [15.5, 61.3, 19.75]], d: exhaust_d + 12)
+  // why: the stub was 42.2 mm across, less than the ring behind the pipe's lugs, and left a sharp notch between that ring and the outer wall. The steady heat stress there gave a factor of 1.47 on a fine mesh (#249, D-51)
+  exhaust_stub = tube(along: [[0.6, 35.45, 15.22], [15.5, 61.3, 19.75]], d: 48)
   coolant_out = tube(along: [[-52, -21, 39.5], [-76, -21, 39.5]], d: 16)
 
   // why: a boss outside the wall carries the drain from the cam box's low corner to the chain tunnel. The corner has a small sump, so that the drain passes clear of the head nut beside it
@@ -45,6 +46,7 @@ part "Cylinder head" {
   sump_boss = extrude(sump_boss_plan, 26, down: true)
 
   trim = cut(below: xy(0))
+  stub_root = fillet(edges(near: [-11, 56, 17]), 4)
 
   // why: lugs outside the cam box take the valve cover's screws, because the camshaft and the decompressor fill the inside. The cover had no screws before
   sketch cover_lug_plan on xy(top) { lugs = slot(from: [-64.5, -48], to: [-56, -48], width: 13) + slot(from: [-64.5, 30], to: [-56, 30], width: 13) + slot(from: [64.5, -3.5], to: [56, -3.5], width: 13) + slot(from: [64.5, 30], to: [56, 30], width: 13) }
@@ -58,8 +60,10 @@ part "Cylinder head" {
   sketch sump_plan on xy(58) { pocket = rect(10, 10, center: [52.5, 48], corner: 3) }
   sump = cut(sump_plan, depth: 14)
   // Walls that carry the camshaft journals and the rocker pins
-  sketch web_plan on xy(46) { webs = rect(10, 80, center: [28, -27]) + rect(10, 80, center: [-28, -27]) }
+  sketch web_plan on xy(46) { webs = rect(10, 80, center: [28, -27], corner: 4.8) + rect(10, 80, center: [-28, -27], corner: 4.8) }
   webs = extrude(web_plan, top - 46)
+  // why: the square ends of these walls gave factors of 0.82 to 0.97 on a fine mesh, where they stand on the floor of the cam box (#249, D-51)
+  web_feet = fillet(edges(near: [28, 13, 46]) + edges(near: [-28, 13, 46]), 6)
   // Guides for the inlet buckets, along the valve axis
   bucket_boss_a = tube(along: [[in_x, in_y - 66 * su, seat_z + 66 * cu], [in_x, in_y - 81 * su, seat_z + 81 * cu]], d: 34)
   bucket_boss_b = tube(along: [[-in_x, in_y - 66 * su, seat_z + 66 * cu], [-in_x, in_y - 81 * su, seat_z + 81 * cu]], d: 34)
@@ -254,27 +258,25 @@ part "Cylinder head" {
   side_b = cut(side_b_plan, depth: core_top - 10)
   // Over the exhaust ports, round the plug's boss and the exhaust valves' guides. The narrow place on the centre line makes the coolant take the drilled way between the exhaust valves as well
   let cove = 2.5
-  sketch deck_plan on xy(core_top - cove) {
-    deck = polygon([[-40, -6], [40, -6], [40, 28], [19, 37], [5, 35.5], [-5, 35.5], [-19, 37], [-40, 28]], corner: [0, 0, 0, 3, 8, 8, 3, 0]) - circle(r: 14.3) - circle(r: 7, center: [ex_x, 24.3]) - circle(r: 7, center: [-ex_x, 24.3])
+  sketch deck_plan on xy(core_top) {
+    deck = polygon([[-45, -6], [45, -6], [45, 28], [38, 28], [19, 39], [6, 39.5], [-6, 39.5], [-19, 39], [-38, 28], [-45, 28]], corner: [0, 0, 0, 10, 6, 6, 6, 6, 10, 0]) - circle(r: 14.3) - circle(r: 7, center: [ex_x, 24.3]) - circle(r: 7, center: [-ex_x, 24.3])
   }
   // why: the floor is 32.7 up, not 31.5, to leave 4 mm of metal over the exhaust ports (#240)
-  deck = cut(deck_plan, depth: core_top - cove - 32.7)
-  // why: the coolant space's upper edge was square, and the calculated fatigue factor there was the lowest among cycles that reach tension (#170). Its narrow place has moved out by 3.5 mm with larger corners, and the top 2.5 mm slopes in
-  sketch deck_edge on xy(core_top - cove) { low = polygon([[-40, -6], [40, -6], [40, 28], [19, 37], [5, 35.5], [-5, 35.5], [-19, 37], [-40, 28]], corner: [0, 0, 0, 3, 8, 8, 3, 0]) }
-  sketch deck_roof on xy(core_top) { high = polygon([[-40, -6], [40, -6], [40, 28], [19, 34.3], [5, 32.9], [-5, 32.9], [-19, 34.3], [-40, 28]], corner: [0, 0, 0, 3, 8, 8, 3, 0]) }
-  deck_slope = cut(loft: [deck_edge, deck_roof])
-  // why: the drilling to the exhaust valves broke through this space's upper edge, and the calculated fatigue factor where the two met was 1.29 on a fine mesh, the lowest in the head (#249). A round pocket moves the edge away, so that the drilling comes out in the flat roof
-  sketch mouth_low on xy(core_top - cove) { low = circle(r: 6.5, center: [0, 33]) }
-  mouth_room = cut(mouth_low, depth: core_top - cove - 32.7)
-  sketch mouth_high on xy(core_top) { high = circle(r: 4.5, center: [0, 33]) }
-  mouth_slope = cut(loft: [mouth_low, mouth_high])
+  deck = cut(deck_plan, depth: core_top - 32.7)
+  // why: a sharp edge at the top of this space gave a fatigue factor below 1 on a fine mesh, and it kept falling as the mesh got finer (#249, D-51). The whole edge now has a 4 mm radius, and the drilling to the exhaust valves comes out in the flat roof
+  core_edge = fillet(edges(near: [0, 39.5, core_top]) + edges(near: [-25, -6, core_top]), 4)
   plug_post = tube(along: [[0, 0, core_top - cove - 0.5], [0, 0, core_top + 0.5]], d: 28.6, wall: 3.8)
   // why: the guides lean, and a round post under each left only 0.6 mm of metal at the top of this space. A sleeve that follows the guide keeps 2.5 mm all round it
   ex_sleeve_a = tube(along: [[ex_x, ex_y + 24 * su, seat_z + 24 * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
   ex_sleeve_b = tube(along: [[-ex_x, ex_y + 24 * su, seat_z + 24 * cu], [-ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
+  // why: the same for the posts round the spark plug and the exhaust valve guides, where they meet the roof. The back wall stands 2 mm further out to leave room for both radii
+  post_edges = fillet(edges(near: [18.2, 18.3, core_top]) + edges(near: [-18.2, 18.3, core_top]) + edges(near: [0, 14.3, core_top]) + edges(near: [14.5, 33.5, core_top]) + edges(near: [-14.5, 33.5, core_top]), 1.5)
+  // why: the foot of the exhaust guides' posts gave 1.51 when it was sharp, and the radius at the foot of the back wall keeps the metal over the exhaust ports as thick as before
+  post_feet = fillet(edges(near: [14.5, 31, 32.7]) + edges(near: [-14.5, 31, 32.7]) + edges(near: [14.5, 16, 32.7]) + edges(near: [-14.5, 16, 32.7]), 1.5)
+  back_foot = fillet(edges(near: [0, 39.5, 32.7]), 2)
   // Down beside the plug, between the inlet and exhaust ports
-  sketch saddle_plan on xy(core_top) { saddles = polygon([[17.5, -3.5], [38, -5], [38, 9], [18.5, 7.5]], corner: 2) + polygon([[-17.5, -3.5], [-38, -5], [-38, 9], [-18.5, 7.5]], corner: 2) }
-  saddles = cut(saddle_plan, depth: core_top - 21)
+  sketch saddle_plan on xy(core_top - 4) { saddles = polygon([[17.5, -3.5], [38, -5], [38, 9], [18.5, 7.5]], corner: 2) + polygon([[-17.5, -3.5], [-38, -5], [-38, 9], [-18.5, 7.5]], corner: 2) }
+  saddles = cut(saddle_plan, depth: core_top - 25)
   plug_side_a = cut(along: [[36, 3, 25.5], [14, 1.5, 20.5]], d: 7)
   plug_side_b = cut(along: [[-36, 3, 25.5], [-14, 1.5, 20.5]], d: 7)
   // Two drillings meet between the exhaust valves: one down from the cam box floor through the deck, one in from the outer wall through the -x chamber. A plug closes the outer end of each
@@ -349,12 +351,18 @@ part "Cylinder head" {
   // rough: the thread is assumed from the hole's size on the scan. The lower lug hangs below the gasket face, clear of the barrel, so the face cannot be milled in one straight pass there
   sketch ex_lug_plan on exhaust_face { lugs = circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]) - circle(d: 38.2) }
   ex_lugs = extrude(ex_lug_plan, 11)
-  sketch ex_foot_plan on exhaust_face { foot = circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]) - circle(d: exhaust_d) }
+  // why: the sharp corners between this ring and the two screw lugs, and where the lower lug meets the outer wall, gave factors of 1.40 to 1.50. They now have radii of 2 to 4 mm. The screw faces stand 4.6 mm above the ring, so the radii should stay clear of the pipe's flange (#249, D-51)
+  sketch ex_foot_plan on exhaust_face { foot = round(circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]), 4) - circle(d: exhaust_d) }
   ex_foot = extrude(ex_foot_plan, 3, down: true)
-  sketch ex_web_plan on exhaust_face { web = circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) - circle(d: exhaust_d) - rect(8, 60, center: [-27, 0]) }
+  sketch ex_web_plan on exhaust_face { web = round(circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]), 4) - circle(d: exhaust_d) - rect(8, 60, center: [-27, 0]) }
   ex_web = extrude(ex_web_plan, 10, down: true)
-  sketch ex_socket_plan on exhaust_face { ring = circle(d: 46) - circle(d: 38.2) }
+  web_root = fillet(edges(near: [39, 56, 5.9]), 3)
+  sketch ex_socket_plan on exhaust_face { ring = round(circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]), 4) - circle(d: 38.2) }
   ex_socket = extrude(ex_socket_plan, 6.4)
+  lug_root_a = fillet(edges(near: [26.41, 65.73, 1.22]), 2)
+  lug_root_b = fillet(edges(near: [35.02, 59.24, 9.92]), 2)
+  lug_root_c = fillet(edges(near: [10.91, 67.84, 40.2]), 2)
+  lug_root_d = fillet(edges(near: [2.3, 74.32, 31.5]), 2)
   frame exhaust_lugs = place(origin: [20.931, 70.722, 21.399], z: [0.494, 0.857, 0.15], x: [0, -0.172, 0.985])
   ex_taps = hole(exhaust_lugs, at: [[17.7, -17.3], [-17.7, 17.3]], thread: "M6", depth: 12, thread_depth: 11)
 }
