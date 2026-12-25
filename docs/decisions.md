@@ -558,7 +558,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.
 
-## D-52 Filter, oil analysis plan and valve clearance check for the modified engine (2026-12-25)
+## D-56 Filter, oil analysis plan and valve clearance check for the modified engine (2026-12-25)
 
 Drafting choices made by Claude, not by the owner, for issues #76 and #73. They add to D-15 and do not change its oil volume or intervals. Nothing has been bought, built or measured.
 
