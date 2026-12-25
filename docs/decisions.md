@@ -755,6 +755,8 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Not settled.** The margin at the left bearing is small. The clutch to be bought must not push with more than about 2.3 kN, or the bearing has to change. The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
 
+**Changed by D-61.** The clutch-side bearing is now a roller bearing, NJ 205 ECP, because first gear moved to that end. The rib of its inner ring is on the gearbox side, so the path of the push above stays as it is. The collar is 2.4 mm long, because first gear stands behind it.
+
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch that brings its own spacer or releases outward.
