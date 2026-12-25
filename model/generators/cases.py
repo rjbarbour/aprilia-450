@@ -268,7 +268,7 @@ BOX_TOP, BOX_REAR = 'rect(82, 45, center: [149, 62.5])', 'rect(50, 118, center: 
 def box_wall(area, *stay): return pocket_plan('((offset(core_shape(1), -5) & (%s))%s%s)' % (area, _ROUND, ''.join(' - ' + s for s in stay)))
 BOX_X, TOP_X, REAR_X = 35, 56, 49.5          # how far the gearbox's walls are cut back at first, and then above and behind the bearings; the swingarm pivot's face is at 54.6
 STAY_L = ('circle(r: 13, center: [190.3, -33.4])', 'circle(r: 9, center: [116.23, 78.42])', 'circle(r: 9, center: [109.5, 73])', 'circle(r: 11, center: [150, 84])')          # the selector shaft's seal and the chain guard's screws
-STAY_R = ('slot(from: [%.1f, %.1f], to: [%.1f, %.1f], width: 21)' % (BY, BZ, BY - 30 * BN[0], BZ - 30 * BN[1]), 'rect(60, 6, center: [190, out_z])', 'circle(r: 28.5, center: [out_y, out_z])')          # the gearbox breather, the rib behind the output bearing, and that bearing's housing
+STAY_R = ('slot(from: [%.1f, %.1f], to: [%.1f, %.1f], width: 21)' % (BY, BZ, BY - 30 * BN[0], BZ - 30 * BN[1]), 'rect(60, 6, center: [190, out_z])', 'circle(r: 28.5, center: [out_y, out_z])', 'circle(r: 31, center: [main_y, main_z])')          # the gearbox breather, the rib behind the output bearing, and the housings of that bearing and the mainshaft's
 SPARE_L = [('front_joint', 0, 27, [(-50.8, -54.6), (-48.2, -53.1), (-46.6, -49.8), (-52.6, -42.8), (-54.2, -41.9), (-56.6, -42.4), (-58.4, -45.6), (-53.8, -50.9)]),
            ('front_deck_a', 65, 18, [(-101.1, 25.6), (-98.6, 26.2), (-95.4, 30.9), (-101.4, 37.6), (-102.9, 44.4), (-105.4, 46.1), (-112.4, 39.1), (-113.8, 35.4), (-107.6, 28.4)]),
            ('front_deck_b', 65, 18, [(-47.1, 88.6), (-45.4, 89.2), (-40.7, 94.6), (-44.6, 99.4), (-48.6, 101.4), (-54.4, 98.6), (-56.1, 96.1), (-53.6, 92.9)])]
@@ -692,7 +692,8 @@ part "Crankcase, right half" {
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [-45, 20.51, 20.51]) + edges(near: [-45, 5, -28.57]) + edges(near: [-45, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [-60, 20.51, 20.51]) + edges(near: [-60, 5, -28.57]) + edges(near: [-60, -28.9, 2]), 4)
-  sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
+  // why: the inside corners of this pocket have 3 mm radii, because first gear loads the ring round the mainshaft's bearing most (#207)
+  sketch box_core_plan on yz(-38) { deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3) }
   box_core = cut(box_core_plan, depth: 18)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
@@ -703,7 +704,7 @@ part "Crankcase, right half" {
   floor_core = cut(floor_core_plan, depth: 6.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
-    deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35])
+    deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3)
     floor = inside & deep
   }
   box_floor_core = cut(box_floor_plan, depth: 6.5)
