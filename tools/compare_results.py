@@ -6,13 +6,16 @@
 BEFORE and AFTER are folders. All text must match exactly and both must hold the same files. A number
 may differ by rounding: by no more than 0.05% of its size, or, for a number with decimals, by one in
 its last place if that is within 1%. These limits are assumed, from the differences seen between
-machines (issue #134). Plots and array files are not compared.
+machines (issue #134). In an array file (.npz) the same arrays must be there, and a number may differ
+by 0.05% of the largest in its array. Plots are not compared.
 """
 import pathlib
 import re
 import sys
 
-SKIP = {".png", ".npz"}
+import numpy as np
+
+SKIP = {".png"}
 RELATIVE = 5e-4          # assumed: the largest difference seen between machines was 0.04% (50.42 and 50.44)
 LAST_PLACE_CAP = 0.01
 PLAIN = r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?"
@@ -43,6 +46,24 @@ def difference(old, new, csv=False):
     return None
 
 
+def arrays(old, new):
+    """None if two array files match within rounding, otherwise the first array that does not."""
+    with np.load(old) as before, np.load(new) as after:
+        if set(before.files) != set(after.files):
+            return f"arrays only in one of the two: {', '.join(sorted(set(before.files) ^ set(after.files)))}"
+        for name in before.files:
+            a, b = before[name], after[name]
+            if a.shape != b.shape or a.dtype.kind != b.dtype.kind:
+                return f"{name}: {a.dtype} {a.shape} before, {b.dtype} {b.shape} after"
+            if a.dtype.kind != "f":
+                same = np.array_equal(a, b)
+            else:
+                same = np.allclose(a, b, rtol=0, atol=RELATIVE * np.nanmax(np.abs(a), initial=0), equal_nan=True)
+            if not same:
+                return f"{name}: values differ"
+    return None
+
+
 def files(folder):
     return {p.relative_to(folder) for p in folder.rglob("*") if p.is_file() and p.suffix not in SKIP}
 
@@ -56,7 +77,10 @@ def compare(before, after):
         a, b = (before / p).read_bytes(), (after / p).read_bytes()
         if a == b:
             continue
-        found = difference(a.decode("utf-8", "replace"), b.decode("utf-8", "replace"), p.suffix == ".csv")
+        if p.suffix == ".npz":
+            found = arrays(before / p, after / p)
+        else:
+            found = difference(a.decode("utf-8", "replace"), b.decode("utf-8", "replace"), p.suffix == ".csv")
         if found:
             failures.append(f"{p}: {found}")
         else:
