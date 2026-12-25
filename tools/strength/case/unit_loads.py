@@ -202,16 +202,15 @@ class Loads:
 
 
 class Solver:
-    def __init__(self, x, tets, starts, columns, data, unique):
+    def __init__(self, x, tets, starts, columns, data, unique, pins=(((0, -20, -98), "xyz"), ((0, 170, -98), "xz"), ((-60, 60, -98), "z"))):
         n = self.n = len(x)
         self.K, self.K32 = Matrix(starts, columns, data), Matrix(starts, columns, data.astype(np.float32))
         corner = np.zeros(n, bool)
         corner[tets[:, :4]] = True
         ci = np.where(corner)[0]
         near = lambda p: ci[np.argmin(((x[ci]-p)**2).sum(1))]  # noqa: E731
-        # Six pins stop the case drifting. The loads balance, so the pins carry nothing
-        a, b, c = near([0, -20, -98]), near([0, 170, -98]), near([-60, 60, -98])
-        self.pins = np.array([3*a, 3*a+1, 3*a+2, 3*b, 3*b+2, 3*c+2])
+        # Six pins stop the part drifting. The loads balance, so the pins carry nothing
+        self.pins = np.array([3*near(np.array(p)) + "xyz".index(axis) for p, axes in pins for axis in axes])
         self.free = np.ones(3*n)
         self.free[self.pins] = 0
         number = -np.ones(n, int)

@@ -1,0 +1,8 @@
+Build of model version 1798156838-e9d7 (model/README.md).
+463 bodies, 40.497 kg. No overlaps at the drawn pose. Other crank angles were not repeated.
+The bodies that differ from version 1798138273-d8d2 (results-1798138273-d8d2/build.txt):
+
+"front.head": about x -92..65.8, y -232.2..-69.78, z 44.81..225.58 mm, 845295 mm3, 2.265 kg
+"rear.head": about x -65.8..92, y -3.28..166.65, z 104.66..264.24 mm, 845295 mm3, 2.265 kg
+
+Least metal between the ports and the coolant (model/checks/portwalls.py): 4.09 mm at (-1.2, 22.7, 28.0), the head's own axes.

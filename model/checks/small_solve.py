@@ -17,8 +17,9 @@ EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (2, 3), (1, 3)]     # the order of gmsh
 
 
 class Solid:
-    def __init__(self, step, modulus, poisson=0.33, size=2.0, per_turn=36, finest=0.4, half=None, fine_at=(), box=200):
-        """half: 'x' keeps the metal at x > 0 only. fine_at: (x, y, z, radius, size) balls with a finer mesh."""
+    def __init__(self, step, modulus, poisson=0.33, size=2.0, per_turn=36, finest=0.4, half=None, fine_at=(), box=200, fine_edges=()):
+        """half: 'x' keeps the metal at x > 0 only. fine_at: (x, y, z, radius, size) balls with a finer mesh.
+        fine_edges: (x0, y0, z0, x1, y1, z1, size) boxes: every edge that lies inside a box gets a mesh of that size."""
         gmsh.initialize()
         gmsh.option.setNumber("General.Terminal", 0)
         gmsh.option.setNumber("General.NumThreads", 2)
@@ -34,6 +35,17 @@ class Solid:
             for key, value in {"XCenter": x, "YCenter": y, "ZCenter": z, "Radius": radius, "VIn": local, "VOut": size, "Thickness": radius}.items():
                 gmsh.model.mesh.field.setNumber(ball, key, value)
             balls.append(ball)
+        for edge_box in fine_edges:
+            low, high, local = np.array(edge_box[:3]), np.array(edge_box[3:6]), edge_box[6]
+            ends = {t: np.array(gmsh.model.getBoundingBox(1, t)) for _, t in gmsh.model.getEntities(1)}
+            inside = [t for t, b in ends.items() if (b[:3] > low).all() and (b[3:] < high).all()]
+            assert inside, "no edge lies inside the box"
+            away, near = gmsh.model.mesh.field.add("Distance"), gmsh.model.mesh.field.add("Threshold")
+            gmsh.model.mesh.field.setNumbers(away, "CurvesList", inside)
+            gmsh.model.mesh.field.setNumber(away, "Sampling", 100)
+            for key, value in {"InField": away, "SizeMin": local, "SizeMax": size, "DistMin": 1.5 * local, "DistMax": 1.5 * local + 3 * (size - local)}.items():
+                gmsh.model.mesh.field.setNumber(near, key, value)
+            balls.append(near)
         if balls:
             least = gmsh.model.mesh.field.add("Min")
             gmsh.model.mesh.field.setNumbers(least, "FieldsList", balls)
@@ -58,6 +70,7 @@ class Solid:
         self.stiffness = None                                # worked out by the first call of solve, because it needs most of the memory
         self._faces()
         self.solver = None
+        self.trust = np.ones(len(self.tets))                 # each element's weight in the stress at its nodes
         self.held = np.zeros(3 * self.count, bool)
         if half == "x":
             self.held[3 * np.where(np.abs(self.points[:, 0]) < 1e-6)[0]] = True
@@ -104,6 +117,19 @@ class Solid:
         self.normals *= np.sign(((self.centres - inside) * self.normals).sum(1))[:, None]
         self.units = self.normals / np.linalg.norm(self.normals, axis=1)[:, None]
 
+    def soften_flat(self, least=0.02):
+        """Make nearly flat elements softer, in proportion to how flat they are. They hold almost no metal, but they slow a solver
+        by repeated steps. Call it before anything is worked out from self.volume. Returns how many there are and their volume."""
+        p = self.points[self.tets[:, :4]]
+        longest = np.max([np.linalg.norm(p[:, i] - p[:, j], axis=1) for i, j in EDGES], axis=0)
+        shape = 6 * 2 ** 0.5 * self.volume / longest ** 3       # 1 for a regular tetrahedron, 0 for a flat one
+        flat = shape < least
+        held = self.volume[flat].sum()
+        self.volume = np.where(flat, self.volume * shape / least, self.volume)
+        self.trust[shape < 5 * least] = 1e-9                 # their own stress means little
+        self.beside_flat = np.unique(self.tets[flat])        # and the stress at their nodes is not to be trusted
+        return int(flat.sum()), held
+
     def pressure(self, share):
         """Nodal forces for a pressure of share, one figure for each outer face, pushing into the metal."""
         force = np.zeros(3 * self.count)
@@ -142,17 +168,20 @@ class Solid:
             self.solver.factorize(matrix)
         moved = np.zeros(3 * self.count)
         moved[free] = self.solver.solve(self.matrix, force[free])
+        left = (self.stiffness @ moved - force).reshape(-1, 3)
+        return moved.reshape(-1, 3), self.stress(moved), (left * self.held.reshape(-1, 3)).sum(0)
+
+    def stress(self, moved):
+        """The stress tensor at each corner node, for the movement of every node in one row."""
         total, seen = np.zeros((self.count, 6)), np.zeros(self.count)
         for corner in range(4):
             at = [0.0] * 4
             at[corner] = 1.0
             stress = np.einsum("kl,elj,ej->ek", self.elastic, self._strain(at), moved[self.dof])
-            np.add.at(total, self.tets[:, corner], stress)
-            np.add.at(seen, self.tets[:, corner], 1)
-        s = total / np.maximum(seen, 1)[:, None]
-        tensor = s[:, [0, 3, 5, 3, 1, 4, 5, 4, 2]].reshape(-1, 3, 3)
-        left = (self.stiffness @ moved - force).reshape(-1, 3)
-        return moved.reshape(-1, 3), tensor, (left * self.held.reshape(-1, 3)).sum(0)
+            np.add.at(total, self.tets[:, corner], stress * self.trust[:, None])
+            np.add.at(seen, self.tets[:, corner], self.trust)
+        s = total / np.where(seen > 0, seen, 1)[:, None]
+        return s[:, [0, 3, 5, 3, 1, 4, 5, 4, 2]].reshape(-1, 3, 3)
 
     @staticmethod
     def factor(tensors, fatigue, tensile, directions=300):
