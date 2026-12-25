@@ -428,7 +428,8 @@ part "Crankcase, left half" {
   sketch rear_side_plan on yz(65) {
     inside = offset(chest_shape(1), -5)
     joined = offset(offset('''+_bore_rect(REAR_T, 62, 87, -33.5, 33.5)+''' + '''+_bore_rect(REAR_T, 80, 104, -30, 30)+''' + '''+_bore_rect(REAR_T, 50, STUD_FLOOR, 28, 47)+''', 3), -3)
-    strips = joined'''+KEEP+'''
+    // why: this pocket and the hollow of the crank chamber lie side by side between x = 58.5 and 60. The hollow reaches 59 mm radius, so the pocket keeps to 63 mm, which leaves 4 mm of metal, the least that the casting should have. It was 2 mm
+    strips = joined'''+KEEP+''' - circle(r: 63)
     raw = inside & strips
     pockets = offset(offset(raw, -2.5), 2.5)
   }
