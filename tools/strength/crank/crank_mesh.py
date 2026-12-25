@@ -8,7 +8,7 @@ Give the last size for crank.py --press, which looks at the metal round those ho
 --mouths looks at the edges of the oil holes, for crank.py --mouths: NAMES is any of pin (where the holes leave the crankpin), inside
 (where they meet the drillings in it), far and near (the two ends of each hole across a main journal, away from the crankpin and toward it),
 and wall (the metal between each drilling and the crankpin's groove).
---grooves makes every groove, round the crankpin and round the main journals, as fine as SIZE along its whole length.
+--grooves gives the element size where the grooves round the main journals have their lowest factors, on the side toward the crankpin.
 
 The shaft beyond 72 mm from the centre plane is cut off. The script stops if the volume of the elements
 is more than 0.1% off the part's. Until issue #299 the oil drillings and the grooves round the main journals had elements larger than
@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sizes import MOUTHS  # noqa: E402
 
 CORNERS = [(-22, -2.5, 7), (22, -2.5, 7)]      # the two places with the lowest factors, mm
+MAIN = [(-33.5, 0, 19.4), (33.5, 0, 19.4)]      # the lowest places in the grooves round the main journals, mm
 DRILLING, GROOVE, OFF = 1.2, 1.6, .001           # element size along the drillings and in the grooves, mm; most the volume may be off
 
 if __name__ == "__main__":
@@ -34,7 +35,7 @@ if __name__ == "__main__":
         names, spot = sys.argv[i+1].split(","), float(sys.argv[i+2])
         mouths, walls = [p for name in names for p in MOUTHS[name]], MOUTHS["wall"] if "wall" in names else []
         del sys.argv[i:i+3]
-    groove = GROOVE
+    groove = None
     if "--grooves" in sys.argv:
         i = sys.argv.index("--grooves")
         groove = float(sys.argv[i+1])
@@ -54,15 +55,17 @@ if __name__ == "__main__":
             (mesh.field.setNumbers if isinstance(value, list) else mesh.field.setNumber)(f, name, value)
         return f
     sizes = [field("Ball", Radius=1.5, Thickness=25, VIn=fine, VOut=9, XCenter=x, YCenter=y, ZCenter=z) for x, y, z in CORNERS]
+    if groove:
+        sizes += [field("Ball", Radius=3, Thickness=12, VIn=groove, VOut=9, XCenter=x, YCenter=y, ZCenter=z) for x, y, z in MAIN]
     box = {t: np.array(gmsh.model.getBoundingBox(2, t)) for _, t in gmsh.model.getEntities(2)}
     drillings = [t for t in box if gmsh.model.getType(2, t) == "Cylinder" and (box[t][3:]-box[t][:3]).min() < 5]
     grooves = [t for t in box if gmsh.model.getType(2, t) in ("Torus", "Surface of Revolution", "Unknown")]
     assert len(drillings) > 5 and len(grooves) > 3, "the drillings or the grooves were not found"
-    for faces, size in ((drillings, DRILLING), (grooves, groove)):
+    for faces, size in ((drillings, DRILLING), (grooves, GROOVE)):
         near = field("Distance", SurfacesList=faces, Sampling=60)
         sizes.append(field("Threshold", InField=near, SizeMin=size, SizeMax=9, DistMin=.3, DistMax=22))
     if sys.argv[4:]:
-        holes = [t for _, t in gmsh.model.getEntities(2) if gmsh.model.getType(2, t) == "Cylinder" and gmsh.model.getBoundingBox(2, t)[5] < -30
+        holes = [t for _, t in gmsh.model.getEntities(2) if gmsh.model.getType(2, t) != "Plane" and gmsh.model.getBoundingBox(2, t)[5] < -30
                  and gmsh.model.getBoundingBox(2, t)[5]-gmsh.model.getBoundingBox(2, t)[2] > 10]
         assert holes, "no plug holes found"
         near = field("Distance", SurfacesList=holes, Sampling=60)
@@ -76,7 +79,7 @@ if __name__ == "__main__":
         near = field("Distance", CurvesList=[t for _, t in gmsh.model.getEntities(1) if close(t)], Sampling=40)
         sizes.append(field("Threshold", InField=near, SizeMin=spot, SizeMax=9, DistMin=spot*2, DistMax=16))
     mesh.field.setAsBackgroundMesh(field("Min", FieldsList=sizes))
-    for name, value in {"MeshSizeMax": 10, "MeshSizeMin": min(fine, spot or fine, groove)*.7, "MeshSizeFromCurvature": 0, "MeshSizeExtendFromBoundary": 0, "MeshSizeFromPoints": 0, "Algorithm3D": 10, "Algorithm": 6}.items():
+    for name, value in {"MeshSizeMax": 10, "MeshSizeMin": min(fine, spot or fine, groove or fine)*.7, "MeshSizeFromCurvature": 0, "MeshSizeExtendFromBoundary": 0, "MeshSizeFromPoints": 0, "Algorithm3D": 10, "Algorithm": 6}.items():
         gmsh.option.setNumber("Mesh." + name, value)
     mesh.generate(3)
     mesh.setOrder(2)

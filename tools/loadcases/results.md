@@ -112,7 +112,7 @@ Pressure acts out to the ring where the gasket seals. The gasket's opening as dr
 
 ## Low-speed running
 
-Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00527 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
+Speed swing over one cycle, highest to lowest, as a share of the mean, for the crank, rotor and gears alone (0.00526 kg m² in the custom engine, measured in the model). The clutch basket and the pull of the drive are left out. Above about 30% the figure only shows that the inertia is too small for the sum to hold.
 
 | Custom engine, state | rpm | Peak pressure, MPa | Speed swing |
 |---|---|---|---|

@@ -697,18 +697,18 @@ Drafting choice made by Claude, not by the owner, for issues #258 and #299. One 
 - **Oil supply.** The film's own pressure pushes oil out of the bearing's sides, and the holes have to replace it. The new hole passes 24% to 73% of that loss, and the old pair passed 18% to 37% ([`tools/rodfilm`](../tools/rodfilm/results.md), calculated for five cases). In one case, the strongest cycles at 2,000 rpm, the old pair passed more: 32% against 24%.
 - **Oil film.** The thinnest film in the strongest cycles at 2,000 rpm passes beside the old trailing hole. The film's pressure there reaches 91 MPa, so the hole would let the load press oil out of the film. At the new hole it reaches 43 MPa (calculated).
 - **Webs.** Each web is 56 mm wide at the main journal (was 50) and still 46 mm at the crankpin. The groove round each main journal has a radius of 1.5 mm (was 2.5), because the larger one took metal from behind the corner beside the crankpin.
-- **Crank strength.** The lowest fatigue factor is at that corner. It is 1.56 and 1.57 on two meshes, on the upper torque estimate at 7,000 rpm, and 1.70 at 42 N m and 2,000 rpm. The target is 1.5 (calculated; strengths and target assumed, [record](../model/checks/results-1798161279-c80a/crank_fatigue.txt)). In the strongest cycles it is 1.29. The crank before this change gave 1.37, 1.49 and 1.13. The factors of 1.61 and 1.75 recorded earlier were wrong, because the mesh lost the oil drillings and the grooves round the main journals (#299).
-- **Edges.** The mouths in the crankpin, and those of the main journals on the crankpin's side, have a 1 mm radius. The rim beside the crankpin's groove, which was 0.5 mm wide, is chamfered.
+- **Crank strength.** The lowest fatigue factor is at that corner. It is 1.56 and 1.57 on two meshes, on the upper torque estimate at 7,000 rpm, and 1.70 at 42 N m and 2,000 rpm. The target is 1.5 (calculated; strengths and target assumed, [record](../model/checks/results-1798161279-c80a/crank_fatigue.txt)). The grooves round the main journals give 1.67 and 1.70. In the strongest cycles the lowest factor is 1.29. Someone who did not draw the crank solved it again on another mesh and also found 1.56 ([issue #299](https://github.com/rjbarbour/aprilia-450/issues/299)). The crank before this change gave 1.37, 1.49 and 1.13. The factors of 1.61 and 1.75 recorded earlier were wrong, because the mesh lost the oil drillings and the grooves round the main journals (#299).
+- **Edges.** The mouths in the crankpin, and those of the main journals on the crankpin's side, have a 1 mm radius. The rim beside the crankpin's groove, which was 0.5 mm wide, is chamfered. So is the outer edge of each counterweight, which came within 0.41 mm of the right case half (measured).
 - **Strength at the holes.** The lowest fatigue factors, on the upper torque estimate from 5,000 to 9,000 rpm, are in the table ([record](../model/checks/results-1798161279-c80a/crank_oil_holes.txt)). All are above the target of 1.5 (assumed).
-- **Balance and mass.** The crank is 28 g heavier (measured in the model). Its unbalance with the plugs is 19,910 g mm (was 20,096), which is 98% of the best value for the heavier piston of #250 and the bolts of D-60. The shaking force at 9,000 rpm is 4.2 kN, and the best possible is 3.8 kN (calculated).
+- **Balance and mass.** The crank is 28 g heavier (measured in the model). Its unbalance with the plugs is 19,898 g mm (was 20,096), which is 98% of the best value for the heavier piston of #250 and the bolts of D-60. The shaking force at 9,000 rpm is 4.2 kN, and the best possible is 3.8 kN (calculated).
 
 | Place | Lowest factor, coarser mesh | Lowest factor, finer mesh |
 |---|---|---|
-| Mouth in the crankpin (0.33 and 0.2 mm) | 3.19 | 3.17 |
-| Where the drillings meet inside the crankpin (0.4 and 0.28 mm) | 4.26 | 4.30 |
-| Mouth of the main journal's hole, crankpin's side (0.4 and 0.25 mm) | 4.82 | 4.81 |
-| The same, the other side, drawn sharp (0.4 and 0.25 mm) | 6.66 | 6.93 |
-| Metal between the drilling and the crankpin's groove (0.4 and 0.28 mm) | 1.59 | 1.59 |
+| Mouth in the crankpin (0.33 and 0.2 mm) | 3.21 | 3.17 |
+| Where the drillings meet inside the crankpin (0.4 and 0.28 mm) | 5.84 | 5.31 |
+| Mouth of the main journal's hole, crankpin's side (0.4 and 0.25 mm) | 4.81 | 4.78 |
+| The same, the other side, drawn sharp (0.4 and 0.25 mm) | 6.69 | 6.53 |
+| Metal between the drilling and the crankpin's groove (0.4 and 0.28 mm) | 1.55 | 1.57 |
 
 | Alternative | Why it was not chosen |
 |---|---|

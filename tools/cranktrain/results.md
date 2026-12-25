@@ -23,18 +23,18 @@ Unbalance is mass times distance from the crank's axis, on the side away from th
 | Needed for the rotating ends of both rods | 11,851 |
 | Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,737 |
 | Best value found, smallest peak shaking force | 20,350 |
-| Crank as drawn | 19,910 (98% of the best value) |
+| Crank as drawn | 19,898 (98% of the best value) |
 
 One rod with cap, shells and bolts is 333 g, mass centre 29.2 mm from the big end; 93 g counts as reciprocating and 239 g as rotating. One piston with pin, rings and clips is 300 g.
 
 | Speed | Shaking force as drawn, N | With the best counterweight, N | Rocking couple as drawn, N m |
 |---|---|---|---|
-| 3,000 | 468 | 425 | 12.4 |
-| 5,000 | 1,301 | 1,181 | 34.5 |
-| 7,600 | 3,005 | 2,728 | 79.7 |
-| 9,000 | 4,214 | 3,826 | 111.8 |
+| 3,000 | 469 | 425 | 12.4 |
+| 5,000 | 1,304 | 1,181 | 34.5 |
+| 7,600 | 3,013 | 2,728 | 79.7 |
+| 9,000 | 4,225 | 3,826 | 111.8 |
 
-The crank is short by 440 g mm. Heavy-metal plugs centred 45 mm from the axis would need 1.0 cm³ in all, replacing steel, and would add 10 g (calculated from a recalled density).
+The crank is short by 452 g mm. Heavy-metal plugs centred 45 mm from the axis would need 1.0 cm³ in all, replacing steel, and would add 10 g (calculated from a recalled density).
 
 ## Custom engine, as drawn
 
@@ -151,7 +151,7 @@ The feed hole is at 172° (rearward is 0°, up is 90°). The table gives the hig
 | Build | Speed | Left: MPa, share | Right: MPa, share | Left peak points to | Right peak points to |
 |---|---|---|---|---|---|
 | as drawn | 3,000 | 0.1, 0% | 0.0, 0% | -121° | -44° |
-| as drawn | 5,000 | 0.5, 0% | 1.9, 0% | -121° | -44° |
+| as drawn | 5,000 | 0.5, 0% | 2.0, 0% | -121° | -44° |
 | as drawn | 7,600 | 1.1, 0% | 4.2, 0% | -121° | -43° |
 | as drawn | 9,000 | 1.6, 0% | 5.2, 1% | -121° | -43° |
 | best counterweight | 3,000 | 0.2, 0% | 0.0, 0% | -121° | -44° |
@@ -161,7 +161,7 @@ The feed hole is at 172° (rearward is 0°, up is 90°). The table gives the hig
 
 ## Flywheel
 
-Crank, rotor and gears have 0.00527 kg m² (measured in the model). Swing in speed over a cycle, highest to lowest, as a share of the mean speed. The clutch basket, which always turns with the crank, is left out. Above about 30% the formula is only a sign that the swing is very large.
+Crank, rotor and gears have 0.00526 kg m² (measured in the model). Swing in speed over a cycle, highest to lowest, as a share of the mean speed. The clutch basket, which always turns with the crank, is left out. Above about 30% the formula is only a sign that the swing is very large.
 
 | Speed | A tenth of the throttle's area open | Full throttle, untuned |
 |---|---|---|

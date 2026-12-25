@@ -20,14 +20,14 @@ The lowest is 1,035 Hz, in which the rotor twists against the crank. The next is
 | 11.5 | 5,402 |
 | 11 | 5,648 |
 | 10.5 | 5,917 |
-| 10 | 6,212 |
-| 9.5 | 6,539 |
+| 10 | 6,213 |
+| 9.5 | 6,540 |
 | 9 | 6,903 |
 | 8.5 | 7,309 |
-| 8 | 7,765 |
+| 8 | 7,766 |
 | 7.5 | 8,283 |
 | 7 | 8,875 |
-| 6.5 | 9,557 |
+| 6.5 | 9,558 |
 
 ## Torque between the rotor and the crank
 
@@ -42,7 +42,7 @@ Highest over 2,000 to 9,000 rpm at full throttle, average cycle. The untuned eng
 | raised inlet | 2% | 189 at 8,250 rpm | 89 at 8,400 rpm |
 | raised inlet | 4% | 161 at 8,150 rpm | 82 at 8,450 rpm |
 
-With a rigid shaft and the raised inlet the rotor's torque would be at most 105 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
+With a rigid shaft and the raised inlet the rotor's torque would be at most 106 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
 
 ## What the joint and the shaft can carry
 
@@ -65,14 +65,14 @@ The drawn rotor's joint has to pass 304 N m with 1% damping. Friction alone pass
 
 ## Where to add inertia
 
-Raised inlet, 2% damping. The design basis asks for up to half as much inertia again, which is 2,633 kg mm² at the crank.
+Raised inlet, 2% damping. The design basis asks for up to half as much inertia again, which is 2,632 kg mm² at the crank.
 
 | Change | Lowest frequency, Hz | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
 | As drawn | 1,035 | 189 at 8,250 rpm | 89 |
 | 250 g ring on the rotor at 55 mm radius | 948 | 277 at 8,750 rpm | 88 |
-| Half as much again, all on the rotor | 836 | 377 at 7,700 rpm | 95 |
-| Half as much again, all on the crank webs | 972 | 160 at 8,950 rpm | 76 |
+| Half as much again, all on the rotor | 836 | 376 at 7,700 rpm | 95 |
+| Half as much again, all on the crank webs | 973 | 160 at 8,950 rpm | 76 |
 | Half as much again, all on the clutch side | 763 | 135 at 8,650 rpm | 243 |
 
 ## How far the answer moves with the uncertain inputs
