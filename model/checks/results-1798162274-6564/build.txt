@@ -1,4 +1,4 @@
-Build of model version 1798170000-13c0 (model/README.md).
+Build of model version 1798162274-6564 (model/README.md).
 478 bodies, 40.748 kg. No overlaps at the drawn pose, in a quick look at the meshes. Other crank angles were not repeated.
 The least gaps below are from the 3D Builds command's --gap. Curved faces may be off by 0.2 mm.
 The bodies that differ from version 1798161279-c80a (results-1798161279-c80a/build.txt), or are new:
