@@ -10,6 +10,7 @@ and tools/loadcases, with the twisting vibration in it. The strengths are those 
 Lengths are in mm, forces in N, stresses in MPa. Takes about a minute and a half.
 """
 import argparse
+import json
 import math
 import re
 import sys
@@ -29,7 +30,7 @@ ALPHA = math.radians(20)                         # pressure angle, as the drawin
 RACK = 1.25, .38                                 # tooth depth below the pitch line and root radius, in modules: ISO 53 rack A, recalled
 DYNAMIC = 1.25                                   # assumed, as in model/checks/hand_stress.py: tooth errors; the shaft's own vibration is already in the torque
 MISALIGNED = .020                                # mm across the face, assumed: tooth direction errors and bending of the shafts together
-STIFF = 14000.                                   # N/mm for each mm of movement and of face width: recalled, as in tools/cranktrain/inputs.json
+STIFF = 1000 * json.loads((ROOT / "tools/cranktrain/inputs.json").read_text())["twist"]["mesh_stiffness"]["value"]  # N/mm for each mm of movement and of face width, recalled
 SURFACE = .95                                    # assumed: oil film, speed and roughness together, on the contact strength
 HOURS, FULL = 500, .03                           # life wanted and share of it at full throttle (design basis, section 2)
 FAST = 6000, 9000                                # rpm between which the time at full throttle is spread evenly, assumed
