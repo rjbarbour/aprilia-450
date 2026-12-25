@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798173152-fc80. 561 bodies, **40.12 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798173458-2118. 561 bodies, **40.12 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
