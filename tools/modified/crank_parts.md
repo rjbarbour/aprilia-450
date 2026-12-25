@@ -38,11 +38,11 @@ A pin of 16 mm with a 9.5 mm bore, 52 mm long, bent between the rod and the boss
 | Engine | Cycle | Push, kN | Pressure on the bosses, MPa | Pressure in the rod's small end, MPa | Bending, MPa | Fatigue factor |
 |---|---|---|---|---|---|---|
 | Original, 13:1 | average | 36.1 | 74 | 112 | 551 to 681 | 1.03 to 1.28 |
-| Original, 13:1 | strongest | 43.3 | 88 | 134 | 661 to 818 | 0.88 to 1.08 |
+| Original, 13:1 | strongest | 44.1 | 90 | 136 | 673 to 833 | 0.86 to 1.07 |
 | Modified, 12:1 | average | 34.0 | 69 | 105 | 519 to 642 | 1.12 to 1.39 |
-| Modified, 12:1 | strongest | 40.8 | 83 | 126 | 623 to 771 | 0.95 to 1.17 |
+| Modified, 12:1 | strongest | 41.6 | 85 | 129 | 635 to 786 | 0.93 to 1.15 |
 | Modified, piston 15% heavier | average | 33.5 | 68 | 104 | 511 to 632 | 1.12 to 1.39 |
-| Modified, piston 15% heavier | strongest | 40.2 | 82 | 124 | 613 to 759 | 0.95 to 1.18 |
+| Modified, piston 15% heavier | strongest | 41.1 | 84 | 127 | 627 to 776 | 0.93 to 1.15 |
 
 ## Land between the ring grooves
 

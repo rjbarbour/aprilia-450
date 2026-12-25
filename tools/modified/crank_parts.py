@@ -151,20 +151,21 @@ def main():
             peak = [histories[b][c, rpm].max() / 1e6 for c in ("42 N m", "upper")]
             big = [max(np.abs(x).max() for x in t.loads(histories[b][c, rpm], rpm)["rod"]) / (D["pin_d"] * D["rod_shell_w"]) for c in ("42 N m", "upper")]
             hard = max(max(np.abs(x).max() for x in t.loads(lc.strongest(histories[b][c, rpm], strong), rpm)["rod"]) for c in ("42 N m", "upper")) / (D["pin_d"] * D["rod_shell_w"])
+            hard_push = max(pin_force(t, lc.strongest(histories[b][c, rpm], strong), rpm).max() for c in ("42 N m", "upper"))   # only the gas load is stronger, not the piston's inertia
             pull = -min(x.min() for x in f)
-            w = worst.setdefault(name, dict(push=0, pull=0, peak=0, shell=0, at=0))
+            w = worst.setdefault(name, dict(push=0, hard_push=0, pull=0, peak=0, shell=0, at=0))
             if hard > w["shell"]:
                 w |= dict(shell=hard, at=rpm)
-            w |= dict(push=max(w["push"], *(x.max() for x in f)), pull=max(w["pull"], pull), peak=max(w["peak"], *peak))
+            w |= dict(push=max(w["push"], *(x.max() for x in f)), hard_push=max(w["hard_push"], hard_push), pull=max(w["pull"], pull), peak=max(w["peak"], *peak))
             rows.append([name, f"{rpm:,}", f"{peak[0]:.1f}", f"{peak[1]:.1f}", f"{f[0].max() / 1e3:.1f}", f"{f[1].max() / 1e3:.1f}", f"{pull / 1e3:.1f}", f"{big[0]:.0f}", f"{big[1]:.0f}", f"{hard:.0f}"])
     out += mod.table(["Engine", "rpm", "Peak pressure, MPa", "The same, upper", "Push on the pin, kN", "The same, upper", "Pull on the pin, kN", "Rod shells, MPa", "The same, upper", "Rod shells, strongest cycles, either curve, MPa"], rows)
 
     out += ["## Piston pin", "", f"A pin of {D['gudgeon_d']:g} mm with a {PIN_BORE:g} mm bore, {PIN_LENGTH:g} mm long, bent between the rod and the bosses. The higher stress is for bosses that press along half their length, the lower for a third.", ""]
     rows = []
     for name, w in worst.items():
-        for label, k in (("average", 1), ("strongest", strong)):
-            s, f = pin_factor(w["push"] * k, w["pull"])
-            rows.append([name, label, f"{w['push'] * k / 1e3:.1f}", f"{w['push'] * k / 2 / D['gudgeon_d'] / (PIN_LENGTH / 2 - BOSS):.0f}", f"{w['push'] * k / D['gudgeon_d'] / D['rod_w']:.0f}", f"{s[0]:.0f} to {s[1]:.0f}", f"{f[1]:.2f} to {f[0]:.2f}"])
+        for label, push in (("average", w["push"]), ("strongest", w["hard_push"])):
+            s, f = pin_factor(push, w["pull"])
+            rows.append([name, label, f"{push / 1e3:.1f}", f"{push / 2 / D['gudgeon_d'] / (PIN_LENGTH / 2 - BOSS):.0f}", f"{push / D['gudgeon_d'] / D['rod_w']:.0f}", f"{s[0]:.0f} to {s[1]:.0f}", f"{f[1]:.2f} to {f[0]:.2f}"])
     out += mod.table(["Engine", "Cycle", "Push, kN", "Pressure on the bosses, MPa", "Pressure in the rod's small end, MPa", "Bending, MPa", "Fatigue factor"], rows)
 
     high, hot, *_ = land(1)
