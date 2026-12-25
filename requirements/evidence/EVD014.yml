@@ -15,7 +15,7 @@ references:
   path: model/README.md
   type: file
 result: unclear
-reviewed: 1e5Wt3zz1VH0GMvK0xMyU12T1qIfPCNBSEyEMg6RCwo=
+reviewed: nSGg-R64yBb8Fq_o8gVwevTW2GZM0parIcMoIIxlHu4=
 source: |
   tools/budgets/results.md
   model/README.md
@@ -23,4 +23,4 @@ source: |
 status: calculated
 text: |
   40.1 kg from the model's volumes and assumed densities, 24% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. On the same list of parts, without an oil cooler, the custom engine is 6.4 kg (5.4 to 7.5) heavier (calculated with assumed allowances). The owner has set no limit. The working target is 39 kg, complete and dry with the oil cooler (decision D-43, chosen by Claude and not confirmed by the owner). The forecast is above it. Parts that are not drawn are estimated to add 0.5 to 1.6 kg (assumed), which would make it about 41.0 kg. The outline has not been compared.
-version: SELSAVE
+version: 1798172564-26d1
