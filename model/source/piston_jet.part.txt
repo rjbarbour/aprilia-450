@@ -2,12 +2,12 @@ partdown 2
 part "Oil jet, piston" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#b9a26a"
-  param jet: length = 0.85 in 0.6..2 "Hole that the oil leaves through"
+  param jet: length = 1.05 in 0.6..2 "Hole that the oil leaves through"
   param shank_d: length = 4 in 3..6 "Shank, which is bonded into the crankcase"
   param reach: length = 11.3 in 8..20 "Middle of the head to the end of the shank"
   param turn: angle = 80 deg in 40 deg..140 deg "Oil's direction, from the shank"
   // why: throws oil at the underside of the piston's crown, between the pin's bosses. Each piston has two, one on its inlet side and one on its exhaust side. The head stands free in the cylinder's mouth, clear of the rods' bolts and of the piston's skirt at the bottom of its stroke
-  // rough: a made part. Nothing but the bond and the piston's nearness keeps it from coming out into the crank chamber, so the bond has to be proved before the engine runs
+  // rough: a made part, bonded and then staked at the mouth of its hole. The stake is not drawn. Nothing else but the piston's nearness keeps it from coming out into the crank chamber, so the bond has to be proved before the engine runs
   sketch half on xz { profile = polygon([[0, -2.7], [2.2, -2.7], [2.7, -2.2], [2.7, 2.2], [2.2, 2.7], [shank_d / 2, 2.7], [shank_d / 2, reach - 0.5], [shank_d / 2 - 0.5, reach], [0, reach]]) }
   body = revolve(half, axis: y)
   way = cut(along: [[0, 0, -1], [0, 0, reach + 1]], d: 2)

@@ -215,8 +215,8 @@ part "Crankcase, left half" {
   jet_valve_boss = tube(along: [[51.15, 2.99, 70.50], [66.31, 10.54, 71.91]], d: 13)
   // why: and here the hollow screw that holds the pipe to the rear piston's other jet
   pipe_valve_boss = tube(along: [[47.70, -3.53, 48.00], [65.00, -3.53, 48.00]], d: 13)
-  chest_drain_rib = tube(along: [[6.27, 60.53, -78.57], [60.30, 17.73, -79.15]], d: 13)
-  sketch chest_drain_foot_plan on yz(14) { foot = slot(from: [65.5, -78.5], to: [54.41, -78.65], width: 17) }
+  chest_drain_rib = tube(along: [[6.27, 60.53, -78.46], [60.30, 17.73, -78.13]], d: 13)
+  sketch chest_drain_foot_plan on yz(14) { foot = slot(from: [65.5, -78.5], to: [54.41, -78.41], width: 17) }
   chest_drain_foot = extrude(chest_drain_foot_plan, 14, down: true)
 
   // why: the hollow between the cylinders is the breather chamber. A plate screwed to these two bosses closes the hollow across its width and is the oil separator, so the gas that leaves the engine has to pass the plate's holes. The bosses stand in two corners of the hollow, clear of its lowest corner, where the oil runs away
@@ -404,9 +404,9 @@ part "Crankcase, left half" {
   frame rear_exhaust_jet_seat = place(origin: [1.200, 55.621, 36.690], z: [0.77751, 0.59457, -0.20484], x: [0.06444, 0.24868, 0.96644])
   // why: oil that falls into the alternator chest, from the rear cam chain tunnel, had no way out. One of the pump's four rotor sets draws it from the chest's lowest corner through this drilling, made from the joint face. It is a suction line with its own rotors, so it is meant not to let crankcase gas past the breather valve (not tested)
   // rough: sealed at the joint only by the joint sealant
-  chest_drain = cut(along: [[-4.70, 69.23, -78.45], [68.92, 10.90, -79.24]], d: 7)
-  drain_strainer_room = cut(along: [[65.00, 14.00, -79.20], [75.97, 5.31, -79.32]], d: 8)
-  frame drain_strainer = place(origin: [58.730, 18.968, -79.132], z: [0.78377, -0.62099, -0.00844], x: [0.62101, 0.78380, 0])
+  chest_drain = cut(along: [[-4.70, 69.23, -78.53], [68.92, 10.89, -78.08]], d: 7)
+  drain_strainer_room = cut(along: [[65.00, 14.00, -78.10], [75.97, 5.31, -78.03]], d: 8)
+  frame drain_strainer = place(origin: [58.730, 18.968, -78.139], z: [0.78379, -0.62100, 0.00482], x: [0.62101, 0.78380, 0])
   frame thermostat_seat = place(origin: [65, -54.83, -62.99], z: [1, 0, 0], x: [0, 1, 0])
   thermostat_tap = hole(thermostat_seat, at: [0, 0], thread: "M18x1.5", depth: 18, thread_depth: 11)
   // why: the port into the tower starts from the valve's bore, past the valve, so it slants outward by 5 mm

@@ -30,7 +30,7 @@ STEP = 2.2
 # Exhaust side. The front jet is fed from the front head's drilling in the right case half, in the same way as the inlet jets.
 EXHAUST_START, EXHAUST_CROSS_Z, EXHAUST_MEET = (-29, -69.4, 2), 3, -31
 # The rear jet has no oil near it. A steel pipe in the alternator chest brings it from the rear head's drilling. PIPE_Z is the height where the pipe's valve meets that drilling.
-PIPE_Z, CHEST_X, PIPE_MOUTH, PIPE_START, PIPE_MEET, PIPE_END_X = 48, 65, (44, 61.5, 36.5), (12, 65.2, 33.3), 13.5, 36
+PIPE_Z, CHEST_X, PIPE_MOUTH, PIPE_START, PIPE_MEET, PIPE_END_X, PIPE_BEND = 48, 65, (44, 61.5, 36.5), (12, 65.2, 33.3), 13.5, 36, 9
 # STEP: each jet's shank ends this far short of the feed drilling's axis, on a step in its hole
 
 
@@ -90,7 +90,12 @@ def rear_exhaust(lean, offset, riser):
     way = unit(PIPE_START, PIPE_MOUTH)
     on = lambda x: [p + (x - PIPE_START[0]) / way[0] * d for p, d in zip(PIPE_START, way)]
     eye = [CHEST_X + _size("jet_eye") / 2, *cross[1:]]
-    return {"cross": cross, "face": [CHEST_X, *cross[1:]], "way": [1, 0, 0], "start": list(PIPE_START), "line": way, "end": on(PIPE_END_X), "eye": eye, "corner": on(eye[0]), "mouth": on(PIPE_MOUTH[0]),
+    corner = on(eye[0])
+    back, ahead = unit(corner, eye), [-d for d in way]           # from the corner along the pipe's two straight parts
+    middle = unit([0, 0, 0], [a + b for a, b in zip(back, ahead)])
+    half = math.acos(dot(back, ahead)) / 2                       # half the angle between them
+    bend = [[c + PIPE_BEND / math.tan(half) * d for c, d in zip(corner, back)], [c + PIPE_BEND * (1 / math.sin(half) - 1) * d for c, d in zip(corner, middle)], [c + PIPE_BEND / math.tan(half) * d for c, d in zip(corner, ahead)]]
+    return {"cross": cross, "face": [CHEST_X, *cross[1:]], "way": [1, 0, 0], "start": list(PIPE_START), "line": way, "end": on(PIPE_END_X), "eye": eye, "corner": corner, "bend": bend, "mouth": on(PIPE_MOUTH[0]),
             "jets": {"rear_exhaust": _jet("rear", lean, offset, -HEAD_U, -HEAD_V, (PIPE_START, way), PIPE_MEET)}}
 
 
@@ -154,17 +159,17 @@ part "Oil pipe, rear piston jet" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#9aa3ab"
   eye = tube(along: [%s, %s], d: 13)
-  pipe = tube(along: [%s, %s, %s], d: %g, bend: 9)
+  pipe = tube(along: [%s, %s, %s], d: %g, bend: %g)
   eye_bore = cut(along: [%s, %s], d: 8.2)
   eye_groove = cut(along: [%s, %s], d: 9.6)
-  pipe_bore = cut(along: [%s, %s, %s], d: %g, bend: 9)
+  pipe_bore = cut(along: [%s, %s, %s], d: %g, bend: %g)
   frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 """ % (pt([eye[0] - half, *eye[1:]]), pt([eye[0] + half, *eye[1:]]),
-       pt([p + 5.2 * q for p, q in zip(eye, turn)]), pt(corner), pt(L["end"]), d,
+       pt([p + 5.2 * q for p, q in zip(eye, turn)]), pt(corner), pt(L["end"]), d, PIPE_BEND,
        pt([eye[0] - half - 1, *eye[1:]]), pt([eye[0] + half + 1, *eye[1:]]),
        pt([eye[0] - 1.5, *eye[1:]]), pt([eye[0] + 1.5, *eye[1:]]),
-       pt([p + 4 * q for p, q in zip(eye, turn)]), pt(corner), pt([p - 1 * q for p, q in zip(L["end"], L["line"])]), d - 1.4)
+       pt([p + 4 * q for p, q in zip(eye, turn)]), pt(corner), pt([p - 1 * q for p, q in zip(L["end"], L["line"])]), d - 1.4, PIPE_BEND)
 
 
 def _across(z):
