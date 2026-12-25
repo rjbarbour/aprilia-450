@@ -617,4 +617,4 @@ The changes for the safety review (issue #23) are listed in the commit that brou
 19. Crank position sensor: Bosch gives its data for a wheel of 60 teeth less two, about 160 mm across. How well the sensor reads eleven teeth beside the rotor's magnets has to be tested. The stator's wires are held only by adhesive, and their grommet by its own squeeze (decision D-52).
 20. Cam chain tensioner: none is chosen yet. The one that is chosen needs a rounded tip of 10 mm radius. Vibration of the chain and wear of the nylon face are not calculated (decision D-65).
 
-Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, item 10 to #57, item 11 to #14, items 12 and 13 to #11, items 14 and 15 to #12, item 16 to #33, item 17 to #248, item 18 to #249, item 19 to #241.
+Item 1 belongs to issue #14, item 2 to #12, items 3 to 6 to #13, item 7 to #14, item 8 to #2, item 9 to #14 and #15, item 10 to #57, item 11 to #14, items 12 and 13 to #11, items 14 and 15 to #12, item 16 to #33, item 17 to #248, item 18 to #249, item 19 to #241, item 20 to #279.
