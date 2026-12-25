@@ -53,27 +53,27 @@ The torque at each speed is the upper end of the 10 to 90% range in `tools/airfl
 | rpm | Torque, N m | Inlet pressure ratio | Peak pressure, MPa | The same at 42 N m | Rod bearing, average, MPa | The same at 42 N m | Rod bearing, strongest, MPa | The same at 42 N m | Highest main, average, kN | The same at 42 N m |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2,000 | 38.5 | 1.036 | 6.5 | 7.0 | 48 | 51 | 58 | 62 | 17.6 | 19.0 |
-| 3,000 | 42.7 | 1.077 | 7.0 | 6.9 | 50 | 49 | 60 | 60 | 18.7 | 18.5 |
+| 3,000 | 42.3 | 1.071 | 6.9 | 6.9 | 49 | 49 | 60 | 60 | 18.6 | 18.5 |
 | 4,000 | 43.6 | 1.085 | 7.1 | 6.9 | 48 | 47 | 59 | 57 | 18.8 | 18.3 |
 | 5,000 | 46.0 | 1.130 | 7.5 | 6.9 | 48 | 44 | 60 | 55 | 19.6 | 18.1 |
 | 6,000 | 48.0 | 1.177 | 7.8 | 7.0 | 48 | 42 | 60 | 52 | 20.2 | 18.0 |
-| 7,000 | 48.0 | 1.198 | 7.9 | 7.1 | 45 | 39 | 57 | 50 | 20.1 | 17.9 |
+| 7,000 | 47.7 | 1.193 | 7.9 | 7.1 | 44 | 39 | 56 | 50 | 20.0 | 17.9 |
 | 8,000 | 46.9 | 1.204 | 7.9 | 7.3 | 40 | 35 | 52 | 46 | 19.7 | 17.9 |
-| 9,000 | 44.8 | 1.203 | 7.8 | 7.3 | 34 | 30 | 46 | 41 | 18.8 | 17.3 |
+| 9,000 | 45.1 | 1.206 | 7.9 | 7.3 | 34 | 30 | 46 | 41 | 18.9 | 17.3 |
 
 ### Modified original
 
 | rpm | Torque, N m | Inlet pressure ratio | Peak pressure, MPa | The same at 42 N m | Rod bearing, average, MPa | The same at 42 N m | Rod bearing, strongest, MPa | The same at 42 N m |
 |---|---|---|---|---|---|---|---|---|
-| 2,000 | 38.1 | 1.017 | 6.8 | 7.3 | 51 | 55 | 61 | 67 |
-| 3,000 | 42.2 | 1.048 | 7.2 | 7.2 | 52 | 52 | 64 | 63 |
-| 4,000 | 43.5 | 1.064 | 7.4 | 7.2 | 51 | 49 | 63 | 61 |
-| 5,000 | 46.9 | 1.121 | 7.9 | 7.3 | 51 | 46 | 64 | 58 |
+| 2,000 | 38.0 | 1.017 | 6.8 | 7.3 | 51 | 55 | 61 | 67 |
+| 3,000 | 42.0 | 1.045 | 7.2 | 7.2 | 52 | 52 | 63 | 63 |
+| 4,000 | 43.4 | 1.062 | 7.4 | 7.2 | 51 | 49 | 62 | 61 |
+| 5,000 | 47.1 | 1.123 | 7.9 | 7.3 | 51 | 46 | 64 | 58 |
 | 6,000 | 49.1 | 1.170 | 8.3 | 7.3 | 50 | 42 | 63 | 54 |
-| 7,000 | 48.7 | 1.186 | 8.4 | 7.5 | 45 | 38 | 58 | 50 |
-| 8,000 | 47.2 | 1.189 | 8.3 | 7.6 | 39 | 33 | 52 | 45 |
-| 9,000 | 44.7 | 1.185 | 8.2 | 7.7 | 35 | 35 | 44 | 39 |
-| 10,000 | 41.1 | 1.175 | 7.9 | 7.5 | 43 | 43 | 43 | 43 |
+| 7,000 | 48.5 | 1.182 | 8.3 | 7.5 | 45 | 38 | 58 | 50 |
+| 8,000 | 47.3 | 1.191 | 8.3 | 7.6 | 39 | 33 | 52 | 45 |
+| 9,000 | 44.8 | 1.187 | 8.2 | 7.7 | 35 | 35 | 44 | 39 |
+| 10,000 | 41.4 | 1.178 | 7.9 | 7.5 | 43 | 43 | 43 | 43 |
 
 The rod shell rating that leaves 10% to 15% over the strongest cycles of this curve:
 
@@ -89,10 +89,10 @@ Rating life over the reference ride of `tools/duty`, on the same method and shoc
 | Engine | Torque used at full throttle | Torque in the ride's full-throttle state, N m | Shortest of the four, h | All four as a set, h |
 |---|---|---|---|---|
 | Custom | 42 N m limit | 42.0 | 7,095 | 3,154 |
-| Custom | Upper estimate | 47.5 | 4,960 | 2,364 |
+| Custom | Upper estimate | 47.3 | 5,005 | 2,382 |
 | Custom | Raised inlet, as in `tools/duty` | 44.0 | 6,215 | 2,844 |
 | Modified original | 42 N m limit | 42.0 | 2,742 | 1,936 |
-| Modified original | Upper estimate | 48.0 | 1,860 | 1,377 |
+| Modified original | Upper estimate | 47.9 | 1,867 | 1,381 |
 | Modified original | Raised inlet, as in `tools/duty` | 45.0 | 2,240 | 1,625 |
 
 The upper estimate's highest torque puts 122 N m on the clutch (custom), 125 N m on the clutch (modified original), against 107 N m at 42 N m. The hardest pull in first gear does not change in the sport tuning: the tyre slips at 6.0 kN of chain pull, which needs only 35 N m at the crank.
@@ -107,8 +107,8 @@ Pressure acts out to the ring where the gasket seals. The gasket's opening as dr
 | 42 N m, 3,000 rpm, strongest | 8.3 | 37 | 38 |
 | Raised set, 3,000 rpm, average | 7.5 | 34 | 35 |
 | Raised set, 3,000 rpm, strongest | 9.0 | 41 | 42 |
-| Upper torque estimate, 7,000 rpm, average | 7.9 | 36 | 37 |
-| Upper torque estimate, 7,000 rpm, strongest | 9.5 | 43 | 44 |
+| Upper torque estimate, 8,000 rpm, average | 7.9 | 36 | 37 |
+| Upper torque estimate, 8,000 rpm, strongest | 9.5 | 43 | 44 |
 
 ## Low-speed running
 
