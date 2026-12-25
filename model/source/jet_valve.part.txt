@@ -1,0 +1,17 @@
+partdown 2
+part "Oil valve, piston jets" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8a6a35"
+  param deep: length = 19 in 14..24 "Washer's seat to the nose"
+  // why: a sprung ball shuts the piston jets off below 200 kPa, so that the bearings keep their oil at idle. The oil comes in through the cross holes in the narrow waist, passes the ball and leaves through the nose. The waist stands in the rear cylinder head's oil drilling and leaves that way open
+  // rough: a made part. The ball, its spring and the washer are not drawn, and the spring is not calculated. Its own axes start on its washer's seat, Z out
+  sketch half on xz { profile = polygon([[0, -deep + 0.2], [3.1, -deep + 0.2], [3.45, -deep + 0.6], [3.45, -deep + 3.6], [2.3, -deep + 4.4], [2.3, -8.5], [3.45, -8.5], [3.95, -8], [3.95, 0], [5.7, 0], [5.7, 1.5], [0, 1.5]]) }
+  body = revolve(half, axis: y)
+  sketch hex_plan on xy(1.5) { hex = ngon(6, across: 10) }
+  hexagon = extrude(hex_plan, 4)
+  ball_room = cut(along: [[0, 0, -deep - 1], [0, 0, -deep + 6.5]], d: 3.4)
+  way = cut(along: [[0, 0, -deep + 6], [0, 0, -9.5]], d: 2)
+  cross_a = cut(along: [[-4, 0, -10], [4, 0, -10]], d: 2)
+  cross_b = cut(along: [[0, -4, -10], [0, 4, -10]], d: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

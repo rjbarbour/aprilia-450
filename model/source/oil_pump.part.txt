@@ -1,26 +1,44 @@
 partdown 2
-part "Oil pump, feed and scavenge" {
-  material "Aluminium and steel" (density: 0.004 g/mm3)
-  color "#8f6f3a"
-  bought
-  designation "Gerotor pump with four rotor sets on one shaft: feed, crank scavenge and one scavenge set for each side chest"
-  // why: dry sump kept; the pump sits in the right case wall and is driven from the clutch gear
-  // why: the two side chests had no way out for the oil that falls into them. A set of rotors for each draws it out: one through a snout that reaches down to the floor of the clutch chest, the other through a drilling from the floor of the alternator chest. Joining the chests to the crank chamber instead would let gas past the crankcase breather valve
-  // why: from the inner end outwards the body holds a plate of 2.5 mm, the crank chamber's rotors 6.8 mm wide, a plate, the feed rotors 4.6 mm, a plate, the alternator chest's rotors 3.9 mm, a plate and the clutch chest's rotors 3.9 mm. The snout is the outer plate. The feed rotors then stand at the feed port and the pressure drilling in the case. The widths are calculated for an inner rotor 30 mm across its tips (tools/budgets)
-  // why: the outer rotors turn 2.25 mm off the shaft's axis, so the body stands off it as well, up and to the rear, and keeps 4 mm of wall round a 38 mm outer rotor. The body used to be 26 mm long, too short for these rotors
-  // rough: the rotors, plates and ports are not drawn, and neither are the strainers over the two pickups; a pump like this may have to be made
-  sketch body on yz(-69.2) { b = circle(d: 46, center: [1.8, 1.35]) }
-  housing = extrude(body, 29.2)
-  sketch snout_plan on yz(-76.8) { snout_shape = circle(d: 24) + slot(from: [0, 0], to: [0, -21], width: 16) }
-  snout = extrude(snout_plan, 7.6)
-  // why: a flat pickup, because a round one of the same area would break through the thin snout
-  sketch pickup_plan on xy(-8.5) { mouth = rect(4.6, 11, center: [-73, 0], corner: 2.2) }
-  pickup = cut(pickup_plan, depth: 21.5)
-  // why: an O-ring in this groove is meant to keep the oil at the ports from passing the housing into the clutch chest. Groove for a ring 42.5 x 1.8, behind the plate between the two outer pairs of rotors
-  // rough: the ports are not sealed from each other by a ring, only by the housing's fit in its bore
-  sketch ring_groove_plan on yz(-62.3) { groove = circle(d: 48, center: [1.8, 1.35]) - circle(d: 43.2, center: [1.8, 1.35]) }
-  ring_groove = cut(ring_groove_plan, depth: 2.3)
-  frame ring_seat = place(origin: [-63.45, 1.8, 1.35], z: [1, 0, 0], x: [0, 1, 0])
-  shaft_bore = cut(along: [[-77, 0, 0], [-41, 0, 0]], d: 10.1)
+part "Oil pump body" {
+  material "Aluminium 6082-T6" (density: 0.0027 g/mm3)
+  color "#b9bec4"
+  // Written by model/generators/pump.py, so change that file and not this one
+  // why: dry sump kept; the pump sits in the right case wall and is driven from the clutch gear. Four sets of rotors stand on one shaft, with a plate between each two: from the inner end outwards the crank chamber's, the feed's, the alternator chest's and the clutch chest's
+  // why: the two side chests had no way out for the oil that falls into them, so each has its own set. Joining the chests to the crank chamber instead would let gas past the crankcase breather valve
+  // why: the outer rotors turn 2.4 mm off the shaft's axis, so the body stands off it as well, up and to the rear, and has the same wall all round them
+  // rough: the oil ways between the body and its pocket are parted only by the 0.05 mm gap between the two, without O-rings
+  sketch body on yz(-69.66) { b = circle(r: 23, center: [1.92, 1.44]) }
+  housing = extrude(body, 29.66)
+  // The inner end is a plate of its own. The shaft ends short of it
+  sketch bore_plan on yz(-42.5) { bore = circle(r: 19.05, center: [1.92, 1.44]) }
+  rotor_bore = cut(bore_plan, depth: 28.16)
+  // The crank chamber's oil comes in through the end plate, and goes out through it into the way back to the tank
+  sketch end_ports_plan on yz(-39.9) { ports = ((circle(r: 15.4, center: [1.92, 1.44]) - circle(r: 11, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-16.621, -55.623], [20.085, -55.744], [49.993, -34.462], [61.908, 0.257]])) + ((circle(r: 17.35, center: [1.92, 1.44]) - circle(r: 11, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [17.581, 59.360], [-13.983, 59.294], [-41.146, 43.217], [-56.390, 15.579], [-55.498, -15.972]])) + ((circle(r: 24, center: [1.92, 1.44]) - circle(r: 16, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-53.257, 25.009], [-55.498, -15.972]])) + ((circle(r: 24, center: [1.92, 1.44]) - circle(r: 18.2, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-55.756, 17.978], [-56.125, -13.752], [-40.259, -41.233], [-12.595, -56.778]])) }
+  end_ports = cut(end_ports_plan, depth: 2.6)
+  // The way back to the tank: a wide, shallow groove outside the body, which the two side chests' rotors reach through the wall. Both outside grooves end inside the pocket, so that the pocket closes them
+  sketch back_way_plan on yz(-39.9) { back_way_shape = ((circle(r: 24, center: [1.92, 1.44]) - circle(r: 20.8, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-55.756, 17.978], [-54.095, -20.062], [-29.875, -49.443]])) }
+  back_way = cut(back_way_plan, depth: 22.5)
+  sketch back_foot_plan on yz(-39.9) { back_foot_shape = ((circle(r: 24, center: [1.92, 1.44]) - circle(r: 20.8, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-30.758, -48.880], [-12.595, -56.778]])) }
+  back_foot = cut(back_foot_plan, depth: 3.7)
+  sketch chests_out_plan on yz(-57.58) { chests_out_shape = ((circle(r: 21.2, center: [1.92, 1.44]) - circle(r: 18.5, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-56.298, 15.955], [-55.498, -15.972]])) }
+  chests_out = cut(chests_out_plan, depth: 8.14)
+  // The alternator chest's oil comes along a groove from the drilling in the pocket's floor
+  sketch chest_way_plan on yz(-39.9) { chest_way_shape = ((circle(r: 24, center: [1.92, 1.44]) - circle(r: 20.5, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [24.396, -54.191], [47.203, -37.924]])) }
+  chest_way = cut(chest_way_plan, depth: 22.5)
+  sketch chest_in_plan on yz(-57.58) { chest_in_shape = ((circle(r: 21.2, center: [1.92, 1.44]) - circle(r: 18.5, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [25.364, -53.790], [46.509, -38.708]])) }
+  chest_in = cut(chest_in_plan, depth: 7.64)
+  // The feed: oil from the tank comes in from below, and goes out to the pressure drilling. Both ways are widened round the rotors
+  sketch feed_in_plan on yz(-50.84) { feed_in_shape = ((circle(r: 21.2, center: [1.92, 1.44]) - circle(r: 18.5, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-25.319, -52.020], [-3.309, -58.332], [19.462, -55.938]])) }
+  feed_in = cut(feed_in_plan, depth: 8.24)
+  sketch feed_out_plan on yz(-50.84) { feed_out_shape = ((circle(r: 21.2, center: [1.92, 1.44]) - circle(r: 18.5, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-20.556, 57.071], [-50.042, 31.440]])) }
+  feed_out = cut(feed_out_plan, depth: 8.24)
+  sketch feed_window_plan on xy(-17.56) { feed_window_shape = rect(8.24, 12, center: [-54.96, 0], corner: 2) }
+  feed_window = cut(feed_window_plan, depth: 6)
+  pressure_window = cut(along: [[-54, -11.515, 14.875], [-54, -15.758, 19.118]], d: 7)
+  // why: three grooves for the plates' feet. Plate 1 rests on the grooves' floor, each other plate on the feet of the one before it, and the cover on the feet of plate 3. The plates therefore cannot turn, and the oil's pressure cannot push them against the rotors
+  sketch key_plan on yz(-50.34) { key_shape = polygon([[12.219, 16.278], [13.919, 19.223], [11.321, 20.723], [9.621, 17.778]]) + polygon([[-14.063, 9.854], [-17.193, 11.182], [-18.365, 8.421], [-15.235, 7.092]]) + polygon([[16.758, -8.859], [19.703, -10.559], [21.203, -7.961], [18.258, -6.261]]) }
+  key_slot = cut(key_plan, depth: 20.32)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rotor_axis = place(origin: [0, 1.92, 1.44], z: [1, 0, 0], x: [0, 1, 0])
+  frame cover_face = place(origin: [-69.66, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
 }

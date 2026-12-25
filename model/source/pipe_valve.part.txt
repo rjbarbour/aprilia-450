@@ -1,0 +1,16 @@
+partdown 2
+part "Hollow screw with valve, oil pipe" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8a6a35"
+  // why: holds the eye of the rear piston jet's pipe, and lets oil into it only above 200 kPa, like the valve for the inlet side's jets. The oil comes in at the nose, passes the ball and leaves through the cross holes inside the eye
+  // rough: a made part. The ball, its spring and the two washers are not drawn, and the spring is not calculated. Its own axes start under its head, Z out
+  sketch half on xz { profile = polygon([[0, -16.5], [3.4, -16.5], [3.95, -16], [3.95, 0], [6.5, 0], [6.5, 1.5], [0, 1.5]]) }
+  body = revolve(half, axis: y)
+  sketch hex_plan on xy(1.5) { hex = ngon(6, across: 10) }
+  hexagon = extrude(hex_plan, 3)
+  inlet = cut(along: [[0, 0, -17], [0, 0, -14]], d: 3)
+  ball_room = cut(along: [[0, 0, -14.5], [0, 0, -2.5]], d: 4.4)
+  cross_a = cut(along: [[-5, 0, -3.5], [5, 0, -3.5]], d: 2.2)
+  cross_b = cut(along: [[0, -5, -3.5], [0, 5, -3.5]], d: 2.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

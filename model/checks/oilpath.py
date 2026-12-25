@@ -16,6 +16,7 @@ VT = [np.array(p) for p in O['vent']]; CV = O['chest_vent'][:2]; rn = np.array([
 import re
 _c = open(root + '/crank.part.txt').read(); rise = float(re.search(r'param feed_rise: length = ([\d.]+)', _c).group(1))
 def _par(name): return float(re.search(r'param %s: length = ([\d.]+)' % name, _c).group(1))
+lead = math.radians(float(re.search(r'param pin_lead: angle = ([\d.]+)', _c).group(1)))
 throw, mainr, pinr = _par('stroke') / 2, _par('main_d') / 2, _par('pin_d') / 2     # read from the crank, not repeated here
 segs = [
  ('pump to dirty gallery, right case', P3(px, (30, -46)), P3(px, D)),
@@ -30,9 +31,9 @@ segs = [
  ('clean gallery, across the joint', P3(TX, G), P3(-fx, G)),
  ('right main feed, clean gallery to the bearing bore', P3(-fx, G), P3(-fx, 22 * rad)),
  ('right journal to the front rod bearing', np.array([-fx, 0, -mainr + 0.5]), np.array([-10.2, 0, throw + rise])),
- ('hole to the front rod bearing', np.array([-10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([-10.2, 1, throw + rise])),
+ ('front rod bearing, drilling to the crankpin surface', np.array([-10.2, 0, throw + rise]), np.array([-10.2, -(pinr - 0.2) * math.sin(lead), throw + (pinr - 0.2) * math.cos(lead)])),
  ('left journal to the rear rod bearing', np.array([fx, 0, -mainr + 0.5]), np.array([10.2, 0, throw + rise])),
- ('hole to the rear rod bearing', np.array([10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([10.2, 1, throw + rise])),
+ ('rear rod bearing, drilling to the crankpin surface', np.array([10.2, 0, throw + rise]), np.array([10.2, -(pinr - 0.2) * math.sin(lead), throw + (pinr - 0.2) * math.cos(lead)])),
  ('pressure drilling to the relief valve\'s nose', P3(px, O['relief']), P3(-57.2, O['relief'])),
  ('relief valve\'s cavity down into the tank feed slot', *RR[1:]),
  ('breather, outside to the gearbox', np.array(O['breather']) + 1 * np.array([0] + O['bn']), np.array(O['breather']) - 33 * np.array([0] + O['bn'])),
@@ -42,6 +43,10 @@ segs = [
  ('vent, first room to the clutch chest', P3(-58, CV), P3(-65.5, CV)),
  ('vent, second room to the alternator chest', P3(58, CV), P3(65.5, CV)),
 ]
+SIDES = {'front': ('front inlet side', "the rear head's drilling"), 'rear': ('rear inlet side', "the rear head's drilling"), 'front_exhaust': ('front exhaust side', "the front head's drilling"), 'rear_exhaust': ('rear exhaust side', "the pipe's eye")}
+for which, jet in O['piston_jets'].items():
+    side, source = SIDES[which]; way = jet['path'][1:] if which == 'rear_exhaust' else jet['path']; last = len(way) - 2   # the pipe starts inside its hollow screw, which is not a passage of the case
+    segs += [('%s jet, %s' % (side, 'through its shank' if k == last else 'from ' + source if k == 0 else 'along the pipe and its drilling'), np.array(a), np.array(b)) for k, (a, b) in enumerate(zip(way, way[1:]))]
 rows = []; tag = []
 # round the channel behind each main shell, through the shell's hole, and once round the groove in its upper half
 a0, a1 = O['feed_turn'] + 360, O['shell_turn']
@@ -56,7 +61,7 @@ for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
 f = paths.scratch('oilpath.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
-paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.reed_valve,lube.crank_breather_union,lube.tank_vent_union,lube.separator,lube.reed_screw_a,lube.reed_screw_b,lube.relief_valve')
+paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.front_piston_jet,lube.rear_piston_jet,lube.front_exhaust_piston_jet,lube.rear_exhaust_piston_jet,lube.jet_pipe,lube.reed_valve,lube.crank_breather_union,lube.tank_vent_union,lube.separator,lube.reed_screw_a,lube.reed_screw_b,lube.relief_valve')
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):

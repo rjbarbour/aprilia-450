@@ -1,0 +1,25 @@
+partdown 2
+part "Oil strainer, thimble" {
+  material "Stainless steel" (density: 0.0079 g/mm3)
+  color "#cfd4d8"
+  param d: length = 12 in 6..20 "Outside diameter"
+  param sunk: length = 9 in 4..15 "Length inside its hole"
+  param out: length = 10 in 5..20 "Length that stands out into the oil"
+  param hole: length = 2.5 in 1.5..3 "Holes in its side"
+  // why: keeps pieces larger than these holes out of the scavenge rotors. It stands out of its hole, so that its holes have more area than the drilling behind it. The smaller one goes down its drilling from the joint face, so the drilling needs no wider seat
+  // rough: a made part, pressed in and held with retaining compound (assumed). The press fit is not worked out
+  let room = d / 2 - 0.5
+  sketch half on xz { profile = polygon([[room, 0], [d / 2, 0], [d / 2, sunk + out - 1.5], [d / 2 - 1.5, sunk + out], [0, sunk + out], [0, sunk + out - 0.5], [room - 1, sunk + out - 0.5], [room, sunk + out - 1.5]]) }
+  shell = revolve(half, axis: y)
+  sketch side_a on xz(d) { holes_a = circle(d: hole, center: [0, sunk + out - 3]) + circle(d: hole, center: [0, sunk + out - 6]) + circle(d: hole, center: [0, sunk + out - 9]) }
+  row_a = cut(side_a, depth: 2 * d)
+  sketch side_b on yz(d) { holes_b = circle(d: hole, center: [0, sunk + out - 3]) + circle(d: hole, center: [0, sunk + out - 6]) + circle(d: hole, center: [0, sunk + out - 9]) }
+  row_b = cut(side_b, depth: 2 * d)
+  hole_1 = cut(along: [[-d, -d, sunk + out - 4.5], [d, d, sunk + out - 4.5]], d: hole)
+  hole_2 = cut(along: [[-d, d, sunk + out - 4.5], [d, -d, sunk + out - 4.5]], d: hole)
+  hole_3 = cut(along: [[-d, -d, sunk + out - 7.5], [d, d, sunk + out - 7.5]], d: hole)
+  hole_4 = cut(along: [[-d, d, sunk + out - 7.5], [d, -d, sunk + out - 7.5]], d: hole)
+  sketch end_plan on xy(sunk + out + 1) { end_holes = circle(d: 1.5) + circle(d: 1.5, center: [0.285 * d, 0]) + circle(d: 1.5, center: [-0.285 * d, 0]) + circle(d: 1.5, center: [0, 0.285 * d]) + circle(d: 1.5, center: [0, -0.285 * d]) }
+  end_row = cut(end_plan, depth: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

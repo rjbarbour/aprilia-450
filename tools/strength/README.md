@@ -59,6 +59,7 @@ sh $ENGINE_CAD $M --only rod.part --body crank_train.front_rod --step $W/rod.ste
 sh $ENGINE_CAD $M --only rod.part --body crank_train.front_cap --step $W/cap.step
 python3 $S/crank/rod_mesh.py $W/rod.msh 4 0.7 16 $W/rod.step $W/cap.step
 python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz
+python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz --strongest 1.2 --bore tools/rodfilm/bore-shape.json    # also writes how the big-end bore bends, for tools/rodfilm
 ```
 
 **Cylinder head**

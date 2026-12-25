@@ -298,7 +298,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 - **Inertia.** The crank with its rotor and gears should have no less than the 0.0050 kg m² it had before the plugs. The plugs add 298 kg mm² (0.0003 kg m²). A rotor lighter by the same amount keeps the total. More inertia is left until riding, or a chosen clutch, shows that it is needed, because section 4 of the [design basis](design-basis.md) asks for up to half as much again and every added gram works against the mass target.
 - **Rotor joint.** (Replaced by D-52.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
 - **Rods.** A copper alloy bush 1 mm thick is pressed into each small end, because titanium wears badly against a steel pin. The big ends guide the rods sideways, with 0.5 mm of movement. The small ends stand 1.0 mm clear of the piston on each side. The rods' side faces are to be coated with sprayed molybdenum or chromium nitride.
-- **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm.
+- **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm. (D-60 keeps the preload and changes the bolt and its stretch.)
 
 **Interface.** No frame mount, output shaft or port face changes.
 
@@ -732,6 +732,29 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: a measured blow-by well above 38 l/min; oil found in the air box; a petal that cracks in a test; or a hose that cannot be led to either union.
 
+## D-60 A rod bolt that can be bought, pins for the rod cap and a deeper groove in the custom engine's cases (2026-12-25)
+
+Drafting choices made by Claude, not by the owner, for issue #259. They complete the rod items of D-35. Nothing has been bought or built. The sources are in [rod bolts](reference/rod-bolts.md).
+
+- **Bolt.** The rods use CP-Carrillo's M8 x 1 bolt BLT-CARR8M-1, 33.0 mm long under the head (documented). Its head is 6.73 mm high (documented), and the head drawn before was 5 mm. No bolt on sale was found with a head that low. The head is drawn 12 mm across, scaled from a photograph (assumed).
+- **Pins.** Two 2.5 mm pins in each joint are meant to locate the cap. The bought bolt has a necked shank, so it cannot do that.
+- **Groove in the cases.** The groove that the bolt heads run in is now 64.1 mm in radius (was 62.5), except beside the gearbox, where the wall behind it is thinnest. The nearest bolt head comes 1.85 mm from a case over a crank turn (calculated, [record](../model/checks/results-1798156838-e9d7/rodsweep.txt)); 1.5 mm is wanted (assumed). A head 13 mm across would leave 1.49 mm ([record](../model/checks/results-1798156838-e9d7/boltreach.txt)).
+- **Preload.** It stays at 32.3 kN. This bolt is then about 0.093 mm longer (calculated, with an assumed neck). The maker's own stretch of 0.127 to 0.152 mm is for steel rods and must not be used: it would load the titanium under the head to about its yield strength (calculated).
+- **Strength.** The bolt's lowest fatigue factor is 2.0 at 9,000 rpm and 1.6 at 9,900 rpm (calculated by hand, strengths mostly recalled, [record](../model/checks/results-1798156838-e9d7/rod_bolts.txt)). The old bolt gave 1.7 and 1.4. The lowest factor of the rod and cap is 2.03 in the strongest cycles, against 2.04 before ([record](../model/checks/results-1798156838-e9d7/rod_fatigue.txt)).
+- **Coating.** D-35 allows sprayed molybdenum or chromium nitride on the rods' side faces. Both are in use on titanium motorcycle rods (documented).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| An ARP M8 bolt with a 12-point head | Its head is 7.4 mm high on a 15 mm collar (documented), so it needs a deeper groove and a wider pocket in the cap |
+| A bolt made with a 5 mm head | It avoids the deeper groove, but it is a special part in the most heavily loaded joint |
+| A sleeve round each bolt in place of the pins | It needs a larger hole in the 2.5 mm wall between the bolt and the bearing's bore |
+
+**Limits.** The bolt's neck, thread length and head diameter are not published. Measure one bolt before the rods are made. The pins' fits are not chosen, and the load that slides the cap along the joint has not been worked out.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured bolt whose head is wider than 13 mm or higher than 6.73 mm, or a rod maker who supplies rods with other bolts.
+
 ## D-61 The original gear selector on a new plate, and seals at the case joint, in the custom engine (2026-12-25)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #261. Nothing has been built or tested. Sizes are chosen in drafting (assumed) unless marked. The parts, the checks and the limits are described in [`model/README.md`](../model/README.md#gear-selector-and-seals-issue-261).
@@ -831,6 +854,37 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. No case half, barrel or head changes shape.
 
 Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
+
+## D-66 One oil hole in each half of the custom crankpin, 40° ahead of the throw (2026-12-25)
+
+Drafting choice made by Claude, not by the owner, for issue #258. It replaces the pair of oil holes to each rod bearing, 61° either side of the outward end of the throw. Nothing has been built.
+
+- **Layout.** Each rod bearing gets oil from one 4 mm hole, 40° ahead of the throw in the direction the crank turns. The 3 mm drilling from the main journal and the 4 mm hole across that journal (D-20) stay as they were.
+- **Oil supply.** The film's own pressure pushes oil out of the bearing's sides, and the holes have to replace it. The new hole passes 24% to 73% of that loss, and the old pair passed 18% to 37% ([`tools/rodfilm`](../tools/rodfilm/results.md), calculated for five cases). In one case, the strongest cycles at 2,000 rpm, the old pair passed more: 32% against 24%.
+- **Oil film.** The thinnest film in the strongest cycles at 2,000 rpm passes beside the old trailing hole. The film's pressure there reaches 91 MPa, so the hole would let the load press oil out of the film. At the new hole it reaches 43 MPa (calculated).
+- **Edges.** The mouths in the crankpin, and those of the main journals on the crankpin's side, have a 1 mm radius. The rim beside the crankpin's groove, which was 0.5 mm wide, is chamfered.
+- **Strength.** The lowest fatigue factors at the holes, on the upper torque estimate from 5,000 to 9,000 rpm, are in the table ([record](../model/checks/results-1798161279-c80a/crank_oil_holes.txt)). All are above the target of 1.5 (assumed). The groove beside the crankpin still sets the crank's strength.
+- **Balance.** The crank's unbalance does not change: 8,980 g mm for the steel before and after (measured in the model). The heavier piston of #250 and the bolts of D-60 move the best counterweight by 1.5%, so the shaking force at 9,000 rpm is 4.1 kN, and the best possible is 3.8 kN (calculated).
+
+| Place | Lowest factor, coarser mesh | Lowest factor, finer mesh |
+|---|---|---|
+| Mouth in the crankpin (0.33 and 0.2 mm) | 3.19 | 3.17 |
+| Where the drillings meet inside the crankpin (0.4 and 0.28 mm) | 4.26 | 4.30 |
+| Mouth of the main journal's hole, crankpin's side (0.4 and 0.25 mm) | 4.82 | 4.81 |
+| The same, the other side, drawn sharp (0.4 and 0.25 mm) | 6.66 | 6.93 |
+| Metal between the drilling and the crankpin's groove (0.4 and 0.28 mm) | 1.59 | 1.59 |
+
+| Alternative | Why it was not chosen |
+|---|---|
+| One hole at 61° | It passes only 15% to 22% of the loss |
+| Two holes, 40° either side | They pass the most oil, 50% or more. But the trailing one lies where the film is thinnest, under up to 165 MPa |
+| One hole at 30° | It passes more oil, 27% to 106%, but under up to 64 MPa at 2,000 rpm |
+
+**Limits.** The hole does not replace the whole loss, so the real film is thinner than `tools/rodfilm` says. By how much is not worked out. The oil that the moving surface drags out of the hole is left out, which makes the supply here a low figure. The holes' surfaces are taken as smooth and nitrided, and the edges inside the crank are drawn sharp and need smoothing.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a shell maker's or crank maker's own rule for the hole's place, or signs of wear beside the hole after a run.
 
 ## D-67 Aluminium oil unions, narrower timing and pump gears and smaller sprocket hubs in the custom engine (2026-12-25)
 

@@ -54,11 +54,11 @@ Full throttle from 2,000 rpm to the limiter, unless the row says otherwise. The 
 |---|---|---|---|---|---|---|
 | Highest power, hp | 54 | 47 | 40 | 51 | 47 | 40 |
 | Rod bearing, strongest cycles, MPa | 67 | 67 | 59 | 62 | 62 | 55 |
-| Rod shell rating with 10 to 15% in hand, MPa | 73 to 77 | 73 to 77 | 65 to 68 | 68 to 72 | 68 to 72 | 60 to 63 |
+| Rod shell rating with 10 to 15% in hand, MPa | 73 to 77 | 73 to 77 | 65 to 68 | 68 to 71 | 68 to 71 | 60 to 63 |
 | Main bearing, highest, kN | not worked out | not worked out | not worked out | 19.0 | 19.0 | 16.7 |
 | Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.70 and 1.72 | 1.70 and 1.72 | more than 1.70 and 1.72 |
 | Inertia load at the limiter, against sport | 100% | 64% | 64% | 100% | 79% | 79% |
-| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 186 | 175 | 175 |
+| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 185 | 175 | 175 |
 | Chain pull, hardest in first gear, kN | 6.0 | 7.2 | 6.2 | 6.0 | 7.2 | 6.2 |
 | Crank torque for it, N m | 35 | 42 | 36 | 35 | 42 | 36 |
 | The same if only the tyre limited it, kN | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m |
