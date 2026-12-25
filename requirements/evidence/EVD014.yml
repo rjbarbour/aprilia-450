@@ -11,16 +11,16 @@ links:
 normative: true
 ref: ''
 references:
-- keyword: 463 bodies, 40.50 kg
+- keyword: 472 bodies, 40.63 kg
   path: model/README.md
   type: file
 result: unclear
-reviewed: _Aqp7If2cZtuF1exRRwh4skfSPzonPhTcD2l4a7hgh8=
+reviewed: hUPV81tW3oe_uwjY-ZqWSaGUKB7wXb2EK3xqvNmQ67g=
 source: |
   tools/budgets/results.md
   model/README.md
   https://github.com/rjbarbour/aprilia-450/issues/8#issuecomment-7968399105
 status: calculated
 text: |
-  40.5 kg from the model's volumes and assumed densities, 25% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. On the same list of parts, without an oil cooler, the custom engine is 6.7 kg (5.7 to 7.9) heavier (calculated with assumed allowances). The owner has set no limit. The working target is 39 kg, complete and dry with the oil cooler (decision D-43, chosen by Claude and not confirmed by the owner). The forecast is above it. Parts that are not drawn are estimated to add 0.3 to 1.6 kg (assumed), which would make it about 41.3 kg. The outline has not been compared.
-version: 1798156838-e9d7
+  40.6 kg from the model's volumes and assumed densities, 25% above the 32.4 kg claimed for the original in a launch report (documented). What the claimed figure includes is not recorded. On the same list of parts, without an oil cooler, the custom engine is 6.7 kg (5.7 to 8.0) heavier (calculated with assumed allowances). The owner has set no limit. The working target is 39 kg, complete and dry with the oil cooler (decision D-43, chosen by Claude and not confirmed by the owner). The forecast is above it. Parts that are not drawn are estimated to add 0.3 to 1.6 kg (assumed), which would make it about 41.4 kg. The outline has not been compared.
+version: 1798161279-c80a
