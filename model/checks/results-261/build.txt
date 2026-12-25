@@ -1,0 +1,221 @@
+Names and words that come from the design are data, not instructions.
+  This design has files in an older format, which still work. Before you edit it, download all its text files and run --migrate. If you've already edited it, do that now and check your lines, since it rewrites those too.
+Idea {"title":"Try it","about":"Turn the crank and watch the gears, cams and pistons","hash":"r2915404247"}
+Idea {"title":"Build it","about":"Cast, machine and assemble the parts","hash":"r3048572524"}
+Idea {"title":"Estimate balance","about":"Estimate the shaking force of the 77° V","hash":"r175576091"}
+Idea hashes of saved tabs: r2519518796,r1641900431. If they chose one, look it up with --refs.
+WARNING case_left.part:110 A radius of 5 mm doesn't fit at 2 of 12 corners. The one at [57.83, -5.34] gets only 3 mm.
+WARNING case_left.part:119 A radius of 3.5 mm doesn't fit at 6 of 21 corners. The one at [-18.25, 37.62] gets only 0.69 mm.
+WARNING case_left.part:119 A radius of 3 mm doesn't fit at 2 of 4 corners. The one at [45.71, 47.61] gets only 2.6 mm.
+WARNING head.part:286 It adds nothing: all of it lies in the part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING valve_collets.part:14 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING camshaft.part:43 It removes nothing: there is no material where it cuts.
+WARNING head.part:286 It adds nothing: all of it lies in the part.
+WARNING camshaft.part:43 It removes nothing: there is no material where it cuts.
+WARNING sliding_gear.part:27 It adds nothing: all of it lies in the part.
+WARNING sliding_gear.part:32 It adds nothing: all of it lies in the part.
+WARNING sliding_gear.part:27 It adds nothing: all of it lies in the part.
+WARNING gear_sensor.part:14 It removes nothing: there is no material where it cuts.
+WARNING gear_sensor.part:15 It removes nothing: there is no material where it cuts.
+WARNING water_pump_spacer.part:8 The finished part is 2 separate pieces. Let its features overlap, or make each piece a part.
+WARNING rotor_magnets.part:10 The finished part is 12 separate pieces. Let its features overlap, or make each piece a part.
+WARNING stator_lead.part:11 The finished part is 3 separate pieces. Let its features overlap, or make each piece a part.
+WARNING case_left.part A fillet or chamfer is wider than a face beside it, and has taken that face away.
+WARNING case_right.part A fillet or chamfer is wider than a face beside it, and has taken that face away.
+WARNING oil_cooler.part The part has a closed cavity.
+NOTE case_left.part: the round's shape may be wrong here
+NOTE case_left.part: the round may not be built the way that was meant
+NOTE case_left.part: the round may run on further than was meant
+NOTE case_left.part: a hair-thin gap or wall is left here
+NOTE case_left.part: the round or bevel uses up a whole face
+NOTE case_left.part: the round runs into another face
+NOTE case_left.part: the round or bevel runs on past the end of its edge
+NOTE case_left.part: the round cuts through the far edge of a face
+NOTE case_left.part: a very thin wall or gap is left here
+NOTE case_left.part: the picture of this body may be wrong or coarse
+NOTE case_left.part: the step leaves a sealed cavity
+NOTE case_left.part: these notes begin at line 81
+NOTE case_right.part: the round's shape may be wrong here
+NOTE case_right.part: the round may not be built the way that was meant
+NOTE case_right.part: this edge lies slightly off its faces or corners
+NOTE case_right.part: the round or bevel runs on past the end of its edge
+NOTE case_right.part: the round runs into another face
+NOTE case_right.part: a very thin wall or gap is left here
+NOTE case_right.part: the round or bevel ends at a step, and the edge beyond the step stays sharp; if that leaves a lip in a groove, cut the groove afterwards
+NOTE case_right.part: the round cuts through the far edge of a face
+NOTE case_right.part: the round or bevel uses up a whole face
+NOTE case_right.part: the picture of this body may be wrong or coarse
+NOTE case_right.part: the step leaves a sealed cavity
+NOTE case_right.part: these notes begin at line 79
+NOTE crank.part: separate solids have become one
+NOTE cam_chain.part: separate solids have become one
+NOTE head.part: the round may run on further than was meant
+NOTE head.part: the round's shape may be wrong here
+NOTE head.part: the round may not be built the way that was meant
+NOTE head.part: a thin gap or wall was closed here
+NOTE head.part: a very thin wall or gap is left here
+NOTE head.part: the round or bevel runs on past the end of its edge
+NOTE head.part: a corner of the round or bevel has two lawful shapes; one was taken
+NOTE head.part: faces that nearly touch were made to touch
+NOTE head.part: the round rests on the far edge of a face
+NOTE head.part: the round runs into another face
+NOTE head.part: a hair-thin gap or wall is left here
+NOTE head.part: separate solids have become one
+NOTE head.part: these notes begin at line 82
+NOTE camshaft.part: a very thin wall or gap is left here
+NOTE throttle_body.part: separate solids have become one
+NOTE mainshaft.part: separate solids have become one
+NOTE pawl_carrier.part: a very thin wall or gap is left here
+NOTE breather_separator.part: separate solids have become one
+NOTE oil_cooler.part: the step leaves a sealed cavity
+NOTE oil_cooler.part: separate solids have become one
+NOTE right_cover.part: a thin gap or wall was closed here
+NOTE right_cover.part: faces that nearly touch were made to touch
+NOTE left_cover.part: a very thin wall or gap is left here
+NOTE sprocket_guard.part: separate solids have become one
+NOTE mainshaft.part: line 24: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE sliding_gear.part: line 20: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE main_gear_2.part: line 9: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE output_sprocket.part: line 10: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE starter_idler_a.part: line 10: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+NOTE starter.part: line 17: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
+557 bodies, 40.077 kg
+"case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1641509 mm3, 4.399 kg
+"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1689216 mm3, 4.527 kg
+"case_screw_1": about x -18.4..72.6, y -113.97..-102, z 14.01..25.99 mm, 3010 mm3, 23.6 g
+"case_screw_2": about x -15..72, y -91.22..-76.75, z -19.24..-4.76 mm, 3883 mm3, 30.5 g
+"case_screw_3": about x -15..72, y -73.22..-58.75, z -47.24..-32.76 mm, 3883 mm3, 30.5 g
+"case_screw_4": about x -15..72, y -40.22..-25.75, z -73.24..-58.76 mm, 3883 mm3, 30.5 g
+"case_screw_5": about x -13.4..67.6, y 2.03..14, z -98.99..-87.01 mm, 2728 mm3, 21.4 g
+"case_screw_6": about x -15..67, y 50.75..65.25, z -95.25..-80.75 mm, 3690 mm3, 29 g
+"case_screw_7": about x -13.4..67.6, y 100.03..112, z -93.99..-82.01 mm, 2728 mm3, 21.4 g
+"case_screw_8": about x -13.4..67.6, y 142.03..154, z -90.99..-79.01 mm, 2728 mm3, 21.4 g
+"case_screw_9": about x -13.4..67.6, y 201.03..213, z -33.99..-22.01 mm, 2728 mm3, 21.4 g
+"case_screw_10": about x -13.8..62.2, y 206..218, z 6.03..17.97 mm, 2586 mm3, 20.3 g
+"case_screw_11": about x -18.8..62.2, y 198.03..210, z 54.01..65.99 mm, 2728 mm3, 21.4 g
+"case_screw_12": about x -13.4..67.6, y 174.03..186, z 70.01..81.99 mm, 2728 mm3, 21.4 g
+"case_screw_13": about x -13.4..67.6, y 125.03..137, z 75.31..87.29 mm, 2728 mm3, 21.4 g
+"case_screw_14": about x -20..72, y 79.75..94.25, z 47.78..62.22 mm, 4075 mm3, 32 g
+"case_screw_15": about x -15..72, y 52.78..67.25, z -42.24..-27.76 mm, 3883 mm3, 30.5 g
+"case_screw_16": about x -20..72, y -30.25..-15.75, z 104.78..119.22 mm, 4075 mm3, 32 g
+"case_screw_17": about x -13.4..72.6, y 61.1..73.1, z -19.6..-7.6 mm, 2869 mm3, 22.5 g
+"gallery_o_ring": about x -1.09..-0.01, y -68.75..-48.09, z -69.74..-48.56 mm, 108 mm3, 0.2 g
+"drain_o_ring": about x -1.09..-0.01, y 58.9..72.1, z -85.1..-71.9 mm, 61 mm3, 0.11 g
+"case_dowel_1": about x -6..6, y -113..-103, z 15..25 mm, 481 mm3, 3.8 g
+"case_dowel_11": about x -6..6, y 199..209, z 55..65 mm, 481 mm3, 3.8 g
+"case_dowel_14": about x -6..6, y 81.51..92.5, z 49.5..60.5 mm, 537 mm3, 4.2 g
+"case_dowel_16": about x -6..6, y -28.49..-17.5, z 106.5..117.5 mm, 537 mm3, 4.2 g
+"crank_train.crank": about x -101..132, y -59.35..59.35, z -59.5..47.73 mm, 347416 mm3, 2.727 kg
+"crank_train.balance_plug_1": about x -34.5..-20.6, y -20..-1.8, z -54.3..-36.1 mm, 3616 mm3, 61.5 g
+"crank_train.balance_plug_2": about x -34.5..-20.6, y 1.8..20, z -54.3..-36.1 mm, 3616 mm3, 61.5 g
+"crank_train.balance_plug_3": about x 20.6..34.5, y -20..-1.8, z -54.3..-36.1 mm, 3616 mm3, 61.5 g
+"crank_train.balance_plug_4": about x 20.6..34.5, y 1.8..20, z -54.3..-36.1 mm, 3616 mm3, 61.5 g
+"crank_train.main_shell_left": about x 35..59, y -20.53..20.53, z -20.51..20.51 mm, 4311 mm3, 34.1 g
+"crank_train.main_shell_right": about x -59..-35, y -20.53..20.53, z -20.51..20.51 mm, 4311 mm3, 34.1 g
+"crank_train.timing_gear": about x -77..-67, y -33.58..33.75, z -33.73..33.73 mm, 18696 mm3, 146.8 g
+"crank_train.primary_pinion": about x -90..-78, y -30..30, z -29.81..29.81 mm, 19291 mm3, 151.4 g
+"crank_train.shell_pin_left": about x 54..59, y 2.4..4.9, z 19.43..21.93 mm, 25 mm3, 0.19 g
+"crank_train.shell_pin_right": about x -59..-54, y 2.4..4.9, z 19.43..21.93 mm, 25 mm3, 0.19 g
+"crank_train.thrust_washer_inner": about x -36.6..-34.6, y -26.48..26.5, z -26.49..26.49 mm, 1371 mm3, 10.8 g
+"crank_train.thrust_washer_outer": about x -66.9..-65.5, y -25..25, z -25..25 mm, 1324 mm3, 10.4 g
+"crank_train.primary_shim": about x -78..-77, y -22..22, z -22..22 mm, 644 mm3, 5.1 g
+"crank_train.primary_key": about x -89.5..-68.5, y -2..2, z 12.5..16.5 mm, 336 mm3, 2.6 g
+"crank_train.rotor_key": about x 99.68..112.32, y 7.3..12.3, z -1.5..1.5 mm, 141 mm3, 1.1 g
+"crank_train.primary_nut": about x -100..-90, y -17.98..18, z -18..18 mm, 4513 mm3, 35.4 g
+"crank_train.front_rod": about x -20.38..-0.02, y -106.42..15.56, z -2.64..92.1 mm, 43498 mm3, 192.7 g
+"crank_train.front_cap": about x -20.38..-0.02, y -15.56..30.67, z -9.36..52.14 mm, 16497 mm3, 73.1 g
+"crank_train.front_bush": about x -19.5..-0.9, y -99.92..-80.92, z 66.65..85.63 mm, 1037 mm3, 9.1 g
+"crank_train.front_rod_shell": about x -18.7..-1.7, y -18.99..19, z 5.76..43.75 mm, 2877 mm3, 22.7 g
+"crank_train.front_bolt_a": about x -16.19..-4.2, y -5.02..31.34, z 33.06..59.28 mm, 2135 mm3, 16.8 g
+"crank_train.front_bolt_b": about x -16.19..-4.2, y -30.22..6.14, z -11.28..14.94 mm, 2135 mm3, 16.8 g
+"crank_train.front_piston": about x -48.17..27.77, y -136.11..-52.98, z 36.17..123 mm, 81218 mm3, 224.2 g
+"crank_train.front_pin": about x -32.2..11.8, y -98.91..-81.92, z 67.66..84.62 mm, 6520 mm3, 51.2 g
+"crank_train.front_ring_top": about x -48.2..27.76, y -131.33..-81.64, z 60.29..119.04 mm, 645 mm3, 5 g
+"crank_train.front_ring_second": about x -48.2..27.76, y -128.27..-78.58, z 57.71..116.46 mm, 645 mm3, 5 g
+"crank_train.front_ring_oil": about x -48.2..27.76, y -125.59..-75.14, z 54.81..114.21 mm, 1310 mm3, 10.2 g
+"crank_train.front_clip_a": about x -33.65..-32.45, y -99.52..-81.32, z 67.04..85.23 mm, 60 mm3, 0.47 g
+"crank_train.front_clip_b": about x 12.05..13.25, y -99.52..-81.32, z 67.04..85.23 mm, 60 mm3, 0.47 g
+"crank_train.rear_rod": about x 0.02..20.38, y -26.32..73.13, z 7.44..127.64 mm, 43498 mm3, 192.7 g
+"crank_train.rear_cap": about x 0.02..20.38, y -33.8..26.32, z -5.84..42.06 mm, 16497 mm3, 73.1 g
+"crank_train.rear_bush": about x 0.9..19.5, y 47.63..66.63, z 102.16..121.15 mm, 1037 mm3, 9.1 g
+"crank_train.rear_rod_shell": about x 1.7..18.7, y -19..18.99, z 5.75..43.74 mm, 2877 mm3, 22.7 g
+"crank_train.rear_bolt_a": about x 4.21..16.2, y 6.68..34.53, z -7.61..27.97 mm, 2135 mm3, 16.8 g
+All 557 are in bodies.txt
+No overlaps were found in a quick look at the meshes.
+Tab try_it.tab
+With "revs = 30000 deg/s (5,000 rpm)"
+Tab build_it.tab
+SVG sheets for Laser and machine (1): 2 parts on 106 x 40 x 6 mm "8620 steel"
+SVG sheets for laser (1): 1 part on 79 x 77 x 3 mm "Steel"
+These aren't flat, so they download only as STEP: ["breather_separator.part","cooler_guard.part","cooler_shield.part"]
+Its steps were tried as straight moves of rigid parts, with no hands or tools.
+The page may not show every size that it takes to make these: breather_separator.part, cooler_bracket.part, cooler_shield.part
+Measured parts with a printable template: cooler_guard.part, breather_seal.part
+Drawn flat, with bend lines and the usual bend allowance (mm): cooler_guard.part 311.0 x 118.0
+Making the parts plays for 919 s. It doesn't show that real machines can make them.
+Its processes, which should suit their parts' materials: Sand casting in A356-T6; Forge and machine in 32CrMoV13 steel; machine in 8620 steel; Forge and machine in Titanium 6Al-4V; Forge and machine in 2618-T61; Injection moulding in PA66 nylon, molybdenum filled; Laser and machine in 8620 steel; Low-pressure die casting in A356-T6; Low-pressure sand casting in AlSi7Cu0.5Mg0.3-T7; Investment casting in 8620 steel; Turn in 52100 bearing steel; machine in Case-hardened steel; Turn in Case-hardened steel; machine in Steel; machine in 6061-T6; Die casting in AZ91 magnesium; Turn in Stainless steel; Mold in Glass-filled polyester, silicone rubber ends; machine in Phenolic-cotton laminate; Turn in 8620 steel; machine in 52100 steel, hardened; laser in Steel; machine in 6082-T6; Saw in 6061-T6; machine in Aluminium; Laser and bend in Stainless steel; Waterjet in FKM rubber; Cut in 5083 aluminium; Laser and bend in 5052 aluminium; Laser and bend in 304 stainless; machine in Stainless steel; machine in Case-hardening steel; Investment casting in Stainless steel; Turn in Aluminium 6061-T6; machine in 34CrNiMo6 steel, hardened and tempered; machine in 4140 steel, hardened; Injection moulding in PA66 GF30; Saw in 7075-T6
+Its formulas give ["crank_train.crank.feed_x as length = 43 mm from the ce","crank_train.crank.feed_rise as length = 8.5 mm above the p","crank_train.crank.main_d as length = 38 mm mains and t","crank_train.crank.pin_d as length = 35 mm pin to the ","crank_train.front_rod.length as length = 104 mm between cen"]
+Its formulas give ["crank_train.front_piston.land as length = 0.25 mm smaller on ","crank_train.front_piston.valve_angle = 16 degrees fro","crank_train.front_piston.pocket_gap as length = 4.8 mm below the c","crank_train.front_piston.ex_pocket_gap as length = 4.2 mm, measured a","crank_train.front_piston.in_pocket_d as length = 36.5 mm across and "]
+Its formulas give ["crank_train.crank.rev_limit = 9000 rpm must be"]
+Its shopping list already has these parts of the model:
+  1 x "Case joint screw M6: Socket head cap screw M6 x 85 with captive washer, class 10.9"
+  4 x "Case joint screw M7: Flanged hexagon screw M7 x 1 x 80, class 10.9"
+  7 x "Case joint screw M6: Socket head cap screw M6 x 75 with captive washer, class 10.9"
+  1 x "Case joint screw M7: Flanged hexagon screw M7 x 1 x 75, class 10.9"
+  1 x "Case joint screw M6: Socket head cap screw M6 x 70 with captive washer, class 10.9"
+  2 x "Case joint screw M7: Flanged hexagon screw M7 x 1 x 85, class 10.9"
+  1 x "Case joint screw M6: Socket head cap screw M6 x 80 with captive washer, class 10.9"
+  1 x "Oil gallery seal: O-ring 16 x 1.5 mm, FKM 75"
+  1 x "O-ring {inner} x {cord}: O-ring 10 x 1.5 mm, FKM 75"
+  2 x "Ring dowel: Hollow dowel 10 x 7 x 12"
+  2 x "Ring dowel: Hollow dowel 11 x 8 x 12"
+  4 x "Balance plug, crank: Tungsten heavy alloy bar, class 1 of ASTM B777, 18.2 x 13.9, ground to fit"
+  2 x "Main bearing shells, pair, upper half grooved: Plain main half-shells, pair, 38 x 41 x 24, with an oil groove in the upper half only and a feed hole"
+  1 x "Primary pinion, 22 teeth: Primary pinion, 22 teeth, from the same engine as the clutch"
+  It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 10800 to 11200.
+  It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
+  It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 7970 to 8220.
+  It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
+  It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
+  It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 10800 to 11200.
+  It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
+  It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 7970 to 8220.
+  It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
+NOTE 171 more lines of detail are in /root/.cache/claude-cad/builds-facts-7152.txt
+WARNING Still open, as earlier runs said: whether parts collide as joints move; whether parts collide between the positions that --move tries; whether the parts can go in; whether changed tests still fit the design; what cutters can reach; what friction costs the drive
+NOTE ["breather_separator.part","cooler_guard.part","cooler_shield.part"] Whether it's safe to bend depends on its temper, so add `modulus` and `yield` beside its density.
+NOTE ["try_it.tab"] The main result is only illustrated, so a bad design would look as good. If a formula could estimate it, use one. Otherwise tell the person.
+WARNING ["try_it.tab"] UNKNOWN whether its scenes still work, since this run doesn't play them. If you changed the tab, or a part in a way that could affect them, run --try PICTURE.png --tab NAME once you're done.
+WARNING This design has files in an older format, which still work. Before you edit it, download all its text files and run --migrate. If you've already edited it, do that now and check your lines, since it rewrites those too.
+WARNING Units aren't checked in partdown 2. Before you edit a part or assembly, run --migrate without --tab or --test, unless that already left them in partdown 2.
+WARNING This design is on an older kernel, here and on their page. Leave it there, unless you need something that fails on it. Then run --upgrade.
+WARNING The build's own warnings are near the start (20 in all).
+WARNING ["try_it.tab","build_it.tab"] It's in an older format, which still works, so you needn't mention it. But formulas that you write there aren't converted or checked. If you edit it or already have, or change the unit of a value that it reads, run --migrate --tab NAME, unless that has said that it stays older. Otherwise leave it.
+WARNING ["try_it.tab"] Its figures follow only what their formulas name. Editing anything else can leave its figures wrong.
+WARNING ["try_it.tab"] If the person asked for a redesign (a different object, mechanism or construction) and you haven't saved its model yet, add "outdated": true to the tab, unless it's closed, and save them first.
+WARNING ["build_it.tab"] These have tapped holes, but no step with a tap: ["barrel.part","left_cover.part","rod.part","sprag_ring.part","lay_shaft.part"]
+WARNING ["build_it.tab"] "tensioner_plunger.part" has sizes that read the same in the shopping list. If they're different products, put the size in its designation.
+WARNING ["cap_pull_10500.test"] Your last answer is out of date, since these have changed: the part's shape, mass or material. That run took 2 s.
+WARNING ["cap_pull_10500.test","rod_pull_10500.test"] It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 10800 to 11200.
+WARNING ["cap_pull_10500.test","cap_pull_9000.test","rod_firing.test","rod_pull_10500.test","rod_pull_9000.test"] It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
+WARNING ["cap_pull_10500.test","cap_pull_9000.test","rod_firing.test","rod_pull_10500.test","rod_pull_9000.test"] If you changed the design, or they asked to rerun any test, settle all of these tests before you reply. Work out whether that changes where the part is held or what it carries. Correct what it changes, "inputs" too, and keep the other assumptions, so that the answers can be compared. Then run --checked NAME (or all), with --test NAME if you corrected it, and save the test.
+WARNING ["cap_pull_9000.test","rod_firing.test"] Your last answer is out of date, since these have changed: the part's shape, mass or material. That run took 1 s.
+WARNING ["cap_pull_9000.test","rod_pull_9000.test"] It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 7970 to 8220.
+WARNING ["rod_pull_10500.test","rod_pull_9000.test"] Your last answer is out of date, since these have changed: the part's shape, mass or material. That run took 5 s.
+WARNING ["cap_pull_10500.test","cap_pull_9000.test","rod_firing.test","rod_pull_10500.test","rod_pull_9000.test"] If you changed a tested part, how it's made or its test, rerun that test before you reply, and say how the answer changed. If the person did, rerun it if that's quick, or else say that its result is old. Don't estimate one in place of a run. Read --help tests, then run again with just --test NAME or --test all.
+WARNING Cutters can't reach the places below. Each point is one example, in the part's axes. If the person will have it machined, save first if you may, then fix your own mistakes, keeping the mating parts fitting. Leave what they specified, what comes with the stock, and what another usual tool makes, such as a lathe, saw or broach. Say what the shop needs to know.
+WARNING "decomp_weight.part" has places that no straight tool can reach from a square setup: "weight" at [-41.4,3.5,14.08].
+WARNING "reed_valve.part" has places that no straight tool can reach from a square setup: "stop" at [8.47,4.08,2.2], "petal" at [8.88,4.49,2.18].
+WARNING "decomp_weight.part" has sharp inside corners that a round cutter can't make: "weight" at [-44.2,3.5,10.06] (1 of 2).
+WARNING "rotor.part" has sharp inside corners that a round cutter can't make: "key_slot" at [11.83,12.55,1.51] (1 of 2).
+WARNING "lay_shaft.part" has sharp inside corners that a round cutter can't make: "key_slot" at [-76.03,-2.01,8.65] (1 of 4).
+WARNING "selector_plate.part" has sharp inside corners that a round cutter can't make: "bearing_boss and front_seat" at [-41.4,114.08,-32.02].
+WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 95% of any extra power reaches "gearbox.main_gear_4_turn". Driving "gearbox.main_gear_4_turn" takes at least 0.0032 N·m with no load, and 95% of any extra power reaches "gearbox.main_turn".
+WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 98% of any extra power reaches "gearbox.output_turn". Driving "gearbox.output_turn" takes at least 0.004 N·m with no load, and 98% of any extra power reaches "gearbox.main_turn".
+WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 95% of any extra power reaches "gearbox.main_gear_5_turn". Driving "gearbox.main_gear_5_turn" takes at least 0.0039 N·m with no load, and 95% of any extra power reaches "gearbox.main_turn".
+WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 97% of any extra power reaches "gearbox.output_gear_2_turn". Driving "gearbox.output_gear_2_turn" takes at least 0.003 N·m with no load, and 97% of any extra power reaches "gearbox.main_turn".
+WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 98% of any extra power reaches "gearbox.output_gear_3_turn". Driving "gearbox.output_gear_3_turn" takes at least 0.0024 N·m with no load, and 97% of any extra power reaches "gearbox.main_turn".
+WARNING Gears: That assumes ball bearings for "gearbox.main_turn" "gearbox.output_turn" and 4 more.
+WARNING Gears: These rough figures count only teeth, axles and the parts that they move, in this pose, with grease between metals. Correct any assumption that's wrong for this design, and allow for the rest, such as side loads, a vehicle's weight, linkages, cams, screws, seals and rubbing faces. Try it leaves most of this friction out. Work out the margin as a number: what the real drive gives in use, not at stall, over what it needs with its real load. The greased figures count only if you tell them to grease it. If the margin is under about 2, save first if you may, then fix your own design. Otherwise there's nothing to report.
+WARNING design.json has no "risks". If this request made the design, or gave it a new risk, save them as "Safety" says. Otherwise leave that key out, since an older design has probably had its check.

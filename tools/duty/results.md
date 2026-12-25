@@ -119,25 +119,25 @@ Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with ever
 | Modified original | Input shaft, clutch side | roller | 32.5 | 34,737 | Overtaking, full throttle, 48% |
 | Modified original | Output shaft, sprocket side | roller | 32.5 | 10,603 | Overtaking, full throttle, 88% |
 | Modified original | Output shaft, right | ball | 14.3 | 9,394 | Dual carriageway, 70 mph, 70% |
-| Custom | Input shaft, left | ball | 9.95 | 9,188 | Overtaking, full throttle, 53% |
-| Custom | Input shaft, clutch side | ball | 14.8 | 934 | Overtaking, full throttle, 61% |
-| Custom | Output shaft, sprocket side | roller | 32.5 | 13,063 | Overtaking, full throttle, 79% |
-| Custom | Output shaft, right | ball | 14.3 | 5,424 | Overtaking, full throttle, 54% |
+| Custom | Input shaft, left | ball | 14.3 | 6,215 | Overtaking, full throttle, 97% |
+| Custom | Input shaft, clutch side | roller | 32.5 | 34,516 | Dual carriageway, 70 mph, 52% |
+| Custom | Output shaft, sprocket side | roller | 32.5 | 8,401 | Overtaking, full throttle, 87% |
+| Custom | Output shaft, right | ball | 14.3 | 11,203 | Dual carriageway, 70 mph, 72% |
 
 The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:
 
 | Engine | Life of the set, h |
 |---|---|
 | Modified original | 1,625 |
-| Custom | 751 |
+| Custom | 2,844 |
 
 ## Gearbox bearings, hardest pull
 
-First gear on 15/44, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 6.0 kN, which takes 35 N m at the crank. On 15/48 it would pull 5.5 kN at 32 N m. The sprocket is taken to seat against the collar on the output shaft, which puts its middle 102.4 mm from the centre plane. With its outer face level with the end of the shaft, its middle would be at 111.9 mm and the load on the bearing beside it 11.8 kN. The bearing is taken where the custom model draws it, 62.5 mm from the centre plane. Directly behind the oil seal, at 68.6 mm, it would carry 10.7 kN. These positions are the custom engine's. The table gives the modified engine at its own positions.
+First gear on 15/44, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 6.0 kN, which takes 35 N m at the crank. On 15/48 it would pull 5.5 kN at 32 N m. The sprocket is taken to seat against the collar on the output shaft, which puts its middle 102.4 mm from the centre plane. With its outer face level with the end of the shaft, its middle would be at 111.9 mm and the load on the bearing beside it 9.3 kN. The bearing is taken where the custom model draws it, 62.5 mm from the centre plane. Directly behind the oil seal, at 68.6 mm, it would carry 8.3 kN. These positions are the custom engine's. The table gives the modified engine at its own positions.
 
 | Bearing | Engine | Kind | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
 |---|---|---|---|---|---|---|
 | Output shaft, sprocket side | Modified original | roller | 7.9 | 11.9 | 27 | 3.40 and 2.27 |
-| Output shaft, sprocket side | Custom | roller | 11.3 | 17.0 | 27 | 2.38 and 1.59 |
+| Output shaft, sprocket side | Custom | roller | 8.7 | 13.1 | 27 | 3.09 and 2.06 |
 | Input shaft, clutch side | Modified original | roller | 6.3 | 9.4 | 27 | 4.31 and 2.87 |
-| Input shaft, clutch side | Custom | ball | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |
+| Input shaft, clutch side | Custom | roller | 6.5 | 9.8 | 27 | 4.12 and 2.75 |

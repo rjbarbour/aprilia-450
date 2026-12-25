@@ -1,18 +1,25 @@
 partdown 2
-part "Selector drum and shaft (stand-in)" {
-  material "Steel" (density: 0.00785 g/mm3)
-  color "#70767e"
+part "Selector drum" {
+  material "Cast aluminium" (density: 0.00268 g/mm3)
+  color "#a9adb3"
   bought
-  designation "Original selector drum, forks, fork shafts, selector shaft and detent, carried over"
-  // rough: a stand-in for the original selector parts; only the shaft end is at its measured place, and the drum is on the axis that cases.py gives it
-  sketch drum_plan on yz(-34) { d = circle(d: 40, center: [136, -39]) }
-  drum = extrude(drum_plan, 68)
-  sketch shaft_plan on yz(-34) { s = circle(d: 12.5, center: [190.3, -33.4]) }
-  shaft = extrude(shaft_plan, 109.7)
-  // why: the original's shaft runs in a 15 mm seal where it leaves the case (documented)
-  sketch land_plan on yz(37) { land = circle(d: 15, center: [190.3, -33.4]) }
-  seal_land = extrude(land_plan, 24)
-  sketch link_plan on yz(20) { l = slot(from: [136, -39], to: [190.3, -33.4], width: 10) }
-  link = extrude(link_plan, 5)
-  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  designation "Original selector drum (shift cam), Aprilia AP9150004"
+  // why: the drum's three tracks move the forks. One step of 60 degrees selects the next gear: 1, neutral, 2, 3, 4, 5. The gate between first and fifth has no track, so the drum is meant to stop at each end
+  // rough: 40 mm diameter is scaled from a photograph. The order of the gears is documented; the tracks' places and their stroke of 3.5 mm follow the gears as drawn here, not a measurement. The tracks are 8.2 mm wide, and wider between fourth and fifth, where the fork moves 7 mm
+  sketch drum_plan on yz(-39.5) { d = circle(r: 20) }
+  drum = extrude(drum_plan, 78.1)
+  sketch half on xy { profile = polygon([[-51.8, 0], [-51.8, 12.5], [-42.8, 12.5], [-42.8, 16], [41.9, 16], [41.9, 12.5], [48.7, 12.5], [48.7, 0]]) }
+  journals = revolve(half, axis: x)
+  sketch track_plan on xy { tracks = stroke([[-22.50, -10.55], [-22.50, -0.22], [-19.00, 14.44], [-19.00, 41.67], [-15.50, 56.33], [-15.50, 62.61], [-19.00, 77.27], [-19.00, 108.55]], width: 8.2) + stroke([[3.70, -10.55], [3.70, 20.73], [7.20, 35.39], [7.20, 41.67], [3.70, 56.33], [3.70, 108.55]], width: 8.2) + stroke([[20.90, -49.09], [20.90, 24.08], [24.40, 38.74], [24.40, 45.02], [17.40, 59.68], [17.40, 70.02]], width: 8.2) + stroke([[24.4, 45.02], [17.4, 59.68]], width: 8.7) }
+  tracks = cut(track_plan, depth: 5.5, wrap: drum.sides)
+  inside = cut(along: [[-28, 0, 0], [49, 0, 0]], d: 17)
+  // the clutch side takes the ratchet's M8 screw and its 4 mm roller, the other side the sensor's contact and spring
+  frame ratchet_face = place(origin: [-51.8, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  ratchet_tap = hole(ratchet_face, at: [0, 0], thread: "M8x1.25", depth: 18, thread_depth: 16)
+  roller_hole = hole(ratchet_face, at: [8.5, 0], d: 4, depth: 5)
+  frame contact_face = place(origin: [48.7, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  contact_hole = hole(contact_face, at: [10.6, 0], d: 2.6, depth: 7)
+  frame contact = place(origin: [48.7, 10.6, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame roller = place(origin: [-51.8, 8.5, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

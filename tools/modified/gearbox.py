@@ -237,7 +237,7 @@ def main():
             t.build.rollers = r
             found.append(show(t.ride()["set"]))
         rows.append([f"{engine}, adventure, at {t.cap:g} N m", *found])
-    out += ["## Adventure tuning, and the custom engine", "", f"The adventure rows use the ride of `tools/tunings`, whose working life is {t.life:,} h (proposal). The custom engine is drawn with a roller bearing beside the sprocket and a ball bearing at the clutch end, so its first column is the engine as drawn.", ""]
+    out += ["## Adventure tuning, and the custom engine", "", f"The adventure rows use the ride of `tools/tunings`, whose working life is {t.life:,} h (proposal). The custom engine is drawn with both roller bearings since decision D-61, so its second column is the engine as drawn.", ""]
     out += table(["Engine and tuning", "Roller beside the sprocket only, h", "Roller at the clutch end as well, h"], rows)
 
     # Sensitivity

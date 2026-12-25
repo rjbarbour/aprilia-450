@@ -56,7 +56,7 @@ def mass():
     groups = {}
     for body, g in rows:
         key = body.split(".")[0]
-        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") else key
+        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") or key in ("gallery_o_ring", "drain_o_ring") else key
         groups.setdefault(key, []).append((g, body.split(".")[-1]))
     maybe = tuple(get("mass", "perhaps_excluded"))
     names = [(b.split(".")[-1], g) for b, g in rows]
@@ -111,8 +111,15 @@ def same_list(rows, claim, est, out_of_claim, missing):
     return lines
 
 
+def made():
+    """The changes already drawn, largest first, with what each one does to strength, cost and source."""
+    done = sorted(get("mass", "made"), key=lambda m: -m["grams"])
+    return ["### Mass taken off so far", "", f"These changes to the custom engine are in the model. Together they save {sum(m['grams'] for m in done):,} g (calculated from the drawn volumes).", ""] + table(
+        ["Change", "Issue", "Saving, g", "Strength, calculated", "Cost", "Source"], [[m[k] if k != "grams" else f"{m[k]:,}" for k in ("part", "issue", "grams", "strength", "cost", "source")] for m in done])
+
+
 def savings(rows, est):
-    lines = ["### Where mass could come off", "",
+    lines = made() + ["### Where mass could come off", "",
              "Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
     total, body, notes = {}, [], []
     for n, s in enumerate(get("mass", "savings"), 1):

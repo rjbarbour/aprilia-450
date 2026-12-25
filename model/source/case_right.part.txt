@@ -77,6 +77,10 @@ part "Crankcase, right half" {
   sketch lug_toe_plan on yz(-50) { toe = polygon([[-26, 146], [-29, 146], [-34, 139.7], [-43, 129], [-43, 127], [-36, 123.5], [8, 123.5], [8, 130], [-26, 130]]) }
   lug_toe = extrude(lug_toe_plan, 28.6, down: true)
   lug_corner_front = fillet(edges(near: [-73, -33.2, 140.7]), 8)
+  lug_corner_side = fillet(edges(near: [-74, -37.24, 135.87]), 3)
+  // why: the wedge's underside met the case's side in a sharp corner at x = -65 (#14)
+  sketch lug_foot_plan on xz(-8) { foot = offset(offset(polygon([[-78.6, 128], [-78.6, 123.5], [-65, 123.5], [-65, 114], [-58, 114], [-58, 128]]), 4), -4) }
+  lug_foot = extrude(lug_foot_plan, 51)
   // Bosses on the front lower face for the plugged entries of the pump's pressure drilling and of the right main bearing's feed
   pressure_boss = tube(along: [[-54, -54.83, -62.99], [-54, -73.46, -66.72]], d: 18)
   main_feed_boss = tube(along: [[-43, -62.0, -55.31], [-43, -72.15, -64.36]], d: 13)
@@ -126,7 +130,8 @@ part "Crankcase, right half" {
   // why: the inside corners behind the second wall are rounded for the casting and for fatigue
   bearing_wall_corners = fillet(edges(near: [-45, 20.51, 20.51]) + edges(near: [-45, 5, -28.57]) + edges(near: [-45, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [-60, 20.51, 20.51]) + edges(near: [-60, 5, -28.57]) + edges(near: [-60, -28.9, 2]), 4)
-  sketch box_core_plan on yz(-38) { deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]) }
+  // why: the inside corners of this pocket have 3 mm radii, because first gear loads the ring round the mainshaft's bearing most (#207)
+  sketch box_core_plan on yz(-38) { deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3) }
   box_core = cut(box_core_plan, depth: 18)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
@@ -137,7 +142,7 @@ part "Crankcase, right half" {
   floor_core = cut(floor_core_plan, depth: 6.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
-    deep = box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35])
+    deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3)
     floor = inside & deep
   }
   box_floor_core = cut(box_floor_plan, depth: 6.5)
@@ -165,11 +170,11 @@ part "Crankcase, right half" {
   lug_core = cut(lug_core_plan, depth: 26.5)
   // why: metal that carries little load is taken out here (#207). The gearbox walls were 10 to 20 mm thick at the top and at the rear, where the round bearing housings had set the shape of the whole box; they are cut back to 5 mm from the outside, first over the full length of the gears and then above and behind the bearings. The other pockets stand in thick corners beside the crank chamber and below the cylinder decks
   // rough: the oil that a pocket below a deck holds is not worked out
-  sketch box_wall_core_plan on yz(0) { pocket = offset(offset(((offset(core_shape(1), -5) & (rect(82, 45, center: [149, 62.5]) + rect(50, 118, center: [210, 1]))) - circle(r: 8, center: [207, -28]) - circle(r: 8, center: [212, 12]) - circle(r: 8, center: [204, 60]) - circle(r: 8, center: [180, 76]) - circle(r: 8, center: [131, 81.3]) - circle(r: 9, center: [87, 55]) - circle(r: 17, center: [211.5, 35.5]) - rect(40, 37, center: [218.5, -23.5])), -3), 3) }
+  sketch box_wall_core_plan on yz(0) { pocket = offset(offset(((offset(core_shape(1), -5) & (rect(82, 45, center: [149, 62.5]) + rect(50, 118, center: [210, 1]))) - circle(r: 8, center: [207, -28]) - circle(r: 8, center: [212, 12]) - circle(r: 8, center: [204, 60]) - circle(r: 8, center: [180, 76]) - circle(r: 8, center: [131, 81.3]) - circle(r: 9, center: [87, 55]) - circle(r: 17, center: [211.5, 35.5]) - rect(40, 37, center: [218.5, -23.5]) - circle(r: 12, center: [198, -50])), -3), 3) }
   box_wall_core = cut(box_wall_core_plan, depth: 35)
-  sketch box_top_core_plan on yz(-34.5) { pocket = offset(offset(((offset(core_shape(1), -5) & (rect(82, 45, center: [149, 62.5]))) - circle(r: 8, center: [207, -28]) - circle(r: 8, center: [212, 12]) - circle(r: 8, center: [204, 60]) - circle(r: 8, center: [180, 76]) - circle(r: 8, center: [131, 81.3]) - circle(r: 9, center: [87, 55]) - circle(r: 17, center: [211.5, 35.5]) - rect(40, 37, center: [218.5, -23.5]) - slot(from: [204.0, 71.4], to: [187.8, 46.1], width: 21) - rect(60, 6, center: [190, out_z]) - circle(r: 28.5, center: [out_y, out_z])), -3), 3) }
+  sketch box_top_core_plan on yz(-34.5) { pocket = offset(offset(((offset(core_shape(1), -5) & (rect(82, 45, center: [149, 62.5]))) - circle(r: 8, center: [207, -28]) - circle(r: 8, center: [212, 12]) - circle(r: 8, center: [204, 60]) - circle(r: 8, center: [180, 76]) - circle(r: 8, center: [131, 81.3]) - circle(r: 9, center: [87, 55]) - circle(r: 17, center: [211.5, 35.5]) - rect(40, 37, center: [218.5, -23.5]) - slot(from: [204.0, 71.4], to: [187.8, 46.1], width: 21) - rect(60, 6, center: [190, out_z]) - circle(r: 28.5, center: [out_y, out_z]) - circle(r: 31, center: [main_y, main_z])), -3), 3) }
   box_top_core = cut(box_top_core_plan, depth: 21.5)
-  sketch box_rear_core_plan on yz(-34.5) { pocket = offset(offset(((offset(core_shape(1), -5) & (rect(50, 118, center: [210, 1]))) - circle(r: 8, center: [207, -28]) - circle(r: 8, center: [212, 12]) - circle(r: 8, center: [204, 60]) - circle(r: 8, center: [180, 76]) - circle(r: 8, center: [131, 81.3]) - circle(r: 9, center: [87, 55]) - circle(r: 17, center: [211.5, 35.5]) - rect(40, 37, center: [218.5, -23.5]) - slot(from: [204.0, 71.4], to: [187.8, 46.1], width: 21) - rect(60, 6, center: [190, out_z]) - circle(r: 28.5, center: [out_y, out_z])), -3), 3) }
+  sketch box_rear_core_plan on yz(-34.5) { pocket = offset(offset(((offset(core_shape(1), -5) & (rect(50, 118, center: [210, 1]))) - circle(r: 8, center: [207, -28]) - circle(r: 8, center: [212, 12]) - circle(r: 8, center: [204, 60]) - circle(r: 8, center: [180, 76]) - circle(r: 8, center: [131, 81.3]) - circle(r: 9, center: [87, 55]) - circle(r: 17, center: [211.5, 35.5]) - rect(40, 37, center: [218.5, -23.5]) - slot(from: [204.0, 71.4], to: [187.8, 46.1], width: 21) - rect(60, 6, center: [190, out_z]) - circle(r: 28.5, center: [out_y, out_z]) - circle(r: 31, center: [main_y, main_z]) - circle(r: 12, center: [198, -50])), -3), 3) }
   box_rear_core = cut(box_rear_core_plan, depth: 15.0)
   sketch front_joint_core_plan on yz(0) { pocket = offset(offset(polygon([[-44.2, -64.3], [-41.5, -62.8], [-38.6, -57.0], [-53.0, -42.5], [-54.5, -41.5], [-56.7, -42.3], [-58.4, -45.5], [-53.9, -50.8], [-52.4, -54.5], [-47.2, -59.8]]), -3), 3) }
   front_joint_core = cut(front_joint_core_plan, depth: 27)
@@ -327,6 +332,8 @@ part "Crankcase, right half" {
   frame rear_lug_corner_side = place(origin: [-30.5, 193.7, 0], z: [1, 1, 0], x: [-1, 1, 0])
   sketch rear_lug_corner_plan on rear_lug_corner_side { corner = rect(12, 34, center: [6, -83]) + (circle(r: 8, center: [8, -66]) & rect(12, 12, center: [6, -62])) }
   rear_lug_corner = cut(rear_lug_corner_plan, depth: 12, both: true)
+  // why: as in the left half, a radius where the recess for the frame's lug meets the lug's side (#14)
+  rear_lug_roof = fillet(edges(near: [-31.5, 197.6, -55]), 3)
   rear_bore = cut(along: [[1, rear_y, rear_z], [-61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[-67, top_y, top_z], [-80, top_y, top_z]], d: 10.6)
 

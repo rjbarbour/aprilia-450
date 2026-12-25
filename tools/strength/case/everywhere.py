@@ -4,14 +4,15 @@
     python3 tools/strength/case/everywhere.py WHOLE.npz PRESSURES.npz [--spots 12] [--split FOLDER]
 
 walls.py looks only at the two main bearing walls. This script looks at every point, so that a pocket cut elsewhere is judged too.
-Firing: each speed of PRESSURES.npz, shells pressed in and cylinder studs tightened, the case cold and 100 K warmer. Chain: from nothing to 8.3 kN and back,
-the pull of issue #14. The two are joined by adding the reciprocals of their factors, as if both were worst on one plane at one
-moment, which should make the result too low and not too high. The target is 1.5 (assumed). Landing: the cases of mounts.py.
+Firing: each speed of PRESSURES.npz, shells pressed in and cylinder studs tightened, the case cold and 100 K warmer. Chain and
+gears: from nothing to full torque and back, in first and in second gear, although the rear tyre should slip before that in first
+(tools/duty). The engine also fires while a gear holds its full load, which adds a steady stress. The target is 1.5 (assumed).
+Landing: the cases of mounts.py.
 
 --split writes unit.npz and mounts.npz to a folder, in the form that walls.py, joint.py and mounts.py read.
 Points within 9 mm of a stud's axis, beside its thread, are left out: tools/strength/stud works those out. The studs are left out
-of the landing, as in mounts.py. The mesh of the whole case is coarse at sharp corners, where it gives a factor that is too high. Check the places this script
-lists with place_detail.py.
+of the landing, as in mounts.py. The mesh of the whole case is coarse at sharp corners, where it gives a factor that is too high.
+Check the places this script lists with place_detail.py.
 """
 import argparse
 import itertools
@@ -26,7 +27,6 @@ import unit_loads as ul  # noqa: E402
 import walls  # noqa: E402
 import loadcases as lc  # noqa: E402
 
-CHAIN = .83                 # of the 10 kN that whole_case.py solves
 STUD = {0: 21e3, 100: 29.3e3}      # N, pull of each cylinder stud with the case cold, and warm at full throttle: calculated, decision D-53
 BEARING = 75., 28.          # inside this radius and beyond this distance from the joint a point belongs to a main bearing wall, mm
 
@@ -38,10 +38,13 @@ def pressures_on_shells(d):
 
 
 def factors(stress, pressed, pressures, chosen=None, loud=True):
-    """For each point: the lowest firing factor, the chain factor and the two together. stress: the six components for each unit load."""
+    """For each point: the lowest firing factor, the factor for the gears' load coming and going, and the lowest with both.
+
+    With both, the engine fires while a gear holds its full load, so the gear's stress is a steady one. stress: the six components for each load."""
     unit = np.stack([stress[k] for k in walls.LOADS], 1)/1e4
     train, geometry = lc.custom_train()
-    firing = np.full(len(unit), 6.)
+    gears = [s.astype(float) for k, s in stress.items() if k.startswith("drive")]
+    lowest = np.full((1 + len(gears), len(unit)), 6.)
     for warm, push in pressed.items():
         steady = sum(push[s]*stress["press" + s] for s in "LR")
         if "clamp_front" in stress:
@@ -50,16 +53,17 @@ def factors(stress, pressed, pressures, chosen=None, loud=True):
             history = walls.cycle(train, geometry, pressures[name], int(name.split("_")[1]))
             # only the points whose share of the strength could pass a sixth are worked out in full; the rest stay at 6
             swing = np.einsum("nkd,kt->ndt", unit, history[:, ::8], optimize=True)
-            repeated = np.ptp(swing, axis=2)/2
-            bound = (np.linalg.norm(np.c_[repeated, repeated[:, 3:]], axis=1)/walls.ENDURANCE
-                     + 1.3*np.linalg.norm(np.abs(swing).max(2) + np.abs(steady), axis=1)/walls.ULTIMATE)
-            some = np.where(bound > 1/6)[0]
-            f = walls.factor(unit[some], steady[some], history)
-            firing[some] = np.minimum(firing[some], f)
+            repeated, most = np.ptp(swing, axis=2)/2, np.abs(swing).max(2)
+            for row, gear in zip(lowest, [0*steady, *gears]):
+                held = steady + gear
+                bound = (np.linalg.norm(np.c_[repeated, repeated[:, 3:]], axis=1)/walls.ENDURANCE
+                         + 1.3*np.linalg.norm(most + np.abs(held), axis=1)/walls.ULTIMATE)
+                some = np.where(bound > 1/6)[0]
+                row[some] = np.minimum(row[some], walls.factor(unit[some], held[some], history))
             if loud:
-                print(f"  case {warm} K warmer, {name}: {len(some)} points worked out, lowest {f.min():.2f}", flush=True)
-    chain = walls.factor(stress["drive"][:, None].astype(float), np.zeros((len(unit), 6)), np.array([[0, CHAIN]]))
-    return firing, chain, 1/(1/firing + 1/chain)
+                print(f"  case {warm} K warmer, {name}: lowest so far {lowest[0].min():.2f} firing, {lowest.min():.2f} with a gear's load", flush=True)
+    gear = np.min([walls.factor(s[:, None], np.zeros((len(unit), 6)), np.array([[0, 1.]])) for s in gears], 0)
+    return lowest[0], gear, np.minimum(lowest.min(0), gear)
 
 
 def by_thread(points):
@@ -108,7 +112,7 @@ def split(d, folder):
     names = [k[:-2] for k in d if k.endswith("_S")]
     mounts = [n for n in names if n.startswith(("pivot", "rear", "top"))]
     shared = {k: d[k] for k in ("X", "keep", "boreL", "boreR")}
-    for file, wanted in (("unit", [n for n in names if n not in mounts and n != "drive" and not n.startswith("clamp")]), ("mounts", mounts)):
+    for file, wanted in (("unit", [n for n in names if n not in mounts and not n.startswith("drive") and not n.startswith("clamp")]), ("mounts", mounts)):
         np.savez(Path(folder)/f"{file}.npz", **shared, **{n + "_S": full(d[n + "_S"]) for n in wanted}, **{n + "_u": d[n + "_u"] for n in wanted})
 
 
@@ -128,16 +132,16 @@ if __name__ == "__main__":
     use = ~by_thread(d["X"][d["keep"]].astype(float))
     points = d["X"][d["keep"]][use]
     stress = {k[:-2]: d[k][use] for k in d if k.endswith("_S")}
-    firing, chain, both = factors(stress, pressures_on_shells(d), np.load(a.pressures), a.only)
+    firing, gear, both = factors(stress, pressures_on_shells(d), np.load(a.pressures), a.only)
     often, once = landing(stress, *landings(d))
     if a.save:
-        np.savez(a.save, points=points, firing=firing, chain=chain, both=both, often=often, once=once)
+        np.savez(a.save, points=points, firing=firing, chain=gear, both=both, often=often, once=once)
     bearing = (np.hypot(points[:, 1], points[:, 2]) < BEARING[0]) & (abs(points[:, 0]) > BEARING[1])
     for title, mine in (("main bearing walls, which wall_detail.py checks on a finer mesh", bearing), ("everywhere else", ~bearing)):
         mine = np.where(mine)[0]
-        print(f"Lowest factors, {title}. Together, firing alone, chain alone. Calculated, target 1.5 (assumed).")
+        print(f"Lowest factors, {title}. The lowest of all, firing alone, the gears' load coming and going. Calculated, target 1.5 (assumed).")
         for j in mine[walls.separate(both[mine], points[mine], a.spots, 12.)]:
-            print(f"  {both[j]:.2f}  {firing[j]:.2f}  {chain[j]:.2f}  at {points[j].round(0).astype(int).tolist()}")
+            print(f"  {both[j]:.2f}  {firing[j]:.2f}  {gear[j]:.2f}  at {points[j].round(0).astype(int).tolist()}")
     print("Rear wheel force on a landing, kN: again and again at a factor of 1.5, and once at yield. Calculated, worst of the assumed cases of mounts.py.")
     for j in walls.separate(often, points, a.spots, 12.):
         print(f"  {often[j]/1e3:.1f}  {once[j]/1e3:.1f}  at {points[j].round(0).astype(int).tolist()}")

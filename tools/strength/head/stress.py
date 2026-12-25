@@ -31,8 +31,9 @@ MODULUS, POISSON, EXPANSION, CONDUCTIVITY = 70000., .33, 22.5e-6, 150.
 COOLANT, BOILS, BOILING = 95., 129., 20.       # C; at 1.1 bar gauge; K over boiling that carries 1 MW/m2 (recalled)
 PORT = {"full": (400., 1150.), "cruise": (200., 1000.)}     # exhaust port film W/m2K and gas K: assumed
 PUMP = {"full": 9000, "cruise": 6994}          # rpm; the coolant's film follows its flow to the power 0.8
-STUD, STUD_X, STUD_Y = 26500., SIZE["stud_x"], SIZE["stud_y"]         # N a stud (model/checks/studwall.py)
+STUD, STUD_X, STUD_Y = 21000., SIZE["stud_x"], SIZE["stud_y"]         # N a stud (model/checks/studwall.py)
 NUTS = [(-STUD_Y, parameter("head", "in_nut_seat")), (STUD_Y, parameter("head", "ex_nut_seat"))]         # y and seat height
+HIGHEST = np.radians(104.5)      # where the load at the bore's edge is highest, from +x, and again opposite (#252)
 SEAL, PRESSURE = SIZE["bore"]/2, 7.3           # the radius over which the gas pushes, mm; peak of the average cycle, MPa
 # The exhaust port's middle lines, for telling its wall from the rest: x, y, z in mm, as model/generators/ports.py wrote them
 PORT_LINES = json.loads((HERE.parents[2]/"model/generators/ports.json").read_text())["exhaust"]
@@ -110,11 +111,11 @@ class Head:
         place = np.repeat(faces, 6, 1).ravel(), np.tile(faces, (1, 6)).ravel()
         return sp.csr_matrix((matrix.ravel(), place), shape=(s.count,)*2), np.bincount(faces.ravel(), load.ravel(), s.count)
 
-    def temperature(self, gas, port, flow):
+    def temperature(self, gas, port, flow, start=None):
         """Steady temperature in C, for (film, gas temperature) in the chamber and the port, and the coolant film's share of full flow."""
         s, zero = self.solid, 273.15
         chamber, ports = self.surface(np.where(self.chamber, gas[0], 0)), self.surface(np.where(self.port, port[0], 0))
-        t, extra = np.full(s.count, 120.), np.zeros(len(self.film))
+        t, extra = np.full(s.count, 120.) if start is None else start, np.zeros(len(self.film))
         for _ in range(8):
             cool = self.surface(np.where(self.wet, self.film*flow + extra, 0))
             upper = sp.triu(self.conduction + chamber[0] + ports[0] + cool[0], format="csr")
@@ -194,6 +195,10 @@ if __name__ == "__main__":
     for k, where in below.items():
         loads["clamp_"+k] = s.pressure(clamp) + on(where, 4*STUD)
         loads["gas_"+k] = s.pressure(chamber) - on(where, push)
+    # The load at the bore's edge is highest towards +y and -y and lowest between: a pattern that adds nothing in all
+    turn = np.arctan2(c[:, 1], c[:, 0])
+    swing = np.where(below["bead"], np.cos(2*(turn-HIGHEST)), 0)
+    loads["clamp_uneven"] = s.pressure(swing*4*STUD/-s.normals[below["bead"], 2].sum())
     for k, t in heat.items():
         loads[k], taken[k] = head.expansion(t)
     # Three points that only stop the head drifting
@@ -214,4 +219,4 @@ if __name__ == "__main__":
     use = corner & skin                             # stress exists at corner nodes only
     doubtful = np.zeros(s.count, bool)
     doubtful[s.beside_flat] = True
-    np.savez(a.out, points=s.points[use], doubtful=doubtful[use], region=region[use], **{"T_"+k: t[use] for k, t in heat.items()}, **{k: v[use] for k, v in result.items()})
+    np.savez(a.out, stud=STUD, push=push, points=s.points[use], doubtful=doubtful[use], region=region[use], **{"T_"+k: t[use] for k, t in heat.items()}, **{k: v[use] for k, v in result.items()})
