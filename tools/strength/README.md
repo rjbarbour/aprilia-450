@@ -67,11 +67,12 @@ python3 $S/crank/rod.py $W/rod.msh $W/pressures.npz
 python3 $S/head/gas.py
 sh $ENGINE_CAD $M --only head.part --body front.head --step $W/head.step
 F="--size 5 --fine=-30.2,-21.5,0,5,.8 --fine=30.1,-21.6,0,5,.8 --fine=24.7,0,6.6,5,.8 --fine=-24.7,-1.5,6.6,5,.8"
-# the coolant space, the gasket face and the exhaust outlet; repeat with 1.0, 1.3 and 1.2 and compare
-python3 $S/head/stress.py $W/head.step $W/head.npz $F --edges=-53.5,-8,32,50.5,40.5,41.5,0.65 --edges=-60,-60,-.5,60,60,.5,1.0 --edges=-20,54,-8.5,50,82,40,0.9
+# the coolant space, the gasket face and the exhaust outlet; the last box is the cam box floor; repeat with 1.0, 1.4, 1.3 and 2.2 and compare
+python3 $S/head/stress.py $W/head.step $W/head.npz $F --edges=-53.5,-28.5,32,50.5,40.5,41.5,0.7 --edges=-60,-62,-.5,60,60,.5,1.0 --edges=-20,54,-8.5,50,82,40,0.9 --edges=-59,-62,45,59,56,75,3
 python3 $S/head/stress.py $W/head.step $W/upper.npz $F --edges=-90,-108,41.6,90,82,99,1.6        # everything above the coolant space
-python3 $S/head/fatigue.py $W/head.npz .6
-python3 $S/head/fatigue.py $W/head.npz --tension .6
+python3 $S/head/fatigue.py $W/head.npz               # with the stud forces and gasket shares in its table CLAMP
+python3 $S/head/fatigue.py $W/head.npz --even        # with an even load round the bore's edge
+python3 $S/head/fatigue.py $W/head.npz --tension
 python3 $S/head/warmups.py $W/head.npz
 ```
 
@@ -116,7 +117,7 @@ python3 $S/gears/primary.py
 - **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp comes from the torque at the head of the script. The friction is assumed.
 - **Whole case.** `whole_case.py` solves 23 loads, with the chain's pull shared between the bearings by simple beams. The barrel is taken to press evenly on the deck within 22 mm of each stud (assumed). `everywhere.py` adds the reciprocals of the firing and chain factors, which should make the result too low and not too high.
 - **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
-- **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
+- **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The stud forces, the share of the clamp at the bore's edge and how unevenly it lies round the bore come from the work on the studs (issue #252) and rest on an assumed gasket. The uneven load is a simple pattern, 36% above the mean near the inlet and exhaust sides and 36% below it at the two sides between. Valves, seats and guides are left out.
 - **Head's mesh.** A coarse mesh hides sharp edges: the head's lowest factor once read 1.55 and then 1.56, while sharp edges elsewhere gave less than 1.0 on a finer mesh. `--edges` therefore meshes every edge inside a box finely. Run it for each part of the head, and quote a factor only when two meshes agree. The mesher makes a few hundred nearly flat elements where two surfaces meet at a very small angle. They are made softer, and the points beside them are left out of the search.
 - **Head's warm-ups.** `warmups.py` compares the strain between the exhaust valves with published tests that heat and strain a specimen together. The tests are on A356 and not on the head's own alloy.
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).

@@ -86,6 +86,19 @@ class Engine(unittest.TestCase):
         for name, x in (('output_floor', d['box_floor_x']), ('mainshaft_seat', d['main_brg_left_x'] + d['main_brg_left_w'] / 2)):
             self.assertEqual(float(re.search(rf'sketch {name}_plan on yz\(([\d.]+)\)', text).group(1)), x, name)
 
+    @unittest.skipUnless(os.environ.get('ORIGINAL_CASE'), 'ORIGINAL_CASE does not name the folder of the case halves')
+    def test_fork_shafts(self):
+        """Each fork shaft ends inside a hole in both case halves."""
+        d = self.d
+        for k in 'ab':
+            end = d[f'fork_{k}_end']
+            for half, x in (('left', end), ('right', end - d[f'fork_len_{k}'])):
+                text = (pathlib.Path(os.environ['ORIGINAL_CASE']) / f'original_{half}.part.txt').read_text()
+                top, y, z = map(float, re.search(rf'sketch fork_seat_{k}_plan on yz\((-?[\d.]+)\) \{{ seat = circle\(d: 12, center: \[([-\d.]+), ([-\d.]+)\]', text).groups())
+                depth = float(re.search(rf'fork_seat_{k} = cut\(fork_seat_{k}_plan, depth: ([\d.]+)\)', text).group(1))
+                self.assertEqual((y, z), (d[f'fork_{k}_y'], d[f'fork_{k}_z']), (k, half))
+                self.assertTrue(top - depth + 5 < x <= top if half == 'left' else top - depth < x < top - 5, (k, half))
+
     def test_register(self):
         for name in ('dimensions.csv', 'modified.csv'):
             with open(HERE / name, newline='') as f:

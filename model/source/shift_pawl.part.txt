@@ -6,7 +6,7 @@ part "Selector pawl" {
   designation "Original pawl, Aprilia AP9150069"
   // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
   // Points along +X, out of the carrier; Z is the drum's axis
-  sketch plan on xy(-1.8) { body = polygon([[9.4, -2.5], [15.3, -2.5], [15.3, 0.5], [13.6, 2.5], [9.4, 2.5]]) }
+  sketch plan on xy(-1.8) { body = polygon([[9.4, -2.55], [15.3, -2.55], [15.3, 0.5], [13.6, 2.5], [9.4, 2.5]]) }
   pawl = extrude(plan, 4)
   sketch pocket_plan on yz(11.6) { p = circle(d: 2.2, center: [0, 0.2]) }
   pocket = cut(pocket_plan, depth: 2.2)

@@ -39,10 +39,11 @@ def mesh(step, place, finest, out):
     pieces = [p for p in occ.intersect(half, [(3, box)])[0] if p[0] == 3]
     occ.synchronize()
 
-    def away(p):
-        low, high = np.array(gmsh.model.getBoundingBox(*p)).reshape(2, 3)
-        return np.linalg.norm(np.maximum(0, np.maximum(low - place, place - high)))
-    keep = min(pieces, key=lambda p: (round(away(p), 1), -occ.getMass(*p)))
+    spot = occ.addPoint(*place)
+    occ.synchronize()
+    keep = min(pieces, key=lambda p: (round(occ.getDistance(0, spot, *p)[0], 1), -occ.getMass(*p)))          # the piece that holds the place
+    occ.remove([(0, spot)])
+    occ.synchronize()
     rest = [v for v in gmsh.model.getEntities(3) if v != keep]
     if rest:
         occ.remove(rest, True)

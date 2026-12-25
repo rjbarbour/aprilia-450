@@ -1,0 +1,104 @@
+The custom engine's cylinder head with the higher clamp that its studs carry when hot. Calculated 2026-12-25 for the head of decision D-51, model version
+1798156838-e9d7, by tools/strength/head/fatigue.py with --studs. The stresses are those of head_strength.txt; only the clamp is scaled. Nothing has been tested.
+
+The head, barrel and case grow more than the steel studs, so each stud pulls harder when hot. The work on the stud clamp (issue #252) calculated about
+34.7 kN a stud at 9,000 rpm and full throttle, and about 32.8 kN with all metal at 100 C, from a cold clamp of 26.5 kN. Those two forces are not in this
+repository yet. head_strength.txt used 26.5 kN throughout, so its lowest factors of 1.56 and 1.61 are too high for a hot engine with these studs.
+
+The share of the clamp on the gasket's bead, 60%, is assumed. The target factor of 1.5 is assumed.
+
+1. First mesh, 34.7 and 32.8 kN
+  60% of the clamping force on the bead, all metal at 100 C, 32.8 kN a stud
+    1.40 at [24.5, -0.4, 6.7], chamber, 100 C, repeated 13, mean 152 MPa
+    1.46 at [-24.1, 0.0, 6.8], chamber, 100 C, repeated 14, mean 139 MPa
+    1.53 at [-30.4, -21.0, 0.0], chamber, 100 C, repeated 8, mean 154 MPa
+    1.68 at [30.4, -21.1, 0.0], chamber, 100 C, repeated 10, mean 129 MPa
+    1.73 at [-24.9, 22.9, 0.0], chamber, 100 C, repeated 8, mean 131 MPa
+    1.84 at [-27.8, 16.4, 46.6], outside, 100 C, repeated 18, mean 88 MPa
+  60% of the clamping force on the bead, 9,000 rpm, full throttle, 34.7 kN a stud
+    1.29 at [-30.6, -20.8, 0.6], outside, 140 C, repeated 6, mean 178 MPa
+    1.44 at [30.3, -21.5, 0.7], outside, 145 C, repeated 9, mean 146 MPa
+    1.46 at [-33.7, 27.5, 40.8], coolant wall, 111 C, repeated 16, mean 129 MPa
+    1.52 at [20.3, 29.7, 33.0], coolant wall, 133 C, repeated 12, mean 128 MPa
+    1.53 at [-20.2, 19.1, 40.8], coolant wall, 108 C, repeated 14, mean 128 MPa
+    1.56 at [-24.9, 22.9, 0.0], chamber, 172 C, repeated 8, mean 123 MPa
+
+2. Finer mesh, 34.7 and 32.8 kN
+  60% of the clamping force on the bead, all metal at 100 C, 32.8 kN a stud
+    1.41 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 14, mean 146 MPa
+    1.48 at [-24.5, -0.4, 6.7], chamber, 100 C, repeated 13, mean 142 MPa
+    1.54 at [-30.3, -21.2, 0.0], chamber, 100 C, repeated 8, mean 152 MPa
+    1.67 at [30.3, -21.2, 0.0], chamber, 100 C, repeated 10, mean 130 MPa
+    1.71 at [-25.3, 22.4, 0.0], chamber, 100 C, repeated 8, mean 133 MPa
+    1.77 at [-27.8, 16.4, 46.6], outside, 100 C, repeated 18, mean 91 MPa
+  60% of the clamping force on the bead, 9,000 rpm, full throttle, 34.7 kN a stud
+    1.28 at [-30.3, -21.6, 0.7], outside, 138 C, repeated 7, mean 177 MPa
+    1.42 at [30.6, -20.9, 0.6], outside, 146 C, repeated 9, mean 147 MPa
+    1.45 at [-33.1, 28.1, 40.7], coolant wall, 112 C, repeated 16, mean 130 MPa
+    1.48 at [19.4, 18.5, 40.7], coolant wall, 109 C, repeated 12, mean 141 MPa
+    1.49 at [-20.0, 19.3, 40.5], coolant wall, 109 C, repeated 16, mean 127 MPa
+    1.50 at [21.1, 27.9, 33.4], coolant wall, 129 C, repeated 16, mean 119 MPa
+
+3. Finer mesh, 34.7 and 32.8 kN, strengths from tension tests
+  60% of the clamping force on the bead, all metal at 100 C, 32.8 kN a stud
+    1.19 at [24.8, 0.0, 6.5], chamber, 100 C, repeated 11, mean 159 MPa
+    1.25 at [-24.5, -0.4, 6.7], chamber, 100 C, repeated 13, mean 142 MPa
+    1.29 at [-30.3, -21.2, 0.0], chamber, 100 C, repeated 8, mean 152 MPa
+    1.41 at [30.3, -21.2, 0.0], chamber, 100 C, repeated 10, mean 130 MPa
+    1.44 at [-25.3, 22.4, 0.0], chamber, 100 C, repeated 8, mean 133 MPa
+    1.50 at [24.8, 23.0, 0.0], chamber, 100 C, repeated 2, mean 148 MPa
+  60% of the clamping force on the bead, 9,000 rpm, full throttle, 34.7 kN a stud
+    1.07 at [-30.3, -21.6, 0.7], outside, 138 C, repeated 7, mean 177 MPa
+    1.20 at [30.6, -20.9, 0.6], outside, 146 C, repeated 9, mean 147 MPa
+    1.23 at [-33.1, 28.1, 40.7], coolant wall, 112 C, repeated 16, mean 130 MPa
+    1.25 at [19.4, 18.5, 40.7], coolant wall, 109 C, repeated 12, mean 141 MPa
+    1.26 at [-20.0, 19.3, 40.5], coolant wall, 109 C, repeated 16, mean 127 MPa
+    1.27 at [21.1, 27.9, 33.4], coolant wall, 129 C, repeated 16, mean 119 MPa
+
+4. Finer mesh, 30.6 and 29.65 kN: a stud alloy that halves the rise
+  60% of the clamping force on the bead, all metal at 100 C, 29.7 kN a stud
+    1.50 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 14, mean 133 MPa
+    1.58 at [-24.5, -0.4, 6.7], chamber, 100 C, repeated 13, mean 130 MPa
+    1.66 at [-30.3, -21.2, 0.0], chamber, 100 C, repeated 8, mean 139 MPa
+    1.80 at [30.3, -21.2, 0.0], chamber, 100 C, repeated 10, mean 119 MPa
+    1.85 at [-25.3, 22.4, 0.0], chamber, 100 C, repeated 8, mean 121 MPa
+    1.86 at [-27.8, 16.4, 46.6], outside, 100 C, repeated 18, mean 84 MPa
+  60% of the clamping force on the bead, 9,000 rpm, full throttle, 30.6 kN a stud
+    1.40 at [-30.3, -21.6, 0.7], outside, 138 C, repeated 7, mean 159 MPa
+    1.51 at [-33.1, 28.1, 40.7], coolant wall, 112 C, repeated 16, mean 123 MPa
+    1.53 at [-20.0, 19.3, 40.5], coolant wall, 109 C, repeated 16, mean 121 MPa
+    1.53 at [19.4, 18.5, 40.7], coolant wall, 109 C, repeated 12, mean 135 MPa
+    1.55 at [30.6, -20.9, 0.6], outside, 146 C, repeated 9, mean 132 MPa
+    1.55 at [21.1, 27.9, 33.4], coolant wall, 129 C, repeated 16, mean 112 MPa
+
+5. Finer mesh, 28.0 and 29.7 kN: about the most that keeps 1.5
+  60% of the clamping force on the bead, all metal at 100 C, 29.7 kN a stud
+    1.50 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 14, mean 133 MPa
+    1.58 at [-24.5, -0.4, 6.7], chamber, 100 C, repeated 13, mean 130 MPa
+    1.66 at [-30.3, -21.2, 0.0], chamber, 100 C, repeated 8, mean 139 MPa
+    1.80 at [30.3, -21.2, 0.0], chamber, 100 C, repeated 10, mean 119 MPa
+    1.84 at [-25.3, 22.4, 0.0], chamber, 100 C, repeated 8, mean 121 MPa
+    1.86 at [-27.8, 16.4, 46.6], outside, 100 C, repeated 18, mean 84 MPa
+  60% of the clamping force on the bead, 9,000 rpm, full throttle, 28.0 kN a stud
+    1.50 at [-30.3, -21.6, 0.7], outside, 138 C, repeated 7, mean 148 MPa
+    1.54 at [-33.1, 28.1, 40.7], coolant wall, 112 C, repeated 16, mean 118 MPa
+    1.56 at [-20.0, 19.3, 40.5], coolant wall, 109 C, repeated 16, mean 117 MPa
+    1.57 at [19.4, 18.5, 40.7], coolant wall, 109 C, repeated 12, mean 131 MPa
+    1.59 at [21.1, 27.9, 33.4], coolant wall, 129 C, repeated 16, mean 108 MPa
+    1.64 at [30.6, -20.9, 0.6], outside, 146 C, repeated 9, mean 123 MPa
+
+6. The same with 40% of the clamp on the bead
+  40% of the clamping force on the bead, all metal at 100 C, 29.7 kN a stud
+    1.61 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 19, mean 102 MPa
+    1.72 at [-23.8, -0.5, 6.9], chamber, 100 C, repeated 21, mean 87 MPa
+    1.80 at [-30.3, -21.2, 0.0], chamber, 100 C, repeated 13, mean 108 MPa
+    1.98 at [-27.8, 16.4, 46.6], outside, 100 C, repeated 22, mean 61 MPa
+    1.99 at [30.3, -21.2, 0.0], chamber, 100 C, repeated 16, mean 82 MPa
+    2.08 at [-25.3, 22.4, 0.0], chamber, 100 C, repeated 15, mean 80 MPa
+  40% of the clamping force on the bead, 9,000 rpm, full throttle, 28.0 kN a stud
+    1.52 at [36.5, 49.2, 0.0], outside, 159 C, repeated 14, mean 114 MPa
+    1.59 at [25.3, 66.8, -1.5], outside, 172 C, repeated 4, mean 133 MPa
+    1.60 at [-30.5, -21.3, 1.2], outside, 138 C, repeated 12, mean 120 MPa
+    1.61 at [-33.1, 28.1, 40.7], coolant wall, 112 C, repeated 19, mean 99 MPa
+    1.61 at [19.4, 18.5, 40.7], coolant wall, 109 C, repeated 14, mean 118 MPa
+    1.61 at [-20.0, 19.3, 40.5], coolant wall, 109 C, repeated 18, mean 103 MPa
