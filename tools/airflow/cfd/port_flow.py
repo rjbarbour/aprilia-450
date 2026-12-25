@@ -166,6 +166,7 @@ if __name__ == "__main__":
     if not a.collect:
         work.mkdir(parents=True, exist_ok=True); stamp = work / STAMP
         if stamp.exists() and stamp.read_text() != solved_from(cases): raise SystemExit(f"{work} holds cases solved on other ports or settings: name an empty folder")
+        if not stamp.exists() and any(work.glob("*/done")): raise SystemExit(f"{work} holds solved cases and no {STAMP} to say which ports they were solved on: name an empty folder")
         stamp.write_text(solved_from(cases))
         for name in a.case or cases:
             if (work / name / "done").exists(): continue
