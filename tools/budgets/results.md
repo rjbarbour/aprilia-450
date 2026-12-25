@@ -75,7 +75,7 @@ Every change of step 1 is now drawn or dropped. Step 2 is held in reserve, becau
 | 3 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
 | 4 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
 | 5 | 3 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in, with a higher gear ratio | 176 (0 to 222) | The motor's own power and pinion, then model/checks/cranking.py with one decompressor stuck; room for a ratio of about 32 to 1 instead of 24 | Low: a starter is bought either way, but the idler and the starter clutch's gear change | High until the motor's power is known: a smaller motor on the present gears is calculated not to turn a cold engine |
-| 6 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing walls have little to spare over their fatigue target, and magnesium is weaker and less stiff |
+| 6 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
 
 Basis of each saving, by its number:
 
