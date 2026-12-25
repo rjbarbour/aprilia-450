@@ -1,9 +1,10 @@
 partdown 2
 part "Oil hose union, straight" {
-  material "Steel" (density: 0.00785 g/mm3)
+  material "6061-T6" (density: 0.0027 g/mm3)
   color "#c9a23a"
-  bought
-  designation "Straight hose union M{thread} x 1.5, {bore} mm bore, neck {reach}, tail for a {hose} mm hose, with bonded seal"
+  // why: aluminium instead of steel takes about 0.2 kg off the six unions (#210). Tighten M14 to 20 N m and M18 to 30 N m: the neck is then stretched to about 110 and 90 MPa, against a yield strength of 276 MPa (calculated, with a torque factor of 0.2; strength recalled)
+  made by saw then turn
+  // why: made, because the stock aluminium unions found (Vibrant 11418, M18 x 1.5) have their hexagon at the seat, and these need it 16 to 36 mm out
   param reach: length = 22 in 16..40 "Seat to hexagon"
   param thread: length = 14 in 14..18 "Thread"
   param bore: length = 8 in 7..12 "Bore"
@@ -11,7 +12,6 @@ part "Oil hose union, straight" {
   // why: the tank feed has a 12 mm bore on an M18 thread, because the pump has to draw oil through it. The others have an 8 mm bore on an M14 thread, and the oil cooler's return a 7 mm bore for its smaller hose
   let t = thread / 2
   let b = bore / 2
-  let hose = bore + 4
   sketch half on xz { profile = polygon([[b, -10], [t - 0.9, -10], [t - 0.9, 0], [t + 1.5, 0], [t + 1.5, 2], [t + 0.5, 2], [t + 0.5, reach], [t + 3.5, reach], [t + 3.5, reach + 6], [b + 2, reach + 6], [b + 2, reach + 28], [b, reach + 28]]) }
   neck = revolve(half, axis: y)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
