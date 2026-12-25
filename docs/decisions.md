@@ -898,6 +898,7 @@ The left end of the gearbox input shaft now runs in a 6303 ball bearing, 17 x 47
 - **Retaining plate of the output bearing.** It has three equal notches, because the wall round the wider seat passes through its edge. The ring is 5 mm wide at a notch and still covers the outer ring of the output bearing.
 - **Sprocket guard screws.** Both change from M6 x 20 to M6 x 12, and their holes from 15.5 to 8 mm deep, so that the lower hole ends 4 mm before the level of the seat. The screws hold over 6 mm of thread.
 - **Input shaft.** It does not change, because it comes from the original engine. As drawn, its end fills 12 of the bearing's 14 mm.
+- **Oil.** With the whole engine drawn, the only way found out of the gearbox is its breather ([record](../model/checks/results-294/gearbox_flood.txt)). The check can miss openings under about 2 mm across.
 - **Weight.** The engine is 0.06 kg heavier (measured in the model).
 
 | Alternative | Why it was not chosen |
