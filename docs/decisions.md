@@ -658,6 +658,12 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Casting process.** The halves are sand castings with printed cores, as the design basis has it. Every core pulls along the crank axis, from the joint face or from the side chest.
 - **Draft.** No draft is drawn, because printed sand needs none ([ZHY Casting](https://www.zhycasting.com/sand-3d-printing-in-engine-block-casting/), documented). If patterns are made later, the draft is 1.5 degrees, within the 1 to 2 degrees given for gas-cured sand ([Fundimoldes](https://www.fundimoldes.com/en/casting/), documented). It would narrow the pockets with depth and add at most about 0.8 kg to the two halves (calculated from the straight walls in the model).
 - **Least wall.** New walls are 4 mm or more, and 5 mm where they hold oil, gas, a bearing or a screw. Fundimoldes gives 3 to 4 mm for gas-cured sand and 4 to 5 mm for green sand. Inside corners are 3 mm or more, and faces to be machined need about 2 mm of extra metal ([Metal Castings](https://metal-castings.com/sand-casting-design-guidelines-draft-angles-wall-thickness-tolerances/), documented).
+- **Corners drawn.** A recheck found square inside corners in the case halves where the calculated stress rose without limit as the mesh got finer ([issue #14](https://github.com/rjbarbour/aprilia-450/issues/14)). They are now drawn as follows:
+  - The right upper mount lug has a radius of 3 mm beside the front barrel.
+  - The left upper mount lug and the rib beside it have one rear face, with one radius of 6 mm at its foot.
+  - The recess for the frame's lug at the left lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame.
+  - The gearbox pocket of issue #207 stops short of that mount.
+  - The hollow behind the left bearing wall reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall.
 
 | Alternative | Why it was not chosen |
 |---|---|
