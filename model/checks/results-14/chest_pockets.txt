@@ -61,7 +61,8 @@ Left half, solve A
   [39, -23, 88] elements 0.6 mm: 2.42 at [37.2, -23.0, 88.0];  landing 79.3 kN and 229.0 kN at [47.3, -23.0, 88.0]
 
 6. The oil drilling in the front barrel's seat (right half) had 1.06 just below the seat on elements of 0.6 mm, and the one in the left
-half 0.98 on the coarse mesh. Both come from the push that these scripts assume for the barrel, an even one round each stud. A model with
-the barrel drawn and resting on the seat gives 2.11 and 2.09 on elements of 1 mm (#252). Its finer mesh is not finished.
+half 0.98 on the coarse mesh. Both come from the push that these scripts assume for the barrel, an even one round each stud. With the
+barrel drawn and free to lift off its seat, the lowest factors are 1.92 at the front and 2.09 at the rear. With most of each stud's pull
+near the top of its thread, the least favourable assumption, both are 1.60 (tools/strength/stud/seat.py, #252). No change is needed there.
 
 7. Mass: the left half gains 8 g and the right half 8 g.
