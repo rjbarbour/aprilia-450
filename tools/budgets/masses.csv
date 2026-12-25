@@ -76,13 +76,13 @@ timing.lay_circlip,0.93
 timing.lay_bearing_right,44
 timing.front_chain,96.8
 timing.front_guide,13.8
-timing.front_blade,28.8
-timing.front_blade_face,6.2
+timing.front_blade,28.6
+timing.front_blade_face,6
 timing.front_face_pin,0.55
 timing.rear_chain,96.8
 timing.rear_guide,13.7
-timing.rear_blade,28.8
-timing.rear_blade_face,6.2
+timing.rear_blade,28.6
+timing.rear_blade_face,6
 timing.rear_face_pin,0.55
 front.barrel,745.6
 front.spigot_ring,2.5

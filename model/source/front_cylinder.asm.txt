@@ -147,7 +147,7 @@ assembly "Front cylinder" {
   joint guide_screw_b_in = fixed(barrel.guide_screw_b, guide_screw_b.seat, same_way: true)
   use tensioner = part("chain_tensioner.part")
   joint tensioner_on = fixed(head.tensioner_seat, tensioner.seat, same_way: true)
-  use plunger = part("tensioner_plunger.part", reach: 16.63)
+  use plunger = part("tensioner_plunger.part", reach: 16.52)
   joint plunger_in = fixed(head.tensioner_seat, plunger.axis, same_way: true)
   use tensioner_screw_a = part("tensioner_screw.part")
   joint tensioner_screw_a_in = fixed(tensioner.screw_a, tensioner_screw_a.seat, same_way: true)
