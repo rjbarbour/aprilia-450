@@ -292,4 +292,13 @@ block('head.part.txt', '  let tensioner_z = %.2f\n  let tensioner_face = %.2f + 
 res = {'span': C, 'links': LINKS, 'taut_length': round(taut, 2), 'chain_length': LINKS * PITCH, 'reach_front': round(float(reach[1]), 2), 'reach_rear': round(float(reach[-1]), 2),
        'travel_front': round(float(travel[1]), 2), 'travel_rear': round(float(travel[-1]), 2), 'blade_turn_deg': round(-math.degrees(worn(WEAR)[1]), 2), 'pivot': [round(float(v), 3) for v in PIVOT], 'foot_front': feet[1], 'foot_rear': feet[-1],
        'gap_between_runs_worn': round(float((worn(WEAR)[2][1] - BLADE_R - HALF) + (GUIDE_LOW - HALF)), 2), 'tensioner_push_x_over_z': round(float(tensioner_line(1, 0)[0]), 2)}
+def on_blade(s, b): return [round(float(BLADE_C[0] + BLADE_R * math.cos(s[k] - b)), 2) for k in ('aB', 'aE')]        # x of both ends of the chain's contact, on the blade as drawn
+def pushed(hand, cen, b):          # x where the tensioner touches the blade's back, on the blade as drawn, and the angle there between the plunger and the push
+    p, q = tensioner_line(hand, 0), tensioner_line(hand, 1); n = p + (meets(hand, cen) + hand * TIP_R) * (q - p) - cen
+    return [round(float(BLADE_X + back_r * math.cos(math.atan2(n[1], n[0]) - b)), 2), round(math.degrees(math.acos(abs(n @ (q - p)) / np.hypot(*n) / np.hypot(*(q - p)))), 2)]
+_, wb, wc, ws = worn(WEAR)
+res['blade'] = {'radius': BLADE_R, 'pivot_x': PIVOT_X, 'wide': PLATE_W, 'thin': BLADE_T - FACE_T, 'deep': BLADE_T - FACE_T + PLATE_DEEP, 'ramp': [PLATE_THIN, PLATE_TO], 'pin': [FACE_PIN_X, FACE_PIN_D], 'pin_play': FACE_PIN_PLAY,
+                'back_radius': back_r, 'tip_radius': TIP_R, 'new': {'contact': on_blade(slack, 0), 'front': pushed(1, BLADE_C, 0), 'rear': pushed(-1, BLADE_C, 0)},
+                'worn': {'contact': on_blade(ws, wb), 'front': pushed(1, wc, wb), 'rear': pushed(-1, wc, wb)}}
+res['guide'] = {'radius': GUIDE_R, 'contact': [round(float(tight[k][0]), 2) for k in ('B', 'B2')], 'bow': [GUIDE_X, GUIDE_LOW], 'half_chain': HALF, 'back': GUIDE_BACK, 'end': GUIDE_TO, 'screws': [[float(v) for v in h] for h in holes], 'foot': [FOOT_X, FOOT_W, FOOT_GAP]}
 json.dump(res, open(os.path.join(HERE, 'chainpath.json'), 'w'), indent=1); open(os.path.join(HERE, 'chainpath.json'), 'a').write('\n'); print(res)

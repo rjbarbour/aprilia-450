@@ -38,7 +38,7 @@ assembly "Timing drive" {
   joint front_blade_on = fixed(chain_front, front_blade.base, same_way: true)
   use front_blade_face = part("chain_blade_face.part")
   joint front_blade_face_on = fixed(chain_front, front_blade_face.base, same_way: true)
-  use front_face_pin = part("dowel_pin.part", d: 3, length: 10)
+  use front_face_pin = part("dowel_pin.part", d: 3.0, length: 10)
   joint front_face_pin_in = fixed(front_blade.face_pin, front_face_pin.joint_face, same_way: true)
   use rear_chain = part("cam_chain.part")
   joint rear_chain_on = fixed(chain_rear, rear_chain.base, same_way: true)
@@ -48,6 +48,6 @@ assembly "Timing drive" {
   joint rear_blade_on = fixed(chain_rear, rear_blade.base, same_way: true)
   use rear_blade_face = part("chain_blade_face.part")
   joint rear_blade_face_on = fixed(chain_rear, rear_blade_face.base, same_way: true)
-  use rear_face_pin = part("dowel_pin.part", d: 3, length: 10)
+  use rear_face_pin = part("dowel_pin.part", d: 3.0, length: 10)
   joint rear_face_pin_in = fixed(rear_blade.face_pin, rear_face_pin.joint_face, same_way: true)
 }

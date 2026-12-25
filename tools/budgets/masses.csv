@@ -75,11 +75,15 @@ timing.lay_bearing_left,9.1
 timing.lay_circlip,0.93
 timing.lay_bearing_right,44
 timing.front_chain,96.8
-timing.front_guide,13.5
-timing.front_blade,8.7
+timing.front_guide,13.8
+timing.front_blade,28.8
+timing.front_blade_face,6.2
+timing.front_face_pin,0.55
 timing.rear_chain,96.8
-timing.rear_guide,13.5
-timing.rear_blade,8.7
+timing.rear_guide,13.7
+timing.rear_blade,28.8
+timing.rear_blade_face,6.2
+timing.rear_face_pin,0.55
 front.barrel,745.6
 front.spigot_ring,2.5
 front.case_pin,1.5
@@ -148,7 +152,7 @@ front.blade_pivot,13
 front.guide_screw_a,13
 front.guide_screw_b,13
 front.tensioner,19.2
-front.plunger,10.5
+front.plunger,10.9
 front.tensioner_screw_a,6.3
 front.tensioner_screw_b,6.3
 front.decomp_shaft,20.1
@@ -256,7 +260,7 @@ rear.blade_pivot,13
 rear.guide_screw_a,13
 rear.guide_screw_b,13
 rear.tensioner,19.2
-rear.plunger,11.1
+rear.plunger,11.6
 rear.tensioner_screw_a,6.3
 rear.tensioner_screw_b,6.3
 rear.decomp_shaft,20.1
@@ -398,7 +402,7 @@ cooling.water_pump_screw_4,8.8
 cooling.water_pump_screw_5,8.8
 starting.rotor,851.3
 starting.rotor_magnets,153.1
-starting.stator,801
+starting.stator,802.4
 starting.stator_screw_1,5.8
 starting.stator_screw_2,5.8
 starting.stator_screw_3,5.8
@@ -431,7 +435,7 @@ covers.release_bearing_foot,4.9
 covers.release_bush,3.2
 covers.release_bearing_top,6.8
 covers.release_seal,2.1
-covers.left_cover,463.9
+covers.left_cover,464
 covers.crank_sensor,20.7
 covers.crank_sensor_nut,8.2
 covers.stator_grommet,2.5
