@@ -8,7 +8,7 @@ part "Lay gear, 38 teeth" {
   gear_body = extrude(plan, 10)
   // why: the gear is pressed onto the shaft against its hub, and the press fit is meant to carry the drive; the 4 mm key sets the timing. Fit H7/s6 (assumed)
   // why: the web between the hub and the rim carries only the camshaft drive, so 3 mm comes off each side and leaves 4 mm
-  // why: the near side is cut back right through the teeth. The timing gears carry 687 N at the tooth (calculated, model/checks/hand_stress.py), so 7 mm of tooth is enough where the hub is 10 mm
+  // why: the near side is cut back right through the teeth. The timing gears carry 850 N at the tooth (calculated for 32.3 N m on the lay shaft), so 7 mm of tooth is enough where the hub is 10 mm
   sketch web_near_plan on yz(3) { near_ring = circle(r: 50) - circle(r: 14) }
   web_near = cut(web_near_plan, depth: 4)
   sketch web_far_plan on yz(11) { far_ring = circle(r: 40) - circle(r: 14) }
