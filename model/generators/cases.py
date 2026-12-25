@@ -68,7 +68,7 @@ SCREWS = [(-108, 20, 6, 65), (-84, -12, 7, 65), (-66, -40, 7, 65), (-33, -66, 7,
           (207, -28, 6, 60), (212, 12, 6, 54.6), (204, 60, 6, 54.6), (180, 76, 6, 60), (131, 81.3, 6, 60), (87, 55, 7, 65), (60, -35, 7, 65), (-23, 112, 7, 65),
           (67.1, -13.6, 6, 65)]
 # why: the last screw stands beside the narrow strip of joint face between the crank chamber and the gearbox, whose nearest screws were 44 and 52 mm away. The rear cylinder's bore leaves no room for one on the strip's other side
-DOWELLED = (1, 11, 16)   # joint screws with a ring dowel round them: the first two are far apart, so that a small gap at each turns one half very little on the other. The third carries sliding force between the cylinders
+DOWELLED = (1, 11, 14, 16)   # joint screws with a ring dowel round them: the first two are far apart, so that a small gap at each turns one half very little on the other. The others carry sliding force, beside the crank chamber and between the cylinders
 DOWEL_D, DOWEL_IN = 10, 6
 DOWEL_M7 = (11, 8)   # the ring dowel round an M7 screw: outside diameter and bore (assumed)
 def dowel_d(i): return DOWEL_M7[0] if SCREWS[i - 1][2] == 7 else DOWEL_D
@@ -116,16 +116,16 @@ def cover_part(name, S, face, out, thick):
         t, n = _re.subn(r'(  // %s, written by cases.py\n).*?(  // end of %s\n)' % (mark, mark), lambda m: m[1] + body + '\n' + m[2], t, flags=_re.S)
         if n != 1: raise SystemExit('%s: the marked lines for its %s are missing' % (name, mark))
     open(q, 'w').write(t)
-SCREW_ISLANDS = ''.join(' - circle(r: %s, center: [%s, %s])' % (8.5 if i == 16 else 7.5, y, z) for i, (y, z, d, x) in enumerate(SCREWS, 1))   # 3 mm of metal round the dowel at screw 16, and no thin slot beside it in the right half
+SCREW_ISLANDS = ''.join(' - circle(r: %s, center: [%s, %s])' % (8.5 if i in (14, 16) else 7.5, y, z) for i, (y, z, d, x) in enumerate(SCREWS, 1))   # 3 mm of metal round the dowels at screws 14 and 16, and no thin slot beside it in the right half
 def left_screws():
     L = ['  // why: seventeen screws hold the halves together, seven M7 and ten M6 (the original has fifteen). Each passes through a full-depth boss in this half, with its head on the outer face or the alternator chest floor, and screws into the right half. The seats are to be spot-faced when the case is machined; the spot faces are not drawn. Positions are assumed, not taken from the original',
-         '  // rough: the clamp load and the sealing of the joint between screws are not calculated. The two screws on the swingarm pivot face stand 23 and 26 mm from the pivot centre; the swingarm is not drawn, so their room beside its boss is unchecked']
+         '  // why: the clamp of the screws is worked out for 9 N m on M6 and 15 N m on M7 (tools/strength/case/joint.py, D-52)', '  // rough: the sealing of the joint between screws is not calculated. The two screws on the swingarm pivot face stand 23 and 26 mm from the pivot centre; the swingarm is not drawn, so their room beside its boss is unchecked']
     for seat, name in ((65, 'chest'), (60, 'side'), (54.6, 'pivot')):
         L.append('  frame joint_seat_%s = place(origin: [%s, 0, 0], z: [1, 0, 0], x: [0, 1, 0])' % (name, seat))
         for d, clear, face in ((7, 7.6, 16), (6, 6.6, 13)):
             pts = ['[%s, %s]' % (y, z) for y, z, dd, x in SCREWS if dd == d and x == seat]
             if pts: L.append('  joint_holes_%s_m%d = hole(joint_seat_%s, at: [%s], d: %s)' % (name, d, name, ', '.join(pts), clear))
-    L.append('  // why: two ring dowels, round joint screws %d and %d, are meant to line the halves up. The third, round screw %d between the cylinders, is meant to carry the sliding force there, because the friction under that screw is calculated to be about two thirds of it (#14). The shared bores are finished with the halves dowelled and bolted together' % DOWELLED)
+    L.append('  // why: two ring dowels, round joint screws %d and %d, are meant to line the halves up. Two more, round screw %d behind the crank chamber and screw %d between the cylinders, are meant to carry the sliding force there, because the friction under those screws is calculated to be less than it (#14, D-52). The shared bores are finished with the halves dowelled and bolted together' % DOWELLED)
     L.append('  frame dowel_face = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])')
     for name, on in DOWEL_SETS: L.append('  %s = hole(dowel_face, at: [%s], d: %s, depth: %s)' % (name, ', '.join('[%s, %s]' % (SCREWS[i - 1][0], -SCREWS[i - 1][1]) for i in on), dowel_d(on[0]), DOWEL_IN + 0.3))
     for i in DOWELLED: L.append('  frame case_dowel_%d = place(origin: [0, %s, %s], z: [1, 0, 0], x: [0, 1, 0])' % (i, SCREWS[i - 1][0], SCREWS[i - 1][1]))

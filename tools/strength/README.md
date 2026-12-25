@@ -25,7 +25,7 @@ python3 $S/case/unit_loads.py $W/case.msh $W/unit.npz
 python3 $S/case/walls.py $W/unit.npz $W/pressures.npz --spots 8
 python3 $S/case/wall_detail.py $W/left.step left $W/unit.npz $W/pressures.npz
 python3 $S/case/wall_detail.py $W/right.step right $W/unit.npz $W/pressures.npz
-python3 $S/case/joint.py $W/case.msh $W/unit.npz $W/pressures.npz
+python3 $S/case/joint.py $W/case.msh $W/unit.npz $W/pressures.npz $W/mounts.npz     # mounts.npz comes from the next block
 ```
 
 **Mounts, swingarm pivot and wall thickness**, on the same mesh and STEP files
@@ -90,7 +90,7 @@ python3 $S/rocker/rocker.py $W/rocker.step
 - **Pressures.** Average cycles on the 42 N m curve and on the upper torque estimate, both from `tools/loadcases`. `--strongest 1.2` scales them for the strongest single cycles of the crank and rod.
 - **Bearing walls.** The two halves are one solid body: the joint and its screws are left out. The case is not held by its mounts, so each load is balanced by the case's own mass. The main shells are pressed in by 0.070 mm (assumed). The mesh of the whole case is too coarse at a sharp inside corner: it once gave 1.21 at a corner where a finer mesh gave 0.78. `wall_detail.py` therefore meshes the block round each wall again, more finely, and its result is the one to quote.
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
-- **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp and the friction are assumed.
+- **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp comes from the torque at the head of the script. The friction is assumed.
 - **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
 - **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
 - **Head's mesh.** A coarse mesh hides sharp edges: the head's lowest factor once read 1.55 and then 1.56, while sharp edges elsewhere gave less than 1.0 on a finer mesh. `--edges` therefore meshes every edge inside a box finely. Run it for each part of the head, and quote a factor only when two meshes agree. The mesher makes a few hundred nearly flat elements where two surfaces meet at a very small angle. They are made softer, and the points beside them are left out of the search.

@@ -61,7 +61,7 @@ crankcase-right,custom,"Crankcase, right half",Cases,,custom,,,,,,,,case_right.p
 case-screw-m6,custom,Case joint screw M6,Cases,,off-the-shelf,,,,,,,,case_screw_m6.part,,,,
 case-screw-m7,custom,Case joint screw M7,Cases,,off-the-shelf,,,,,,,,case_screw_m7.part,,,,
 case-dowel,custom,"Ring dowel, case joint",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=10,,,
-case-dowel-large,custom,"Ring dowel, case joint at screw 16",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=11,,,
+case-dowel-large,custom,"Ring dowel, case joint at screws 14 and 16",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=11,,,
 head-dowel,custom,"Ring dowel, cylinder head",Cases,,off-the-shelf,,,,,,,,ring_dowel.part,outer=14,,,
 barrel-pin,custom,"Dowel pin, barrel to case",Cases,,off-the-shelf,,,,,,,,dowel_pin.part,d=5,,,
 spigot-o-ring,custom,"O-ring, barrel spigot",Cases,,off-the-shelf,,,,,,,,spigot_ring.part,,,,"AS568 size 152, 82.22 x 2.62 (recalled)"
