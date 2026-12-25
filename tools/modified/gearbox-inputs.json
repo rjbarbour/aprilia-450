@@ -1,0 +1,16 @@
+{
+  "_note": "Inputs to gearbox.py: the ways to lengthen the life of the modified engine's gearbox bearings (issue #263). Each entry carries its evidence status; the script stops if one is missing. The ride, the loads, the shock factor and the ratings of the bearings fitted are read from tools/duty, the torques from tools/loadcases and tools/airflow, the positions along the shafts from model/original, and the spacer from loads-inputs.json. They are not repeated here.",
+  "target": {"value": 500, "unit": "h, working life", "status": "assumed: the working figure of docs/design-basis.md, section 2"},
+  "maximum_ball": {"value": 15.8, "unit": "kN dynamic, a ball bearing of 25 x 52 x 15 with the most balls that fit", "status": "documented: NSK BL205, nsk.com, maximum-type ball bearings"},
+  "small_roller": {"value": 20, "unit": "kN dynamic, a roller bearing of 17 x 40 x 12", "status": "documented: SKF NUP 203 ECP, copy of SKF's catalogue table, baoanjsc.com.vn/TaiLieu/single-row-cylindrical-roller-bearings-d15-25mm-skf-type-n-CATALOG-11831.pdf"},
+  "low_roller": {"value": 28.6, "unit": "kN dynamic, a roller bearing of 25 x 52 x 15 in an older catalogue", "status": "documented: SKF NUP 205 ECP in an earlier SKF catalogue, bearing.net.au/wp-content/uploads/2014/07/SKF-Cylindrical-Roller-Bearings.pdf, single row table"},
+  "rear_sprockets": {"value": [42, 44, 46, 48], "unit": "teeth, with 15 at the front", "status": "chosen: from the adventure tuning's sprocket to the standard one"},
+  "shocks": {"value": [1.0, 2.0], "unit": "ratio on every load, in place of the one in tools/duty", "status": "assumed: no shock, and twice the usual"},
+  "full_shares": {"value": [0.06, 0.10], "unit": "share of running time at full throttle, in place of the one in tools/duty", "status": "assumed: two and about three times as much hard riding"},
+  "gears": {"value": [0.1, 0.3, 0.3, 0.3, 0.0], "unit": "share of the full-throttle time in each gear, first to fifth, in place of all of it in fourth", "status": "assumed: hard acceleration through the gears"},
+  "low_limits": {"value": [42, 36], "unit": "N m at the crank, a torque limit in first and second gear only", "status": "chosen: the two torque limits compared for the adventure tuning in tools/tunings"},
+  "slopes": {"value": [1.1111, 1.5], "unit": "Weibull slope of the life of a set", "status": "recalled: 10/9 is the usual figure for ball bearings in ISO 281's life theory and 1.5 a usual one for modern bearings"},
+  "shaft_steel": {"value": 206, "unit": "GPa, Young's modulus", "status": "recalled, steel"},
+  "shaft_solid": {"value": [21, 25], "unit": "mm, diameter of a plain round shaft that bends like the real one", "status": "assumed: 25 is the documented size of the shafts at their bushes and circlips, 21 the core that model/original draws under the splines"},
+  "tilt_guide": {"value": 4, "unit": "minutes of arc between the rings of a roller bearing of this series", "status": "documented: SKF, same catalogue as low_roller, p. 586. SKF says that the figure is not valid for the NUP type, and gives none for it"}
+}

@@ -147,8 +147,8 @@ def main():
                                      ["Gearbox bearings as a set, h", *(f"{r['set']:,.0f}" for r in rides)], ["Shortest of the four, h", *(f"{min(r['lives'].values()):,.0f}" for r in rides)],
                                      ["Mean heat to oil, kW", *(f"{r['oil']:.1f}" for r in rides)], ["Mean heat to coolant, kW", *(f"{r['coolant']:.1f}" for r in rides)],
                                      ["Fuel, l/100 km", *(f"{r['litres']:.1f}" for r in rides)], [f"Distance on {fuel_tank:g} litres, km", *(f"{fuel_tank / r['litres'] * 100:.0f}" for r in rides)]])
-    pulls = [duty.hardest_pull(t.build.sprockets, mass=t.road["mass"], most=t.cap) for t in tunings]
-    grips = [duty.hardest_pull(t.build.sprockets, mass=t.road["mass"]) for t in tunings]
+    pulls = [duty.hardest_pull(t.build.sprockets, t.build.planes, mass=t.road["mass"], most=t.cap) for t in tunings]
+    grips = [duty.hardest_pull(t.build.sprockets, t.build.planes, mass=t.road["mass"]) for t in tunings]
     loads = [t.bearings() for t in tunings]
     wall = {t.name: walls(t) for t in custom.values()}
     twisted = {n: max(twist.response(*twist.model()[:2], twist.LEVELS[-1], rpm, twist.T["damping"][1])[0] for rpm in range(2000, int(t.build.limit) + 1, 50)) for n, t in custom.items()}
