@@ -6,24 +6,24 @@ The target for a fatigue factor is 1.5 (assumed). The original engine is worked 
 
 ## Piston
 
-Half the piston, with a 3 mm radius where the bosses meet the crown (assumed; the model draws a sharp corner). The pin is a beam that presses on 4 lengths of each boss, and the sum works out how the load divides between them. The alloy is forged 2618-T6 (assumed), with its documented fatigue strength when hot. The metal is at 200 °C round the pin and 280 °C at the crown (assumed). The mean stress is set against the yield strength left after long heating. The stress from uneven heating is left out. Places that stay squeezed through the whole cycle are left out, because a crack should not open there. The trial shape has bosses of 12.5 mm radius round the pin in place of 11, which widen from 25 to 42 mm where they meet the crown, with a 4 mm radius on the inner face. It is not drawn in the model.
+Half the piston, with a 3 mm radius where the bosses meet the crown (assumed; the model draws a sharp corner). The pin is a beam that presses on 4 lengths of each boss, and the sum works out how the load divides between them. The alloy is forged 2618-T6 (assumed), with its documented fatigue strength when hot. The metal is at 200 °C round the pin and 280 °C at the crown (assumed). The mean stress is set against the yield strength left after long heating. The stress from uneven heating is left out. Places that stay squeezed through the whole cycle are left out, because a crack should not open there. The trial shape has bosses of 12.5 mm radius round the pin in place of 11, which widen from 25 to 42 mm where they meet the crown, with a 4 mm radius on the inner face. It is not drawn in the model. Each factor is the lowest over the three speeds and the two torque curves, and the speed and curve that give it follow in brackets.
 
-| Piston | Mass, g | Cycle | Worst speed and curve | Lowest factor in the pin bore | Lowest factor elsewhere | Pin bore, strength as forged | Elsewhere, strength as forged |
-|---|---|---|---|---|---|---|---|
-| Original, 13:1 | 156 | average | 11,500, upper | 0.77 | 0.27 | 0.80 | 0.27 |
-| Original, 13:1 | 156 | strongest | 11,500, upper | 0.64 | 0.23 | 0.64 | 0.23 |
-| Modified, 12:1 | 152 | average | 7,000, upper | 0.78 | 0.28 | 0.83 | 0.28 |
-| Modified, 12:1 | 152 | strongest | 7,000, upper | 0.65 | 0.23 | 0.69 | 0.23 |
-| Modified, 12:1, trial shape | 166 | average | 7,000, upper | 0.80 | 0.55 | 0.80 | 0.71 |
-| Modified, 12:1, trial shape | 166 | strongest | 7,000, upper | 0.65 | 0.45 | 0.65 | 0.58 |
+| Piston | Mass, g | Cycle | Lowest factor in the pin bore | Lowest factor elsewhere | Pin bore, strength as forged | Elsewhere, strength as forged |
+|---|---|---|---|---|---|---|
+| Original, 13:1 | 156 | average | 0.72 (7,000 rpm, upper) | 0.27 (11,500 rpm, upper) | 0.77 (7,000 rpm, upper) | 0.27 (11,500 rpm, upper) |
+| Original, 13:1 | 156 | strongest | 0.60 (7,000 rpm, upper) | 0.23 (11,500 rpm, upper) | 0.64 (7,000 rpm, upper) | 0.23 (11,500 rpm, upper) |
+| Modified, 12:1 | 152 | average | 0.78 (7,000 rpm, upper) | 0.28 (7,000 rpm, upper) | 0.83 (7,000 rpm, upper) | 0.28 (7,000 rpm, upper) |
+| Modified, 12:1 | 152 | strongest | 0.65 (7,000 rpm, upper) | 0.23 (7,000 rpm, upper) | 0.69 (7,000 rpm, upper) | 0.23 (7,000 rpm, upper) |
+| Modified, 12:1, trial shape | 166 | average | 0.80 (7,000 rpm, upper) | 0.55 (7,000 rpm, upper) | 0.80 (7,000 rpm, upper) | 0.71 (7,000 rpm, upper) |
+| Modified, 12:1, trial shape | 166 | strongest | 0.65 (7,000 rpm, upper) | 0.45 (7,000 rpm, upper) | 0.65 (7,000 rpm, upper) | 0.58 (7,000 rpm, upper) |
 
 Where the average cycle gives the lowest factors. Places are mm from the middle of the pin: along the pin, across it and up towards the crown.
 
 | Piston | Zone | Place | Factor | Highest pull at firing, MPa | Highest squeeze at firing, MPa | Temperature, °C |
 |---|---|---|---|---|---|---|
-| Original, 13:1 | pin bore | [11.9, 8.0, -0.8] | 0.77 | 3 | -33 | 200 |
-| Original, 13:1 | pin bore | [11.9, -7.7, -2.1] | 0.78 | 6 | -23 | 200 |
-| Original, 13:1 | pin bore | [13.9, 0.0, 8.0] | 0.80 | -59 | -222 | 200 |
+| Original, 13:1 | pin bore | [10.7, -5.3, 6.0] | 0.72 | 164 | -177 | 200 |
+| Original, 13:1 | pin bore | [10.7, 5.3, 6.0] | 0.72 | 163 | -175 | 200 |
+| Original, 13:1 | pin bore | [14.9, -4.9, 6.4] | 0.79 | 148 | -71 | 200 |
 | Original, 13:1 | elsewhere | [10.6, -11.1, 9.5] | 0.27 | -0 | -446 | 210 |
 | Original, 13:1 | elsewhere | [10.5, 11.2, 9.8] | 0.28 | -3 | -446 | 212 |
 | Original, 13:1 | elsewhere | [14.6, -12.1, 11.0] | 0.39 | -0 | -316 | 220 |
@@ -46,12 +46,12 @@ Bending at the middle of the pin with the load where the piston sum puts it. The
 
 | Piston | Cycle | Bending, MPa | Fatigue factor | Share of the load |
 |---|---|---|---|---|
-| Original, 13:1 | average | 442 | 1.60 | 60%, 23%, 11%, 6% |
-| Original, 13:1 | strongest | 551 | 1.31 | 60%, 23%, 11%, 6% |
-| Modified, 12:1 | average | 501 | 1.52 | 58%, 23%, 10%, 9% |
-| Modified, 12:1 | strongest | 610 | 1.26 | 58%, 23%, 10%, 9% |
-| Modified, 12:1, trial shape | average | 483 | 1.57 | 60%, 26%, 5%, 8% |
-| Modified, 12:1, trial shape | strongest | 588 | 1.30 | 60%, 26%, 5%, 8% |
+| Original, 13:1 | average | 516 | 1.47 (7,000 rpm, upper) | 60%, 23%, 10%, 6% |
+| Original, 13:1 | strongest | 628 | 1.22 (7,000 rpm, upper) | 60%, 23%, 10%, 6% |
+| Modified, 12:1 | average | 501 | 1.52 (7,000 rpm, upper) | 58%, 23%, 10%, 9% |
+| Modified, 12:1 | strongest | 610 | 1.26 (7,000 rpm, upper) | 58%, 23%, 10%, 9% |
+| Modified, 12:1, trial shape | average | 483 | 1.57 (7,000 rpm, upper) | 60%, 26%, 5%, 8% |
+| Modified, 12:1, trial shape | strongest | 588 | 1.30 (7,000 rpm, upper) | 60%, 26%, 5%, 8% |
 
 ## Rod
 

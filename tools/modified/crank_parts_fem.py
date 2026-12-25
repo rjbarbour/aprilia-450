@@ -191,30 +191,38 @@ def main():
             p = Piston(step(folder, variant, "piston", change, f"piston{len(rows)}"))
             t = cp.train(variant)
             print(name, p.solid.count, "nodes,", round(p.mass, 1), "g", flush=True)
-            lowest = {}
+            at_bore = (np.hypot(p.solid.points[:, 1], p.solid.points[:, 2]) < BORE + 0.6) & (p.solid.points[:, 0] < END + 0.5)
+            zones = {"pin bore": at_bore, "elsewhere": ~at_bore}
+            lowest = {}                                                     # the worst case of each zone, strength and the pin, each found on its own
+
+            def keep(key, factor, *case):
+                if key not in lowest or factor < lowest[key][0]:
+                    lowest[key] = factor, *case
+
             for (curve, rpm), history in histories[build].items():
+                case = f"{rpm:,} rpm, {curve}"
                 for label, k in (("average", 1.0), ("strongest", strong)):
                     done = [p.stress(*state) for state in piston_loads(t, lc.strongest(history, k), rpm)]
-                    bend = cp.goodman(-done[1][1], done[0][1], get("pin", "fatigue"), get("pin", "tensile"))
-                    f = {lim: p.factors([d[0] for d in done], lim) for lim in ("yield_aged", "yield_new")}
-                    low = float(f["yield_aged"].min())
-                    if label not in lowest or low < lowest[label][0]:
-                        lowest[label] = low, f["yield_new"], curve, rpm, f["yield_aged"], done, bend
-            for label, (low, fresh, curve, rpm, f, done, bend) in lowest.items():
-                at_bore = (np.hypot(p.solid.points[:, 1], p.solid.points[:, 2]) < BORE + 0.6) & (p.solid.points[:, 0] < END + 0.5)
-                away = float(f[~at_bore].min())
-                rows.append([name, f"{p.mass:.0f}", label, f"{rpm:,}, {curve}", f"{float(f[at_bore].min()):.2f}", f"{away:.2f}", f"{float(fresh[at_bore].min()):.2f}", f"{float(fresh[~at_bore].min()):.2f}"])
-                pins.append([name, label, f"{done[0][1]:.0f}", f"{bend:.2f}", ", ".join(f"{v:.0%}" for v in done[0][2])])
-                if label == "average":
-                    high = np.linalg.eigvalsh(done[0][0])
-                    for title, zone in (("pin bore", at_bore), ("elsewhere", ~at_bore)):
-                        for v, where in p.solid.highest(np.where(zone, 1 / f, -1), 3):
-                            n = int(np.argmin(np.linalg.norm(p.solid.points - where, axis=1)))
-                            places.append([name, title, str(where), f"{1 / v:.2f}", f"{high[n, 2]:.0f}", f"{high[n, 0]:.0f}", f"{p.hot[n]:.0f}"])
+                    keep((label, "pin"), cp.goodman(-done[1][1], done[0][1], get("pin", "fatigue"), get("pin", "tensile")), case, done)
+                    for limit in ("yield_aged", "yield_new"):
+                        f = p.factors([d[0] for d in done], limit)
+                        for title, zone in zones.items():
+                            keep((label, title, limit), float(f[zone].min()), case, done, f)
+            for label in ("average", "strongest"):
+                cells = [lowest[label, title, limit] for limit in ("yield_aged", "yield_new") for title in zones]
+                rows.append([name, f"{p.mass:.0f}", label, *(f"{low:.2f} ({case})" for low, case, *_ in cells)])
+                bend, case, done = lowest[label, "pin"]
+                pins.append([name, label, f"{done[0][1]:.0f}", f"{bend:.2f} ({case})", ", ".join(f"{v:.0%}" for v in done[0][2])])
+            for title, zone in zones.items():
+                _, _, done, f = lowest["average", title, "yield_aged"]
+                high = np.linalg.eigvalsh(done[0][0])
+                for v, where in p.solid.highest(np.where(zone, 1 / f, -1), 3):
+                    n = int(np.argmin(np.linalg.norm(p.solid.points - where, axis=1)))
+                    places.append([name, title, str(where), f"{1 / v:.2f}", f"{high[n, 2]:.0f}", f"{high[n, 0]:.0f}", f"{p.hot[n]:.0f}"])
         out += ["## Piston", "", f"Half the piston, with a {RADIUS} mm radius where the bosses meet the crown (assumed; the model draws a sharp corner). The pin is a beam that presses on {STRIPS} lengths of each boss, and the sum works out how the load divides between them. "
                 f"The alloy is forged 2618-T6 (assumed), with its documented fatigue strength when hot. The metal is at {get('piston', 'zone_boss')} °C round the pin and {get('piston', 'zone_crown')} °C at the crown (assumed). The mean stress is set against the yield strength left after long heating. The stress from uneven heating is left out. "
-                "Places that stay squeezed through the whole cycle are left out, because a crack should not open there. The trial shape has bosses of 12.5 mm radius round the pin in place of 11, which widen from 25 to 42 mm where they meet the crown, with a 4 mm radius on the inner face. It is not drawn in the model.", ""]
-        out += cp.mod.table(["Piston", "Mass, g", "Cycle", "Worst speed and curve", "Lowest factor in the pin bore", "Lowest factor elsewhere", "Pin bore, strength as forged", "Elsewhere, strength as forged"], rows)
+                "Places that stay squeezed through the whole cycle are left out, because a crack should not open there. The trial shape has bosses of 12.5 mm radius round the pin in place of 11, which widen from 25 to 42 mm where they meet the crown, with a 4 mm radius on the inner face. It is not drawn in the model. Each factor is the lowest over the three speeds and the two torque curves, and the speed and curve that give it follow in brackets.", ""]
+        out += cp.mod.table(["Piston", "Mass, g", "Cycle", "Lowest factor in the pin bore", "Lowest factor elsewhere", "Pin bore, strength as forged", "Elsewhere, strength as forged"], rows)
         out += ["Where the average cycle gives the lowest factors. Places are mm from the middle of the pin: along the pin, across it and up towards the crown.", ""]
         out += cp.mod.table(["Piston", "Zone", "Place", "Factor", "Highest pull at firing, MPa", "Highest squeeze at firing, MPa", "Temperature, °C"], places)
         out += ["## Piston pin", "", "Bending at the middle of the pin with the load where the piston sum puts it. The last column is the share of a boss's load on each length, from the rod outwards.", ""]
