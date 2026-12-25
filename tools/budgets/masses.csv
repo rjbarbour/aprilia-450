@@ -1,6 +1,6 @@
 body,grams
-case_left,4496
-case_right,4668
+case_left,4505
+case_right,4662
 case_screw_1,23.6
 case_screw_2,30.5
 case_screw_3,30.5
@@ -21,7 +21,7 @@ case_screw_17,22.5
 case_dowel_1,3.8
 case_dowel_11,3.8
 case_dowel_16,4.2
-crank_train.crank,2718
+crank_train.crank,2727
 crank_train.balance_plug_1,61.5
 crank_train.balance_plug_2,61.5
 crank_train.balance_plug_3,61.5
@@ -400,8 +400,9 @@ cooling.water_pump_screw_2,8.8
 cooling.water_pump_screw_3,8.8
 cooling.water_pump_screw_4,8.8
 cooling.water_pump_screw_5,8.8
-starting.rotor,916.2
-starting.stator,869
+starting.rotor,851.3
+starting.rotor_magnets,153.1
+starting.stator,801
 starting.stator_screw_1,5.8
 starting.stator_screw_2,5.8
 starting.stator_screw_3,5.8
@@ -417,7 +418,7 @@ starting.sprag_screw_6,2.9
 starting.starter_needles,11.3
 starting.thrust_inner,2.6
 starting.thrust_outer,2.6
-starting.rotor_nut,25.3
+starting.rotor_nut,36.3
 starting.idler_pin_a,26.3
 starting.idler_clip_a,0.9
 starting.idler_pin_b,23.4
@@ -434,7 +435,11 @@ covers.release_bearing_foot,4.9
 covers.release_bush,3.2
 covers.release_bearing_top,6.8
 covers.release_seal,2.1
-covers.left_cover,458.3
+covers.left_cover,463.9
+covers.crank_sensor,20.7
+covers.crank_sensor_nut,8.2
+covers.stator_grommet,2.5
+covers.stator_lead,4.9
 covers.right_screw_1,9.9
 covers.right_screw_2,9.9
 covers.right_screw_3,9.9
