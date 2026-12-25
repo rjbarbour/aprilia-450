@@ -499,8 +499,9 @@ part "Crankcase, left half" {
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
-'''+left_screws()+''''''+cover_taps(LEFT_COVER, 95, -1, 20, 18.5)+'''  frame starter_face = place(origin: [60, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
-  starter_taps = hole(starter_face, at: '''+at([(y, -z) for y, z in STARTER_SCREWS])+''', thread: "M6", depth: 10, thread_depth: 9.5)
+'''+left_screws()+''''''+cover_taps(LEFT_COVER, 95, -1, 19, 18)+'''  frame starter_face = place(origin: [60, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  // why: these two holes go through to the starter gear's chest. They used to stop 1.5 mm short of it, which the point of a real drill would break. The screws need thread sealant, because oil lies on the other side
+  starter_taps = hole(starter_face, at: '''+at([(y, -z) for y, z in STARTER_SCREWS])+''', thread: "M6", depth: 12.5, thread_depth: 12)
   // why: the oil filter stands in a tower cast on the front lower face, closed by a screwed cap, with its top below the starter and its lowest point above the sump floor. Oil from the pump arrives in the dirty gallery and rises through the inlet port into the tower, round the outside of the element; filtered oil leaves down the middle, through the raised seat, into the clean gallery and on up the same drilling to the left main bearing. The clean gallery carries the rest across the joint to the right main bearing
   // rough: where the two galleries cross the joint they are sealed only by the joint sealant; hollow dowels or O-rings there are not drawn. The element's end seals, its spring and the cap's O-ring are not drawn. No bypass valve is drawn
   // why: beyond the tower the thermostat valve's bore runs outside the case's front lower face, so it has a boss of its own there
