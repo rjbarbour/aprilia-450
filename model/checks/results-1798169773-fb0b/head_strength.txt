@@ -1,0 +1,167 @@
+Temperature and fatigue of one cylinder head in AlSi7Cu0.5Mg0.3-T7, with the shape of decision D-58. Calculated 2026-12-25 by tools/strength/head
+(stress.py, fatigue.py and warmups.py). Nothing here has been tested. tools/strength/README.md gives the commands.
+
+The stud forces, the share of the clamp at the bore's edge and how unevenly it lies there come from the work on the studs (issue #252), which assumed the
+stiffness of the gasket. The coolant's film is from the flow simulation of an older coolant space. 26 of its 217 cm2 has no wall near it in this one. The
+target of 1.5 is assumed. The holes for the throttle flange's screws were 1 mm deeper in the solved shape than in the saved one.
+
+1. The head of decision D-51 with these stud forces, for comparison
+9,000 rpm, full throttle: 29.3 kN a stud, 58% at the bore's edge and 61% with the gas
+  1.44 at [-30.6, -20.8, 0.6], outside, 140 C, repeated 14, mean 130 MPa
+  1.51 at [-33.7, 27.5, 40.8], coolant wall, 111 C, repeated 20, mean 110 MPa
+  1.56 at [19.9, 29.4, 33.6], coolant wall, 129 C, repeated 19, mean 103 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 55% at the bore's edge and 58% with the gas
+  1.37 at [-30.6, -20.8, 0.6], outside, 140 C, repeated 15, mean 137 MPa
+  1.49 at [-33.7, 27.5, 40.8], coolant wall, 111 C, repeated 20, mean 111 MPa
+
+2. The new head, finer mesh: edges of the coolant space at 0.7 mm, of the gasket face at 1.0 mm, of the exhaust outlet at 0.9 mm
+full: heat stress up to 1.9 times the yield strength at [1, 14, 5], 260 C
+cruise: heat stress up to 0.8 times the yield strength at [1, 16, 6], 199 C
+9,000 rpm, full throttle: 29.3 kN a stud, 58% at the bore's edge and 61% with the gas
+  1.65 at [19.0, 18.5, 40.2], coolant wall, 111 C, repeated 18, mean 99 MPa
+  1.66 at [41.0, 57.5, 0.0], outside, 160 C, repeated 8, mean 119 MPa
+  1.68 at [-33.2, 27.1, 40.7], coolant wall, 111 C, repeated 19, mean 94 MPa
+  1.69 at [32.5, 27.3, 40.7], coolant wall, 116 C, repeated 13, mean 114 MPa
+  1.71 at [25.3, 67.1, -1.4], outside, 173 C, repeated 5, mean 121 MPa
+  1.74 at [-28.2, 16.7, 46.4], outside, 105 C, repeated 24, mean 72 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 55% at the bore's edge and 58% with the gas
+  1.62 at [19.0, 18.5, 40.2], coolant wall, 111 C, repeated 19, mean 102 MPa
+  1.64 at [32.5, 27.3, 40.7], coolant wall, 116 C, repeated 13, mean 119 MPa
+  1.64 at [41.0, 57.5, 0.0], outside, 160 C, repeated 8, mean 120 MPa
+  1.65 at [-33.2, 27.1, 40.7], coolant wall, 111 C, repeated 20, mean 95 MPa
+  1.68 at [25.3, 67.1, -1.4], outside, 173 C, repeated 5, mean 123 MPa
+  1.69 at [-28.2, 16.7, 46.4], outside, 105 C, repeated 25, mean 74 MPa
+70 mph cruise: 28.5 kN a stud, 54% at the bore's edge and 56% with the gas
+  1.78 at [19.0, 18.5, 40.2], coolant wall, 108 C, repeated 18, mean 88 MPa
+  1.80 at [-28.2, 16.7, 46.4], outside, 103 C, repeated 24, mean 66 MPa
+  1.90 at [-20.0, 19.3, 40.3], coolant wall, 107 C, repeated 21, mean 70 MPa
+  1.91 at [-35.0, 26.2, 40.6], coolant wall, 107 C, repeated 20, mean 72 MPa
+  1.92 at [27.8, 16.8, 46.4], outside, 106 C, repeated 18, mean 79 MPa
+  1.95 at [32.5, 27.3, 40.7], coolant wall, 110 C, repeated 13, mean 94 MPa
+all metal at 100 C: 27.5 kN a stud, 45% at the bore's edge and 41% with the gas
+  2.01 at [-28.2, 16.7, 46.4], outside, 100 C, repeated 23, mean 54 MPa
+  2.09 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 18, mean 70 MPa
+  2.15 at [-21.1, -39.3, 0.0], coolant wall, 100 C, repeated 36, mean -36 MPa
+  2.15 at [28.2, 16.7, 46.4], outside, 100 C, repeated 16, mean 69 MPa
+  2.40 at [-36.5, 23.8, 10.0], coolant wall, 100 C, repeated 32, mean -31 MPa
+  2.40 at [0.0, -28.3, 19.8], outside, 100 C, repeated 20, mean 43 MPa
+cold, as tightened: 21.0 kN a stud, 50% at the bore's edge and 48% with the gas
+  2.26 at [-28.2, 16.7, 46.4], outside, 20 C, repeated 23, mean 51 MPa
+  2.30 at [-21.1, -39.3, 0.0], coolant wall, 20 C, repeated 36, mean -27 MPa
+  2.45 at [23.8, 0.5, 6.9], chamber, 20 C, repeated 19, mean 58 MPa
+  2.55 at [27.8, 16.8, 46.4], outside, 20 C, repeated 17, mean 58 MPa
+  2.70 at [21.7, 17.1, 46.0], outside, 20 C, repeated 20, mean 41 MPa
+  2.73 at [0.0, -28.3, 19.8], outside, 20 C, repeated 20, mean 38 MPa
+
+3. The new head, coarser mesh: the same edges at 1.0, 1.4 and 1.3 mm, and those of the cam box floor at 2.2 mm
+9,000 rpm, full throttle: 29.3 kN a stud, 58% at the bore's edge and 61% with the gas
+  1.67 at [-31.4, 27.6, 40.8], coolant wall, 112 C, repeated 19, mean 94 MPa
+  1.69 at [20.1, 19.2, 40.4], coolant wall, 111 C, repeated 17, mean 101 MPa
+  1.71 at [-28.2, 17.1, 46.3], outside, 106 C, repeated 24, mean 74 MPa
+  1.71 at [31.4, 27.6, 40.8], coolant wall, 116 C, repeated 12, mean 115 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 55% at the bore's edge and 58% with the gas
+  1.65 at [-31.4, 27.6, 40.8], coolant wall, 112 C, repeated 20, mean 95 MPa
+  1.65 at [20.1, 19.2, 40.4], coolant wall, 111 C, repeated 17, mean 104 MPa
+  1.66 at [31.4, 27.6, 40.8], coolant wall, 116 C, repeated 12, mean 119 MPa
+  1.66 at [28.2, 17.1, 46.3], outside, 109 C, repeated 18, mean 99 MPa
+70 mph cruise: 28.5 kN a stud, 54% at the bore's edge and 56% with the gas
+  1.79 at [-28.2, 17.1, 46.3], outside, 104 C, repeated 24, mean 67 MPa
+  1.81 at [28.2, 17.1, 46.3], outside, 106 C, repeated 18, mean 87 MPa
+  1.82 at [19.6, 19.2, 39.9], coolant wall, 108 C, repeated 19, mean 84 MPa
+  1.93 at [-34.1, 26.7, 40.6], coolant wall, 107 C, repeated 20, mean 69 MPa
+all metal at 100 C: 27.5 kN a stud, 45% at the bore's edge and 41% with the gas
+  2.03 at [-28.2, 17.1, 46.3], outside, 100 C, repeated 23, mean 53 MPa
+  2.04 at [28.2, 17.1, 46.3], outside, 100 C, repeated 17, mean 74 MPa
+  2.10 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 17, mean 70 MPa
+  2.20 at [-36.5, 23.8, 10.0], coolant wall, 100 C, repeated 35, mean -35 MPa
+cold, as tightened: 21.0 kN a stud, 50% at the bore's edge and 48% with the gas
+  2.24 at [-29.7, 16.2, 46.6], outside, 20 C, repeated 25, mean 48 MPa
+  2.44 at [28.2, 17.1, 46.3], outside, 20 C, repeated 17, mean 64 MPa
+  2.48 at [24.1, -0.0, 6.8], chamber, 20 C, repeated 18, mean 61 MPa
+  2.52 at [-36.5, 23.8, 10.0], coolant wall, 20 C, repeated 33, mean -31 MPa
+
+4. Finer mesh, an even load round the bore's edge
+9,000 rpm, full throttle: 29.3 kN a stud, 58% at the bore's edge and 61% with the gas
+  1.63 at [-33.2, 27.1, 40.7], coolant wall, 111 C, repeated 18, mean 103 MPa
+  1.63 at [19.5, 18.3, 40.6], coolant wall, 111 C, repeated 15, mean 113 MPa
+  1.65 at [-28.2, 16.7, 46.4], outside, 105 C, repeated 23, mean 85 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 55% at the bore's edge and 58% with the gas
+  1.59 at [-33.2, 27.1, 40.7], coolant wall, 111 C, repeated 19, mean 104 MPa
+  1.59 at [19.5, 18.3, 40.6], coolant wall, 111 C, repeated 15, mean 116 MPa
+  1.60 at [-28.2, 16.7, 46.4], outside, 105 C, repeated 23, mean 88 MPa
+70 mph cruise: 28.5 kN a stud, 54% at the bore's edge and 56% with the gas
+  1.73 at [-28.2, 16.7, 46.4], outside, 103 C, repeated 23, mean 78 MPa
+  1.77 at [19.0, 18.5, 40.2], coolant wall, 108 C, repeated 18, mean 91 MPa
+  1.82 at [-20.0, 19.3, 40.3], coolant wall, 107 C, repeated 19, mean 83 MPa
+all metal at 100 C: 27.5 kN a stud, 45% at the bore's edge and 41% with the gas
+  1.98 at [-28.2, 16.7, 46.4], outside, 100 C, repeated 21, mean 63 MPa
+  2.02 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 14, mean 86 MPa
+  2.14 at [28.2, 16.7, 46.4], outside, 100 C, repeated 16, mean 73 MPa
+cold, as tightened: 21.0 kN a stud, 50% at the bore's edge and 48% with the gas
+  2.24 at [-28.2, 16.7, 46.4], outside, 20 C, repeated 22, mean 58 MPa
+  2.32 at [-21.1, -39.3, 0.0], coolant wall, 20 C, repeated 36, mean -26 MPa
+  2.43 at [23.8, 0.5, 6.9], chamber, 20 C, repeated 16, mean 71 MPa
+
+5. Finer mesh, strengths from plain tension tests of the same alloy
+9,000 rpm, full throttle: 29.3 kN a stud, 58% at the bore's edge and 61% with the gas
+  1.41 at [41.0, 57.5, 0.0], outside, 160 C, repeated 8, mean 119 MPa
+  1.41 at [19.5, 18.3, 40.6], coolant wall, 111 C, repeated 16, mean 108 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 55% at the bore's edge and 58% with the gas
+  1.38 at [19.5, 18.3, 40.6], coolant wall, 111 C, repeated 16, mean 111 MPa
+  1.39 at [41.0, 57.5, 0.0], outside, 160 C, repeated 8, mean 120 MPa
+70 mph cruise: 28.5 kN a stud, 54% at the bore's edge and 56% with the gas
+  1.53 at [19.0, 18.5, 40.2], coolant wall, 108 C, repeated 18, mean 88 MPa
+  1.56 at [-28.2, 16.7, 46.4], outside, 103 C, repeated 24, mean 66 MPa
+all metal at 100 C: 27.5 kN a stud, 45% at the bore's edge and 41% with the gas
+  1.75 at [-28.2, 16.7, 46.4], outside, 100 C, repeated 23, mean 54 MPa
+  1.79 at [24.1, -0.0, 6.8], chamber, 100 C, repeated 18, mean 70 MPa
+cold, as tightened: 21.0 kN a stud, 50% at the bore's edge and 48% with the gas
+  1.96 at [-28.2, 16.7, 46.4], outside, 20 C, repeated 23, mean 51 MPa
+  2.05 at [-21.1, -39.3, 0.0], coolant wall, 20 C, repeated 36, mean -27 MPa
+
+6. Finer mesh, other shares of the clamp at the bore's edge
+9,000 rpm, full throttle: 29.3 kN a stud, 100% at the bore's edge and 100% with the gas
+  1.39 at [1.4, 44.5, 7.2], exhaust port, 187 C, repeated 20, mean 97 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 100% at the bore's edge and 100% with the gas
+  1.26 at [1.4, 44.5, 7.2], exhaust port, 187 C, repeated 20, mean 113 MPa
+70 mph cruise: 28.5 kN a stud, 100% at the bore's edge and 100% with the gas
+  1.41 at [1.4, 44.5, 7.2], exhaust port, 162 C, repeated 21, mean 102 MPa
+all metal at 100 C: 27.5 kN a stud, 100% at the bore's edge and 100% with the gas
+  1.38 at [1.4, 44.5, 7.2], exhaust port, 100 C, repeated 21, mean 127 MPa
+cold, as tightened: 21.0 kN a stud, 100% at the bore's edge and 100% with the gas
+  1.85 at [1.4, 44.5, 7.2], exhaust port, 20 C, repeated 21, mean 92 MPa
+9,000 rpm, full throttle: 29.3 kN a stud, 80% at the bore's edge and 80% with the gas
+  1.62 at [19.0, 18.5, 40.2], coolant wall, 111 C, repeated 15, mean 112 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 80% at the bore's edge and 80% with the gas
+  1.57 at [19.0, 18.5, 40.2], coolant wall, 111 C, repeated 15, mean 118 MPa
+70 mph cruise: 28.5 kN a stud, 80% at the bore's edge and 80% with the gas
+  1.72 at [-28.2, 16.7, 46.4], outside, 103 C, repeated 20, mean 88 MPa
+all metal at 100 C: 27.5 kN a stud, 80% at the bore's edge and 80% with the gas
+  1.71 at [1.4, 44.5, 7.2], exhaust port, 100 C, repeated 17, mean 102 MPa
+cold, as tightened: 21.0 kN a stud, 80% at the bore's edge and 80% with the gas
+  2.17 at [-28.2, 16.7, 46.4], outside, 20 C, repeated 20, mean 70 MPa
+9,000 rpm, full throttle: 29.3 kN a stud, 40% at the bore's edge and 40% with the gas
+  1.62 at [41.0, 57.5, 0.0], outside, 160 C, repeated 9, mean 122 MPa
+the same, studs 15% tighter: 32.4 kN a stud, 40% at the bore's edge and 40% with the gas
+  1.55 at [36.8, 49.8, 0.0], outside, 160 C, repeated 13, mean 115 MPa
+70 mph cruise: 28.5 kN a stud, 40% at the bore's edge and 40% with the gas
+  1.82 at [36.8, 49.8, 0.0], outside, 139 C, repeated 13, mean 98 MPa
+all metal at 100 C: 27.5 kN a stud, 40% at the bore's edge and 40% with the gas
+  1.95 at [-28.2, 16.7, 46.4], outside, 100 C, repeated 25, mean 51 MPa
+cold, as tightened: 21.0 kN a stud, 40% at the bore's edge and 40% with the gas
+  2.24 at [-28.2, 16.7, 46.4], outside, 20 C, repeated 25, mean 45 MPa
+
+7. Repeated full warm-ups, finer mesh
+9,000 rpm, full throttle: heat stress 254 MPa if the metal did not yield, 1.9 times its yield strength, at [1, 14, 5], 260 C; half the strain range 0.23%
+  largest half strain range anywhere: 0.23% at [1, 16, 6], 257 C
+steady 70 mph: heat stress 158 MPa if the metal did not yield, 0.8 times its yield strength, at [1, 16, 6], 199 C; half the strain range 0.14%
+  largest half strain range anywhere: 0.14% at [1, 16, 6], 199 C
+tests on sound A356 that were hotter and more strained than any place in the head lasted 2200 cycles: 2.2 times the target of 1000 full warm-ups
+a test on porous A356, up to 280 C and 0.17%, lasted 350 to 600 cycles: below the target
+
+8. An independent check of the shape before the exhaust outlet's lower corner had its 3.5 mm radius, made by another Claude session with these scripts and
+its own mesh: 1.56 at 29.3 kN a stud and full throttle, at that corner, 1.53 with the studs 15% tighter, 1.73 at 70 mph and 2.27 cold; 1.65 with an even load.
+The coarser mesh above gave 1.51 for that shape.
+
+9. Trials of the shape on the coarser mesh: with the coolant slots shortened, the foot of the exhaust guides' posts gave 1.41; with a cone there, the
+exhaust outlet gave 1.54, and an even load gave 1.49 beside the +x slot, which was then shortened further.

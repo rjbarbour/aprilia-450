@@ -182,7 +182,7 @@ Its shopping list already has these parts of the model:
   It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
   It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 7970 to 8220.
   It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
-NOTE 171 more lines of detail are in /root/.cache/claude-cad/builds-facts-7152.txt
+NOTE 171 more lines of detail are in /root/.cache/claude-cad/builds-facts-30947.txt
 WARNING Still open, as earlier runs said: whether parts collide as joints move; whether parts collide between the positions that --move tries; whether the parts can go in; whether changed tests still fit the design; what cutters can reach; what friction costs the drive
 NOTE ["breather_separator.part","cooler_guard.part","cooler_shield.part"] Whether it's safe to bend depends on its temper, so add `modulus` and `yield` beside its density.
 NOTE ["try_it.tab"] The main result is only illustrated, so a bad design would look as good. If a formula could estimate it, use one. Otherwise tell the person.
