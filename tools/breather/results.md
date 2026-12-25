@@ -96,11 +96,11 @@ Before the two vents were drawn, no gas could enter the side chests. At 9,000 rp
 
 | Space | Upright | Nose up 20° | Nose down 20° | Leant left 15° | Leant right 15° |
 |---|---|---|---|---|---|
-| Alternator chest | 25 | 41 | 137 | 41 | 58 |
+| Alternator chest | 25 | 41 | 139 | 41 | 58 |
 | Clutch chest | 50 | 72 | 159 | 108 | 43 |
 | First room | 4 | 7 | 3 | 21 | 1 |
 | Second room | 3 | 6 | 2 | 0 | 11 |
 
 These amounts are measured on a 1 mm grid of the model, which closes gaps under about 3 mm, so they are more likely too high than too low. The chests' figures include the cam boxes and chain tunnels above them. Upright, the largest pool is 32 cm³ in the front cam box, where the camshaft picks it up. The next is 14 cm³ on the alternator chest's floor, below the mouth of the drain. The cored pockets in the case drain by themselves when the engine stands upright, so they need no holes of their own.
 
-The amounts are accepted, because the oil stays in the engine and returns when it is upright again. The most that all four spaces hold, 301 cm³ with the nose down 20°, has to be allowed for in the oil tank's lowest level. The tilts are steady ones; braking and acceleration tilt the oil's surface in the same way.
+The amounts are accepted, because the oil stays in the engine and returns when it is upright again. The most that all four spaces hold, 302 cm³ with the nose down 20°, has to be allowed for in the oil tank's lowest level. The tilts are steady ones; braking and acceleration tilt the oil's surface in the same way.
