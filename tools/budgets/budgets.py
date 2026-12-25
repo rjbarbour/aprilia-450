@@ -111,8 +111,15 @@ def same_list(rows, claim, est, out_of_claim, missing):
     return lines
 
 
+def made():
+    """The changes already drawn, largest first, with what each one does to strength, cost and source."""
+    done = sorted(get("mass", "made"), key=lambda m: -m["grams"])
+    return ["### Mass taken off so far", "", f"These changes to the custom engine are in the model. Together they save {sum(m['grams'] for m in done):,} g (calculated from the drawn volumes).", ""] + table(
+        ["Change", "Issue", "Saving, g", "Strength, calculated", "Cost", "Source"], [[m[k] if k != "grams" else f"{m[k]:,}" for k in ("part", "issue", "grams", "strength", "cost", "source")] for m in done])
+
+
 def savings(rows, est):
-    lines = ["### Where mass could come off", "",
+    lines = made() + ["### Where mass could come off", "",
              "Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
     total, body, notes = {}, [], []
     for n, s in enumerate(get("mass", "savings"), 1):

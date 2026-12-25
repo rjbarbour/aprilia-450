@@ -1,0 +1,11 @@
+partdown 2
+part "Ignition lead, engine end" {
+  material "Silicone-insulated ignition lead" (density: 0.0017 g/mm3)
+  color "#7a1f1f"
+  bought
+  designation "Ignition lead, 7 mm, silicone insulation, with a copper core"
+  // why: the lead turns over the tube's mouth towards the exhaust side, where the cover's roof slopes down. On the front cylinder that side is clear of the oil tank (#285, D-70)
+  // rough: the 20 mm bend radius is assumed, and a lead maker's least radius has to allow it. The lead goes on to a coil on the frame, which is outside this model
+  lead = tube(along: [[0, -3, 70], [0, -3, 123.2], [0, 42.6, 94.3]], d: 7, bend: 20)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

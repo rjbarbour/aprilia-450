@@ -157,10 +157,10 @@ oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
 filter-bypass,custom,Oil filter bypass valve,Lubrication and cooling,,off-the-shelf,,,,,,,,filter_bypass.part,,,,Opens at 100 kPa (proposed). No valve chosen
 relief-valve,custom,Oil pressure relief valve,Lubrication and cooling,,off-the-shelf,,,,,,,,relief_valve.part,,,,
-oil-union,custom,Oil hose union,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_spigot.part,,,,
+oil-union,custom,Oil hose union,Lubrication and cooling,,custom,,,,,,,,oil_spigot.part,,,,"6061-T6 aluminium. Turned, because the stock aluminium unions found have their hexagon at the seat and these need it 16 to 36 mm out"
 oil-cooler,custom,"Oil cooler, 16 rows",Lubrication and cooling,,off-the-shelf,"Setrab ProLine Series 1, 16 rows, M22 x 1.5 ports",dcprestige.co.uk,,,2026-12-24,,https://dcprestige.co.uk/products/setrab-proline-16-row-oil-cooler-210mm-length-series-1-with-m22-ports-1,oil_cooler.part,,,,"Lead, not ordered. Overall size documented by the seller; the mounting holes and port heights are drawn to suit (assumed). Price not recorded"
 oil-cooler-elbow,custom,Elbow on the oil cooler,Lubrication and cooling,,off-the-shelf,,,,,,,,cooler_elbow.part,,,,No maker chosen
-oil-cooler-union-45,custom,"45 degree union, pump to cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_elbow_45.part,,,,No maker chosen
+oil-cooler-union-45,custom,"45 degree union, pump to cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_elbow_45.part,,,,"Aluminium. No maker chosen: no stock 45 degree fitting with an M12 x 1.5 lock nut and a hose tail was found. The nearest is two pieces, an M12 x 1.5 to AN-6 adaptor and a 45 degree hose end"
 oil-cooler-hose-in,custom,"Oil hose, pump to cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,cooler_hose_in.part,,,,Made to length by a hose shop. End fittings not drawn
 oil-cooler-hose-out,custom,"Oil hose, cooler to filter",Lubrication and cooling,,off-the-shelf,,,,,,,,cooler_hose_out.part,,,,Made to length by a hose shop. End fittings not drawn
 oil-thermostat,custom,Oil thermostat valve,Lubrication and cooling,,global-bin,,,,,,,,oil_thermostat.part,,,,No source found. The in-line thermostat blocks found are too large for the space. A wax element from another engine in a new body is the likely route (not checked)
@@ -222,7 +222,9 @@ inlet-screw,custom,"Throttle body screw, M6 x 25","Fuel, ignition and electrical
 injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,injector.part,,,,"Lead, not chosen: Bosch EV14; the maker publishes a model. See docs/reference/donor-parts.md, section 6"
 fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,,fuel_cap.part,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
-spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range not checked for this engine"
+spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range 8, as the original's; the colder MAR9B-JDS is the next step (D-70)"
+plug-cap,custom,"Spark plug cap, 5 kOhm","Fuel, ignition and electrical",,custom,,,,,,,,plug_cap.part,,,,"Made to the drawing, because no published cap size was found for the 20 mm tube (#285)"
+plug-lead,custom,"Ignition lead, 7 mm","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,plug_lead.part,,,,"Silicone insulation, copper core. The coils stand on the frame and are not chosen"
 alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,custom,,,,,,,,rotor.part,,,,"Hub, web and shell in one piece, with eleven teeth for the crank position sensor. Inertia 2,007 kg mm2 with its magnets (calculated, decision D-52)"
 rotor-magnets,custom,"Alternator rotor magnets, set of 12","Fuel, ignition and electrical",,global-bin,,,,,,,,rotor_magnets.part,,,,"Grade, glue and number of poles are assumed"
 alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,300 W class. Not chosen: its size is assumed

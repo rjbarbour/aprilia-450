@@ -15,10 +15,11 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const server = http.createServer(async (req, res) => {
   if (req.url === '/favicon.ico') { res.writeHead(204); return res.end(); }
   const name = req.url === '/' ? 'index.html' : path.basename(req.url);
-  try {
-    res.writeHead(200, { 'content-type': types[path.extname(name)] });
-    res.end(await readFile(path.join(site, name)));
-  } catch { res.writeHead(404); res.end(); }
+  // Read first: once the 200 header has gone, a missing file cannot be reported.
+  let body;
+  try { body = await readFile(path.join(site, name)); } catch { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': types[path.extname(name)] });
+  res.end(body);
 });
 await new Promise((r) => server.listen(0, r));
 await mkdir(pictures, { recursive: true });
