@@ -5,7 +5,8 @@ part "Cam sprocket, 25 teeth" {
   made by machine then heat_treat
   // rough: sprocket tooth form is drawn as gear teeth
   // why: the web inside the hub is clamped to the camshaft's end by one M10 x 1 screw, whose head lies inside the hub; the chain tunnel leaves no room for it outside
-  sketch hub_plan on yz(-2) { h = circle(d: 40) }
+  // why: the hub leaves 4 mm of metal round the screw head's recess. The chain pulls with 585 N at 25 mm (calculated, model/checks/hand_stress.py), which puts about 4 MPa of shear in the toothed plate where it meets the hub
+  sketch hub_plan on yz(-2) { h = circle(d: 28) }
   hub = extrude(hub_plan, 11.6)
   sketch plan on yz(2.6) { s = gear(25, module: 2.0268) }
   sprocket = extrude(plan, 2.8)
