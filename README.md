@@ -66,6 +66,8 @@ The live model is a claude.ai 3D Builds design, private to the owner. It supplie
 | What each engine is designed to do, and the figures it is designed from | [`docs/design-basis.md`](docs/design-basis.md) | Reference, draft | Canonical for loads, duty and working limits; the owner chooses between the engines |
 | How the design is reviewed and what counts as justification | [`docs/design-review-method.md`](docs/design-review-method.md) | Method | Canonical for the third-pass design review; tasks in issue #56 |
 | What still has to be proved by measurement, simulation, bench and dyno tests, and by an engine designer | [`docs/validation-plan.md`](docs/validation-plan.md) | Validation plan | Canonical for what counts as proof; work on it is in issues |
+| Oil filter, oil samples and when to change the oil interval, for the modified engine | [`docs/oil-plan.md`](docs/oil-plan.md) | Method, draft | Supporting; decisions D-15 and D-52 |
+| How to measure valve-to-piston clearance, and how much is enough, for the modified engine | [`docs/valve-clearance-method.md`](docs/valve-clearance-method.md) | Method, draft | Supporting; decision D-52 |
 | CAD model source, generators and checks | [`model/`](model/) | Snapshot of the 3D Builds design | Supporting; the design is the working copy until issue #34 decides |
 | Parts for both engine options, their sources and prices | [`data/parts.csv`](data/README.md) | Parts file; [`data/bom.md`](data/bom.md) is written from it and the model | Canonical for part sources; the model holds quantity, material and process of drawn parts |
 | Engine simulation tools and test runs | [`resources/simulation/`](resources/simulation/) | Research reference | Supporting |

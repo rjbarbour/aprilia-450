@@ -529,3 +529,13 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a trial plug that moves with less force than calculated; or a crank that runs so hot that the loosest fit is lost, which happens at about 165 K above the temperature at which the parts are measured.
+
+## D-52 Filter, oil analysis plan and valve clearance check for the modified engine (2026-12-25)
+
+Drafting choices made by Claude, not by the owner, for issues #76 and #73. They add to D-15 and do not change its oil volume or intervals. Nothing has been bought, built or measured.
+
+- **Filter.** Keep Aprilia's paper element, and renew it at every oil change and at the first 12-hour sample. Its paper is large enough for the hot oil flow (calculated on an assumed fold spacing and pump flow). The parts catalogue lists no bypass valve, so whether oil can get past a blocked element has to be settled before the interval goes beyond 25 hours. Reversal: an element that proves to have less than about 120 cm² of paper, or a spring that shows the element cannot lift.
+- **Oil analysis.** Three good samples in a row lengthen the interval by one step, and one result over its limit halves it. The limits are general ones, not Aprilia's (documented). The rules are in the [oil plan](oil-plan.md). Reversal: limits from Aprilia or readings from other engines of this type.
+- **Valve-to-piston clearance.** At least 1.5 mm at each inlet valve and 2.0 mm at each exhaust valve, cold and along the stem. A piston that leaves less than 1.3 or 1.8 mm is refused (chosen from two camshaft makers' figures). The [method](valve-clearance-method.md) subtracts the measured lift from the measured free travel. The custom engine keeps its own targets of 2.0 and 2.5 mm. Reversal: a figure from Aprilia or the piston maker, or an original engine that leaves less with no sign of contact.
+
+No mount, output shaft or port face moves.
