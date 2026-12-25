@@ -163,6 +163,10 @@
     "rotor_thread": {"value": 18, "status": "assumed", "about": "Decision D-52: thread at the crank's left end and in the alternator rotor's nut, M size at 1.5 pitch"},
     "trigger_r": {"value": 57.4, "status": "assumed", "about": "Teeth on the alternator rotor for the crank position sensor, radius over the tips"},
     "sensor_gap": {"value": 0.8, "status": "documented", "about": "Bosch gives 0.8 +/- 0.3 mm for its own wheel: gap between the crank position sensor and a tooth"},
+    "magnet_seat_r": {"value": 49.5, "status": "assumed", "about": "Inside radius of the alternator rotor's shell and outside radius of its magnets"},
+    "sensor_d": {"value": 10, "status": "documented", "about": "Bosch data sheet for the IS-C sensor: thread of the crank position sensor, M size at 1 mm pitch, in the sensor, its nut, its washer and the alternator cover"},
+    "grommet_d": {"value": 13, "status": "assumed", "about": "Grommet for the stator's wires, and its hole in the alternator cover"},
+    "stator_wire_d": {"value": 3, "status": "assumed", "about": "Stator's wires, and their holes in the grommet"},
     "sensor_turn": {"value": 30, "status": "assumed", "about": "Crank position sensor, angle above the rearward axis, degrees"},
     "rotor_key_top": {"value": 12.3, "status": "assumed", "about": "Woodruff key at the alternator rotor, its top from the crank's centre line"},
     "lay_key_len": {"value": 8, "status": "assumed", "about": "Lay gear's key, length"},
@@ -677,6 +681,18 @@
     {"in": ["water_pump.part.txt"], "text": "[[93, 0], [93, {water_bearing_od / 2}], [111.5, {water_bearing_od / 2}], [111.5, 9.5], [113, 9.5], [113, {water_oil_seal_od / 2}], [116, {water_oil_seal_od / 2}]"},
     {"in": ["water_pump.part.txt"], "text": "[[119, 0], [119, {water_seal_od / 2}], [128, {water_seal_od / 2}], [128, 0]]"},
     {"in": ["water_pump.part.txt"], "text": "[[94, 0], [94, {water_neck / 2}], [103, {water_neck / 2}]"},
-    {"in": ["left_cover.part.txt"], "text": "pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: {water_neck + 0.05})"}
+    {"in": ["left_cover.part.txt"], "text": "pump_hole = cut(along: [[face - 1, pump_y, pump_z], [face + 9, pump_y, pump_z]], d: {water_neck + 0.05})"},
+    {"in": ["rotor.part.txt"], "text": "[6, 18], [6, {magnet_seat_r}], [36, {magnet_seat_r}]"},
+    {"in": ["rotor_magnets.part.txt"], "text": "magnets = circle(r: {magnet_seat_r}) - circle(r: 46.5)"},
+    {"in": ["crank_sensor.part.txt"], "text": "[1.18, 0.5], [{sensor_d / 2}, 0.5], [{sensor_d / 2}, 19.1]"},
+    {"in": ["crank_sensor_nut.part.txt"], "text": "w = circle(d: 16) - circle(d: {sensor_d})"},
+    {"in": ["crank_sensor_nut.part.txt"], "text": "n = ngon(6, across: 17) - circle(d: {sensor_d})"},
+    {"in": ["stator_grommet.part.txt"], "text": "plug = circle(d: {grommet_d}) - spin(circle(d: {stator_wire_d}, center: [1.8, 0]), count: 3)"},
+    {"in": ["stator_grommet.part.txt"], "text": "flange = circle(d: 17) - spin(circle(d: {stator_wire_d}, center: [1.8, 0]), count: 3)"},
+    {"in": ["stator_lead.part.txt"], "text": "[1.8, 0, 12]], d: {stator_wire_d}, bend"},
+    {"in": ["stator_lead.part.txt"], "text": "[-0.9, 1.56, 12]], d: {stator_wire_d}, bend"},
+    {"in": ["stator_lead.part.txt"], "text": "[-0.9, -1.56, 12]], d: {stator_wire_d}, bend"},
+    {"in": ["left_cover.part.txt"], "text": "sensor_tap = hole(sensor_face, at: [0, 0], thread: \"M{sensor_d}x1\", depth: 16)"},
+    {"in": ["left_cover.part.txt"], "text": "lead_mouth = cut(along: [[136, 66 * lead_c, 66 * lead_s], [136, 75 * lead_c, 75 * lead_s]], d: {grommet_d})"}
   ]
 }
