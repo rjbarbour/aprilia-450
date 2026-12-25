@@ -647,3 +647,34 @@ Drafting choices made by Claude, not by the owner, for issue #259. They complete
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a measured bolt whose head is wider than 13 mm or higher than 6.73 mm, or a rod maker who supplies rods with other bolts.
+
+## D-66 One oil hole in each half of the custom crankpin, 40° ahead of the throw (2026-12-25)
+
+Drafting choice made by Claude, not by the owner, for issue #258. It replaces the pair of oil holes to each rod bearing, 61° either side of the outward end of the throw. Nothing has been built.
+
+- **Layout.** Each rod bearing gets oil from one 4 mm hole, 40° ahead of the throw in the direction the crank turns. The 3 mm drilling from the main journal and the 4 mm hole across that journal (D-20) stay as they were.
+- **Oil supply.** The film's own pressure pushes oil out of the bearing's sides, and the holes have to replace it. The new hole passes 24% to 73% of that loss, and the old pair passed 18% to 37% ([`tools/rodfilm`](../tools/rodfilm/results.md), calculated for five cases). In one case, the strongest cycles at 2,000 rpm, the old pair passed more: 32% against 24%.
+- **Oil film.** The thinnest film in the strongest cycles at 2,000 rpm passes beside the old trailing hole. The film's pressure there reaches 91 MPa, so the hole would let the load press oil out of the film. At the new hole it reaches 43 MPa (calculated).
+- **Edges.** The mouths in the crankpin, and those of the main journals on the crankpin's side, have a 1 mm radius. The rim beside the crankpin's groove, which was 0.5 mm wide, is chamfered.
+- **Strength.** The lowest fatigue factors at the holes, on the upper torque estimate from 5,000 to 9,000 rpm, are in the table. All are above the target of 1.5 (assumed). The groove beside the crankpin still sets the crank's strength.
+- **Balance.** The crank's unbalance does not change: 8,980 g mm for the steel before and after (measured in the model). The heavier piston of #250 and the bolts of D-60 move the best counterweight by 1.5%, so the shaking force at 9,000 rpm is 4.1 kN, and the best possible is 3.8 kN (calculated).
+
+| Place | Lowest factor, coarser mesh | Lowest factor, finer mesh |
+|---|---|---|
+| Mouth in the crankpin (0.33 and 0.2 mm) | 3.19 | 3.17 |
+| Where the drillings meet inside the crankpin (0.4 and 0.28 mm) | INSIDE1 | INSIDE2 |
+| Mouth of the main journal's hole, crankpin's side (0.4 and 0.25 mm) | NEAR1 | NEAR2 |
+| The same, the other side, drawn sharp (0.4 and 0.25 mm) | 6.66 | 6.93 |
+| Metal between the drilling and the crankpin's groove (0.4 and 0.28 mm) | WALL1 | WALL2 |
+
+| Alternative | Why it was not chosen |
+|---|---|
+| One hole at 61° | It passes only 15% to 22% of the loss |
+| Two holes, 40° either side | They pass the most oil, 50% or more. But the trailing one lies where the film is thinnest, under up to 165 MPa |
+| One hole at 30° | It passes more oil, 27% to 106%, but under up to 64 MPa at 2,000 rpm |
+
+**Limits.** The hole does not replace the whole loss, so the real film is thinner than `tools/rodfilm` says. By how much is not worked out. The oil that the moving surface drags out of the hole is left out, which makes the supply here a low figure. The holes' surfaces are taken as smooth and nitrided, and the edges inside the crank are drawn sharp and need smoothing.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a shell maker's or crank maker's own rule for the hole's place, or signs of wear beside the hole after a run.
