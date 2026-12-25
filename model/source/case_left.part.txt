@@ -289,7 +289,7 @@ part "Crankcase, left half" {
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
   // why: seventeen screws hold the halves together, seven M7 and ten M6 (the original has fifteen). Each passes through a full-depth boss in this half, with its head on the outer face or the alternator chest floor, and screws into the right half. The seats are to be spot-faced when the case is machined; the spot faces are not drawn. Positions are assumed, not taken from the original
-  // why: the clamp of the screws is worked out for 9 N m on M6 and 15 N m on M7 (tools/strength/case/joint.py, D-52)
+  // why: the clamp of the screws is worked out for 9 N m on M6 and 15 N m on M7 (tools/strength/case/joint.py, D-55)
   // rough: the sealing of the joint between screws is not calculated. The two screws on the swingarm pivot face stand 23 and 26 mm from the pivot centre; the swingarm is not drawn, so their room beside its boss is unchecked
   frame joint_seat_chest = place(origin: [65, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   joint_holes_chest_m7 = hole(joint_seat_chest, at: [[-84, -12], [-66, -40], [-33, -66], [87, 55], [60, -35], [-23, 112]], d: 7.6)
@@ -299,7 +299,7 @@ part "Crankcase, left half" {
   joint_holes_side_m6 = hole(joint_seat_side, at: [[8, -93], [106, -88], [148, -85], [207, -28], [180, 76], [131, 81.3]], d: 6.6)
   frame joint_seat_pivot = place(origin: [54.6, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   joint_holes_pivot_m6 = hole(joint_seat_pivot, at: [[212, 12], [204, 60]], d: 6.6)
-  // why: two ring dowels, round joint screws 1 and 11, are meant to line the halves up. Two more, round screw 14 behind the crank chamber and screw 16 between the cylinders, are meant to carry the sliding force there, because the friction under those screws is calculated to be less than it (#14, D-52). The shared bores are finished with the halves dowelled and bolted together
+  // why: two ring dowels, round joint screws 1 and 11, are meant to line the halves up. Two more, round screw 14 behind the crank chamber and screw 16 between the cylinders, are meant to carry the sliding force there, because the friction under those screws is calculated to be less than it (#14, D-55). The shared bores are finished with the halves dowelled and bolted together
   frame dowel_face = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   case_dowels = hole(dowel_face, at: [[-108, -20], [204, -60]], d: 10, depth: 6.3)
   case_dowels_m7 = hole(dowel_face, at: [[87, -55], [-23, -112]], d: 11, depth: 6.3)
