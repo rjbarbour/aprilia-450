@@ -213,8 +213,13 @@ injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,
 fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,,fuel_cap.part,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
 spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range not checked for this engine"
-alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,global-bin,,,,,,,,rotor.part,,,,
-alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,
+alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,custom,,,,,,,,rotor.part,,,,"Hub, web and shell in one piece, with eleven teeth for the crank position sensor. Inertia 2,007 kg mm2 with its magnets (calculated, decision D-52)"
+rotor-magnets,custom,"Alternator rotor magnets, set of 12","Fuel, ignition and electrical",,global-bin,,,,,,,,rotor_magnets.part,,,,"Grade, glue and number of poles are assumed"
+alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,300 W class. Not chosen: its size is assumed
+stator-lead,custom,"Stator wires, part of the stator","Fuel, ignition and electrical",,global-bin,,,,,,,,stator_lead.part,,,,Come with the stator
+stator-grommet,custom,"Grommet, stator wires","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_grommet.part,,,,The size is assumed. No supplier has been looked for
+crank-sensor,custom,Crank position sensor,"Fuel, ignition and electrical",,off-the-shelf,F 02U V02 436-01,,,,2026-12-25,,https://www.bosch-motorsport.com/media/downloads/inductive_speed_sensor_is-c.pdf,crank_sensor.part,,,,"Bosch Motorsport IS-C, M10 x 1. Gap 0.8 mm. Its data are for a wheel of 60 teeth less two, so it has to be tried on this rotor"
+crank-sensor-nut,custom,"Locknut and sealing washer, crank position sensor, M10 x 1","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,crank_sensor_nut.part,,,,
 stator-screw-custom,custom,"Stator screw, M5 x 25","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_screw.part,,,,The number and circle of the screws are assumed; they follow the alternator chosen
 starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5"
 starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
@@ -225,7 +230,7 @@ sprag-ring,custom,One-way clutch ring,"Fuel, ignition and electrical",,custom,,,
 sprag-screw,custom,One-way clutch screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_screw.part,,,,
 starter-gear-needles,custom,Needle cage for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,needle_cage.part,,,,
 starter-gear-washer,custom,Thrust washer for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,thrust_washer.part,inner=28.2 outer=35.6,,,
-rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,rotor_nut.part,,,,The original's thread and size (documented)
+rotor-nut,custom,Rotor nut and washer,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,rotor_nut.part,,,,"M18 x 1.5, tightened to 200 N m (calculated, decision D-52)"
 starter-idler-pin-a,custom,Starter double idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=16,,,
 starter-idler-pin-b,custom,Starter idler pin,"Fuel, ignition and electrical",,custom,,,,,,,,idler_pin.part,run=5.5,,,
 starter-idler-clip,custom,Starter idler circlip,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,idler_clip.part,,,,

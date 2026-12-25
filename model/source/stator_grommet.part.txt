@@ -1,0 +1,14 @@
+partdown 2
+part "Stator lead grommet" {
+  material "FKM rubber" (density: 0.0019 g/mm3)
+  color "#26282b"
+  bought
+  designation "Moulded grommet, 13 x 8 with a 17 x 2 flange, for three 3 mm wires"
+  // why: seals the hole where the stator's three wires leave the cover. The wires are moulded or sealed into it, and sealant goes round it
+  // rough: only the squeeze of the rubber and the sealant hold it in the cover. The squeeze is not drawn
+  sketch plug_plan on xy { plug = circle(d: 13) - spin(circle(d: 3, center: [1.8, 0]), count: 3) }
+  plug = extrude(plug_plan, 8)
+  sketch flange_plan on xy(8) { flange = circle(d: 17) - spin(circle(d: 3, center: [1.8, 0]), count: 3) }
+  flange = extrude(flange_plan, 2)
+  frame seat = place(origin: [0, 0, 8], z: [0, 0, 1], x: [1, 0, 0])
+}

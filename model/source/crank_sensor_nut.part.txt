@@ -1,0 +1,13 @@
+partdown 2
+part "Sensor locknut and sealing washer" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#70757c"
+  bought
+  designation "Thin nut M10 x 1, 17 across the flats, 5 high, with bonded sealing washer 10 x 16 x 1.5"
+  // why: the sensor screws into the cover until the gap to a tooth is 0.8 mm. The nut locks it there at 8 Nm (documented), and the washer under the nut seals the thread
+  sketch washer_plan on xy { w = circle(d: 16) - circle(d: 10) }
+  washer = extrude(washer_plan, 1.5)
+  sketch nut_plan on xy(1.5) { n = ngon(6, across: 17) - circle(d: 10) }
+  nut = extrude(nut_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
