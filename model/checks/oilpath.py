@@ -16,6 +16,7 @@ VT = [np.array(p) for p in O['vent']]; CV = O['chest_vent'][:2]; rn = np.array([
 import re
 _c = open(root + '/crank.part.txt').read(); rise = float(re.search(r'param feed_rise: length = ([\d.]+)', _c).group(1))
 def _par(name): return float(re.search(r'param %s: length = ([\d.]+)' % name, _c).group(1))
+lead = math.radians(float(re.search(r'param pin_lead: angle = ([\d.]+)', _c).group(1)))
 throw, mainr, pinr = _par('stroke') / 2, _par('main_d') / 2, _par('pin_d') / 2     # read from the crank, not repeated here
 segs = [
  ('pump to dirty gallery, right case', P3(px, (30, -46)), P3(px, D)),
@@ -30,9 +31,9 @@ segs = [
  ('clean gallery, across the joint', P3(TX, G), P3(-fx, G)),
  ('right main feed, clean gallery to the bearing bore', P3(-fx, G), P3(-fx, 22 * rad)),
  ('right journal to the front rod bearing', np.array([-fx, 0, -mainr + 0.5]), np.array([-10.2, 0, throw + rise])),
- ('hole to the front rod bearing', np.array([-10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([-10.2, 1, throw + rise])),
+ ('front rod bearing, drilling to the crankpin surface', np.array([-10.2, 0, throw + rise]), np.array([-10.2, -(pinr - 0.2) * math.sin(lead), throw + (pinr - 0.2) * math.cos(lead)])),
  ('left journal to the rear rod bearing', np.array([fx, 0, -mainr + 0.5]), np.array([10.2, 0, throw + rise])),
- ('hole to the rear rod bearing', np.array([10.2, -(pinr ** 2 - rise ** 2) ** 0.5 + 0.2, throw + rise]), np.array([10.2, 1, throw + rise])),
+ ('rear rod bearing, drilling to the crankpin surface', np.array([10.2, 0, throw + rise]), np.array([10.2, -(pinr - 0.2) * math.sin(lead), throw + (pinr - 0.2) * math.cos(lead)])),
  ('pressure drilling to the relief valve\'s nose', P3(px, O['relief']), P3(-57.2, O['relief'])),
  ('relief valve\'s cavity down into the tank feed slot', *RR[1:]),
  ('breather, outside to the gearbox', np.array(O['breather']) + 1 * np.array([0] + O['bn']), np.array(O['breather']) - 33 * np.array([0] + O['bn'])),

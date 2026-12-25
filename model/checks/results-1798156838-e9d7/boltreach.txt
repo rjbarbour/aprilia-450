@@ -1,0 +1,5 @@
+On the rods, bolts, pins and case groove of issue #259, drawn on version 1798156838-e9d7. Calculated.
+Printed by model/checks/boltreach.py.
+
+head 12 mm across: reaches 62.19 mm; least gap to the groove's floor 1.91 mm, -47 degrees from the rear horizontal; 1.5 wanted
+head 13 mm across: reaches 62.61 mm; least gap to the groove's floor 1.49 mm, -111 degrees from the rear horizontal; 1.5 wanted

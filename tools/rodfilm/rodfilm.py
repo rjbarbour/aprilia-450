@@ -21,9 +21,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(ROOT / "tools" / t) for t in ("tunings", "budgets", "loadcases", "duty", "modified", "cranktrain", "cylinder")]
+sys.path[:0] = [str(ROOT / "tools" / t) for t in ("strength/crank", "tunings", "budgets", "loadcases", "duty", "modified", "cranktrain", "cylinder")]
 import bearing_loads as bl  # noqa: E402
 import film  # noqa: E402
+import rod_loads  # noqa: E402
+import shaped  # noqa: E402
 
 SPEC = json.loads((HERE / "inputs.json").read_text())
 OIL = {k: bl.value(v, k) for k, v in SPEC["oil"].items()}
@@ -120,15 +122,55 @@ class Rod:
         return dict(least=least, where=where, celsius=celsius, mu=viscosity_now, heat=heat.mean(), thin=float((gap < WANTED).mean()), places=by_place(place, self.train.pin, c), load=np.abs(push).max() / (4e6 * self.radius * self.width / 2))
 
 
-def oil_flow(rpm, mu, clearance, rod):
-    """Oil through one rod bearing, l/min, from the sums of tools/budgets, at the oil pressure that tool takes at this speed."""
+def bending(rod, geometry, piston, pressure, rpm, mu, stiffer=1.0):
+    """The film round the custom rod's bore, um, and its pressure, MPa, with the rod bending. Angles are in the rod's own axes, from the joint toward the small end."""
+    w, front = rpm * math.pi / 30, rod.train.cyl[0]
+    bore = shaped.Bore(json.loads((HERE / "bore-shape.json").read_text()), stiffer)
+    loads, _ = rod_loads.histories(pressure, rpm, bore.rod["mass"], bore.rod["middle"], bore.rod["inertia"], piston / 1e6, geometry["rod"], geometry["stroke"] / 2, math.pi / 4 * geometry["bore"] ** 2)
+    push = -rod.train.loads(pressure, rpm)["rod"][0] / (front["u"] * front["along"])          # the pin on the rod; real part along the rod
+    spin = -w * (1 + bl.rate(front["lean"]))                                                 # rod_loads turns the crank from the small end toward +y
+    films, middle, own = bore.film(loads, np.c_[push.imag, push.real], spin, rpm, rod.radius * 1e3, rod.width * 1e3, rod.clearance / 1e3, mu * 1e-9)
+    return films * 1e3, middle, own @ bore.waves * 1e3
+
+
+OLD = 61              # degrees: the two oil holes in the crankpin before D-66 stood this far either side of the outward end of the throw
+ROUNDING = 1.6        # mm added to a hole's diameter by its 1 mm rounded mouth, measured where the rounding is 0.02 mm deep
+
+
+def at_crankpin(rpm, rod, angle=None):
+    """Oil pressure in the drilling at the crankpin's surface, kPa: the bearings' supply, less what it takes to push the oil to the middle of the crank, plus what it gains on the way out to the pin."""
     speeds = [budgets.get("electrical", "idle_speed"), budgets.get("oil", "middle_speed"), CRUISE]
     pressure = float(np.interp(rpm, speeds, budgets.get("oil", "pressure")[:3]))
     spin = budgets.get("oil", "density") * (rpm * math.pi / 30) ** 2 / 2 / 1000 * 1e-6
-    d, rise, throw = rod.radius * 2e3, budgets.get("oil", "feed_rise"), budgets.get("oil", "stroke") / 2
-    at_pin = pressure + spin * ((throw + rise) ** 2 + (d / 2) ** 2 - rise ** 2 - (budgets.get("oil", "main_journal") / 2) ** 2)
-    width, c = rod.width * 1e3, clearance / 1e3
-    return budgets.bearing_flow(d, [width / 2] * 2, c, at_pin, mu, budgets.get("oil", "eccentricity"), True) + 60000 * budgets.get("oil", "pumped") * d / 2 * c * width * 1e-9 * rpm / 60
+    throw, pin, lead = budgets.get("oil", "stroke") / 2, rod.radius * 1e3, math.radians(HOLE if angle is None else angle)
+    outlet = throw ** 2 + pin ** 2 + 2 * throw * pin * math.cos(lead)              # square of the distance from the crank's axis to the hole's mouth
+    return pressure + spin * (outlet - (budgets.get("oil", "main_journal") / 2) ** 2)
+
+
+def hole_supply(rod, films, inside, rpm, mu, angle, bore):
+    """Oil that one hole in the crankpin can push into the film, l/min, at each degree, and the film's pressure over the hole, MPa.
+
+    `films` and `inside` come from bending(). `angle` is the hole's place on the pin in degrees from the outward end of the throw, positive the way
+    the crank turns, and `bore` the diameter of its rounded mouth in mm. The oil spreads from the hole through the gap found there to both edges of the bearing, which
+    are at ambient pressure. Where the film's pressure is above the drilling's, oil goes back into the hole and the figure is negative."""
+    front, around = rod.train.cyl[0], shaped.AROUND
+    pin = math.pi / 2 - np.radians(np.arange(N)) - front["lean"]                 # the throw's outward end in the rod's axes
+    spot = np.rint((pin - math.radians(angle)) * around / (2 * math.pi)).astype(int) % around
+    gap, film_pressure = films[np.arange(N), spot] / 1e6, inside[np.arange(N), spot]
+    spread = -math.log(math.tan(math.pi * bore / 4e3 / rod.width))               # a round source midway between two open edges
+    return math.pi * gap ** 3 * (at_crankpin(rpm, rod, angle) * 1e3 - film_pressure * 1e6) / (6 * mu / 1e3 * spread) * 60000, film_pressure
+
+
+def side_leak(rod, films, inside, mu):
+    """Oil that the film's own pressure pushes out of the two sides of the bearing, l/min, at each degree. Across the width the pressure is taken as a parabola, as in a short bearing."""
+    slope = 4 * inside * 1e6 / rod.width
+    return 2 * ((films / 1e6) ** 3 / (12 * mu / 1e3) * slope).sum(1) * rod.radius * 2 * math.pi / shaped.AROUND * 60000
+
+
+def oil_flow(rpm, mu, clearance, rod):
+    """Oil through one rod bearing, l/min, from the sums of tools/budgets, at the oil pressure that tool takes at this speed."""
+    d, width, c = rod.radius * 2e3, rod.width * 1e3, clearance / 1e3
+    return budgets.bearing_flow(d, [width / 2] * 2, c, at_crankpin(rpm, rod), mu, budgets.get("oil", "eccentricity"), True) + 60000 * budgets.get("oil", "pumped") * d / 2 * c * width * 1e-9 * rpm / 60
 
 
 def by_place(place, pin, clearance):
@@ -152,7 +194,7 @@ def main():
         raise SystemExit("the method does not agree with the published figures; nothing written")
     if "--check" in sys.argv:
         return
-    global budgets, CRUISE, HEAT_CAPACITY
+    global budgets, CRUISE, HEAT_CAPACITY, HOLE
     import budgets
     import cylinder as cy
     import duty
@@ -170,8 +212,7 @@ def main():
     specs = {s["name"]: duty.Build(s, shared, tables, lean, raised) for s in duty.BUILDS}
 
     train, g = lc.custom_train()
-    rise = budgets.get("oil", "feed_rise")
-    hole = math.degrees(math.acos(rise / (g["pin_d"] / 2)))
+    HOLE = budgets.get("oil", "pin_lead")
     cold, warm = (1000 * budgets.clearance("rod", h) for h in (False, True))
     stand_in, _ = mod.train()
     crank = json.loads((ROOT / "tools/cranktrain/inputs.json").read_text())
@@ -252,6 +293,29 @@ def main():
             rows.append([e, f"{c:g}", show(rod.solve(lc.strongest(history[e, low], strong), low, supply, clearance=c)), show(rod.solve(history[e, top], top, supply, clearance=c)), show(rod.solve(p0, n0, supply, clearance=c))])
     out += table(["Engine", "Clearance, µm", "2,000 rpm, strongest cycles", "Limiter, full throttle, average cycle", "70 mph, adventure"], rows)
 
+    four = {"2,000 rpm, strongest cycles": (lc.strongest(history["Custom", 2000], strong), 2000, found["Custom", 2000][1]),
+            "5,000 rpm, strongest cycles": (lc.strongest(history["Custom", 5000], strong), 5000, found["Custom", 5000][1]),
+            "9,000 rpm, average cycle": (history["Custom", 9000], 9000, found["Custom", 9000][0]),
+            "9,000 rpm, no gas load": (still, 9000, found["Custom", 9000][2]),
+            "70 mph, adventure": held["Custom", "Adventure"][:3]}
+    out += ["## Bending of the custom rod", "", "The sums above take the bearing as rigid and round. Here the rod's big end bends under the film's own pressure and the rod's own mass, and the film is solved for the bent bore (`shaped.py`). "
+            "How far the bore bends for each load comes from the finite element sum of the rod and its cap as one piece (`bore-shape.json`). The bolts' preload, the shell, the bolts' own mass and bending of the crankpin are left out. "
+            "The closing across the joint is the change of the bore's diameter there that the loads would cause with the load spread as one wave of pressure round the bore.", ""]
+    piston, rows = bl.value(crank["masses"]["piston_group"], "piston_group"), []
+    feeds = {}
+    for name, (p, rpm, before) in four.items():
+        films, inside, own = bending(rods["Custom"], g, piston, p, rpm, before["mu"])
+        feeds[name] = (rpm, before["mu"], films, inside)
+        half = shaped.AROUND // 2
+        i = int(films.min(1).argmin())
+        rows.append([name, f"{-(own[:, 0] + own[:, half]).min():.0f}", um(before["least"]), um(films.min()), str(i), f"{inside.max():.0f}"])
+    out += table(["Case", "Most that the bore closes across the joint, µm", "Least film, rigid, µm", "Least film with bending, µm", "At, degrees after firing top dead centre", "Highest oil pressure, MPa"], rows)
+    p, rpm, before = four["9,000 rpm, average cycle"]
+    check = bending(rods["Custom"], g, piston, p, rpm, before["mu"], 1000)[0].min()
+    if abs(check / before["least"] - 1) > 0.1:
+        raise SystemExit(f"with a stiff rod, shaped.py gives {check:.2f} um and film.py {before['least']:.2f}")
+    out += [f"As a check, the same method with the rod made 1,000 times as stiff gives {check:.1f} µm at 9,000 rpm, where the mobility method gives {before['least']:.1f} µm.", ""]
+
     p2 = lc.history(lc.capped(specs["Custom"], 2000, tn.ADV["torque_cap_lower"])[0])
     lower = rods["Custom"].solve(lc.strongest(p2, strong), 2000, supply)
     e = "Modified original"
@@ -271,9 +335,25 @@ def main():
         rows.append([f"{rpm:,}", *(two(x.solve(q, rpm, supply)) for x in (rods[e], lighter) for q in (p, lc.strongest(p, strong)))])
     out += table(["rpm", "Average cycle, µm", "Strongest cycles, µm", f"Average cycle, {light_share:.0%} of the mass, µm", f"Strongest cycles, {light_share:.0%} of the mass, µm"], rows)
     cases = {"2,000 rpm, strongest cycles": found["Custom", 2000][1], "5,000 rpm, strongest cycles": found["Custom", 5000][1], "9,000 rpm, average cycle": found["Custom", 9000][0], "70 mph, adventure": held["Custom", "Adventure"][2]}
-    out += ["## Oil holes in the crankpin, custom engine", "", f"The cross drilling leaves the crankpin at two places, {hole:.0f}° either side of the outward end of the throw. A hole spoils the film where it passes over the thin part, and the sums above leave that out. "
-            "The table gives the least film, in µm, while the thinnest spot lies in each part of the pin. Angles are from the outward end of the throw, positive the way the crank turns. The rows that hold an oil hole are marked.", ""]
-    out += table(["Part of the pin", *cases], [[f"{s}° to {s + 30}°" + (" (oil hole)" if s <= hole < s + 30 or s <= -hole < s + 30 else ""), *(um(c["places"][s]) if c["places"][s] is not None else "never there" for c in cases.values())] for s in range(-180, 180, 30)])
+    out += ["## Oil hole in the crankpin, custom engine", "", f"The oil leaves the crankpin through one hole, {HOLE:g}° ahead of the outward end of the throw. Before D-66 there were two, {OLD:g}° either side of it. A hole spoils the film where it passes over the thin part. "
+            "The table gives the least film of a rigid bearing, in µm, while the thinnest spot lies in each part of the pin. Angles are from the outward end of the throw, positive the way the crank turns.", ""]
+    marks = lambda s: "".join(f" ({name})" for name, at in (("oil hole", HOLE), ("leading hole before", OLD), ("trailing hole before", -OLD)) if s <= at < s + 30)  # noqa: E731
+    out += table(["Part of the pin", *cases], [[f"{s}° to {s + 30}°" + marks(s), *(um(c["places"][s]) if c["places"][s] is not None else "never there" for c in cases.values())] for s in range(-180, 180, 30)])
+
+    drill = budgets.get("oil", "pin_hole")
+    out += ["### Oil that the holes pass", "", f"The film's own pressure pushes oil out of the sides of the bearing. The holes have to replace it. The table gives the share of that loss that each layout passes over a whole cycle, for the bent bore. Oil that is pushed back into a hole is taken off. "
+            f"Each hole is drilled {drill:g} mm and its rounded mouth is taken as {drill + ROUNDING:g} mm. The oil spreads from the hole through the gap there to both open edges, and what the moving surface drags along with it is left out.", ""]
+    layouts = {f"One hole at {HOLE:g}° (D-66)": [HOLE], f"One hole at {OLD:g}°": [OLD], f"Two holes at {OLD:g}° and -{OLD:g}° (before)": [OLD, -OLD], f"Two holes at {HOLE:g}° and -{HOLE:g}°": [HOLE, -HOLE], f"One hole at {HOLE - 10:g}°": [HOLE - 10], f"One hole at {HOLE + 10:g}°": [HOLE + 10]}
+    lost = {n: side_leak(rods["Custom"], films, inside, mu).mean() for n, (rpm, mu, films, inside) in feeds.items()}
+    rows, back = [["Loss at the sides, l/min", *(f"{v:.2f}" for v in lost.values())]], []
+    for name, angles in layouts.items():
+        got = {n: [hole_supply(rods["Custom"], films, inside, rpm, mu, x, drill + ROUNDING) for x in angles] for n, (rpm, mu, films, inside) in feeds.items()}
+        rows.append([name, *(f"{sum(q.mean() for q, _ in v) / lost[n]:.0%}" for n, v in got.items())])
+        back.append([name, *(f"{max(p.max() for _, p in v):.0f}" for v in got.values())])
+    out += table(["Layout", *feeds], rows)
+    out += ["The layouts that spoil no thin film do not replace the whole loss that the film sums assume. The real film is therefore only partly full of oil over part of the cycle. It then loses less at its sides, and it is thinner than the sums above say by an amount that is not worked out here.", "",
+            "Highest film pressure over a hole, MPa. Where it is high, the hole lets the load press oil out of the film.", ""]
+    out += table(["Layout", *feeds], back)
     (HERE / "results.md").write_text("\n".join(out).rstrip() + "\n")
     print("written", (HERE / "results.md").relative_to(ROOT))
 

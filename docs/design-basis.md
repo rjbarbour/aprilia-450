@@ -164,19 +164,20 @@ Both engines keep the original's V angle ([README](../README.md)), with both rod
 | Quantity | Custom engine | Modified original |
 |---|---|---|
 | Counterweight against the best value | 99%, with two tungsten alloy plugs in each web (D-35) | not known; the crank has not been measured |
-| Shaking force at 9,000 rpm | 3.9 kN; it would be 3.8 kN with the best counterweight | not known |
+| Shaking force at 9,000 rpm | 4.1 kN; it would be 3.8 kN with the best counterweight | not known |
 | Lowest crank fatigue factor, average cycle; target 1.5 (assumed) | 1.61 on the upper torque estimate, at 6,000 and 7,000 rpm; 1.75 at 42 N m, at 2,000 rpm | not known |
 | The same in the strongest cycles; proposed limit 1.0 | 1.32 on the upper torque estimate, at 7,000 rpm | not known |
+| Lowest factor at the edges of the oil holes (D-66) | 3.17 on the upper torque estimate, at the hole in the crankpin | not applicable |
 | Lowest factor round the balance plugs, with their press fit (D-50) | 2.04 on the upper torque estimate | not applicable |
-| Lowest factor of the rod with its cap, strongest cycles; target 1.5 (assumed) | 2.04 on the upper torque estimate, at 9,000 rpm | inertia load cut to 76% of that at 11,500 rpm |
+| Lowest factor of the rod with its cap, strongest cycles; target 1.5 (assumed) | 2.03 on the upper torque estimate, at 9,000 rpm | inertia load cut to 76% of that at 11,500 rpm |
 | The same at 9,900 rpm with no gas load | 2.27 | not worked out |
-| Rod bolts, fatigue factor | 1.7 at 9,000 rpm, 1.4 at 9,900 rpm | not worked out |
+| Rod bolts, fatigue factor (D-60) | 2.0 at 9,000 rpm, 1.6 at 9,900 rpm | not worked out |
 
-All are calculated: balance in [`tools/cranktrain`](../tools/cranktrain/results.md); the crank on the [average cycle](../model/checks/results-1798103462-e7ac/wall_crank_upper_torque.txt), in the [strongest cycles, with the rod](../model/checks/results-1798116223-cf5a/crank_rod_strongest.txt), and [round the plugs](../model/checks/results-1798138598-88ef/crank_plug_fit.txt); the [rod at 9,900 rpm](../model/checks/results-1798089238-b311/rod_fatigue.txt); the [rod bolts](../model/checks/results-1798089238-b311/rod_bolts.txt); and the modified engine in [`tools/modified`](../tools/modified/results.md). The strengths are assumed or recalled.
+All are calculated: balance in [`tools/cranktrain`](../tools/cranktrain/results.md); the crank on the [average cycle](../model/checks/results-1798103462-e7ac/wall_crank_upper_torque.txt), in the [strongest cycles](../model/checks/results-1798116223-cf5a/crank_rod_strongest.txt), [round the plugs](../model/checks/results-1798138598-88ef/crank_plug_fit.txt) and [at the oil holes](../model/checks/results-1798161279-c80a/crank_oil_holes.txt); the [rod in the strongest cycles](../model/checks/results-1798156838-e9d7/rod_fatigue.txt) and, as drawn before D-60, [at 9,900 rpm](../model/checks/results-1798089238-b311/rod_fatigue.txt); the [rod bolts](../model/checks/results-1798156838-e9d7/rod_bolts.txt); and the modified engine in [`tools/modified`](../tools/modified/results.md). The strengths are assumed or recalled.
 
 **Basis**
 
-1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the inertia loads on the rods by 21% (calculated, load rising with the square of speed). The rod keeps a factor of 2.27 there, but the rod bolts fall to 1.4 (table above). An earlier and simpler test, which allows a repeated pull of 0.33 of the yield strength (assumed), gives the rod 1.86 at 9,000 rpm and 1.36 at 10,500, which is below the target (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)). The limiter stays at 9,000 rpm until a titanium supplier's fatigue figure is held (proposal).
+1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the inertia loads on the rods by 21% (calculated, load rising with the square of speed). The rod keeps a factor of 2.27 there, and the rod bolts keep 1.6 (table above). An earlier and simpler test, which allows a repeated pull of 0.33 of the yield strength (assumed), gives the rod 1.86 at 9,000 rpm and 1.36 at 10,500, which is below the target (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)). The limiter stays at 9,000 rpm until a titanium supplier's fatigue figure is held (proposal).
 2. **The crank is weakest at the grooves beside the crankpin.** The oil drilling passes close under one of them. On the crank before the plugs, a 5 mm drilling gave a factor of 1.42 and the 3 mm drilling now drawn gave 1.53, in the same load case (calculated, [drillings compared](../model/checks/results-1798071962-5505/crank_drilling.txt), D-20). The plugs change the factor there by about 1% (calculated, [record](../model/checks/results-1798089238-b311/crank_fatigue.txt)).
 3. **The custom crank has a twisting resonance inside its speed range, and it sets the strength that the rotor's joint needs.** The alternator rotor twists against the crank at about 1,022 Hz. Pulses of the gas pressure meet that frequency near 7,660, 8,170 and 8,760 rpm (calculated, [`twist.md`](../tools/cranktrain/twist.md)).
    - *Load.* At full throttle with the raised inlet, the torque between the rotor and the crank peaks at 159 to 245 N m, for damping of 4% to 1% (assumed). With a rigid shaft it would be at most 105 N m. In the strongest cycles at 42 N m it reaches 302 N m with 1% damping.
@@ -269,19 +270,31 @@ The film wanted is 1.5 µm, because King says that mixed lubrication, with some 
 |---|---|---|
 | Full throttle, 2,000 rpm, average cycle | 0.6 | 0.6 |
 | The same, strongest cycles | 0.5 | 0.5 |
-| Full throttle, 5,000 rpm, average cycle | 1.5 | 1.2 |
+| Full throttle, 5,000 rpm, average cycle | 1.4 | 1.2 |
 | Full throttle, 8,000 rpm, the adventure limiter | 1.0 | 0.8 |
 | Full throttle at the sport limiter | 0.9 | 0.6 |
 | Steady 70 mph, both tunings | 1.4 | 1.1 |
 | The same, with oil arriving at 140 °C | 1.1 | 0.9 |
 
-All are calculated. The clearance on the radius when warm is 21 µm in the custom engine and 15 µm in the modified one, the middle of Aprilia's range. Both tunings give the same film at the same speed and torque. On six published cases the method gives films 5% to 16% thinner than the published calculation. The sum takes the bearing as rigid, round, parallel and always full of oil. Tilt and a poor oil supply would make the film thinner. The custom engine's big-end bore is also calculated to close in by about 50 µm across the joint at 9,000 rpm ([`model/README.md`](../model/README.md), known faults), which is more than its warm clearance of 42 µm on the diameter. Its effect on the film has not been calculated. Oil thickens under pressure, which would make the film thicker (recalled).
+All are calculated. The clearance on the radius when warm is 21 µm in the custom engine and 15 µm in the modified one, the middle of Aprilia's range. Both tunings give the same film at the same speed and torque. On six published cases the method gives films 5% to 16% thinner than the published calculation. The sum takes the bearing as rigid, round, parallel and always full of oil. Tilt and a poor oil supply would make the film thinner. Oil thickens under pressure, which would make the film thicker (recalled).
+
+A second sum lets the custom rod's big end bend under the oil's pressure and the rod's own mass (issue #259). Its bore then closes by up to 37 µm across the joint at 9,000 rpm. The film gets thicker, because the bent bore follows the crankpin more closely and spreads the load. All of the figures below are calculated.
+
+| Least film in the custom engine, µm | Rigid rod | Rod that bends |
+|---|---|---|
+| Full throttle, 2,000 rpm, strongest cycles | 0.5 | 0.9 |
+| Full throttle, 5,000 rpm, strongest cycles | 1.3 | 1.6 |
+| Full throttle, 9,000 rpm, average cycle | 0.9 | 1.4 |
+| 9,000 rpm, no gas load | 1.2 | 1.5 |
+| Steady 70 mph, adventure tuning | 1.4 | 1.8 |
+
+The second sum leaves out the bolts, the shell and bending of the crankpin, and it was not compared with a published case of a bending rod. The points below therefore use the rigid figures, which are the lower ones.
 
 1. **Compare the figures with the original's.** The same sum gives the unmodified original 0.6 µm at 2,000 rpm and 0.6 µm at 11,500 rpm in the average cycle (calculated). The custom engine's film is therefore about as thin as that of a bearing already in service, but neither engine reaches the 1.5 µm wanted.
-2. **Hours at 70 mph need cool oil.** The custom engine reaches 1.5 µm there if the oil arrives at 115 °C or less (calculated). The modified engine would need about 85 °C, which is lower than such an engine is likely to run (inferred). **Proposal:** size the custom engine's oil cooler to deliver oil at 115 °C or less at a steady 70 mph, and not the 120 °C of section 7.
+2. **Hours at 70 mph need cool oil.** With a rigid rod, the custom engine reaches 1.5 µm there if the oil arrives at about 112 °C or less. With a rod that bends, it reaches 1.8 µm with oil at 120 °C (both calculated). The modified engine would need about 85 °C, which is lower than such an engine is likely to run (inferred). **Proposal:** size the custom engine's oil cooler to deliver oil at 115 °C or less at a steady 70 mph, and not the 120 °C of section 7.
 3. **The two demands on the shell material conflict.** King prefers aluminium-silicon where the film is often 1.5 µm or less, but rates it at 55 MPa, below the load at low speed. **Proposal:** ask the maker for a shell of the strength in point 1 of the basis above that also tolerates frequent metal contact, and send these film figures with the enquiry.
 4. **A tighter clearance does not solve it.** Between 10 and 30 µm warm, the custom engine's least film at 2,000 rpm changes only from 0.6 to 0.4 µm. A tighter bearing runs much hotter: at the limiter the oil in the film reaches 193 °C at 10 µm, against 151 °C at 20 µm (calculated). **Proposal:** keep the custom engine's clearance as drawn, 25 µm cold, until a shell maker has answered.
-5. **One of the two oil holes in the custom engine's crankpin is badly placed.** The cross drilling comes out 61° either side of the outward end of the throw. At full throttle and 2,000 rpm, in the strongest cycles, the film is 0.6 µm at the trailing hole and 0.5 µm, the thinnest, just beside it. Near the leading hole the film stays at 2.5 µm or more in the cases checked (calculated). **Proposal:** drill the crankpin to the leading side only. The crank's strength and the oil supply have to be checked before the model is changed.
+5. **The custom crankpin now has one oil hole, 40° ahead of the throw** (D-66). It had two, 61° either side of the throw. In the strongest cycles at 2,000 rpm the thinnest film passes beside the trailing one, and the film's pressure there reaches 91 MPa, so that hole lets oil out of the film. The one hole at 40° passes 24% to 73% of the oil that the film loses at its sides, and the two at 61° passed 18% to 37% (calculated). **Because the hole does not replace the whole loss, the real film is thinner than the table above says.** By how much has not been calculated.
 6. **More torque in the middle of the range changes the film little.** On the upper torque estimate, the least film from 5,000 rpm upwards is up to 0.04 µm thinner in the average cycle and up to 0.11 µm thinner in the strongest cycles than at 42 N m (calculated, same tool). At 2,000 rpm it is about 0.05 µm thicker. The conclusions above stay the same.
 
 ### Gearbox bearings
@@ -366,7 +379,7 @@ These points are **unsettled** and wait for #13:
 2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 165 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
 3. **The loss of pressure in the cooler's core is not known.** The way round it is calculated to lose 44 kPa at 9,000 rpm, without the core, against an allowance of 50 kPa (assumed). An earlier figure of 98 kPa took the pump's whole delivery through the cooler, but the relief valve stands before it and spills about a third of that oil. Wider unions and elbows would still help. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
 4. **The oil galleries cross the case joint with only sealant between them.** A leak there would starve the bearings (inferred). The seal belongs with the joint's tightening on #14.
-5. **The crankpin should be drilled to its leading side only** (proposal, section 6). The crank's strength and the oil supply have to be checked first.
+5. **The crankpin has one oil hole, 40° ahead of the throw** (D-66, section 6).
 6. **The design oil temperature is still a proposal:** 120 °C in the tank at a steady 70 mph (assumed), or 115 °C where the oil reaches the rod bearings (section 6). The rod bearing's film is calculated with the viscosity of a 10W-60 oil at the temperature in the bearing. The main bearing's film still uses an assumed 7 mPa·s.
 
 **Basis, modified engine.** Keep Aprilia's circuit. Renew the pump shaft seals if the rebuild did not, clean the head jets (draft, D-18), and fit the larger oil volume. Start from 25 hours between changes, with an oil sample at about 12 (D-15).
