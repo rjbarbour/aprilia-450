@@ -227,7 +227,7 @@ part "Cylinder head" {
   // rough: the holes stop 1 mm short of the chain tunnel, so the point of the drill can break through. The two screws need thread sealant
   tensioner_taps = hole(tensioner_seat, at: [[0, 15], [0, -15]], thread: "M6", depth: 9, thread_depth: 8.5)
 
-  inlet_taps = hole(inlet_face, at: [[27.9, 16.25], [-27.9, -16.25]], thread: "M6", depth: 13, thread_depth: 12)
+  inlet_taps = hole(inlet_face, at: [[27.9, 16.25], [-27.9, -16.25]], thread: "M6", depth: 12, thread_depth: 11)
 
   // Spark plug well and thread
   // why: the plug's thread is 19 mm long, so its seat stands that far above the chamber roof and the thread ends level with the roof
