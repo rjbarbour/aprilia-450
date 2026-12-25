@@ -1,4 +1,4 @@
-Build of model version 1798173458-2118 (model/README.md).
+Build of model version 1798173832-a911 (model/README.md).
 561 bodies, 40.117 kg. No overlaps at the drawn pose, in the quick look at the meshes.
 The bodies whose mass differs from version 1798172564-26d1, or that are new:
 
