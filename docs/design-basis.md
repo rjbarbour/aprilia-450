@@ -286,12 +286,12 @@ All are calculated. The clearance on the radius when warm is 21 µm in the custo
 
 ### Gearbox bearings
 
-Both engines carry over the gearbox. The four bearings differ in kind and in their positions along the shafts, so each engine has its own column. The lives are for about 45 N m at full throttle.
+Both engines carry over the gearbox. The custom engine's input shaft has a larger left bearing. The four bearings differ in kind and in their positions along the shafts, so each engine has its own column. The lives are for about 45 N m at full throttle.
 
 | Bearing | Size | Modified engine, with D-30: kind, rating, basic life over the reference ride | Custom engine, as drawn |
 |---|---|---|---|
-| Input shaft, left | 17 x 40 x 12 | ball, 9.95 kN, about 1,770 h | ball, 9.95 kN, about 2,030 h |
-| Input shaft, clutch side | 25 x 52 x 15 | roller, 32.5 kN, about 38,800 h; as Aprilia fitted it: ball, 14.8 kN, about 1,770 h | roller, 32.5 kN, about 34,950 h |
+| Input shaft, left | 17 x 40 x 12; custom engine 17 x 47 x 14 | ball, 9.95 kN, about 1,770 h | ball, 14.3 kN, about 6,220 h (decision D-71) |
+| Input shaft, clutch side | 25 x 52 x 15 | roller, 32.5 kN, about 38,800 h; as Aprilia fitted it: ball, 14.8 kN, about 1,770 h | roller, 32.5 kN, about 34,520 h |
 | Output shaft, sprocket side | 25 x 52 x 15 | roller, 32.5 kN, about 6,490 h | roller, 32.5 kN, about 8,400 h |
 | Output shaft, right | 17 x 47 x 14 | ball, 14.3 kN, about 14,630 h | ball, 14.3 kN, about 11,200 h |
 
@@ -306,7 +306,7 @@ The lives are calculated by ISO 281 with a shock factor of 1.5 (assumed), in [`t
 | Modified engine, as Aprilia fitted them | 960 h | 840 h | 730 h |
 | Modified engine, with D-30's roller bearing at the clutch end | 1,640 h | 1,370 h | 1,160 h |
 
-The custom engine's set reaches about 1,690 hours at 42 N m and 1,220 on its upper torque estimate (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). It has the same two roller bearings since decision D-61. That decision also put its gears in the original's order. With a ball bearing at the clutch end the set would reach about 720 hours on the upper estimate (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
+The custom engine's set reaches about 3,150 hours at 42 N m and 2,360 on its upper torque estimate (calculated, [`tools/loadcases`](../tools/loadcases/results.md)). It has the same two roller bearings since decision D-61. That decision also put its gears in the original's order. With a ball bearing at the clutch end the set would reach about 980 hours on the upper estimate (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 
 **Ways to lengthen the modified engine's life.** Each was worked out in [`gearbox.md`](../tools/modified/gearbox.md):
 

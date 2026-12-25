@@ -731,7 +731,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves. The selector shaft leaves the case where the original's does, within the 5 mm to which its place was scaled.
 
-**Not settled.** At 47.5 N m in second gear the left ball bearing of the input shaft carries 5.2 kN against a static rating of 4.75 kN (calculated, `gear_loads.txt`). The first drafts' order put 6.4 kN on it in first gear. The original has a bearing of the same size there and second gear at the same end (documented), so it should see a similar load. A roller bearing there could not take the clutch release's push. Issue #294 asks for a larger ball bearing. The strength of the case halves was worked out with first gear at the other end and has to be checked again.
+**Not settled.** At 47.5 N m in second gear the left ball bearing of the input shaft carries 5.2 kN against a static rating of 4.75 kN (calculated, `gear_loads.txt`). The first drafts' order put 6.4 kN on it in first gear. The original has a bearing of the same size there and second gear at the same end (documented), so it should see a similar load. A roller bearing there could not take the clutch release's push. Decision D-71 replaces it with a larger ball bearing. The strength of the case halves was worked out with first gear at the other end and has to be checked again.
 
 The places of the drum and of the fork shafts were scaled from photographs to about 5 mm and then moved by up to 5 mm to fit. An original gear set and selector have to be measured before the case is made.
 
@@ -753,9 +753,11 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | Let the larger clutch-side bearing take the push | Its outer ring goes in from the gearbox, so nothing holds it against an inward push. It would need a plate and screws inside the gearbox |
 | Keep the 25 mm seal and end the spacer outside it | The nut's clamp could then not reach the bearing |
 
-**Not settled.** The margin at the left bearing is small. The clutch to be bought must not push with more than about 2.3 kN, or the bearing has to change. The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
+**Not settled.** The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
 
 **Changed by D-61.** The clutch-side bearing is now a roller bearing, NJ 205 ECP, because first gear moved to that end. The rib of its inner ring is on the gearbox side, so the path of the push above stays as it is. The collar is 2.4 mm long, because first gear stands behind it.
+
+**Changed by D-71.** The left bearing is now a 6303, whose limit for a steady axial load is 3.28 kN. The push of 2.27 kN is 69% of that. The figures for the 6203 above are kept as the reason for the change.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -782,3 +784,37 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. No case half, barrel or head changes shape.
 
 Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
+
+## D-71 A larger left bearing on the custom engine's input shaft (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #294. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`gear_loads.txt`](../model/checks/results-294/gear_loads.txt) and [`clutch.txt`](../model/checks/results-294/clutch.txt).
+
+The left end of the gearbox input shaft now runs in a 6303 ball bearing, 17 x 47 x 14 mm, in place of a 6203, 17 x 40 x 12 mm.
+
+| | 6203, the original's size | 6303, chosen |
+|---|---|---|
+| Static rating (documented, SKF: [6203](https://uk.rs-online.com/web/p/ball-bearings/1440838), [6303](https://uk.rs-online.com/web/p/ball-bearings/2868202)) | 4.75 kN | 6.55 kN |
+| Rating over the greatest load, 5.2 kN in second gear at 47.5 N m, without a shock factor | 0.92 | 1.26 |
+| Push of the clutch release, 2.27 kN, as a share of the limit for a steady axial load ([SKF](https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf), documented) | 96% | 69% |
+| Dynamic rating (documented, same sources) | 9.95 kN | 14.3 kN |
+| Basic life over the reference ride of `tools/duty`, with its shock factor of 1.5 (assumed) | 2,028 h | 6,215 h |
+| Life of the four gearbox bearings as a set | 1,500 h | 2,844 h |
+
+- **Reason.** Torque in second gear loads the 6203 above its static rating, and the clutch release leaves it almost no margin for a clutch that pushes harder. The original has a bearing of the same size there, and second gear beside it (documented), so it should see a similar load. The change therefore adds margin. It does not correct a failure that has been seen.
+- **With the shock factor of 1.5** the load in second gear is 7.8 kN, which is 1.2 times the static rating of the 6303. A short load of that size can leave small dents in the bearing's tracks and make it noisier.
+- **Left case half.** The seat is 47 mm across and 14 mm deep. At least 4.9 mm of metal is left round it and 5.1 mm behind it (sampled in the model, [`bearingwall.txt`](../model/checks/results-294/bearingwall.txt)).
+- **Retaining plate of the output bearing.** It has three equal notches, because the wall round the wider seat passes through its edge. The ring is 5 mm wide at a notch and still covers the outer ring of the output bearing.
+- **Sprocket guard screws.** Both change from M6 x 20 to M6 x 12, and their holes from 15.5 to 8 mm deep, so that the lower hole ends 4 mm before the level of the seat. The screws hold over 6 mm of thread.
+- **Input shaft.** It does not change, because it comes from the original engine. As drawn, its end fills 12 of the bearing's 14 mm.
+- **Weight.** The engine is 0.06 kg heavier (measured in the model).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the 6203 | The margins in the table above |
+| A roller bearing of the 6203's size, NUP 203 ECP, 14.3 kN static (documented, [SKF](https://uk.rs-online.com/web/p/roller-bearings/2101448)) | Its ribs should not carry the release's push while no radial load is on the bearing (recalled), and no other bearing holds the shaft against that push |
+
+**Not settled.** The shoulder on the shaft that takes the push is drawn 20 mm across, which leaves a step of 1.5 mm round the 17 mm end. SKF asks for a wider shoulder for a 6303, about 22.6 mm (recalled). The original shaft has to be measured, and a hardened washer may be needed. The strength of the left case half was not solved again with the wider seat.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original shaft whose end or shoulder does not suit the wider bearing.

@@ -39,8 +39,8 @@ Over the whole ride of that tuning. The gearbox figures carry the shock factor o
 | Working life, h | 500 | 1,000 | 1,000 | 500 | 1,000 | 1,000 |
 | The same, km | 21,017 | 59,871 | 59,871 | 21,017 | 59,871 | 59,871 |
 | Firings of each cylinder in that life, millions | 56 | 130 | 130 | 56 | 130 | 130 |
-| Gearbox bearings as a set, h | 1,642 | 1,925 | 2,490 | 1,688 | 2,004 | 2,615 |
-| Shortest of the four, h | 2,163 | 3,160 | 4,722 | 2,315 | 3,431 | 5,186 |
+| Gearbox bearings as a set, h | 1,642 | 1,925 | 2,490 | 3,154 | 3,132 | 3,760 |
+| Shortest of the four, h | 2,163 | 3,160 | 4,722 | 7,095 | 7,059 | 7,269 |
 | Mean heat to oil, kW | 1.8 | 2.2 | 2.2 | 1.8 | 2.2 | 2.2 |
 | Mean heat to coolant, kW | 4.2 | 5.2 | 5.2 | 4.2 | 5.2 | 5.1 |
 | Fuel, l/100 km | 4.6 | 4.2 | 4.1 | 4.7 | 4.2 | 4.2 |
@@ -104,11 +104,11 @@ Life if the motorcycle did nothing else. The gearbox figures are ISO 281 rating 
 | Modified original | 15/48, 113 km/h | 4,063 | 1,630 and 5,633 | 2,233 and 7,537 (output, right) | 3,000 | 9,000 |
 | Modified original | 15/44, 113 km/h | 3,725 | 1,363 and 4,713 | 1,877 and 6,336 (output, right) | 3,273 | 9,818 |
 | Modified original | 15/42, 113 km/h | 3,556 | 1,237 and 4,281 | 1,710 and 5,770 (output, right) | 3,429 | 10,286 |
-| Custom | 15/48, 113 km/h | 4,063 | 1,766 and 6,164 | 2,569 and 8,670 (output, right) | 3,000 | 9,000 |
-| Custom | 15/44, 113 km/h | 3,725 | 1,473 and 5,142 | 2,158 and 7,283 (output, right) | 3,273 | 9,818 |
-| Custom | 15/42, 113 km/h | 3,556 | 1,336 and 4,667 | 1,966 and 6,634 (output, right) | 3,429 | 10,286 |
+| Custom | 15/48, 113 km/h | 4,063 | 1,861 and 6,507 | 2,569 and 8,670 (output, right) | 3,000 | 9,000 |
+| Custom | 15/44, 113 km/h | 3,725 | 1,551 and 5,427 | 2,158 and 7,283 (output, right) | 3,273 | 9,818 |
+| Custom | 15/42, 113 km/h | 3,556 | 1,406 and 4,923 | 1,966 and 6,634 (output, right) | 3,429 | 10,286 |
 | Modified original | 15/42, 130 km/h | 3,556 | 482 and 1,670 | 677 and 2,286 (output, right) | 3,429 | 10,286 |
-| Custom | 15/42, 130 km/h | 3,556 | 517 and 1,810 | 779 and 2,629 (output, right) | 3,429 | 10,286 |
+| Custom | 15/42, 130 km/h | 3,556 | 543 and 1,906 | 779 and 2,629 (output, right) | 3,429 | 10,286 |
 
 Aprilia's intervals are taken as the crank turns of the same distance in fifth gear on the standard sprockets, 4,063 a km. Lower gears make more turns, so this is the least the chart can stand for.
 

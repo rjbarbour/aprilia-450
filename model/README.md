@@ -478,7 +478,7 @@ The engine needs 122 N m at the clutch, and the design basis asks for 180. The t
 1. The lever is calculated at 57 N, for an assumed lever ratio and cable. Nobody has tried it. If the engine oil is fixed at a high-friction grade, springs a quarter weaker would still hold 180 N m, even on worn plates (calculated).
 2. In cold oil the released clutch is calculated to drag with up to 41 N m at idle, as an upper bound with every gap full of oil. In hot oil the figure is 2.3 N m.
 3. With new plates released, the nose presses on the release piece with 2.3 kN, at about 1,400 MPa along a line (calculated). Both are hardened, but no limit for this contact was sourced.
-4. The release pushes the input shaft against its left bearing with 2.27 kN, which is 96% of the 2.38 kN that the bearing may carry as a steady axial load ([calculated](checks/results-278/clutch.txt); limit documented there). A clutch that pushes harder would need another bearing.
+4. The release pushes the input shaft against its left bearing, a 6303, with 2.27 kN. That is 69% of the 3.28 kN that the bearing may carry as a steady axial load ([calculated](checks/results-294/clutch.txt); limit documented there; decision D-71).
 5. Friction between the nose and the piece still pushes the piece sideways, with up to about 230 N at an assumed friction coefficient of 0.10 (calculated). The thrust needle bearing that locates the piece is not made for side load (recalled).
 6. A Rekluse automatic clutch is still possible in principle. Whether one accepts this release has to be asked of the maker.
 7. The brake pedal and the rider's boot are not in the mock-up, and the cover now stands out 11.5 mm further at the release shaft than before the release was drawn.
