@@ -57,7 +57,7 @@ part "Cylinder head" {
   deep_box = cut(deep_plan, depth: top - 46)
   sketch shallow_plan on xy(top) { pocket = rect(108, 52, center: [0, -40], corner: 6) }
   shallow_box = cut(shallow_plan, depth: top - 72)
-  sketch sump_plan on xy(58) { pocket = rect(10, 10, center: [52.5, 48], corner: 3) }
+  sketch sump_plan on xy(58) { pocket = rect(7.5, 7.5, center: [53.75, 49.75], corner: 3) }
   sump = cut(sump_plan, depth: 14)
   // Walls that carry the camshaft journals and the rocker pins
   sketch web_plan on xy(46) { webs = rect(10, 80, center: [28, -27], corner: 4.8) + rect(10, 80, center: [-28, -27], corner: 4.8) }
@@ -246,11 +246,11 @@ part "Cylinder head" {
   let slot_out = 48
   // Slots in the gasket face, over the barrel's jacket
   sketch slot_plan on xy(12) {
-    slots = (circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -40], [70, 47]]) + polygon([[0, 0], [-70, -40], [-70, 47]]))
+    slots = round((circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -38], [70, 47]]) + polygon([[0, 0], [-70, -23], [-70, 47]])), 2)
   }
   slots = cut(slot_plan, depth: 12)
   // Side chambers. The +x one is low at its valley end, so that no air stays there
-  sketch side_low_plan on xy(20) { low = polygon([[49.5, -26], [38.5, -27.5], [38.5, -12], [32, 0], [32, 4], [49.5, 4]], corner: [3, 3, 2, 3, 0, 0]) }
+  sketch side_low_plan on xy(20) { low = polygon([[49.5, -26], [38.5, -27.5], [38.5, -12], [32, 0], [32.75, 4], [49.5, 4]], corner: [3, 3, 2, 3, 0, 0]) }
   side_low = cut(side_low_plan, depth: 10)
   sketch side_a_plan on xy(core_top) { side = polygon([[49.5, -6], [35.3, -6], [32, 0], [33.5, 8], [34.5, 17], [31.5, 28], [49.5, 28]], corner: [3, 1, 2, 3, 3, 3, 3]) }
   side_a = cut(side_a_plan, depth: core_top - 10)
@@ -264,13 +264,13 @@ part "Cylinder head" {
   // why: the floor is 32.7 up, not 31.5, to leave 4 mm of metal over the exhaust ports (#240)
   deck = cut(deck_plan, depth: core_top - 32.7)
   // why: a sharp edge at the top of this space gave a fatigue factor below 1 on a fine mesh, and it kept falling as the mesh got finer (#249, D-51). The whole edge now has a 4 mm radius, and the drilling to the exhaust valves comes out in the flat roof
-  core_edge = fillet(edges(near: [0, 39.5, core_top]) + edges(near: [-25, -6, core_top]), 4)
+  core_edge = fillet(edges(near: [0, 39.5, core_top]) + edges(near: [-25, -6, core_top]), 5)
   plug_post = tube(along: [[0, 0, core_top - cove - 0.5], [0, 0, core_top + 0.5]], d: 28.6, wall: 3.8)
   // why: the guides lean, and a round post under each left only 0.6 mm of metal at the top of this space. A sleeve that follows the guide keeps 2.5 mm all round it
   ex_sleeve_a = tube(along: [[ex_x, ex_y + 24 * su, seat_z + 24 * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
   ex_sleeve_b = tube(along: [[-ex_x, ex_y + 24 * su, seat_z + 24 * cu], [-ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
   // why: the same for the posts round the spark plug and the exhaust valve guides, where they meet the roof. The back wall stands 2 mm further out to leave room for both radii
-  post_edges = fillet(edges(near: [18.2, 18.3, core_top]) + edges(near: [-18.2, 18.3, core_top]) + edges(near: [0, 14.3, core_top]) + edges(near: [14.5, 33.5, core_top]) + edges(near: [-14.5, 33.5, core_top]), 1.5)
+  post_edges = fillet(edges(near: [18.2, 18.3, core_top]) + edges(near: [-18.2, 18.3, core_top]) + edges(near: [0, 14.3, core_top]) + edges(near: [14.5, 33.5, core_top]) + edges(near: [-14.5, 33.5, core_top]), 2)
   // why: the foot of the exhaust guides' posts gave 1.51 when it was sharp, and the radius at the foot of the back wall keeps the metal over the exhaust ports as thick as before
   post_feet = fillet(edges(near: [14.5, 31, 32.7]) + edges(near: [-14.5, 31, 32.7]) + edges(near: [14.5, 16, 32.7]) + edges(near: [-14.5, 16, 32.7]), 1.5)
   back_foot = fillet(edges(near: [0, 39.5, 32.7]), 2)

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Lowest fatigue factors of the cylinder head, from the output of stress.py.
 
-    python3 tools/strength/head/fatigue.py STRESS.npz [--tension] [--studs=FULL,WARM] [share of the clamping force on the bead ...: 1 0.6 0.4]
+    python3 tools/strength/head/fatigue.py STRESS.npz [--tension] [share of the clamping force at the bore's edge ...]
 
 Each cycle runs from the clamped head to the clamped head with the cylinder's peak pressure in it. Goodman's line, on the
 worst plane, at the strength for each point's own temperature. Only planes whose cycle reaches tension count, because a crack
 should not open where the metal stays in compression. That argument fails if hot metal yields and is left in tension when it
 cools; warmups.py works out how long such metal lasts. --tension uses the strengths from plain tension tests, which are lower
-than those from bending tests. --studs gives the clamp of one stud in N at full throttle and with all metal at 100 C, because the
-head and barrel grow more than the steel studs; without it both cases have the cold clamp of stress.py. Heat stress above the yield strength is cut down to it, and the highest ratio of the two is printed first.
+than those from bending tests. Heat stress above the yield strength is cut down to it, and the highest ratio of the two is
+printed first. The force of the studs and its share at the bore's edge change with heat and gas: CLAMP holds them. A share
+given on the command line replaces those of the table, before and with the gas.
 """
 import sys
 from pathlib import Path
@@ -29,10 +30,15 @@ ULTIMATE, YIELD, ENDURANCE = [318, 253, 210, 154, 98, 68], [250, 218, 187, 145, 
 # The same alloy in plain tension: 51 MPa repeated on a mean of 83, and 26 on 172 (documented, Koutiri). The straight line
 # through the two reaches 265 MPa with nothing repeated and 74 MPa with no mean. It has no bending, so it is a lower estimate
 TENSION = 265/318, 74/83
-STUD = 26500.                                           # N, the clamp of one stud in stress.py
 X, Y = SIZE["stud_x"], SIZE["stud_y"]
 HELD = ((-X, Y, 45), (X, Y, 45), (-X, -Y, 49))          # where stress.py holds the head
-FULL, WARM = "9,000 rpm, full throttle", "all metal at 100 C"
+# One stud's force without gas, N, and what the strongest gas force adds; the share of the clamp at the bore's edge without
+# and with that gas. Calculated for studs with a 7.5 mm shank, tightened to 21 kN (issue #252). The head, barrel and case grow
+# more than the steel studs, so the force rises with heat
+CLAMP = {"9,000 rpm, full throttle": (29300., 1000., .58, .61), "70 mph cruise": (28500., 1000., .54, .56),
+         "all metal at 100 C": (27500., 1000., .45, .41), "cold, as tightened": (21000., 1000., .50, .48)}
+HEAT = {"9,000 rpm, full throttle": "full", "70 mph cruise": "cruise"}
+UNEVEN = .36                                            # the load at the bore's edge is this much above and below its mean (#252)
 REGION = ["outside", "coolant wall", "exhaust port", "chamber"]
 
 
@@ -62,11 +68,8 @@ if __name__ == "__main__":
     if "--tension" in words:
         words.remove("--tension")
         ULTIMATE, ENDURANCE = (list(np.array(v)*k) for v, k in zip((ULTIMATE, ENDURANCE), TENSION))
-    hot = [w for w in words if w.startswith("--studs=")]
-    words = [w for w in words if w not in hot]
-    warm = {name: float(f)/STUD for name, f in zip((FULL, WARM), hot[0].split("=")[1].split(","))} if hot else {FULL: 1., WARM: 1.}
     d = np.load(words[0])
-    p, full = d["points"], d["S_full"].astype(float)
+    p = d["points"]
     away = np.min([np.linalg.norm(p-np.array(q), axis=1) for q in HELD], axis=0) > 12
     if "doubtful" in d.files:
         away &= ~d["doubtful"]
@@ -75,12 +78,26 @@ if __name__ == "__main__":
         ratio = np.where(away, mises(d["S_"+k].astype(float))/np.interp(d["T_"+k], DEGREES, YIELD), 0)
         j = ratio.argmax()
         print(f"{k}: heat stress up to {ratio[j]:.1f} times the yield strength at {p[j].round(0).astype(int).tolist()}, {d['T_'+k][j]:.0f} C")
-    limited = full*np.minimum(1, np.interp(d["T_full"], DEGREES, YIELD)/np.maximum(mises(full), 1e-9))[:, None, None]
-    for share in map(float, words[1:] or (1, .6, .4)):
-        clamp, gas = (share*d[f"S_{k}_bead"].astype(float) + (1-share)*d[f"S_{k}_pads"] for k in ("clamp", "gas"))
-        for name, t, start in ((WARM, np.full(len(p), 100.), warm[WARM]*clamp), (FULL, d["T_full"], warm[FULL]*clamp+limited)):
-            u = used(start, start+gas, t)
-            print(f"{share:.0%} of the clamping force on the bead, {name}, {STUD*warm[name]/1e3:.1f} kN a stud")
+    old = float(d["stud"]) if "stud" in d.files else 26500.
+    push = float(d["push"])
+    for share in list(map(float, words[1:])) or [None]:
+        for name, (stud, more, before, after) in CLAMP.items():
+            if share is not None:
+                before = after = share
+
+            def clamped(force, at_edge, gas):
+                """Stress with this force in each stud, this share of what is left at the bore's edge, and this share of the full gas force."""
+                left = at_edge*(4*force - gas*push)     # N on the bore's edge; the rest is on the pads round the studs
+                edge = left/(4*old)
+                total = edge*d["S_clamp_bead"].astype(float) + (force/old-edge)*d["S_clamp_pads"] + gas*d["S_gas_pads"]
+                return total + UNEVEN*edge*d["S_clamp_uneven"]
+            heat, t = 0, np.full(len(p), 100. if "100" in name else 20.)
+            if name in HEAT:
+                t = d["T_"+HEAT[name]]
+                heat = d["S_"+HEAT[name]].astype(float)
+                heat = heat*np.minimum(1, np.interp(t, DEGREES, YIELD)/np.maximum(mises(heat), 1e-9))[:, None, None]
+            u = used(clamped(stud, before, 0)+heat, clamped(stud+more, after, 1)+heat, t)
+            print(f"{name}: {stud/1e3:.1f} kN a stud, {before:.0%} at the bore's edge and {after:.0%} with the gas")
             chosen = []
             for j in np.argsort(-u[:, 0]):
                 if away[j] and all(np.linalg.norm(p[j]-p[q]) > 6 for q in chosen):
