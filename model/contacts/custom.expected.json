@@ -68,6 +68,12 @@
   {"parts": ["rear.washer_3", "rear.head"], "reason": "The washer clamps the head."},
   {"parts": ["rear.stud_4", "rear.washer_4"], "reason": "The stud's nut clamps the washer."},
   {"parts": ["rear.washer_4", "rear.head"], "reason": "The washer clamps the head."},
+  {"parts": ["timing.front_blade_face", "timing.front_blade"], "reason": "The chain presses the nylon face onto the blade's steel plate."},
+  {"parts": ["front.plunger", "timing.front_blade"], "reason": "The tensioner pushes on the back of the blade."},
+  {"parts": ["front.blade_pivot", "timing.front_blade"], "reason": "The blade turns on its pivot screw."},
+  {"parts": ["timing.rear_blade_face", "timing.rear_blade"], "reason": "The chain presses the nylon face onto the blade's steel plate."},
+  {"parts": ["rear.plunger", "timing.rear_blade"], "reason": "The tensioner pushes on the back of the blade."},
+  {"parts": ["rear.blade_pivot", "timing.rear_blade"], "reason": "The blade turns on its pivot screw."},
   {"parts": ["front.plug_cap", "front.plug"], "reason": "The cap pushes onto the spark plug."},
   {"parts": ["front.plug_cap", "front.plug_lead"], "reason": "The cap holds the lead."},
   {"parts": ["rear.plug_cap", "rear.plug"], "reason": "The cap pushes onto the spark plug."},
@@ -75,7 +81,7 @@
   {"parts": ["lube.cooler_guard", "lube.cooler"], "reason": "The guard's feet are clamped to the cooler's ears."}
  ],
  "keep_clear": [
-  {"part": "timing.front_chain", "may_near": ["front.cam_sprocket", "timing.lay_shaft", "timing.front_blade", "timing.front_guide"], "reason": "The cam chain runs on its sprockets and guides, and should clear everything else."},
-  {"part": "timing.rear_chain", "may_near": ["rear.cam_sprocket", "timing.lay_sprocket_left", "timing.rear_blade", "timing.rear_guide"], "reason": "The cam chain runs on its sprockets and guides, and should clear everything else."}
+  {"part": "timing.front_chain", "may_near": ["front.cam_sprocket", "timing.lay_shaft", "timing.front_blade_face", "timing.front_guide"], "reason": "The cam chain runs on its sprockets and guides, and should clear everything else."},
+  {"part": "timing.rear_chain", "may_near": ["rear.cam_sprocket", "timing.lay_sprocket_left", "timing.rear_blade_face", "timing.rear_guide"], "reason": "The cam chain runs on its sprockets and guides, and should clear everything else."}
  ]
 }

@@ -39,9 +39,9 @@ Aprilia fitted a roller bearing beside the sprocket and a ball bearing at the cl
 |---|---|---|---|---|---|---|---|---|---|---|
 | Output shaft, sprocket side | Original, 15/48 | roller, as fitted | 5.5 | 7.3 | 10.9 | 27 | 2.48 | 1.5 | 3.71 | 10,529 |
 | Output shaft, sprocket side | Modified original, 15/44 | roller, as fitted | 6.0 | 7.9 | 11.9 | 27 | 2.27 | 1.5 | 3.40 | 10,603 |
-| Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.5 | 7.8 | 0.91 | 1 | 1.37 | 1,929 |
-| Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.2 | 9.3 | 7.8 | 0.84 | 1 | 1.26 | 1,775 |
-| Input shaft, clutch side | Modified original, 15/44 | roller, D-30 | 6.0 | 6.2 | 9.3 | 27 | 2.90 | 1.5 | 4.35 | 38,788 |
+| Input shaft, clutch side | Original, 15/48 | ball, as fitted | 5.5 | 5.7 | 8.6 | 7.8 | 0.90 | 1 | 1.36 | 1,746 |
+| Input shaft, clutch side | Modified original, 15/44 | ball, as fitted | 6.0 | 6.3 | 9.4 | 7.8 | 0.83 | 1 | 1.24 | 1,618 |
+| Input shaft, clutch side | Modified original, 15/44 | roller, D-30 | 6.0 | 6.3 | 9.4 | 27 | 2.87 | 1.5 | 4.31 | 34,737 |
 
 The targets are a bearing maker's least figures for normal running (documented), set against the load with the shock factor. The same maker asks for 1.5 on a ball bearing and 3 on a roller bearing under impact load. Those compare with the factor without shock.
 
