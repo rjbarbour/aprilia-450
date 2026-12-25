@@ -645,3 +645,25 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. No case half, barrel or head changes shape.
 
 Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
+
+## D-69 Coolant hoses from the water pump to the barrels, and a turned barrel spigot, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. The description and the gaps are in [`model/README.md`](../model/README.md#coolant-hoses-from-the-water-pump-to-the-barrels-issue-13), and the pressures are in [`tools/budgets`](../tools/budgets/results.md).
+
+- **One outlet that divides.** The pump body has one neck of 15 mm bore, which divides into two spigots of 11 mm bore. Two separate outlets do not fit beside the front cylinder head. The front barrel gets 51% of the flow and the rear barrel 49% (calculated), so no restrictor is needed.
+- **Moulded hoses.** Each hose has a bore of 16 mm and a wall of 2.5 mm, and is moulded to its bends (chosen). Straight hose bent by hand would kink at a radius of 24 mm (recalled rule: a bend radius of at least about four times the bore for straight hose).
+- **Barrel spigot.** It points towards the front and up instead of straight out, because the crankcase breather's union now stands in the old direction. Both barrels stay the same part. The least wall round its bore is 2.45 mm (measured).
+- **Pump screws.** Their holes go right through the alternator cover's wall, so the threads are sealed with thread sealant. The lay shaft sprocket turns 2 mm behind the wall, which leaves no room for blind holes.
+- **Weight.** The engine is 0.11 kg heavier.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Two separate outlets on the pump | The second hose would touch the front cylinder head |
+| One hose to a coolant passage in the crankcase | It would cross the case joint, where a leak would put coolant into the oil |
+| Spigots of 13 mm bore | They would need a larger hose, and there is 2.8 mm between the front hose and the head |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The pump should give 74 to 117 kPa at the rev limit and the circuit needs about 68 kPa, between 48 and 97 (calculated, with the radiators and the thermostat assumed). At the worst ends of both ranges the pump would give less than the planned 39 l/min. The smallest gaps, 1.3 mm between the hoses at the fork and 2.3 mm from a clip to the breather's union, have not been checked for vibration.
+
+Reversal: a measured pump and circuit that do not reach the flow, hoses that rub, or a radiator layout that asks for another outlet. The version to go back to is `1798161279-c80a`.
