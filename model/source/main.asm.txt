@@ -114,6 +114,8 @@ assembly "77 degree V-twin engine, second pass" {
   fit pump_screw_2_thread = threaded(lube.pump_screw_2, case_right, pitch: 0.8)
   fit pump_screw_3_thread = threaded(lube.pump_screw_3, case_right, pitch: 0.8)
   fit jet_valve_thread = threaded(lube.jet_valve, case_left, pitch: 1)
+  fit exhaust_jet_valve_thread = threaded(lube.exhaust_jet_valve, case_right, pitch: 1)
+  fit pipe_valve_thread = threaded(lube.pipe_valve, case_left, pitch: 1)
   fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)
   fit tank_vent_union_thread = threaded(lube.tank_vent_union, case_right, pitch: 1.5)
   fit crank_breather_union_thread = threaded(lube.crank_breather_union, case_left, pitch: 1.5)

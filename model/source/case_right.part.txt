@@ -330,12 +330,14 @@ part "Crankcase, right half" {
   rear_bore = cut(along: [[1, rear_y, rear_z], [-61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[-67, top_y, top_z], [-80, top_y, top_z]], d: 10.6)
 
+  exhaust_valve_boss = tube(along: [[-49.65, -65.44, 2.78], [-66.33, -62.24, 3.41]], d: 13)
   // Oil: the pump sits in this wall. Scavenge from the well under the crank; feed from the tank; pressure to the gallery
   // rough: the porting at the pump is drawn in outline only
   pump_pocket = cut(along: [[-66, pocket_y, pocket_z], [-40, pocket_y, pocket_z]], d: 46.1)
   // why: the crank chamber's oil enters the pump through its inner end. The drilling comes out near the pump's middle, and a shallow recess in the pocket's floor spreads the oil round to the rotors' inlet side
   scavenge = cut(along: [[-20.0, 22.0, -68.0], [-40.5, 43.5, -64.8]], d: 9)
-  well_strainer_seat = cut(along: [[-33.80, 36.48, -65.85], [-18.02, 19.93, -68.31]], d: 12)
+  // why: the strainer's seat is bored, and the strainer pushed in, from the joint face. The shallow groove in the well's floor lets the 12 mm tool and the strainer pass
+  well_strainer_room = cut(along: [[-33.80, 36.48, -65.85], [13.54, -13.17, -73.24]], d: 12)
   frame well_strainer = place(origin: [-33.803, 36.476, -65.845], z: [0.68611, -0.71957, -0.10710], x: [0.72374, 0.69008, 0])
   sketch scavenge_spread_plan on yz(-37) { spread = circle(r: 15.4, center: [43.87, -62.16]) & polygon([[43.87, -62.16], [35.52, -121.58], [60.63, -119.77], [82.79, -107.83], [98.09, -87.85], [103.86, -63.34]]) }
   scavenge_spread = cut(scavenge_spread_plan, depth: 3.1)
@@ -351,6 +353,15 @@ part "Crankcase, right half" {
   // rough: the 4 mm drilling is about 155 mm long and needs a gun drill
   gallery_end = cut(along: [[-46, -62.0, -55.31], [-53.5, -62.0, -55.31]], d: 5)
   front_head_feed = cut(along: [[-51.50, -62.00, -55.31], [-62.34, -68.20, 101.19]], d: 4)
+  // why: the front piston's oil jet on the exhaust side. A drilling made from the clutch chest crosses the front cylinder head's oil drilling and ends below the front cylinder's mouth. Its outer end holds a valve like the inlet side's
+  // rough: a 3 mm drilling beyond the valve's bore, up to about 45 mm long
+  exhaust_feed = cut(along: [[-29.98, -69.21, 2.04], [-48.67, -65.63, 2.74]], d: 3)
+  frame exhaust_valve_seat = place(origin: [-66.334, -62.238, 3.407], z: [-0.98142, 0.18826, 0.03698], x: [0, -0.19275, 0.98125])
+  exhaust_valve_tap = hole(exhaust_valve_seat, at: [0, 0], thread: "M8x1", depth: 19, thread_depth: 9)
+  // The front exhaust jet: a hole for its shank, then a narrower one into the feed drilling. The step between them sets how far the jet goes in
+  front_exhaust_jet_hole = cut(along: [[-19.20, -65.49, 12.27], [-29.38, -68.53, 3.48]], d: 4)
+  front_exhaust_jet_way = cut(along: [[-29.01, -68.42, 3.80], [-31.00, -69.02, 2.08]], d: 2.5)
+  frame front_exhaust_jet_seat = place(origin: [-19.200, -65.493, 12.270], z: [-0.73810, -0.22041, -0.63767], x: [-0.26855, -0.77106, 0.57736])
   // The boss for the cooler's oil stands close in front of the right main feed's plug, so a clearance is cut through it for the drill, the plug and its key. The plug is M6, not M8, so that this clearance stays outside the union's sealing washer
   main_plug_room = cut(along: [[-43, -72.15, -64.36], [-43, -86.70, -77.35]], d: 6.5)
   frame main_plug_seat = place(origin: [-43, -72.15, -64.36], z: [0, -0.74622, -0.66570], x: [1, 0, 0])
@@ -396,7 +407,7 @@ part "Crankcase, right half" {
   tank_return = cut(along: [[-24, -21, -86], [-24, 38, -86]], d: 9)
   return_cross = cut(along: [[-24, 33.64, -84.60], [-40.5, 33.64, -80.39]], d: 9)
   // why: the second half of the alternator chest's drain, from the joint face to the inner end of the pump's pocket
-  chest_drain = cut(along: [[0, 65.5, -78.5], [-52, 53, -79.5]], d: 7)
+  chest_drain = cut(along: [[3.89, 66.43, -78.43], [-52, 53, -79.5]], d: 7)
 
   // why: each oil passage that crosses the joint has an O-ring round it in a groove in this half. The first drafts relied on the sealant
   sketch seal_groove_plan on yz { grooves = slot(from: [-62.0, -55.31], to: [-54.83, -62.99], width: 13.8) - slot(from: [-62.0, -55.31], to: [-54.83, -62.99], width: 10) + circle(r: 6.75, center: [65.5, -78.5]) - circle(r: 4.85, center: [65.5, -78.5]) }

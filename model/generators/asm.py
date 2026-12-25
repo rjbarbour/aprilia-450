@@ -311,7 +311,7 @@ g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.b
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
-        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'tank_vent_seat', 'crank_breather_seat', 'reed_seat', 'separator_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'jet_valve_seat', 'front_jet_seat', 'rear_jet_seat', 'well_strainer', 'drain_strainer', 'world'))
+        ('oil_pump_axis', 'filter_seat', 'feed_union_seat', 'return_union_seat', 'breather_seat', 'cooler_feed_seat', 'main_plug_seat', 'relief_seat', 'tank_vent_seat', 'crank_breather_seat', 'reed_seat', 'separator_seat', 'thermostat_seat', 'cooler_return_seat', 'cooler_seat', 'jet_valve_seat', 'front_jet_seat', 'rear_jet_seat', 'exhaust_valve_seat', 'front_exhaust_jet_seat', 'pipe_valve_seat', 'rear_exhaust_jet_seat', 'well_strainer', 'drain_strainer', 'world'))
 o.use('oil_pump', 'oil_pump'); o.fix('oil_pump_in', 'oil_pump_axis', 'oil_pump.axis')
 o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
@@ -332,10 +332,13 @@ o.use('main_feed_plug', 'oil_plug_flush', d=6); o.fix('main_feed_plug_in', 'main
 o.use('relief_valve', 'relief_valve'); o.fix('relief_valve_in', 'relief_seat', 'relief_valve.seat')
 o.a('  // Strainers over the three places that the scavenge rotors draw from')
 o.use('crank_strainer', 'oil_strainer'); o.fix('crank_strainer_in', 'well_strainer', 'crank_strainer.seat')
-o.use('left_chest_strainer', 'oil_strainer', d=9, sunk=8, out=9); o.fix('left_chest_strainer_in', 'drain_strainer', 'left_chest_strainer.seat')
+o.use('left_chest_strainer', 'oil_strainer', d=6.95, sunk=8, out=9); o.fix('left_chest_strainer_in', 'drain_strainer', 'left_chest_strainer.seat')
 o.use('right_chest_strainer', 'pickup_strainer'); o.fix('right_chest_strainer_in', 'pump_cover.strainer_seat', 'right_chest_strainer.seat')
-o.a("  // The pistons' oil jets, in the left case half, and the valve that shuts them below 200 kPa")
+o.a("  // The pistons' oil jets, two for each piston, and the valves that shut them below 200 kPa")
 o.use('jet_valve', 'jet_valve'); o.fix('jet_valve_in', 'jet_valve_seat', 'jet_valve.seat')
+o.use('exhaust_jet_valve', 'jet_valve'); o.fix('exhaust_jet_valve_in', 'exhaust_valve_seat', 'exhaust_jet_valve.seat')
+o.use('jet_pipe', 'jet_pipe'); o.fix('jet_pipe_in', 'world', 'jet_pipe.world')
+o.use('pipe_valve', 'pipe_valve'); o.fix('pipe_valve_in', 'pipe_valve_seat', 'pipe_valve.seat', off='0, 0, %g' % json.load(open(paths.GENERATORS.parent / 'shared.json'))['dimensions']['jet_eye']['value'])
 for which, jet in OIL['piston_jets'].items():
     o.use(which + '_piston_jet', 'piston_jet', reach=jet['reach'], turn='%s deg' % jet['turn']); o.fix(which + '_piston_jet_in', which + '_jet_seat', which + '_piston_jet.seat')
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')
@@ -493,6 +496,8 @@ M.a('  fit main_feed_plug_thread = threaded(lube.main_feed_plug, case_right, pit
 M.a('  fit relief_valve_thread = threaded(lube.relief_valve, case_right, pitch: 1.5)')
 for i in (1, 2, 3): M.a('  fit pump_screw_%d_thread = threaded(lube.pump_screw_%d, case_right, pitch: 0.8)' % (i, i))
 M.a('  fit jet_valve_thread = threaded(lube.jet_valve, case_left, pitch: 1)')
+M.a('  fit exhaust_jet_valve_thread = threaded(lube.exhaust_jet_valve, case_right, pitch: 1)')
+M.a('  fit pipe_valve_thread = threaded(lube.pipe_valve, case_left, pitch: 1)')
 M.a('  fit breather_union_thread = threaded(lube.breather_union, case_right, pitch: 1.5)')
 M.a('  fit tank_vent_union_thread = threaded(lube.tank_vent_union, case_right, pitch: 1.5)')
 M.a('  fit crank_breather_union_thread = threaded(lube.crank_breather_union, case_left, pitch: 1.5)')
