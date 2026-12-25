@@ -45,7 +45,7 @@ def gearbox(loads, gear):
         def traction(p):
             r = p[:, 1:] - axis[name]
             r /= np.linalg.norm(r, axis=1)[:, None]
-            return np.c_[np.zeros(len(p)), (r @ force)[:, None]*r]
+            return np.c_[np.zeros(len(p)), np.maximum(r @ force, 0)[:, None]*r]       # a warm seat grows away from the ring, which can then only push
         f = loads.surface(seat[name], traction)
         return f*np.linalg.norm(force)**2/(f.sum(0)[1:] @ force)
 
