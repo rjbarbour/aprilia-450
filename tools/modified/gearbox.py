@@ -19,12 +19,13 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(ROOT / "tools" / t) for t in ("duty", "modified", "loadcases", "cranktrain", "cylinder")]
+sys.path[:0] = [str(ROOT / "tools" / t) for t in ("duty", "modified", "loadcases", "tunings", "cranktrain", "cylinder")]
 import bearing_loads as bl  # noqa: E402
 import duty  # noqa: E402
 import loadcases as lc  # noqa: E402
 import loads  # noqa: E402
 import original  # noqa: E402
+import tunings  # noqa: E402
 
 SPEC = json.loads((HERE / "gearbox-inputs.json").read_text())
 PLANES = original.shaft_planes()
@@ -141,10 +142,11 @@ def ride(build):
 
 def main():
     builds, *_ = lc.engine_builds()
+    upper_by_engine = lc.upper_torque()
     b, target = builds["Modified original"], get("target")
     part, rpm = ride(b), duty.crank_speed(duty.STATES[FULL], b.__dict__)
     raised = b.e.cycle(rpm, 1.0, b.burn, b.centre, b.tables, b.raised)["torque"]
-    upper = lc.upper_torque()["Modified original"]
+    upper = upper_by_engine["Modified original"]
     torques = [float(lc.CAP), raised, upper(rpm)]
     top = torques[-1]
     runs = at_torque(part, top)
@@ -158,6 +160,7 @@ def main():
             ("As Aprilia fitted them", FITTED, None),
             ("Roller bearing at the clutch end, D-30", D30, None),
             (f"Ball bearing with more balls at the clutch end, {get('maximum_ball'):g} kN", FITTED, {("main", 1): (get("maximum_ball"), 3)}),
+            (f"Roller bearing at the input shaft's left end only, {get('small_roller'):g} kN", FITTED, {("main", 0): (get("small_roller"), roller["exponent"])}),
             (f"D-30, and a roller bearing at the input shaft's left end, {get('small_roller'):g} kN", D30, {("main", 0): (get("small_roller"), roller["exponent"])})]
     table, text = duty.table, []
     fitted, stronger = (lives(b, runs, r) for r in (FITTED, D30))
@@ -221,6 +224,21 @@ def main():
     slope = get("slopes")[0]
     out += ["## Planned renewal", "", f"Most of these failures come at random and not from age, because the Weibull slope is close to 1 (recalled). New bearings at half time therefore remove little of the risk of fatigue. Renewal still makes sense for wear, dirt and damage, which this sum leaves out.", ""]
     out += table(["Bearings and life of the set", "Weibull slope", f"Chance of a failure within {target} h", f"The same, with all four renewed at {target / 2:g} h"], rows)
+
+    # Adventure tuning, and the custom engine
+    c = builds["Custom"]
+    at = upper_by_engine["Custom"](duty.crank_speed(state, c.__dict__))
+    sport = [lives(c, at_torque(ride(c), at), r, planes=duty.PLANES) for r in (FITTED, D30)]
+    rows = [[f"Custom, sport, at {at:.0f} N m", *(show(whole(h)) for h in sport)]]
+    for engine in ("Modified original", "Custom"):
+        found = []
+        for r in (FITTED, D30):
+            t = tunings.Tuning("Adventure", engine, builds[engine], None, None)
+            t.build.rollers = r
+            found.append(show(t.ride()["set"]))
+        rows.append([f"{engine}, adventure, at {t.cap:g} N m", *found])
+    out += ["## Adventure tuning, and the custom engine", "", f"The adventure rows use the ride of `tools/tunings`, whose working life is {t.life:,} h (proposal). The custom engine is drawn with a roller bearing beside the sprocket and a ball bearing at the clutch end, so its first column is the engine as drawn.", ""]
+    out += table(["Engine and tuning", "Roller beside the sprocket only, h", "Roller at the clutch end as well, h"], rows)
 
     # Sensitivity
     near = loads.near_seat()

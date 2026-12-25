@@ -24,6 +24,7 @@ Hours of rating life (ISO 281) over the reference ride of `tools/duty`, with its
 | As Aprilia fitted them | 951 | 826 | 720 | 1,467 | 1,637 | 5,372 | 13,973 |
 | Roller bearing at the clutch end, D-30 | 1,612 | 1,336 | 1,121 | 1,467 | 35,050 | 5,372 | 13,973 |
 | Ball bearing with more balls at the clutch end, 15.8 kN | 1,035 | 894 | 776 | 1,467 | 1,991 | 5,372 | 13,973 |
+| Roller bearing at the input shaft's left end only, 20 kN | 1,462 | 1,321 | 1,190 | 19,179 | 1,637 | 5,372 | 13,973 |
 | D-30, and a roller bearing at the input shaft's left end, 20 kN | 4,522 | 3,861 | 3,309 | 19,179 | 35,050 | 5,372 | 13,973 |
 
 The two bearings of the input shaft now set the life. An ordinary ball bearing in place of Aprilia's roller bearing would become the weakest by far, and would bring the set down to 257 h. The parts catalogue names Aprilia's bearing "Ball bearing" (documented), so the replacement has to be matched by part number or by the marking on the ring.
@@ -71,6 +72,16 @@ Most of these failures come at random and not from age, because the Weibull slop
 | D-30, 1,121 h | 1.50 | 3.1% | 2.2% |
 | As fitted, with a shock factor of 2, 301 h | 1.11 | 16.9% | 15.8% |
 | As fitted, with a shock factor of 2, 301 h | 1.50 | 20.2% | 14.8% |
+
+## Adventure tuning, and the custom engine
+
+The adventure rows use the ride of `tools/tunings`, whose working life is 1,000 h (proposal). The custom engine is drawn with a roller bearing beside the sprocket and a ball bearing at the clutch end, so its first column is the engine as drawn.
+
+| Engine and tuning | Roller beside the sprocket only, h | Roller at the clutch end as well, h |
+|---|---|---|
+| Custom, sport, at 47 N m | 649 | 2,297 |
+| Modified original, adventure, at 42 N m | 874 | 1,982 |
+| Custom, adventure, at 42 N m | 693 | 2,702 |
 
 ## What the result depends on
 
