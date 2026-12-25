@@ -28,7 +28,7 @@ The maker's [instruction sheet](https://www.cp-carrillo.com/files/21-STEEL-BOLT-
 | Bolt | Height of the head | Status |
 |---|---|---|
 | ARP M8 with a 12-point head | 7.4 mm, on a 15 mm collar, for a 10 mm wrench | Documented, [ARP catalogue 2019](https://race-shop.sk/my-pdf/ARP_2019.pdf) |
-| Original Aprilia rod bolt | 6.25 mm | Reported by a seller |
+| Original Aprilia rod bolt | 6.25 mm | Documented as an owner's figure in ApriliaForum thread [t-370077](https://www.apriliaforum.com/forums/archive/index.php/t-370077.html), not a maker's; see the [reference data](engine-reference-data.md), "Rod bolts" |
 | The bolt drawn before this change | 5.0 mm | A drafting figure. No bolt on sale was found with a head this low |
 
 The ARP bolt needs a deeper groove and a wider pocket than the engine has.
