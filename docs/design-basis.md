@@ -418,6 +418,7 @@ The gearbox is carried over on both engines (D-06), so only its interface is set
 | Item | Figure | Status |
 |---|---|---|
 | Primary drive | 22 to 56 teeth | documented, reference data section 3 |
+| Primary gears, custom engine | Case-hardened steel of ISO 6336-5 grade MQ, 12 mm face. Lowest factor 1.60 in bending (target 1.5) and 1.01 against pitting over 500 hours (target 1.0), on the upper torque estimate | strength documented, D-54; factors calculated, `tools/strength` |
 | Distance between the gearbox shafts | from `mainshaft` in [`tools/duty/inputs.json`](../tools/duty/inputs.json) to the output shaft in reference data section 6 | measured on the engine scan, #17; the custom model agrees within about 1 mm |
 | Output shaft position | unchanged | an interface point, D-04 and reference data section 6 |
 | Torque at the clutch | 107 N m at 42 N m of engine torque; 125 N m at 49, the upper torque estimate for the modified engine | calculated from the torques in section 3 and the primary drive |

@@ -557,3 +557,34 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The exhaust pipe's socket and screw faces are unchanged. The new radii beside the screw lugs start on the ring round the socket, 4.6 mm below the screw faces, so a flat flange should clear them.
 
 Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.
+
+## D-54 Steel and strength target for the custom engine's primary gears (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #251. Nothing has been built or tested. The figures are calculated and are in [`primary_gears.txt`](../model/checks/results-1798156838-e9d7/primary_gears.txt), unless marked.
+
+- **Steel.** Both primary gears must be case-hardened alloy steel of grade MQ in ISO 6336-5, with a surface hardness of 660 to 800 HV and a core of at least 25 HRC. 18CrNiMo7-6 and 20MnCr5 are usual choices (recalled), and the model names 8620. The gears are to be bought with the clutch, so this is what to ask the seller for, and to measure on a second-hand pair.
+- **Allowed bending stress.** ISO 6336-5:2016, table 1, gives a nominal bending stress number of 425 to 500 MPa for this grade (documented; the [standard's free sample](https://cdn.standards.iteh.ai/samples/55353/ba79aa11e5ed453fbde881d3514241bc/ISO-6336-5-2016.pdf) shows the table). The lowest, 425 MPa, is used. The highest stress at the root may be twice that, 850 MPa, because the standard's test gears had a stress concentration of 2 (recalled).
+- **Target.** The lowest factor in bending is to be 1.5 on the upper torque estimate, on the average cycle at full throttle. The factor against pitting of the tooth faces is to be 1.0 over 500 hours. The strengths are ones that 99 gears in 100 are expected to reach (recalled).
+- **Bending result.** The lowest factor is 1.60. The torque between crank and clutch peaks at 107 N m near 8,300 rpm, where the crank twists most, with 1% damping (assumed). The highest root stress is then 533 MPa. Two element sizes agree within 1%.
+- **Pitting result.** The factor is 1.01. It is only just met, so pitting and not bending limits these gears. Grade ME steel gives 1.11.
+- **Face width.** It stays at 12 mm, so no clearance changes.
+
+This replaces the hand sum of 426 MPa against a recalled 430 MPa. That sum put the whole load at the tooth's tip, used no root radius and compared the result with a strength for no named steel.
+
+| Case | Highest torque, N m | Factor in bending | Factor against pitting |
+|---|---|---|---|
+| Average cycle, 1% damping | 107 | 1.60 | 1.01 |
+| Average cycle, 2% damping | 97 | 1.74 | 1.02 |
+| Strongest single cycles throughout, 1% damping | 128 | 1.36 | 0.94 |
+| Clutch basket with twice the drawn inertia, 2% damping | 131 | 1.34 | 0.91 |
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Wider gears | Bending does not need them, and the width comes with the clutch that is bought. If the owner has the gears made, a wider face is the first change to consider against pitting |
+| Grade ME steel | It needs closer control and more inspection. It is worth paying for if the gears are made for this engine |
+
+**Limits.** The load is raised by 1.25 for tooth errors and for 20 µm of misalignment across the face, both assumed. The drawn teeth have sharp roots, because the drawing tool leaves the root curve out. The calculation uses the root that a standard hob cuts, so a gear with a smaller root radius would be weaker. No clutch is chosen. One whose basket and gear have twice the drawn inertia would miss the target.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a chosen clutch with a heavier basket, a narrower gear or a softer steel; or a measured crank damping or torque that differs from these.
