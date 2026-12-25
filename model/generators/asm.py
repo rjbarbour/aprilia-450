@@ -7,6 +7,7 @@ CHAIN = json.load(open(paths.GENERATORS / 'chainpath.json'))   # written by chai
 FITS = json.load(open(paths.GENERATORS / 'fits.json'))   # written by cases.py
 OIL = json.load(open(paths.GENERATORS / 'oil.json'))   # written by cases.py
 COOLER = json.load(open(paths.GENERATORS / 'cooler.json'))   # written by cooler.py
+COOLANT = json.load(open(paths.GENERATORS / 'coolant.json'))   # written by coolant.py: where the coolant hoses' clips stand
 P = str(pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else paths.PROJECT) + '/'
 
 def read_frames(fname):
@@ -246,6 +247,7 @@ def cylinder(cy):
     for i in range(1, 7): s.fix('cover_screw_%d_in' % i, 'cover.screw_%d' % i, 'cover_screw_%d.seat' % i); s.a('  fit cover_screw_%d_thread = threaded(cover_screw_%d, head, pitch: 1)' % (i, i))
     s.use('plug', 'spark_plug'); s.fix('plug_in', 'head.plug', 'plug.base')
     s.use('plug_tube', 'plug_tube'); s.fix('plug_tube_in', 'head.plug_tube', 'plug_tube.foot'); s.use('plug_o_ring', 'plug_o_ring'); s.fix('plug_o_ring_in', 'cover.plug_ring', 'plug_o_ring.base')
+    s.use('plug_cap', 'plug_cap'); s.fix('plug_cap_on', 'head.plug', 'plug_cap.base'); s.use('plug_lead', 'plug_lead'); s.fix('plug_lead_in', 'head.plug', 'plug_lead.base')
     turn, side = INJ[cy]
     s.use('throttle', 'throttle_body', injector_turn='%s deg' % turn, plug_side=side); s.fix('throttle_on', 'head.inlet_face', 'throttle.base')
     # the spacer between head and throttle body takes its two bores from those parts, so each size is written in one place
@@ -421,8 +423,8 @@ o.use('cooler_hose_in', 'cooler_hose_in'); o.fix('cooler_hose_in_on', 'world', '
 o.use('cooler_hose_out', 'cooler_hose_out'); o.fix('cooler_hose_out_on', 'world', 'cooler_hose_out.world')
 
 # ---------------------------------------------------------------- cooling
-PUMP_SCREWS = ((0.00, 25), (-23.78, 7.73), (-14.69, -20.23), (7.73, -23.78), (23.78, -7.73))          # behind and above the pump's axis; uneven, to clear a cover screw and the two outlets
-w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis',))
+PUMP_SCREWS = ((0.00, 25), (-23.78, 7.73), (-14.69, -20.23), (7.73, -23.78), (23.78, -7.73))          # behind and above the pump's axis; uneven, to clear a cover screw and the outlet neck
+w = sub('cooling', 'cooling', 'Cooling', 'Water pump on the left case, driven from the lay shaft. pump_turn is tied to the crank in main.asm', ('pump_axis', 'world'))
 w.use('water_pump', 'water_pump'); w.fix('water_pump_on', 'pump_axis', 'water_pump.axis')
 w.use('water_pump_shaft', 'water_pump_shaft')
 w.a('  joint pump_turn = revolute(pump_axis, water_pump_shaft.axis, same_way: true, free: true, at: 0 deg)')
@@ -440,6 +442,9 @@ w.use('water_pump_spigot_ring', 'o_ring', inner=26.7, cord=1.78, r_in=13.22, r_o
 w.use('water_pump_front_ring', 'o_ring', inner=41, cord=1.5, r_in=20.65, r_out=22.3, tall=1.09); w.fix('water_pump_front_ring_in', 'water_pump.front_ring', 'water_pump_front_ring.base')
 w.use('water_pump_seal', 'water_pump_seal'); w.fix('water_pump_seal_in', 'water_pump.axis', 'water_pump_seal.axis')
 for i, at in enumerate(PUMP_SCREWS, 1): w.use('water_pump_screw_%d' % i, 'water_pump_screw'); w.fix('water_pump_screw_%d_in' % i, 'water_pump.axis', 'water_pump_screw_%d.seat' % i, off='%g, %g, 139' % at)
+w.a('  // why: one hose from the pump to each barrel. The three hoses to the radiators are not drawn here, because the radiators are not chosen')
+for k in ('front', 'rear'): w.use('coolant_hose_' + k, 'coolant_hose_' + k); w.fix('coolant_hose_%s_on' % k, 'world', 'coolant_hose_%s.world' % k)
+for k, seat in COOLANT.items(): w.a('  frame clip_%s = %s' % (k, seat)); w.use('hose_clip_' + k, 'hose_clip'); w.fix('hose_clip_%s_on' % k, 'clip_' + k, 'hose_clip_%s.seat' % k)
 
 # ---------------------------------------------------------------- starting and charging
 e = sub('starting', 'starting_charging', 'Starting and charging',

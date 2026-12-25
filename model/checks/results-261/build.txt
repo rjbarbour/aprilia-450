@@ -79,9 +79,9 @@ NOTE main_gear_2.part: line 9: A gear of under 17 teeth needs undercut roots, wh
 NOTE output_sprocket.part: line 10: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
 NOTE starter_idler_a.part: line 10: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
 NOTE starter.part: line 17: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`.
-547 bodies, 40.734 kg
+557 bodies, 40.483 kg
 "case_left": about x 0..95, y -150..228, z -100..186.76 mm, 1636893 mm3, 4.387 kg
-"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1677110 mm3, 4.495 kg
+"case_right": about x -95..0, y -127.55..228, z -102.86..186.76 mm, 1679426 mm3, 4.501 kg
 "case_screw_1": about x -18.4..72.6, y -113.97..-102, z 14.01..25.99 mm, 3010 mm3, 23.6 g
 "case_screw_2": about x -15..72, y -91.22..-76.75, z -19.24..-4.76 mm, 3883 mm3, 30.5 g
 "case_screw_3": about x -15..72, y -73.22..-58.75, z -47.24..-32.76 mm, 3883 mm3, 30.5 g
@@ -112,7 +112,7 @@ NOTE starter.part: line 17: A gear of under 17 teeth needs undercut roots, which
 "crank_train.balance_plug_4": about x 20.6..34.5, y 1.8..20, z -54.3..-36.1 mm, 3616 mm3, 61.5 g
 "crank_train.main_shell_left": about x 35..59, y -20.53..20.53, z -20.51..20.51 mm, 4311 mm3, 34.1 g
 "crank_train.main_shell_right": about x -59..-35, y -20.53..20.53, z -20.51..20.51 mm, 4311 mm3, 34.1 g
-"crank_train.timing_gear": about x -77..-67, y -33.58..33.75, z -33.73..33.73 mm, 22954 mm3, 180.2 g
+"crank_train.timing_gear": about x -77..-67, y -33.58..33.75, z -33.73..33.73 mm, 18696 mm3, 146.8 g
 "crank_train.primary_pinion": about x -90..-78, y -30..30, z -29.81..29.81 mm, 19291 mm3, 151.4 g
 "crank_train.shell_pin_left": about x 54..59, y 2.4..4.9, z 19.43..21.93 mm, 25 mm3, 0.19 g
 "crank_train.shell_pin_right": about x -59..-54, y 2.4..4.9, z 19.43..21.93 mm, 25 mm3, 0.19 g
@@ -140,7 +140,7 @@ NOTE starter.part: line 17: A gear of under 17 teeth needs undercut roots, which
 "crank_train.rear_bush": about x 0.9..19.5, y 47.63..66.63, z 102.16..121.15 mm, 1037 mm3, 9.1 g
 "crank_train.rear_rod_shell": about x 1.7..18.7, y -19..18.99, z 5.75..43.74 mm, 2877 mm3, 22.7 g
 "crank_train.rear_bolt_a": about x 4.21..16.2, y 6.68..34.53, z -7.61..27.97 mm, 2135 mm3, 16.8 g
-All 547 are in /home/user/scratch/bodies.txt
+All 557 are in bodies.txt
 No overlaps were found in a quick look at the meshes.
 Tab try_it.tab
 With "revs = 30000 deg/s (5,000 rpm)"
@@ -152,8 +152,8 @@ Its steps were tried as straight moves of rigid parts, with no hands or tools.
 The page may not show every size that it takes to make these: breather_separator.part, cooler_bracket.part, cooler_shield.part
 Measured parts with a printable template: cooler_guard.part, breather_seal.part
 Drawn flat, with bend lines and the usual bend allowance (mm): cooler_guard.part 311.0 x 118.0
-Making the parts plays for 894 s. It doesn't show that real machines can make them.
-Its processes, which should suit their parts' materials: Sand casting in A356-T6; Forge and machine in 32CrMoV13 steel; machine in 8620 steel; Forge and machine in Titanium 6Al-4V; Forge and machine in 2618-T61; Injection moulding in PA66 nylon, molybdenum filled; Laser and machine in 8620 steel; Low-pressure die casting in A356-T6; Low-pressure sand casting in AlSi7Cu0.5Mg0.3-T7; Investment casting in 8620 steel; Turn in 52100 bearing steel; machine in Case-hardened steel; Turn in Case-hardened steel; machine in Steel; machine in 6061-T6; Die casting in AZ91 magnesium; Turn in Stainless steel; machine in Phenolic-cotton laminate; Turn in 8620 steel; machine in 52100 steel, hardened; laser in Steel; machine in 6082-T6; machine in Aluminium; Laser and bend in Stainless steel; Waterjet in FKM rubber; Cut in 5083 aluminium; Laser and bend in 5052 aluminium; Laser and bend in 304 stainless; machine in Stainless steel; machine in Case-hardening steel; Investment casting in Stainless steel; Turn in Aluminium 6061-T6; machine in 34CrNiMo6 steel, hardened and tempered; machine in 4140 steel, hardened; Injection moulding in PA66 GF30; Saw in 7075-T6
+Making the parts plays for 919 s. It doesn't show that real machines can make them.
+Its processes, which should suit their parts' materials: Sand casting in A356-T6; Forge and machine in 32CrMoV13 steel; machine in 8620 steel; Forge and machine in Titanium 6Al-4V; Forge and machine in 2618-T61; Injection moulding in PA66 nylon, molybdenum filled; Laser and machine in 8620 steel; Low-pressure die casting in A356-T6; Low-pressure sand casting in AlSi7Cu0.5Mg0.3-T7; Investment casting in 8620 steel; Turn in 52100 bearing steel; machine in Case-hardened steel; Turn in Case-hardened steel; machine in Steel; machine in 6061-T6; Die casting in AZ91 magnesium; Turn in Stainless steel; Mold in Glass-filled polyester, silicone rubber ends; machine in Phenolic-cotton laminate; Turn in 8620 steel; machine in 52100 steel, hardened; laser in Steel; machine in 6082-T6; Saw in 6061-T6; machine in Aluminium; Laser and bend in Stainless steel; Waterjet in FKM rubber; Cut in 5083 aluminium; Laser and bend in 5052 aluminium; Laser and bend in 304 stainless; machine in Stainless steel; machine in Case-hardening steel; Investment casting in Stainless steel; Turn in Aluminium 6061-T6; machine in 34CrNiMo6 steel, hardened and tempered; machine in 4140 steel, hardened; Injection moulding in PA66 GF30; Saw in 7075-T6
 Its formulas give ["crank_train.crank.feed_x as length = 43 mm from the ce","crank_train.crank.feed_rise as length = 8.5 mm above the p","crank_train.crank.main_d as length = 38 mm mains and t","crank_train.crank.pin_d as length = 35 mm pin to the ","crank_train.front_rod.length as length = 104 mm between cen"]
 Its formulas give ["crank_train.front_piston.land as length = 0.25 mm smaller on ","crank_train.front_piston.valve_angle = 16 degrees fro","crank_train.front_piston.pocket_gap as length = 4.8 mm below the c","crank_train.front_piston.ex_pocket_gap as length = 4.2 mm, measured a","crank_train.front_piston.in_pocket_d as length = 36.5 mm across and "]
 Its formulas give ["crank_train.crank.rev_limit = 9000 rpm must be"]
@@ -181,7 +181,7 @@ Its shopping list already has these parts of the model:
   It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
   It's out of date. Its input "(crank_train.front_piston.grams + crank_train.front_pin.grams + 0.511 * crank_train.front_rod.grams) * crank_train.crank" went from 7970 to 8220.
   It's out of date. Other parts have changed since its loads were set. One was removed or didn't build. These are new, changed, or moved relative to its part: ["case_screw_m6.part","gallery_seal.part","o_ring.part","ring_dowel.part","balance_plug.part","shell_pin.part","thrust_washer.part","parallel_key.part"] and more.
-NOTE 170 more lines of detail are in /root/.cache/claude-cad/builds-facts-17479.txt
+NOTE 171 more lines of detail are in /root/.cache/claude-cad/builds-facts-25372.txt
 WARNING Still open, as earlier runs said: whether parts collide as joints move; whether parts collide between the positions that --move tries; whether the parts can go in; whether changed tests still fit the design; what cutters can reach; what friction costs the drive
 NOTE ["breather_separator.part","cooler_guard.part","cooler_shield.part"] Whether it's safe to bend depends on its temper, so add `modulus` and `yield` beside its density.
 NOTE ["try_it.tab"] The main result is only illustrated, so a bad design would look as good. If a formula could estimate it, use one. Otherwise tell the person.
@@ -205,12 +205,12 @@ WARNING ["rod_pull_10500.test","rod_pull_9000.test"] Your last answer is out of 
 WARNING ["cap_pull_10500.test","cap_pull_9000.test","rod_firing.test","rod_pull_10500.test","rod_pull_9000.test"] If you changed a tested part, how it's made or its test, rerun that test before you reply, and say how the answer changed. If the person did, rerun it if that's quick, or else say that its result is old. Don't estimate one in place of a run. Read --help tests, then run again with just --test NAME or --test all.
 WARNING Cutters can't reach the places below. Each point is one example, in the part's axes. If the person will have it machined, save first if you may, then fix your own mistakes, keeping the mating parts fitting. Leave what they specified, what comes with the stock, and what another usual tool makes, such as a lathe, saw or broach. Say what the shop needs to know.
 WARNING "decomp_weight.part" has places that no straight tool can reach from a square setup: "weight" at [-41.4,3.5,14.08].
-WARNING "reed_valve.part" has places that no straight tool can reach from a square setup: "stop" at [8.47,4.08,2.17], "petal" at [8.88,4.49,2.15].
+WARNING "reed_valve.part" has places that no straight tool can reach from a square setup: "stop" at [8.47,4.08,2.2], "petal" at [8.88,4.49,2.18].
 WARNING "decomp_weight.part" has sharp inside corners that a round cutter can't make: "weight" at [-44.2,3.5,10.06] (1 of 2).
 WARNING "rotor.part" has sharp inside corners that a round cutter can't make: "key_slot" at [11.83,12.55,1.51] (1 of 2).
 WARNING "lay_shaft.part" has sharp inside corners that a round cutter can't make: "key_slot" at [-76.03,-2.01,8.65] (1 of 4).
 WARNING "selector_plate.part" has sharp inside corners that a round cutter can't make: "bearing_boss and front_seat" at [-41.4,114.08,-32.02].
-WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 96% of any extra power reaches "gearbox.main_gear_4_turn". Driving "gearbox.main_gear_4_turn" takes at least 0.0032 N·m with no load, and 96% of any extra power reaches "gearbox.main_turn".
+WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 95% of any extra power reaches "gearbox.main_gear_4_turn". Driving "gearbox.main_gear_4_turn" takes at least 0.0032 N·m with no load, and 95% of any extra power reaches "gearbox.main_turn".
 WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 98% of any extra power reaches "gearbox.output_turn". Driving "gearbox.output_turn" takes at least 0.004 N·m with no load, and 98% of any extra power reaches "gearbox.main_turn".
 WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 95% of any extra power reaches "gearbox.main_gear_5_turn". Driving "gearbox.main_gear_5_turn" takes at least 0.0039 N·m with no load, and 95% of any extra power reaches "gearbox.main_turn".
 WARNING Gears: Driving "gearbox.main_turn" takes at least 0.0015 N·m with no load, and 97% of any extra power reaches "gearbox.output_gear_2_turn". Driving "gearbox.output_gear_2_turn" takes at least 0.003 N·m with no load, and 97% of any extra power reaches "gearbox.main_turn".

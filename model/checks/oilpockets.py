@@ -24,8 +24,8 @@ import paths  # noqa: E402
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "tools" / "breather" / "pockets.json"
 OIL = json.loads((paths.GENERATORS / "oil.json").read_text())
-LOW = np.array([-164, -200, -125.0]) + [0.013, 0.017, 0.019]      # off the drawing's round numbers, so that no cell lies on a face
-SHAPE = (330, 440, 400)
+LOW = np.array([-164, -240, -125.0]) + [0.013, 0.017, 0.019]      # off the drawing's round numbers, so that no cell lies on a face
+SHAPE = (330, 480, 430)
 # parts that oil has to go round; the rest move and sweep their space clear
 FIXED = ("case_left", "case_right", "case_screw", "cooling.", "covers.", "lube.", "crank_train.main_shell")
 FIXED_WORDS = (".barrel", ".head", ".cover", ".gasket", "seal", "starting.starter", "starting.stator")
@@ -145,7 +145,11 @@ def space(grid, seed, keep):
         raise SystemExit(f"{seed} is not in open space")
     near = ndimage.binary_dilation(label == label[cell(seed)], iterations=2) & free
     label, _ = ndimage.label(near | (grid == 2) & keep)
-    return label == label[cell(seed)]
+    room = label == label[cell(seed)]
+    edge = np.argwhere(room)
+    if (edge.min(0) == 0).any() or (edge.max(0) == np.array(SHAPE) - 1).any():
+        raise SystemExit(f"the space round {seed} reaches the edge of the grid, so part of it would be left out: widen the grid")
+    return room
 
 
 def held(room, drain, tilt):

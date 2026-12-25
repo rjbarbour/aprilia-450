@@ -138,9 +138,9 @@ chain-blade,custom,"Cam chain tensioner blade, steel plate",Timing drive,,custom
 chain-blade-face,custom,"Cam chain tensioner blade, nylon face",Timing drive,,custom,,,,,,,,chain_blade_face.part,,,,One on each blade
 chain-blade-pin,custom,"Dowel pin, tensioner blade",Timing drive,,off-the-shelf,,,,,,,,dowel_pin.part,d=3 length=10,,,Pressed into the blade's plate
 chain-screw,custom,Shoulder screw for the chain guide and blade,Timing drive,,off-the-shelf,,,,,,,,chain_screw.part,,,,
-chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,chain_tensioner.part,,,,"Needs 16.6 mm of reach at the front and 18.6 mm at the rear with a new chain, and 12.9 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen"
-tensioner-plunger-front,custom,"Tensioner plunger, front",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=16.63,,,Part of the tensioner. Drawn on its own so that it can stand at two lengths. Its tip needs a radius of 10 mm (D-65)
-tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=18.59,,,As the front
+chain-tensioner,custom,Cam chain tensioner,Timing drive,,global-bin,,,,,,,,chain_tensioner.part,,,,"Needs 16.5 mm of reach at the front and 18.5 mm at the rear with a new chain, and 13.9 mm more for a chain worn by 1% (calculated; the 1% is assumed). No donor chosen"
+tensioner-plunger-front,custom,"Tensioner plunger, front",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=16.52,,,Part of the tensioner. Drawn on its own so that it can stand at two lengths. Its tip needs a radius of 12 mm (D-65)
+tensioner-plunger-rear,custom,"Tensioner plunger, rear",Timing drive,,global-bin,,,,,,,,tensioner_plunger.part,reach=18.53,,,As the front
 tensioner-screw,custom,Tensioner screw,Timing drive,,off-the-shelf,,,,,,,,tensioner_screw.part,,,,
 lay-bearing-left,custom,"Lay shaft bearing, left",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=12 outer=21,,,
 lay-bearing-right,custom,"Lay shaft bearing, right",Timing drive,,off-the-shelf,,,,,,,,bearing.part,bore=15,,,
@@ -157,10 +157,10 @@ oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
 filter-bypass,custom,Oil filter bypass valve,Lubrication and cooling,,off-the-shelf,,,,,,,,filter_bypass.part,,,,Opens at 100 kPa (proposed). No valve chosen
 relief-valve,custom,Oil pressure relief valve,Lubrication and cooling,,off-the-shelf,,,,,,,,relief_valve.part,,,,
-oil-union,custom,Oil hose union,Lubrication and cooling,,off-the-shelf,,,,,,,,oil_spigot.part,,,,
+oil-union,custom,Oil hose union,Lubrication and cooling,,custom,,,,,,,,oil_spigot.part,,,,"6061-T6 aluminium. Turned, because the stock aluminium unions found have their hexagon at the seat and these need it 16 to 36 mm out"
 oil-cooler,custom,"Oil cooler, 16 rows",Lubrication and cooling,,off-the-shelf,"Setrab ProLine Series 1, 16 rows, M22 x 1.5 ports",dcprestige.co.uk,,,2026-12-24,,https://dcprestige.co.uk/products/setrab-proline-16-row-oil-cooler-210mm-length-series-1-with-m22-ports-1,oil_cooler.part,,,,"Lead, not ordered. Overall size documented by the seller; the mounting holes and port heights are drawn to suit (assumed). Price not recorded"
 oil-cooler-elbow,custom,Elbow on the oil cooler,Lubrication and cooling,,off-the-shelf,,,,,,,,cooler_elbow.part,,,,No maker chosen
-oil-cooler-union-45,custom,"45 degree union, pump to cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_elbow_45.part,,,,No maker chosen
+oil-cooler-union-45,custom,"45 degree union, pump to cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_elbow_45.part,,,,"Aluminium. No maker chosen: no stock 45 degree fitting with an M12 x 1.5 lock nut and a hose tail was found. The nearest is two pieces, an M12 x 1.5 to AN-6 adaptor and a 45 degree hose end"
 oil-cooler-hose-in,custom,"Oil hose, pump to cooler",Lubrication and cooling,,off-the-shelf,,,,,,,,cooler_hose_in.part,,,,Made to length by a hose shop. End fittings not drawn
 oil-cooler-hose-out,custom,"Oil hose, cooler to filter",Lubrication and cooling,,off-the-shelf,,,,,,,,cooler_hose_out.part,,,,Made to length by a hose shop. End fittings not drawn
 oil-thermostat,custom,Oil thermostat valve,Lubrication and cooling,,global-bin,,,,,,,,oil_thermostat.part,,,,No source found. The in-line thermostat blocks found are too large for the space. A wax element from another engine in a new body is the likely route (not checked)
@@ -189,6 +189,9 @@ water-pump-shaft-clip,custom,"Water pump circlip, 10 mm shaft",Lubrication and c
 water-pump-oil-seal,custom,"Water pump oil seal, 10 x 17 x 3",Lubrication and cooling,,off-the-shelf,,,,,,,,oil_seal.part,inner=10,,,
 water-pump-seal,custom,Water pump coolant seal,Lubrication and cooling,,off-the-shelf,,,,,,,,water_pump_seal.part,,,,A stand-in. The size must come from a chosen seal
 water-pump-screw,custom,"Water pump screw, M5 x 45",Lubrication and cooling,,off-the-shelf,,,,,,,,water_pump_screw.part,,,,
+coolant-hose-front,custom,"Coolant hose, pump to front barrel",Lubrication and cooling,,off-the-shelf,,,,,,,,coolant_hose_front.part,,,,"Moulded, 16 mm bore, 2.5 mm wall. Made to the drawn route. No supplier has been looked for"
+coolant-hose-rear,custom,"Coolant hose, pump to rear barrel",Lubrication and cooling,,off-the-shelf,,,,,,,,coolant_hose_rear.part,,,,As the front hose
+coolant-hose-clip,custom,Clip for the coolant hoses,Lubrication and cooling,,off-the-shelf,,,,,,,,hose_clip.part,,,,"Spring band for a 21 mm hose, 9 mm wide (assumed)"
 gallery-o-ring,custom,"O-ring, oil gallery through the case joint, 16 x 1.5",Lubrication and cooling,,off-the-shelf,,,,,,,,gallery_seal.part,,,,Size chosen in drafting (assumed). Decision D-61
 drain-o-ring,custom,"O-ring, drain through the case joint, 10 x 1.5",Lubrication and cooling,,off-the-shelf,,,,,,,,o_ring.part,inner=10,,,Size chosen in drafting (assumed). Decision D-61
 filter-cap-o-ring,custom,"O-ring, oil filter cap, 34 x 1.5",Lubrication and cooling,,off-the-shelf,,,,,,,,cap_o_ring.part,,,,Size chosen in drafting (assumed)
@@ -259,7 +262,9 @@ inlet-screw,custom,"Throttle body screw, M6 x 25","Fuel, ignition and electrical
 injector,custom,Fuel injector,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,injector.part,,,,"Lead, not chosen: Bosch EV14; the maker publishes a model. See docs/reference/donor-parts.md, section 6"
 fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,,fuel_cap.part,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
-spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range not checked for this engine"
+spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range 8, as the original's; the colder MAR9B-JDS is the next step (D-70)"
+plug-cap,custom,"Spark plug cap, 5 kOhm","Fuel, ignition and electrical",,custom,,,,,,,,plug_cap.part,,,,"Made to the drawing, because no published cap size was found for the 20 mm tube (#285)"
+plug-lead,custom,"Ignition lead, 7 mm","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,plug_lead.part,,,,"Silicone insulation, copper core. The coils stand on the frame and are not chosen"
 alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,custom,,,,,,,,rotor.part,,,,"Hub, web and shell in one piece, with eleven teeth for the crank position sensor. Inertia 2,007 kg mm2 with its magnets (calculated, decision D-52)"
 rotor-magnets,custom,"Alternator rotor magnets, set of 12","Fuel, ignition and electrical",,global-bin,,,,,,,,rotor_magnets.part,,,,"Grade, glue and number of poles are assumed"
 alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,300 W class. Not chosen: its size is assumed

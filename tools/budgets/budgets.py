@@ -56,7 +56,7 @@ def mass():
     groups = {}
     for body, g in rows:
         key = body.split(".")[0]
-        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") else key
+        key = "case_screw" if key.startswith("case_screw") else "case" if key.startswith("case_") or key in ("gallery_o_ring", "drain_o_ring") else key
         groups.setdefault(key, []).append((g, body.split(".")[-1]))
     maybe = tuple(get("mass", "perhaps_excluded"))
     names = [(b.split(".")[-1], g) for b, g in rows]
@@ -81,7 +81,7 @@ def mass():
         ["And with the parts not drawn", f"{est[1]:.1f} ({est[0]:.1f} to {est[2]:.1f})", f"{est[1] - c:+.1f} kg ({est[0] - c:+.1f} to {est[2] - c:+.1f}), {100 * (est[1] / c - 1):+.0f}%"],
         ["The same, less parts the claim may leave out", f"{est[1] - out_of_claim / 1000:.1f}", f"{est[1] - out_of_claim / 1000 - c:+.1f} kg"]])
     lines += [f"The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to {out_of_claim / 1000:.2f} kg. "
-              "Oil, coolant and hoses are in none of these figures.", ""]
+              "Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.", ""]
     return lines + same_list(rows, claim, est, out_of_claim, missing) + savings(rows, est)
 
 
@@ -93,7 +93,8 @@ def same_list(rows, claim, est, out_of_claim, missing):
     if not cooler_drawn:
         raise SystemExit(f"inputs.json: no body matches {named['bodies']}")
     cooler = [cooler_drawn + x for x in fittings]
-    ours = [e - c / 1000 for e, c in zip(est, cooler)]
+    hoses = sum(g for b, g in rows if re.fullmatch(r"cooling\.(coolant_hose|hose_clip)_.*", b))   # the list leaves out all hoses
+    ours = [e - (c + hoses) / 1000 for e, c in zip(est, cooler)]
     left_out = out_of_claim / 1000
     original = [claim / 1000, claim / 1000 + left_out / 2, claim / 1000 + left_out]
     gap = [ours[0] - original[2], ours[1] - original[1], ours[2] - original[0]]
@@ -103,15 +104,22 @@ def same_list(rows, claim, est, out_of_claim, missing):
     span = "{1:.1f} ({0:.1f} to {2:.1f})".format
     lines += table(["Engine", "kg", "Basis"], [
         ["Original", span(*original), f"claimed {claim / 1000:.1f} kg, plus none, half or all of the {left_out:.2f} kg it may leave out (assumed)"],
-        ["Custom, as drawn and with the parts not drawn", span(*ours), "measured in the model, plus the assumed parts above, less " + f"{cooler[1] / 1000:.1f} kg for the cooler and its parts"],
+        ["Custom, as drawn and with the parts not drawn", span(*ours), "measured in the model, plus the assumed parts above, less " + f"{cooler[1] / 1000:.1f} kg for the cooler and its parts and {hoses / 1000:.2f} kg for the coolant hoses and clips"],
         ["**Difference**", "**" + "{1:+.1f} ({0:+.1f} to {2:+.1f})".format(*gap) + "**", f"{100 * gap[1] / original[1]:.0f}% of the original; {100 * gap[1] / get('mass', 'bike'):.0f}% of the {get('mass', 'bike'):.0f} kg claimed for the dry motorcycle"]])
     lines += [f"One other figure for the original was found: {get('mass', 'weighed'):.0f} kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. "
               f"For scale, a 2024 Husqvarna FE 450 single is {get('mass', 'single'):.0f} kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.", ""]
     return lines
 
 
+def made():
+    """The changes already drawn, largest first, with what each one does to strength, cost and source."""
+    done = sorted(get("mass", "made"), key=lambda m: -m["grams"])
+    return ["### Mass taken off so far", "", f"These changes to the custom engine are in the model. Together they save {sum(m['grams'] for m in done):,} g (calculated from the drawn volumes).", ""] + table(
+        ["Change", "Issue", "Saving, g", "Strength, calculated", "Cost", "Source"], [[m[k] if k != "grams" else f"{m[k]:,}" for k in ("part", "issue", "grams", "strength", "cost", "source")] for m in done])
+
+
 def savings(rows, est):
-    lines = ["### Where mass could come off", "",
+    lines = made() + ["### Where mass could come off", "",
              "Step 1 is proposed. Step 2 is held in reserve, because it saves less for its cost or cannot be settled by calculation. Step 3 is not proposed. Within a step, the largest saving comes first. No change here has been drawn or checked.", ""]
     total, body, notes = {}, [], []
     for n, s in enumerate(get("mass", "savings"), 1):
@@ -191,6 +199,51 @@ def spread(three, digits=1):
     return f"{three[1]:.{digits}f} ({three[0]:.{digits}f} to {three[2]:.{digits}f})"
 
 
+def coolant_circuit(flow):
+    """Pressure lost round the coolant circuit at a flow, l/min: (low, middle, high) kPa, the parts of the middle figure, and the front cylinder's share of the flow."""
+    density, viscosity, quarter, entry = (get("heat", "coolant_density"), get("coolant", "viscosity"), get("coolant", "bend"), get("coolant", "entry"))
+
+    def loss(litres, bore, heads, length=0.0, area=None):
+        """kPa lost in a passage of this bore, mm: so many speed heads, and friction over its length (Blasius)."""
+        area = area or math.pi / 4 * bore ** 2
+        speed = litres / 60000 / (area / 1e6)
+        friction = 0.316 * (density * speed * bore / 1000 / viscosity) ** -0.25 * length / bore
+        return density * speed ** 2 / 2000 * (heads + friction)
+
+    def drawn(cylinder):
+        """Length, bends in degrees and bore of a drawn hose."""
+        text = (ROOT / f"model/source/coolant_hose_{cylinder}.part.txt").read_text(encoding="utf-8")
+        line, outer, wall = re.search(r"route = tube\(along: \[(.*)\], d: ([\d.]+), bend: [\d.]+, wall: ([\d.]+)\)", text).groups()
+        points = [tuple(map(float, p.split(","))) for p in re.findall(r"\[([^\[\]]+)\]", line)]
+        runs = [tuple(b - a for a, b in zip(p, q)) for p, q in zip(points, points[1:])]
+        size = [math.hypot(*r) for r in runs]
+        turn = sum(math.degrees(math.acos(sum(a * b for a, b in zip(u, v)) / (m * n))) for u, v, m, n in zip(runs, runs[1:], size, size[1:]))
+        return sum(size), turn, float(outer) - 2 * float(wall)
+
+    spigot, outlet, reach = get("coolant", "spigot"), get("coolant", "outlet"), get("coolant", "spigot_length")
+    jacket, way = get("coolant", "jacket_way"), get("coolant", "head_way")
+
+    def branch(cylinder, litres):
+        length, turn, bore = drawn(cylinder)
+        hot, hot_turn = get("coolant", "hot_hose")[cylinder]
+        wider, narrower = lambda small: (1 - (small / bore) ** 2) ** 2, lambda small: 0.5 * (1 - (small / bore) ** 2)
+        return {"fork, spigots and hose from the pump": loss(litres, spigot, get("coolant", "fork") + wider(spigot) + narrower(spigot), 2 * reach) + loss(litres, bore, quarter * turn / 90, length),
+                "barrel, gasket and head": loss(litres, spigot, 1) + loss(litres, jacket[2], 1, jacket[1], jacket[0]) + loss(litres, 1, way[1], 0, way[0]),
+                "head's outlet and hose to the radiator": loss(litres, outlet, entry + wider(outlet), 32) + loss(litres, bore, quarter * hot_turn / 90 + 1, hot)}
+    share = 0.5
+    for _ in range(40):                                              # the two branches lose the same pressure
+        front, rear = (sum(branch(c, flow * f).values()) for c, f in (("front", share), ("rear", 1 - share)))
+        share += 0.2 * share * (1 - share) * math.log(rear / front) * 2
+    parts = {"pump's neck": loss(flow, get("coolant", "neck"), entry, 45), **branch("front", flow * share)}
+    length, turn = get("coolant", "suction_hose")
+    inlet = float(re.search(r"inlet_bore = cut\(.*d: ([\d.]+), bend", (ROOT / "model/source/water_pump_front.part.txt").read_text(encoding="utf-8")).group(1))
+    parts["hose from the radiator and the pump's inlet"] = loss(flow, get("coolant", "suction_bore"), entry + quarter * turn / 90, length) + loss(flow, inlet, 0.2 + 2 * quarter, 50)
+    radiators, thermostat = get("coolant", "radiators"), get("coolant", "thermostat")
+    fixed = sum(parts.values())
+    parts |= {"radiators": radiators[1], "thermostat": thermostat[1]}
+    return tuple(fixed * k + a + b for k, a, b in zip((0.8, 1, 1.3), radiators, thermostat)), parts, share
+
+
 def water_pump(rpm, flow):
     """Pressure that the drawn water pump can raise at a crank speed, against the coolant flow it is asked for, l/min."""
     def drawn(part, pattern):
@@ -203,10 +256,14 @@ def water_pump(rpm, flow):
     ideal = get("heat", "coolant_density") * rim ** 2 * slip / 1000          # kPa, straight vanes
     low, high = get("heat", "pump_efficiency")
     power = flow / 60000 * ideal * 1000
+    lost, parts, share = coolant_circuit(flow)
     return [f"**Water pump.** It turns at {rpm * ratio:,.0f} rpm when the crank turns at {rpm:,.0f} rpm. The rim of its {across:g} mm impeller then moves at {rim:.1f} m/s. "
             f"With {vanes:.0f} straight vanes it could raise {ideal:.0f} kPa without losses, and between {low * ideal:.0f} and {high * ideal:.0f} kPa at a hydraulic efficiency of {low:.0%} to {high:.0%} (assumed). "
-            f"The circuit is assumed to need {get('heat', 'circuit_loss')} kPa to pass {flow:.0f} l/min. The coolant enters through the {pipe:g} mm inlet at {flow / 60000 / (math.pi / 4 * (pipe / 1000) ** 2):.1f} m/s. "
-            f"The impeller gives the coolant {power:.0f} W, which takes {power / (rpm * ratio * math.pi / 30):.2f} N m, before friction. The circuit's loss has to be calculated or measured with the real radiators and hoses.", ""]
+            f"The circuit is calculated to need {lost[1]:.0f} ({lost[0]:.0f} to {lost[2]:.0f}) kPa to pass {flow:.0f} l/min. The coolant enters through the {pipe:g} mm inlet at {flow / 60000 / (math.pi / 4 * (pipe / 1000) ** 2):.1f} m/s. "
+            f"The impeller gives the coolant {power:.0f} W, which takes {power / (rpm * ratio * math.pi / 30):.2f} N m, before friction.", "",
+            f"The pressure is lost in these places at {flow:.0f} l/min. The hoses from the pump to the barrels are drawn. The other hoses, the radiators and the thermostat are not chosen, so their figures are assumed. The range takes the calculated losses 20% lower to 30% higher (assumed).", "",
+            *table(["Place", "kPa"], [[k, f"{v:.0f}"] for k, v in parts.items()] + [["**Whole circuit**", f"{sum(parts.values()):.0f}"]]),
+            f"The front cylinder gets {share:.0%} of the flow and the rear cylinder {1 - share:.0%}.", ""]
 
 
 def heat():

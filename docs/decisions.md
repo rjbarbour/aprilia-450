@@ -224,19 +224,21 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
 
 ## D-30 Three changes to the modified engine's draft: no flywheel weight, a roller gearbox bearing and an oil cooler (2026-12-24)
-Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner accepted all three on 2026-12-25. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
 
 **Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
 
 **Corrected on 2026-12-25 (#263).** This entry first asked for a roller bearing beside the sprocket as well, in place of a ball bearing. Aprilia already fitted a roller bearing there: the service manual's photographs show it, and only the parts catalogue calls it a ball bearing (documented, reference data section 11). That half of the change falls away. The half at the clutch end stands. The owner accepted the entry on 2026-12-25, before this correction.
 
+**Figures recalculated on 2026-12-25 (#282).** The input shaft's bearing at the generator end now stands 56 mm from the centre plane in the model, not 47.9 mm (scaled from photographs, not measured). The figures below follow it. None of the three choices changes.
+
 - **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
 - **One cylindrical roller bearing, SKF NUP 205 ECP, at the clutch end of the input shaft**, in place of the ball bearing of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open.
-  - *Strength.* In the hardest first-gear pull on 15/44 it carries 6.2 kN, or 9.3 kN with the shock factor. The static rating over that load is 0.84 for the ball bearing, against a target of 1, and 2.90 for the roller bearing, against 1.5 (calculated; ratings and targets documented). The original on 15/48 also misses the target, at 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
-  - *Life.* It lifts the four bearings as a set from about 730 to 1,160 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
+  - *Strength.* In the hardest first-gear pull on 15/44 it carries 6.3 kN, or 9.4 kN with the shock factor. The static rating over that load is 0.83 for the ball bearing, against a target of 1, and 2.87 for the roller bearing, against 1.5 (calculated; ratings and targets documented). The original on 15/48 also misses the target, at 0.90 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
+  - *Life.* It lifts the four bearings as a set from about 780 to 1,380 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
   - *What holds the shaft endways.* The NUP type can hold a shaft both ways. The clutch hub nut appears to clamp this bearing's inner ring, so the bearing appears to hold the input shaft both ways (inferred). It has to be confirmed on the parts before the bearing is bought.
   - Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
-- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 7.9 kN, and its static rating is 2.27 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 340 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 68.6 mm from the centre plane (calculated, not measured; reference data, section 11). The first version of the correction took it at 52.5 mm, where the load would be 9.2 kN and the ratio 1.96 (calculated).
+- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 7.9 kN, and its static rating is 2.27 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 350 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 68.6 mm from the centre plane (calculated, not measured; reference data, section 11). The first version of the correction took it at 52.5 mm, where the load would be 9.2 kN and the ratio 1.96 (calculated).
 - **No torque limit, change of sprockets or planned renewal is added for the sake of the bearings.** None is needed for 500 hours on the assumed ride, and the last two change the result very little (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
@@ -308,7 +310,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Water pump.** The body carries its own shaft in two 61900 ball bearings (10 x 22 x 6), with a 28 mm impeller, one seal for the coolant, one for the oil and an open drain between them. The original has a documented fault at this seal (bulletin 2006-Q04). A leak from either seal is meant to show below the pump before one fluid reaches the other. Five M5 screws hold the pump to the alternator cover.
 - **Filter bypass.** A valve in the outer end of the filter element opens at 100 kPa (proposed), so that a blocked element should not stop the oil to the bearings. Its 6 mm port is larger than the 5.1 mm that the flow needs (calculated, [`tools/budgets`](../tools/budgets/results.md)).
-- **Not drawn yet.** The relief valve should spill into the pump's inlet and not into the clutch chest, and the oil pump's body has to grow. The reasons and figures are in `tools/budgets/results.md`.
+- **Not drawn at the time.** The relief valve should spill into the pump's inlet and not into the clutch chest, and the oil pump's body has to grow. Both are drawn since D-64. The reasons and figures are in `tools/budgets/results.md`.
 
 **Interface.** No frame mount, output shaft or port face changes.
 
@@ -692,7 +694,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Petal.** The petal is 0.178 mm of Alleima 7C27Mo2 valve strip instead of 0.3 mm. It bends against a stop curved to a radius of 70 mm, which limits its tip to 2.0 mm. The petal and its stop are a made part, because no bought valve of this size was found.
 - **Petal's limits.** The highest stress is 605 MPa, against the 1,168 MPa that the maker gives for bending from zero to a maximum (documented). That is a factor of 1.9, against a target of 1.5. The first natural frequency is 519 Hz, which is 3.5 times the crank's highest speed, against a target of 2 (assumed). The petal lands on its seat at up to 2.0 m/s. A test of another valve steel led its authors to allow about 4 m/s ([Futakawa and Namura](https://core.ac.uk/download/4956087.pdf), documented).
 - **Pressure.** The mean pressure in the crank chamber is 0.92 to 0.94 of the outside pressure with new rings and 0.98 to 0.99 with worn rings, from 1,900 to 9,000 rpm. It swings between 0.78 and 1.10 of the outside pressure with new rings. The pistons lose 5 to 12 W pumping gas. With a broken ring the mean rises to 1.16 and the seals are pushed outward.
-- **Oil in pockets.** The side chests hold 75 cm³ in pockets with the engine upright. The largest pocket, 32 cm³, is in the front cam box, where the camshaft dips into it. The most that the chests and the two rooms hold together is about 300 cm³, with the nose down 20 degrees. That amount is accepted and no more drains are drawn, because the oil returns when the engine is upright again. The oil tank's lowest level has to allow for it (issue #13).
+- **Oil in pockets.** The side chests, with the cam boxes above them, hold 81 cm³ in pockets with the engine upright. The largest pocket, 38 cm³, is in the front cam box, where the camshaft dips into it. The most that the chests and the two rooms hold together is about 410 cm³, with the nose down 20 degrees. Most of that lies in the front cylinder's cam box, which then hangs below its drain. That amount is accepted and no more drains are drawn, because the oil returns when the engine is upright again. The oil tank's lowest level has to allow for it (issue #13).
 
 | Alternative | Why it was not chosen |
 |---|---|
@@ -702,7 +704,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | A bought separator in the outlet hose | It adds a part, a bracket and an oil return hose to the motorcycle, where the room is not measured |
 | A one-way valve on a drain from each side chest | The scavenge pump already draws from the chests, so they need gas in, not another way out for oil |
 
-**Not settled.** The blow-by is a rule of thumb for diesel engines and has to be measured. The petal's life in oil mist at 90 °C is not known, because the strip's figures are for dry air at room temperature. The oil that the gas tears off the strip again was not calculated. The hoses' route on the motorcycle has to wait for measurements. The outlet hose should rise to the air box without a low point. If each hose is 17 mm across and runs straight for 15 mm past its union (assumed), the outlet hose stands 3.3 mm from the front barrel's coolant hose, and that hose's clip stands 2.3 mm from the outlet union (reported by the work on issue #13, on a copy of the model).
+**Not settled.** The blow-by is a rule of thumb for diesel engines and has to be measured. Whether the oil in the front cam box covers the seals of the exhaust valves when the nose is down was not examined. The petal's life in oil mist at 90 °C is not known, because the strip's figures are for dry air at room temperature. The oil that the gas tears off the strip again was not calculated. The hoses' route on the motorcycle has to wait for measurements. The outlet hose should rise to the air box without a low point. If each hose is 17 mm across and runs straight for 15 mm past its union (assumed), the outlet hose stands 3.3 mm from the front barrel's coolant hose, and that hose's clip stands 2.3 mm from the outlet union (reported by the work on issue #13, on a copy of the model).
 
 **Interface.** No frame mount, output shaft or port face moves. The motorcycle's air box needs one connection, for the outlet hose.
 
@@ -763,13 +765,36 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: an original input shaft whose shoulders stand elsewhere; or a clutch that brings its own spacer or releases outward.
 
+## D-64 A longer oil pump, and a relief valve that spills into the pump's inlet, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. Figures are calculated in [`tools/budgets`](../tools/budgets/results.md) unless marked. Sizes are chosen in drafting (assumed).
+
+- **Pump.** The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
+- **Offset body.** The body stands 2.25 mm to one side of the shaft's axis, because the outer rotors do. A 38 mm outer rotor then has 4 mm of metal round it.
+- **Relief valve.** It opens at 500 kPa (assumed). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
+- **Metal round the valve.** At least 4.5 mm stands round the valve's bore and the passage (measured). The case has not been solved for stress with them in this shape.
+- **Filter.** The element stays at 30 mm across, 12 mm inside and 24 mm long, with about 71 cm² of paper. At the rev limit each cm² passes 0.11 l/min, against 0.06 to 0.1 in usual car filters (recalled). It is accepted because a longer element needs a longer tower, which would hang below the sump floor, a new element loses only 7 kPa with hot oil at the rev limit, it has a bypass, and it is to be renewed at every oil change.
+- **Oil in the tank.** The lowest level in the tank should allow for about 410 cm³ of oil that does not come back while the bike points 20 degrees downhill. It lies in the two side chests and the breather's rooms, and most of it in the front cylinder's cam box (calculated, [`tools/breather`](../tools/breather/results.md), D-59).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the valve's spill into the clutch chest | That chest's rotors would have to sweep 3.74 cm³ a turn instead of 1.39, and the pump would be about 38 mm long |
+| A relief valve inside the pump | It would save the passage in the case, but the pump would no longer accept a bought cartridge |
+| Two scavenge sets, with the side chests joined | The chest that empties first would let air in, and the other would then drain badly |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The rotors, the ports, the plates and the strainers over the two pickups are not drawn, and no supplier's rotors are chosen. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
+
+Reversal: bought rotors of another width or offset, a relief cartridge with another outlet, or an oil analysis that shows the filter letting dirt past.
+
 ## D-65 A steel tensioner blade with a nylon face, and a foot on the chain guide, in the custom engine (2026-12-25)
 
-Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-1798161279-c80a/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #279. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`tensioner_blade.txt`](../model/checks/results-STUDSAVE/tensioner_blade.txt) and the description is in [`model/README.md`](../model/README.md#tensioner-blade-chain-guide-and-stator-screws-issue-279).
 
-- **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 121 MPa, 3.5 times below its fatigue strength (recalled). The nylon blade would have reached 46 MPa, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
-- **Tensioner.** Its tip needs a radius of 10 mm, so that it does not press too hard on the steel. No tensioner is chosen yet.
-- **Known fault, still to be corrected.** At 1% wear the chain bends by about 25 degrees over the blade's end. At 9,000 rpm that raises the force at the tensioner to about 395 N, and the contact stress there to about 2,170 MPa, above the limit of 2,055 MPa (calculated by hand). The blade's end needs a wider curve, which stays open on issue #279.
+- **Blade.** A 6 mm plate of case-hardened 8620 steel with a nylon face replaces a blade of plain nylon. At 9,000 rpm the chain bends the plate to 145 MPa when it is new and 184 MPa when it is worn by 1%, 2.3 times below the steel's fatigue strength (recalled). The nylon blade would have reached about 51 MPa with a new chain, and hot, moist nylon yields at about 20 MPa ([DuPont design guide](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf), documented).
+- **Tensioner.** Its tip needs a radius of 12 mm, so that it does not press too hard on the steel. The contact stress is at most 1,885 MPa against a limit of 2,055. No tensioner is chosen yet.
+- **The blade's end.** It curves away at a radius of 20 mm for the chain, about that of the small sprocket. The first version, `1798161279-c80a`, ended in an edge of 3 mm radius and called for a tensioner tip of 10 mm. A chain worn by 1% would have bent sharply over that edge, and the contact stress at the tensioner would have been about 2,170 MPa.
 - **Guide.** It stays in nylon. A foot at its free end stops 0.5 mm from the tunnel's wall, and is meant to limit how far the chain can bend it.
 - **Stator screws.** Their holes in the alternator cover are 8 mm deep instead of 9.5, and the screw heads are sunk 1.5 mm less.
 - **Weight.** The engine is 0.06 kg heavier.
@@ -784,6 +809,73 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. No case half, barrel or head changes shape.
 
 Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
+
+## D-67 Aluminium oil unions, narrower timing and pump gears and smaller sprocket hubs in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #210, #275, #209 and #211. It serves the working mass target of decision D-43. Nothing has been built or tested. Figures are calculated unless marked.
+
+- **Oil unions.** The six hose unions are 6061-T6 aluminium instead of steel, which saves 215 g. The tightening torques are 12 N m for the M12 lock nut, 20 N m for M14 and 30 N m for M18. With a torque factor of 0.2 (recalled) these stretch the necks to between 92 and 117 MPa, against a yield strength of 276 MPa (recalled).
+- **Source of the unions.** Five are to be turned from bar. The stock aluminium unions found, such as [Vibrant 11418](https://www.summitracing.com/parts/vpe-11418) in M18 x 1.5 (documented), have their hexagon at the seat, and these need it 16 to 36 mm out. No maker is chosen for the 45 degree union.
+- **Timing gears.** The teeth are 7 mm wide instead of 10. With 32.3 N m on the lay shaft they reach 142 MPa in bending against 430, and 852 MPa in contact against 1,500 (both limits recalled for case-hardened steel). The hubs keep their width, because the crank nut clamps one and the other is pressed onto its shaft.
+- **Oil pump gear.** The teeth are 8 mm wide instead of 12. With 5.5 N m on the pump, for both stages at 1 MPa with cold oil (assumed), they reach about 35 MPa in bending.
+- **Camshaft sprockets.** The hub is 28 mm across instead of 40. The chain's 724 N puts about 5 MPa of shear in the toothed plate where it meets the hub.
+- **Mass.** The gears save 105 g and the sprockets 89 g.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A 13 mm bore in the camshafts instead of 9 (#211) | The decompressor's shaft runs in the 9 mm bore, and the drive end of the bore has an M10 thread. Only 42 mm between them is free, and no ordinary tool can reach it |
+| The Honda CRF450X's starter motor (#209) | No published power was found, and two sellers give 0.73 and 0.964 kg. On the drawn gears a motor smaller than the 600 W stand-in is calculated to stop on a cold engine (`model/checks/cranking.py`, with an assumed motor curve and assumed drag) |
+
+**Not covered.** A knock on a hose tail, and wear of the narrower teeth over the engine's life. The 600 W stand-in itself is calculated to stop on a cold engine from half of the starting positions; #209 holds that question.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a union that cracks or loosens; a higher measured torque on the camshaft drive; or a maker's part that fits as it is.
+
+## D-69 Coolant hoses from the water pump to the barrels, and a turned barrel spigot, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. The description and the gaps are in [`model/README.md`](../model/README.md#coolant-hoses-from-the-water-pump-to-the-barrels-issue-13), and the pressures are in [`tools/budgets`](../tools/budgets/results.md).
+
+- **One outlet that divides.** The pump body has one neck of 15 mm bore, which divides into two spigots of 11 mm bore. Two separate outlets do not fit beside the front cylinder head. The front barrel gets 51% of the flow and the rear barrel 49% (calculated), so no restrictor is needed.
+- **Moulded hoses.** Each hose has a bore of 16 mm and a wall of 2.5 mm, and is moulded to its bends (chosen). Straight hose bent by hand would kink at a radius of 24 mm (recalled rule: a bend radius of at least about four times the bore for straight hose).
+- **Barrel spigot.** It points towards the front and up instead of straight out, because the crankcase breather's union now stands in the old direction. Both barrels stay the same part. The least wall round its bore is 2.45 mm (measured).
+- **Pump screws.** Their holes go right through the alternator cover's wall, so the threads are sealed with thread sealant. The lay shaft sprocket turns 2 mm behind the wall, which leaves no room for blind holes.
+- **Weight.** The engine is 0.11 kg heavier.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Two separate outlets on the pump | The second hose would touch the front cylinder head |
+| One hose to a coolant passage in the crankcase | It would cross the case joint, where a leak would put coolant into the oil |
+| Spigots of 13 mm bore | They would need a larger hose, and there is 2.8 mm between the front hose and the head |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The pump should give 74 to 117 kPa at the rev limit and the circuit needs about 68 kPa, between 48 and 97 (calculated, with the radiators and the thermostat assumed). At the worst ends of both ranges the pump would give less than the planned 39 l/min. The smallest gaps, 1.3 mm between the hoses at the fork and 2.3 mm from a clip to the breather's union, have not been checked for vibration.
+
+Reversal: a measured pump and circuit that do not reach the flow, hoses that rub, or a radiator layout that asks for another outlet. The version to go back to is `1798161279-c80a`.
+
+Reversal: a gasket maker who asks for more clamp or cannot vary the thickness; a measured stud force or friction outside these ranges; or a casting whose yield is below 165 MPa.
+
+## D-70 Spark plug heat range, and a plug cap inside its tube, for the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #285. It completes the spark plug of D-46. Nothing has been built or tested. The search, with its sources, is on [issue #285](https://github.com/rjbarbour/aprilia-450/issues/285).
+
+- **Heat range.** The plug stays the NGK MAR8B-JDS, heat range 8. NGK lists the same number for every RXV and SXV 450 (documented). The custom engine has the same bore and should make less power, 47 hp against 53 (calculated), so its plug should run no hotter than the original's. The MAR9B-JDS is the colder plug to try if the first plugs show overheating. This compares engines and does not calculate the plug's temperature.
+- **Cap.** A cap with a 5 kΩ resistor sits wholly inside the tube, 0.7 mm clear of it all round, with a rubber lip that seals in the bore. No published cap was found with a size that is shown to fit the 20 mm tube, so it is drawn to be made.
+- **Lead and coils.** A 7 mm lead turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
+- **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there is good to about 1.5 mm, and the shock's shape is a guess.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A coil that stands on the plug | The oil tank passes about 10 mm above the front cylinder's cover. The Bosch Motorsport S19 coil enters the tube but stands 33 mm above the cover (documented size) |
+| A stick coil on the rear cylinder only | The two cylinders would need different ignition parts |
+| A colder plug from the start | It would foul more easily at the low loads of lane riding (recalled) |
+
+**Not settled.** The inside of the cap, the clip on the plug's terminal, and the lead's least bend radius. The height of this plug's terminal was not found, so the older CR8EB's is drawn. Water can stand in the mouth of the front tube above the lip. The front plug still has to be reached with the oil tank off.
+
+**Interface.** No frame mount, output shaft or port face moves. The two coils need a place on the frame.
+
+Reversal: a published cap that fits the tube; a lead that cannot take the bend; or plugs that show the wrong heat range.
 
 ## D-71 A larger left bearing on the custom engine's input shaft (2026-12-25)
 

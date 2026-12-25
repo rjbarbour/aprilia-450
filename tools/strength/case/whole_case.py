@@ -5,7 +5,7 @@
 
 CASE.msh comes from mesh.py. unit_loads.py keeps the stress only near the bearings and the mounts; this script keeps it at the
 corner of every element. Loads: those of unit_loads.py, both sets, the studs of each cylinder tightened with 10 kN in all, and the
-gearbox with 10 kN of chain pull. A mesh of 700,000 nodes takes about 35 minutes on four cores and 8 GB. Each finished load is
+gearbox at full torque in first and in second gear, from tools/duty. A mesh of 700,000 nodes takes about 35 minutes on four cores and 8 GB. Each finished load is
 kept in OUT.npz.<load>.npz, so a stopped run carries on from there; delete those files after changing the mesh. everywhere.py
 reads the result.
 
@@ -17,19 +17,22 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path[:0] = [str(Path(__file__).resolve().parent)]
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1] / "duty")]
+import duty  # noqa: E402
+from sizes import SIZE, parameter  # noqa: E402
 from unit_loads import EDGES, GAUSS, MODULUS, POISSON, Loads, Solver, log, read, stiffness  # noqa: E402
 
-# Gearbox bearings: y, z, radius and the x limits of each seat, from cases.py. The mainshaft is at (96.45, 14.24)
-SEATS = {"outL": (150.2, 30.8, 26, 54, 71), "outR": (150.2, 30.8, 23.5, -54, -37),
-         "shL": (96.45, 14.24, 20, 37, 53), "shR": (96.45, 14.24, 26, -56, -37)}
-SPROCKET, PRIMARY, FIRST = 102.4, -84., 27.    # x of the output sprocket, the primary gears and first gear
-CHAIN = 1e4
-R_SPROCKET, R_PINION, R_WHEEL, R_CLUTCH = 38.2, 15.7, 40.55, 70.    # 15 teeth of 5/8 inch pitch; first gear; clutch gear: as the light metal survey of issue #185
+OUT, MAIN = [parameter("case_left", k) for k in ("out_y", "out_z")], [SIZE["main_y"], SIZE["main_z"]]
+# Gearbox bearings: y, z, radius and the x limits of each seat, from cases.py
+SEATS = {"outL": (*OUT, 26, 54, 71), "outR": (*OUT, 23.5, -54, -37), "shL": (*MAIN, 20, 37, 53), "shR": (*MAIN, 26, -56, -37)}
+CRANK = 47., -47.           # the middles of the main bearings, x
+FULL = 47.5                 # N m at the crank, the upper torque estimate of tools/loadcases
+GEARS = 1, 2                # first gear loads the seats of the clutch side most, and second gear the input shaft's left seat (tools/duty)
 
 
-def gearbox(loads):
-    """The chain, first gear and primary gear pushing on the gearbox and main bearings with a chain pull of 10 kN. Assumes straight teeth, 20 degrees."""
+def gearbox(loads, gear):
+    """The chain, one pair of gears and the primary gears pushing on the gearbox and main bearings at full torque. No shock factor."""
     centre, radial = loads.centre, np.abs(loads.normal[:, 0]) < .3*loads.area
     seat = {}
     for name, (y, z, r, low, high) in SEATS.items():
@@ -46,20 +49,13 @@ def gearbox(loads):
         f = loads.surface(seat[name], traction)
         return f*np.linalg.norm(force)**2/(f.sum(0)[1:] @ force)
 
-    def shaft(left, right, x_left, x_right, x, force):
-        share = (x - x_right)/(x_left - x_right)
-        force = np.array(force, float)
-        return push(left, share*force) + push(right, (1-share)*force)
-    torque, tan = CHAIN*R_SPROCKET, np.tan(np.radians(20))
-    e = axis["shL"] - axis["outL"]
-    e /= np.linalg.norm(e)
-    first = torque/R_WHEEL*(np.array([-e[1], e[0]]) - e*tan)
-    e = -axis["shL"]/np.linalg.norm(axis["shL"])
-    primary = torque*R_PINION/R_WHEEL/R_CLUTCH*(np.array([e[1], -e[0]]) - e*tan)
-    out, main, crank = ("outL", "outR", 62.5, -45.5), ("shL", "shR", 45, -46), ("mainL", "mainR", 47, -47)
-    total = (shaft(*out, SPROCKET, (CHAIN, 0)) + shaft(*out, FIRST, first) + shaft(*main, FIRST, -first)
-             + shaft(*main, PRIMARY, primary) + shaft(*crank, PRIMARY, -primary))
-    return loads.balanced(total)
+    def shaft(names, forces, bearings):
+        left, right = bearings
+        on_left = sum(force*(x - right) for force, x in forces)/(left - right)
+        return push(names[0], on_left) + push(names[1], sum(force for force, _ in forces) - on_left)
+    held = duty.shaft_forces(gear, FULL, duty.FINAL_DRIVES["chosen"][0])
+    primary, plane = held["main"][0][1]
+    return loads.balanced(shaft(("outL", "outR"), *held["out"]) + shaft(("shL", "shR"), *held["main"]) + shaft(("mainL", "mainR"), [(-primary, plane)], CRANK))
 
 
 if __name__ == "__main__":
@@ -69,7 +65,7 @@ if __name__ == "__main__":
     count, volume = len(x), weight.sum(1)
     starts, columns, data, unique = stiffness(tets, grad, weight, lam, mu, count)
     loads = Loads(x, tets, weight)
-    forces = loads.all(1e4) | loads.mounts(1e4) | loads.clamp(1e4) | {"drive": gearbox(loads)}
+    forces = loads.all(1e4) | loads.mounts(1e4) | loads.clamp(1e4) | {f"drive_{gear}": gearbox(loads, gear) for gear in GEARS}
     solver = Solver(x, tets, starts, columns, data, unique)
     corners = tets[:, :4]
     keep = np.unique(corners)
