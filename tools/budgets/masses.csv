@@ -84,7 +84,7 @@ timing.rear_guide,13.7
 timing.rear_blade,28.8
 timing.rear_blade_face,6.2
 timing.rear_face_pin,0.55
-front.barrel,745.6
+front.barrel,748.3
 front.spigot_ring,2.5
 front.case_pin,1.5
 front.head_dowel_a,6.2
@@ -192,7 +192,7 @@ front.inlet_screw_b,8.8
 front.injector,48.8
 front.fuel_cap,12.5
 front.fuel_cap_screw,4.4
-rear.barrel,745.6
+rear.barrel,748.3
 rear.spigot_ring,2.5
 rear.case_pin,1.5
 rear.head_dowel_a,6.2
@@ -383,7 +383,7 @@ lube.cooler_elbow_in,26.2
 lube.cooler_elbow_out,26.2
 lube.cooler_hose_in,39.4
 lube.cooler_hose_out,46
-cooling.water_pump,104.4
+cooling.water_pump,129.8
 cooling.water_pump_shaft,25.6
 cooling.water_pump_gear,14.2
 cooling.water_pump_front,28.7
@@ -400,6 +400,12 @@ cooling.water_pump_screw_2,8.8
 cooling.water_pump_screw_3,8.8
 cooling.water_pump_screw_4,8.8
 cooling.water_pump_screw_5,8.8
+cooling.coolant_hose_front,25.4
+cooling.coolant_hose_rear,40.1
+cooling.hose_clip_front_pump,3.9
+cooling.hose_clip_front_barrel,3.9
+cooling.hose_clip_rear_pump,3.9
+cooling.hose_clip_rear_barrel,3.9
 starting.rotor,851.3
 starting.rotor_magnets,153.1
 starting.stator,802.4

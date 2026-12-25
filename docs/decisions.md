@@ -649,6 +649,52 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: a tensioner that cannot have such a tip, or a run in which the nylon face wears or comes loose. The version to go back to is `1798158310-d662`.
 
+## D-67 Aluminium oil unions, narrower timing and pump gears and smaller sprocket hubs in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #210, #275, #209 and #211. It serves the working mass target of decision D-43. Nothing has been built or tested. Figures are calculated unless marked.
+
+- **Oil unions.** The six hose unions are 6061-T6 aluminium instead of steel, which saves 215 g. The tightening torques are 12 N m for the M12 lock nut, 20 N m for M14 and 30 N m for M18. With a torque factor of 0.2 (recalled) these stretch the necks to between 92 and 117 MPa, against a yield strength of 276 MPa (recalled).
+- **Source of the unions.** Five are to be turned from bar. The stock aluminium unions found, such as [Vibrant 11418](https://www.summitracing.com/parts/vpe-11418) in M18 x 1.5 (documented), have their hexagon at the seat, and these need it 16 to 36 mm out. No maker is chosen for the 45 degree union.
+- **Timing gears.** The teeth are 7 mm wide instead of 10. With 32.3 N m on the lay shaft they reach 142 MPa in bending against 430, and 852 MPa in contact against 1,500 (both limits recalled for case-hardened steel). The hubs keep their width, because the crank nut clamps one and the other is pressed onto its shaft.
+- **Oil pump gear.** The teeth are 8 mm wide instead of 12. With 5.5 N m on the pump, for both stages at 1 MPa with cold oil (assumed), they reach about 35 MPa in bending.
+- **Camshaft sprockets.** The hub is 28 mm across instead of 40. The chain's 724 N puts about 5 MPa of shear in the toothed plate where it meets the hub.
+- **Mass.** The gears save 105 g and the sprockets 89 g.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| A 13 mm bore in the camshafts instead of 9 (#211) | The decompressor's shaft runs in the 9 mm bore, and the drive end of the bore has an M10 thread. Only 42 mm between them is free, and no ordinary tool can reach it |
+| The Honda CRF450X's starter motor (#209) | No published power was found, and two sellers give 0.73 and 0.964 kg. On the drawn gears a motor smaller than the 600 W stand-in is calculated to stop on a cold engine (`model/checks/cranking.py`, with an assumed motor curve and assumed drag) |
+
+**Not covered.** A knock on a hose tail, and wear of the narrower teeth over the engine's life. The 600 W stand-in itself is calculated to stop on a cold engine from half of the starting positions; #209 holds that question.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a union that cracks or loosens; a higher measured torque on the camshaft drive; or a maker's part that fits as it is.
+
+## D-69 Coolant hoses from the water pump to the barrels, and a turned barrel spigot, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. The description and the gaps are in [`model/README.md`](../model/README.md#coolant-hoses-from-the-water-pump-to-the-barrels-issue-13), and the pressures are in [`tools/budgets`](../tools/budgets/results.md).
+
+- **One outlet that divides.** The pump body has one neck of 15 mm bore, which divides into two spigots of 11 mm bore. Two separate outlets do not fit beside the front cylinder head. The front barrel gets 51% of the flow and the rear barrel 49% (calculated), so no restrictor is needed.
+- **Moulded hoses.** Each hose has a bore of 16 mm and a wall of 2.5 mm, and is moulded to its bends (chosen). Straight hose bent by hand would kink at a radius of 24 mm (recalled rule: a bend radius of at least about four times the bore for straight hose).
+- **Barrel spigot.** It points towards the front and up instead of straight out, because the crankcase breather's union now stands in the old direction. Both barrels stay the same part. The least wall round its bore is 2.45 mm (measured).
+- **Pump screws.** Their holes go right through the alternator cover's wall, so the threads are sealed with thread sealant. The lay shaft sprocket turns 2 mm behind the wall, which leaves no room for blind holes.
+- **Weight.** The engine is 0.11 kg heavier.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Two separate outlets on the pump | The second hose would touch the front cylinder head |
+| One hose to a coolant passage in the crankcase | It would cross the case joint, where a leak would put coolant into the oil |
+| Spigots of 13 mm bore | They would need a larger hose, and there is 2.8 mm between the front hose and the head |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The pump should give 74 to 117 kPa at the rev limit and the circuit needs about 68 kPa, between 48 and 97 (calculated, with the radiators and the thermostat assumed). At the worst ends of both ranges the pump would give less than the planned 39 l/min. The smallest gaps, 1.3 mm between the hoses at the fork and 2.3 mm from a clip to the breather's union, have not been checked for vibration.
+
+Reversal: a measured pump and circuit that do not reach the flow, hoses that rub, or a radiator layout that asks for another outlet. The version to go back to is `1798161279-c80a`.
+
+Reversal: a gasket maker who asks for more clamp or cannot vary the thickness; a measured stud force or friction outside these ranges; or a casting whose yield is below 165 MPa.
+
 ## D-70 Spark plug heat range, and a plug cap inside its tube, for the custom engine (2026-12-25)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #285. It completes the spark plug of D-46. Nothing has been built or tested. The search, with its sources, is on [issue #285](https://github.com/rjbarbour/aprilia-450/issues/285).
@@ -669,3 +715,4 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The two coils need a place on the frame.
 
 Reversal: a published cap that fits the tube; a lead that cannot take the bend; or plugs that show the wrong heat range.
+

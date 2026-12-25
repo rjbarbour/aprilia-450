@@ -1,9 +1,10 @@
 partdown 2
 part "Oil hose elbow, 45 degrees" {
-  material "Steel" (density: 0.00785 g/mm3)
+  material "6061-T6" (density: 0.0027 g/mm3)
   color "#c9a23a"
+  // why: aluminium instead of steel (#210). Tighten the M12 lock nut to 12 N m: the stem is then stretched to about 120 MPa, against a yield strength of 276 MPa (calculated, with a torque factor of 0.2; strength recalled)
   bought
-  designation "45 degree hose fitting, M12 x 1.5 with O-ring and lock nut, 7 mm bore, tail for an 11 mm hose"
+  designation "45 degree aluminium hose fitting, M12 x 1.5 with O-ring and lock nut, 7 mm bore, tail for an 11 mm hose"
   // why: turns the hose up as soon as it leaves the case, so that its bend is wide enough and it clears the tank hoses below
   // Own axes start on the seat, Z out of the case, X the way the tail turns
   param rise: length = 28 in 18..30 "Seat to the turn"
