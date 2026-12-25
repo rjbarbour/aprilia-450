@@ -12,24 +12,24 @@ Greatest force on the pin at full throttle, average cycle. "Upper" is the upper 
 
 | Engine | rpm | Peak pressure, MPa | The same, upper | Push on the pin, kN | The same, upper | Pull on the pin, kN | Rod shells, MPa | The same, upper | Rod shells, strongest cycles, either curve, MPa |
 |---|---|---|---|---|---|---|---|---|---|
-| Original, 13:1 | 2,000 | 7.8 | 7.2 | 34.5 | 31.9 | 0.3 | 59 | 55 | 71 |
-| Original, 13:1 | 3,000 | 7.6 | 7.6 | 33.4 | 33.6 | 0.7 | 57 | 57 | 69 |
-| Original, 13:1 | 5,000 | 7.7 | 8.4 | 32.5 | 35.6 | 1.9 | 52 | 58 | 71 |
-| Original, 13:1 | 7,000 | 7.9 | 8.9 | 31.8 | 36.1 | 3.8 | 47 | 54 | 68 |
-| Original, 13:1 | 9,000 | 8.2 | 8.6 | 30.9 | 32.6 | 6.2 | 40 | 43 | 57 |
-| Original, 13:1 | 11,500 | 7.6 | 8.6 | 24.1 | 28.9 | 10.2 | 41 | 41 | 42 |
+| Original, 13:1 | 2,000 | 7.8 | 7.2 | 34.5 | 31.8 | 0.3 | 59 | 55 | 71 |
+| Original, 13:1 | 3,000 | 7.6 | 7.6 | 33.4 | 33.4 | 0.7 | 57 | 56 | 69 |
+| Original, 13:1 | 5,000 | 7.7 | 8.4 | 32.5 | 35.7 | 1.9 | 52 | 58 | 71 |
+| Original, 13:1 | 7,000 | 7.9 | 8.8 | 31.8 | 35.9 | 3.8 | 47 | 54 | 68 |
+| Original, 13:1 | 9,000 | 8.2 | 8.6 | 30.9 | 32.7 | 6.2 | 40 | 43 | 57 |
+| Original, 13:1 | 11,500 | 7.6 | 8.7 | 24.1 | 29.1 | 10.2 | 41 | 41 | 42 |
 | Modified, 12:1 | 2,000 | 7.3 | 6.8 | 32.5 | 29.9 | 0.3 | 56 | 51 | 67 |
-| Modified, 12:1 | 3,000 | 7.2 | 7.2 | 31.5 | 31.6 | 0.7 | 53 | 53 | 65 |
-| Modified, 12:1 | 5,000 | 7.2 | 7.9 | 30.6 | 33.6 | 1.9 | 49 | 54 | 67 |
-| Modified, 12:1 | 7,000 | 7.5 | 8.4 | 29.9 | 34.0 | 3.7 | 44 | 51 | 64 |
-| Modified, 12:1 | 9,000 | 7.7 | 8.1 | 28.6 | 30.7 | 6.1 | 36 | 40 | 52 |
-| Modified, 12:1 | 10,000 | 7.5 | 7.8 | 26.2 | 28.0 | 7.5 | 31 | 32 | 44 |
+| Modified, 12:1 | 3,000 | 7.2 | 7.2 | 31.5 | 31.5 | 0.7 | 53 | 53 | 64 |
+| Modified, 12:1 | 5,000 | 7.2 | 7.9 | 30.6 | 33.7 | 1.9 | 49 | 54 | 67 |
+| Modified, 12:1 | 7,000 | 7.5 | 8.3 | 29.9 | 33.9 | 3.7 | 44 | 51 | 64 |
+| Modified, 12:1 | 9,000 | 7.7 | 8.2 | 28.6 | 30.8 | 6.1 | 36 | 40 | 53 |
+| Modified, 12:1 | 10,000 | 7.5 | 7.9 | 26.2 | 28.1 | 7.5 | 31 | 32 | 44 |
 | Modified, piston 15% heavier | 2,000 | 7.3 | 6.8 | 32.4 | 29.9 | 0.4 | 56 | 51 | 67 |
-| Modified, piston 15% heavier | 3,000 | 7.2 | 7.2 | 31.4 | 31.5 | 0.8 | 53 | 53 | 65 |
-| Modified, piston 15% heavier | 5,000 | 7.2 | 7.9 | 30.4 | 33.3 | 2.2 | 48 | 54 | 66 |
-| Modified, piston 15% heavier | 7,000 | 7.5 | 8.4 | 29.4 | 33.5 | 4.2 | 43 | 50 | 63 |
-| Modified, piston 15% heavier | 9,000 | 7.7 | 8.1 | 27.7 | 29.8 | 7.0 | 35 | 38 | 51 |
-| Modified, piston 15% heavier | 10,000 | 7.5 | 7.8 | 25.2 | 26.9 | 8.7 | 33 | 33 | 42 |
+| Modified, piston 15% heavier | 3,000 | 7.2 | 7.2 | 31.4 | 31.4 | 0.8 | 53 | 53 | 64 |
+| Modified, piston 15% heavier | 5,000 | 7.2 | 7.9 | 30.4 | 33.4 | 2.2 | 48 | 54 | 66 |
+| Modified, piston 15% heavier | 7,000 | 7.5 | 8.3 | 29.4 | 33.3 | 4.2 | 43 | 50 | 63 |
+| Modified, piston 15% heavier | 9,000 | 7.7 | 8.2 | 27.7 | 29.9 | 7.0 | 35 | 38 | 51 |
+| Modified, piston 15% heavier | 10,000 | 7.5 | 7.9 | 25.2 | 27.1 | 8.7 | 33 | 33 | 43 |
 
 ## Piston pin
 
@@ -37,12 +37,12 @@ A pin of 16 mm with a 9.5 mm bore, 52 mm long, bent between the rod and the boss
 
 | Engine | Cycle | Push, kN | Pressure on the bosses, MPa | Pressure in the rod's small end, MPa | Bending, MPa | Fatigue factor |
 |---|---|---|---|---|---|---|
-| Original, 13:1 | average | 36.1 | 74 | 112 | 551 to 681 | 1.03 to 1.28 |
-| Original, 13:1 | strongest | 44.1 | 90 | 136 | 673 to 833 | 0.86 to 1.07 |
-| Modified, 12:1 | average | 34.0 | 69 | 105 | 519 to 642 | 1.12 to 1.39 |
-| Modified, 12:1 | strongest | 41.6 | 85 | 129 | 635 to 786 | 0.93 to 1.15 |
-| Modified, piston 15% heavier | average | 33.5 | 68 | 104 | 511 to 632 | 1.12 to 1.39 |
-| Modified, piston 15% heavier | strongest | 41.1 | 84 | 127 | 627 to 776 | 0.93 to 1.15 |
+| Original, 13:1 | average | 35.9 | 73 | 111 | 548 to 678 | 1.04 to 1.28 |
+| Original, 13:1 | strongest | 43.9 | 90 | 136 | 670 to 830 | 0.86 to 1.07 |
+| Modified, 12:1 | average | 33.9 | 69 | 105 | 517 to 640 | 1.13 to 1.39 |
+| Modified, 12:1 | strongest | 41.4 | 85 | 128 | 633 to 783 | 0.94 to 1.16 |
+| Modified, piston 15% heavier | average | 33.4 | 68 | 103 | 510 to 631 | 1.12 to 1.39 |
+| Modified, piston 15% heavier | strongest | 40.9 | 84 | 127 | 625 to 773 | 0.94 to 1.16 |
 
 ## Land between the ring grooves
 
@@ -50,10 +50,10 @@ The original has one compression ring over one oil ring (documented). The gas ov
 
 | Engine | Cycle | Peak pressure, MPa | Stress at the groove's root, MPa | Fatigue factor | Height for a factor of 1.5, mm |
 |---|---|---|---|---|---|
-| Original, 13:1 | average | 8.9 | 130 | 0.81 | 2.6 |
-| Original, 13:1 | strongest | 10.6 | 156 | 0.67 | 2.8 |
-| Modified, 12:1 | average | 8.4 | 123 | 0.85 | 2.5 |
-| Modified, 12:1 | strongest | 10.1 | 147 | 0.71 | 2.8 |
+| Original, 13:1 | average | 8.8 | 129 | 0.81 | 2.6 |
+| Original, 13:1 | strongest | 10.6 | 155 | 0.67 | 2.8 |
+| Modified, 12:1 | average | 8.3 | 122 | 0.85 | 2.5 |
+| Modified, 12:1 | strongest | 10.0 | 147 | 0.71 | 2.8 |
 
 ## Rod screws
 
@@ -83,8 +83,8 @@ Least oil film on the 42 N m curve, by the method of `tools/rodfilm`, with oil a
 | Engine | rpm | Highest load, average cycle, MPa | Strongest cycles, MPa | Least film, average cycle, µm | Strongest cycles, µm |
 |---|---|---|---|---|---|
 | Original, 13:1 | 2,000 | 59 | 71 | 0.61 | 0.50 |
-| Original, 13:1 | 11,500 | 41 | 41 | 0.76 | 0.72 |
+| Original, 13:1 | 11,500 | 41 | 41 | 0.78 | 0.74 |
 | Modified, 12:1 | 2,000 | 56 | 67 | 0.64 | 0.53 |
-| Modified, 12:1 | 10,000 | 31 | 41 | 0.88 | 0.83 |
+| Modified, 12:1 | 10,000 | 31 | 41 | 0.90 | 0.85 |
 | Modified, piston 15% heavier | 2,000 | 56 | 67 | 0.64 | 0.53 |
-| Modified, piston 15% heavier | 10,000 | 33 | 39 | 0.86 | 0.80 |
+| Modified, piston 15% heavier | 10,000 | 33 | 39 | 0.88 | 0.82 |

@@ -1,0 +1,13 @@
+partdown 2
+part "Fork shaft" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#c9ccd2"
+  bought
+  designation "Original fork shaft, {length} mm long: Aprilia AP9150062 (72.5 mm, front) or AP9150061 (93 mm, rear)"
+  // the lengths are documented; the 12 mm diameter is assumed
+  param length: length = 72.5 in 60..100 "Length"
+  sketch plan on yz { c = circle(d: 11.98) }
+  shaft = extrude(plan, length, both: true)
+  ends = chamfer(edges(shaft.start) + edges(shaft.end), 0.8)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

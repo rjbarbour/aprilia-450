@@ -6,8 +6,11 @@ part "Output shaft collar" {
   bought
   designation ""
   // The diameter and the outer face, 98.9 from the centre plane, are measured on the scan. That the original's collar is a separate sleeve, and where its inner end stands, are assumed
-  // rough: the O-ring that seals the collar's bore to the shaft is not drawn
+  // why: an O-ring in a groove inside the collar keeps oil from passing along the shaft under it, as in the original. Groove for a ring 25.12 x 1.78 (AS568 size 022, recalled)
   sketch plan on yz(70) { ring = circle(d: 32) - circle(d: 25.02) }
   collar = extrude(plan, 28.9)
+  sketch groove_plan on yz(77.2) { groove = circle(d: 27.9) }
+  ring_groove = cut(groove_plan, depth: 2.4)
+  frame ring_seat = place(origin: [76, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

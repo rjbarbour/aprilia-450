@@ -1,0 +1,21 @@
+partdown 2
+part "Breather separator plate" {
+  material "Stainless steel" (density: 0.0079 g/mm3)
+  color "#9aa7ad"
+  made by laser then bend then weld
+  designation "Separator plate, 1 mm 1.4301 sheet, with a target strip welded behind its holes"
+  param gap: length = 5 in 3..8 "Target strip, behind the plate"
+  let core_shape = formula(k, is: polygon([[-128.66, 27.30], [-29.30, 145.30], [108.03, 75.02], [126, 88], [178, 88], [228, 56], [228, 18], [215, -30], [206, -42], [200.5, -52], [194.7, -66], [194.7, -81.5], [183, -97], [170, -100], [-30, -100], [-72, -55]], corner: [5, 6, 5, 10, 14, 14, 12, 8, 8, 8, 6, 6, 6, 8, 16, 14]))
+  // why: the plate closes the hollow between the cylinders. The gas that leaves the engine goes through its holes and strikes the strip behind them. The gas turns aside, and the oil drops are meant to stay on the strip and run down (cut size calculated in tools/breather/, not tested)
+  // rough: the plate's outline stands 0.5 mm inside the cast wall. The rubber behind it closes that gap
+  sketch plate_plan on xy(-1) { outline = offset(offset(offset(offset(core_shape(1), -5) - circle(r: 66) - rect(89, 104, center: [-61.57, 51.85], turn: 139.9 deg) - rect(89, 104, center: [36.67, 71.66], turn: 62.9 deg) - circle(r: 12.5, center: [-15.5655, 77.1964]) - circle(r: 8.5, center: [-23, 112]), -3), 3) & circle(r: 40, center: [-23, 112]), -0.5) - circle(d: 4.4, center: [-45.07, 111.82]) - circle(d: 4.4, center: [-1.9, 120.6]) - circle(d: 3, center: [-35.70, 106.61]) - circle(d: 3, center: [-33.26, 102.77]) - circle(d: 3, center: [-29.69, 99.93]) - circle(d: 3, center: [-25.40, 98.41]) - circle(d: 3, center: [-20.84, 98.37]) - circle(d: 3, center: [-16.52, 99.82]) - circle(d: 3, center: [-12.91, 102.59]) - circle(d: 3, center: [-10.39, 106.39]) }
+  plate = extrude(plate_plan, 1)
+  // The strip lies on the same arc as the holes, on three tabs
+  sketch strip_plan on xy(gap) { strip = (circle(r: 17.4, center: [-23, 112]) - circle(r: 10.4, center: [-23, 112])) & polygon([[-23, 112], [-80.96, 96.47], [-69.07, 73.57], [-48.67, 57.77], [-23.52, 52.00], [1.72, 57.33], [22.40, 72.77], [34.68, 95.46]]) }
+  strip = extrude(strip_plan, 1)
+  sketch tab_plan on xy(-0.5) { tabs = rect(4, 1, center: [-36.18, 107.92], turn: 197.2 deg) + rect(1, 3.4, center: [-23.15, 95.10], turn: 269.5 deg) + rect(4, 1, center: [-9.89, 107.69], turn: 341.8 deg) }
+  tabs = extrude(tab_plan, gap + 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [-45.07, 111.82, -1], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_b = place(origin: [-1.9, 120.6, -1], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -130,13 +130,6 @@ class File:
         size = self.value(size)
         return sorted((start, start - size if kind == "cut" or down else start + size))
 
-    def circle(self, sketch):
-        """The one circle in a sketch: its diameter and centre."""
-        diameter, centre = self.find(
-            rf"sketch {sketch} on .*\{{ \w+ = circle\(d: ([^,)]+)(?:, center: (\[.*?\]))?\) \}}",
-            f"single circle in sketch {sketch}")
-        return self.value(diameter), self.value(centre or "[0, 0]")
-
 
 # --- Frames: placing one part on another ---
 
@@ -212,8 +205,8 @@ PLACEMENTS = {
     "rear_cylinder.asm": ['use barrel = part("barrel.part", hand: -1)', 'use head = part("head.part", hand: -1)',
                           "joint barrel_on = fixed(world, barrel.base, same_way: true)"],
     "gearbox.asm": ['use output_shaft = part("output_shaft.part")',
-                    'use shift_drum = part("shift_drum.part")',
-                    "joint shift_drum_in = fixed(world, shift_drum.base, same_way: true)"],
+                    'use selector_shaft = part("selector_shaft.part")',
+                    "joint selector_shaft_in = fixed(selector_axis, selector_shaft.axis, same_way: true)"],
     "covers_guards.asm": ['use mount_spacer = part("mount_spacer.part")',
                           "joint spacer_in = fixed(top_mount, mount_spacer.axis, same_way: true)"],
     # The frames those joints attach to
@@ -222,7 +215,7 @@ PLACEMENTS = {
     "barrel.part": [f"frame base = {UPRIGHT}",
                     "frame top = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])"],
     "head.part": [f"frame base = {UPRIGHT}"],
-    "shift_drum.part": [f"frame base = {UPRIGHT}"],
+    "selector_shaft.part": [f"frame axis = {ALONG_X}"],
     "output_shaft.part": [f"frame axis = {ALONG_X}"],
     "mount_spacer.part": [f"frame axis = {ALONG_X}"],
 }
@@ -257,14 +250,19 @@ def modelled(source):
 
     gearbox, shaft = File(source, "gearbox.asm"), File(source, "output_shaft.part")
     gearbox.find(r"joint output_turn = revolute\(out_axis, output_shaft\.axis, same_way: true, "
-                 r"follows: main_turn, ratio: [-\d.]+, at: \S+ deg\)\s*$",
+                 r"follows: main_turn, ratio: [-\w.]+, at: \S+ deg\)\s*$",
                  "output shaft joint without an offset")
     y, z = gearbox.line_across("out_axis")
     results.append(("output", "output shaft", [shaft.slab("left", "left_end")[1], y, z, None]))
-    drum = File(source, "shift_drum.part")
-    diameter, (y, z) = drum.circle("shaft_plan")
-    results.append(("shifter", "selector shaft",
-                    [drum.slab("shaft_plan", "shaft")[1], y, z, diameter]))
+    # The shaft is a turned outline, [[x, radius], ...], whose last two corners are its outer end
+    outline = File(source, "selector_shaft.part")
+    corners = outline.value(outline.find(r"sketch half on xy \{ profile = polygon\((\[\[.*?\]\])\) \}", "shaft outline"))
+    if corners[-1][0] != corners[-2][0]:
+        raise Problem("selector_shaft.part: the outline no longer ends with the shaft's outer end")
+    (_, y, z), _, _, along = gearbox.frame("selector_axis")
+    if along != [1, 0, 0]:
+        raise Problem("gearbox.asm: frame selector_axis does not run straight across")
+    results.append(("shifter", "selector shaft", [corners[-1][0], y, z, 2 * corners[-2][1]]))
 
     head = File(source, "head.part")
     height = File(source, "barrel.part").value("height")

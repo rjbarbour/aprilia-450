@@ -1,0 +1,25 @@
+partdown 2
+part "Selector fork, front shaft" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#b08a4a"
+  bought
+  designation "Original selector fork, Aprilia AP9150093"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: moves third gear on the mainshaft, which selects fourth and fifth
+  // The origin is on the fork shaft, in line with the gear's groove. The gear's axis and the drum's axis are given from there
+  param gear_y: length = -13.55 in -60..60 "Gear's axis, behind the fork shaft"
+  param gear_z: length = 38.24 in -60..60 "Gear's axis, above the fork shaft"
+  let away = -70.49 deg
+  sketch plan on yz(-2.35) {
+    wrap = polygon([[0, 0], [2.09, -59.96], [25.67, -54.23], [45.05, -39.63], [57.06, -18.54], [59.74, 5.58], [52.65, 28.78], [36.94, 47.28]])
+    claws = turn((circle(r: 25.5) - circle(r: 19.1)) & wrap, away)
+    fork = move(claws, by: [gear_y, gear_z]) + (slot(from: [0, 0], to: [gear_y * 0.4331, gear_z * 0.4331], width: 13) - circle(r: 21, center: [gear_y, gear_z])) - circle(d: 12)
+  }
+  fork = extrude(plan, 4.7)
+  sketch hub_plan on yz(-2.5) { hub = circle(r: 9) - circle(d: 12.03) }
+  hub = extrude(hub_plan, 32.7)
+  // the pin that runs in the drum's track, and the seat of its bush
+  pin = tube(along: [[26.7, 6.496, -3.748], [26.7, 13.339, -7.696]], d: 6)
+  frame bush = place(origin: [26.7, 11.087, -6.396], z: [0, 0.86619, -0.49972], x: [1, 0, 0])
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

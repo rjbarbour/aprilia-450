@@ -1,0 +1,12 @@
+partdown 2
+part "Selector bush" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#d8dbe0"
+  bought
+  designation "Original flanged bush 6 x 8 x 5, Aprilia AP9150060"
+  // why: turns on the fork's pin in the drum's track. A fourth stands on the pawl carrier's pin, in the slot of the selector arm
+  // rough: its flange is not drawn
+  sketch plan on xy { ring = circle(d: 8) - circle(d: 6.02) }
+  bush = extrude(plan, 5, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

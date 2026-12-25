@@ -29,9 +29,19 @@ part "Cylinder head" {
     outline = rect(116, 126, center: [0, -7], corner: 10) + rect(27, 69, center: [67.8, -44.5], corner: 4)
   }
   block = extrude(plan, top)
+  // why: below the cam box the block ran on to the inlet side, 18 mm past the barrel, as a solid bar of 0.3 kg that carries little (#208). It now follows the barrel and the two inlet studs, and the inlet port stands out of it as a pipe
+  sketch inlet_bay_plan on xy(60.5) { bay = rect(112.3, 40, center: [-1.85, -60]) - round(circle(r: 52.5) + circle(r: 16.5, center: [44, -40.5]) + circle(r: 16.5, center: [-44, -40.5]), 5) }
+  inlet_bay = cut(inlet_bay_plan, depth: 61)
+  // why: beside the inlet port's pipe the bay ended in narrow V-shaped grooves that a casting would not fill well. A flat wall between the two studs' columns closes them
+  sketch inlet_wall_plan on xy(60.5) { wall = rect(66, 12, center: [0, -46.5]) }
+  inlet_wall = extrude(inlet_wall_plan, 50.5, down: true)
 
   // Inlet runner to the measured throttle-body face, and exhaust stub to the measured pipe face
   inlet_runner = tube(along: [[0, -50, 36.4], [0, -87.855, 61.952]], d: inlet_d + 10)
+  // why: the port is wide where its two branches meet, so the pipe is oval there and leaves about 5 mm of wall
+  frame inlet_root_at = place(origin: [0, -42, 30.95], z: [0, -0.8285, 0.5600], x: [1, 0, 0])
+  sketch inlet_root_plan on inlet_root_at { root = slot(from: [-5, 0], to: [5, 0], width: 46) }
+  inlet_root = extrude(inlet_root_plan, 20)
   frame inlet_face = place(origin: [0, -92, 64.75], z: [0, -0.829, 0.559], x: [1, 0, 0])
   // why: nothing held the throttle body to the head. The runner ends inside the flange, so that the two do not share a face. The flange has two screw lugs 64 mm apart on a diagonal, as the original has (measured on the engine scan)
   sketch inlet_flange_plan on inlet_face { flange = slot(from: [0, 0], to: [27.9, 16.25], width: 52, end_width: 17) + slot(from: [0, 0], to: [-27.9, -16.25], width: 52, end_width: 17) }
@@ -50,14 +60,20 @@ part "Cylinder head" {
 
   // why: lugs outside the cam box take the valve cover's screws, because the camshaft and the decompressor fill the inside. The cover had no screws before
   sketch cover_lug_plan on xy(top) { lugs = slot(from: [-64.5, -48], to: [-56, -48], width: 13) + slot(from: [-64.5, 30], to: [-56, 30], width: 13) + slot(from: [64.5, -3.5], to: [56, -3.5], width: 13) + slot(from: [64.5, 30], to: [56, 30], width: 13) }
-  cover_lugs = extrude(cover_lug_plan, 16, down: true)
+  cover_lugs = extrude(cover_lug_plan, 18, down: true)
 
   // Cam box: deep on the exhaust side for springs and stud nuts, shallow over the inlet runner
   sketch deep_plan on xy(top) { pocket = rect(108, 66, center: [0, 18], corner: 6) }
   deep_box = cut(deep_plan, depth: top - 46)
   sketch shallow_plan on xy(top) { pocket = rect(108, 52, center: [0, -40], corner: 6) }
   shallow_box = cut(shallow_plan, depth: top - 72)
-  sketch sump_plan on xy(58) { pocket = rect(10, 10, center: [52.5, 48], corner: 3) }
+  // why: two bays let the cam box's lower floor run on between the camshaft walls and the outer walls, up to the wells of the inlet studs' nuts
+  // why: the bay on the -x side stands over the coolant's way out, whose top is at 45, so its floor is 4 mm higher and leaves 5 mm of metal there
+  sketch side_bay_plan on xy(73) { bay = rect(19, 16, center: [44.5, -19]) - circle(r: 16.3, center: [44, -40.5]) }
+  side_bay = cut(side_bay_plan, depth: 27)
+  sketch side_bay_plan_b on xy(73) { bay = rect(19, 16, center: [-44.5, -19]) - circle(r: 16.3, center: [-44, -40.5]) }
+  side_bay_b = cut(side_bay_plan_b, depth: 23)
+  sketch sump_plan on xy(58) { pocket = rect(7.5, 7.5, center: [53.75, 49.75], corner: 3) }
   sump = cut(sump_plan, depth: 14)
   // Walls that carry the camshaft journals and the rocker pins
   sketch web_plan on xy(46) { webs = rect(10, 80, center: [28, -27], corner: 4.8) + rect(10, 80, center: [-28, -27], corner: 4.8) }
@@ -208,9 +224,10 @@ part "Cylinder head" {
   sketch tensioner_pad_plan on tensioner_seat { pad = rect(21, 44, center: [-0.5 * hand, 0], corner: 5) }
   tensioner_pad = extrude(tensioner_pad_plan, 7.5, down: true)
   tensioner_bore = hole(tensioner_seat, at: [0, 0], d: 14.02, depth: 12)
+  // rough: the holes stop 1 mm short of the chain tunnel, so the point of the drill can break through. The two screws need thread sealant
   tensioner_taps = hole(tensioner_seat, at: [[0, 15], [0, -15]], thread: "M6", depth: 9, thread_depth: 8.5)
 
-  inlet_taps = hole(inlet_face, at: [[27.9, 16.25], [-27.9, -16.25]], thread: "M6", depth: 13, thread_depth: 12)
+  inlet_taps = hole(inlet_face, at: [[27.9, 16.25], [-27.9, -16.25]], thread: "M6", depth: 12, thread_depth: 11)
 
   // Spark plug well and thread
   // why: the plug's thread is 19 mm long, so its seat stands that far above the chamber roof and the thread ends level with the roof
@@ -246,13 +263,14 @@ part "Cylinder head" {
   let slot_out = 48
   // Slots in the gasket face, over the barrel's jacket
   sketch slot_plan on xy(12) {
-    slots = (circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -40], [70, 47]]) + polygon([[0, 0], [-70, -40], [-70, 47]]))
+    slots = round((circle(r: slot_out) - circle(r: slot_in)) & (polygon([[0, 0], [70, -31], [70, 47]]) + polygon([[0, 0], [-70, -23], [-70, 47]])), 2)
   }
   slots = cut(slot_plan, depth: 12)
-  // Side chambers. The +x one is low at its valley end, so that no air stays there
-  sketch side_low_plan on xy(20) { low = polygon([[49.5, -26], [38.5, -27.5], [38.5, -12], [32, 0], [32, 4], [49.5, 4]], corner: [3, 3, 2, 3, 0, 0]) }
+  // Side chambers. The +x one runs a little less far into the valley than the other, and is low beyond that
+  // why: the +x chamber kept 6 to 8 cm3 of air with the bike level, because the only way across to the outlet is round the plug on the exhaust side, which is lower (calculated from the drawn space, #13). It now reaches as far as the air drilling at the way out
+  sketch side_low_plan on xy(20) { low = polygon([[49.5, -26], [38.5, -27.5], [38.5, -12], [32, 0], [32.75, 4], [49.5, 4]], corner: [3, 3, 2, 3, 0, 0]) }
   side_low = cut(side_low_plan, depth: 10)
-  sketch side_a_plan on xy(core_top) { side = polygon([[49.5, -6], [35.3, -6], [32, 0], [33.5, 8], [34.5, 17], [31.5, 28], [49.5, 28]], corner: [3, 1, 2, 3, 3, 3, 3]) }
+  sketch side_a_plan on xy(core_top) { side = polygon([[49.5, -16.5], [38.5, -16.5], [38.5, -12], [32, 0], [33.5, 8], [34.5, 17], [31.5, 28], [49.5, 28]], corner: [3, 3, 2, 3, 3, 3, 3, 3]) }
   side_a = cut(side_a_plan, depth: core_top - 10)
   sketch side_b_plan on xy(core_top) { side = polygon([[-52.5, -27.5], [-38.5, -27.5], [-38.5, -12], [-32, 0], [-33.5, 8], [-34.5, 17], [-31.5, 28], [-52.5, 28]], corner: [3, 3, 2, 3, 3, 3, 3, 3]) }
   side_b = cut(side_b_plan, depth: core_top - 10)
@@ -264,15 +282,24 @@ part "Cylinder head" {
   // why: the floor is 32.7 up, not 31.5, to leave 4 mm of metal over the exhaust ports (#240)
   deck = cut(deck_plan, depth: core_top - 32.7)
   // why: a sharp edge at the top of this space gave a fatigue factor below 1 on a fine mesh, and it kept falling as the mesh got finer (#249, D-51). The whole edge now has a 4 mm radius, and the drilling to the exhaust valves comes out in the flat roof
-  core_edge = fillet(edges(near: [0, 39.5, core_top]) + edges(near: [-25, -6, core_top]), 4)
+  core_edge = fillet(edges(near: [0, 39.5, core_top]) + edges(near: [-25, -6, core_top]), 5)
   plug_post = tube(along: [[0, 0, core_top - cove - 0.5], [0, 0, core_top + 0.5]], d: 28.6, wall: 3.8)
   // why: the guides lean, and a round post under each left only 0.6 mm of metal at the top of this space. A sleeve that follows the guide keeps 2.5 mm all round it
   ex_sleeve_a = tube(along: [[ex_x, ex_y + 24 * su, seat_z + 24 * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
   ex_sleeve_b = tube(along: [[-ex_x, ex_y + 24 * su, seat_z + 24 * cu], [-ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 15, wall: 2.5)
-  // why: the same for the posts round the spark plug and the exhaust valve guides, where they meet the roof. The back wall stands 2 mm further out to leave room for both radii
-  post_edges = fillet(edges(near: [18.2, 18.3, core_top]) + edges(near: [-18.2, 18.3, core_top]) + edges(near: [0, 14.3, core_top]) + edges(near: [14.5, 33.5, core_top]) + edges(near: [-14.5, 33.5, core_top]), 1.5)
-  // why: the foot of the exhaust guides' posts gave 1.51 when it was sharp, and the radius at the foot of the back wall keeps the metal over the exhaust ports as thick as before
-  post_feet = fillet(edges(near: [14.5, 31, 32.7]) + edges(near: [-14.5, 31, 32.7]) + edges(near: [14.5, 16, 32.7]) + edges(near: [-14.5, 16, 32.7]), 1.5)
+  // why: the same for the posts round the spark plug and the exhaust valve guides, where they meet the roof. The back wall stands 2 to 4 mm further out to leave room for both radii
+  post_edges = fillet(edges(near: [18.2, 18.3, core_top]) + edges(near: [-18.2, 18.3, core_top]) + edges(near: [0, 14.3, core_top]) + edges(near: [14.5, 33.5, core_top]) + edges(near: [-14.5, 33.5, core_top]), 2)
+  // why: the foot of the exhaust guides' posts gave 1.41 with the forces of hot studs, because a radius there stopped where the leaning sleeve meets the upright post. A cone all round each post takes both in (#249, D-58). The radius at the foot of the back wall keeps the metal over the exhaust ports as thick as before
+  sketch ex_foot_low on xy(32.2) { feet = circle(r: 10.5, center: [ex_x, 24.3]) }
+  sketch ex_foot_high on xy(36.2) { feet = circle(r: 7.4, center: [ex_x, 24.3]) }
+  ex_foot_a = loft([ex_foot_low, ex_foot_high])
+  sketch ex_foot_low_b on xy(32.2) { feet = circle(r: 10.5, center: [-ex_x, 24.3]) }
+  sketch ex_foot_high_b on xy(36.2) { feet = circle(r: 7.4, center: [-ex_x, 24.3]) }
+  ex_foot_b = loft([ex_foot_low_b, ex_foot_high_b])
+  // The cones fill the bores of the guides, so the bores are cut again
+  ex_guide_open_a = cut(along: [[ex_x, ex_y + ex_guide * su, seat_z + ex_guide * cu], [ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 10)
+  ex_guide_open_b = cut(along: [[-ex_x, ex_y + ex_guide * su, seat_z + ex_guide * cu], [-ex_x, ex_y + 42 * su, seat_z + 42 * cu]], d: 10)
+  post_feet = fillet(edges(near: [ex_x, 34.4, 32.7]) + edges(near: [-ex_x, 34.4, 32.7]), 1.5)
   back_foot = fillet(edges(near: [0, 39.5, 32.7]), 2)
   // Down beside the plug, between the inlet and exhaust ports
   sketch saddle_plan on xy(core_top - 4) { saddles = polygon([[17.5, -3.5], [38, -5], [38, 9], [18.5, 7.5]], corner: 2) + polygon([[-17.5, -3.5], [-38, -5], [-38, 9], [-18.5, 7.5]], corner: 2) }
@@ -295,6 +322,10 @@ part "Cylinder head" {
   // why: a groove 1.5 mm deep in the face there left 1.16 mm of metal under the exhaust port (#240). The face is now flat, and the port's floor is 4 mm above it
   // The way out, at the highest place, and a vent from the top of the barrel's jacket at its valley side
   coolant_bore = cut(along: [[-45, -21, 39.5], [-77, -21, 39.5]], d: 11)
+  // why: air from the +x chamber crosses to the outlet through this drilling, between the plug and the inlet valve guides. It is drilled through the mouth of the outlet, so it needs no plug. Less than 1 cm3 of air is then left in each head with the bike level (calculated, not tested)
+  // why: it passes 2.4 mm from the bore of the -x inlet guide, so it is to be drilled with a guide bush before that bore is finished
+  // rough: 120 mm deep for a 3 mm drill, 78 mm of it in metal
+  air_way = cut(along: [[-77, -17.4, 39.3], [42, -14.6, 39.3]], d: 3)
   barrel_vent = cut(along: [[-18.5, -41.6, 0], [-40, -22, 14]], d: 3)
 
   // why: the camshaft bearings, the lobes and the rocker pad had no oil. Filtered oil comes up through the barrel to a jet at the foot of a slanted drilling, which measures it. A gallery across the head takes it to a drilling into each camshaft bearing, and to three small holes in the cam box floor that spray up at the lobes. The camshaft carries the lobe's oil on to the rocker pad and the buckets
@@ -359,7 +390,7 @@ part "Cylinder head" {
   web_root = fillet(edges(near: [39, 56, 5.9]), 3)
   sketch ex_socket_plan on exhaust_face { ring = round(circle(d: 46) + circle(r: 8.5, center: [17.7, -17.3]) + circle(r: 8.5, center: [-17.7, 17.3]), 4) - circle(d: 38.2) }
   ex_socket = extrude(ex_socket_plan, 6.4)
-  lug_root_a = fillet(edges(near: [26.41, 65.73, 1.22]), 2)
+  lug_root_a = fillet(edges(near: [26.41, 65.73, 1.22]), 3.5)
   lug_root_b = fillet(edges(near: [35.02, 59.24, 9.92]), 2)
   lug_root_c = fillet(edges(near: [10.91, 67.84, 40.2]), 2)
   lug_root_d = fillet(edges(near: [2.3, 74.32, 31.5]), 2)

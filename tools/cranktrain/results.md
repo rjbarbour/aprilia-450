@@ -10,7 +10,7 @@ Written by `bearing_loads.py`; do not edit by hand. Every figure is calculated f
 | Momentum | Sum of bearing, bore and head forces against the rate of change of momentum: largest gap under 1e-09 of the peak | pass |
 | Gas load cancels | Gas pressure adds under 1e-09 of itself to the shaking force; it should add nothing | pass |
 | Work | Mean torque against the work done by the gas: gap under 1e-06 | pass |
-| Hand formula | Rod load at top dead centre with no gas, 9,000 rpm: 15,971 N, two-mass formula 15,971 N | pass |
+| Hand formula | Rod load at top dead centre with no gas, 9,000 rpm: 15,963 N, two-mass formula 15,963 N | pass |
 | Long-rod limit | Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady 0.2250 of one piston's force is left; cos 77° = 0.2250 | pass |
 | Missing status | An input without evidence status stops the script | pass |
 
@@ -21,7 +21,7 @@ Unbalance is mass times distance from the crank's axis, on the side away from th
 | Item | g mm |
 |---|---|
 | Needed for the rotating ends of both rods | 11,851 |
-| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,737 |
+| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,730 |
 | Best value found, smallest peak shaking force | 20,350 |
 | Crank as drawn | 19,898 (98% of the best value) |
 
@@ -29,10 +29,10 @@ One rod with cap, shells and bolts is 333 g, mass centre 29.2 mm from the big en
 
 | Speed | Shaking force as drawn, N | With the best counterweight, N | Rocking couple as drawn, N m |
 |---|---|---|---|
-| 3,000 | 469 | 425 | 12.4 |
-| 5,000 | 1,304 | 1,181 | 34.5 |
-| 7,600 | 3,013 | 2,728 | 79.7 |
-| 9,000 | 4,225 | 3,826 | 111.8 |
+| 3,000 | 468 | 425 | 12.4 |
+| 5,000 | 1,301 | 1,180 | 34.5 |
+| 7,600 | 3,006 | 2,727 | 79.6 |
+| 9,000 | 4,216 | 3,824 | 111.7 |
 
 The crank is short by 452 g mm. Heavy-metal plugs centred 45 mm from the axis would need 1.0 cm³ in all, replacing steel, and would add 10 g (calculated from a recalled density).
 
@@ -59,7 +59,7 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 7,600 | no gas load | 11.4 (19) | 2.1 (2) | 2.1 (2) | 1.3 | 0.8 |
 | 9,000 | full throttle, untuned | 15.9 (27) | 13.1 (14) | 13.1 (14) | 3.4 | 1.5 |
 | 9,000 | full throttle, raised inlet | 17.6 (30) | 17.1 (19) | 17.1 (19) | 4.0 | 1.8 |
-| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (40) | 21.3 (23) | 21.3 (23) | 4.2 | 1.9 |
+| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (41) | 21.3 (23) | 21.3 (23) | 4.2 | 1.9 |
 | 9,000 | strongest cycle, raised inlet | 24.2 (41) | 21.1 (23) | 21.1 (23) | 4.6 | 2.4 |
 | 9,000 | no gas load | 16.0 (27) | 2.9 (3) | 2.9 (3) | 1.8 | 1.1 |
 
@@ -86,7 +86,7 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 7,600 | no gas load | 11.4 (19) | 1.9 (2) | 1.9 (2) | 1.2 | 0.8 |
 | 9,000 | full throttle, untuned | 15.9 (27) | 13.3 (14) | 13.3 (14) | 3.4 | 1.5 |
 | 9,000 | full throttle, raised inlet | 17.6 (30) | 17.3 (19) | 17.3 (19) | 4.0 | 1.8 |
-| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (40) | 21.5 (24) | 21.5 (24) | 4.2 | 1.9 |
+| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (41) | 21.5 (24) | 21.5 (24) | 4.2 | 1.9 |
 | 9,000 | strongest cycle, raised inlet | 24.2 (41) | 21.3 (23) | 21.3 (23) | 4.6 | 2.4 |
 | 9,000 | no gas load | 16.0 (27) | 2.7 (3) | 2.7 (3) | 1.7 | 1.1 |
 
@@ -151,7 +151,7 @@ The feed hole is at 172° (rearward is 0°, up is 90°). The table gives the hig
 | Build | Speed | Left: MPa, share | Right: MPa, share | Left peak points to | Right peak points to |
 |---|---|---|---|---|---|
 | as drawn | 3,000 | 0.1, 0% | 0.0, 0% | -121° | -44° |
-| as drawn | 5,000 | 0.5, 0% | 2.0, 0% | -121° | -44° |
+| as drawn | 5,000 | 0.5, 0% | 1.9, 0% | -121° | -44° |
 | as drawn | 7,600 | 1.1, 0% | 4.2, 0% | -121° | -43° |
 | as drawn | 9,000 | 1.6, 0% | 5.2, 1% | -121° | -43° |
 | best counterweight | 3,000 | 0.2, 0% | 0.0, 0% | -121° | -44° |

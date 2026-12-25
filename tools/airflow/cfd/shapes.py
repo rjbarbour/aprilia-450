@@ -22,8 +22,12 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "model/source"
 
 
+USED = {}          # every figure read from the model source, for inputs()
+
+
 def param(part, name):
-    return float(re.search(rf"^\s*(?:param|let) {name}(?:: \w+)? = (-?[\d.]+)", (SOURCE / f"{part}.part.txt").read_text(), re.M).group(1))
+    USED[f"{part}.{name}"] = float(re.search(rf"^\s*(?:param|let) {name}(?:: \w+)? = (-?[\d.]+)", (SOURCE / f"{part}.part.txt").read_text(), re.M).group(1))
+    return USED[f"{part}.{name}"]
 
 
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
@@ -140,6 +144,16 @@ def gas(P, side, lift, inlet=None, relief=0.0):
     for s in solids:
         out = np.maximum(out, -s)
     return out, end, n
+
+
+def inputs():
+    """What the shapes are made from: every figure read from the model, and the centre lines of the ports, at 13 points along each."""
+    for side in SIDE:
+        for body in (None, {"joint": "taper"}):
+            gas(np.zeros((1, 3)), side, 1.0, body)       # reads the figures that only the shapes themselves ask for
+    lines = {side: {name: [[round(x, 3) for x in p] for p in port[name][:: (len(port[name]) - 1) // 12]] for name in ("a", "b", "fork")} | {"bore": port["bore"], "face": port["face"], "d": port["d"]}
+             for side, port in PORTS.items()}
+    return json.loads(json.dumps({"model": dict(sorted(USED.items())) | {"shared.stem_d": SHARED["stem_d"]["value"]}, "ports": lines}))
 
 
 def _slice(xi, y, zz, side, lift, inlet, relief):

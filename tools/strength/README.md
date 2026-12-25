@@ -1,6 +1,6 @@
 # Stress and fatigue of the custom engine's main parts
 
-These scripts work out the stress in the custom engine's main bearing walls, crank, rods, pistons, cylinder head, exhaust rocker, primary gears and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14, #170, #250 and #251). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the studs, the timing gears and the rod bolts.
+These scripts work out the stress in the custom engine's main bearing walls, crank, rods, pistons, cylinder head and its studs, exhaust rocker, primary gears and upper mount lugs by finite elements, and compare it with the fatigue strength of the metal (issues #14, #170, #250 and #251). The [design basis](../../docs/design-basis.md) quotes the results. Smaller parts are in [`model/checks`](../../model/checks): the timing gears and the rod bolts.
 
 Every result is calculated, most of it from assumed strengths and an uncalibrated cylinder model. Nothing has been built or tested. A result above the target does not show that a part is safe.
 
@@ -25,7 +25,7 @@ python3 $S/case/unit_loads.py $W/case.msh $W/unit.npz
 python3 $S/case/walls.py $W/unit.npz $W/pressures.npz --spots 8
 python3 $S/case/wall_detail.py $W/left.step left $W/unit.npz $W/pressures.npz
 python3 $S/case/wall_detail.py $W/right.step right $W/unit.npz $W/pressures.npz
-python3 $S/case/joint.py $W/case.msh $W/unit.npz $W/pressures.npz
+python3 $S/case/joint.py $W/case.msh $W/unit.npz $W/pressures.npz $W/mounts.npz     # mounts.npz comes from the next block
 ```
 
 **Mounts, swingarm pivot and wall thickness**, on the same mesh and STEP files
@@ -36,6 +36,15 @@ python3 $S/case/mounts.py $W/mounts.npz
 python3 $S/case/mounts_detail.py $W/left.step left $W/mounts.npz
 python3 $S/case/mounts_detail.py $W/right.step right $W/mounts.npz
 python3 $S/case/wall_thickness.py $W/left.step
+```
+
+**Every place in the case halves at once**, for metal taken out or added anywhere (about 35 minutes, 8 GB)
+
+```
+python3 $S/case/mesh.py $W/left.step $W/right.step $W/whole.msh --size 9 --fine 3.5 --per-turn 7 --finest 1.4
+python3 $S/case/whole_case.py $W/whole.msh $W/whole.npz
+python3 $S/case/everywhere.py $W/whole.npz $W/pressures.npz --split $W        # also writes unit.npz and mounts.npz for the scripts above
+python3 $S/case/place_detail.py $W/left.step $W/whole.npz $W/pressures.npz 53,4,57      # one place that everywhere.py lists, on finer meshes
 ```
 
 **Crank and rod**
@@ -61,15 +70,24 @@ python3 $S/crank/rod_joint.py $W/joint.msh $W/pressures.npz
 python3 $S/head/gas.py
 sh $ENGINE_CAD $M --only head.part --body front.head --step $W/head.step
 F="--size 5 --fine=-30.2,-21.5,0,5,.8 --fine=30.1,-21.6,0,5,.8 --fine=24.7,0,6.6,5,.8 --fine=-24.7,-1.5,6.6,5,.8"
-# the coolant space, the gasket face and the exhaust outlet; repeat with 1.0, 1.3 and 1.2 and compare
-python3 $S/head/stress.py $W/head.step $W/head.npz $F --edges=-53.5,-8,32,50.5,40.5,41.5,0.65 --edges=-60,-60,-.5,60,60,.5,1.0 --edges=-20,54,-8.5,50,82,40,0.9
+# the coolant space, the gasket face and the exhaust outlet; the last box is the cam box floor; repeat with 1.0, 1.4, 1.3 and 2.2 and compare
+python3 $S/head/stress.py $W/head.step $W/head.npz $F --edges=-53.5,-28.5,32,50.5,40.5,41.5,0.7 --edges=-60,-62,-.5,60,60,.5,1.0 --edges=-20,54,-8.5,50,82,40,0.9 --edges=-59,-62,45,59,56,75,3
 python3 $S/head/stress.py $W/head.step $W/upper.npz $F --edges=-90,-108,41.6,90,82,99,1.6        # everything above the coolant space
-python3 $S/head/fatigue.py $W/head.npz .6
-python3 $S/head/fatigue.py $W/head.npz --tension .6
+python3 $S/head/fatigue.py $W/head.npz               # with the stud forces and gasket shares in its table CLAMP
+python3 $S/head/fatigue.py $W/head.npz --even        # with an even load round the bore's edge
+python3 $S/head/fatigue.py $W/head.npz --tension
 python3 $S/head/warmups.py $W/head.npz
 ```
 
 `head/wall_film.npz` holds the coolant's film from one flow simulation, so that a change to the head does not need a new one. To run the simulation again, make `water.stl` with `head/water.py`, copy `head/flow` to a scratch folder with it, run `run.sh` there with OpenFOAM installed, and read the result with `head/wall_film.py`.
+
+**Cylinder studs and head gasket**
+
+```
+sh $ENGINE_CAD $M --only barrel.part --body front.barrel --step $W/barrel.step
+python3 $S/stud/joint.py $W/head.step $W/barrel.step $W/joint.npz          # about 4 minutes, 6 GB
+python3 $S/stud/clamp.py $W/joint.npz                                      # --clamp and --share try others
+```
 
 **Upper mount lugs**
 
@@ -111,12 +129,14 @@ python3 $S/gears/primary.py
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
 - **Crank's mesh.** Until issue #299 the oil drillings and the grooves round the main journals had elements larger than themselves. The lowest factor then came out about 0.2 too high. The script now stops if the elements' volume is more than 0.1% off the part's.
 - **Rod's joint.** `rod.py` takes the rod and cap as one piece. `rod_joint.py` lets the joint open and holds it with the bolts' preload, so it shows the seat under each bolt head. The bolt's thread in the titanium is not judged: a plain hole stands in for it, and the stress at its edge keeps rising on finer meshes.
-- **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp and the friction are assumed.
+- **Joint screws.** `joint.py` reads the stress on the plane between the halves and shares it among the nearest screws. The clamp comes from the torque at the head of the script. The friction is assumed.
+- **Whole case.** `whole_case.py` solves 23 loads, with the chain's pull shared between the bearings by simple beams. The barrel is taken to press evenly on the deck within 22 mm of each stud (assumed). `everywhere.py` counts a gear's load as a steady stress while the engine fires, and as a load that comes and goes on its own.
 - **Balance plugs.** `crank.py --press` works out the pressure between each plug and its hole from how much both give, without friction. The stiffness of the tungsten alloy is recalled. The fatigue strength at the holes is taken as half of the crank's (assumed).
-- **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The gasket's share of the clamping force between the bead and the stud pads is assumed. Valves, seats and guides are left out.
+- **Head.** The simulated coolant space is the one before decision D-42 reshaped it. The simulation began with 200 steps of a first-order scheme and then changed to the second-order one for the velocity that `head/flow` holds. The stud forces, the share of the clamp at the bore's edge and how unevenly it lies round the bore come from the work on the studs (issue #252) and rest on an assumed gasket. The uneven load is a simple pattern, 36% above the mean near the inlet and exhaust sides and 36% below it at the two sides between. Valves, seats and guides are left out.
 - **Head's mesh.** A coarse mesh hides sharp edges: the head's lowest factor once read 1.55 and then 1.56, while sharp edges elsewhere gave less than 1.0 on a finer mesh. `--edges` therefore meshes every edge inside a box finely. Run it for each part of the head, and quote a factor only when two meshes agree. The mesher makes a few hundred nearly flat elements where two surfaces meet at a very small angle. They are made softer, and the points beside them are left out of the search.
 - **Head's warm-ups.** `warmups.py` compares the strain between the exhaust valves with published tests that heat and strain a specimen together. The tests are on A356 and not on the head's own alloy.
 - **Head's coolant flow.** 19.5 l/min for one head: 17.55 through the two slots and 1.95 through the three vents (assumed split).
+- **Studs.** `joint.py` solves the head, and the barrel on a plain block of case metal, for one unit of each load. `clamp.py` then joins them through the gasket and the studs. Each patch of the gasket can press but not pull. The gasket's stiffness and the share of the clamp at the bore's edge are assumed, and `clamp.py` prints the result for other values. The thread follows VDI 2230.
 - **Rocker.** The bore bears on the pin only where the two touch, without friction. The pin bends as a beam that the cam cap holds rigidly. The stress close to the roller's pin and the valves is left out, because it depends on how the load is spread. The allowance is 0.33 of an assumed yield strength of 650 MPa, as in decision D-41.
 - **Primary gears.** The drawn teeth have sharp roots, so the script draws them again as a standard hob cuts them. It solves the section of each gear, not the whole gear. One pair of teeth carries the whole load at the worst point of the turn; with tooth errors so large that the tip carries it alone, the stress would be 39% higher. The share for uneven load assumes 20 µm of misalignment. The formulas for pitting life and uneven load are those of ISO 6336, recalled.
 - **Piston and pin.** One half is solved. The pin presses on the bosses and on the small-end bush only where they touch, without friction, and it bends freely. The oil film between them is left out, so the pressure at the ends of the bores is higher than it should be in a running engine. The heat at each face is taken from two published piston models, named at the head of the script, and was not adjusted. The crown and the metal round the pin bores come out inside the range measured in car engines. The cooling by an oil jet is assumed. The side force on the skirt is left out. The full cylinder pressure is put in the top ring's groove, which is more than reaches it.
@@ -133,6 +153,7 @@ python3 $S/gears/primary.py
 | `case/` | Mesh, stress for a unit of each load, fatigue of the two main bearing walls on the whole-case mesh and on a finer one, and the load on each screw of the joint between the halves |
 | `crank/` | Mesh and fatigue of the crank, and of the rod with its cap |
 | `head/` | Gas film, coolant flow, temperature, stress and fatigue of the head, and how many full warm-ups the metal between its exhaust valves lasts |
+| `stud/` | Forces in the cylinder studs, cold and hot, the load left on the head gasket, and the strength of the stud's thread in the case |
 | `rocker/` | Stress and fatigue factor of the exhaust rocker on a loose pin |
 | `piston/` | Temperature, contact pressure, stress and fatigue factors of the piston, its pin bores and its gudgeon pin |
 | `gears/` | Root stress, contact stress and factors of the primary gears |

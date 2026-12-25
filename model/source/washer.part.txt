@@ -1,0 +1,13 @@
+partdown 2
+part "Plain washer" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#b9bdc3"
+  bought
+  designation "Washer {inner} x {outer} x {thick}"
+  param inner: length = 6.3 in 3..30 "Hole"
+  param outer: length = 18 in 6..40 "Outside diameter"
+  param thick: length = 1 in 0.3..3 "Thickness"
+  sketch plan on xy { ring = circle(d: outer) - circle(d: inner) }
+  washer = extrude(plan, thick)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

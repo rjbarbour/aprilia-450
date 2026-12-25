@@ -1,0 +1,52 @@
+Whether the screws hold the joint between the custom engine's case halves. Calculated 2026-12-25 by tools/strength/case/joint.py from the solves of the
+halves of decision D-47, which model version 1798156838-e9d7 still has. Nothing here has been tested. The assumptions are at the head of joint.py.
+The ring dowel at screw 14 is the change that D-55 makes; the solve was made without its counterbore.
+Not counted: the swingarm's pivot shaft and the frame's bolts, which pass through both halves and should also stop them sliding near screw 10.
+
+Tightening torque 9 N m for M6 and 15 N m for M7, friction 0.1 to 0.14. Calculated.
+  M6 friction 0.1: clamp 10.2 kN, less 0.5 as the faces settle; 13.2 kN with the case 100 K warmer; factor on yield 1.39 for the screw, 1.31 for the thread in the case; 167 MPa under the head
+  M6 friction 0.14: clamp 7.7 kN, less 0.5 as the faces settle; 10.7 kN with the case 100 K warmer; factor on yield 1.70 for the screw, 1.62 for the thread in the case; 136 MPa under the head
+  M7 friction 0.1: clamp 13.9 kN, less 0.6 as the faces settle; 18.1 kN with the case 100 K warmer; factor on yield 1.46 for the screw, 1.11 for the thread in the case; 151 MPa under the head
+  M7 friction 0.14: clamp 10.4 kN, less 0.6 as the faces settle; 14.6 kN with the case 100 K warmer; factor on yield 1.80 for the screw, 1.39 for the thread in the case; 122 MPa under the head
+
+Running. Joint area 15005 mm2; least clamp 141 kN in all; friction 0.12 (assumed). Calculated.
+Largest sliding force on the whole joint 3.5 kN (upper_6000, case 100 K warmer), against 17.0 kN of friction
+screw  size  place y, z        joint area  largest pull  largest slide  least clamp  friction over slide, least
+    1  M6     -108.0    20.0       871 mm2      0.11 kN       0.83 kN       7.3 kN      1.03  ring dowel 10 mm, 14 MPa if it carries all of the slide
+    2  M7      -84.0   -12.0       824 mm2      0.44 kN       0.74 kN       9.8 kN      1.54
+    3  M7      -66.0   -40.0       834 mm2      0.25 kN       0.32 kN       9.8 kN      3.68
+    4  M7      -33.0   -66.0       894 mm2      0.18 kN       0.40 kN       9.8 kN      2.90
+    5  M6        8.0   -93.0       595 mm2      0.00 kN       0.25 kN       7.2 kN      3.58
+    6  M7       58.0   -88.0       729 mm2      0.09 kN       0.15 kN       9.8 kN      7.67
+    7  M6      106.0   -88.0       695 mm2      0.13 kN       0.11 kN       7.2 kN      7.64
+    8  M6      148.0   -85.0      1456 mm2      0.04 kN       0.11 kN       7.2 kN      8.11
+    9  M6      207.0   -28.0       829 mm2      0.05 kN       0.06 kN       7.2 kN     14.42
+   10  M6      212.0    12.0      1124 mm2      0.00 kN       0.03 kN       7.2 kN     26.40
+   11  M6      204.0    60.0       888 mm2      0.05 kN       0.06 kN       7.3 kN     14.78  ring dowel 10 mm, 1 MPa if it carries all of the slide
+   12  M6      180.0    76.0       539 mm2      0.13 kN       0.07 kN       7.2 kN     11.81
+   13  M6      131.0    81.3       609 mm2      0.20 kN       0.16 kN       7.2 kN      5.54
+   14  M7       87.0    55.0       998 mm2      0.29 kN       1.22 kN       9.9 kN      0.94  ring dowel 11 mm, 18 MPa if it carries all of the slide
+   15  M7       60.0   -35.0       733 mm2      0.12 kN       0.26 kN       9.8 kN      4.56
+   16  M7      -23.0   112.0      1733 mm2      0.11 kN       1.92 kN       9.9 kN      0.61  ring dowel 11 mm, 29 MPa if it carries all of the slide
+   17  M6       67.1   -13.6       654 mm2      0.25 kN       0.42 kN       7.3 kN      2.11
+
+Landing with 6.5 kN at the rear wheel (assumed), the worst of 36 cases, without the running loads. Calculated.
+Largest sliding force on the whole joint 2.2 kN
+screw  size  place y, z        joint area  largest pull  largest slide  least clamp  friction over slide, least
+    1  M6     -108.0    20.0       871 mm2      0.22 kN       0.24 kN       7.3 kN      3.54  ring dowel 10 mm, 4 MPa if it carries all of the slide
+    2  M7      -84.0   -12.0       824 mm2      0.03 kN       0.25 kN       9.8 kN      4.64
+    3  M7      -66.0   -40.0       834 mm2      0.06 kN       0.24 kN       9.8 kN      4.98
+    4  M7      -33.0   -66.0       894 mm2      0.03 kN       0.34 kN       9.8 kN      3.51
+    5  M6        8.0   -93.0       595 mm2      0.00 kN       0.30 kN       7.2 kN      2.97
+    6  M7       58.0   -88.0       729 mm2      0.00 kN       0.27 kN       9.8 kN      4.37
+    7  M6      106.0   -88.0       695 mm2      0.08 kN       0.24 kN       7.2 kN      3.66
+    8  M6      148.0   -85.0      1456 mm2      0.06 kN       0.65 kN       7.2 kN      1.47
+    9  M6      207.0   -28.0       829 mm2      0.68 kN       0.52 kN       7.2 kN      1.63
+   10  M6      212.0    12.0      1124 mm2      1.18 kN       1.55 kN       7.2 kN      0.50
+   11  M6      204.0    60.0       888 mm2      0.00 kN       0.74 kN       7.3 kN      1.20  ring dowel 10 mm, 12 MPa if it carries all of the slide
+   12  M6      180.0    76.0       539 mm2      0.05 kN       0.35 kN       7.2 kN      2.65
+   13  M6      131.0    81.3       609 mm2      0.32 kN       0.39 kN       7.2 kN      2.21
+   14  M7       87.0    55.0       998 mm2      0.33 kN       0.64 kN       9.9 kN      1.78  ring dowel 11 mm, 10 MPa if it carries all of the slide
+   15  M7       60.0   -35.0       733 mm2      0.07 kN       0.15 kN       9.8 kN      7.94
+   16  M7      -23.0   112.0      1733 mm2      0.00 kN       0.95 kN       9.9 kN      1.26  ring dowel 11 mm, 14 MPa if it carries all of the slide
+   17  M6       67.1   -13.6       654 mm2      0.15 kN       0.21 kN       7.3 kN      4.12

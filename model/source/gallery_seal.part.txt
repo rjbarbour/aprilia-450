@@ -1,0 +1,12 @@
+partdown 2
+part "Oil gallery seal" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring 16 x 1.5 mm, FKM 75"
+  // why: seals both oil galleries where they cross the joint between the case halves. They stand 10.5 mm apart, too close for a ring each, so one ring lies in a groove round the two. Drawn as squeezed from 1.5 mm to the groove's 1.1 mm depth, and stretched by about 4 per cent (calculated)
+  // rough: oil can pass from one gallery to the other under the land between them, at about 0.1 ml a minute for a gap of 0.01 mm (calculated), and it then misses the filter
+  sketch plan on xy(-1.09) { ring = slot(from: [-5.25, 0], to: [5.25, 0], width: 13.5) - slot(from: [-5.25, 0], to: [5.25, 0], width: 10.05) }
+  ring = extrude(plan, 1.08)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

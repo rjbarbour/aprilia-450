@@ -1,0 +1,20 @@
+partdown 2
+part "Selector pawl carrier" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#8b9199"
+  bought
+  designation "Original shift cam plate, Aprilia AP9150068"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: turns inside the ratchet when the arm moves its pin, and carries two pawls, one for each direction. +Y points away from the selector shaft
+  sketch plan on yz(-54.6) { slots = turn(rect(9.4, 5.2, center: [11, 0]), 120 deg) + turn(rect(9.4, 5.2, center: [11, 0]), -120 deg)
+    disc = circle(r: 13.4) - circle(r: 4.64) - slots
+  }
+  carrier = extrude(plan, 5.3, down: true)
+  head_room = cut(along: [[-54, 0, 0], [-56.1, 0, 0]], d: 12.4)
+  sketch pin_plan on yz(-59) { p = circle(r: 3, center: [10.4, 0]) }
+  pin = extrude(pin_plan, 8.4, down: true)
+  frame bush = place(origin: [-64.8, 10.4, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pawl_a = place(origin: [-57.4, 0, 0], z: [1, 0, 0], x: [0, cos(120 deg), sin(120 deg)])
+  frame pawl_b = place(origin: [-57.4, 0, 0], z: [1, 0, 0], x: [0, cos(120 deg), -sin(120 deg)])
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -29,6 +29,10 @@ assembly "Cooling" {
   // why: one seal for the oil and one for the coolant, with an open drain between them
   use water_pump_oil_seal = part("oil_seal.part", inner: 10, outer: 17, width: 3)
   joint water_pump_oil_seal_in = fixed(water_pump.axis, water_pump_oil_seal.base, same_way: true, offset_a: place(origin: [0, 0, 113], z: [0, 0, 1]))
+  use water_pump_spigot_ring = part("o_ring.part", inner: 26.7, cord: 1.78, r_in: 13.22, r_out: 14.51, tall: 2.1)
+  joint water_pump_spigot_ring_in = fixed(water_pump.spigot_ring, water_pump_spigot_ring.base, same_way: true)
+  use water_pump_front_ring = part("o_ring.part", inner: 41, cord: 1.5, r_in: 20.65, r_out: 22.3, tall: 1.09)
+  joint water_pump_front_ring_in = fixed(water_pump.front_ring, water_pump_front_ring.base, same_way: true)
   use water_pump_seal = part("water_pump_seal.part")
   joint water_pump_seal_in = fixed(water_pump.axis, water_pump_seal.axis, same_way: true)
   use water_pump_screw_1 = part("water_pump_screw.part")

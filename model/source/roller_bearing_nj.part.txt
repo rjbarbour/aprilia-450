@@ -1,0 +1,16 @@
+partdown 2
+part "Cylindrical roller bearing with one rib" {
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#c8ccd1"
+  bought
+  designation "Cylindrical roller bearing NJ 205 ECP, 25 x 52 x 15"
+  // why: at the clutch end of the input shaft. In the original's gear order the hardest pull in first gear puts 6.5 kN here, 9.8 kN with shock (calculated, tools/duty), and a ball bearing of this size has a static rating of 7.8 kN. This type carries 27 kN (documented, https://uk.rs-online.com/web/p/roller-bearings/1959642)
+  // why: its inner ring has a rib on the gearbox side only. That stops the shaft moving out toward the clutch. It lets the shaft move the other way, so the clutch release's push goes to the left ball bearing and not to these rollers (decisions D-61 and D-62)
+  // rough: drawn as one solid ring
+  param bore: length = 25 in 10..40 "Bore"
+  param outer: length = 52 in 20..80 "Outside diameter"
+  param width: length = 15 in 4..20 "Width"
+  sketch plan on xy { ring = circle(d: outer) - circle(d: bore + 0.02) }
+  bearing = extrude(plan, width, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
