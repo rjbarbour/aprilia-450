@@ -1,0 +1,67 @@
+Square corners at the floors of two chest pockets in the custom engine's case halves (#14)
+Calculated on 2026-12-25 with tools/strength/case/place_detail.py. Nothing has been built or tested. Target factor 1.5 (assumed).
+
+Each line: the place in mm, the smallest elements, the lowest fatigue factor with firing, hot studs and the gears' load, and where it is.
+Then the rear wheel force that the place carries again and again at a factor of 1.5, and once at yield, and where.
+The movements at the edge of each block come from a solve of the whole case. Two were used, because neither has exactly the drawn shape:
+  A  the later solve. Its left half still has the opening between the crank chamber and the chest that is now closed (version
+     1798169773-fb0b), so it is softer beside the left pocket than the drawn shape. It should make the factor there too low.
+  B  the earlier solve, on a shape without that opening. It lacks the later changes to the case halves.
+
+1. Before: the pocket floors with square corners
+Left half, solve B
+  [54, 51, 39] elements 1 mm: 1.28 at [58.5, 51.8, 42.5];  landing 34.5 kN and 101.6 kN at [53.5, 48.8, 33.2]
+  [54, 51, 39] elements 0.6 mm: 1.01 at [58.5, 51.0, 43.5];  landing 33.7 kN and 98.0 kN at [53.4, 48.9, 33.1]
+Right half, solve A
+  [-58, -78, 20] elements 1 mm: 1.44 at [-58.5, -80.9, 23.1];  landing 59.5 kN and 188.5 kN at [-57.4, -71.8, 14.2]
+  [-58, -78, 20] elements 0.6 mm: 1.16 at [-58.5, -81.4, 22.6];  landing 59.7 kN and 188.6 kN at [-57.4, -71.9, 14.7]
+
+2. Left bearing wall behind the closed opening, solve B
+  [49, 50, 32] elements 1 mm: 1.95 at [41.6, 47.9, 28.3];  landing 27.6 kN and 91.8 kN at [55.4, 55.3, 30.0]
+  [49, 50, 32] elements 0.6 mm: 1.91 at [42.0, 47.0, 27.2];  landing 26.5 kN and 90.0 kN at [55.4, 55.3, 30.0]
+
+3. As drawn now
+Left half (rear_side_core): 4 mm radius at the floor and the upright corners, second pocket filled. All pressure curves, solve A
+  [58, 66, 49] elements 1 mm: 1.68 at [58.6, 65.3, 49.1];  landing 24.4 kN and 84.2 kN at [58.6, 64.7, 40.7]
+  [58, 66, 49] elements 0.6 mm: 1.70 at [58.7, 65.5, 49.4];  landing 24.8 kN and 82.6 kN at [58.5, 64.5, 40.6]
+  [57, 51, 43] elements 1 mm: 1.48 at [57.7, 58.1, 38.8];  landing 20.5 kN and 66.8 kN at [53.4, 44.3, 42.5]
+  [57, 51, 43] elements 0.6 mm: 1.56 at [57.0, 58.2, 38.6];  landing 21.0 kN and 67.4 kN at [53.5, 43.8, 41.6]
+The same, solve B, with the pressures of 5,000, 6,000 and 8,000 rpm at full throttle only
+  [58, 66, 49] elements 1 mm: 1.75 at [58.8, 65.3, 49.8];  landing 28.6 kN and 95.7 kN at [58.6, 64.7, 40.7]
+  [58, 66, 49] elements 0.6 mm: 1.76 at [58.7, 66.2, 49.1];  landing 29.0 kN and 94.8 kN at [58.5, 64.5, 40.6]
+  [57, 51, 43] elements 1 mm: 1.68 at [56.1, 58.5, 38.9];  landing 27.9 kN and 90.7 kN at [53.4, 44.3, 42.5]
+  [57, 51, 43] elements 0.6 mm: 1.78 at [57.0, 58.2, 38.6];  landing 28.3 kN and 90.4 kN at [53.5, 43.8, 41.6]
+Right half (front_side_core): 5 mm radius at the floor, second pocket filled. All pressure curves, solve A
+  [-58, -80, 22] elements 1 mm: 1.81 at [-58.6, -79.7, 18.1];  landing 130.0 kN and 324.2 kN at [-58.6, -83.1, 13.8]
+  [-58, -80, 22] elements 0.6 mm: 1.82 at [-58.7, -80.2, 17.8];  landing 130.1 kN and 316.1 kN at [-58.6, -83.1, 13.8]
+  [-58, -80, 8] elements 1 mm: 1.86 at [-58.7, -81.3, 16.4];  landing 121.0 kN and 288.8 kN at [-61.4, -86.6, 13.0]
+  [-58, -80, 8] elements 0.6 mm: 1.90 at [-58.5, -80.1, 16.8];  landing 118.1 kN and 284.2 kN at [-61.0, -86.4, 13.3]
+
+The lowest place in the left pocket is now the mouth of the oil pipe's socket, near (57, 58, 39). On elements of 1 and 0.6 mm it has 1.48
+and 1.56 with solve A, and 1.68 and 1.78 with solve B. The next solve of the whole case, on the drawn shape, should confirm it.
+
+4. A radius of 3 mm at the left floor was tried first. It left 1.45 (A) and 1.49 (B) near (58.6, 66, 50), on elements of 1 mm.
+
+5. Other places with a low factor in the whole-case solve, checked on finer elements (right half, solve A)
+  [-39, 109, 41] elements 1 mm: 3.53 at [-39.3, 107.2, 43.3];  landing 15.2 kN and 49.0 kN at [-39.5, 101.2, 45.3]
+  [-39, 109, 41] elements 0.6 mm: 3.53 at [-39.1, 106.8, 43.5];  landing 15.7 kN and 49.7 kN at [-39.5, 101.2, 45.3]
+  [-45, 74, 46] elements 1 mm: 1.88 at [-43.4, 74.1, 45.4];  landing 165.0 kN and 512.7 kN at [-53.5, 73.7, 44.7]
+  [-45, 74, 46] elements 0.6 mm: 1.89 at [-36.8, 71.2, 44.9];  landing 164.3 kN and 525.2 kN at [-50.1, 73.7, 44.8]
+  [-38, 91, 45] elements 1 mm: 3.89 at [-38.0, 97.8, 47.9];  landing 19.8 kN and 83.4 kN at [-38.0, 97.8, 47.9]
+  [-38, 91, 45] elements 0.6 mm: 4.44 at [-38.0, 94.6, 47.2];  landing 28.6 kN and 93.4 kN at [-38.0, 97.5, 47.2]
+  [-64, -31, 70] elements 1 mm: 2.34 at [-63.8, -31.1, 70.0];  landing 32.6 kN and 103.6 kN at [-62.3, -27.7, 64.3]
+  [-64, -31, 70] elements 0.6 mm: 2.27 at [-64.4, -30.9, 69.8];  landing 33.2 kN and 103.3 kN at [-63.6, -27.7, 64.4]
+  [-58, 74, 46] elements 1 mm: 2.06 at [-51.2, 74.1, 45.5];  landing 136.7 kN and 347.0 kN at [-58.7, 67.9, 39.4]
+Left half, solve A
+  [38, -77, 21] elements 1 mm: 2.02 at [37.2, -77.3, 21.3];  landing 56.5 kN and 212.5 kN at [38.0, -80.4, 24.0]
+  [38, -77, 21] elements 0.6 mm: 1.93 at [37.3, -77.6, 21.4];  landing 45.9 kN and 162.3 kN at [38.0, -80.5, 23.5]
+  [65, -9, 76] elements 1 mm: 2.78 at [58.8, -9.8, 74.2];  landing 41.8 kN and 123.2 kN at [64.3, -9.3, 78.9]
+  [65, -9, 76] elements 0.6 mm: 2.79 at [57.4, -9.4, 75.1];  landing 42.0 kN and 123.7 kN at [63.7, -9.2, 78.7]
+  [39, -23, 88] elements 1 mm: 2.43 at [38.8, -23.4, 88.1];  landing 79.2 kN and 227.4 kN at [47.3, -23.0, 88.0]
+  [39, -23, 88] elements 0.6 mm: 2.42 at [37.2, -23.0, 88.0];  landing 79.3 kN and 229.0 kN at [47.3, -23.0, 88.0]
+
+6. The oil drilling in the front barrel's seat (right half) had 1.06 just below the seat on elements of 0.6 mm, and the one in the left
+half 0.98 on the coarse mesh. Both come from the push that these scripts assume for the barrel, an even one round each stud. A model with
+the barrel drawn and resting on the seat gives 2.11 and 2.09 on elements of 1 mm (#252). Its finer mesh is not finished.
+
+7. Mass: the left half gains 8 g and the right half 8 g.
