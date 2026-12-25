@@ -170,7 +170,7 @@ Both engines keep the original's V angle ([README](../README.md)), with both rod
 | Lowest factor round the balance plugs, with their press fit (D-50) | 2.04 on the upper torque estimate, at 9,000 rpm | not applicable |
 | Lowest factor of the rod with its cap, strongest cycles; target 1.5 (assumed) | 2.03 on the upper torque estimate, at 9,000 rpm | inertia load cut to 76% of that at 11,500 rpm |
 | The same at 9,900 rpm with no gas load | 2.27 | not worked out |
-| Lowest factor of the cap where a bolt's head sits in it, average cycle; target 1.5 (assumed) | 1.51 on the upper torque estimate, at 9,000 rpm ([record](../model/checks/results-1798161279-c80a/rod_joint.txt)) | not worked out |
+| Lowest factor of the cap where a bolt's head sits in it, average cycle; target 1.5 (assumed) | 1.56 on the upper torque estimate, at 9,000 rpm ([record](../model/checks/results-1798161279-c80a/rod_joint.txt)) | not worked out |
 | Rod bolts, fatigue factor (D-60) | 2.0 at 9,000 rpm, 1.6 at 9,900 rpm | not worked out |
 
 All are calculated: balance in [`tools/cranktrain`](../tools/cranktrain/results.md); the crank on the average cycle, in the strongest cycles and [round the plugs](../model/checks/results-1798161279-c80a/crank_fatigue.txt), and [at the oil holes](../model/checks/results-1798161279-c80a/crank_oil_holes.txt); the [rod in the strongest cycles](../model/checks/results-1798156838-e9d7/rod_fatigue.txt) and, as drawn before D-60, [at 9,900 rpm](../model/checks/results-1798089238-b311/rod_fatigue.txt); the [rod bolts](../model/checks/results-1798156838-e9d7/rod_bolts.txt); and the modified engine in [`tools/modified`](../tools/modified/results.md). The strengths are assumed or recalled.

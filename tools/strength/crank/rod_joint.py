@@ -31,12 +31,14 @@ from sizes import SIZE, parameter  # noqa: E402
 
 BIG, SMALL, HALF_WIDTH = SIZE["big_end"]/2, SIZE["small_bush"]/2, 8.5     # bores' radii as drawn, and half the shell's width, mm
 BOLT_Y, SEAT_Z = parameter("rod", "bolt_y"), parameter("rod", "seat_z")  # the bolts' axes and the seats of their heads, mm
-THREAD_FROM, THREAD_TO, THREAD_RADIUS = 4, 18, 3.5                         # the tapped length in the rod, and the plain hole drawn for it, mm
-HEAD_RADIUS = 6.5                                                          # the part of a bolt head that presses on its seat, mm, assumed
+TAPPED_FROM, TAPPED_TO, THREAD_RADIUS = 4, 18, 3.5                         # the tapped length in the rod, and the plain hole drawn for it, mm
+HEAD_RADIUS, NECK_RADIUS = parameter("rod_bolt", "head_d")/2, parameter("rod_bolt", "neck_r")                # the bolt's head and its neck, mm
+BOLT_THREAD, BOLT_LENGTH = parameter("rod_bolt", "thread_from"), parameter("rod_bolt", "under")              # from under the head to its thread and to its end, mm
+THREAD_FROM, THREAD_TO = max(TAPPED_FROM, SEAT_Z+BOLT_THREAD), min(TAPPED_TO, SEAT_Z+BOLT_LENGTH)            # where the two threads engage, mm
 PRELOAD, CRUSH = 32300., 15.5                                              # N a bolt (D-35); pressure of the shells and bush on the bores, MPa (assumed)
 CLEAR_BIG, CLEAR_SMALL = .025, .01                                         # clearance on the radius, mm
 LAYER = 5e4                                                                # how stiff a shell or bush and its oil film are, MPa per mm, assumed
-STEEL = 205000.
+STEEL, BOLT_MODULUS = 205000., 233000.                                     # MPa: the gudgeon pin (recalled), and the bolt as in rod_bolt.part
 PIN_OUT, PIN_IN = SIZE["gudgeon"]/2, SIZE["gudgeon"]/2-3.5                         # gudgeon pin's radii, mm
 BOSS_FROM, BOSS_TO = 10.3, 21.5                                            # where the piston's boss carries the gudgeon pin, mm from its middle
 PATCH = 1.7                                                                # size of the patches of pressure along the bores and on the joint, mm
@@ -97,8 +99,10 @@ class Rod:
         rod, cap, area_joint = rod[carries], cap[carries], area[np.searchsorted(face, rod[carries])]
 
         self.bolts = [self.bolt(s) for s in (1, -1)]
-        # half a bolt: its 18 mm plain length and a third of the thread's engaged length on the thread's root area
-        self.bolt_gives = STEEL/((-SEAT_Z+THREAD_FROM)/(np.pi/4*64) + (THREAD_TO-THREAD_FROM)/3/(np.pi/4*(8-.9382)**2))/2
+        # half a bolt, as in model/checks/rod_bolts.py: the flare under the head counts as 4 mm of full shank, then the neck, the free thread
+        # and a third of the engaged thread on the thread's root area
+        self.bolt_gives = BOLT_MODULUS/2/(4/(np.pi*4**2) + (BOLT_THREAD-4)/(np.pi*NECK_RADIUS**2)
+                                          + (THREAD_FROM-SEAT_Z-BOLT_THREAD + (THREAD_TO-THREAD_FROM)/3)/(np.pi/4*(8-.9382)**2))
         K = F.K
         for b in self.bolts:
             v = sp.csr_matrix(b.ravel()[:, None])
@@ -221,7 +225,7 @@ class Rod:
 def places(p, length):
     """The parts of the rod that are reported, by name, as a choice of the skin's nodes p."""
     across, r = np.hypot(p[:, 0], np.abs(p[:, 1])-BOLT_Y), np.hypot(p[:, 1], p[:, 2])
-    threads = (np.abs(across-THREAD_RADIUS) < .6) & (p[:, 2] > THREAD_FROM-.1)
+    threads = (np.abs(across-THREAD_RADIUS) < .6) & (p[:, 2] > TAPPED_FROM-.1)
     seat = (np.abs(p[:, 2]-SEAT_Z) < .01) & (across < HEAD_RADIUS+.05)
     named = {"small-end bore": np.abs(np.hypot(p[:, 1], p[:, 2]-length)-SMALL) < .05, "big-end bore": np.abs(r-BIG) < .05,
              "under the bolt heads": seat, "bolt pockets' corners": (p[:, 2] < SEAT_Z+.1) & (across < 9.5) & ~seat & (r > BIG+.2)}
