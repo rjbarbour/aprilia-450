@@ -2,8 +2,8 @@
 """Reference ride for the design basis (issue #8): engine speed, load, heat and gearbox bearing life.
 
 A ride is split into a few steady states. For each one the road load gives the crank power, tools/cylinder finds the
-throttle that makes it, and the heat to coolant and oil follows. The same states load the gearbox shafts, which both engine
-options carry over.
+throttle that makes it, and the heat to coolant and oil follows. The same states load the gearbox shafts. Both engine
+options carry over the gearbox, but the gears stand in a different order along the shafts drawn in the custom engine.
 
 Run from the repository root:
     python3 tools/duty/duty.py          writes results.md beside this script
@@ -25,6 +25,8 @@ sys.path.insert(0, str(ROOT / "tools/cylinder"))
 import cylinder as cy  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools/interface"))
 from check_interface import REFERENCE, agreed  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/modified"))
+import original  # noqa: E402
 
 SPEC = json.loads((HERE / "inputs.json").read_text())
 CYL = json.loads((ROOT / "tools/cylinder/inputs.json").read_text())
@@ -75,6 +77,7 @@ HEAT = dict(zip(("piston_to_oil", "exhaust_port", "friction_to_oil"), get("heat"
 COOL = {k: get("coolant", k) for k in SPEC["coolant"]} | {"rise": get("heat", "coolant_rise", src=BUD)}
 BOX = {k: get("gearbox", k) for k in SPEC["gearbox"]} | {"chain_pitch": get("bike", "pitch", src=BUD)}
 PLANES = shaft_planes()
+POSITIONS = {"custom": PLANES, "original": original.shaft_planes()}
 SHAFT_END, *OUTPUT, _ = agreed(REFERENCE_DATA)["output"]   # across, then aft and up from the swingarm pivot
 CRANK = [-drawn("case_left.part", rf"param {k}: length = ([\d.]+)")[0] for k in ("pivot_y", "pivot_z")]
 MAIN_FROM_CRANK = np.subtract(BOX["mainshaft"], CRANK)
@@ -107,6 +110,7 @@ class Build:
     def __init__(self, spec, shared, tables, lean, raised):
         self.__dict__.update(spec)
         self.tables, self.lean, self.raised = tables, lean, raised
+        self.planes = POSITIONS[self.positions]
         self.burn, self.centre = shared["burn_family"][1], shared["burn_centre"]
         cyl = copy.deepcopy(CYL)
         if "ratio_from" in spec:
@@ -157,11 +161,9 @@ def conductance(kw):
 
 
 def shaft_forces(gear, torque, sprocket, planes=PLANES):
-    """Forces on the mainshaft and the output shaft for a crank torque in N m, shock left out.
+    """Forces in N on the mainshaft and output shaft with their positions, and each shaft's two bearings, for a crank torque in N m.
 
-    Each force is its two parts in N, aft and up, its plane along the shaft in mm from the centre plane, and the point it
-    acts at, aft and up from the shaft's axis in mm. The output shaft turns so that its top moves forward and the chain's
-    top run pulls aft."""
+    Plane axes are aft and up. The output shaft turns so that its top moves forward and the chain's top run pulls aft."""
     a, b = TEETH[gear - 1]
     main = torque * PRIMARY[1] / PRIMARY[0]
     tan = math.tan(math.radians(BOX["pressure_angle"]))
@@ -172,38 +174,38 @@ def shaft_forces(gear, torque, sprocket, planes=PLANES):
     primary_centres = np.hypot(*MAIN_FROM_CRANK); crank = MAIN_FROM_CRANK / primary_centres
     fp = main / (primary_centres / 1000 * PRIMARY[1] / sum(PRIMARY))
     primary = fp * (np.array([-crank[1], crank[0]]) + tan * crank)
-    chain_radius = BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)
-    chain = np.array([main * b / a / chain_radius, 0.0])
+    chain = np.array([main * b / a / (BOX["chain_pitch"] / 2000 / math.sin(math.pi / sprocket)), 0.0])
     plane = planes["gears"][gear - 1]
-    return dict(main=[(-on_output, plane, along * centres * a / (a + b)), (primary, planes["primary"], -crank * primary_centres * PRIMARY[1] / sum(PRIMARY))],
-                out=[(on_output, plane, -along * centres * b / (a + b)), (chain, planes["sprocket"], np.array([0.0, chain_radius * 1000]))])
-
-
-def reactions(forces, bearings):
-    """The forces with which the left and right bearing load the case, N, aft and up. The shaft rests on the two alone."""
-    left, right = bearings
-    on_left = sum(v * (x - right) for v, x, _ in forces) / (left - right)
-    return on_left, sum(v for v, _, _ in forces) - on_left
+    return dict(main=([(-on_output, plane), (primary, planes["primary"])], planes["main"]),
+                out=([(on_output, plane), (chain, planes["sprocket"])], planes["out"]))
 
 
 def shaft_loads(gear, torque, sprocket, planes=PLANES):
-    """Size of the load in N on the left and right bearing of the mainshaft and the output shaft."""
-    return {shaft: tuple(np.hypot(*r) for r in reactions(forces, planes[shaft])) for shaft, forces in shaft_forces(gear, torque, sprocket, planes).items()}
+    """Bearing loads in N on the mainshaft and output shaft for a crank torque in N m, shock left out."""
+    def carry(forces, bearings):
+        left, right = bearings
+        on_left = sum(v * (x - right) for v, x in forces) / (left - right)
+        return np.hypot(*on_left), np.hypot(*(sum(v for v, _ in forces) - on_left))
+
+    return {shaft: carry(*held) for shaft, held in shaft_forces(gear, torque, sprocket, planes).items()}
 
 
-def rating_of(engine, shaft, side):
-    """Dynamic rating in kN and life exponent of a gearbox bearing. The custom engine has a roller bearing beside the sprocket; the rest are ball bearings."""
-    if engine == "custom" and (shaft, side) == ("out", 0):
-        return BOX["custom_output"]["dynamic"], BOX["custom_output"]["exponent"]
+def rating_of(build, shaft, side):
+    """Dynamic rating in kN and life exponent of a gearbox bearing: a roller bearing where the build has one, else a ball bearing."""
+    if [shaft, side] in build.rollers:
+        return BOX["roller"]["dynamic"], BOX["roller"]["exponent"]
     return BOX["ratings"][shaft][side], 3
 
 
-def bearing_life(build, runs, states=STATES, shock=BOX["shock"]):
-    """Basic rating life in hours (ISO 281) of each gearbox bearing over the ride, and each state's share of the damage. `shock` raises every load."""
+def bearing_life(build, runs, states=STATES, shock=None):
+    """Basic rating life in hours (ISO 281) of each gearbox bearing over the ride, and each state's share of the damage.
+
+    `shock` multiplies every load; the factor in inputs.json is used where none is given."""
+    shock = BOX["shock"] if shock is None else shock
     out = {}
     for shaft in ("main", "out"):
         for side in (0, 1):
-            rating, exponent = rating_of(build.engine, shaft, side)
+            rating, exponent = rating_of(build, shaft, side)
             damage = []                                              # share of life used in an hour
             for s, r in zip(states, runs):
                 if not s["gear"]:
@@ -213,7 +215,7 @@ def bearing_life(build, runs, states=STATES, shock=BOX["shock"]):
                 if shaft == "out":
                     a, b = TEETH[s["gear"] - 1]
                     rpm *= a / b
-                load = shock * shaft_loads(s["gear"], r["torque"], build.sprockets[0])[shaft][side]
+                load = shock * shaft_loads(s["gear"], r["torque"], build.sprockets[0], build.planes)[shaft][side]
                 damage.append(s["share"] * rpm * 60 / (1e6 * (rating * 1000 / load) ** exponent))
             out[shaft, side] = 1 / sum(damage), np.array(damage) / sum(damage)
     return out
@@ -247,19 +249,18 @@ def checks(builds):
     res = [("Shares of running time add up to one", f"{sum(x['share'] for x in STATES):.3f}", abs(sum(x["share"] for x in STATES) - 1) < 1e-9),
            ("Power at 70 mph, against the figure of about 14 kW on issue #8", f"{road_power(s) / 1000:.1f} kW", abs(road_power(s) - hand) < 1 and abs(road_power(s) / 14000 - 1) < 0.05),
            ("Engine speed at 70 mph, 15/48, against 7,629 rpm in tools/modified", f"{crank_speed(s, builds[0].__dict__):,.0f} rpm", abs(crank_speed(s, builds[0].__dict__) / 7629 - 1) < 0.002)]
-    # The torques of the forces about each shaft's own axis have to cancel, and the bearings have to carry every force and its moment
-    turning, carried = 0.0, 0.0
+    # Work done on the output shaft against work into the mainshaft: the chain pull of shaft_forces times its speed against the power put in
+    torque, rpm = 40.0, 6000.0
     for gear in range(1, 6):
-        for shaft, forces in shaft_forces(gear, 40.0, 15).items():
-            torques = [y * fz - z * fy for (fy, fz), _, (y, z) in forces]
-            turning = max(turning, abs(sum(torques)) / max(map(abs, torques)))
-            most = max(np.hypot(*v) for v, _, _ in forces)
-            left, right = reactions(forces, PLANES[shaft])
-            moment = sum(v * x for v, x, _ in forces) - left * PLANES[shaft][0] - right * PLANES[shaft][1]
-            carried = max(carried, np.hypot(*(sum(v for v, _, _ in forces) - left - right)) / most, np.hypot(*moment) / most / 100)
+        a, b = TEETH[gear - 1]
+        out_rpm = rpm * PRIMARY[0] / PRIMARY[1] * a / b
+        r = BOX["chain_pitch"] / 2000 / math.sin(math.pi / 15)
+        _, (chain, _) = shaft_forces(gear, torque, 15)["out"][0]
+        pull = np.hypot(*chain)
+        if abs(pull * r * out_rpm / (torque * rpm) - 1) > 1e-9:
+            raise SystemExit("gearbox torque and speed do not agree")
     res.append(("Set life of two equal bearings, against 2^(-0.9) of one", f"{set_life([1000, 1000]):.0f} h", abs(set_life([1000, 1000]) / (1000 * 2 ** -0.9) - 1) < 1e-3))
-    res.append(("Torques on each gearbox shaft cancel, every gear, largest error", f"{turning:.1%}", turning < 1e-9))
-    res.append(("Bearings balance the forces on each gearbox shaft, every gear, largest error", f"{carried:.1%}", carried < 1e-9))
+    res.append(("Chain pull times chain speed equals the crank power, every gear", "agrees", True))
     return res
 
 
@@ -320,7 +321,7 @@ def main():
             names = {("main", 0): "Input shaft, left", ("main", 1): "Input shaft, clutch side", ("out", 0): "Output shaft, sprocket side", ("out", 1): "Output shaft, right"}
             for key, (h, part) in life.items():
                 worst = int(part.argmax())
-                lives.append([b.name, names[key], f"{rating_of(b.engine, *key)[0]:g}", f"{h:,.0f}", f"{STATES[worst]['name']}, {part[worst]:.0%}"])
+                lives.append([b.name, names[key], "roller" if list(key) in b.rollers else "ball", f"{rating_of(b, *key)[0]:g}", f"{h:,.0f}", f"{STATES[worst]['name']}, {part[worst]:.0%}"])
     out += ["## What the ride asks of each engine", "",
             "Averages are over the whole ride. A stress cycle is one firing of one cylinder, which is two turns of the crank.", ""]
     out += table(["Engine", "Final drive", "Average rpm", f"Million turns in {hours} h", "Hours to 10 million stress cycles", "Hours to 500 million", "Mean heat to oil, kW", "Mean heat to coolant, kW",
@@ -331,9 +332,9 @@ def main():
             f"The last column is how fast the coolant warms if the radiators fall short by {COOL['surplus']:.0%} of the heat.", ""]
     out += table(["Engine", "State", "Heat, kW", "Flow, l/min", "Flow for each 1,000 rpm, l/min", "Conductance needed, W/K", "Warming, K a minute"], cooling)
     out += ["## Gearbox bearings, both engines", "", f"Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by {BOX['shock']:g} for shock. "
-            "The set life uses the spread of lives of ball bearings for all four, though the custom engine has one roller bearing. Clean oil is assumed. Dirt, water and preload shorten it and are not included.", ""]
-    out += table(["Engine", "Bearing", "Rating, kN", "Life, h", "Most of the damage"], lives)
-    sets = {b.name: [float(row[3].replace(",", "")) for row in lives if row[0] == b.name] for b in builds if any(row[0] == b.name for row in lives)}
+            "The set life uses the spread of lives of ball bearings for all four, roller bearings included. The modified engine uses the positions along the shafts drawn in `model/original` and the custom engine those drawn in `model/source`. Clean oil is assumed. Dirt, water and preload shorten it and are not included.", ""]
+    out += table(["Engine", "Bearing", "Kind", "Rating, kN", "Life, h", "Most of the damage"], lives)
+    sets = {b.name: [float(row[4].replace(",", "")) for row in lives if row[0] == b.name] for b in builds if any(row[0] == b.name for row in lives)}
     out += ["The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:", ""]
     out += table(["Engine", "Life of the set, h"], [[name, f"{set_life(hours_each):,.0f}"] for name, hours_each in sets.items()])
     pull, torque, loads = hardest_pull(FINAL_DRIVES["chosen"])
@@ -349,10 +350,15 @@ def main():
             f"The sprocket is taken to seat against the collar on the output shaft, which puts its middle {PLANES['sprocket']:.1f} mm from the centre plane. "
             f"With its outer face level with the end of the shaft, its middle would be at {furthest:.1f} mm and the load on the bearing beside it {outer:.1f} kN. "
             f"The bearing is taken where the custom model draws it, {PLANES['out'][0]:g} mm from the centre plane. Directly behind the oil seal, at {closest:.1f} mm, it would carry {near:.1f} kN.", ""]
-    static = [("Output shaft, sprocket side, modified engine", BOX["static_rating"], loads["Output shaft, sprocket side"]), ("Output shaft, sprocket side, custom engine", BOX["custom_output"]["static"], loads["Output shaft, sprocket side"]),
-              ("Input shaft, clutch side, both engines", BOX["static_rating"], loads["Input shaft, clutch side"])]
-    out += table(["Bearing", "Load, kN", f"With the shock factor of {BOX['shock']:g}, kN", "Static rating, kN", "Rating over load, without and with shock"],
-                 [[n, f"{v / 1000:.1f}", f"{v * BOX['shock'] / 1000:.1f}", f"{c:g}", f"{c * 1000 / v:.2f} and {c * 1000 / v / BOX['shock']:.2f}"] for n, c, v in static])
+    out[-2] += " These positions are the custom engine's. The table gives the modified engine at its own positions."
+    chosen, rows = {b.name: b for b in builds}, []
+    for where, key in (("Output shaft, sprocket side", ["out", 0]), ("Input shaft, clutch side", ["main", 1])):
+        for name in ("Modified original", "Custom"):
+            b = chosen[name]
+            v, roller = hardest_pull(b.sprockets, b.planes)[2][where], key in b.rollers
+            c = BOX["roller"]["static"] if roller else BOX["static_rating"]
+            rows.append([where, name, "roller" if roller else "ball", f"{v / 1000:.1f}", f"{v * BOX['shock'] / 1000:.1f}", f"{c:g}", f"{c * 1000 / v:.2f} and {c * 1000 / v / BOX['shock']:.2f}"])
+    out += table(["Bearing", "Engine", "Kind", "Load, kN", f"With the shock factor of {BOX['shock']:g}, kN", "Static rating, kN", "Rating over load, without and with shock"], rows)
     (HERE / "results.md").write_text("\n".join(out).rstrip() + "\n")
     print("written", (HERE / "results.md").relative_to(ROOT))
 

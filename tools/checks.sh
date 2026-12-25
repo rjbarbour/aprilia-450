@@ -55,6 +55,7 @@ run python3 tools/tunings/tunings.py
 run python3 tools/budgets/budgets.py
 run python3 tools/rodfilm/rodfilm.py
 run python3 tools/modified/loads.py
+run python3 tools/modified/gearbox.py
 
 echo
 echo "=== generated results against the committed ones"
