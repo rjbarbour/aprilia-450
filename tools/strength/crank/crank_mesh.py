@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Mesh the crank for crank.py, fine at the corners where the crankpin's grooves meet the webs, and along the drillings and grooves.
 
-    python3 tools/strength/crank/crank_mesh.py CRANK.step OUT.msh [size at the corners, mm: 0.35] [size round the balance plugs' holes, mm] [--mouths NAMES SIZE]
+    python3 tools/strength/crank/crank_mesh.py CRANK.step OUT.msh [size at the corners, mm: 0.35] [size round the balance plugs' holes, mm] [--mouths NAMES SIZE] [--grooves SIZE]
 
 Give the last size for crank.py --press, which looks at the metal round those holes. Without it they are meshed coarsely.
 
 --mouths looks at the edges of the oil holes, for crank.py --mouths: NAMES is any of pin (where the holes leave the crankpin), inside
 (where they meet the drillings in it), far and near (the two ends of each hole across a main journal, away from the crankpin and toward it),
 and wall (the metal between each drilling and the crankpin's groove).
+--grooves makes every groove, round the crankpin and round the main journals, as fine as SIZE along its whole length.
 
 The shaft beyond 72 mm from the centre plane is cut off. The script stops if the volume of the elements
 is more than 0.1% off the part's. Until issue #299 the oil drillings and the grooves round the main journals had elements larger than
@@ -33,6 +34,11 @@ if __name__ == "__main__":
         names, spot = sys.argv[i+1].split(","), float(sys.argv[i+2])
         mouths, walls = [p for name in names for p in MOUTHS[name]], MOUTHS["wall"] if "wall" in names else []
         del sys.argv[i:i+3]
+    groove = GROOVE
+    if "--grooves" in sys.argv:
+        i = sys.argv.index("--grooves")
+        groove = float(sys.argv[i+1])
+        del sys.argv[i:i+2]
     step, out, fine = sys.argv[1], sys.argv[2], float((sys.argv[3:] or [.35])[0])
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
@@ -52,7 +58,7 @@ if __name__ == "__main__":
     drillings = [t for t in box if gmsh.model.getType(2, t) == "Cylinder" and (box[t][3:]-box[t][:3]).min() < 5]
     grooves = [t for t in box if gmsh.model.getType(2, t) in ("Torus", "Surface of Revolution", "Unknown")]
     assert len(drillings) > 5 and len(grooves) > 3, "the drillings or the grooves were not found"
-    for faces, size in ((drillings, DRILLING), (grooves, GROOVE)):
+    for faces, size in ((drillings, DRILLING), (grooves, groove)):
         near = field("Distance", SurfacesList=faces, Sampling=60)
         sizes.append(field("Threshold", InField=near, SizeMin=size, SizeMax=9, DistMin=.3, DistMax=22))
     if sys.argv[4:]:
@@ -70,7 +76,7 @@ if __name__ == "__main__":
         near = field("Distance", CurvesList=[t for _, t in gmsh.model.getEntities(1) if close(t)], Sampling=40)
         sizes.append(field("Threshold", InField=near, SizeMin=spot, SizeMax=9, DistMin=spot*2, DistMax=16))
     mesh.field.setAsBackgroundMesh(field("Min", FieldsList=sizes))
-    for name, value in {"MeshSizeMax": 10, "MeshSizeMin": min(fine, spot or fine)*.7, "MeshSizeFromCurvature": 0, "MeshSizeExtendFromBoundary": 0, "MeshSizeFromPoints": 0, "Algorithm3D": 10, "Algorithm": 6}.items():
+    for name, value in {"MeshSizeMax": 10, "MeshSizeMin": min(fine, spot or fine, groove)*.7, "MeshSizeFromCurvature": 0, "MeshSizeExtendFromBoundary": 0, "MeshSizeFromPoints": 0, "Algorithm3D": 10, "Algorithm": 6}.items():
         gmsh.option.setNumber("Mesh." + name, value)
     mesh.generate(3)
     mesh.setOrder(2)
