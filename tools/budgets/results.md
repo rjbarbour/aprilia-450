@@ -4,11 +4,11 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version SELSAVE. 586 bodies, **40.28 kg as drawn**, against 32.4 kg claimed for the original.
+Model version SELSAVE. 586 bodies, **40.29 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.98 | 22% | case right 4.52, case left 4.44, case dowel 16 0.00 |
+| Cases | 8.99 | 22% | case right 4.53, case left 4.45, case dowel 16 0.00 |
 | Clutch and gearbox | 7.52 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
 | Rear cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
@@ -35,7 +35,7 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Account | kg | Against the claim |
 |---|---|---|
 | As drawn | 40.3 | +7.9 kg, +24% |
-| And with the parts not drawn | 41.0 (40.6 to 41.5) | +8.6 kg (+8.2 to +9.1), +26% |
+| And with the parts not drawn | 41.0 (40.7 to 41.5) | +8.6 kg (+8.3 to +9.1), +27% |
 | The same, less parts the claim may leave out | 39.9 | +7.5 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.09 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
@@ -90,8 +90,8 @@ Basis of each saving, by its number:
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
 | Today | 41.0 |
-| After step 2 | 40.2 (40.2 to 40.3) |
-| Today, with half as much crank inertia again | 42.0 (41.8 to 42.3) |
+| After step 2 | 40.3 (40.2 to 40.3) |
+| Today, with half as much crank inertia again | 42.0 (41.9 to 42.3) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,632 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 
