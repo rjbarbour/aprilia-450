@@ -88,7 +88,7 @@ DOWEL_M7 = (11, 8)   # the ring dowel round an M7 screw: outside diameter and bo
 def dowel_d(i): return DOWEL_M7[0] if SCREWS[i - 1][2] == 7 else DOWEL_D
 DOWEL_SETS = [(name, [i for i in DOWELLED if SCREWS[i - 1][2] == d]) for name, d in (('case_dowels', 6), ('case_dowels_m7', 7))]
 STOP_TURN = 80       # the main shells' stop pins, from the rear horizontal, over the top: clear of the oil channel and of the firing load
-CASE_PIN = (-35.5, -35.5)   # the pin that sets each barrel's angle, in the barrel's own axes
+CASE_PIN = (-27.4, -39.1)   # the pin that sets each barrel's angle, in the barrel's own axes. It stood 1.1 mm from the wider mouth of a stud's hole (#252)
 STOP_PIN = '%.3f, %.3f' % (21 * math.cos(math.radians(STOP_TURN)), 21 * math.sin(math.radians(STOP_TURN)))
 # Screws of the two side covers: y, z, whether a ring dowel stands round the screw, and, for a boss outside the chest, the point in the chest's wall that its web runs to
 # why: placed where a 13 mm boss clears the chains, the gears, the starter, the oil valve and the barrels. The gaps between neighbouring screws are 40 to 85 mm
@@ -372,7 +372,7 @@ part "Crankcase, left half" {
   frame drum_keeper = place(origin: [41.9, 147.75, -18.65], z: [-1, 0, 0], x: [0, 1, 0])
   drum_keeper_tap = hole(drum_keeper, at: [0, 0], thread: "M5", depth: 13, thread_depth: 11)
   frame gear_sensor = place(origin: [60, drum_y, drum_z], z: [1, 0, 0], x: [0, 1, 0])
-  sensor_taps = hole(gear_sensor, at: [[13.44, -13.44], [-13.44, 13.44]], thread: "M5", depth: 11, thread_depth: 9.5)
+  sensor_taps = hole(gear_sensor, at: [[13.44, -13.44], [-13.44, 13.44]], thread: "M5", depth: 8, thread_depth: 7)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil gallery and the main bearing feed, the lay shaft, the starter, the idler, the oil filter seat, the guard screws and the rear mount
   sketch face_core_plan on yz(56) { pockets = offset(offset(offset(core_shape(1), -5) - circle(r: 67.6) - rect(54, 36, center: [8, -61]) - offset(box_shape(1), 5) - rect(89, 104, center: [-61.57, 51.85], turn: '''+str(FRONT_T)+''' deg) - rect(89, 104, center: [36.67, 71.66], turn: '''+str(REAR_T)+''' deg) - rect(80, 420, center: [227, 40]) - rect(66, 52, center: [186, -85]) - circle(r: 12.5, center: [lay_y, lay_z]) - '''+ISLAND+''' - '''+TISLAND+''' - '''+STRIP+''' - rect(4, 420, center: [-105, 40]) - rect(4, 420, center: [-60, 40]) - rect(4, 420, center: [60, 40]) - rect(4, 420, center: [105, 40]) - rect(4, 420, center: [150, 40]) - rect(420, 4, center: [40, -45]) - rect(420, 4, center: [40, 10]) - circle(r: 18, center: [-121.43, -33.6]) - circle(r: 9, center: [-95.41, -26.4]) - '''+FILTER_ISLAND+''' - circle(r: 9, center: [116.23, 78.42]) - circle(r: 9, center: [109.5, 73]) - circle(r: 11, center: [150, 84])'''+SCREW_ISLANDS+''', -3), 3) }
@@ -477,7 +477,7 @@ part "Crankcase, left half" {
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
+  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 4, depth: 6.3)
 
   // Shafts and bearings
   main_bore = cut(along: [[30, 0, 0], [66, 0, 0]], d: 41)
@@ -702,7 +702,7 @@ part "Crankcase, right half" {
   frame selector_plate = place(origin: [-52.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   selector_taps = hole(selector_plate, at: [[134, -8], [145.5, -69]], thread: "M6", depth: 14, thread_depth: 12)
   selector_dowel_holes = hole(selector_plate, at: [[172, -8], [124, -70]], d: 8, depth: 4.2)
-  selector_taps_dowelled = hole(selector_plate, at: [[172, -8], [124, -70]], thread: "M6", depth: 15.5, thread_depth: 14)
+  selector_taps_dowelled = hole(selector_plate, at: [[172, -8], [124, -70]], thread: "M6", depth: 13, thread_depth: 12)
   // why: the pin for the return spring screws in from inside, before the plate goes in; its thread is the original's, M10 x 1.25
   frame spring_pin = place(origin: [-68.5, 172.4, -35.2], z: [1, 0, 0], x: [0, 1, 0])
   spring_pin_tap = hole(spring_pin, at: [0, 0], thread: "M10x1.25", depth: 8.5, thread_depth: 8)
@@ -803,7 +803,7 @@ part "Crankcase, right half" {
   sketch chain_plan on front_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
+  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 4, depth: 6.3)
 
   // why: room for the lay gear's tips next to the front deck wall, carried out to the mouth of the chest so that the gear can go in. The recess used to stop at x = -78, and the wall outside it stood 0.6 mm inside the gear's tips. Reaching past the upper mount lug's outer face, it also leaves no thin skin under the lug
   lay_gear_room = cut(along: [[-chest_w - 1, lay_y, lay_z], [-65.6, lay_y, lay_z]], d: 102)
