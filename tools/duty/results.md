@@ -111,7 +111,7 @@ Flow for a rise of 8 K across the engine. The radiators' conductance is the heat
 
 ## Gearbox bearings, both engines
 
-Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. The set life treats all four as ball bearings. The modified engine uses the positions along the shafts drawn in `model/original` and the custom engine those drawn in `model/source`. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
+Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. The set life uses the spread of lives of ball bearings for all four, roller bearings included. The modified engine uses the positions along the shafts drawn in `model/original` and the custom engine those drawn in `model/source`. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
 
 | Engine | Bearing | Kind | Rating, kN | Life, h | Most of the damage |
 |---|---|---|---|---|---|
