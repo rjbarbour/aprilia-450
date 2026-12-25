@@ -608,7 +608,7 @@ Draft choices by Claude, recorded in decision D-59. Nothing here has been built 
 3. **Separator.** `breather_separator` is a plate at x = 14 with eight 3 mm holes and a strip 5 mm behind them. It is screwed to two bosses in the left half, on the seal `breather_seal`. `cases.py` holds the sizes of all three.
 4. **Valve.** The petal is 0.178 mm thick and its stop is curved. Both are set in [`reed_valve.part.txt`](source/reed_valve.part.txt). After a change to either, run `tools/breather/breather.py`.
 5. **Side chests.** A 7 mm hole joins each chest to the room beside it, so that the scavenge pump should not lower the pressure in the chests.
-6. **Checks.** `checks/oilpath.py` follows the passage, both unions and both vents through the metal. `checks/oilpockets.py` measures the oil that cannot run to a drain, for the engine upright and at four tilts. It takes about 80 seconds, and `tools/breather/` prints its figures. On the case halves combined for issue #252, the least new wall is 3.5 mm, at the separator's screw holes.
+6. **Checks.** `checks/oilpath.py` follows the passage, both unions and both vents through the metal. `checks/oilpockets.py` measures the oil that cannot run to a drain, for the engine upright and at four tilts. It takes about a minute, and `tools/breather/` prints its figures. On the case halves combined for issue #252, the least new wall is 3.5 mm, at the separator's screw holes.
 
 ## Known faults in this snapshot
 
