@@ -88,7 +88,7 @@ DOWEL_M7 = (11, 8)   # the ring dowel round an M7 screw: outside diameter and bo
 def dowel_d(i): return DOWEL_M7[0] if SCREWS[i - 1][2] == 7 else DOWEL_D
 DOWEL_SETS = [(name, [i for i in DOWELLED if SCREWS[i - 1][2] == d]) for name, d in (('case_dowels', 6), ('case_dowels_m7', 7))]
 STOP_TURN = 80       # the main shells' stop pins, from the rear horizontal, over the top: clear of the oil channel and of the firing load
-CASE_PIN = (-35.5, -35.5)   # the pin that sets each barrel's angle, in the barrel's own axes
+CASE_PIN = (-27.4, -39.1)   # the pin that sets each barrel's angle, in the barrel's own axes. It stood 1.1 mm from the wider mouth of a stud's hole (#252)
 STOP_PIN = '%.3f, %.3f' % (21 * math.cos(math.radians(STOP_TURN)), 21 * math.sin(math.radians(STOP_TURN)))
 # Screws of the two side covers: y, z, whether a ring dowel stands round the screw, and, for a boss outside the chest, the point in the chest's wall that its web runs to
 # why: placed where a 13 mm boss clears the chains, the gears, the starter, the oil valve and the barrels. The gaps between neighbouring screws are 40 to 85 mm
@@ -483,7 +483,7 @@ part "Crankcase, left half" {
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
+  front_pin_hole = hole(front_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 4, depth: 6.3)
 
   // Shafts and bearings
   main_bore = cut(along: [[30, 0, 0], [66, 0, 0]], d: 41)
@@ -811,7 +811,7 @@ part "Crankcase, right half" {
   sketch chain_plan on front_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 5, depth: 6.3)
+  rear_pin_hole = hole(rear_cut, at: ['''+'%s, %s' % CASE_PIN+'''], d: 4, depth: 6.3)
 
   // why: room for the lay gear's tips next to the front deck wall, carried out to the mouth of the chest so that the gear can go in. The recess used to stop at x = -78, and the wall outside it stood 0.6 mm inside the gear's tips. Reaching past the upper mount lug's outer face, it also leaves no thin skin under the lug
   lay_gear_room = cut(along: [[-chest_w - 1, lay_y, lay_z], [-65.6, lay_y, lay_z]], d: 102)

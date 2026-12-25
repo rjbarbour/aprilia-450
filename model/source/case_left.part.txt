@@ -254,7 +254,7 @@ part "Crankcase, left half" {
   sketch chain_plan on rear_cut { slot_cut = rect(14, 56, center: [71.8, -48.5], corner: 2) }
   chain_way = cut(chain_plan, depth: 15)
   // why: a pin at the edge of the joint sets this barrel's angle; the band on its spigot centres it
-  front_pin_hole = hole(front_cut, at: [-35.5, -35.5], d: 5, depth: 6.3)
+  front_pin_hole = hole(front_cut, at: [-27.4, -39.1], d: 4, depth: 6.3)
 
   // Shafts and bearings
   main_bore = cut(along: [[30, 0, 0], [66, 0, 0]], d: 41)
