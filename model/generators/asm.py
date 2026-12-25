@@ -181,6 +181,7 @@ def cylinder(cy):
             seat = FACE + float(_let('head', 'ex_nut_seat' if sy > 0 else 'in_nut_seat'))
             s.use('washer_%d' % i, 'head_washer'); s.fix('washer_%d_on' % i, 'barrel.base', 'washer_%d.seat' % i, off='%s, %s, %g' % (sx, sy, seat))
             s.use('stud_%d' % i, 'stud', nut_at=round(seat + float(_size('head_washer', 'thick')), 3)); s.fix('stud_%d_in' % i, 'barrel.base', 'stud_%d.base' % i, off='%s, %s, 0' % (sx, sy))
+            s.use('stud_nut_%d' % i, 'stud_nut'); s.fix('stud_nut_%d_on' % i, 'barrel.base', 'stud_nut_%d.seat' % i, off='%s, %s, %g' % (sx, sy, seat + float(_size('head_washer', 'thick')))); s.a('  fit stud_nut_%d_thread = threaded(stud_nut_%d, stud_%d, pitch: 1.25)' % (i, i, i))
     def small_valve_parts(v, seat, tip, shim, guide, tall):
         # lengths along the valve, in mm above its face: spring seat, end of the stem, shim thickness, guide's lower end and length
         s.use(v + '_collets', 'valve_collets', seat=seat); s.fix(v + '_collets_on', v + '_valve.base', v + '_collets.base')

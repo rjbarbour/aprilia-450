@@ -578,3 +578,32 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a measured clamp or friction outside these ranges; a foundry that asks for thicker walls or for draft.
+
+## D-53 Clamp, thread and shank of the custom engine's cylinder studs (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #252 and the stud part of issue #14. Nothing has been built or tested, and no gasket maker, stud maker or foundry has been asked. Figures are calculated by [`tools/strength/stud`](../tools/strength/stud) unless marked, and the record is [`stud_clamp.txt`](../model/checks/results-VERSION/stud_clamp.txt).
+
+- **Finding.** The old stud was tightened to 26.5 kN. It then pulled with about 35.8 kN at full throttle, because the aluminium grows more than the steel stud. The earlier sums left out most of that rise. The M10 thread in the case, with 22 mm engaged, had a factor of about 0.9 to 1.0 on yield at that force, and it could strip before the stud broke.
+- **Thread.** The stud's lower end is now M12 x 1.25 and reaches 30.5 mm below the deck, with 27.75 mm counted as engaged. The nut end stays M10 x 1.25. The pockets below the studs are shallower or filled, so that about 6 mm of metal stays below each drilled hole.
+- **Shank.** The shank is 7.5 mm in diameter instead of 8.4. A slimmer stud stretches with less force, so the hot engine pulls less hard on the head and the thread.
+- **Clamp.** Each stud is tightened to 21 kN, which needs about 37 N m with a friction of 0.12 (assumed), or about 75 degrees of nut turn. The force rises to 27.5 kN with all metal at 100 °C, 28.5 kN at the 70 mph cruise and 29.3 kN at 9,000 rpm and full throttle. The strongest gas force, 44 kN, adds up to 1.0 kN a stud.
+- **Target.** The factor of the thread on yield is to be 1.5 or more at the full-throttle force, and 1.2 or more when the stud is 15% too tight, 40 K cooler than the metal beside it and loaded by the strongest cycle. The stud should break before the thread strips, as [Nord-Lock](https://www.nord-lock.com/learnings/bolting-tips/2011/thread-engagement-in-tapped-hole-avoid-stripped-thread/) describes. Claude set these targets after a first rough sum, not before.
+- **Result.** The thread's factor is 1.66 at the full-throttle force and 1.32 in the worst case, on the least yield of 165 MPa at room temperature (documented, D-47). With 10% of that yield lost at 110 °C (recalled) they are 1.50 and 1.19, so the worst case is then 0.01 below its target. The shank reaches 66% and 83% of its yield (1,000 MPa, assumed). It should break at about 49 kN, and the thread should strip at about 72 kN.
+- **Gasket.** The bore's edge is to carry half of the cold clamp. A spokesman of the gasket maker MAHLE names 50% as the aim ([Performance Racing Industry](https://performanceracing.com/magazine/featured/09-01-2023/sealing-science), documented). With the strongest cycle pushing, the edge is to keep at least 30 N/mm. That need is assumed. It is of the same size as the loads of 30 to 125 N/mm that [US patent 9869271](https://patents.google.com/patent/US9869271) gives for the layers of such a gasket (documented). The edge keeps 48 N/mm on an engine at 20 °C and 88 N/mm at full throttle. With the clamp 15% low it keeps 37 and 80 N/mm.
+- **Gasket thickness.** The four studs press the bore's edge unevenly. A gasket of one thickness would open midway between the studs, on the two sides that face along the crank. The gasket therefore needs up to 0.04 mm more thickness there. Gasket designers already vary the height of the ring round the bore for this reason ([SIMULIA conference paper](https://www.3ds.com/assets/invest/2024-01/designing-cylinder-head-gaskets-powertrains-ramkumar-17.pdf), documented).
+- **Cold engine.** At -10 °C, with the clamp 15% low, only 13 N/mm is left at the strongest cycle. The engine control unit should therefore hold back full throttle until the coolant is warm. No temperature is set yet.
+- **Assembly.** The M12 end does not pass through the 10.5 mm holes in the barrel and the head. The studs go into the cases before the barrels, and the nuts are now separate parts.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep M10 and cut the thread 4 mm deeper | The factor stays below the target |
+| Thread inserts of steel wire | A 20 mm insert carries about as much as the old thread, and it is an extra part to fit |
+| Keep 26.5 kN | The head's fatigue factor falls to 1.28 with the hot stud force and 60% of the clamp at the bore's edge |
+| 18 kN | Too little load stays at the bore's edge of a cold engine |
+| A stud alloy that grows more with heat, such as A286 | It would cut the rise by about half. Keep this in reserve, because it costs more and is harder to source |
+
+**Not covered.** The gasket's stiffness is assumed. With a stiffer gasket the load left at 20 °C and 15% low clamp is 27 N/mm, just below the need. A common rule asks for about three times the gas force in clamp ([Engine Builder](https://www.enginebuildermag.com/2005/07/perfect-engine-sealing-starts-with-proper-head-bolt-use/), documented). This clamp is 1.9 times the strongest cycle when cold and 2.7 times at full throttle. The joint was solved on a plain block of case metal, not on the real case. The sealing of the oil and coolant openings, knock and creep of the hot aluminium are left out.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a gasket maker who asks for more clamp or cannot vary the thickness; a measured stud force or friction outside these ranges; or a casting whose yield is below 165 MPa.
