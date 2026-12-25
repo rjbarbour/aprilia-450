@@ -281,7 +281,7 @@ class Solver:
         x, r = np.zeros_like(b), b.copy()
         z = self.approximate(r)
         p, rz, size = z, r @ z, np.linalg.norm(b)
-        for step in range(1, 201):
+        for step in range(1, 601):
             q = (self.K @ p)*self.free
             a = rz/(p @ q)
             x += a*p
@@ -291,7 +291,7 @@ class Solver:
             z = self.approximate(r)
             before, rz = rz, r @ z
             p = z + rz/before*p
-        raise SystemExit("no convergence in 200 steps")
+        raise SystemExit("no convergence in 600 steps")
 
 
 def main(mesh, out, mounts=False):
