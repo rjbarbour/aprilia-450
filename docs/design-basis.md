@@ -359,11 +359,11 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Oil volume at a change | 2.1 litres (chosen, D-15), against 1.25 (documented, reference data section 8) | at least the same (proposal) |
 | Heat into the oil at 70 mph | 4.3 kW (calculated, [`tools/duty`](../tools/duty/results.md)) | 4.3 kW (calculated, same) |
 | Oil flow needed to carry the heat for a 20 °C rise | not worked out | 8 l/min at 70 mph on 15/48, 12 l/min at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)) |
-| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 9.0 l/min at 9,000 rpm (calculated, same). Two jets of 1.05 mm for each piston take 4.2 of the 9.0 (D-72) |
-| Feed pump | not known | 1.7 cm³ a turn, which gives 12.7 l/min at 9,000 rpm (calculated, same). The drawn rotors sweep 1.77 cm³ (calculated from their shapes, D-72) |
+| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 9.2 l/min at 9,000 rpm (calculated, same). Two jets of 1.25 mm for each piston take 4.5 of the 9.2 (D-72) |
+| Feed pump | not known | 1.7 cm³ a turn, which gives 12.5 l/min at 9,000 rpm (calculated, same). The drawn rotors sweep 1.77 cm³ (calculated from their shapes, D-72) |
 | Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
 | Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.3 to 1, because the relief valve spills into the pump's inlet (D-64). The ratio comes from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
-| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.13 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** keep this size and change it at every oil change (D-64) |
+| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.14 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** keep this size and change it at every oil change (D-64) |
 
 **Basis, custom engine.** These requirements are drawn:
 
@@ -378,7 +378,7 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 These points are **unsettled**:
 
 1. **The oil pump's rotors are made parts, not bought ones.** They are drawn with their ports and plates (D-72). No published rotor set fits the case. The jets' valves have no calculated springs yet.
-2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 171 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
+2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 168 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
 3. **The loss of pressure in the cooler's core is not known.** The way round it is calculated to lose 44 kPa at 9,000 rpm, without the core, against an allowance of 50 kPa (assumed). An earlier figure of 98 kPa took the pump's whole delivery through the cooler, but the relief valve stands before it and spills about a third of that oil. Wider unions and elbows would still help. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
 4. **The oil galleries cross the case joint with only sealant between them.** A leak there would starve the bearings (inferred). The seal belongs with the joint's tightening on #14.
 5. **The crankpin has one oil hole, 40° ahead of the throw** (D-66, section 6).

@@ -338,6 +338,46 @@ def jet_flow(bore, pressure):
     return 60000 * get("oil", "jet_flow") * math.pi / 4 * (bore / 1000) ** 2 * math.sqrt(2 * pressure * 1000 / get("oil", "density"))
 
 
+def jet_valve(which, supply):
+    """What one piston jet valve leaves for its jets: pressure at the jets in kPa, flow of each jet in l/min, and the kPa lost at the ball and at the seat's hole.
+
+    The oil holds the ball off its seat against the spring, so the pressure falls across the ball by at least the spring's force over the ball's area, however wide the way past it is.
+    """
+    seat, room = (get("oil", ("pipe_" if which == "pipe" else "valve_") + k) for k in ("seat", "room"))
+    ball, count, heads = get("oil", "valve_balls")[which], get("oil", "valve_jets")[which], get("oil", "valve_entry")
+    speed = lambda flow, area: flow / 60000 / (area * 1e-6)
+    lost = lambda flow, area: heads * get("oil", "density") * speed(flow, area) ** 2 / 2 / 1000
+    hold = get("oil", "jet_opens") * get("oil", "valve_rise") * (seat / ball) ** 2
+
+    def losses(flow):
+        return max(hold, lost(count * flow, math.pi / 4 * (room ** 2 - ball ** 2))), lost(count * flow, math.pi / 4 * seat ** 2)
+    low, high = 0.0, supply
+    for _ in range(40):
+        at = (low + high) / 2
+        low, high = (at, high) if at + sum(losses(jet_flow(get("oil", "piston_jet"), at))) < supply else (low, at)
+    flow = jet_flow(get("oil", "piston_jet"), low)
+    return low, flow, *losses(flow)
+
+
+def valve_spring(which):
+    """The spring that shuts one piston jet valve: force shut in N, stiffness in N/mm, working coils, free length and length pressed solid in mm, and shear stress with the ball lifted in MPa."""
+    wire, outside, shut = get("oil", "valve_spring")[which]
+    seat, across = get("oil", "pipe_seat" if which == "pipe" else "valve_seat"), outside - wire
+    force = get("oil", "jet_opens") * math.pi / 4 * seat ** 2 / 1000
+    stiff = force * (get("oil", "valve_rise") - 1) / get("oil", "valve_lift")
+    coils = get("oil", "wire")[0] * wire ** 4 / (8 * across ** 3 * stiff)
+    index = across / wire
+    curved = (4 * index - 1) / (4 * index - 4) + 0.615 / index                 # Wahl's factor for the wire's curve
+    return force, stiff, coils, shut + force / stiff, (coils + 2) * wire, curved * 8 * force * get("oil", "valve_rise") * across / (math.pi * wire ** 3)
+
+
+def piston_flow(pressure):
+    """Oil that all the piston jets take from a gallery at this pressure, l/min."""
+    if pressure < get("oil", "jet_opens"):
+        return 0.0
+    return sum(count * jet_valve(which, pressure)[1] for which, count in get("oil", "valve_jets").items())
+
+
 def bore_growth(which):
     """How much more the bearing's bore grows on the radius than its journal, mm, from cold to hot.
 
@@ -397,7 +437,7 @@ def demand(pressure, viscosity, half, rpm, hot=True):
     c = clearance("rod", hot)
     rods = 2 * (bearing_flow(d, [width / 2] * 2, c, at_pin, viscosity, e, True) + pumped(d, width, c, rpm / 60))
     return dict(mains=mains, rods=rods, heads=2 * head_flow(pressure, viscosity, rpm, hot)[0],
-                pistons=get("oil", "piston_jets") * jet_flow(get("oil", "piston_jet"), pressure) if pressure >= get("oil", "jet_opens") else 0.0)
+                pistons=piston_flow(pressure))
 
 
 def pipe_loss(name, length, flow, viscosity, entry=1.5):
@@ -477,6 +517,20 @@ def pressure_side(speeds, deliver):
               f"{'the bypass opens then too, and part of the oil passes unfiltered until it warms' if through_cold > bypass else 'the bypass stays shut'}. The bearings would keep at least {min(cold):.0f} kPa without it. "
               f"A valve that opens at {bypass} kPa across the element needs a port of at least {hole(deliver[end], bypass):.1f} mm to pass the pump's whole delivery when hot.", "",
               f"**The filter works hard for its size.** At the rev limit each cm² of paper passes {sum(use[end][0].values()) / paper:.2f} l/min, against {low} to {high} in usual car filters. A longer element would last longer; this one should be changed at every oil change.", ""]
+    supply = use[end][2]
+    lines += ["", f"**The piston jets' valves.** A sprung ball keeps taking pressure after it has opened, because the oil has to hold the spring back. With {supply:.0f} kPa in the galleries, at 9,000 rpm with hot oil, the jets get this through holes of {get('oil', 'piston_jet'):g} mm. "
+              "The losses beside the ball and at its seat are assumed.", ""]
+    lines += table(["Valve", "Jets it feeds", "Ball, mm", "Lost at the ball, kPa", "Lost at the seat's hole, kPa", "Left at the jets, kPa", "Oil from each jet, l/min"],
+                   [[which.capitalize(), str(count), f"{get('oil', 'valve_balls')[which]:g}", f"{at[2]:.0f}", f"{at[3]:.0f}", f"{at[0]:.0f}", f"{at[1]:.2f}"]
+                    for which, count in get("oil", "valve_jets").items() for at in [jet_valve(which, supply)]])
+    most_shear = get("oil", "wire")[1] * get("oil", "wire")[2]
+    lines += ["", f"Each spring opens its valve at {get('oil', 'jet_opens')} kPa and lets the ball lift by {get('oil', 'valve_lift')} mm. It has to keep that lift before its coils touch, and stay under a shear stress of about {most_shear:.0f} MPa (recalled for spring wire).", ""]
+    springs = []
+    for which in get("oil", "valve_jets"):
+        (wire, outside, shut), (force, stiff, coils, free, solid, shear) = get("oil", "valve_spring")[which], valve_spring(which)
+        assert shut - solid >= get("oil", "valve_lift") and shear < most_shear, which + ": the valve's spring does not fit"
+        springs.append([which.capitalize(), f"{wire} x {outside}", f"{coils:.1f}", f"{free:.1f}", f"{shut}", f"{solid:.1f}", f"{force:.2f}", f"{stiff:.2f}", f"{shear:.0f}"])
+    lines += table(["Valve", "Wire x outside, mm", "Working coils", "Free length, mm", "Length with the ball shut, mm", "Length pressed solid, mm", "Force shut, N", "Stiffness, N/mm", "Shear stress, ball lifted, MPa"], springs) + [""]
     spare = use[end][3]
     most = deliver[end] / efficiency
     lines += [f"**Relief valve.** At the rev limit it has to spill {spare:.1f} l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, {most:.0f} l/min, which needs a port of at least "
