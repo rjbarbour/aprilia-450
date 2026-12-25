@@ -10,7 +10,18 @@ pushes on the loaded half of its seat only, because a warm aluminium seat grows 
 
 MATERIAL. Cast A356-T6: fatigue strength 52.5 MPa (assumed), tensile strength 234 MPa (documented). Target factor 1.5 (assumed).
 
-METHOD. tools/strength/case/gearbox_wall.py. The half is cut at y = 65 mm and held there and on the joint face.
+RESULT. The lowest factor is 1.51, from the solve of the whole case (method 1). Use that figure, because method 2 holds the front of the
+half still and so leaves out part of the bending.
+
+METHOD 1, THE WHOLE CASE. tools/strength/case/whole_case.py solves both halves as one body of 735,595 nodes, with the main bearings loaded too.
+A block of 34 mm round each place is then meshed with elements down to 1.2 and 0.6 mm, and its cut faces move as in the whole case.
+                                                          first gear       second gear
+elements down to, mm                                      1.2     0.6      1.2     0.6
+lower screw hole of the retaining plate (57, 150, -2)     1.69    1.65     1.53    1.51
+corner beside the guard's upper boss (66, 105, 76)        1.73    1.64     1.86    1.80
+Every other place in the left half has 1.98 or more on the coarse mesh in first gear, and 2.10 or more in second gear.
+
+METHOD 2, THE GEARBOX PART ALONE. tools/strength/case/gearbox_wall.py. The half is cut at y = 65 mm and held there and on the joint face.
 The report of the two element sizes round the bearings:
 
   gear 1, outL: 11.8 kN
@@ -69,5 +80,5 @@ GAPS, measured in the model. The retaining plate stands 0.66 mm or more from the
 15 mm, because the lower one would have touched the boss of the selector's drilling at (146.3, -17.9). The whole model has 586 bodies, and
 the build tool found no overlap. The walls round the input bearing's seat are 4.9 mm or more (model/checks/bearingwall.py).
 
-LEFT OUT. Firing at the same time, the forces that the right half passes through the joint, the clutch release's push of 2.27 kN on the
+LEFT OUT. Firing at the same time, in method 2 the forces that the right half passes through the joint, the clutch release's push of 2.27 kN on the
 seat's floor, a snatch of the chain, the threads of the plate's screws and their clamp, and the stress left by casting.
