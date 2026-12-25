@@ -79,9 +79,9 @@ The adventure rows use the ride of `tools/tunings`, whose working life is 1,000 
 
 | Engine and tuning | Roller beside the sprocket only, h | Roller at the clutch end as well, h |
 |---|---|---|
-| Custom, sport, at 47 N m | 728 | 1,231 |
+| Custom, sport, at 47 N m | 983 | 2,382 |
 | Modified original, adventure, at 42 N m | 872 | 2,181 |
-| Custom, adventure, at 42 N m | 809 | 2,004 |
+| Custom, adventure, at 42 N m | 924 | 3,132 |
 
 ## What the result depends on
 
@@ -96,7 +96,7 @@ One input changed at a time, at 48 N m.
 | Shock factor 2 | 326 | **no** | 573 | yes |
 | Roller bearings rated at 28.6 kN | 751 | yes | 1,272 | yes |
 | Bearing beside the sprocket at 69.4 mm, not 68.6 | 778 | yes | 1,380 | yes |
-| Gears and bearings where the custom engine draws them | 708 | yes | 1,188 | yes |
+| Gears and bearings where the custom engine draws them | 713 | yes | 1,216 | yes |
 
 ## Tilt of the shafts in the bearings
 

@@ -25,7 +25,7 @@ from unit_loads import EDGES, GAUSS, MODULUS, POISSON, Loads, Solver, log, read,
 
 OUT, MAIN = [parameter("case_left", k) for k in ("out_y", "out_z")], [SIZE["main_y"], SIZE["main_z"]]
 # Gearbox bearings: y, z, radius and the x limits of each seat, from cases.py
-SEATS = {"outL": (*OUT, 26, 54, 71), "outR": (*OUT, 23.5, -54, -37), "shL": (*MAIN, 20, 37, 53), "shR": (*MAIN, 26, -56, -37)}
+SEATS = {"outL": (*OUT, 26, 54, 71), "outR": (*OUT, 23.5, -54, -37), "shL": (*MAIN, SIZE["input_left_d"] / 2, 37, 40 + SIZE["input_left_w"]), "shR": (*MAIN, 26, -56, -37)}
 CRANK = 47., -47.           # the middles of the main bearings, x
 FULL = 47.5                 # N m at the crank, the upper torque estimate of tools/loadcases
 GEARS = 1, 2                # first gear loads the seats of the clutch side most, and second gear the input shaft's left seat (tools/duty)
@@ -45,7 +45,7 @@ def gearbox(loads, gear):
         def traction(p):
             r = p[:, 1:] - axis[name]
             r /= np.linalg.norm(r, axis=1)[:, None]
-            return np.c_[np.zeros(len(p)), (r @ force)[:, None]*r]
+            return np.c_[np.zeros(len(p)), np.maximum(r @ force, 0)[:, None]*r]       # a warm seat grows away from the ring, which can then only push
         f = loads.surface(seat[name], traction)
         return f*np.linalg.norm(force)**2/(f.sum(0)[1:] @ force)
 

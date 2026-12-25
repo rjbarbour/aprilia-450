@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798173832-a911", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
+    "model_version": {"value": "1798175547-90c2", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -9,7 +9,6 @@
       ["Primary gear in steel; it is drawn in aluminium with the basket", 200, 300, 450],
       ["Gearbox bushes, washers and circlips, not drawn, and the error in the selector's shapes, which are drawn from photographs", 0, 100, 250],
       ["End fittings of the oil cooler's hoses, not drawn", 60, 100, 160],
-      ["Two-stage oil pump, over the plain block drawn", 150, 250, 400],
       ["Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn", 50, 100, 165]
     ]},
     "perhaps_excluded": {"value": ["throttle", "inlet_", "injector", "fuel_cap", "plug", "output_sprocket", "sprocket_guard", "guard_screw", "mount_spacer"], "status": "assumed: parts a claimed engine weight might leave out; matched on the start of the last part of the body's name"},
@@ -21,7 +20,7 @@
     "added_inertia": {"match": "inertia again, which is ([\\d,]+) kg", "from": "tools/cranktrain/twist.md", "unit": "kg mm2", "status": "calculated: half as much crank inertia again, which section 4 of the design basis allows for but does not adopt"},
     "added_radius": {"value": [45, 50, 55], "unit": "mm", "status": "assumed: radius of gyration at which metal can be added to the crank webs"},
     "made": {"unit": "g", "status": "calculated: the difference between the drawn volumes. masses.csv already has these changes in it", "value": [
-      {"part": "Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners", "issue": "#207", "grams": 450, "strength": "Fatigue factor 2.3 or more in first and second gear and 1.5 or more when firing, against 1.5. The left end wall of the gearbox is below that, at 0.8 to 1.0, until a pad of about 20 g goes in with the next save (D-63)", "cost": "None: the same castings with more detail in their cores", "source": "Custom castings, as before"},
+      {"part": "Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners", "issue": "#207", "grams": 450, "strength": "Fatigue factor 1.5 or more when firing, against 1.5. In first and second gear the left end wall of the gearbox has 1.51, with pads and radii that put about 45 g back (D-63). The seat of the output shaft's bearing in the right half has only 0.9 in first gear, and more metal is being drawn there (known fault 21)", "cost": "None: the same castings with more detail in their cores", "source": "Custom castings, as before"},
       {"part": "Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls", "issue": "#208", "grams": 444, "strength": "Fatigue factor 1.65 at full throttle with 29.3 kN a stud, and 2.01 at 100 °C with the engine stopped, against 1.5 (D-58)", "cost": "None beyond the cores that the casting needs anyway", "source": "Custom castings, as before"},
       {"part": "Oil hose unions in aluminium instead of steel", "issue": "#210", "grams": 215, "strength": "Neck stretched to 92 to 117 MPa by tightening, against a yield strength of 276 MPa (recalled for 6061-T6). A knock on a hose tail is not calculated", "cost": "Low", "source": "Five turned from bar, because stock aluminium unions have too short a neck. The 45 degree one is bought, with no maker chosen"},
       {"part": "Timing gears with teeth 7 mm wide instead of 10, and the oil pump's gear 8 mm instead of 12", "issue": "#275", "grams": 105, "strength": "Timing teeth, with 32.3 N m on the lay shaft: 142 MPa in bending (100 at the old width) against 430, and 852 MPa in contact (712) against 1,500. Pump gear: about 35 MPa in bending with 5.5 N m, both pump stages at 1 MPa with cold oil (assumed)", "cost": "None", "source": "Custom, as before"},
@@ -106,7 +105,8 @@
     "spray_holes": {"value": 3, "unit": "in each head", "status": "counted in the model"},
     "head_feed_bore": {"from": "model/source/barrel.part.txt", "match": "oil_riser = cut\\(.*d: ([\\d.]+)\\)"},
     "head_feed_length": {"value": 270, "unit": "mm of drilling from the gallery to the cross gallery in the front head, the longer of the two", "status": "measured in the model, rounded"},
-    "piston_jet": {"value": 1.2, "unit": "mm; one for each piston", "status": "assumed. Not drawn. The original has one in the case (documented, 2003 technical course)"},
+    "piston_jet": {"from": "model/source/piston_jet.part.txt", "param": "jet", "note": "mm. The original has one jet for each piston in the case (documented, 2003 technical course)"},
+    "piston_jets": {"value": 4, "unit": "jets: one on the inlet side and one on the exhaust side of each piston", "status": "as drawn by model/generators/pistonjets.py"},
     "jet_opens": {"value": 200, "unit": "kPa: a sprung ball keeps each piston jet shut below this", "status": "assumed: usual practice, recalled"},
     "jet_flow": {"value": 0.65, "unit": "ratio of flow to that of a perfect jet", "status": "recalled: sharp-edged hole"},
     "pump_ratio": {"from": "model/source/main.asm.txt", "match": "joint oil_pump_drive = .*ratio: ([\\d.]+)", "note": "pump turns for each crank turn"},
@@ -129,15 +129,21 @@
     "element_usual": {"value": [0.06, 0.1], "unit": "l/min for each cm2 of paper", "status": "recalled: usual car engine filters; to be checked against a maker's figures"},
     "bypass_opens": {"value": 100, "unit": "kPa across the filter", "status": "proposed; makers' usual figures are about 70 to 170, recalled"},
     "spill_share": {"value": 0.5, "unit": "share of a main bearing's oil that leaves on its outer side, into the side chest", "status": "assumed: the groove is close to the middle"},
-    "rotor": {"value": [30, 21, 2.5], "unit": "mm: across the tips and the roots of the inner rotor, and thickness of each plate between the sets", "status": "assumed: about the largest that leaves a 4 mm wall in the drawn body"},
-    "outer_rotor": {"value": 38, "unit": "mm across the outer rotor", "status": "assumed: 1.75 mm of rotor outside the lobes, which reach 34.5 mm"},
+    "rotor": {"value": [30, 20.4, 2.2, 2.5], "unit": "mm: across the tips and the roots of the inner rotor, thickness of each of the three plates between the sets, and of the body's inner end", "status": "as drawn by model/generators/pump.py"},
+    "rotor_sweep": {"value": 0.369, "unit": "cm3 a turn for each mm of rotor width", "status": "calculated from the drawn rotors by model/checks/pumpways.py"},
+    "drawn_rotors": {"value": {"Feed": 4.8, "Crank chamber": 7.8, "Alternator chest": 3.9, "Clutch chest": 3.9}, "unit": "mm wide", "status": "as drawn by model/generators/pump.py"},
+    "outer_rotor": {"from": "model/generators/pump.py", "match": "ROTOR_D = (\\d+)", "note": "mm across the outer rotor"},
     "pump_body": {"from": "model/source/oil_pump.part.txt", "match": "housing = extrude\\(body, ([\\d.]+)\\)"},
-    "pump_body_d": {"from": "model/source/oil_pump.part.txt", "match": "b = circle\\(d: ([\\d.]+), center"},
-    "pump_snout": {"from": "model/source/oil_pump.part.txt", "match": "snout = extrude\\(snout_plan, ([\\d.]+)\\)"},
+    "pump_body_d": {"from": "model/shared.json", "match": "pump_body_d.: .{1,2}value.: ([\\d.]+)"},
+    "pump_snout": {"from": "model/source/oil_pump_cover.part.txt", "match": "snout = extrude\\(snout_plan, ([\\d.]+)\\)"},
     "relief_thread": {"from": "model/source/relief_valve.part.txt", "match": "cartridge, M(\\d+) x"},
     "relief_nose": {"from": "model/source/case_right.part.txt", "match": "relief_nose = cut\\(.*d: ([\\d.]+)\\)"},
     "relief_bore": {"from": "model/source/case_right.part.txt", "match": "relief_return = cut\\(.*d: ([\\d.]+), bend"},
     "relief_run": {"value": 36, "unit": "mm, from the relief valve to the tank feed slot", "status": "measured in the model, rounded"},
+    "well_strainer": {"value": 107, "unit": "mm2 of holes in the strainer over the crank chamber's drilling", "status": "calculated from model/source/oil_strainer.part.txt: 20 holes of 2.5 mm and 5 of 1.5 mm"},
+    "scavenge_ways": {"unit": "for each scavenge set: the way to its rotors as [mm bore, mm length]; a slot is given as the round bore that lets the same thick oil through", "status": "measured in the model, rounded. The 7.0 mm is worked out from the pickup's slot of 4.6 x 11 mm", "value": {
+      "Crank chamber": [[11, 19], [9, 40]], "Alternator chest": [[6, 17], [7, 135]], "Clutch chest": [[7.0, 22]]}},
+    "suction_limit": {"value": 50, "unit": "kPa that a pump can use to draw oil in, out of about 100 of air pressure", "status": "assumed"},
     "passages": {"unit": "name of the bore above, mm length, then which pump it serves", "status": "lengths measured in the model, rounded", "value": [
       ["Tank feed union (suction)", "tank_union_bore", 66, "feed"],
       ["Tank feed slot to the pump (suction)", ["tank_slot_width", "tank_slot_height"], 90, "feed"],

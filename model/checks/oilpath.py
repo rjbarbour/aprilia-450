@@ -43,6 +43,10 @@ segs = [
  ('vent, first room to the clutch chest', P3(-58, CV), P3(-65.5, CV)),
  ('vent, second room to the alternator chest', P3(58, CV), P3(65.5, CV)),
 ]
+SIDES = {'front': ('front inlet side', "the rear head's drilling"), 'rear': ('rear inlet side', "the rear head's drilling"), 'front_exhaust': ('front exhaust side', "the front head's drilling"), 'rear_exhaust': ('rear exhaust side', "the pipe's eye")}
+for which, jet in O['piston_jets'].items():
+    side, source = SIDES[which]; way = jet['path'][1:] if which == 'rear_exhaust' else jet['path']; last = len(way) - 2   # the pipe starts inside its hollow screw, which is not a passage of the case
+    segs += [('%s jet, %s' % (side, 'through its shank' if k == last else 'from ' + source if k == 0 else 'along the pipe and its drilling'), np.array(a), np.array(b)) for k, (a, b) in enumerate(zip(way, way[1:]))]
 rows = []; tag = []
 # round the channel behind each main shell, through the shell's hole, and once round the groove in its upper half
 a0, a1 = O['feed_turn'] + 360, O['shell_turn']
@@ -57,7 +61,7 @@ for i, (n, a, b) in enumerate(segs):
     L = np.linalg.norm(b - a)
     for t in np.arange(0, L + 0.01, 1.0): rows.append(a + (b - a) * t / L); tag.append(i)
 f = paths.scratch('oilpath.txt'); np.savetxt(f, np.array(rows), fmt='%.3f')
-paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.reed_valve,lube.crank_breather_union,lube.tank_vent_union,lube.separator,lube.reed_screw_a,lube.reed_screw_b,lube.relief_valve')
+paths.probe(f, root, of='case_left,case_right,crank_train.crank,crank_train.main_shell_left,crank_train.main_shell_right,lube.thermostat,lube.front_piston_jet,lube.rear_piston_jet,lube.front_exhaust_piston_jet,lube.rear_exhaust_piston_jet,lube.jet_pipe,lube.reed_valve,lube.crank_breather_union,lube.tank_vent_union,lube.separator,lube.reed_screw_a,lube.reed_screw_b,lube.relief_valve')
 d = np.loadtxt(f + '.out', usecols=0); tag = np.array(tag)
 print('least distance from metal along each passage, mm (below 0 means blocked)')
 for i, (n, a, b) in enumerate(segs):

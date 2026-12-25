@@ -666,6 +666,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
   - The gearbox pockets of issue #207 stop short of those mounts.
   - Next to the left bearing wall, the hollow behind it reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall. The wider part is 4.5 mm deep and leaves 5 mm of metal to the alternator chest's pocket. In version `1798169773-fb0b` it was 11 mm deep, and that made a hole of about 68 mm² between the crank chamber and the chest (measured on the model). That version should not be used.
   - The alternator chest's pocket beside the same hollow keeps to 63 mm radius, so that 4.0 mm of metal stands between them from x 58.5 to 60 mm. It was 2.0 mm, also before D-55 (measured on the model).
+  - The floors of two pockets in the case halves' outer chests met their walls in square corners below the fatigue target. They are the pocket behind the rear cylinder in the left half and the pocket behind the front cylinder in the right half. The floors now have radii of 4 and 5 mm. A small second pocket in each floor is filled, because its mouth cut into the radius. Each half becomes 8 g heavier. On elements of 0.6 mm the lowest factor goes from 1.01 to 1.56 in the left half, now at the mouth of the oil pipe's socket, and from 1.16 to 1.82 in the right. The next solve of the whole case should confirm the 1.56, because the movements used came from a slightly different shape ([record](../model/checks/results-14/chest_pockets.txt), calculated).
 - **Upper mount lugs.** The rear wheel force that each lug carries at a fatigue factor of 1.5 is now 5.4 kN on the left and 7.1 kN on the right. Elements of 0.6 and 0.3 mm agree within 0.1 kN. The movements at the lugs come from the whole-case solve of an older shape (calculated). The left lug stays below the 6.5 kN taken for a hard landing (assumed).
 - **Still below the target.** The gearbox's end wall in the left half has a fatigue factor of 0.8 to 1.0 in first and second gear at 47.5 N m, against 1.5 (calculated). Version `1798171408-44dd` still has that wall, and the whole-case solve on its shape had not finished when it was saved. Both are for the next change to the case halves (issue #14).
 
@@ -810,7 +811,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves. The selector shaft leaves the case where the original's does, within the 5 mm to which its place was scaled.
 
-**Not settled.** At 47.5 N m in second gear the left ball bearing of the input shaft carries 5.2 kN against a static rating of 4.75 kN (calculated, `gear_loads.txt`). The first drafts' order put 6.4 kN on it in first gear. The original has a bearing of the same size there and second gear at the same end (documented), so it should see a similar load. A roller bearing there could not take the clutch release's push. Issue #294 asks for a larger ball bearing. The strength of the left case half was solved again with this gear order and with the selector's cuts in it, in first and second gear at 47.5 N m. Outside the left end wall of the gearbox the lowest fatigue factor is 2.3, against a target of 1.5, and none of the selector's cuts is among the weakest places (calculated, on a coarse mesh). The end wall itself reaches only 0.8 to 1.0 in this version. Decision D-63 describes the pad that is meant to correct it in the next save of the case halves.
+**Not settled.** At 47.5 N m in second gear the left ball bearing of the input shaft carries 5.2 kN against a static rating of 4.75 kN (calculated, `gear_loads.txt`). The first drafts' order put 6.4 kN on it in first gear. The original has a bearing of the same size there and second gear at the same end (documented), so it should see a similar load. A roller bearing there could not take the clutch release's push. Decision D-71 replaces it with a larger ball bearing. The strength of the left case half was solved again with this gear order and with the selector's cuts in it, in first and second gear at 47.5 N m. Outside the left end wall of the gearbox the lowest fatigue factor is 2.3, against a target of 1.5, and none of the selector's cuts is among the weakest places (calculated, on a coarse mesh). The pad of decision D-63 is meant to bring the end wall itself above the target.
 
 The places of the drum and of the fork shafts were scaled from photographs to about 5 mm and then moved by up to 5 mm to fit. An original gear set and selector have to be measured before the case is made.
 
@@ -832,9 +833,11 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | Let the larger clutch-side bearing take the push | Its outer ring goes in from the gearbox, so nothing holds it against an inward push. It would need a plate and screws inside the gearbox |
 | Keep the 25 mm seal and end the spacer outside it | The nut's clamp could then not reach the bearing |
 
-**Not settled.** The margin at the left bearing is small. The clutch to be bought must not push with more than about 2.3 kN, or the bearing has to change. The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
+**Not settled.** The shoulders, the shaft's thread and the sleeve have to be checked against an original shaft and the clutch that is chosen. The seal parts two oils, so its maker should be asked for a type with a lip for each side. The hub nut's torque is not set.
 
 **Changed by D-61.** The clutch-side bearing is now a roller bearing, NJ 205 ECP, because first gear moved to that end. The rib of its inner ring is on the gearbox side, so the path of the push above stays as it is. The collar is 2.4 mm long, because first gear stands behind it.
+
+**Changed by D-71.** The left bearing is now a 6303, whose limit for a steady axial load is 3.28 kN. The push of 2.27 kN is 69% of that. The figures for the 6203 above are kept as the reason for the change.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -851,8 +854,14 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 - **Metal put back.** The calculation showed that some of the first pockets went too far:
   - The ring round the input shaft's bearing in the right half keeps its full thickness out to a radius of 31 mm. A pocket had cut its corner, and the factor in first gear was 0.96. It is now 3.5 on two mesh sizes.
   - Both halves keep the metal within 12 mm of the point y 198, z -50 mm, above the lower rear mounts. The pockets there had halved the landing force that these mounts carry.
-- **Strength.** In first and second gear at 47.5 N m the case has a factor of 2.3 or more, except in the left end wall of the gearbox. Firing gives 1.5 or more, on an earlier shape of the same pockets, and 1.65 or more beside every new pocket. The solve of the saved shape for firing and for a landing had not finished when this was written, and its results go on issue #14.
-- **Still below the target.** The left end wall of the gearbox is 5 mm thick between the output shaft's bearing and the front and top walls. The chain pulls that bearing to the rear and bends the wall, and its factor is 0.8 to 1.0. A pad that makes the wall 10 mm thick there, and weighs about 20 g, gives 1.75 or more when solved on elements of 0.6 mm. It goes into the next save of the case halves.
+- **Strength.** In first and second gear at 47.5 N m the case has a factor of 2.3 or more, except in the left end wall of the gearbox, described next. Firing gives 1.5 or more, on an earlier shape of the same pockets, and 1.65 or more beside every new pocket. The solve of the saved shape for firing and for a landing had not finished when this was written, and its results go on issue #14.
+- **Left end wall of the gearbox.** It is 5 mm thick between the output shaft's bearing and the front and top walls. The chain pulls that bearing to the rear and bends the wall, and without more metal its factor was 0.8 to 1.0. A warm seat also grows away from the bearing's steel ring, which can then push on one half of the seat and not pull on the other half. With that load a first pad reached only 1.0 to 1.4 at several places. The wall now has these changes, which weigh about 45 g together:
+  - Pads on the inside make it about 10 mm thick in front of, above and behind the output shaft's bearing, with a radius of 2.5 mm at their feet.
+  - The boss round that bearing reaches a radius of 44.5 mm instead of 39 mm at the rear, over the 9 mm next to the wall, where it meets the gearbox's rear wall.
+  - The wall round the input shaft's left bearing is 9.5 mm thick instead of 5 mm on its upper front side, and the corner of its seat has a radius of 0.8 mm.
+  - The three screws of the output bearing's retaining plate stand 35 mm from the shaft's axis instead of 33 mm, because the lower and the rear screw hole weakened the metal beside the seat.
+  - The corner beside the sprocket guard's upper boss has a 1 mm radius.
+  With the wider bearing seat of D-71, the solve of the whole case gives a lowest factor of 1.51 in second gear and 1.64 in first gear at 47.5 N m, on elements down to 0.6 mm. The weakest place is the lower screw hole of the retaining plate. A model of the gearbox part alone, held where it is cut from the rest of the half, gives 1.76 there. The [record](../model/checks/results-207/end_wall.txt) gives the loads and the other places.
 
 | Alternative | Why it was not chosen |
 |---|---|
@@ -870,7 +879,7 @@ Reversal: a foundry that cannot cast 4 mm walls here, a measured load above the 
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #13. Nothing has been built or tested. Figures are calculated in [`tools/budgets`](../tools/budgets/results.md) unless marked. Sizes are chosen in drafting (assumed).
 
-- **Pump.** The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
+- **Pump.** (The rotors' widths, their offset and the body's length were changed by D-72.) The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
 - **Offset body.** The body stands 2.25 mm to one side of the shaft's axis, because the outer rotors do. A 38 mm outer rotor then has 4 mm of metal round it.
 - **Relief valve.** It opens at 500 kPa (assumed). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
 - **Metal round the valve.** At least 4.5 mm stands round the valve's bore and the passage (measured). The case has not been solved for stress with them in this shape.
@@ -885,7 +894,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-**Not settled.** The rotors, the ports, the plates and the strainers over the two pickups are not drawn, and no supplier's rotors are chosen. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
+**Not settled.** The rotors, the ports, the plates and the strainers were drawn later, in D-72. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
 
 Reversal: bought rotors of another width or offset, a relief cartridge with another outlet, or an oil analysis that shows the filter letting dirt past.
 
@@ -989,8 +998,6 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: a measured pump and circuit that do not reach the flow, hoses that rub, or a radiator layout that asks for another outlet. The version to go back to is `1798161279-c80a`.
 
-Reversal: a gasket maker who asks for more clamp or cannot vary the thickness; a measured stud force or friction outside these ranges; or a casting whose yield is below 165 MPa.
-
 ## D-70 Spark plug heat range, and a plug cap inside its tube, for the custom engine (2026-12-25)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #285. It completes the spark plug of D-46. Nothing has been built or tested. The search, with its sources, is on [issue #285](https://github.com/rjbarbour/aprilia-450/issues/285).
@@ -1011,6 +1018,65 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The two coils need a place on the frame.
 
 Reversal: a published cap that fits the tube; a lead that cannot take the bend; or plugs that show the wrong heat range.
+
+## D-71 A larger left bearing on the custom engine's input shaft (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #294. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`gear_loads.txt`](../model/checks/results-294/gear_loads.txt) and [`clutch.txt`](../model/checks/results-294/clutch.txt).
+
+The left end of the gearbox input shaft now runs in a 6303 ball bearing, 17 x 47 x 14 mm, in place of a 6203, 17 x 40 x 12 mm.
+
+| | 6203, the original's size | 6303, chosen |
+|---|---|---|
+| Static rating (documented, SKF: [6203](https://uk.rs-online.com/web/p/ball-bearings/1440838), [6303](https://uk.rs-online.com/web/p/ball-bearings/2868202)) | 4.75 kN | 6.55 kN |
+| Rating over the greatest load, 5.2 kN in second gear at 47.5 N m, without a shock factor | 0.92 | 1.26 |
+| Push of the clutch release, 2.27 kN, as a share of the limit for a steady axial load ([SKF](https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf), documented) | 96% | 69% |
+| Dynamic rating (documented, same sources) | 9.95 kN | 14.3 kN |
+| Basic life over the reference ride of `tools/duty`, with its shock factor of 1.5 (assumed) | 2,028 h | 6,215 h |
+| Life of the four gearbox bearings as a set | 1,500 h | 2,844 h |
+
+- **Reason.** Torque in second gear loads the 6203 above its static rating, and the clutch release leaves it almost no margin for a clutch that pushes harder. The original has a bearing of the same size there, and second gear beside it (documented), so it should see a similar load. The change therefore adds margin. It does not correct a failure that has been seen.
+- **With the shock factor of 1.5** the load in second gear is 7.8 kN, which is 1.2 times the static rating of the 6303. A short load of that size can leave small dents in the bearing's tracks and make it noisier.
+- **Left case half.** The seat is 47 mm across and 14 mm deep. At least 4.9 mm of metal is left round it and 5.1 mm behind it (sampled in the model, [`bearingwall.txt`](../model/checks/results-294/bearingwall.txt)). The engine review measured 4.2 mm at the thinnest near the seat, in front of and below the shaft's axis, on a finer mesh.
+- **Retaining plate of the output bearing.** It has three equal notches, because the wall round the wider seat passes through its edge. The ring is 5 mm wide at a notch and still covers the outer ring of the output bearing.
+- **Sprocket guard screws.** Both change from M6 x 20 to M6 x 12, and their holes from 15.5 to 8 mm deep, so that the lower hole ends 4 mm before the level of the seat. The screws hold over 6 mm of thread.
+- **Input shaft.** It does not change, because it comes from the original engine. As drawn, its end fills 12 of the bearing's 14 mm.
+- **Oil.** With the whole engine drawn, the only way found out of the gearbox is its breather ([record](../model/checks/results-294/gearbox_flood.txt)). The check can miss openings under about 2 mm across.
+- **Weight.** The engine is 0.06 kg heavier (measured in the model).
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the 6203 | The margins in the table above |
+| A roller bearing of the 6203's size, NUP 203 ECP, 14.3 kN static (documented, [SKF](https://uk.rs-online.com/web/p/roller-bearings/2101448)) | Its ribs should not carry the release's push while no radial load is on the bearing (recalled), and no other bearing holds the shaft against that push |
+
+**Not settled.** The shoulder on the shaft that takes the push is drawn 20 mm across, which leaves a step of 1.5 mm round the 17 mm end. SKF asks for a wider shoulder for a 6303, about 22.6 mm (recalled). The original shaft has to be measured, and a hardened washer may be needed. The strength of the left case half was solved with the wider seat for the gearbox's left end wall only (D-63).
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original shaft whose end or shoulder does not suit the wider bearing.
+
+## D-72 The inside of the oil pump, three strainers, and two oil jets for each piston, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #296. Nothing has been built or tested. Sizes are chosen in drafting (assumed), and the figures are calculated from the drawn shapes or in [`tools/budgets`](../tools/budgets/results.md), unless marked. The description is in [`model/README.md`](../model/README.md#inside-of-the-oil-pump-strainers-and-piston-oil-jets-issue-296).
+
+- **Two jets for each piston.** One stands on the inlet side of the cylinder's mouth and one on the exhaust side. With one jet on either side alone, the lowest fatigue factor in the piston's ring grooves stays near 1.25 to 1.28, against the target of 1.5. With both sides cooled at 3,100 W/(m² K) it rises to about 1.57 (calculated on a quick mesh, issue #250). The rod stops a single jet from reaching both sides. With the jets as drawn, cooled at 2,650 W/(m² K) on the strip between the pin bosses and 1,000 elsewhere, the lowest factor in the ring grooves of the piston of D-73 is 1.51 on one mesh and 1.53 on a finer one. The centre of the crown is then at 280 °C, against 309 °C without jets (all calculated at full throttle, issue #250).
+- **Holes of 1.05 mm.** Each jet throws about 1.1 l/min at 465 kPa and cools a disc of 20 mm radius with about 2,650 W/(m² K) on average (calculated with the published formulas of Liu and Lienhard for a free jet on a flat plate, with oil of 9 mm²/s). A larger hole asks for wider pump rotors than there is room for.
+- **Where the oil comes from.** The two inlet jets take it from the rear cylinder head's drilling, and the front exhaust jet from the front head's drilling. A steel pipe in the alternator chest brings it to the rear exhaust jet, because a drilling would cut into the bearing wall. Three sprung valves shut the jets below 200 kPa (assumed), so that the bearings keep their oil at idle.
+- **Pump rotors are made parts.** The inner rotors have four lobes and the outer ones five. They sweep 0.369 cm³ a turn for each mm of width. They are 4.8 mm wide for the feed, 7.8 mm for the crank chamber and 3.9 mm for each side chest. No published rotor set fits: the widths of the sets found differ, or the sets are 12 to 22 mm too wide for the case (documented, [comparison on issue #296](https://github.com/rjbarbour/aprilia-450/issues/296)).
+- **Plates.** Three steel plates, 2.2 mm thick, part the sets. Each stands on three feet, so that the oil's pressure cannot push it against the rotors. Each set has 0.04 mm of room endways (assumed).
+- **Strainers.** One stands over each of the three places that the scavenge rotors draw from. Their holes are 1.5 to 2.5 mm across.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| One jet for each piston, with a hole of 1.2 or 1.5 mm | It wets one side of the crown only, and the ring grooves stay near 1.28 |
+| A second hole in the same jet, aimed at the exhaust side | The rod is in the way for most of the turn |
+| Four holes of 0.85 mm, which need no more oil than two of 1.2 mm | They cool with about 2,000 W/(m² K), and the ring grooves would reach about 1.4 |
+| Bought rotors | None of the published sets has the widths, and a bought set needs a longer pump than the case can hold |
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+**Not settled.** The springs of the three valves are not calculated. The jets are held by a bond and by staking, and a jet that came loose would fall into the crank chamber. The oil's cooling of the crown is calculated for a flat plate, and a piston that moves may be cooled less or more. The margin in the ring grooves is small and follows this cooling closely: on an earlier piston with less metal under the top ring, the factor was 1.46 at 2,650 W/(m² K) and 1.40 at 2,300 (calculated). A smaller hole, or a jet on one side only, should therefore be expected to bring the grooves below 1.5. The ways between the pump's body and its pocket are closed only by a gap of 0.05 mm and sealing compound.
+
+Reversal: a piston that is measured to run cool enough without the exhaust jets, a jet that loosens in a test, or bought rotors that fit.
 
 ## D-73 Rounded pin bosses, opened pin bores and narrower rings for the custom engine's piston (2026-12-25)
 

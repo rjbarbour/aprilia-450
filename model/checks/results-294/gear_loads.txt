@@ -1,0 +1,27 @@
+Loads in kN. IL and IR: input shaft, left and clutch side. OL and OR: output shaft, sprocket side and clutch side
+
+Gears as drawn now: first to fifth at x = -32.55, 31.65, 1.45, 18.15, -19.05
+                                IL    IR    OL    OR
+  first, tyre about to slip    0.7   6.5   8.7   4.4
+  gear 1 at 47.5 N m           1.0   8.9  11.8   6.0
+  gear 2 at 47.5 N m           5.2   3.4  11.8   1.9
+  gear 3 at 47.5 N m           2.6   4.9   8.4   2.7
+  gear 4 at 47.5 N m           3.2   3.8   7.7   1.7
+  gear 5 at 47.5 N m           1.1   5.4   5.3   3.0
+
+Gears in the first drafts' order: first to fifth at x = 30, 16, 2, -12, -26
+                                IL    IR    OL    OR
+  first, tyre about to slip    4.7   2.7  11.3   1.9
+  gear 1 at 47.5 N m           6.3   3.7  15.3   2.5
+  gear 2 at 47.5 N m           4.1   4.4  11.1   2.4
+  gear 3 at 47.5 N m           2.6   4.9   8.4   2.6
+  gear 4 at 47.5 N m           1.6   5.3   6.6   3.0
+  gear 5 at 47.5 N m           0.8   5.7   5.1   3.3
+
+Input shaft's left bearing: equivalent static load 0.6 Fr + 0.5 Fa, at least Fr, against 4.75 kN for a 6203 and 6.55 kN for a 6303
+The gears load it only with the torque that the clutch passes, and the release pushes only with what the clutch no longer holds.
+  gear 1: radial 0.98 kN at full torque, worst over a clutch take-up 1.14 kN, rating over load 4.19 for a 6203, 5.77 for a 6303
+  gear 2: radial 5.19 kN at full torque, worst over a clutch take-up 5.19 kN, rating over load 0.92 for a 6203, 1.26 for a 6303
+  gear 3: radial 2.60 kN at full torque, worst over a clutch take-up 2.60 kN, rating over load 1.83 for a 6203, 2.52 for a 6303
+  gear 4: radial 3.19 kN at full torque, worst over a clutch take-up 3.19 kN, rating over load 1.49 for a 6203, 2.06 for a 6303
+  gear 5: radial 1.08 kN at full torque, worst over a clutch take-up 1.14 kN, rating over load 4.19 for a 6203, 5.77 for a 6303

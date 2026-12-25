@@ -4,18 +4,18 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798173832-a911. 561 bodies, **40.12 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798175547-90c2. 586 bodies, **40.29 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.94 | 22% | case right 4.53, case left 4.40, case dowel 16 0.00 |
-| Clutch and gearbox | 7.45 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
+| Cases | 8.99 | 22% | case right 4.53, case left 4.45, case dowel 16 0.00 |
+| Clutch and gearbox | 7.52 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
 | Rear cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
-| Crank, rods and pistons | 4.70 | 12% | crank 2.75, rear piston 0.23, front piston 0.23 |
+| Crank, rods and pistons | 4.70 | 12% | crank 2.76, rear piston 0.23, front piston 0.23 |
 | Starter and generator | 3.48 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
-| Oil pump, filter and unions | 2.07 | 5% | cooler 0.89, oil pump 0.20, cooler bracket 0.16 |
-| Covers, guard and spacer | 1.67 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
+| Oil pump, filter and unions | 2.14 | 5% | cooler 0.89, cooler bracket 0.16, oil pump gear 0.12 |
+| Covers, guard and spacer | 1.66 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
 | Timing drive | 0.88 | 2% | lay shaft 0.20, lay gear 0.20, lay sprocket left 0.11 |
 | Case screws | 0.43 | 1% | case screw 16 0.03, case screw 14 0.03, case screw 4 0.03 |
 | Water pump | 0.37 | 1% | water pump 0.13, coolant hose rear 0.04, water pump front 0.03 |
@@ -29,17 +29,16 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 | Primary gear in steel; it is drawn in aluminium with the basket | 200 | 300 | 450 |
 | Gearbox bushes, washers and circlips, not drawn, and the error in the selector's shapes, which are drawn from photographs | 0 | 100 | 250 |
 | End fittings of the oil cooler's hoses, not drawn | 60 | 100 | 160 |
-| Two-stage oil pump, over the plain block drawn | 150 | 250 | 400 |
 | Sensors, switches and leads, less the crank position sensor and the stator's wires, now drawn | 50 | 100 | 165 |
-| **Sum** | **510** | **950** | **1,605** |
+| **Sum** | **360** | **700** | **1,205** |
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.1 | +7.7 kg, +24% |
-| And with the parts not drawn | 41.1 (40.6 to 41.7) | +8.7 kg (+8.2 to +9.3), +27% |
-| The same, less parts the claim may leave out | 40.0 | +7.6 kg |
+| As drawn | 40.3 | +7.9 kg, +24% |
+| And with the parts not drawn | 41.0 (40.7 to 41.5) | +8.6 kg (+8.3 to +9.1), +27% |
+| The same, less parts the claim may leave out | 39.9 | +7.5 kg |
 
-The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.10 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
+The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.09 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
 
 ### Both engines on the same list of parts
 
@@ -47,9 +46,9 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 
 | Engine | kg | Basis |
 |---|---|---|
-| Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.10 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.4 (39.0 to 40.0) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
-| **Difference** | **+6.4 (+5.5 to +7.6)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+| Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.09 kg it may leave out (assumed) |
+| Custom, as drawn and with the parts not drawn | 39.3 (39.0 to 39.7) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
+| **Difference** | **+6.3 (+5.5 to +7.3)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
@@ -59,7 +58,7 @@ These changes to the custom engine are in the model. Together they save 1,303 g 
 
 | Change | Issue | Saving, g | Strength, calculated | Cost | Source |
 |---|---|---|---|---|---|
-| Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners | #207 | 450 | Fatigue factor 2.3 or more in first and second gear and 1.5 or more when firing, against 1.5. The left end wall of the gearbox is below that, at 0.8 to 1.0, until a pad of about 20 g goes in with the next save (D-63) | None: the same castings with more detail in their cores | Custom castings, as before |
+| Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners | #207 | 450 | Fatigue factor 1.5 or more when firing, against 1.5. In first and second gear the left end wall of the gearbox has 1.51, with pads and radii that put about 45 g back (D-63). The seat of the output shaft's bearing in the right half has only 0.9 in first gear, and more metal is being drawn there (known fault 21) | None: the same castings with more detail in their cores | Custom castings, as before |
 | Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls | #208 | 444 | Fatigue factor 1.65 at full throttle with 29.3 kN a stud, and 2.01 at 100 °C with the engine stopped, against 1.5 (D-58) | None beyond the cores that the casting needs anyway | Custom castings, as before |
 | Oil hose unions in aluminium instead of steel | #210 | 215 | Neck stretched to 92 to 117 MPa by tightening, against a yield strength of 276 MPa (recalled for 6061-T6). A knock on a hose tail is not calculated | Low | Five turned from bar, because stock aluminium unions have too short a neck. The 45 degree one is bought, with no maker chosen |
 | Timing gears with teeth 7 mm wide instead of 10, and the oil pump's gear 8 mm instead of 12 | #275 | 105 | Timing teeth, with 32.3 N m on the lay shaft: 142 MPa in bending (100 at the old width) against 430, and 852 MPa in contact (712) against 1,500. Pump gear: about 35 MPa in bending with 5.5 N m, both pump stages at 1 MPa with cold oil (assumed) | None | Custom, as before |
@@ -90,9 +89,9 @@ Basis of each saving, by its number:
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 41.1 |
-| After step 2 | 40.3 (40.3 to 40.4) |
-| Today, with half as much crank inertia again | 42.1 (41.9 to 42.4) |
+| Today | 41.0 |
+| After step 2 | 40.3 (40.2 to 40.3) |
+| Today, with half as much crank inertia again | 42.0 (41.9 to 42.3) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,632 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 
@@ -160,39 +159,40 @@ What the bearings and jets would take from the pump, with the oil hot. Litres a 
 | Two main bearings, groove in the upper half | 0.5 | 1.0 | 1.5 | 1.6 |
 | Two rod bearings | 0.2 | 0.6 | 0.9 | 1.0 |
 | Two cylinder heads, each through its jet | 1.3 | 1.8 | 2.1 | 2.1 |
-| Two piston jets (not drawn) | 0.0 | 2.4 | 2.8 | 2.8 |
-| **Sum** | **1.9** | **5.8** | **7.2** | **7.5** |
+| Four piston jets, two for each piston | 0.0 | 3.7 | 4.2 | 4.2 |
+| **Sum** | **1.9** | **7.1** | **8.7** | **9.0** |
 | Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.3 |
 
 In each head the oil passes a 1.1 mm jet, then feeds two camshaft bearings and 3 spray holes of 0.9 mm. The pressure left behind the jet is 26, 48, 62 and 60 kPa at the four speeds.
 
 The piston jets are taken to have a sprung ball that shuts them below 200 kPa, so they take nothing at idle.
 
-At the rev limit the sum is 8.2 l/min with thin oil (4.5 mPa s) and 7.1 with thick (10). With the groove all round, as first drawn, the main bearings would take 1.6 l/min instead of 1.6.
+At the rev limit the sum is 9.7 l/min with thin oil (4.5 mPa s) and 8.6 with thick (10). With the groove all round, as first drawn, the main bearings would take 1.6 l/min instead of 1.6.
 
 **The main bearing clearance grows as the engine warms**, from 15 µm as drawn to about 29 µm on the radius, because the aluminium case grows more than the steel shells and crank. That takes their oil from 0.5 to 1.6 l/min. The shells are drawn 0.070 mm larger than their bore, which is meant to keep them held when the case is warm: without that they would be loose by 20 µm on the radius.
 
-If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 33 K on its way through instead of 20.
+If the oil had only the flow that the bearings and jets take at the rev limit, it would warm by 27 K on its way through instead of 20.
 
 Pump that covers both the heat and the bearings at every speed above:
 
 | Item | Idle | Middle | 70 mph | Rev limit |
 |---|---|---|---|---|
-| Feed pump delivery, l/min | 2.6 | 6.8 | 10.4 | 12.3 |
-| Taken by the bearings and jets | 1.9 | 5.8 | 7.2 | 7.5 |
-| Left to go over the relief valve or through a cooler | 0.7 | 1.0 | 3.2 | 4.8 |
+| Feed pump delivery, l/min | 2.7 | 7.1 | 10.8 | 12.7 |
+| Taken by the bearings and jets | 1.9 | 7.1 | 8.7 | 9.0 |
+| Left to go over the relief valve or through a cooler | 0.7 | 0.0 | 2.1 | 3.7 |
 
-Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.1 cm³. The four rotor sets below share this out. Their widths fit the drawn pump body, but the rotors are not drawn.
+Feed displacement **1.7 cm³ a turn** of the pump, and scavenge displacement about 4.3 cm³. The four rotor sets below share this out. Their widths fit the drawn pump body.
 
 Speed of the oil in the drilled passages at the rev limit, and the pressure lost in the suction passages:
 
 | Passage | Bore or slot, mm | Flow with any air, l/min | Speed, m/s | Loss hot, kPa | Loss at idle speed with the oil near 0 °C, kPa |
 |---|---|---|---|---|---|
-| Tank feed union (suction) | 12 | 12 | 1.8 | 2 | 8 |
-| Tank feed slot to the pump (suction) | 17 x 7 | 12 | 1.7 | 2 | 16 |
-| Well to the scavenge pump (suction) | 9 | 31 | 8.1 | 18 | 18 |
-| Pump to filter (pressure) | 6 | 12 | 7.3 |  |  |
-| Clean gallery (pressure) | 8 | 12 | 4.1 |  |  |
+| Tank feed union (suction) | 12 | 13 | 1.9 | 2 | 9 |
+| Tank feed slot to the pump (suction) | 17 x 7 | 13 | 1.8 | 2 | 17 |
+| Well to the scavenge pump (suction) | 9 | 32 | 8.3 | 20 | 19 |
+| Pump to filter (pressure) | 6 | 13 | 7.5 |  |  |
+| Clean gallery (pressure) | 8 | 13 | 4.2 |  |  |
+| Strainer in the well (suction) | 107 mm² of holes | 32 | 4.9 | 10 |  |
 
 Outside air can push with about 100 kPa at most, and a pump stops filling well before that. A suction passage that asks for more is too small.
 
@@ -200,31 +200,39 @@ Outside air can push with about 100 kPa at most, and a pump stops filling well b
 
 | State | Flow to the bearings, heads and piston jets, l/min | Lost, pump to filter | Lost in the filter element | Lost in the clean gallery | Left for the bearings |
 |---|---|---|---|---|---|
-| Hot, 9,000 rpm, no bypass | 8.05 | 22 | 7 | 6 | 465 |
+| Hot, 9,000 rpm, no bypass | 9.51 | 30 | 8 | 8 | 453 |
 | Near 0 °C, 1,900 rpm, no bypass | 0.95 | 97 | 182 | 21 | 200 |
 | Near 0 °C, 5,000 rpm, no bypass | 0.95 | 97 | 182 | 21 | 200 |
 | Near 0 °C, 5,000 rpm, with a bypass | 1.60 | 164 | 100 | 36 | 200 |
 
-With hot oil at the rev limit the bearings get about 465 kPa, so the 400 kPa used above can be had. With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least 200 kPa through the 6 mm drilling. The piston jets open at 200 kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.
+With hot oil at the rev limit the bearings get about 453 kPa, so the 400 kPa used above can be had. With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least 200 kPa through the 6 mm drilling. The piston jets open at 200 kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.
 
-**The filter needs a bypass because it can block.** The element drawn has about 71 cm² of paper, and a blocked element would stop the oil to every bearing. With oil near 0 °C a new element loses 182 kPa, so the bypass opens then too, and part of the oil passes unfiltered until it warms. The bearings would keep at least 200 kPa without it. A valve that opens at 100 kPa across the element needs a port of at least 5.1 mm to pass the pump's whole delivery when hot.
+**The filter needs a bypass because it can block.** The element drawn has about 71 cm² of paper, and a blocked element would stop the oil to every bearing. With oil near 0 °C a new element loses 182 kPa, so the bypass opens then too, and part of the oil passes unfiltered until it warms. The bearings would keep at least 200 kPa without it. A valve that opens at 100 kPa across the element needs a port of at least 5.2 mm to pass the pump's whole delivery when hot.
 
-**The filter works hard for its size.** At the rev limit each cm² of paper passes 0.11 l/min, against 0.06 to 0.1 in usual car filters. A longer element would last longer; this one should be changed at every oil change.
+**The filter works hard for its size.** At the rev limit each cm² of paper passes 0.13 l/min, against 0.06 to 0.1 in usual car filters. A longer element would last longer; this one should be changed at every oil change.
 
-**Relief valve.** At the rev limit it has to spill 4.3 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.8 mm. The drawn cartridge, M16 with a nose 11 mm across, has room for that. The oil goes back to the pump's inlet through a passage of 8 mm bore, which loses 1 kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose 165 kPa, and the pressure at the pump would rise by as much.
+**Relief valve.** At the rev limit it has to spill 3.2 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 17 l/min, which needs a port of at least 3.9 mm. The drawn cartridge, M16 with a nose 11 mm across, has room for that. The oil goes back to the pump's inlet through a passage of 8 mm bore, which loses 1 kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose 171 kPa, and the pressure at the pump would rise by as much.
 
 **The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep 2.5 times its oil, because it also draws air.
 
-| Set | Where the oil comes from | Speed that sets the size, rpm | Oil at that speed, l/min | Sweep, cm³ a turn | Rotor width, mm |
+| Set | Where the oil comes from | Speed that sets the size, rpm | Oil at that speed, l/min | Sweep needed, cm³ a turn | Rotor width needed, mm | Width drawn, mm | Sweep drawn, cm³ a turn |
+|---|---|---|---|---|---|---|---|
+| Feed | from the tank | 5,000 | 7.1 | 1.71 | 4.6 | 4.8 | 1.77 |
+| Crank chamber | half of the main bearings' oil, the rod bearings, the piston jets | 5,000 | 4.7 | 2.86 | 7.8 | 7.8 | 2.88 |
+| Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.9 | 1.39 | 3.8 | 3.9 | 1.44 |
+| Clutch chest | a quarter of the main bearings' oil, the front head | 1,900 | 0.9 | 1.39 | 3.8 | 3.9 | 1.44 |
+
+**Filling the scavenge sets with oil near 0 °C.** At 1,900 rpm and 1,500 mPa s. The oil that arrives needs little pressure. A set that had to fill with nothing but oil, for example just after a start with oil standing in the chest, needs more. The last column is the oil that 50 kPa would push into the set (assumed limit).
+
+| Set | Oil that arrives, l/min | Pressure needed for it, kPa | Oil to fill the set, l/min | Pressure needed for that, kPa | Oil at the limit, l/min |
 |---|---|---|---|---|---|
-| Feed | from the tank | 9,000 | 12.3 | 1.66 | 4.6 |
-| Crank chamber | half of the main bearings' oil, the rod bearings, the piston jets | 5,000 | 4.1 | 2.46 | 6.8 |
-| Alternator chest | a quarter of the main bearings' oil, the rear head | 1,900 | 0.9 | 1.39 | 3.9 |
-| Clutch chest | a quarter of the main bearings' oil, the front head | 1,900 | 0.9 | 1.39 | 3.9 |
+| Crank chamber | 0.55 | 4 | 6.0 | 45 | 6.6 |
+| Alternator chest | 0.20 | 14 | 3.0 | 212 | 0.7 |
+| Clutch chest | 0.20 | 2 | 3.0 | 28 | 5.4 |
 
-**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.8 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep 3.74 cm³ a turn in place of 1.39, or the chest would fill.
+**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 15.3 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep 3.87 cm³ a turn in place of 1.39, or the chest would fill.
 
-**Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 21 mm across its roots. The four sets are 19.2 mm wide in all, and four plates of 2.5 mm bring that to 29.2 mm. The drawn body is 29.2 mm long, and its snout, 7.6 mm thick, is the fifth plate. The outer rotors turn 2.25 mm off the shaft's axis. The body stands off it by as much, so a 38 mm outer rotor leaves 4 mm of wall. The rotors and ports are not drawn.
+**Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 20.4 mm across its roots. The four sets are 20.0 mm wide in all, and three plates of 2.2 mm and the body's inner end of 2.5 mm bring that to 29.1 mm. The drawn body is 29.66 mm long, and its snout, 7.1 mm thick, is the fifth plate. The outer rotors turn 2.40 mm off the shaft's axis. The body stands off it by as much, so a 38 mm outer rotor leaves 4 mm of wall. The drawn rotors sweep 0.369 cm³ a turn for each mm of width (calculated from their shapes).
 
 The rod bearings are fed through the main journals. The oil has to be pushed in from the journal's surface to the middle of the crank against its own spin, which takes 131 kPa at 9,000 rpm. Main bearing pressure must stay above that at the rev limit, or the rod bearings get no oil.
 

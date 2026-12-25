@@ -1,0 +1,15 @@
+partdown 2
+part "Oil pipe, rear piston jet" {
+  // Written by model/generators/cases.py from pistonjets.py. Engine axes
+  // why: brings oil to the rear piston's jet on the exhaust side, which no drilling can reach without cutting into the bearing wall
+  // rough: a brazed steel pipe, held at one end by its hollow screw and at the other by retaining compound. Its natural frequency is not calculated, and it has no clip
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#9aa3ab"
+  made by bend then weld
+  eye = tube(along: [[65.00, -3.53, 48.00], [72.00, -3.53, 48.00]], d: 13)
+  pipe = tube(along: [[68.50, 1.62, 47.25], [68.50, 58.67, 38.95], [36.00, 62.42, 35.70]], d: 4, bend: 9)
+  eye_bore = cut(along: [[64.00, -3.53, 48.00], [73.00, -3.53, 48.00]], d: 8.2)
+  eye_groove = cut(along: [[67.00, -3.53, 48.00], [70.00, -3.53, 48.00]], d: 9.6)
+  pipe_bore = cut(along: [[68.50, 0.43, 47.42], [68.50, 58.67, 38.95], [35.01, 62.54, 35.60]], d: 2.6, bend: 9)
+  frame world = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "Oil pump cover and clutch chest pickup" {
+  material "Aluminium 6082-T6" (density: 0.0027 g/mm3)
+  color "#a9afb6"
+  made by machine
+  // Written by model/generators/pump.py, so change that file and not this one
+  // why: closes the pump's outer end, holds the pump in the case with three screws, and reaches down to the floor of the clutch chest with the pickup for that chest's rotors
+  sketch cover_plan on yz(-73.16) { cover_shape = circle(r: 23, center: [1.92, 1.44]) + circle(r: 4.8, center: [11.596, 26.647]) + slot(from: [8.729, 19.178], to: [11.596, 26.647], width: 9.6) + circle(r: 4.8, center: [-24.670, -3.249]) + slot(from: [-16.791, -1.859], to: [-24.670, -3.249], width: 9.6) + circle(r: 4.8, center: [15.020, -21.250]) + slot(from: [11.020, -14.322], to: [15.020, -21.250], width: 9.6) }
+  cover = extrude(cover_plan, 3.5)
+  sketch snout_plan on yz(-76.76) { snout_shape = circle(d: 24) + slot(from: [0, 0], to: [0, -21], width: 17) }
+  snout = extrude(snout_plan, 7.1)
+  sketch port_plan on yz(-69.66) { port = ((circle(r: 17.35, center: [1.92, 1.44]) - circle(r: 11, center: [1.92, 1.44])) & polygon([[1.920, 1.440], [-30.873, -48.806], [-0.833, -58.497], [29.968, -51.601], [53.007, -30.026], [61.908, 0.257]])) }
+  port = cut(port_plan, depth: 2.8)
+  sketch notch_plan on yz(-69.66) { notch_shape = polygon([[12.719, 17.144], [13.919, 19.223], [11.321, 20.723], [10.121, 18.644]]) }
+  notch = cut(notch_plan, depth: 1.7)
+  // why: a flat pickup, because a round one of the same area would break through the thin snout. Its mouth is wider, to hold the strainer
+  sketch pickup_plan on xy(-9.5) { pickup_shape = rect(4.6, 11, center: [-73.21, 0], corner: 2.2) }
+  pickup = cut(pickup_plan, depth: 21.5)
+  sketch mouth_plan on xy(-28) { mouth_shape = rect(5.6, 13.5, center: [-73.21, 0], corner: 2.6) }
+  mouth = cut(mouth_plan, depth: 3)
+  shaft_bore = cut(along: [[-77.76, 0, 0], [-68.66, 0, 0]], d: 10.1)
+  frame cover_seat = place(origin: [-73.16, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(cover_seat, at: [[11.596, -26.647], [-24.670, 3.249], [15.020, 21.250]], d: 5.3)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame body_face = place(origin: [-69.66, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_1 = place(origin: [-73.16, 11.596, 26.647], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_2 = place(origin: [-73.16, -24.670, -3.249], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_3 = place(origin: [-73.16, 15.020, -21.250], z: [-1, 0, 0], x: [0, 1, 0])
+  frame strainer_seat = place(origin: [-73.21, 0, -28], z: [0, 0, 1], x: [1, 0, 0])
+}
