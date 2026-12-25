@@ -325,8 +325,8 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 7.4 l/min at 9,000 rpm (calculated, same). The piston jets are counted but not drawn |
 | Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same); the pump is drawn as a block |
 | Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
-| Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.2 to 1 if the relief valve spills into the pump's inlet, or 3.5 to 1 if it spills into the clutch chest as drawn, from the three scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
-| Oil filter | original | about 71 cm² of paper, which passes 0.11 l/min for each cm² at 9,000 rpm, against 0.06 to 0.1 in usual car filters ([`tools/budgets`](../tools/budgets/results.md)). Change it at every oil change |
+| Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.2 to 1 if the relief valve spills into the pump's inlet. If it spills into the clutch chest as drawn, 3.5 to 1 is enough with hot oil, and about 4.6 to 1 is needed with oil near 0 °C. The ratios come from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
+| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.11 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** change it at every oil change |
 
 **Basis, custom engine.** These requirements are drawn:
 
