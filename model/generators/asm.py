@@ -269,16 +269,42 @@ cylinder('front'); cylinder('rear')
 # ---------------------------------------------------------------- gearbox and clutch
 g = sub('gearbox', 'gearbox', 'Gearbox and clutch',
         'Carried over from the RXV: shafts with the five gear pairs at the original tooth counts, primary 22 to 56. main_turn is tied to the crank in main.asm; the other ratios here are to the mainshaft',
-        ('main_axis', 'out_axis', 'left_main_bearing', 'right_main_bearing', 'left_out_bearing', 'right_out_bearing', 'plate_seat', 'plate_tap_1', 'plate_tap_2', 'plate_tap_3', 'out_seal_seat', 'input_seal_seat', 'shifter_seal_seat'))
+        ('main_axis', 'out_axis', 'left_main_bearing', 'right_main_bearing', 'left_out_bearing', 'right_out_bearing', 'plate_seat', 'plate_tap_1', 'plate_tap_2', 'plate_tap_3', 'out_seal_seat', 'input_seal_seat', 'shifter_seal_seat',
+         'selector_axis', 'drum_axis', 'carrier_axis', 'front_fork_axis', 'rear_fork_axis', 'left_drum_bearing', 'drum_keeper', 'gear_sensor_seat', 'spring_pin_seat', 'world'))
 R_MAIN = -0.3928571
+# Each gear pair, 1 to 5: teeth, module and tooth phase of the output gear, its place along the shaft and the output shaft's turns for one of the crank's
+# why: the pairs stand in the original's order from the clutch side, 1, 5, 3, 4, 2 (documented). The first drafts had them in the order 5, 4, 3, 2, 1, which its selector forks do not fit
+# why: in neutral the output shaft is drawn at almost no speed, because a joint's ratio here cannot be 0
+# rough: the places are drawn to fit between the case walls. On photographs the original's gears take up 80 to 85 mm (scaled), against 76 mm here
+PAIRS = ((31, 2.616, 0.526, -32.55, 0.1520737), (25, 2.9602, 11.628, 31.65, 0.2042857), (23, 2.9602, 12.639, 1.45, 0.2562112), (24, 2.616, 8.18, 18.15, 0.3110119), (22, 2.616, 8.924, -19.05, 0.375))
+def by_gear(values): return '[%s][gear]' % ', '.join('%g' % v for v in values)      # neutral first, then the five gears
+g.a('  // 0 is neutral. The drum, the forks, the sliding gears and the speed of every gear follow this one number')
+g.a('  param gear: count = 1 in 0..5 "Gear selected"')
+g.a('  let out_ratio = [%s][gear]' % ', '.join('%.7f' % r for r in [1e-6] + [p[4] / R_MAIN for p in PAIRS]))
+g.a('  let low_fork = %s' % by_gear((0, -3.5, 0, 3.5, 0, 0)))
+g.a('  let second_fork = %s' % by_gear((0, 0, 3.5, 0, 0, 0)))
+g.a('  let high_fork = %s' % by_gear((0, 0, 0, 0, 3.5, -3.5)))
+def along(x, slide=None): return 'offset_a: place(origin: [0, 0, %s], z: [0, 0, 1])' % (x if not slide else '%s + %s' % (x, slide))
 g.use('mainshaft', 'mainshaft')
 g.a('  joint main_turn = revolute(main_axis, mainshaft.axis, same_way: true, free: true, at: 0 deg)')
 g.use('output_shaft', 'output_shaft')
-g.a('  joint output_turn = revolute(out_axis, output_shaft.axis, same_way: true, follows: main_turn, ratio: %.7f, at: 0 deg)' % (0.1520737 / R_MAIN))
-for n, (tt, m, ph, x, r) in enumerate(((31, 2.616, 0.526, 30, 0.1520737), (25, 2.9602, 11.628, 16, 0.2042857), (23, 2.9602, 12.639, 2, 0.2562112), (24, 2.616, 8.18, -12, 0.3110119), (22, 2.616, 8.924, -26, 0.375)), 1):
-    g.use('output_gear_%d' % n, 'output_gear', teeth=tt, pitch_size=m, phase=ph)
-    g.a('  joint output_gear_%d_turn = revolute(out_axis, output_gear_%d.axis, same_way: true, follows: main_turn, ratio: %.7f, at: 0 deg, offset_a: place(origin: [0, 0, %s], z: [0, 0, 1]))' % (n, n, r / R_MAIN, x))
+g.a('  joint output_turn = revolute(out_axis, output_shaft.axis, same_way: true, follows: main_turn, ratio: out_ratio, at: 0 deg)')
+for n in (1, 2, 3):
+    tt, m, ph, x, r = PAIRS[n - 1]
+    g.use('output_gear_%d' % n, 'output_gear', teeth=tt, pitch_size=m, phase='%s deg' % ph, side=-1 if n > 1 else 1)
+    g.a('  joint output_gear_%d_turn = revolute(out_axis, output_gear_%d.axis, same_way: true, follows: main_turn, ratio: %.7f, at: 0 deg, %s)' % (n, n, r / R_MAIN, along(x)))
+for n, slide, kw in ((4, 'second_fork', dict(side=-1, flange=1.8, flange_dog=0.8)), (5, 'low_fork', dict(side=1))):
+    tt, m, ph, x, r = PAIRS[n - 1]
+    g.use('output_gear_%d' % n, 'sliding_gear', teeth=tt, pitch_size=m, phase='%s deg' % ph, **kw)
+    g.a('  joint output_gear_%d_turn = revolute(out_axis, output_gear_%d.axis, same_way: true, follows: main_turn, ratio: out_ratio, at: 0 deg, %s)' % (n, n, along(x, slide)))
+g.use('main_gear_3', 'sliding_gear', teeth=15, pitch_size=2.9602, phase='0 deg', bore=20.05, side=-1, groove_r=18.8, hub=3.2, dog_in=12.5, dog_out=17)
+g.a('  joint main_gear_3_slide = fixed(mainshaft.axis, main_gear_3.axis, same_way: true, %s)' % along(PAIRS[2][3], 'high_fork'))
+for n, tt, m in ((4, 19, 2.616), (5, 21, 2.616)):
+    x, r = PAIRS[n - 1][3:]
+    g.use('main_gear_%d' % n, 'output_gear', teeth=tt, pitch_size=m, phase='0 deg', bore=20.05, side=1 if n == 5 else -1, dog_in=12.5, dog_out=17)
+    g.a('  joint main_gear_%d_turn = revolute(main_axis, main_gear_%d.axis, same_way: true, follows: main_turn, ratio: out_ratio * %.7f, at: 0 deg, %s)' % (n, n, R_MAIN / r, along(x)))
 g.use('output_collar', 'output_collar'); g.fix('output_collar_on', 'output_shaft.axis', 'output_collar.axis')
+g.use('collar_o_ring', 'o_ring', inner=25.12, cord=1.78, r_in=12.51, r_out=13.93, tall=2); g.fix('collar_o_ring_in', 'output_collar.ring_seat', 'collar_o_ring.base')
 g.use('output_sprocket', 'output_sprocket'); g.fix('sprocket_on', 'output_shaft.axis', 'output_sprocket.axis')
 for n in ('clutch_bush', 'clutch_basket', 'clutch_hub', 'clutch_pack', 'clutch_nut'):
     g.use(n, n); g.fix(n + '_on', 'mainshaft.axis', n + '.axis')
@@ -303,7 +329,48 @@ for i in (1, 2, 3):
 g.use('out_seal', 'oil_seal', inner=32, outer=40, width=5); g.fix('out_seal_in', 'out_seal_seat', 'out_seal.base')
 g.use('input_seal', 'oil_seal'); g.fix('input_seal_in', 'input_seal_seat', 'input_seal.base')
 g.use('shifter_seal', 'oil_seal', inner=15, outer=21, width=3); g.fix('shifter_seal_in', 'shifter_seal_seat', 'shifter_seal.base')
-g.use('shift_drum', 'shift_drum'); g.fix('shift_drum_in', 'world', 'shift_drum.base')
+# ---- gear selector: the original's parts on a new plate
+# why: the parts are carried over from the original engine. Only the plate and its screws are new. Everything except the shaft, its spring and the spring's pin goes in with the plate
+g.use('selector_shaft', 'selector_shaft'); g.fix('selector_shaft_in', 'selector_axis', 'selector_shaft.axis')
+g.use('shaft_circlip', 'shaft_circlip', shaft=15); g.fix('shaft_circlip_on', 'selector_shaft.circlip', 'shaft_circlip.base')
+g.use('return_spring', 'return_spring'); g.fix('return_spring_on', 'selector_axis', 'return_spring.axis')
+g.use('return_pin', 'spring_pin'); g.fix('return_pin_in', 'spring_pin_seat', 'return_pin.seat')
+g.use('selector_plate', 'selector_plate'); g.fix('selector_plate_in', 'world', 'selector_plate.base')
+for i in range(1, 5):
+    g.use('selector_screw_%d' % i, 'low_head_screw', length=20); g.fix('selector_screw_%d_in' % i, 'selector_plate.screw_%d' % i, 'selector_screw_%d.seat' % i)
+for i in (1, 2):
+    g.use('selector_dowel_%d' % i, 'ring_dowel', outer=8, inner=6.2, length=8); g.fix('selector_dowel_%d_in' % i, 'selector_plate.dowel_%d' % i, 'selector_dowel_%d.joint_face' % i)
+g.use('shift_drum', 'shift_drum'); g.a('  joint drum_turn = revolute(drum_axis, shift_drum.axis, same_way: true, at: %s * 1 deg)' % by_gear((0, -60, 60, 120, 180, 240)))
+g.use('drum_bearing_right', 'bearing', bore=25, outer=42, width=9); g.fix('drum_bearing_right_in', 'selector_plate.drum_bearing', 'drum_bearing_right.base')
+g.use('drum_bearing_left', 'bearing', bore=25, outer=37, width=7); g.fix('drum_bearing_left_in', 'left_drum_bearing', 'drum_bearing_left.base', off='0, 0, 3.5')
+g.use('drum_keeper_right', 'plate_screw'); g.fix('drum_keeper_right_in', 'selector_plate.keeper', 'drum_keeper_right.seat')
+g.use('drum_keeper_left', 'plate_screw'); g.fix('drum_keeper_left_in', 'drum_keeper', 'drum_keeper_left.seat')
+g.use('shift_ratchet', 'shift_ratchet'); g.fix('shift_ratchet_on', 'shift_drum.axis', 'shift_ratchet.axis')
+g.use('ratchet_roller', 'dowel_pin', d=4, length=7); g.fix('ratchet_roller_in', 'shift_drum.roller', 'ratchet_roller.joint_face', off='0, 0, -1.4')
+g.use('ratchet_screw', 'ratchet_screw'); g.fix('ratchet_screw_in', 'shift_drum.axis', 'ratchet_screw.axis')
+g.use('pawl_carrier', 'pawl_carrier'); g.fix('pawl_carrier_in', 'carrier_axis', 'pawl_carrier.axis')
+for p in 'ab':
+    for n, part in (('pawl', 'shift_pawl'), ('pawl_pillar', 'pawl_pillar'), ('pawl_spring', 'pawl_spring')):
+        g.use('%s_%s' % (n, p), part); g.fix('%s_%s_in' % (n, p), 'pawl_carrier.pawl_%s' % p, '%s_%s.base' % (n, p))
+g.use('carrier_bush', 'fork_bush'); g.fix('carrier_bush_on', 'pawl_carrier.bush', 'carrier_bush.base')
+g.use('lock_plate', 'lock_plate'); g.fix('lock_plate_on', 'world', 'lock_plate.base')
+for p in 'ab': g.use('lock_screw_' + p, 'low_head_screw', length=12); g.fix('lock_screw_%s_in' % p, 'lock_plate.screw_' + p, 'lock_screw_%s.seat' % p)
+g.use('index_lever', 'index_lever'); g.fix('index_lever_on', 'world', 'index_lever.base')
+g.use('index_washer', 'washer'); g.fix('index_washer_on', 'selector_plate.lever_face', 'index_washer.base')
+g.use('index_screw', 'low_head_screw', length=14); g.fix('index_screw_in', 'selector_plate.lever_face', 'index_screw.seat', off='0, 0, 1')
+g.use('index_spring', 'index_spring'); g.fix('index_spring_on', 'selector_plate.lever_axis', 'index_spring.axis')
+for name, part, axis, slide, x in (('fork_low', 'fork_rear', 'rear_fork_axis', 'low_fork', -11.8), ('fork_second', 'fork_rear', 'rear_fork_axis', 'second_fork', 10.9), ('fork_high', 'fork_front', 'front_fork_axis', 'high_fork', -5.8)):
+    g.use(name, part); g.a('  joint %s_slide = fixed(%s, %s.axis, same_way: true, %s)' % (name, axis, name, along(x, slide)))
+    g.use(name + '_bush', 'fork_bush'); g.fix(name + '_bush_on', name + '.bush', name + '_bush.base')
+g.use('fork_shaft_front', 'fork_shaft'); g.fix('fork_shaft_front_in', 'front_fork_axis', 'fork_shaft_front.axis')
+g.use('fork_shaft_rear', 'fork_shaft', length=93); g.fix('fork_shaft_rear_in', 'rear_fork_axis', 'fork_shaft_rear.axis')
+g.use('gear_sensor', 'gear_sensor'); g.fix('gear_sensor_in', 'gear_sensor_seat', 'gear_sensor.base')
+g.use('sensor_o_ring', 'o_ring'); g.fix('sensor_o_ring_in', 'gear_sensor.ring_seat', 'sensor_o_ring.base')
+for a, b in (('lock_screw_a', 'selector_plate'), ('lock_screw_b', 'selector_plate'), ('index_screw', 'selector_plate')): g.a('  fit %s_thread = threaded(%s, %s, pitch: 1)' % (a, a, b))
+g.a('  fit drum_keeper_right_thread = threaded(drum_keeper_right, selector_plate, pitch: 0.8)'); g.a('  fit ratchet_screw_thread = threaded(ratchet_screw, shift_drum, pitch: 1.25)')
+for p in 'ab': g.use('sensor_screw_' + p, 'plate_screw'); g.fix('sensor_screw_%s_in' % p, 'gear_sensor.screw_' + p, 'sensor_screw_%s.seat' % p)
+g.use('sensor_contact', 'sensor_contact'); g.fix('sensor_contact_in', 'shift_drum.contact', 'sensor_contact.base')
+g.use('sensor_spring', 'sensor_spring'); g.fix('sensor_spring_in', 'shift_drum.contact', 'sensor_spring.base')
 
 # ---------------------------------------------------------------- lubrication
 o = sub('lube', 'lubrication', 'Lubrication', 'Dry sump: pump in the right case, filter and tank unions. pump_turn is tied to the crank in main.asm',
@@ -313,6 +380,9 @@ o.use('oil_pump_gear', 'oil_pump_gear')
 o.a('  joint pump_turn = revolute(oil_pump_axis, oil_pump_gear.axis, same_way: true, free: true, at: 0 deg)')
 o.use('filter_element', 'filter_element'); o.fix('filter_element_in', 'filter_seat', 'filter_element.base')
 o.use('filter_bypass', 'filter_bypass'); o.fix('filter_bypass_in', 'filter_element.outer_end', 'filter_bypass.seat')
+o.use('filter_cap_o_ring', 'cap_o_ring'); o.fix('filter_cap_o_ring_in', 'filter_seat', 'filter_cap_o_ring.base')
+o.use('filter_spring', 'filter_spring'); o.fix('filter_spring_in', 'filter_seat', 'filter_spring.base')
+o.use('oil_pump_o_ring', 'o_ring', inner=42.5, cord=1.8, r_in=21.62, r_out=23.04, tall=2); o.fix('oil_pump_o_ring_in', 'oil_pump.ring_seat', 'oil_pump_o_ring.base')
 o.use('oil_filter', 'oil_filter'); o.fix('oil_filter_on', 'filter_seat', 'oil_filter.base')
 o.use('feed_union', 'oil_spigot', reach=26, thread=18, bore=12); o.fix('feed_union_in', 'feed_union_seat', 'feed_union.base')
 o.use('return_union', 'oil_spigot', reach=36); o.fix('return_union_in', 'return_union_seat', 'return_union.base')
@@ -363,6 +433,8 @@ w.use('water_pump_bore_clip', 'circlip', bore=22); w.fix('water_pump_bore_clip_i
 w.use('water_pump_shaft_clip', 'shaft_circlip'); w.fix('water_pump_shaft_clip_in', 'water_pump_shaft.axis', 'water_pump_shaft_clip.base', off='0, 0, 111.57')
 w.a('  // why: one seal for the oil and one for the coolant, with an open drain between them')
 w.use('water_pump_oil_seal', 'oil_seal', inner=10, outer=17, width=3); w.fix('water_pump_oil_seal_in', 'water_pump.axis', 'water_pump_oil_seal.base', off='0, 0, 113')
+w.use('water_pump_spigot_ring', 'o_ring', inner=26.7, cord=1.78, r_in=13.22, r_out=14.51, tall=2.1); w.fix('water_pump_spigot_ring_in', 'water_pump.spigot_ring', 'water_pump_spigot_ring.base')
+w.use('water_pump_front_ring', 'o_ring', inner=41, cord=1.5, r_in=20.65, r_out=22.3, tall=1.09); w.fix('water_pump_front_ring_in', 'water_pump.front_ring', 'water_pump_front_ring.base')
 w.use('water_pump_seal', 'water_pump_seal'); w.fix('water_pump_seal_in', 'water_pump.axis', 'water_pump_seal.axis')
 for i, at in enumerate(PUMP_SCREWS, 1): w.use('water_pump_screw_%d' % i, 'water_pump_screw'); w.fix('water_pump_screw_%d_in' % i, 'water_pump.axis', 'water_pump_screw_%d.seat' % i, off='%g, %g, 139' % at)
 
@@ -433,6 +505,8 @@ M.a('  // Joint screws, from the left: seven M7 and ten M6')
 for i, (y, z, d, seat) in enumerate(SCREWS, 1):
     length = {65: 80, 60: 75, 54.6: 70}[seat] + (5 if i in FITS['dowelled'] else 0)
     M.use('case_screw_%d' % i, 'case_screw_m%d' % d, length=length); M.fix('case_screw_%d_in' % i, 'case_left.joint_screw_%d' % i, 'case_screw_%d.seat' % i)
+M.use('gallery_o_ring', 'gallery_seal'); M.fix('gallery_o_ring_in', 'case_right.gallery_seal', 'gallery_o_ring.base')
+M.use('drain_o_ring', 'o_ring', inner=10, cord=1.5, r_in=4.95, r_out=6.6, tall=1.08); M.fix('drain_o_ring_in', 'case_right.drain_seal', 'drain_o_ring.base', off='0, 0, -0.55')
 for i in FITS['dowelled']: M.use('case_dowel_%d' % i, 'ring_dowel', **(dict(zip(('outer', 'inner'), FITS['dowel_m7'])) if SCREWS[i - 1][2] == 7 else {})); M.fix('case_dowel_%d_in' % i, 'case_left.case_dowel_%d' % i, 'case_dowel_%d.joint_face' % i)
 def use_sub(inst, on='case_left.world_fix', to=None):
     M.a('  use %s = assembly("%s.asm")' % (inst, SUBS[inst].fname))
@@ -477,7 +551,9 @@ for i in range(1, len(PUMP_SCREWS) + 1): M.a('  fit water_pump_screw_%d_thread =
 M.a('  fit filter_cap_thread = threaded(lube.oil_filter, case_left, pitch: 1.5)')
 for i in range(1, len(SCREWS) + 1): M.a('  fit case_screw_%d_thread = threaded(case_screw_%d, case_right, pitch: 1)' % (i, i))
 for i in (1, 2, 3): M.a('  fit stator_screw_%d_thread = threaded(starting.stator_screw_%d, covers.left_cover, pitch: 0.8)' % (i, i))
-for i in (1, 2, 3): M.a('  fit plate_screw_%d_thread = threaded(gearbox.plate_screw_%d, case_left, pitch: 0.8)' % (i, i))
+for n in ('plate_screw_1', 'plate_screw_2', 'plate_screw_3', 'drum_keeper_left', 'sensor_screw_a', 'sensor_screw_b'): M.a('  fit %s_thread = threaded(gearbox.%s, case_left, pitch: 0.8)' % (n, n))
+for i in (1, 2, 3, 4): M.a('  fit selector_screw_%d_thread = threaded(gearbox.selector_screw_%d, case_right, pitch: 1)' % (i, i))
+M.a('  fit return_pin_thread = threaded(gearbox.return_pin, case_right, pitch: 1.25)')
 for s in 'ab': M.a('  fit starter_screw_%s_thread = threaded(starting.starter_screw_%s, case_left, pitch: 1)' % (s, s))
 for side in ('left', 'right'):
     for i in range(1, COVERS[side]['screws'] + 1): M.a('  fit %s_cover_screw_%d_thread = threaded(covers.%s_screw_%d, case_%s, pitch: 1)' % (side, i, side, i, side))

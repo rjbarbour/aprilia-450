@@ -16,6 +16,11 @@ part "Oil pump, feed and scavenge" {
   // why: a flat pickup, because a round one of the same area would break through the thin snout
   sketch pickup_plan on xy(-8.5) { mouth = rect(4.6, 11, center: [-73, 0], corner: 2.2) }
   pickup = cut(pickup_plan, depth: 21.5)
+  // why: an O-ring in this groove is meant to keep the oil at the ports from passing the housing into the clutch chest. Groove for a ring 42.5 x 1.8, behind the plate between the two outer pairs of rotors
+  // rough: the ports are not sealed from each other by a ring, only by the housing's fit in its bore
+  sketch ring_groove_plan on yz(-62.3) { groove = circle(d: 48, center: [1.8, 1.35]) - circle(d: 43.2, center: [1.8, 1.35]) }
+  ring_groove = cut(ring_groove_plan, depth: 2.3)
+  frame ring_seat = place(origin: [-63.45, 1.8, 1.35], z: [1, 0, 0], x: [0, 1, 0])
   shaft_bore = cut(along: [[-77, 0, 0], [-41, 0, 0]], d: 10.1)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

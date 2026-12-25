@@ -6,7 +6,7 @@ part "Gearbox mainshaft" {
   bought
   designation "Original RXV 450 five-speed gear set, complete: mainshaft and output shaft with all their gears, from a used engine"
   // why: the original five-speed set is carried over; tooth counts are the manual's RXV figures (12, 13, 15, 19, 21)
-  // rough: gears are drawn fixed to the shaft, with no dogs, bushes or selector grooves
+  // rough: the splines, bushes, washers and circlips are not drawn. The gears are 9.5 mm wide (assumed)
   sketch core on yz(-38) { c = circle(d: 20) }
   shaft = extrude(core, 76)
   // rough: the shaft's end beyond the hub, with the thread for the hub nut, is assumed. It was not measured on an original
@@ -16,15 +16,10 @@ part "Gearbox mainshaft" {
   right_end = extrude(right, 80.5)
   sketch left on yz(38) { c = circle(d: 17) }
   left_end = extrude(left, 14)
-  sketch g1_plan on yz(24.5) { g = gear(12, module: 2.6160, arcs: true) }
-  gear_1 = extrude(g1_plan, 11)
-  sketch g2_plan on yz(10.5) { g = gear(13, module: 2.9602, arcs: true) }
-  gear_2 = extrude(g2_plan, 11)
-  sketch g3_plan on yz(-3.5) { g = gear(15, module: 2.9602, arcs: true) }
-  gear_3 = extrude(g3_plan, 11)
-  sketch g4_plan on yz(-17.5) { g = gear(19, module: 2.6160, arcs: true) }
-  gear_4 = extrude(g4_plan, 11)
-  sketch g5_plan on yz(-31.5) { g = gear(21, module: 2.6160, arcs: true) }
-  gear_5 = extrude(g5_plan, 11)
+  // first and second gear are one piece with the shaft; third slides on it, and fourth and fifth turn on it (sliding_gear and output_gear)
+  sketch g1_plan on yz(-37.3) { g = gear(12, module: 2.6160, arcs: true) }
+  gear_1 = extrude(g1_plan, 9.5)
+  sketch g2_plan on yz(26.9) { g = gear(13, module: 2.9602, arcs: true) }
+  gear_2 = extrude(g2_plan, 9.5)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

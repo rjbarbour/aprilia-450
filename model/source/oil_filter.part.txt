@@ -4,7 +4,8 @@ part "Oil filter cap" {
   color "#6d7279"
   made by turn then mill
   // why: a screwed cap closes the filter tower on the left case, so the element is changed from the front without draining the tank. Its own axes start on the tower's floor, Z out along the tower
-  // rough: the O-ring under the flange and the spring that holds the element down are not drawn; the tightening torque is taken from the original's filter cap, 25 N·m (documented for that cap, assumed here)
+  // why: an O-ring under the flange lies in a bevel round the tower's mouth, and a spring washer between the cap and the bypass valve holds the element down
+  // rough: the tightening torque is taken from the original's filter cap, 25 N·m (documented for that cap, assumed here)
   // rough: the M36 x 1.5 thread is drawn as a plain ring at its minor diameter, 34.5, in a 34.6 bore
   param thread_d: length = 34.5 in 32..40 "Thread ring, drawn at the minor diameter of M36 x 1.5"
   sketch ring_plan on xy(21) { ring = circle(d: thread_d) - circle(d: 31) }

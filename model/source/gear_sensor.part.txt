@@ -1,0 +1,22 @@
+partdown 2
+part "Gear position sensor" {
+  material "Glass-filled nylon" (density: 0.0014 g/mm3)
+  color "#2c2f33"
+  bought
+  designation "Original gearbox sensor, Aprilia AP9150184"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: a contact in the drum's end slides over the sensor's face, which gives the engine unit a different resistance in each gear (documented: 270 to 2,700 ohms)
+  // rough: the cable and its plug are not drawn
+  sketch half on xz { profile = polygon([[0, -10.4], [13.42, -10.4], [13.42, -5.1], [11.95, -5.1], [11.95, -2.7], [13.42, -2.7], [13.42, 0], [16, 0], [16, 5], [0, 5]]) }
+  body = revolve(half, axis: y)
+  sketch ear_plan on xy { ears = slot(from: [13.44, -13.44], to: [-13.44, 13.44], width: 11) }
+  ears = extrude(ear_plan, 5)
+  screw_room = cut(along: [[13.44, -13.44, 5], [13.44, -13.44, 9]], d: 10)
+  screw_room_b = cut(along: [[-13.44, 13.44, 5], [-13.44, 13.44, 9]], d: 10)
+  frame ear_face = place(origin: [0, 0, 5], z: [0, 0, 1], x: [1, 0, 0])
+  screw_holes = hole(ear_face, at: [[13.44, -13.44], [-13.44, 13.44]], d: 5.4)
+  frame screw_a = place(origin: [13.44, -13.44, 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [-13.44, 13.44, 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_seat = place(origin: [0, 0, -3.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Index lever spring" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#5d6ea8"
+  bought
+  designation "Original index lever spring, Aprilia AP9150220"
+  // rough: the part number and its fitting sizes are documented (parts catalogue); the shape is drawn to fit, from the catalogue's drawing and photographs
+  // why: pushes the index lever's roller into the ratchet's rim
+  // rough: its rate is not known. The ends are drawn straight; the hooks that hold them to the lever and the plate are not drawn
+  spring = tube(along: helix(d: 14.2, pitch: 1.7, turns: 2.5, about: place(origin: [-47.2, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])), d: 1.4)
+  leg_lever = tube(along: [[-51.45, -0.2, -7.1], [-51.45, 11, -7.1], [-54, 14, -4.75]], d: 1.4, bend: 1.5)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "O-ring {inner} x {cord}" {
+  material "FKM rubber" (density: 0.00185 g/mm3)
+  color "#26282b"
+  bought
+  designation "O-ring {inner} x {cord} mm, FKM 75"
+  param inner: length = 23.52 in 5..60 "Inside diameter as sold"
+  param cord: length = 1.78 in 1..4 "Cord thickness as sold"
+  param r_in: length = 11.97 in 3..40 "Inside radius, squeezed in its groove"
+  param r_out: length = 13.49 in 4..42 "Outside radius, squeezed in its groove"
+  param tall: length = 2 in 0.8..5 "Length along the axis, squeezed in its groove"
+  // Drawn as squeezed into its groove, centred on the origin
+  sketch half on xz { profile = rect(r_out - r_in, tall, center: [(r_in + r_out) / 2, 0], corner: 0.35) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,35 @@
+partdown 2
+part "Gearbox sliding gear" {
+  material "Case-hardened steel" (density: 0.00785 g/mm3)
+  color "#a7adb5"
+  bought
+  // why: comes with the original gear set, which the mainshaft lists. This file draws the three gears that a selector fork slides along their shaft: fourth and fifth on the output shaft and third on the mainshaft. Each turns with its shaft, and its dogs enter the windows of the loose gear beside it
+  designation ""
+  param teeth: count = 22 in 14..26 "Teeth"
+  param pitch_size: length = 2.616 in 2..3.5 "Tooth module"
+  param phase: angle = 8.924 in 0..20 "Tooth phase so it meshes with its mate"
+  param bore: length = 24.05 in 18..28 "Bore"
+  param side: count = 1 in -1..1 "Side with the fork's groove: 1 toward the generator, -1 toward the clutch"
+  param groove_r: length = 20 in 16..22 "Floor of the groove, radius"
+  param flange: length = 2 in 1.5..3 "Width of the flange outside the groove"
+  param flange_dog: length = 5.5 in 0.5..6 "Dogs on the flange, from the groove; less than the flange's width gives none"
+  param hub: length = 0 in 0..5 "Height of the hub on the other side"
+  param dog_in: length = 15 in 10..18 "Dogs, inner radius"
+  param dog_out: length = 20 in 14..22 "Dogs, outer radius"
+  // rough: the dogs, 3.5 mm tall, the fork's groove, 5 mm wide, and the gear's width are assumed. They give 0.5 mm of clearance in neutral and 3 mm of engagement for the fork's travel of 3.5 mm
+  sketch plan on yz(-4.75) { g = gear(teeth, module: pitch_size, arcs: true, turn: phase) }
+  gear_body = extrude(plan, 9.5)
+  sketch groove_plan on yz(side * 7.25) { floor = circle(r: groove_r) }
+  groove = extrude(groove_plan, 5.2, both: true)
+  sketch flange_plan on yz(side * (9.75 + flange / 2)) { rim = circle(r: 26) }
+  groove_flange = extrude(flange_plan, flange, both: true)
+  sketch hub_plan on yz(-side * (4 + hub) / 2) { h = circle(r: dog_out + 0.2) }
+  hub_end = extrude(hub_plan, 5.5 + hub, both: true)
+  let dogs = formula(k, is: (circle(r: dog_out) - circle(r: dog_in)) & spin(polygon([[0, 0], [40 * cos(12 deg), -40 * sin(12 deg)], [40 * cos(12 deg), 40 * sin(12 deg)]]), count: 5))
+  sketch dog_plan on yz(-side * (4 + hub + 4.25) / 2) { d = dogs(1) }
+  body_dogs = extrude(dog_plan, 4.25 + hub, both: true)
+  sketch flange_dog_plan on yz(side * (9.75 + flange_dog / 2)) { d = dogs(1) }
+  flange_dogs = extrude(flange_dog_plan, flange_dog, both: true)
+  bore_cut = cut(along: [[-20, 0, 0], [20, 0, 0]], d: bore)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
