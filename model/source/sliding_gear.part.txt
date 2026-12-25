@@ -26,8 +26,8 @@ part "Gearbox sliding gear" {
   sketch hub_plan on yz(-side * (4 + hub) / 2) { h = circle(r: dog_out + 0.2) }
   hub_end = extrude(hub_plan, 5.5 + hub, both: true)
   let dogs = formula(k, is: (circle(r: dog_out) - circle(r: dog_in)) & spin(polygon([[0, 0], [40 * cos(12 deg), -40 * sin(12 deg)], [40 * cos(12 deg), 40 * sin(12 deg)]]), count: 5))
-  sketch dog_plan on yz(-side * (4 + hub + 4.25) / 2) { d = dogs(1) }
-  body_dogs = extrude(dog_plan, 4.25 + hub, both: true)
+  sketch dog_plan on yz(-side * (8.25 + hub) / 2) { d = dogs(1) }
+  body_dogs = extrude(dog_plan, 8.25 + hub, both: true)
   sketch flange_dog_plan on yz(side * (9.75 + flange_dog / 2)) { d = dogs(1) }
   flange_dogs = extrude(flange_dog_plan, flange_dog, both: true)
   bore_cut = cut(along: [[-20, 0, 0], [20, 0, 0]], d: bore)

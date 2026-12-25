@@ -51,7 +51,8 @@ def beam(x, load, supports, modulus, second):
     step = x[1] - x[0]
     whole = load.sum() * step
     far = (load * (x - supports[0])).sum() * step / (supports[1] - supports[0])
-    moment = np.array([(whole - far) * max(v - supports[0], 0) - (load[:i] * (v - x[:i])).sum() * step for i, v in enumerate(x)])
+    moment = np.array([(whole - far) * max(v - supports[0], 0) + far * max(v - supports[1], 0) - (load[:i] * (v - x[:i])).sum() * step for i, v in enumerate(x)])
+    assert abs(moment[-1]) < 0.01 * np.abs(moment).max()          # nothing holds the free end, so no moment is left there
     curve = np.cumsum(np.cumsum(moment / (modulus * second)) * step) * step
     first, last = np.interp(supports, x, curve)
     return moment, curve - first - (last - first) * (x - supports[0]) / (supports[1] - supports[0]), whole, far
@@ -111,6 +112,7 @@ stiff = STEEL / (1 - 0.3 ** 2) / 2
 for tip in (4.5, blade["tip_radius"]):
     near = 1 / (1 / tip + 0.5 / blade["back_radius"])          # the blade's back is round one way and flat the other; taken as a mean
     print(f"Tensioner's tip with a radius of {tip:g} mm: contact stress {(6 * max(pushes) * stiff ** 2 / math.pi ** 3 / near ** 2) ** (1 / 3):.0f} MPa under {max(pushes):.0f} N, against {ROLLING} MPa at HRC 58")
+print("  Known fault: this leaves out the force where a worn chain bends sharply over the blade's end. With it the tensioner carries about 395 N, and the stress is above the limit (known fault 20 in model/README.md)")
 slant = max(blade[s][c][1] for s in ("new", "worn") for c in ("front", "rear"))
 print(f"  The contact moves up to {blade['tip_radius'] * math.sin(math.radians(slant)):.1f} mm off the tip's middle; the plunger is 4.5 mm in radius")
 print(f"Nylon face: {pull / blade['radius'] / wide:.2f} MPa on the plate. When {HOT} K warmer it grows {(GROWTH[0] - GROWTH[1]) * HOT * (pin_x - blade['pivot_x']):.2f} mm more than the plate between the pivot and the pin; the pin's slot leaves {blade['pin_play'] + 0.1:.1f} mm each way")

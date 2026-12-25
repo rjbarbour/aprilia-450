@@ -9,12 +9,14 @@ part "Selector plate" {
   let drum_z = -39
   let main_y = 96.45
   let main_z = 14.24
+  let out_y = 150.2
+  let out_z = 30.8
   let lever_y = 170.8
   let lever_z = -49.5
   sketch plan on yz(-42.3) {
     ends = circle(r: 25.2, center: [drum_y, drum_z]) + circle(r: 9.2, center: [110, -24]) + circle(r: 7.6, center: [112.5, -57]) + circle(r: 7.2, center: [134, -8]) + circle(r: 7.4, center: [172, -8]) + circle(r: 6.4, center: [124, -70]) + circle(r: 6.2, center: [145.5, -69]) + circle(r: 8.4, center: [lever_y, lever_z]) + circle(r: 9, center: [161, -18.3])
     webs = polygon([[105.5, -31], [109, -15], [134, -1], [172, -1], [179, -9], [172, -28], [177, -45], [168, -57.4], [150, -57.6], [150.5, -66], [145.5, -70], [135, -68.5], [124, -71], [118.5, -66], [112, -64.4], [106, -61], [113.5, -43]])
-    body = offset(offset(ends + webs, 1), -1) - circle(r: 32, center: [main_y, main_z]) - circle(r: 30, center: [150.2, 30.8])
+    body = offset(offset(ends + webs, 1), -1) - circle(r: 32, center: [main_y, main_z]) - circle(r: 30, center: [out_y, out_z])
   }
   plate_body = extrude(plan, 10, down: true)
   sketch bearing_boss_plan on yz(-40.5) { boss = circle(r: 23, center: [drum_y, drum_z]) }
