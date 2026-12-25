@@ -224,7 +224,9 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
 
 ## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, two roller gearbox bearings and an oil cooler (2026-12-24)
-Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+Drafting choices made by Claude for items 3 to 5 of issue #178. They change D-15. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
+
+**Accepted by the owner on 2026-12-25:** all three, on Claude's recommendation. The bearing on the output shaft is being corrected. Photographs in Aprilia's service manual, pages 3-77, 3-78 and 3-80, are reported to show a cylindrical roller bearing already fitted there. The parts catalogue calls it a ball bearing, and the figures below follow the catalogue.
 
 **Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
 
