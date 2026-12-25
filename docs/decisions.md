@@ -223,18 +223,21 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 Reversal: a wall solve with the press fit that puts the bearing walls below their target; a shell maker who asks for another fit; or a camshaft sprocket screw that cannot hold its clamp load.
 
-## D-30 Three changes proposed to the modified engine's draft: no flywheel weight, two roller gearbox bearings and an oil cooler (2026-12-24)
+## D-30 Three changes to the modified engine's draft: no flywheel weight, a roller gearbox bearing and an oil cooler (2026-12-24)
 Drafting choices made by Claude, not by the owner, for items 3 to 5 of issue #178. They change D-15, which the owner accepted as a starting point. The owner has not reviewed them. Nothing has been bought, built or measured. Figures marked calculated are in [`tools/modified/loads.md`](../tools/modified/loads.md) and rest on mostly assumed inputs.
 
 **Revised on 2026-12-24** after the independent check on #179. The first version took the gear order, bearing positions, taper and flywheel from the custom engine. The figures below use the sizes in [`model/original`](../model/original/README.md). The bearing at the clutch end of the input shaft is new.
 
+**Corrected on 2026-12-25 (#263).** This entry first asked for a roller bearing beside the sprocket as well, in place of a ball bearing. Aprilia already fitted a roller bearing there: the service manual's photographs show it, and only the parts catalogue calls it a ball bearing (documented, reference data section 11). That half of the change falls away. The half at the clutch end stands. The owner accepted the entry on 2026-12-25, before this correction.
+
 - **No flywheel weight for the first build**, in place of a weight of up to 250 g. The weight raises the torque between the flywheel and the crank by 16% to 18% (calculated). With it, friction in the taper holds 0.76 of the peak torque in the middle case. Without it the factor is 0.89, and in the original engine it is 0.66, all against a target of 1.5 (calculated; target assumed). The modified engine without the weight carries 6% to 34% less torque there than the original. With the weight it carries between 23% less and 11% more, so the weight uses up most of what the lower rev limit gains (calculated). Reversal: a measured taper and flywheel that show a factor of 1.5 with the weight.
-- **Two cylindrical roller bearings, SKF NUP 205 ECP**, in place of the two ball bearings of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open. The loads are those of the hardest first-gear pull on 15/44, against a ball bearing's static rating of 7.8 kN and a roller bearing's 27 kN (documented). The targets are 1 for a ball bearing and 1.5 for a roller bearing (documented).
-  - *Output shaft, beside the sprocket:* 9.2 kN, or 13.8 kN with the shock factor. The factor with shock is 0.57 for the ball bearing and 1.96 for the roller bearing (calculated). This takes the bearing at 52.5 mm from the centre plane, where the case model has its seat (assumed). The spacer's length would put it at about 69 mm, where the load is 7.9 kN and the factors are 0.66 and 2.28 (calculated).
-  - *Input shaft, clutch end:* 6.2 kN, or 9.3 kN with the shock factor. The factor with shock is 0.84 for the ball bearing and 2.90 for the roller bearing (calculated).
-  - The original on 15/48 also misses the target at both places, at 0.62 and 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
-  - Without the shock factor, the bearing beside the sprocket reaches 2.94 against the maker's figure of 3 for impact loads (documented).
-  - What holds each shaft endways has to be settled before a roller bearing is bought. Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
+- **One cylindrical roller bearing, SKF NUP 205 ECP, at the clutch end of the input shaft**, in place of the ball bearing of the same size, 25 x 52 x 15 mm (documented, reference data section 11), whenever the gearbox is next open.
+  - *Strength.* In the hardest first-gear pull on 15/44 it carries 6.2 kN, or 9.3 kN with the shock factor. The static rating over that load is 0.84 for the ball bearing, against a target of 1, and 2.90 for the roller bearing, against 1.5 (calculated; ratings and targets documented). The original on 15/48 also misses the target, at 0.91 (calculated). The change of sprockets makes an existing shortfall about 9% worse and does not cause it.
+  - *Life.* It lifts the four bearings as a set from about 730 to 1,160 hours at 48 N m, against a working figure of 500 (calculated, [`gearbox.md`](../tools/modified/gearbox.md), on an assumed ride). The change is not needed to reach 500 hours on that ride. It is needed if full throttle is used for 6% of the time instead of 3%.
+  - *What holds the shaft endways.* The NUP type can hold a shaft both ways. The clutch hub nut appears to clamp this bearing's inner ring, so the bearing appears to hold the input shaft both ways (inferred). It has to be confirmed on the parts before the bearing is bought.
+  - Reversal: measured positions that lower the loads, or a shaft or housing that the roller bearing does not fit.
+- **The bearing beside the sprocket stays the kind Aprilia fitted**, a cylindrical roller bearing. It is of the NU or NJ type, because its inner ring comes away with the shaft (inferred from the photographs). In the hardest pull it carries 7.9 kN, and its static rating is 2.27 times the load with the shock factor, against 1.5 (calculated, with SKF's rating for a bearing of this size). Do not fit an ordinary 6205 ball bearing, which is the same size: it would bring the set down to about 340 hours at 48 N m (calculated). Do not fit the NUP type there either, because the ball bearing at the shaft's other end appears to hold it endways already (inferred). This takes the bearing at 68.6 mm from the centre plane (calculated, not measured; reference data, section 11). The first version of the correction took it at 52.5 mm, where the load would be 9.2 kN and the ratio 1.96 (calculated).
+- **No torque limit, change of sprockets or planned renewal is added for the sake of the bearings.** None is needed for 500 hours on the assumed ride, and the last two change the result very little (calculated, [`gearbox.md`](../tools/modified/gearbox.md)).
 - **An oil cooler of about 45 W/K at 70 mph, with a thermostat**, for the sport tuning as well as the adventure tuning. Without one the oil settles at about 162 °C at a steady 70 mph, with a range of 118 to 331 °C (calculated). The limit used is 130 °C, which is documented for a Rotax aircraft engine and assumed here, because no Aprilia figure was found. With the cooler it settles at about 102 °C, with a range of 90 to 125 °C (calculated). The 2.1 litres of D-15 stay for the sake of the oil change interval. The extra oil does little to cool the engine: the change from 1.25 litres lowers the settled temperature by about 5 °C (calculated). Reversal: an oil temperature of 120 °C or less (assumed target) after 20 minutes at 70 mph on an original engine without a cooler, corrected to air at 35 °C.
 
 No mount, output shaft or port face moves.
@@ -554,3 +557,44 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The exhaust pipe's socket and screw faces are unchanged. The new radii beside the screw lugs start on the ring round the socket, 4.6 mm below the screw faces, so a flat flange should clear them.
 
 Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.
+
+## D-54 Steel and strength target for the custom engine's primary gears (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #251. Nothing has been built or tested. The figures are calculated and are in [`primary_gears.txt`](../model/checks/results-1798156838-e9d7/primary_gears.txt), unless marked.
+
+- **Steel.** Both primary gears must be case-hardened alloy steel of grade MQ in ISO 6336-5, with a surface hardness of 660 to 800 HV and a core of at least 25 HRC. 18CrNiMo7-6 and 20MnCr5 are usual choices (recalled), and the model names 8620. The gears are to be bought with the clutch, so this is what to ask the seller for, and to measure on a second-hand pair.
+- **Allowed bending stress.** ISO 6336-5:2016, table 1, gives a nominal bending stress number of 425 to 500 MPa for this grade (documented; the [standard's free sample](https://cdn.standards.iteh.ai/samples/55353/ba79aa11e5ed453fbde881d3514241bc/ISO-6336-5-2016.pdf) shows the table). The lowest, 425 MPa, is used. The highest stress at the root may be twice that, 850 MPa, because the standard's test gears had a stress concentration of 2 (recalled).
+- **Target.** The lowest factor in bending is to be 1.5 on the upper torque estimate, on the average cycle at full throttle. The factor against pitting of the tooth faces is to be 1.0 over 500 hours. The strengths are ones that 99 gears in 100 are expected to reach (recalled).
+- **Bending result.** The lowest factor is 1.60. The torque between crank and clutch peaks at 107 N m near 8,300 rpm, where the crank twists most, with 1% damping (assumed). The highest root stress is then 533 MPa. Two element sizes agree within 1%.
+- **Pitting result.** The factor is 1.01. It is only just met, so pitting and not bending limits these gears. Grade ME steel gives 1.11.
+- **Face width.** It stays at 12 mm, so no clearance changes.
+
+This replaces the hand sum of 426 MPa against a recalled 430 MPa. That sum put the whole load at the tooth's tip, used no root radius and compared the result with a strength for no named steel.
+
+| Case | Highest torque, N m | Factor in bending | Factor against pitting |
+|---|---|---|---|
+| Average cycle, 1% damping | 107 | 1.60 | 1.01 |
+| Average cycle, 2% damping | 97 | 1.74 | 1.02 |
+| Strongest single cycles throughout, 1% damping | 128 | 1.36 | 0.94 |
+| Clutch basket with twice the drawn inertia, 2% damping | 131 | 1.34 | 0.91 |
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Wider gears | Bending does not need them, and the width comes with the clutch that is bought. If the owner has the gears made, a wider face is the first change to consider against pitting |
+| Grade ME steel | It needs closer control and more inspection. It is worth paying for if the gears are made for this engine |
+
+**Limits.** The load is raised by 1.25 for tooth errors and for 20 µm of misalignment across the face, both assumed. The drawn teeth have sharp roots, because the drawing tool leaves the root curve out. The calculation uses the root that a standard hob cuts, so a gear with a smaller root radius would be weaker. No clutch is chosen. One whose basket and gear have twice the drawn inertia would miss the target.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a chosen clutch with a heavier basket, a narrower gear or a softer steel; or a measured crank damping or torque that differs from these.
+
+## D-56 Filter, oil analysis plan and valve clearance check for the modified engine (2026-12-25)
+
+Drafting choices made by Claude, not by the owner, for issues #76 and #73. They add to D-15 and do not change its oil volume or intervals. Nothing has been bought, built or measured.
+
+- **Filter.** Keep Aprilia's paper element, and renew it at every oil change and at the first 12-hour sample. Its paper is large enough for the hot oil flow (calculated on an assumed fold spacing and pump flow). The parts catalogue lists no bypass valve, so whether oil can get past a blocked element has to be settled before the interval goes beyond 25 hours. Reversal: an element that proves to have less than about 120 cm² of paper, at which the middle estimate of the pump's flow, about 12 l/min at the rev limit, would pass 0.1 l/min through each cm² (calculated; the flow stands in from the custom engine, and 0.1 is the recalled upper end for usual car filters), or a spring that shows the element cannot lift.
+- **Oil analysis.** Three good samples in a row lengthen the interval by one step, and one result over its limit halves it. The limits are general ones, not Aprilia's (documented). The rules are in the [oil plan](oil-plan.md). Reversal: limits from Aprilia or readings from other engines of this type.
+- **Valve-to-piston clearance.** At least 1.5 mm at each inlet valve and 2.0 mm at each exhaust valve, cold and along the stem. A piston that leaves less than 1.3 or 1.8 mm is refused (chosen from two camshaft makers' figures). The [method](valve-clearance-method.md) subtracts the measured lift from the measured free travel. The custom engine keeps its own targets of 2.0 and 2.5 mm. Reversal: a figure from Aprilia or the piston maker, or an original engine that leaves less with no sign of contact.
+
+No mount, output shaft or port face moves.

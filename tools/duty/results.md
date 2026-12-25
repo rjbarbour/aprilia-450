@@ -111,32 +111,33 @@ Flow for a rise of 8 K across the engine. The radiators' conductance is the heat
 
 ## Gearbox bearings, both engines
 
-Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. The set life treats all four as ball bearings. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
+Basic rating life (90% of bearings reach it) by ISO 281 over the ride, with every load raised by 1.5 for shock. The set life uses the spread of lives of ball bearings for all four, roller bearings included. The modified engine uses the positions along the shafts drawn in `model/original` and the custom engine those drawn in `model/source`. Clean oil is assumed. Dirt, water and preload shorten it and are not included.
 
-| Engine | Bearing | Rating, kN | Life, h | Most of the damage |
-|---|---|---|---|---|
-| Modified original | Input shaft, left | 9.95 | 8,806 | Overtaking, full throttle, 54% |
-| Modified original | Input shaft, clutch side | 14.8 | 892 | Overtaking, full throttle, 62% |
-| Modified original | Output shaft, sprocket side | 14.8 | 701 | Overtaking, full throttle, 74% |
-| Modified original | Output shaft, right | 14.3 | 5,210 | Overtaking, full throttle, 56% |
-| Custom | Input shaft, left | 9.95 | 9,188 | Overtaking, full throttle, 53% |
-| Custom | Input shaft, clutch side | 14.8 | 934 | Overtaking, full throttle, 61% |
-| Custom | Output shaft, sprocket side | 32.5 | 13,063 | Overtaking, full throttle, 79% |
-| Custom | Output shaft, right | 14.3 | 5,424 | Overtaking, full throttle, 54% |
+| Engine | Bearing | Kind | Rating, kN | Life, h | Most of the damage |
+|---|---|---|---|---|---|
+| Modified original | Input shaft, left | ball | 9.95 | 1,766 | Overtaking, full throttle, 97% |
+| Modified original | Input shaft, clutch side | roller | 32.5 | 38,788 | Dual carriageway, 70 mph, 50% |
+| Modified original | Output shaft, sprocket side | roller | 32.5 | 10,603 | Overtaking, full throttle, 88% |
+| Modified original | Output shaft, right | ball | 14.3 | 9,394 | Dual carriageway, 70 mph, 70% |
+| Custom | Input shaft, left | ball | 9.95 | 9,188 | Overtaking, full throttle, 53% |
+| Custom | Input shaft, clutch side | ball | 14.8 | 934 | Overtaking, full throttle, 61% |
+| Custom | Output shaft, sprocket side | roller | 32.5 | 13,063 | Overtaking, full throttle, 79% |
+| Custom | Output shaft, right | ball | 14.3 | 5,424 | Overtaking, full throttle, 54% |
 
 The life of the four as a set is the time at which the chance that at least one has failed reaches 10%:
 
 | Engine | Life of the set, h |
 |---|---|
-| Modified original | 387 |
+| Modified original | 1,371 |
 | Custom | 751 |
 
 ## Gearbox bearings, hardest pull
 
-First gear on 15/44, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 6.0 kN, which takes 35 N m at the crank. On 15/48 it would pull 5.5 kN at 32 N m. The sprocket is taken to seat against the collar on the output shaft, which puts its middle 102.4 mm from the centre plane. With its outer face level with the end of the shaft, its middle would be at 111.9 mm and the load on the bearing beside it 11.8 kN. The bearing is taken where the custom model draws it, 62.5 mm from the centre plane. Directly behind the oil seal, at 68.6 mm, it would carry 10.7 kN.
+First gear on 15/44, with all the weight of bike and rider on the rear wheel and the tyre about to slip. The chain pulls 6.0 kN, which takes 35 N m at the crank. On 15/48 it would pull 5.5 kN at 32 N m. The sprocket is taken to seat against the collar on the output shaft, which puts its middle 102.4 mm from the centre plane. With its outer face level with the end of the shaft, its middle would be at 111.9 mm and the load on the bearing beside it 11.8 kN. The bearing is taken where the custom model draws it, 62.5 mm from the centre plane. Directly behind the oil seal, at 68.6 mm, it would carry 10.7 kN. These positions are the custom engine's. The table gives the modified engine at its own positions.
 
-| Bearing | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
-|---|---|---|---|---|
-| Output shaft, sprocket side, modified engine | 11.3 | 17.0 | 7.8 | 0.69 and 0.46 |
-| Output shaft, sprocket side, custom engine | 11.3 | 17.0 | 27 | 2.38 and 1.59 |
-| Input shaft, clutch side, both engines | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |
+| Bearing | Engine | Kind | Load, kN | With the shock factor of 1.5, kN | Static rating, kN | Rating over load, without and with shock |
+|---|---|---|---|---|---|---|
+| Output shaft, sprocket side | Modified original | roller | 7.9 | 11.9 | 27 | 3.40 and 2.27 |
+| Output shaft, sprocket side | Custom | roller | 11.3 | 17.0 | 27 | 2.38 and 1.59 |
+| Input shaft, clutch side | Modified original | roller | 6.2 | 9.3 | 27 | 4.35 and 2.90 |
+| Input shaft, clutch side | Custom | ball | 2.7 | 4.0 | 7.8 | 2.89 and 1.93 |

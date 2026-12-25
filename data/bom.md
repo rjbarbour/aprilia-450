@@ -8,12 +8,12 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 56 | 200 |
+| Lines | 57 | 200 |
 | Bodies counted in the model | no model | 463 |
 | Standard XV part | 40 | 10 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 28 |
-| Off the shelf | 11 | 109 |
+| Off the shelf | 12 | 109 |
 | Custom | 5 | 53 |
 
 The rows from "Standard XV part" down count lines, not pieces.
@@ -214,7 +214,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Input shaft bearing, clutch side, 25 x 52 x 15 | 1 | Deep-groove ball bearing 25 x 52 x 15 | Bearing steel | bought | Off the shelf |  |  |
 | Input shaft bearing, left, 17 x 40 x 12 | 1 | Deep-groove ball bearing 17 x 40 x 12 | Bearing steel | bought | Off the shelf |  |  |
 | Output shaft bearing, right, 17 x 47 x 14 | 1 | Deep-groove ball bearing 17 x 47 x 14 | Bearing steel | bought | Off the shelf |  | The size of the original (documented). SKF 6303 fits |
-| Output shaft bearing, sprocket side, NUP 205 ECP | 1 | Cylindrical roller bearing NUP 205 ECP, 25 x 52 x 15 | Bearing steel | bought | Off the shelf |  | A roller bearing in place of the original's ball bearing size: static rating 27 kN (documented, https://uk.rs-online.com/web/p/roller-bearings/2101450) against a load of 11.3 kN (calculated). No price checked |
+| Output shaft bearing, sprocket side, NUP 205 ECP | 1 | Cylindrical roller bearing NUP 205 ECP, 25 x 52 x 15 | Bearing steel | bought | Off the shelf |  | A roller bearing of the same size as the original's, which is a roller bearing too (reference data section 11): static rating 27 kN (documented, https://uk.rs-online.com/web/p/roller-bearings/2101450) against a load of 11.3 kN (calculated). No price checked |
 | Input shaft oil seal, 25 x 40 x 7 | 1 | Oil seal 25 x 40 x 7 | Nitrile rubber on steel | bought | Off the shelf |  |  |
 | Output shaft oil seal, 32 x 40 x 5 | 1 | Oil seal 32 x 40 x 5 | Nitrile rubber on steel | bought | Off the shelf |  | The size of the original (documented). It runs on the collar |
 | Selector shaft oil seal, 15 x 21 x 3 | 1 | Oil seal 15 x 21 x 3 | Nitrile rubber on steel | bought | Off the shelf |  | The size of the original's AP9150393 (documented) |
@@ -367,7 +367,8 @@ Only parts that are expected to be changed, renewed or measured are listed.
 | Clutch friction plates, set of 8 | 1 | documented | renew | Standard XV part | AP8176214 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 194.60 | Reported to be the same plate as the Honda CRF450R (reference data section 12). Diameters not found |
 | Clutch steel plates, set of 7 | 1 | documented | renew | Standard XV part | AP8176215 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 86.79 |  |
 | Clutch spring | 6 | documented | renew | Standard XV part | AP9150194 | [aprilia-parts.nl](https://aprilia-parts.nl/en/parts-catalog/aprilia-rxv-sxv-450-550-2008/clutch-i): available, EUR 11.18 |  |
-| Gearbox, complete | 1 | assumed | keep | Standard XV part |  |  | Kept whole. The RXV shafts AP9150256 (12 teeth) and AP9150311 are no longer available at aprilia-parts.nl (read 2026-12-23). Its input shaft gears are listed there, on backorder or available, at EUR 32.67 to 181.98 each |
+| Gearbox, complete | 1 | assumed | keep | Standard XV part |  |  | Kept whole, apart from the clutch-end bearing in the next row. Aprilia's bearing beside the sprocket, AP9150363, is a roller bearing: do not renew it with a 6205 ball bearing (reference data section 11). The RXV shafts AP9150256 (12 teeth) and AP9150311 are no longer available at aprilia-parts.nl (read 2026-12-23). Its input shaft gears are listed there, on backorder or available, at EUR 32.67 to 181.98 each |
+| Input shaft bearing, clutch end, 25 x 52 x 15 | 1 | documented | replace | Off the shelf | SKF NUP 205 ECP |  | Decision D-30. Replaces ball bearing AP9150360 of the same size. Buy only after confirming on the parts what holds the shaft endways. No price checked. [Referenced page](https://uk.rs-online.com/web/p/roller-bearings/2101450), read  |
 | Front sprocket, 15 teeth | 1 | assumed | renew | Off the shelf |  |  | Standard size, kept by decision D-15. A 16-tooth sprocket was set aside: an SXV 550 owner reports no clearance to the swingarm. Genuine AP9100600 is the 16-tooth part and is no longer available at aprilia-parts.nl (read 2026-12-23) |
 | Rear sprocket, 44 teeth | 1 | assumed | replace | Off the shelf |  |  | Size chosen in decision D-15. AP9100932 is a 44-tooth ring listed for the Van den Bosch supermoto version (parts catalogue 2006-07); its fit on the RXV hub is not checked |
 
