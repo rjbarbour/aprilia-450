@@ -223,7 +223,7 @@
   "case_left | main_bearing_left": 0.01,
   "case_left | main_shell_left": 0.01,
   "case_left | mainshaft": 0.1,
-  "case_left | out_bearing_left": 0.0,
+  "case_left | out_bearing_left": 0.01,
   "case_left | out_seal": 0.01,
   "case_left | rear_barrel": 0.0,
   "case_left | rear_gasket": 0.0,
@@ -561,7 +561,7 @@
  "nearest": {},
  "sources": {
   "dimensions.csv": "8c5264aed93ab4df",
-  "modified.csv": "66be69e01d061f42",
+  "modified.csv": "6f56cd9aa979eb4f",
   "geometry.py": "e078f6e860ea081d",
   "parts.py": "2db1b375589fbfa7",
   "generate.py": "2622ccebf1027115"
