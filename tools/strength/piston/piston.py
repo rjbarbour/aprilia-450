@@ -2,7 +2,7 @@
 """The piston, its gudgeon pin and the rod's small end pressed together: stress, temperature and fatigue factor (issue #250).
 
     python3 tools/strength/piston/piston.py PISTON.step PIN.step ROD.step BUSH.step pressures.npz OUT.npz
-            [--size 3] [--fine 0.8] [--ball X,Y,Z,RADIUS,SIZE ...] [--film 1.0] [--jet] [--cold]
+            [--size 3] [--fine 0.8] [--ball X,Y,Z,RADIUS,SIZE ...] [--film 1.0] [--jet 3100,-19.5,20] [--cold]
 
 One half is solved, x > 0. The pin touches the piston's two bosses and the small-end bush only where the calculation finds
 that they meet: nothing spreads its load by assumption, and it bends freely. There is no friction. The rod is cut 40 mm
@@ -38,11 +38,13 @@ ROD = 113800., .34, 9.0e-6              # titanium 6Al-4V: modulus from rod.part
 RINGS = 15e-6                           # tonnes: the three rings and the circlips, assumed; they ride with the piston
 PRESS = 3e5                             # MPa for each mm of overlap: high enough not to matter (100 MPa overlaps by 0.3 micrometres)
 
-# What takes heat from the piston, W/(m2 K) and C. All assumed, and set so that the crown's centre and the pin's bore fall at the
-# upper end of the range measured in car engines with port injection: 270 to 310 C and 200 to 250 C (documented,
-# dieselnet.com/tech/combustion_piston-cool.php). --film scales the four of them together
-SIDES = dict(groove=(5500, 150), land=(600, 150), skirt=(1000, 130), inside=(950, 120))
-JET = 2500, 110                         # the inside with an oil jet: assumed, two to three times the film of splashed oil
+# What the rest of the piston gives heat to, W/(m2 K) and C. The crown alone faces the burning gas. The values are published ones, not
+# adjusted: grooves, lands, skirt and inside from "Temperature field analysis to gasoline engine piston"
+# (jatit.org/volumes/Vol48No2/37Vol48No2.pdf), the top land from "Modeling and thermal-mechanical coupling analysis of piston in car engines"
+# (iieta.org/download/file/fid/49819, a diesel engine). With them the crown's centre and the pin's bore come out inside the range measured in
+# car engines with port injection, 270 to 310 C and 200 to 250 C (documented, dieselnet.com/tech/combustion_piston-cool.php). --film scales them
+SIDES = dict(top_land=(260, 207), groove_upper=(456, 150), groove_lower=(2331, 150), groove_root=(456, 150), lands=(145, 150), skirt=(532, 130), inside=(1000, 110))
+JET_OIL = 110                           # C. --jet FILM,Y,RADIUS: an oil jet wets the crown's underside between the bosses inside a circle round (0, Y); splash cools the rest
 PIN_C, ROD_C, COLD = 180., 150., 20.    # C, assumed
 
 
@@ -150,23 +152,29 @@ class Touch:
         self.x, self.clearance = x, np.where(self.kept, r - pin_r + wider, 1e3)     # as drawn, with any relief at the bore's ends
 
 
-def warm(f, film, sides, bore, crown, land_z, grooves):
+def warm(f, film, sides, bore, grooves, inner, jet=None):
     """Temperature of each node of the piston, C, for a gas film of (W/(m2 K), C)."""
     n, count = len(f.T), f.N
     k = PISTON[3] * 1e-3 * np.einsum("eqia,eqja,eq->eij", f.B, f.B, f.W, optimize=True)
     row, col = np.repeat(f.T, 10, 1).ravel(), np.tile(f.T, (1, 10)).ravel()
     K = sp.csr_matrix((k.ravel(), (row, col)), shape=(count, count))
-    c, r = f.centre, np.hypot(f.centre[:, 0], f.centre[:, 1])
-    hot = gas_faces(f, bore, land_z, thermal=True)
-    out = r > bore / 2 - 4.2
-    groove = ~hot & out & (r < bore / 2 - .1) & (np.min([np.abs(c[:, 2] - g) - w for g, w in grooves], 0) < .05)
-    side = ~hot & ~groove & (r > bore / 2 - .3)
-    land, skirt = side & (c[:, 2] > grooves[-1][0]), side & (c[:, 2] <= grooves[-1][0])
+    c, up, r = f.centre, f.normal[:, 2], np.hypot(f.centre[:, 0], f.centre[:, 1])
     middle = np.abs(c[:, 0]) < 1e-4
-    inside = ~(hot | groove | side | middle)
+    above = c[:, 2] > grooves[0][0] + grooves[0][1] + .1
+    hot = ~middle & above & (up > .05)
+    outer = ~middle & ~hot & (r > bore / 2 - .5)
+    groove = ~middle & ~hot & ~outer & (r > bore / 2 - 4.2) & (np.min([np.abs(c[:, 2] - g) - w for g, w in grooves], 0) < .05)
+    below = c[:, 2] < grooves[-1][0]
+    faces_of = dict(gas=hot, top_land=outer & above, groove_upper=groove & (up < -.7), groove_lower=groove & (up > .7), groove_root=groove & (np.abs(up) <= .7),
+                    lands=outer & ~above & ~below, skirt=outer & below, inside=~(hot | outer | groove | middle))
+    places = [(name, chosen, film if name == "gas" else sides[name]) for name, chosen in faces_of.items()]
+    if jet:
+        cooling, y, reach = jet
+        wet = faces_of["inside"] & (up < -.5) & (c[:, 2] > grooves[-1][0]) & (np.abs(c[:, 0]) < inner + .1) & (np.hypot(c[:, 0], c[:, 1] - y) < reach)
+        places = [(name, chosen & ~wet, how) for name, chosen, how in places] + [("jet", wet, (cooling, JET_OIL))]
     load = np.zeros(count)
     areas = {}
-    for name, chosen, (h, at) in (("gas", hot, film), ("groove", groove, sides["groove"]), ("land", land, sides["land"]), ("skirt", skirt, sides["skirt"]), ("inside", inside, sides["inside"])):
+    for name, chosen, (h, at) in places:
         faces, area = f.faces[chosen], f.area[chosen]
         areas[name] = area.sum()
         for p in TRIANGLE:
@@ -177,16 +185,16 @@ def warm(f, film, sides, bore, crown, land_z, grooves):
     t = pypardiso.spsolve(K.tocsr(), load)
     pypardiso.ps.free_memory(everything=True)
     flow = {}
-    for name, chosen, (h, at) in (("gas", hot, film), ("groove", groove, sides["groove"]), ("land", land, sides["land"]), ("skirt", skirt, sides["skirt"]), ("inside", inside, sides["inside"])):
+    for name, chosen, (h, at) in places:
         flow[name] = 2 * (f.area[chosen] * h * 1e-6 * (at - t[f.faces[chosen]][:, 3:].mean(1))).sum()
     log("areas mm2", {k: round(v) for k, v in areas.items()}, "heat W, whole piston", {k: round(v) for k, v in flow.items()})
     return t
 
 
-def gas_faces(f, bore, land_z, thermal=False):
+def gas_faces(f, bore, land_z):
     """What the gas presses on: the crown, the top land and all of the top ring's groove, whose lower side takes the ring's push."""
     c, r = f.centre, np.hypot(f.centre[:, 0], f.centre[:, 1])
-    return (np.abs(c[:, 0]) > 1e-4) & (c[:, 2] > land_z + (.99 if thermal else -.02)) & ((f.normal[:, 2] > .05) | (r > bore / 2 - 3.6))
+    return (np.abs(c[:, 0]) > 1e-4) & (c[:, 2] > land_z - .02) & ((f.normal[:, 2] > .05) | (r > bore / 2 - 4.2))
 
 
 def sound(f):
@@ -214,7 +222,7 @@ def main():
     ask.add_argument("--fine", type=float, default=.8, help="element size round the pin's bore")
     ask.add_argument("--ball", action="append", default=[], help="x,y,z,radius,size of a place in the piston to mesh finely")
     ask.add_argument("--film", type=float, default=1., help="scale on what takes the heat away")
-    ask.add_argument("--jet", action="store_true", help="oil sprayed up into the piston: the inside loses heat more easily")
+    ask.add_argument("--jet", type=lambda s: tuple(map(float, s.split(","))), help="FILM,Y,RADIUS: the cooling of an oil jet in W/(m2 K) and where it wets the crown's underside, mm; FILM alone wets the whole inside")
     ask.add_argument("--cold", action="store_true", help="leave out the temperature: every part at 20 C")
     ask.add_argument("--clearance", type=float, help="between pin and piston on the radius when cold, mm; as drawn if left out")
     ask.add_argument("--only", help="comma-separated names of the states to solve")
@@ -241,7 +249,7 @@ def main():
     first = np.cumsum([0] + [3 * f.N for f in parts])
     size = first[-1]
 
-    holes = round_faces(p, d / 2, True, .25), round_faces(s, bush_r, True)
+    holes = round_faces(p, d / 2, True, .25), round_faces(s, bush_r, True, .25)
     skin = round_faces(g, pin_r, False)
     joints = [Touch(p, holes[0], g, skin, 0, first[1], size, pin_r, 0. if ask.clearance is None else ask.clearance - d / 2 + pin_r),
               Touch(s, holes[1], g, skin, first[2], first[1], size, pin_r)]
@@ -251,9 +259,9 @@ def main():
     warmth = np.full(p.N, COLD)
     if not ask.cold:
         sides = {k: (h * ask.film, t) for k, (h, t) in SIDES.items()}
-        if ask.jet:
-            sides["inside"] = JET
-        warmth = warm(p, (film["film_W_m2K"], film["gas_K"] - 273), sides, bore, crown, top, grooves)
+        if ask.jet and len(ask.jet) == 1:
+            sides["inside"] = ask.jet[0], JET_OIL
+        warmth = warm(p, (film["film_W_m2K"], film["gas_K"] - 273), sides, bore, grooves, inner, ask.jet if ask.jet and len(ask.jet) == 3 else None)
         at = lambda x, y, z: warmth[np.argmin(np.linalg.norm(p.X - (x, y, z), axis=1))].round()  # noqa: E731
         log("C: crown's centre", at(0, 0, crown + 1), "crown's edge", at(0, bore / 2, crown), "under the crown", at(0, 0, crown - 7),
             "boss, above the pin", at(inner, 0, d / 2), "below", at(inner, 0, -d / 2), "skirt", at(0, bore / 2, -15))
