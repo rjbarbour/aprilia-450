@@ -294,7 +294,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 
 - **Balance.** Two tungsten alloy plugs in each web, 18.2 mm across and as long as the web is thick, add 246 g. The counterweight reaches 99% of its best value (it was 72%), and the shaking force at 9,000 rpm falls from 8.5 to 3.9 kN ([`tools/cranktrain`](../tools/cranktrain/results.md)). A larger counterweight was not chosen, because the crank chamber has no room for it. The lowest fatigue factor of the crank is 1.57 on the average full-throttle cycle and 1.30 on the strongest cycles, against a target of 1.5 on the average cycle (assumed; [record](../model/checks/results-1798089238-b311/crank_fatigue.txt)).
 - **Inertia.** The crank with its rotor and gears should have no less than the 0.0050 kg m² it had before the plugs. The plugs add 298 kg mm² (0.0003 kg m²). A rotor lighter by the same amount keeps the total. More inertia is left until riding, or a chosen clutch, shows that it is needed, because section 4 of the [design basis](design-basis.md) asks for up to half as much again and every added gram works against the mass target.
-- **Rotor joint.** (D-45 proposes a replacement for this item.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
+- **Rotor joint.** (Replaced by D-52.) Choose an alternator rotor with about 300 kg mm² less inertia than the drawn stand-in, and tighten its nut to 120 N m if the maker allows. On the strongest cycles, with the torque held to 42 N m and 1% damping, the joint then has to pass 266 N m, and the taper passes 264 to 387 N m by friction. With the drawn rotor and the original's 98 N m the figures are 300 against 216 to 316 N m ([`twist.md`](../tools/cranktrain/twist.md)). The lowest friction still falls short by 1%, so the joint also needs retaining compound or a friction figure measured on the real parts.
 - **Rods.** A copper alloy bush 1 mm thick is pressed into each small end, because titanium wears badly against a steel pin. The big ends guide the rods sideways, with 0.5 mm of movement. The small ends stand 1.0 mm clear of the piston on each side. The rods' side faces are to be coated with sprayed molybdenum or chromium nitride.
 - **Rod bolts.** 32.3 kN of preload, which is 75% of the yield strength of a 12.9 class bolt (recalled), set by the bolt's stretch of 0.075 mm.
 
@@ -415,7 +415,7 @@ Reversal: a foundry's fatigue strength well above 52.5 MPa, which would let the 
 
 ## D-45 Proposed: keep the alternator rotor's inertia and strengthen its joint in the custom engine (2026-12-24)
 
-**Status: proposed by Claude for issue #243, not adopted.** It would replace the "Rotor joint" item of D-35, which was also Claude's drafting choice and not the owner's. Nothing has been drawn, built or tested.
+**Status: replaced by D-52, which keeps the inertia and the compound but not the bought rotor or the 120 N m.** It was proposed by Claude for issue #243. It would replace the "Rotor joint" item of D-35, which was also Claude's drafting choice and not the owner's. Nothing has been drawn, built or tested.
 
 - **Rotor.** Look for a rotor of 1,700 to 2,000 kg mm² with a stator of the 300 W class. Both targets are assumed. The range runs from about the figure in D-35 to the drawn rotor's figure, and the stator figure allows some reserve over the engine's electrical loads of about 259 W at 9,000 rpm (calculated from assumed loads, [`tools/budgets`](../tools/budgets/results.md)). The drawn stand-in has 1,991 kg mm² (measured in the model). D-35 asked for about 1,690, and no bought rotor with that figure was found.
 - **Joint.** Tighten the nut to 120 N m, if the maker allows it, and bond the taper with a retaining compound. The joint has to pass up to 300 N m on the strongest cycles with 1% damping (calculated, [`twist.md`](../tools/cranktrain/twist.md)). Friction carries at least 264 N m, on an assumed range of friction, and the compound about 108 N m more (calculated from the [Loctite 648 data sheet](https://static.rapidonline.com/pdf/565367_v1.pdf), with one third of its hot strength counted, which is assumed). The two together are about 1.2 times the torque.
@@ -557,6 +557,32 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves. The exhaust pipe's socket and screw faces are unchanged. The new radii beside the screw lugs start on the ring round the socket, 4.6 mm below the screw faces, so a flat flange should clear them.
 
 Reversal: a foundry that cannot hold these radii in its cores; or a test of coolant flow that shows a hot place where the space changed.
+
+## D-52 A made alternator rotor on a larger crank thread, and a crank position sensor, in the custom engine (2026-12-25)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issues #243 and #241. It replaces the "Rotor joint" item of D-35 and the proposal D-45. Nothing has been built or tested. Figures are calculated unless marked. The sums are in [`twist.md`](../tools/cranktrain/twist.md) and the sizes and gaps in [`build.txt`](../model/checks/results-1798158310-d662/build.txt).
+
+- **Rotor made to order.** No maker was found that publishes a rotor's taper, inertia and nut torque. The owner decided on 2026-12-25 that no maker is to be asked. The rotor is therefore drawn as one made part: a hub, web and shell of 34CrNiMo6 steel, with twelve bought magnets glued into the shell. Its hub is ground to this crank's own taper, so the joint does not wait for the choice of an alternator. Its inertia is 2,007 kg mm², against 1,991 for the stand-in before it. The low-speed swing of the engine therefore stays the same.
+- **Crank end.** The thread for the rotor's nut is M18 x 1.5 instead of M14 x 1. The nut is tightened to 200 N m instead of 98. The taper does not change.
+- **Joint.** On the strongest cycles, with the torque held to 42 N m and 1% damping (assumed), the joint has to pass 302 N m. Friction passes 342 to 501 N m, on an assumed range of friction. That is at least 1.13 times the need. Retaining compound adds about 108 N m, which brings the least figure to 1.49 times.
+- **Hub.** The pressure of the taper stresses the hub's bore to at most 635 MPa, against a yield strength of 800 MPa (recalled): a factor of 1.26. The key slot is left out of that sum.
+- **Sensor.** A Bosch Motorsport IS-C inductive sensor, M10 x 1, screws into a boss on the alternator cover, 30 degrees above the rearward axis. It reads eleven teeth on the rotor, 30 degrees apart with one left out. The gap to a tooth is 0.8 mm, the middle of Bosch's range (documented). The missing tooth passes the sensor 90 degrees after the front cylinder's top dead centre.
+- **Why not the Hall sensor.** The Mini-HA-P was the first choice on issue #241. Bosch allows 0.3 mT of outside field on it (documented). The magnets are about 9 mm from the sensor's tip, behind 4.5 mm of steel that they nearly saturate (estimated), so more field than that is likely.
+- **Wires.** The sensor's wire is outside the engine. The stator's three wires run in a groove in the cover's end wall and leave through a rubber grommet.
+- **Weight.** The engine weighs 40.58 kg, 0.08 kg more than before (measured in the model). The saving of about 0.11 kg that D-43 expected from a lighter rotor is given up.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep M14 x 1 and tighten to 120 N m | Friction would pass 264 N m at least, less than the 302 N m needed |
+| Tighten the M18 nut to 220 N m | Friction would pass 376 N m at least, but the hub's factor on yield would fall to about 1.15 |
+| A lighter rotor | 500 kg mm² less still leaves 240 N m to pass, and the engine would run less evenly at low speed (D-45) |
+| A bought sensor wheel beside the rotor | It adds a part, and the starter gear and the rotor fill the space beside the crank |
+
+**Not settled.** The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W (assumed), against 350 W for the original's generator (documented). It covers the middle estimate of the load at speed, 259 W, but not the highest, 360 W ([`tools/budgets`](../tools/budgets/results.md)). A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a sample joint that slips below 450 N m; a stator and magnets that cannot give 300 W in this space; or a sensor signal that the ignition unit cannot read. The version to go back to is `1798156838-e9d7`.
 
 ## D-54 Steel and strength target for the custom engine's primary gears (2026-12-25)
 

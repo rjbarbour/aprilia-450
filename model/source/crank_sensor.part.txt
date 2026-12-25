@@ -1,0 +1,12 @@
+partdown 2
+part "Crank position sensor" {
+  material "Steel and copper" (density: 0.0075 g/mm3)
+  color "#9aa0a6"
+  bought
+  designation "Bosch Motorsport IS-C inductive speed sensor, M10 x 1, F 02U V02 436-01"
+  // why: an inductive sensor, not a Hall one. Bosch allows only 0.3 mT of outside field on its small Hall sensor, and the rotor's magnets are 10 mm away (#241)
+  // why: 20.6 mm from the tip to the end of the metal thread, 32.5 mm overall and a 3 mm cable (documented, Bosch data sheet of 20 October 2016, drawn there for the 3/8-24 thread). The same lengths are assumed for the M10 x 1 version
+  sketch half on xz { profile = polygon([[0, 0], [1.18, 0], [1.18, 0.5], [5, 0.5], [5, 19.1], [4.2, 19.1], [4.2, 20.6], [5.5, 20.6], [5.5, 32.5], [1.5, 32.5], [1.5, 45], [0, 45]]) }
+  sensor = revolve(half, axis: y)
+  frame tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
