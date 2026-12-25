@@ -1,6 +1,6 @@
 {
  "alternator chest": {
-  "space": 2289,
+  "space": 2287,
   "upright": {
    "cm3": 25.0,
    "pools": [
@@ -321,7 +321,7 @@
    ]
   },
   "leant right 15": {
-   "cm3": 58.4,
+   "cm3": 58.2,
    "pools": [
     {
      "cm3": 35.1,
@@ -418,7 +418,7 @@
   }
  },
  "clutch chest": {
-  "space": 3255,
+  "space": 3252,
   "upright": {
    "cm3": 56.5,
    "pools": [
@@ -760,7 +760,7 @@
    ]
   },
   "leant left 15": {
-   "cm3": 157.6,
+   "cm3": 157.4,
    "pools": [
     {
      "cm3": 141.5,
