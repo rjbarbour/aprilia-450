@@ -199,7 +199,7 @@ part "Crankcase, right half" {
   // rough: the pocket opens into the clutch chest, so oil will lie in it; a drain for it is not drawn
   sketch feed_block_plan on yz(-40) {
     inside = offset(chest_shape(1), -5)
-    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 12.5, center: [-16.08, -55.23]) - slot(from: [-16.08, -58], to: [-19.08, -86], width: 18) - circle(r: 28.1, center: [pocket_y, pocket_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
+    raw = inside & rect(31, 22, center: [-1.5, -66.5]) - rect(96, 16, center: [-10.45, -54.10], turn: 11.33 deg) - circle(r: 14.5, center: [-16.08, -55.23]) - slot(from: [-16.08, -58], to: [-19.08, -86], width: 20) - circle(r: 28.1, center: [pocket_y, pocket_z]) - circle(r: 61) - circle(r: 10, center: [-33, -66])
     pockets = offset(offset(raw, -2.5), 2.5)
   }
   feed_block_core = cut(feed_block_plan, depth: 25.5)
@@ -365,9 +365,9 @@ part "Crankcase, right half" {
   // why: a relief valve is screwed into the pressure drilling from the floor of the clutch chest, between the pump and the filter, and opens when the pressure passes its setting. It is meant to protect the filter, the galleries and the pump drive from a cold-start pressure peak (not tested). It is reached with the clutch cover off
   // why: the valve used to spill into the clutch chest. With cold oil that is up to 16 l/min, more than the chest's scavenge rotors can take away (calculated, tools/budgets). The valve now stands in a closed cavity: its nose seals in the bore to the drilling, its washer seals the outer end, and the oil leaves through a passage into the tank feed slot, back to the pump's inlet
   // rough: the opening pressure, 500 kPa, is assumed. The passage and the slot are one core, which the bore for the valve opens at the top; the core's supports are not worked out
-  sketch relief_boss_plan on yz(-60) { boss = circle(r: 11, center: [-16.08, -55.23]) }
+  sketch relief_boss_plan on yz(-60) { boss = circle(r: 13, center: [-16.08, -55.23]) }
   relief_boss = extrude(relief_boss_plan, 15, down: true)
-  relief_rib = tube(along: [[-65, -16.08, -58], [-65, -16.08, -67], [-50, -19.08, -86]], d: 15, bend: 10)
+  relief_rib = tube(along: [[-65, -16.08, -58], [-65, -16.08, -67], [-50, -19.08, -86]], d: 18, bend: 10)
   frame relief_seat = place(origin: [-75, -16.08, -55.23], z: [-1, 0, 0], x: [0, 1, 0])
   relief_tap = hole(relief_seat, at: [0, 0], thread: "M16x1.5", depth: 13.5, thread_depth: 7.5)
   relief_nose = cut(along: [[-62, -16.08, -55.23], [-55, -16.08, -55.23]], d: 11)
