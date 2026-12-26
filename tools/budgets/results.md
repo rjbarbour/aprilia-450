@@ -198,14 +198,14 @@ Outside air can push with about 100 kPa at most, and a pump stops filling well b
 
 **Between the pump and the bearings.** Pressures in kPa. The relief valve sits before the filter: it holds 600 kPa at the pump and spills what the engine does not take. The filter element is new.
 
-| State | Flow to the bearings, heads and piston jets, l/min | Lost, pump to filter | Lost in the filter element | Lost on the way round the cooler, without its core | Lost in the clean gallery | Left for the bearings |
+| State | Flow to the bearings, heads and piston jets, l/min | Lost, pump to filter | Lost in the filter element | Lost on the way round the cooler and through it | Lost in the clean gallery | Left for the bearings |
 |---|---|---|---|---|---|---|
-| Hot, 9,000 rpm, no bypass | 9.90 | 33 | 9 | 66 | 8 | 484 |
+| Hot, 9,000 rpm, no bypass | 9.84 | 33 | 9 | 72 | 8 | 479 |
 | Near 0 °C, 1,900 rpm, no bypass | 0.94 | 97 | 181 | 0 | 21 | 302 |
 | Near 0 °C, 5,000 rpm, no bypass | 1.12 | 114 | 214 | 0 | 25 | 247 |
 | Near 0 °C, 5,000 rpm, with a bypass | 1.35 | 138 | 100 | 0 | 30 | 332 |
 
-With hot oil at the rev limit the bearings get about 484 kPa, so the 400 kPa used above can be had. With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least 247 kPa through the 6 mm drilling. The piston jets open at 200 kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.
+With hot oil at the rev limit the bearings get about 479 kPa, so the 400 kPa used above can be had. With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least 247 kPa through the 6 mm drilling. The piston jets open at 200 kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.
 
 **The filter needs a bypass because it can block.** The element drawn has about 71 cm² of paper, and a blocked element would stop the oil to every bearing. With oil near 0 °C a new element loses 214 kPa, so the bypass opens then too, and part of the oil passes unfiltered until it warms. The bearings would keep at least 247 kPa without it. A valve that opens at 100 kPa across the element needs a port of at least 5.1 mm to pass the pump's whole delivery when hot.
 
@@ -219,12 +219,12 @@ With hot oil at the rev limit the bearings get about 484 kPa, so the 400 kPa use
 | 5,000 | Inlet | 2 | 265 | 103 | 35 | 15 | 111 | 0.79 |
 | 5,000 | Front exhaust | 1 | 297 | 103 | 13 | 11 | 169 | 0.97 |
 | 5,000 | Pipe | 1 | 265 | 101 | 5 | 24 | 135 | 0.87 |
-| 9,000 | Inlet | 2 | 410 | 103 | 68 | 26 | 213 | 1.09 |
-| 9,000 | Front exhaust | 1 | 475 | 103 | 26 | 20 | 325 | 1.35 |
-| 9,000 | Pipe | 1 | 410 | 101 | 9 | 40 | 259 | 1.20 |
+| 9,000 | Inlet | 2 | 405 | 103 | 67 | 26 | 210 | 1.08 |
+| 9,000 | Front exhaust | 1 | 469 | 103 | 25 | 20 | 320 | 1.34 |
+| 9,000 | Pipe | 1 | 405 | 101 | 9 | 40 | 255 | 1.19 |
 
 
-The oil for the rear valves and the rear cylinder head passes behind the left main bearing's shell. The pressure there is 281 of the gallery's 302 kPa at 5,000 rpm and 439 of the gallery's 484 kPa at 9,000 rpm.
+The oil for the rear valves and the rear cylinder head passes behind the left main bearing's shell. The pressure there is 281 of the gallery's 302 kPa at 5,000 rpm and 434 of the gallery's 479 kPa at 9,000 rpm.
 
 
 Each spring opens its valve at 200 kPa and lets the ball lift by 0.6 mm. It has to keep that lift before its coils touch, and stay under a shear stress of about 945 MPa (recalled for spring wire).
@@ -236,7 +236,7 @@ Each spring opens its valve at 200 kPa and lets the ball lift by 0.6 mm. It has 
 | Pipe | 0.3 x 3.8 | 5.3 | 11.6 | 8.6 | 2.2 | 1.06 | 0.35 | 472 |
 
 
-**Relief valve.** At the rev limit it has to spill 2.4 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.7 mm. The drawn cartridge, M16 with a nose 11 mm across, has room for that. The oil goes back to the pump's inlet through a passage of 8 mm bore, which loses 0 kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose 165 kPa, and the pressure at the pump would rise by as much.
+**Relief valve.** At the rev limit it has to spill 2.5 l/min of hot oil. With cold oil and the engine revved it may have to spill nearly all the pump sweeps, 16 l/min, which needs a port of at least 3.7 mm. The drawn cartridge, M16 with a nose 11 mm across, has room for that. The oil goes back to the pump's inlet through a passage of 8 mm bore, which loses 1 kPa with hot oil. With oil near 0 °C and all the oil spilled at the rev limit it would lose 165 kPa, and the pressure at the pump would rise by as much.
 
 **The pump's four rotor sets.** Each set is sized at the speed that asks most of it for each turn, from the four speeds above. Each scavenge set is taken to sweep 2.5 times its oil, because it also draws air.
 

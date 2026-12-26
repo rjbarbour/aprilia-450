@@ -131,7 +131,7 @@
     "filter_bore": {"from": "model/source/case_right.part.txt", "match": "dirty_gallery = cut\\(.*d: ([\\d.]+)\\)"},
     "gallery_bore": {"from": "model/source/case_right.part.txt", "match": " gallery = cut\\(.*d: ([\\d.]+)\\)"},
     "relief_opens": {"from": "model/source/relief_valve.part.txt", "match": "opening at (\\d+) kPa", "note": "kPa, between the pump and the filter; the setting is assumed"},
-    "cooler_way": {"value": [9.9, 65.8, 1.85], "unit": "l/min, kPa lost on the way round the oil cooler at that flow without the core itself, and the power of the flow that the loss follows", "status": "calculated by model/checks/coolerflow.py for hot oil; the core's own loss is not known"},
+    "cooler_way": {"value": [9.9, 72.6, 1.85], "unit": "l/min, kPa lost on the way round the oil cooler and through its core at that flow, and the power of the flow that the loss follows", "status": "calculated by model/checks/coolerflow.py for hot oil; the core's share is read off its maker's graphs (documented)"},
     "relief_rise": {"value": 1.1, "unit": "ratio: pressure at which the valve passes its full flow, over its opening pressure", "status": "assumed"},
     "element_out": {"from": "model/source/filter_element.part.txt", "match": "circle\\(d: ([\\d.]+)\\) - circle"},
     "element_in": {"from": "model/source/filter_element.part.txt", "match": "circle\\(d: [\\d.]+\\) - circle\\(d: ([\\d.]+)\\)"},
