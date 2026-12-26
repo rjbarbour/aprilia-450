@@ -258,12 +258,14 @@ part "Crankcase, left half" {
   bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 14)
   // why: the oil tube for the rear cylinder head ends in a sharp corner on the bearing wall, where the first 8 mm wall had its highest stress (#14), so that corner and the tube's foot are rounded
   head_feed_end = fillet(edges(near: [53, 5, 58.7]), 3)
-  tube_foot = fillet(edges(near: [49, -2, 45]), 2.5)
-  // why: a pocket 8 mm wide behind the wall, beside the notch, ended in a square corner with a fatigue factor of 1.24 on a fine mesh, against a target of 1.5 (calculated, #14). A radius of 2.5 mm there raised it only to 1.39, so the pocket is filled
-  sketch wall_pocket_fill_plan on yz(45) { fill = polygon([[-7, 26], [10, 26], [10, 46], [-1.5, 46]]) - ((round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66))) }
+  // why: a pocket 8 mm wide behind the wall, beside the notch, ended in a square corner with a fatigue factor of 1.24 on a fine mesh, against a target of 1.5 (calculated, #14). The pocket is filled
+  sketch wall_pocket_fill_plan on yz(45) { fill = polygon([[-7, 26], [10, 26], [10, 46], [-1.5, 46]]) - (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66)) }
   wall_pocket_fill = extrude(wall_pocket_fill_plan, 4)
-  wall_pocket_foot = fillet(edges(near: [49, -2.5, 37]), 2.5)
-  wall_pocket_tip = fillet(edges(near: [49, 0.2, 43.7]), 2)
+  // why: the radii at the tube's foot and at the filled pocket met and left a ridge 0.6 mm wide, with a factor of 1.0 (calculated, #14). The corner of the chest beside the tube is filled to the chest's outer wall, with a hollow face of 12 mm radius
+  sketch wall_web_plan on yz(49) { web = (polygon([[-10, 27], [-6, 34], [-2, 42.4], [0, 46], [12, 46], [12, 27]]) - (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66))) + (polygon([[-2, 43], [-2, 55], [0, 60], [12, 60], [12, 37.7], [0, 38]]) - circle(r: 12, center: [16.3, 49.3])) }
+  wall_web = extrude(wall_web_plan, 11.5)
+  tube_foot = fillet(edges(near: [49, -2, 45]) + edges(near: [49, 6, 42]), 2.5)
+  wall_web_foot = fillet(edges(near: [49, 12, 33]) + edges(near: [60, 12, 33]), 3)
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 2.5)
   // why: the studs' M10 ends had 22 mm of thread, which was too little for the force in a hot stud (#252). An M12 end 30.5 mm deep takes its place, and the hole is opened out for the first 1.5 mm so that the thread does not lift the joint face
@@ -310,8 +312,8 @@ part "Crankcase, left half" {
   // Two bosses for the sprocket guard screws, ahead of the sprocket and outside the chain
   sketch guard_boss_plan on yz(57) { bosses = circle(d: 13, center: [116.23, 78.42]) + circle(d: 14, center: [109.5, 73]) + circle(d: 13, center: [108.83, -10.57]) }
   guard_bosses = extrude(guard_boss_plan, 9)
-  // why: the end wall beside the output shaft's bearing bends most here, so the corner between the upper boss and the chest's wall is rounded, by 1 mm so that it stays clear of the guard's ear (#207)
-  guard_boss_corner = fillet(edges(near: [66, 106.361, 73.382]), 1)
+  // why: the end wall beside the output shaft's bearing bends most here, so the corner between the upper boss and the chest's wall is rounded, by 2 mm. The guard's ear is relieved to stay clear of it (#207)
+  guard_boss_corner = fillet(edges(near: [66, 106.361, 73.382]), 2)
   frame guard_face = place(origin: [66, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   // why: 8 deep, so that the lower hole stops short of the input shaft's bearing seat. The guard's screws go 6 mm into the case
   guard_taps = hole(guard_face, at: [[116.23, 78.42], [108.83, -10.57]], thread: "M6", depth: 8, thread_depth: 6.8)
