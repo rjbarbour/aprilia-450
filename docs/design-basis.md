@@ -19,6 +19,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 11. **These parts of the custom engine are calculated to be below their strength target, or have almost nothing in hand.** The factors are calculated and the target of 1.5 is assumed. The section named in each line gives the sources:
    - The piston meets the target only with oil jets on both sides of its pin, which are now drawn (D-72). With them its lowest fatigue factor is 1.51, at the roots of the ring grooves, against 1.5. Without them it is about 1.3 (D-73, section 13).
    - The primary gears have about 1% in hand against pitting of the tooth faces over 500 hours. In bending they reach 1.60 (D-54, section 10).
+   - The rod cap has a fatigue factor of 1.34 beside each bolt's head, with 32.3 kN in the bolt. With 24 kN in the bolt it has 1.50 (#317, section 4).
    - The alternator rotor's joint passes 1.12 times its highest torque by friction, and 1.48 times with retaining compound (D-52, section 4).
    - The left end wall of the gearbox, now thicker, has a fatigue factor of 1.51 in second gear at 47.5 N m, against 1.5 (D-63, section 9).
    - Two pockets in the side chests of the cases had square corners below the target. With the radii now drawn, the lowest factor is 1.56 on the left and 1.82 on the right. A solve of the whole case on the drawn shape still has to confirm the 1.56 (#14, [record](../model/checks/results-14/chest_pockets.txt)).
@@ -30,6 +31,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 | Unsettled part | Issue | Where it matters |
 |---|---|---|
 | Relief valve, thermostat valve and the springs of the piston oil jets' valves | #296 | Section 7 |
+| Rod bolts' force, or the shape of the rod cap's bolt pocket | #317 | Section 4 |
 | Radiators, thermostat and their hoses | #297 | Section 8 |
 | Cases: lower rear mounts, and a solve of the whole case with the firing loads on the drawn shape | #14 | Section 9 |
 | Piston: its small margin depends on the cooling by the oil jets, which is calculated for a flat plate (D-72) | #250 | Section 13 |
@@ -172,7 +174,7 @@ Both engines keep the original's V angle ([README](../README.md)), with both rod
 | Lowest factor round the balance plugs, with their press fit (D-50) | 2.04 on the upper torque estimate, at 9,000 rpm | not applicable |
 | Lowest factor of the rod with its cap, strongest cycles; target 1.5 (assumed) | 2.03 on the upper torque estimate, at 9,000 rpm | inertia load cut to 76% of that at 11,500 rpm |
 | The same at 9,900 rpm with no gas load | 2.27 | not worked out |
-| Lowest factor of the cap where a bolt's head sits in it, average cycle; target 1.5 (assumed) | 1.56 on the upper torque estimate, at 9,000 rpm ([record](../model/checks/results-1798161279-c80a/rod_joint.txt)) | not worked out |
+| Lowest factor of the cap where a bolt's head sits in it, average cycle; target 1.5 (assumed) | 1.34 on the upper torque estimate, at 9,000 rpm, with the 32.3 kN of D-60 in each bolt ([record](../model/checks/results-318/rod_joint.txt)). This is below the target, and #317 is open for it | not worked out |
 | Rod bolts, fatigue factor (D-60) | 2.0 at 9,000 rpm, 1.6 at 9,900 rpm | not worked out |
 
 All are calculated: balance in [`tools/cranktrain`](../tools/cranktrain/results.md); the crank on the average cycle, in the strongest cycles and [round the plugs](../model/checks/results-1798161279-c80a/crank_fatigue.txt), and [at the oil holes](../model/checks/results-1798161279-c80a/crank_oil_holes.txt); the [rod in the strongest cycles](../model/checks/results-1798156838-e9d7/rod_fatigue.txt) and, as drawn before D-60, [at 9,900 rpm](../model/checks/results-1798089238-b311/rod_fatigue.txt); the [rod bolts](../model/checks/results-1798156838-e9d7/rod_bolts.txt); and the modified engine in [`tools/modified`](../tools/modified/results.md). The strengths are assumed or recalled.

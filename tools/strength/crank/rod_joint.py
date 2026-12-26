@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fatigue of the connecting rod and its cap as two parts, held together by the bolts.
 
-    python3 tools/strength/crank/rod_joint.py ROD.msh PRESSURES.npz [--cases upper_9000,upper_6000*1.2]
+    python3 tools/strength/crank/rod_joint.py ROD.msh PRESSURES.npz [--cases upper_9000,upper_6000*1.2] [--preload 32300]
 
 ROD.msh comes from rod_joint_mesh.py and PRESSURES.npz from tools/strength/pressures.py. rod.py takes the rod and cap as one
 piece and leaves out the bolts, so it cannot show the stress where a bolt head sits in the cap. Here the joint can open but does
@@ -74,7 +74,8 @@ def pin_bends(x, s):
 class Rod:
     """The two halves, how much they give at each patch, and the loads on them."""
 
-    def __init__(self, mesh, length):
+    def __init__(self, mesh, length, preload=PRELOAD):
+        self.preload = preload
         self.F = F = Fem(mesh, MODULUS, POISSON)
         X, C = F.X, F.centre
         round_face, r_big, r_small = np.abs(F.normal[:, 0]) < .3, np.hypot(C[:, 1], C[:, 2]), np.hypot(C[:, 1], C[:, 2]-length)
@@ -157,7 +158,35 @@ class Rod:
         self.mass = 2*DENSITY*F.W.sum()
         self.middle = self.body["spin"][:, 2].sum()*2/self.mass
         self.inertia = -2*(self.body["turn"]*np.c_[X[:, 0]*0, -X[:, 2], X[:, 1]]).sum()
-        self.steady = F.surface(bore, lambda p: np.c_[p[:, 0]*0, p[:, 1:]/np.linalg.norm(p[:, 1:], axis=1)[:, None]])*CRUSH + sum(self.bolts)*PRELOAD/2
+        self.steady = F.surface(bore, lambda p: np.c_[p[:, 0]*0, p[:, 1:]/np.linalg.norm(p[:, 1:], axis=1)[:, None]])*CRUSH
+        self.steady = self.steady + sum(self.bolts)*self.tighten()/2
+
+    def tighten(self):
+        """The pull to put on each bolt, N, so that the preload is left in it at rest.
+
+        The bolts are springs in the equations, so a bolt that pulls the rod and cap together also slackens as they give."""
+        both = sum(self.bolts)
+        moved = self.solve(np.stack([self.steady.ravel(), both.ravel()], 1))
+        gaps, shorter = self.push[:, self.joint].T @ moved, both.ravel() @ moved
+        gives, pull = self.gives[self.joint, self.joint], self.preload
+        for _ in range(20):
+            gap, on = gaps @ [1, pull/2], np.ones(len(gaps), bool)
+            for _ in range(60):
+                size = np.zeros(len(gap))
+                size[on] = np.linalg.solve(gives[np.ix_(on, on)], -gap[on])
+                new = np.where(on, size > 0, gives @ size + gap < 0)
+                if (new == on).all():
+                    break
+                on = new
+            else:
+                raise RuntimeError("the search for the patches of the joint that touch did not settle")
+            # the two bolts together, in half the rod
+            left = pull - self.bolt_gives*(shorter @ [1, pull/2] + gaps[:, 1] @ size)
+            if abs(left-self.preload) < 1:
+                log("each bolt is pulled with %.1f kN, which leaves %.1f kN in it; the shells and the bolts press the joint together with %.1f kN" % (pull/1e3, left/1e3, 2*size.sum()/1e3))
+                return pull
+            pull += self.preload-left
+        raise RuntimeError("the pull on the bolts did not settle")
 
     def area_of(self, faces):
         """The nodes that carry an even pressure on these faces, and the area that each carries."""
@@ -238,11 +267,12 @@ if __name__ == "__main__":
     ask.add_argument("mesh")
     ask.add_argument("pressures")
     ask.add_argument("--cases", default="upper_9000")
+    ask.add_argument("--preload", type=float, default=PRELOAD, help="force left in each tightened bolt at rest, N")
     a = ask.parse_args()
     spec = lc.json.loads((lc.ROOT/"tools/cranktrain/inputs.json").read_text())
     _, size = lc.custom_train()
     piston = lc.bl.value(spec["masses"]["piston_group"], "piston_group")/1e6       # g to tonnes
-    rod, pressures = Rod(a.mesh, size["rod"]), np.load(a.pressures)
+    rod, pressures = Rod(a.mesh, size["rod"], a.preload), np.load(a.pressures)
     log("rod with cap: %.1f g" % (rod.mass*1e6))
     F = rod.F
     # nearly flat elements give false stress, so their nodes are left out
