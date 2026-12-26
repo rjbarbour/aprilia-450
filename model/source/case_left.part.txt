@@ -258,12 +258,14 @@ part "Crankcase, left half" {
   bearing_wall_notch = cut(bearing_wall_notch_plan, depth: 14)
   // why: the oil tube for the rear cylinder head ends in a sharp corner on the bearing wall, where the first 8 mm wall had its highest stress (#14), so that corner and the tube's foot are rounded
   head_feed_end = fillet(edges(near: [53, 5, 58.7]), 3)
-  tube_foot = fillet(edges(near: [49, -2, 45]), 2.5)
-  // why: a pocket 8 mm wide behind the wall, beside the notch, ended in a square corner with a fatigue factor of 1.24 on a fine mesh, against a target of 1.5 (calculated, #14). A radius of 2.5 mm there raised it only to 1.39, so the pocket is filled
-  sketch wall_pocket_fill_plan on yz(45) { fill = polygon([[-7, 26], [10, 26], [10, 46], [-1.5, 46]]) - ((round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66))) }
+  // why: a pocket 8 mm wide behind the wall, beside the notch, ended in a square corner with a fatigue factor of 1.24 on a fine mesh, against a target of 1.5 (calculated, #14). The pocket is filled
+  sketch wall_pocket_fill_plan on yz(45) { fill = polygon([[-7, 26], [10, 26], [10, 46], [-1.5, 46]]) - (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66)) }
   wall_pocket_fill = extrude(wall_pocket_fill_plan, 4)
-  wall_pocket_foot = fillet(edges(near: [49, -2.5, 37]), 2.5)
-  wall_pocket_tip = fillet(edges(near: [49, 0.2, 43.7]), 2)
+  // why: the radii at the tube's foot and at the filled pocket met and left a ridge 0.6 mm wide, with a factor of 1.0 (calculated, #14). The corner of the chest beside the tube is filled to the chest's outer wall, with a hollow face of 12 mm radius
+  sketch wall_web_plan on yz(49) { web = (polygon([[-10, 27], [-6, 34], [-2, 42.4], [0, 46], [12, 46], [12, 27]]) - (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66))) + (polygon([[-2, 43], [-2, 55], [0, 60], [12, 60], [12, 37.7], [0, 38]]) - circle(r: 12, center: [16.3, 49.3])) }
+  wall_web = extrude(wall_web_plan, 11.5)
+  tube_foot = fillet(edges(near: [49, -2, 45]) + edges(near: [49, 6, 42]), 2.5)
+  wall_web_foot = fillet(edges(near: [49, 12, 33]) + edges(near: [60, 12, 33]), 3)
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 2.5)
   // why: the studs' M10 ends had 22 mm of thread, which was too little for the force in a hot stud (#252). An M12 end 30.5 mm deep takes its place, and the hole is opened out for the first 1.5 mm so that the thread does not lift the joint face

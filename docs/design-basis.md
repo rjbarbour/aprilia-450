@@ -23,6 +23,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
    - The alternator rotor's joint passes 1.12 times its highest torque by friction, and 1.48 times with retaining compound (D-52, section 4).
    - The left end wall of the gearbox, now thicker, has a fatigue factor of 1.51 in second gear at 47.5 N m, against 1.5 (D-63, section 9).
    - Two pockets in the side chests of the cases had square corners below the target. With the radii now drawn, the lowest factor is 1.56 on the left and 1.82 on the right. A solve of the whole case on the drawn shape still has to confirm the 1.56 (#14, [record](../model/checks/results-14/chest_pockets.txt)).
+   - The top of the left main bearing's wall had a factor of 1.0 beside the oil tube. With the corner now filled, the lowest factor there is 1.55 (#14, [record](../model/checks/results-14/left_wall_ridge.txt)).
    - The lower rear mounts have a fatigue factor of 1.32 on the left and 1.40 on the right if a hard landing is repeated without limit (#14, section 9).
    - The right upper mount lug is not shown to carry its load on any frame stiffness tried (D-42, section 9).
 
