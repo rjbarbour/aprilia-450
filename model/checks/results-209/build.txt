@@ -1,0 +1,10 @@
+Build of model/source on the branch for issue #209, before it was saved to the live design.
+586 bodies, 40.371 kg. No overlaps at the drawn pose, in the quick look at the meshes. No problem in the build steps.
+The bodies whose mass differs from version 1798177608-8e28, in grams:
+
+starting.starter: 901.4 (was 902.3)
+starting.starter_idler_a: 119.7 (was 130)
+starting.starter_idler_b: 63.3 (was 56.5)
+starting.sprag_gear: 184.4 (was 201.8)
+starting.sprag_cage: 94.6 (was 72.8)
+starting.sprag_ring: 163.8 (was 155.7)
