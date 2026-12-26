@@ -586,6 +586,8 @@ part "Crankcase, left half" {
   rear_lug_corner = cut(rear_lug_corner_plan, depth: 12, both: true)
   // why: the recess for the frame's lug met the lug's side in a square corner, where the calculated stress rose without limit (#14)
   rear_lug_roof = fillet(edges(near: [31.5, 197.6, -55]), 3)
+  // A groove of 5 mm radius along the recess's roof, 2 mm deep in the lug's side, spreads the stress of a hard landing over more metal. It meets the roof without a step, so the frame's lug keeps its room. It leaves 8 mm of flat face above the bolt's centre line, and it starts behind the gearbox's hollow, so that the 5 mm wall there keeps its thickness (#14)
+  rear_lug_groove = cut(along: [[40.5, 163, -69], [34.5, 177, -69], [34.5, 201, -59], [34.5, 222, -59]], d: 10, bend: 7)
   rear_bore = cut(along: [[-1, rear_y, rear_z], [61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[67, top_y, top_z], [80, top_y, top_z]], d: 10.6)
 
@@ -927,6 +929,8 @@ part "Crankcase, right half" {
   rear_lug_corner = cut(rear_lug_corner_plan, depth: 12, both: true)
   // why: as in the left half, a radius where the recess for the frame's lug meets the lug's side (#14)
   rear_lug_roof = fillet(edges(near: [-31.5, 197.6, -55]), 3)
+  // The groove is the left half's, mirrored (#14)
+  rear_lug_groove = cut(along: [[-40.5, 163, -69], [-34.5, 177, -69], [-34.5, 201, -59], [-34.5, 222, -59]], d: 10, bend: 7)
   rear_bore = cut(along: [[1, rear_y, rear_z], [-61, rear_y, rear_z]], d: 10.6)
   top_bore = cut(along: [[-67, top_y, top_z], [-80, top_y, top_z]], d: 10.6)
 
