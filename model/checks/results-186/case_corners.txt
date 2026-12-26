@@ -57,3 +57,6 @@ That solve used the shape of commit dac022b, which has the grooves at the lower 
   right lower rear mount   (-29.7, 196, -60)    5.8 kN on 1 and 0.6 mm elements
   left upper lug           (71.6, -20.2, 142)   5.8 kN on 1 mm and 5.9 kN on 0.6 mm elements
 A hard landing is taken as 6.5 kN (assumed).
+
+Flat face round the bolt's hole at the lower rear mounts, measured on the STEP files of both halves (bolt's hole 10.6 mm across, its axis at y 185.4, z -78.7):
+  the face's nearest edge is 7.3 mm behind the bolt's axis and 8.2 mm above it, so the face is 2.0 mm wide behind the hole and 2.9 mm above it, in both halves.
