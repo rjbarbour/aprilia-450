@@ -36,10 +36,15 @@ part "Connecting rod" {
   // why: the rods are guided sideways at the crankpin, where the faces are larger and get more oil. The two big ends together have 0.5 mm of float between the webs. It was 2.0 mm, and the small ends then touched the piston first, titanium on aluminium. Each small end now clears its piston by 1.0 mm on each side
   sketch guide_plan on yz { guide = circle(r: big_d / 2 + 5) }
   guide = extrude(guide_plan, big_width, both: true)
-  sketch small_near_plan on yz(width / 2 + 0.2) { trim = rect(40, 40, center: [0, length + 4]) }
-  small_near = cut(small_near_plan, depth: (width - small_width) / 2 + 0.2)
-  sketch small_far_plan on yz(-small_width / 2) { trim = rect(40, 40, center: [0, length + 4]) }
-  small_far = cut(small_far_plan, depth: (width - small_width) / 2 + 0.2)
+  // why: each side face runs down to the narrower small end on a slope 4 mm long. A square step there raised the stress as the mesh was made finer
+  let small_x = small_width / 2
+  let slope = (width - small_width) / 8
+  let small_from = length - 16
+  sketch small_plan on xz {
+    near = polygon([[small_x, small_from], [small_x, length + 24], [small_x + 2, length + 24], [small_x + 2, small_from - 2 / slope]])
+    far = polygon([[-small_x, small_from], [-small_x, length + 24], [-small_x - 2, length + 24], [-small_x - 2, small_from - 2 / slope]])
+  }
+  small_sides = cut(small_plan, depth: 44, both: true)
   big_bore = cut(along: [[-20, 0, 0], [20, 0, 0]], d: big_d)
   // why: the small end is oiled by splash and by the oil thrown off the crankpin, through a hole in its top
   small_bore = cut(along: [[-20, 0, length], [20, 0, length]], d: small_d + 2 * bush_wall)

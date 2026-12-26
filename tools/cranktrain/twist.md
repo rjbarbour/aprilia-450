@@ -12,22 +12,22 @@ Written by `twist.py`; do not edit by hand. Every figure is calculated. The pres
 
 ## Natural frequencies
 
-The lowest is 1,036 Hz, in which the rotor twists against the crank. The next is 1,971 Hz, in which the clutch basket and the crank move against each other. The gas pressure drives the crank at every multiple of half its speed. A resonance falls where such a multiple meets a natural frequency.
+The lowest is 1,035 Hz, in which the rotor twists against the crank. The next is 1,971 Hz, in which the clutch basket and the crank move against each other. The gas pressure drives the crank at every multiple of half its speed. A resonance falls where such a multiple meets a natural frequency.
 
 | Pulses in each turn | Speed at which it meets the lowest frequency, rpm |
 |---|---|
-| 12 | 5,178 |
+| 12 | 5,177 |
 | 11.5 | 5,403 |
 | 11 | 5,648 |
 | 10.5 | 5,917 |
 | 10 | 6,213 |
 | 9.5 | 6,540 |
 | 9 | 6,903 |
-| 8.5 | 7,310 |
+| 8.5 | 7,309 |
 | 8 | 7,766 |
 | 7.5 | 8,284 |
 | 7 | 8,876 |
-| 6.5 | 9,559 |
+| 6.5 | 9,558 |
 
 ## Torque between the rotor and the crank
 
@@ -56,7 +56,7 @@ The engine's torque is held to 42 N m, as in `tools/loadcases`, and the pressure
 
 | Rotor | Lowest frequency, Hz | Rotor to crank with 1% damping, N m | With 2% damping, N m |
 |---|---|---|---|
-| As drawn | 1,036 | 304 at 8,250 rpm | 234 at 8,250 rpm |
+| As drawn | 1,035 | 304 at 8,250 rpm | 234 at 8,250 rpm |
 | Rotor 150 kg mm² lighter | 1,059 | 292 at 8,450 rpm | 221 at 8,450 rpm |
 | Rotor 300 kg mm² lighter | 1,085 | 272 at 8,650 rpm | 208 at 8,650 rpm |
 | Rotor 500 kg mm² lighter | 1,125 | 247 at 9,000 rpm | 188 at 8,950 rpm |
@@ -69,7 +69,7 @@ Raised inlet, 2% damping. The design basis asks for up to half as much inertia a
 
 | Change | Lowest frequency, Hz | Rotor to crank, N m | Pinion to clutch basket, N m at the crank |
 |---|---|---|---|
-| As drawn | 1,036 | 190 at 8,250 rpm | 89 |
+| As drawn | 1,035 | 190 at 8,250 rpm | 89 |
 | 250 g ring on the rotor at 55 mm radius | 948 | 277 at 8,750 rpm | 88 |
 | Half as much again, all on the rotor | 836 | 376 at 7,700 rpm | 95 |
 | Half as much again, all on the crank webs | 973 | 160 at 8,950 rpm | 76 |
