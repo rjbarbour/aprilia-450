@@ -29,6 +29,7 @@ run python3 -m unittest discover -s tools/duty
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
 run python3 -m unittest discover -s tools/breather
+run python3 -m unittest discover -s tools/budgets
 run python3 -m unittest discover -s model/checks
 run python3 -m unittest discover -s model/generators
 run python3 -m unittest discover -s model/original

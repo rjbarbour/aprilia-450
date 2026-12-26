@@ -356,21 +356,43 @@ def jet_valves(supply, viscosity, bearing, head):
     """
     ways, counts, heads, bore = get("oil", "jet_ways"), get("oil", "valve_jets"), get("oil", "valve_entry"), get("oil", "piston_jet")
     along = lambda name, flow: way_loss(*ways[name][:3], flow, viscosity / 1000, *ways[name][3:])
+    square = 1 / jet_flow(bore, 1) ** 2            # kPa that a jet needs for each l/min squared
+    share = lambda loss, flow: loss(max(flow, 1e-6)) / max(flow, 1e-6)         # a loss as kPa for each l/min, at this flow
     flows, found = {which: jet_flow(bore, supply / 2) for which in counts}, {}
-    for _ in range(60):                # each round takes the losses from the last flows, and moves the flows half way to what the pressure left would give
-        rear = head + sum(counts[which] * flows[which] for which in ("inlet", "pipe"))
-        left = supply - along("main feed", bearing + rear) - along("channel", bearing + rear)
-        for which, flow in flows.items():
+    # Each valve in turn: its losses are written as kPa for each l/min at the last flows, which leaves a quadratic for its flow. In thick oil these
+    # shares do not depend on the flow, so the rounds settle quickly there too.
+    for _ in range(500):
+        most = 0.0
+        for which, count in counts.items():
             seat, room = (get("oil", ("pipe_" if which == "pipe" else "valve_") + k) for k in ("seat", "room"))
-            ball, all_jets = get("oil", "valve_balls")[which], counts[which] * flow
-            before = supply - along("front riser", head + flow) if which == "front exhaust" else left - along("rear riser", rear)
-            at_ball = max(get("oil", "jet_opens") * get("oil", "valve_rise") * (seat / ball) ** 2, way_loss(1, 0, heads, all_jets, viscosity / 1000, math.pi / 4 * (room ** 2 - ball ** 2)))
-            at_seat = way_loss(seat, 0, heads, all_jets, viscosity / 1000)
-            after = along(which, all_jets) + along("shank", flow)
-            at = max(before - at_ball - at_seat - after, 0.0)
-            found[which] = before, at_ball, at_seat, after, at, flow
-            flows[which] = (flow + jet_flow(bore, at)) / 2
-    return found, left
+            ball, was = get("oil", "valve_balls")[which], flows[which]
+            if which == "front exhaust":
+                past, common = head, [lambda flow: along("front riser", flow)]
+                shared = [past]
+            else:
+                other = "pipe" if which == "inlet" else "inlet"
+                past = head + counts[other] * flows[other]
+                common = [lambda flow: along("main feed", flow) + along("channel", flow), lambda flow: along("rear riser", flow)]
+                shared = [bearing + past, past]
+            hold = get("oil", "jet_opens") * get("oil", "valve_rise") * (seat / ball) ** 2
+            beside = lambda flow: way_loss(1, 0, heads, flow, viscosity / 1000, math.pi / 4 * (room ** 2 - ball ** 2))
+            at_seat, after = lambda flow: way_loss(seat, 0, heads, flow, viscosity / 1000), lambda flow: along(which, flow)
+            slopes = [share(loss, base + count * was) for loss, base in zip(common, shared)]
+            held = beside(count * was) < hold
+            fixed = sum(slope * base for slope, base in zip(slopes, shared)) + (hold if held else 0)
+            each = count * (sum(slopes) + share(at_seat, count * was) + share(after, count * was) + (0 if held else share(beside, count * was))) + share(lambda flow: along("shank", flow), was)
+            spare = max(supply - fixed, 0.0)
+            now = 2 * spare / (each + math.sqrt(each ** 2 + 4 * square * spare)) if spare else 0.0
+            flows[which] = (was + now) / 2
+            most = max(most, abs(now - was))
+            before = supply - sum(loss(base + count * was) for loss, base in zip(common, shared))
+            found[which] = before, max(hold, beside(count * was)), at_seat(count * was), after(count * was) + along("shank", was), square * was ** 2, was
+        if most < 1e-6:
+            break
+    else:
+        raise SystemExit("budgets.py: the flows to the piston jets do not settle")
+    rear = head + counts["inlet"] * flows["inlet"] + counts["pipe"] * flows["pipe"]
+    return found, supply - along("main feed", bearing + rear) - along("channel", bearing + rear)
 
 
 def valve_spring(which):

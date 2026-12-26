@@ -201,13 +201,13 @@ Outside air can push with about 100 kPa at most, and a pump stops filling well b
 | State | Flow to the bearings, heads and piston jets, l/min | Lost, pump to filter | Lost in the filter element | Lost in the clean gallery | Left for the bearings |
 |---|---|---|---|---|---|
 | Hot, 9,000 rpm, no bypass | 9.20 | 29 | 8 | 8 | 456 |
-| Near 0 °C, 1,900 rpm, no bypass | 0.78 | 79 | 148 | 17 | 255 |
-| Near 0 °C, 5,000 rpm, no bypass | 0.93 | 96 | 179 | 21 | 201 |
-| Near 0 °C, 5,000 rpm, with a bypass | 1.16 | 119 | 100 | 26 | 250 |
+| Near 0 °C, 1,900 rpm, no bypass | 0.74 | 76 | 142 | 17 | 265 |
+| Near 0 °C, 5,000 rpm, no bypass | 0.95 | 97 | 181 | 21 | 201 |
+| Near 0 °C, 5,000 rpm, with a bypass | 1.09 | 112 | 100 | 24 | 264 |
 
 With hot oil at the rev limit the bearings get about 456 kPa, so the 400 kPa used above can be had. With oil near 0 °C the thick oil leaks out of the bearings slowly, so they still get at least 201 kPa through the 6 mm drilling. The piston jets open at 200 kPa and take what is left over. Their flow is worked out as if the oil were thin, so it is too high for cold oil, and so are the losses in the table.
 
-**The filter needs a bypass because it can block.** The element drawn has about 71 cm² of paper, and a blocked element would stop the oil to every bearing. With oil near 0 °C a new element loses 179 kPa, so the bypass opens then too, and part of the oil passes unfiltered until it warms. The bearings would keep at least 201 kPa without it. A valve that opens at 100 kPa across the element needs a port of at least 5.1 mm to pass the pump's whole delivery when hot.
+**The filter needs a bypass because it can block.** The element drawn has about 71 cm² of paper, and a blocked element would stop the oil to every bearing. With oil near 0 °C a new element loses 181 kPa, so the bypass opens then too, and part of the oil passes unfiltered until it warms. The bearings would keep at least 201 kPa without it. A valve that opens at 100 kPa across the element needs a port of at least 5.1 mm to pass the pump's whole delivery when hot.
 
 **The filter works hard for its size.** At the rev limit each cm² of paper passes 0.13 l/min, against 0.06 to 0.1 in usual car filters. A longer element would last longer; this one should be changed at every oil change.
 
@@ -251,11 +251,11 @@ Each spring opens its valve at 200 kPa and lets the ball lift by 0.6 mm. It has 
 
 | Set | Oil that arrives, l/min | Pressure needed for it, kPa | Oil to fill the set, l/min | Pressure needed for that, kPa | Oil at the limit, l/min |
 |---|---|---|---|---|---|
-| Crank chamber | 0.29 | 2 | 6.0 | 45 | 6.6 |
-| Alternator chest | 0.24 | 17 | 3.0 | 212 | 0.7 |
-| Clutch chest | 0.24 | 2 | 3.0 | 28 | 5.4 |
+| Crank chamber | 0.24 | 2 | 6.0 | 45 | 6.6 |
+| Alternator chest | 0.25 | 18 | 3.0 | 212 | 0.7 |
+| Clutch chest | 0.25 | 2 | 3.0 | 28 | 5.4 |
 
-**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 14.9 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep 3.77 cm³ a turn in place of 1.39, or the chest would fill.
+**The relief valve spills into the pump's inlet, and not into the clutch chest.** With oil near 0 °C the valve spills 15.0 l/min at 9,000 rpm, because thick oil hardly leaks back through the pump and the bearings take little. If that oil fell into the clutch chest, as first drawn, the chest's set would have to sweep 3.78 cm³ a turn in place of 1.39, or the chest would fill.
 
 **Length of the pump.** The widths are for an inner rotor 30 mm across its tips and 20.4 mm across its roots. The four sets are 19.2 mm wide in all, and three plates of 2.2 mm and the body's inner end of 2.5 mm bring that to 28.3 mm. The drawn body is 29.66 mm long, and its snout, 7.1 mm thick, is the fifth plate. The outer rotors turn 2.40 mm off the shaft's axis. The body stands off it by as much, so a 38 mm outer rotor leaves 4 mm of wall. The drawn rotors sweep 0.369 cm³ a turn for each mm of width (calculated from their shapes).
 
