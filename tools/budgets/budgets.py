@@ -557,7 +557,7 @@ def pressure_side(speeds, deliver):
     solved = [settle(*state) for _, *state in states]
     rows = [[state[0], f"{sum(parts.values()):.2f}", *(f"{x:.0f}" for x in (*lost, left))] for state, (parts, lost, left, _) in zip(states, solved)]
     lines = [f"**Between the pump and the bearings.** Pressures in kPa. The relief valve sits before the filter: it holds {relief:.0f} kPa at the pump and spills what the engine does not take. The filter element is new.", ""]
-    lines += table(["State", "Flow to the bearings, heads and piston jets, l/min", "Lost, pump to filter", "Lost in the filter element", "Lost on the way round the cooler, without its core", "Lost in the clean gallery", "Left for the bearings"], rows)
+    lines += table(["State", "Flow to the bearings, heads and piston jets, l/min", "Lost, pump to filter", "Lost in the filter element", "Lost on the way round the cooler and through it", "Lost in the clean gallery", "Left for the bearings"], rows)
     hole = lambda flow, pressure: math.sqrt(4 / math.pi * flow / 60000 / coef / math.sqrt(2 * pressure * 1000 / rho) * 1e6)
     low, high = get("oil", "element_usual")
     most_hot, *cold = (left for _, _, left, _ in solved)
