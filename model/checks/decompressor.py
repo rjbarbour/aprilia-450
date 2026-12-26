@@ -2,7 +2,7 @@
 # and the engine speeds at which the weight lets go and comes back.
 # Reads the shapes from the part files, so it needs no 3D Builds command. Run:  python3 model/checks/decompressor.py
 # Friction in the pivot and in the shaft is left out: it raises the speed at which the weight lets go and lowers the one at which it returns.
-import math, pathlib, re, sys
+import json, math, pathlib, re, sys
 import numpy as np
 MODEL = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(MODEL), str(MODEL / 'generators')]
@@ -17,7 +17,7 @@ CLEARANCE = 0.20                   # mm at the exhaust valve, middle of the 0.17
 CD, N_POLY = 0.6, 1.3              # discharge coefficient of a valve barely open; exponent of compression while cranking
 CRANKING = (300, 450, 600)         # crank rpm
 P0, T0, R_GAS, GAMMA = 101325.0, 293.0, 287.0, 1.4
-RATIO = 11.78                      # compression ratio, measured on the model (model/README.md)
+RATIO = json.loads((paths.REPO / 'tools/cylinder/inputs.json').read_text(encoding='utf-8'))['engines']['custom']['compression_ratio']['value']
 
 def text(part): return (paths.PROJECT / (part + '.part.txt')).read_text(encoding='utf-8')
 def num(src, pattern): return float(re.search(pattern, src).group(1))
@@ -65,6 +65,7 @@ crank_off = np.arange(-60, 60.5, 1.0)                       # crank degrees eith
 rocker = np.array([valve_lift(out, math.radians(d / 2)) for d in crank_off])
 lift = np.clip(rocker - CLEARANCE, 0, None)
 opened = crank_off[lift > 0.005]
+print('Printed by model/checks/decompressor.py. Every figure is calculated from the model\'s sizes, unless its line says that it is assumed or documented.\n')
 print('Lift pin, starting: %.2f mm proud of the %.1f mm base circle. Running: %.2f mm below it' % (proud, BASE_R, BASE_R - inside))
 print('Lift at the exhaust valve, before clearance %.2f mm, after %.2f mm of clearance (assumed) %.2f mm' % (rocker.max(), CLEARANCE, lift.max()))
 print('Valves held open from %.0f to %.0f crank degrees before top dead centre on the compression stroke' % (hold_at - opened[0], hold_at - opened[-1]))
