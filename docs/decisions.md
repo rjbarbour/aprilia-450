@@ -1101,49 +1101,57 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 Reversal: a piston that is measured to run cool enough without the exhaust jets, a jet that loosens in a test, or bought rotors that fit.
 
-## D-73 Rounded pin bosses, opened pin bores and narrower rings for the custom engine's piston (2026-12-25)
+## D-73 Rounded pin bosses, opened pin bores, a thicker ring belt and narrower rings for the custom engine's piston (2026-12-25, changed 2026-12-26)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #250. Nothing has been built or tested. The stresses, factors, temperatures and pressures are calculated and are in [`piston_pin.txt`](../model/checks/results-1798161279-c80a/piston_pin.txt), unless marked. The sizes of the parts are chosen in drafting (assumed) and defined in [`piston.part.txt`](../model/source/piston.part.txt), [`piston_ring.part.txt`](../model/source/piston_ring.part.txt) and [`small_end_bush.part.txt`](../model/source/small_end_bush.part.txt).
 
-**Result.** Every place meets the target factor of 1.5 on the average cycle when two oil jets cool the crown of each piston, one on each side of the pin. The jets are being drawn for issue #296 and are not in the model yet. Without them the roots of the ring grooves reach only 1.26, so the piston depends on oil reaching both sides of the crown. Issue #250 stays open until the jets are settled.
+**Result.** Every place meets the target factor of 1.5 on the average cycle at 5,000, 7,000 and 9,000 rpm when two oil jets cool the crown of each piston, one on each side of the pin (D-72). Without the jets the roots of the ring grooves reach only 1.33 at 9,000 rpm, so the piston depends on oil reaching both sides of the crown.
 
-| Place, average cycle, target 1.5 | No jets | Jets on both sides of the pin, first and finer mesh |
-|---|---|---|
-| Roots of the ring grooves | 1.26, **missed** | 1.51, 1.53 |
-| Pin bores | 1.46, **missed** | 1.56, 1.56 |
-| Everything else: crown, bosses, skirt | 1.71 | 1.86, 2.04 on two of the seven load states |
-| Gudgeon pin, on a recalled strength | 1.82 | 1.71, 1.84 on the same two |
-| Temperature at the crown's centre | 309 °C | 280 °C |
+**What changed on 26 December.** The piston of 25 December does not meet the target. Its figure of 1.51 rested on a cooling of 2,650 W/(m² K), which left out the pressure that the oil loses in the jets' valves and drillings (#312). With the corrected cooling its ring grooves reach 1.35 at 9,000 rpm. The wall behind the grooves is therefore 1 mm thicker, and the two compression rings are 0.3 mm narrower.
+
+| Place, average cycle, target 1.5 | 9,000 rpm, first and finer mesh | 7,000 rpm, first and finer mesh | 5,000 rpm | 9,000 rpm, no jets |
+|---|---|---|---|---|
+| Roots of the ring grooves | 1.61, 1.63 | 1.82, 1.84 | 2.15 | 1.33, **missed** |
+| Pin bores | 1.58, 1.57 | 1.58, 1.57 | 1.67 | 1.50 |
+| Everything else: crown, bosses, skirt | 1.85, 1.83 | 1.97, 1.91 | 2.18 | 1.66 |
+| Gudgeon pin, on a recalled strength | 1.73, 1.73 | 1.72, 1.72 | 1.79 | 1.73 |
+| Temperature at the crown's centre | 296 °C | 275 °C | 255 °C | 319 °C |
+
+Just after a gear change the piston can still have its 9,000 rpm temperature when it takes the push of 7,000 rpm. The pin bores are then at 1.49 and the ring grooves at 1.60. This lasts only until the piston cools, so it is not counted as running that must meet the target.
 
 - **Alloy.** The piston stays in forged 2618. Its hot fatigue strength now has sources: at 10 million cycles 116 MPa at 200 °C, 95 at 250 and 63 at 300 (documented, read from figure 12 of [Han and others, 2026](https://doi.org/10.1002/adem.202503187)), and at 100 million cycles 82 MPa at 200 °C and 49 at 315 (documented, [Giacopini and others, 2015](https://iris.unimo.it/retrieve/e31e1250-9de7-987f-e053-3705fe0a095a/Manuscript_Rev2.pdf)). No equal data was found for 4032, so it is not chosen.
 - **Fault.** The earlier piston had a rounded root on the right boss and a sharp one on the left. The inner edges of its pin bores, its circlip grooves and its ring grooves were sharp too, so no stress there could settle.
 - **Bosses and bores.** Both bosses have the same radii: 4.5 mm where they meet the crown on the inside, 3 mm on the outside and 5 mm at the panels. The circlip grooves are round. Each pin bore opens towards its ends, by 0.015 mm on the radius at the inner end and 0.011 mm at the end of the pin, because the loaded pin bends. The bore should be made to within 0.004 mm of that shape (assumed).
-- **Rings and grooves.** The two compression rings are 2.6 mm wide on the radius instead of 2.9. The gas presses the top ring down on the land below it, and the land bends about the root of the groove. A narrower ring makes that lever shorter. The two upper grooves are 3.3 mm deep instead of 3.5, and their roots are fully round, with a radius of 0.5 mm. The land under the top ring is 3.4 mm thick instead of 3.0, so the second ring sits 0.4 mm lower. The oil ring's groove has a radius of 0.4 mm. Each radius starts 0.23 mm behind its ring. A ring maker lists 1.0 mm rings of 2.6 mm for a 75 mm bore (documented, [RIK ring size list, volume 22](https://www.daitomoparts.com/CostaRica/img/catalogos/Rik/Lista%20de%20Medidas%20Anillos%20RIK%20(Ring%20Size%20List)%20Vol.22.pdf)). None was found listed for 76 mm.
+- **Rings and grooves.** The two compression rings are 2.3 mm wide on the radius instead of 2.9. The gas presses the top ring down on the land below it, and the land bends about the root of the groove. A narrower ring makes that lever shorter. The two upper grooves are 3.0 mm deep instead of 3.5, and their roots are fully round, with a radius of 0.5 mm. The land under the top ring is 3.4 mm thick instead of 3.0, so the second ring sits 0.4 mm lower. The wall of the ring belt is 7.5 mm thick instead of 6.5, which lowers the steady stress from uneven heat at the root of the top groove from 50 to 37 MPa (quick mesh). The oil ring's groove has a radius of 0.4 mm. Each radius starts 0.23 mm behind its ring. A ring maker lists 1.0 mm rings of 2.3 mm for a 75 mm bore (documented, [RIK ring size list, volume 22](https://www.daitomoparts.com/CostaRica/img/catalogos/Rik/Lista%20de%20Medidas%20Anillos%20RIK%20(Ring%20Size%20List)%20Vol.22.pdf)). None was found listed for 76 mm, so the rings may have to be made to order.
 - **Skirt.** The corner where the skirt's side cut meets the ring belt has a radius of 3 mm. It was drawn sharp and reached 1.42 when the piston is pulled down at 9,000 rpm.
 - **Small-end bush.** Its bore opens towards each end by 0.016 mm on the radius. The pin's highest pressure on the bush falls from about 440 to about 170 MPa.
-- **Mass.** The piston weighs 228.5 g, 4.3 g more than before, and its two compression rings weigh about 1 g less together (measured in the model).
-- **Method.** The pin, the bosses and the small end are solved in contact, at the temperatures of full throttle.
-- **Heat.** The heat that each face takes up or gives off is taken from two published piston models, without adjustment, and the burning gas heats the crown alone. Without a jet the crown's centre comes out at 309 °C and the metal above the pin at 235 °C. Both lie inside the ranges documented for car engines with port injection, 270 to 310 °C and 200 to 250 °C ([DieselNet](https://dieselnet.com/tech/combustion_piston-cool.php)). An earlier version of this sum also heated the side of the crown and the top groove with the burning gas. It gave 1.45 at the crown and 1.15 in the grooves of the wider rings.
+- **Mass.** The piston weighs 233 g, 4.5 g more than on 25 December and 8.8 g more than before this decision. Its two compression rings weigh about 1 g less together than on 25 December (measured in the model). The crank's plugs are unchanged. They now give 97% of the best counterweight instead of 98%, and the largest unbalanced force at 9,000 rpm rises from 4.2 to 4.3 kN. The pull on the rod at top dead centre rises by 0.6%, to 16.1 kN ([`tools/cranktrain`](../tools/cranktrain/results.md)).
+- **Method.** The pin, the bosses and the small end are solved in contact, at the temperatures of full throttle. Each speed takes its own gas heat, at the upper estimate of the torque.
+- **Heat.** The heat that each face takes up or gives off is taken from two published piston models, without adjustment, and the burning gas heats the crown alone. Without a jet, at 9,000 rpm and 42 N m, the piston of 25 December came out at 309 °C at the crown's centre and 235 °C above the pin. Both lie inside the ranges documented for car engines with port injection, 270 to 310 °C and 200 to 250 °C ([DieselNet](https://dieselnet.com/tech/combustion_piston-cool.php)). An earlier version of this sum also heated the side of the crown and the top groove with the burning gas. It gave 1.45 at the crown and 1.15 in the grooves of the wider rings.
 
 **What the groove figure depends on.**
 
-1. Each piston has two jets with 1.05 mm holes. Each cools the crown's underside at 2,650 W/(m² K) where its oil lands, between the bosses (calculated for issue #296). Splashed oil cools the rest at 1,000 (documented for a petrol engine). Before the land was made thicker, the grooves reached 1.56 at 3,100, 1.46 at 2,650 and 1.40 at 2,300, so the result follows the cooling closely. The cooling of 2,650 is for the oil pressure at 9,000 rpm. At 5,000 rpm it is 2,220. The gas also heats the piston less there, but that case has not been solved.
-2. One jet on one side is not enough. Even at 3,100 the grooves reached only 1.28 on the land of 3.0 mm, because the other side stays hot.
-3. Part of the stress in the grooves is steady and comes from uneven heat. Hot aluminium creeps, so this part fades. On published creep tests of the alloy at 230 °C ([data](https://doi.org/10.5281/zenodo.15864549)), the factor of 1.51 becomes about 1.7 after 15 hours at full throttle, which is about what 500 hours of riding contain ([`fade.py`](../tools/strength/piston/fade.py)). The table does not count this gain.
+1. Each piston has two jets (D-72). The rear piston gets the least oil. Its jets are taken to cool the crown's underside between the bosses at 2,130 W/(m² K) on the inlet side and 2,330 on the exhaust side at 7,000 and 9,000 rpm, and at 1,650 and 1,790 at 5,000 rpm (calculated for issue #312, with assumed loss factors). Splashed oil cools the rest at 1,000 (documented for a petrol engine). At 2,370 and 2,560 the grooves reach 1.67 at 9,000 rpm. The oil cooler's core must not take more than about 80 kPa, or the jets give less than this (calculated for issue #316).
+2. One jet on one side is not enough. On an earlier shape the grooves reached only 1.28 even at 3,100, because the other side stays hot.
+3. Part of the stress in the grooves is steady and comes from uneven heat. Hot aluminium creeps, so this part fades. On published creep tests of the alloy at 230 °C ([data](https://doi.org/10.5281/zenodo.15864549)), the factor of 1.61 becomes about 1.8 after 15 hours at full throttle, which is about what 500 hours of riding contain ([`fade.py`](../tools/strength/piston/fade.py)). The table does not count this gain.
 
-**Strongest single cycles at 7,000 rpm.** With jets on both sides the factors are 1.35 in the grooves, 1.58 at the crown, 1.10 in the bores and 1.45 in the pin.
+**Strongest single cycles at 7,000 rpm.** The factors are 1.62 in the grooves, 1.61 at the crown, bosses and skirt, 1.05 in the bores and 1.46 in the pin.
 
-**Life.** The strength at 10 million cycles is used, because the engine needs about 3.4 million cycles at full throttle in 500 hours (calculated from the share in section 2 of the design basis). On the strength at 100 million cycles the factors with jets on both sides are 1.29 in the grooves, 1.32 at the crown and 1.11 in the bores.
+**Life.** The strength at 10 million cycles is used, because the engine needs about 3.4 million cycles at full throttle in 500 hours (calculated from the share in section 2 of the design basis). On the strength at 100 million cycles the factors at 9,000 rpm are 1.39 in the grooves, 1.31 at the crown, bosses and skirt and 1.12 in the bores.
 
 | Alternative | Why it was not chosen |
 |---|---|
-| Rings of 2.3 mm on the radius | A quick solve gave 0.05 more in the grooves. Fewer such rings are listed |
+| Rings of 2.6 mm with the wall of 7.5 mm | The grooves reach 1.50 at 9,000 rpm on a quick mesh, which leaves no margin for less oil |
+| Rings of 2.3 mm with the wall of 6.5 mm | 1.45 on a quick mesh |
+| A wall of 8 mm with rings of 2.6 mm | 1.50 on a quick mesh, for 2 g more |
+| A thicker land under the top ring, 3.8 mm | No gain at 9,000 rpm on a quick mesh |
+| A longer valve for the inlet jets | The present piston would reach only 1.40, and the valve would leave 0.7 mm of metal in the left case half (measured in the model, issue #316) |
 | A powder alloy such as DISPAL S232 | It is stronger at 200 °C and expands less ([data sheet](https://www.granges.com/globalassets/09.-kampanjer/04.-granges-powder-metallurgy/03.-portfolio/granges_dispal-s232.pdf)), but no fatigue strength was found for it at 200 to 300 °C, and it stretches only 1% before it breaks when cold |
 | A larger radius under the crown, 6 mm | It added 1.3 g and did not raise the factor in the grooves |
 | Bores opened by 0.025 mm at the inner end | The pin then pressed on a shorter length, and the factor in the bores fell to 1.15 |
 
-**Not covered.** The side force on the skirt, the stress of warming up and cooling down, and the oil film in the bores. How well a narrower ring seals and scrapes has not been worked out. No piston or ring maker has been asked.
+**Not covered.** The side force on the skirt, the stress of warming up and cooling down, and the oil film in the bores. How well a narrower ring seals has not been worked out. A ring of 2.3 mm is about half as stiff as one of 2.9 mm, so it needs a wider free gap to press as hard on the cylinder (calculated from the cube of the width). No piston or ring maker has been asked.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.6 mm.
+Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.3 mm.
