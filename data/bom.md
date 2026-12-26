@@ -8,9 +8,9 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 57 | 268 |
+| Lines | 57 | 269 |
 | Bodies counted in the model | no model | 586 |
-| Standard XV part | 40 | 34 |
+| Standard XV part | 40 | 35 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 28 |
 | Off the shelf | 12 | 128 |
@@ -307,7 +307,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Fuel cap screw | 2 | Socket head cap screw M5 x 14, class 8.8, with a spring washer | Steel | bought | Off the shelf |  |  |
 | Spark plug | 2 | NGK MAR8B-JDS, thread M10 x 1, reach 19 mm, hexagon 14 mm | Steel | bought | Off the shelf | NGK MAR8B-JDS | M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range 8, as the original's; the colder MAR9B-JDS is the next step (D-70) |
 | Spark plug cap, 5 kOhm | 2 |  | Glass-filled polyester, silicone rubber ends | mold | Custom |  | Made to the drawing, because no published cap size was found for the 20 mm tube (#285) |
-| Ignition lead, 7 mm | 2 | Ignition lead, 7 mm, silicone insulation, with a copper core | Silicone-insulated ignition lead | bought | Off the shelf |  | Silicone insulation, copper core. The coils stand on the frame and are not chosen |
+| Ignition lead, 7 mm | 2 | Ignition lead, 7 mm, silicone insulation, with a copper core | Silicone-insulated ignition lead | bought | Off the shelf |  | Silicone insulation, copper core. About 290 mm to the front coil and 650 to 700 mm to the rear one, by the shortest route (D-76). The Aprilia coil is drawn with its own lead, whose length is not published |
 | Alternator rotor | 1 |  | 34CrNiMo6 steel, hardened and tempered | machine then heat_treat then grind | Custom |  | Hub, web and shell in one piece, with eleven teeth for the crank position sensor. Inertia 2,007 kg mm2 with its magnets (calculated, decision D-52) |
 | Alternator rotor magnets, set of 12 | 1 | Twelve arc magnets, 46.5 mm inner radius, 3 thick, 24 long, high-temperature grade | Neodymium magnet | bought | Global parts bin |  | Grade, glue and number of poles are assumed |
 | Alternator stator | 1 | Stator, 12 V, 300 W class, 91 outside, 40 bore, 24 long | Copper and iron | bought | Global parts bin |  | 300 W class. Not chosen: its size is assumed |
@@ -336,6 +336,7 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 
 | Part | Group | Qty | Quantity is | Source | Maker's number | Note |
 | --- | --- | --- | --- | --- | --- | --- |
+| Ignition coil | Fuel, ignition and electrical | 2 | documented | Standard XV part | AP9100429 | The original's own coil, in its own place on the frame. Not drawn. A 3 ohm Dynatek coil is the alternative if the lead is too short (D-76) |
 | Engine mount bolts with nuts | Cases | 2 | documented | Standard XV part |  | Reuse the bike's. Sizes in the reference data, section 6 |
 | Clutch cable | Clutch, gearbox and final drive | 1 | assumed | Off the shelf |  | Not drawn. To suit a 44 mm arm |
 | Exhaust pipe flange, seal ring and screws | Fuel, ignition and electrical | 2 | assumed | Custom |  | One set for each head; not drawn, because the exhaust pipe that they belong to is not drawn. The heads have the original's socket and two threads (measured on the scan; M6 assumed) |
