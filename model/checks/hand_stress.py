@@ -1,8 +1,8 @@
-"""Hand checks of the barrel's bore wall, the gear teeth and the cam chains.
+"""Hand checks of the barrel's bore wall, the timing gears' teeth and the cam chains.
 
     python3 model/checks/hand_stress.py
 
-The head studs are in tools/strength/stud. Needs no build. Sizes are read from the part files. Every load and strength below is marked with its evidence status.
+The head studs are in tools/strength/stud and the primary gears in tools/strength/gears. Needs no build. Sizes are read from the part files. Every load and strength below is marked with its evidence status.
 """
 import math
 import pathlib
@@ -10,12 +10,12 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import light_parts
 import paths
 
 GAS = 7.2                         # MPa on the average cycle at 2,000 rpm (calculated, design basis section 3)
 BARREL_FATIGUE, BARREL_TENSILE = 45, 217  # MPa: assumed; documented for a similar alloy at 150 C (A356 with 0.5% copper, T7, PMC7085052)
-PINION_TORQUE = 93                # N m, calculated: highest between crank and clutch with the raised inlet, 2% damping (tools/cranktrain/twist.md)
-LAY_TORQUE = 26.1                 # N m, calculated by light_parts.py with both camshafts at their worst together
+LAY_TORQUE = light_parts.lay_shaft_torque(light_parts.camshaft_torque())     # N m, calculated with both camshafts at their worst together
 DYNAMIC = 1.25                    # assumed: tooth load over the steady load
 CHAIN_BREAK = 3500                # N, recalled: least breaking load of a 6.35 mm pitch roller chain
 
@@ -57,9 +57,6 @@ def teeth(name, small, large, torque, width, module):
 
 
 print("\nGear teeth, against 430 MPa in repeated bending and 1,500 MPa in contact for case-hardened steel (both recalled)")
-module = read("primary_pinion", r"gear\(\d+, module: ([\d.]+)")
-width = min(read("primary_pinion", r"= extrude\(plan, ([\d.]+)"), read("clutch_basket", r"primary_gear = extrude\(gear_plan, ([\d.]+)"))
-teeth("Primary gears", int(read("primary_pinion", r"gear\((\d+),")), int(read("clutch_basket", r"gear\((\d+),")), PINION_TORQUE, width, module)
 driver, driven = int(read("timing_gear", r"gear\((\d+),")), int(read("lay_gear", r"gear\((\d+),"))
 width = min(read("timing_gear", r"= extrude\(plan, ([\d.]+)") - read("timing_gear", r"narrow_plan on yz\(([\d.]+)\)"),
             read("lay_gear", r"= extrude\(plan, ([\d.]+)") - read("lay_gear", r"web_near_plan on yz\(([\d.]+)\)"))      # the near side is cut back through the teeth

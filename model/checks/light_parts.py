@@ -51,30 +51,40 @@ def camshaft_torque():
     return max((one + np.roll(one, k)).max() for k in range(len(turn)))
 
 
-cams = camshaft_torque()
-chain_ratio = size("lay_shaft", r"s = gear\((\d+), module") / size("cam_sprocket", r"gear\((\d+), module")
-lay = cams * chain_ratio * LOAD_FACTOR
-outside, bore = size("lay_shaft", r"sketch core on yz\(-106\) \{ c = circle\(d: ([\d.]+)\)"), size("lay_shaft", r"bore = cut\(.*d: ([\d.]+)\)")
-print("Hand calculation, nothing built or tested. Assumed inputs are at the head of model/checks/light_parts.py.")
-print(f"Torque that turns both camshafts, with all the lobes at their worst together, running slowly: {cams:.1f} N m. On the lay shaft, with the factor of {LOAD_FACTOR}: {lay:.1f} N m")
-for name, hole in ("solid, as before", 0), (f"{bore:g} mm bore", bore):
-    shear = tube_shear(lay, outside, hole)
-    print(f"Lay shaft, {name}: shear {shear:.0f} MPa, equivalent {shear * 3 ** 0.5:.0f} MPa in plain torsion")
+def lay_shaft_torque(cams):
+    """Torque on the timing lay shaft, N m, from the torque that turns both camshafts, with the allowance for friction and uneven running."""
+    chain_ratio = size("lay_shaft", r"s = gear\((\d+), module") / size("cam_sprocket", r"gear\((\d+), module")
+    return cams * chain_ratio * LOAD_FACTOR
 
-gear = "lay_gear"
-web = size(gear, r"web_near_plan on yz\(([\d.]+)\)"), size(gear, r"web_far_plan on yz\(([\d.]+)\)"), size(gear, r"web_far = cut\(web_far_plan, depth: ([\d.]+)\)")
-thick = web[1] - web[2] - web[0]
-hub = size(gear, r"near_ring = circle\(r: [\d.]+\) - circle\(r: ([\d.]+)\)")
-hole, middle, count = (size(gear, r"spin\(circle\(d: ([\d.]+), center: \[[\d.]+, 0\]\)"), size(gear, r"center: \[([\d.]+), 0\]\), count"), size(gear, r"\), count: (\d+)\)"))
-metal = 2 * math.pi * middle - count * hole
-print(f"Lay gear, web {thick:.0f} mm: shear {lay * 1e3 / (2 * math.pi * hub ** 2 * thick):.1f} MPa at the hub, {lay * 1e3 / middle / (metal * thick):.1f} MPa between the holes")
 
-teeth = size("primary_pinion", r"g = gear\((\d+), module"), size("oil_pump_gear", r"g = gear\((\d+), module")
-speed = CRANK_SPEED * math.pi / 30 * teeth[0] / teeth[1]     # the clutch gear between them does not change the ratio
-pump = OIL * OIL_FLOW / PUMP_EFFICIENCY / speed * LOW_SPEED
-near, far = size("oil_pump_gear", r"web_near_plan on yz\((-[\d.]+)\)"), size("oil_pump_gear", r"web_far_plan on yz\((-[\d.]+)\)") - size("oil_pump_gear", r"web_far = cut\(web_far_plan, depth: ([\d.]+)\)")
-hub = size("oil_pump_gear", r"near_ring = circle\(r: [\d.]+\) - circle\(r: ([\d.]+)\)")
-print(f"Oil pump gear, web {far - near:.0f} mm: {pump:.1f} N m at the pump, shear {pump * 1e3 / (2 * math.pi * hub ** 2 * (far - near)):.1f} MPa at the hub")
+def main():
+    cams = camshaft_torque()
+    lay = lay_shaft_torque(cams)
+    outside, bore = size("lay_shaft", r"sketch core on yz\(-106\) \{ c = circle\(d: ([\d.]+)\)"), size("lay_shaft", r"bore = cut\(.*d: ([\d.]+)\)")
+    print("Hand calculation, nothing built or tested. Assumed inputs are at the head of model/checks/light_parts.py.")
+    print(f"Torque that turns both camshafts, with all the lobes at their worst together, running slowly: {cams:.1f} N m. On the lay shaft, with the factor of {LOAD_FACTOR}: {lay:.1f} N m")
+    for name, hole in ("solid, as before", 0), (f"{bore:g} mm bore", bore):
+        shear = tube_shear(lay, outside, hole)
+        print(f"Lay shaft, {name}: shear {shear:.0f} MPa, equivalent {shear * 3 ** 0.5:.0f} MPa in plain torsion")
 
-out, hole = size("mount_spacer", r"circle\(d: ([\d.]+)\) - circle"), size("mount_spacer", r"- circle\(d: ([\d.]+)\)")
-print(f"Upper mount spacer: a clamp load of {CLAMP / 1e3:g} kN gives {CLAMP / (math.pi / 4 * (out ** 2 - hole ** 2)):.0f} MPa in the tube and on the lugs ({CLAMP / (math.pi / 4 * (18 ** 2 - hole ** 2)):.0f} MPa with the earlier 18 mm tube)")
+    gear = "lay_gear"
+    web = size(gear, r"web_near_plan on yz\(([\d.]+)\)"), size(gear, r"web_far_plan on yz\(([\d.]+)\)"), size(gear, r"web_far = cut\(web_far_plan, depth: ([\d.]+)\)")
+    thick = web[1] - web[2] - web[0]
+    hub = size(gear, r"near_ring = circle\(r: [\d.]+\) - circle\(r: ([\d.]+)\)")
+    hole, middle, count = (size(gear, r"spin\(circle\(d: ([\d.]+), center: \[[\d.]+, 0\]\)"), size(gear, r"center: \[([\d.]+), 0\]\), count"), size(gear, r"\), count: (\d+)\)"))
+    metal = 2 * math.pi * middle - count * hole
+    print(f"Lay gear, web {thick:.0f} mm: shear {lay * 1e3 / (2 * math.pi * hub ** 2 * thick):.1f} MPa at the hub, {lay * 1e3 / middle / (metal * thick):.1f} MPa between the holes")
+
+    teeth = size("primary_pinion", r"g = gear\((\d+), module"), size("oil_pump_gear", r"g = gear\((\d+), module")
+    speed = CRANK_SPEED * math.pi / 30 * teeth[0] / teeth[1]     # the clutch gear between them does not change the ratio
+    pump = OIL * OIL_FLOW / PUMP_EFFICIENCY / speed * LOW_SPEED
+    near, far = size("oil_pump_gear", r"web_near_plan on yz\((-[\d.]+)\)"), size("oil_pump_gear", r"web_far_plan on yz\((-[\d.]+)\)") - size("oil_pump_gear", r"web_far = cut\(web_far_plan, depth: ([\d.]+)\)")
+    hub = size("oil_pump_gear", r"near_ring = circle\(r: [\d.]+\) - circle\(r: ([\d.]+)\)")
+    print(f"Oil pump gear, web {far - near:.0f} mm: {pump:.1f} N m at the pump, shear {pump * 1e3 / (2 * math.pi * hub ** 2 * (far - near)):.1f} MPa at the hub")
+
+    out, hole = size("mount_spacer", r"circle\(d: ([\d.]+)\) - circle"), size("mount_spacer", r"- circle\(d: ([\d.]+)\)")
+    print(f"Upper mount spacer: a clamp load of {CLAMP / 1e3:g} kN gives {CLAMP / (math.pi / 4 * (out ** 2 - hole ** 2)):.0f} MPa in the tube and on the lugs ({CLAMP / (math.pi / 4 * (18 ** 2 - hole ** 2)):.0f} MPa with the earlier 18 mm tube)")
+
+
+if __name__ == "__main__":
+    main()

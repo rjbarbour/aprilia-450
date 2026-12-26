@@ -52,7 +52,7 @@ for side, y, name, n in (('exhaust', SY, 'ex_nut_seat', 1), ('inlet', -SY, 'in_n
 seat_to_tip = -num(plug, r'polygon\(\[\[0, (-[\d.]+)\]')
 tip = num(head, r'param roof_h: \w+ = ([\d.]+)') + num(head, r'let plug_z = roof_h \+ ([\d.]+)') - seat_to_tip
 g = np.array([[r * math.cos(a), r * math.sin(a), tip] for r in (0, 1, 2, 2.5) for a in turn[::6]])
-FIRING = {'front': 409.9, 'rear': 692.9}                    # crank_train.spin at each cylinder's firing top dead centre
+FIRING = {'front': 360 + B['front']['lean'], 'rear': 720 - B['rear']['lean']}                    # crank_train.spin at each cylinder's firing top dead centre
 print()
 for cy in B:
     d = probe('plug_' + cy, engine(cy, g), 'crank_train.%s_piston' % cy, '--pose', 'crank_train.spin=%g' % FIRING[cy])
