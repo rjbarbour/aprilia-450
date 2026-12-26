@@ -73,8 +73,9 @@ def frequencies(work, name, grams, near_screws, bodies):
 
     big, small, deep = (en.number("stator.part", s) for s in (r"circle\(d: ([\d.]+)\) -", r"- circle\(d: ([\d.]+)\)", r"extrude\(plan, ([\d.]+)\)"))
     tilt = (3 * (big ** 2 + small ** 2) / 4 + deep ** 2) / 12
-    place, g = bodies["starting.stator"]
-    m = m + carry(en.stator_seats(x), place, g, ((big ** 2 + small ** 2) / 8, tilt, tilt))
+    for name in ("starting.stator", "starting.stator_winding"):
+        place, g = bodies[name]
+        m = m + carry(en.stator_seats(x), place, g, ((big ** 2 + small ** 2) / 8, tilt, tilt))
     place, g = bodies["cooling.water_pump"]
     outside = en.FACE + en.number("left_cover.part", r"plate = extrude\(plate_plan, ([\d.]+)\)")
     m = m + carry(np.where((np.hypot(x[:, 1] - place[1], x[:, 2] - place[2]) < 29) & (np.abs(x[:, 0] - outside) < 0.5))[0], place, g, (0, 0, 0))

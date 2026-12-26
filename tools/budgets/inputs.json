@@ -170,8 +170,8 @@
     "density": {"value": 0.745, "unit": "kg per litre", "status": "recalled: petrol"}
   },
   "electrical": {
-    "generator": {"value": 300, "unit": "W", "status": "assumed: the target of decision D-52 for the custom engine. No stator or magnets are chosen. The original's generator is given as 350 W (documented, reference data section 2)"},
-    "idle_share": {"value": [0.25, 0.35, 0.50], "unit": "ratio of rated output", "status": "assumed: permanent-magnet generator at idle"},
+    "generator": {"from": "tools/alternator/output.json", "key": "limit"},
+    "generator_idle": {"from": "tools/alternator/output.json", "key": "idle"},
     "volts": {"value": 14, "unit": "V", "status": "assumed"},
     "injector_ohms": {"value": 12, "unit": "ohm", "status": "documented: Aprilia technical course 2003, page 62"},
     "spark_energy": {"value": [0.08, 0.12, 0.16], "unit": "J drawn by the coil for each spark", "status": "assumed"},

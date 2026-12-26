@@ -581,7 +581,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | A lighter rotor | 500 kg mm² less still leaves 240 N m to pass, and the engine would run less evenly at low speed (D-45) |
 | A bought sensor wheel beside the rotor | It adds a part, and the starter gear and the rotor fill the space beside the crank |
 
-**Not settled.** The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W (assumed), against 350 W for the original's generator (documented). It covers the middle estimate of the load at speed, 259 W, but not the highest, 360 W ([`tools/budgets`](../tools/budgets/results.md)). A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
+**Not settled.** (D-74 chooses the stator, the magnets and their glue, and calculates the output.) The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W (assumed), against 350 W for the original's generator (documented). It covers the middle estimate of the load at speed, 259 W, but not the highest, 360 W ([`tools/budgets`](../tools/budgets/results.md)). A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -1148,6 +1148,33 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.6 mm.
+
+## D-74 A short stator with 18 coils, and N38EH magnets, for the custom engine's alternator (2026-12-26)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #286. It settles what D-52 left open about the alternator. It rests on published data only, because the owner decided on 2026-12-25 that no maker is to be asked. Nothing has been built or tested. Figures are calculated in [`tools/alternator`](../tools/alternator/results.md) unless marked.
+
+- **Stator made to order.** No published stator was found with sizes that fit this rotor and an output. The stator is therefore specified: a core of 0.35 mm electrical sheet, 91 mm outside, 40 mm in the bore and 14 mm long, with 18 teeth. Each tooth carries 11 turns of 1.12 mm copper wire of class 220. Every third coil belongs to the same phase, the six coils of a phase are in series, and the three phases are joined in star. These sizes are chosen.
+- **Output.** At idle, 1,900 rpm, it can give 372 W (254 to 538) against a load of 195 W (134 to 267). At 9,000 rpm it can give more than the highest load, 360 W. The loads are assumed ([`tools/budgets`](../tools/budgets/results.md)). The output at idle sets the size, so the 300 W target of D-52 is replaced by the loads themselves.
+- **Series regulator.** The regulator has to open the circuit when the battery needs no charge. The usual kind shorts the winding instead, and would keep 83 A in each phase and give 1,850 W of heat in the copper. With a series regulator and the middle load, the copper gives 86 W and the core 74 W at 9,000 rpm. The regulator itself is not chosen here.
+- **Magnets.** Twelve arc magnets of Arnold N38EH or its equal, north and south in turn. The grade is for use up to 200 °C (documented, [data sheet](https://www.arnoldmagnetics.com/wp-content/uploads/2017/11/N38EH-151021.pdf)). With the winding shorted by a fault, the field against them is 507 kA/m at 180 °C, and they bear 592 kA/m.
+- **Holding the magnets.** At 9,000 rpm the magnets press outwards on the rotor's steel shell with 0.97 MPa, so they cannot leave it. The glue holds them against the pull of the core and the shaking of the crank, 0.28 MPa together. A magnet epoxy such as Permabond ES5516 carries 8 MPa in shear at 180 °C (documented, [data sheet](https://tewipack.de/fileadmin/website/unternehmen/news/2025/2025-04-24-permabond-ES5516-magnetklebstoff/permabond-ES5516-flyer-2025-EN.pdf)). Its strength after long use in hot oil was not found.
+- **Magnets turned by 10 degrees.** The gaps between the magnets now lie under the rotor's teeth. The magnets' field through the shell then changes the crank position sensor's signal by 4% from tooth to tooth. As drawn before, it weakened every second tooth's signal by 19%.
+- **Sensor at cranking speed.** The peak voltage is estimated at 0.2 to 0.3 V at 295 rpm, a warm engine, and 0.02 to 0.05 V at 42 rpm, the slowest that a cold engine is calculated to turn over top dead centre. The estimate assumes the sensor's magnet and its number of turns, which Bosch does not publish.
+- **Alternator cover.** The three pads for the stator are 4 mm longer and the ring that centres it reaches 4.5 mm further in. The screws are M5 x 16 instead of M5 x 25, with 7.5 mm of thread in the pad.
+- **Weight.** The engine is 0.29 kg lighter, at 40.07 kg (measured in the model). The rotor's inertia rises by about 5 kg mm², from 2,007, because the magnets' published density is slightly higher than the one drawn before.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the 24 mm stator | It weighs 0.29 kg more, and the loads do not need it |
+| 14 turns, or a longer core | The charge begins at a lower speed, but the copper gives more heat for the same load at speed |
+| A shorter core of 10 to 12 mm | In the first estimate the output at idle fell close to the load, or below it with few turns |
+| Samarium-cobalt magnets | They bear more heat, up to 350 °C (documented, [Arnold Recoma](https://www.arnoldmagnetics.com/wp-content/uploads/2017/10/Recoma-Combined-160301.pdf)), but are about 9% denser (documented). N38EH bears the field here with a margin at 180 °C, so the change is not needed |
+
+**Not settled.** The winding would run 32 to 97 K above the oil at 9,000 rpm with the middle load, on an assumed heat transfer to oil spray. The cover's natural frequency has not been calculated again. It should rise, because the stator weighs less. The current in the wire is high, about 18 A/mm² at 9,000 rpm with the middle load, so the oil that reaches the coils has to be checked on a running engine. The output is solved in one plane, without the field at the ends of the core. The sensor has to be tried with this rotor and the chosen ignition unit.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured charge at idle below the load; a winding that runs above its class of 220 °C; or a published stator that fits this rotor and gives the loads. The version to go back to is `1798177608-8e28`.
 
 ## D-76 The original's own ignition coils, and the tools for the rear spark plug, for the custom engine (2026-12-26)
 

@@ -1,15 +1,24 @@
 partdown 2
-part "Alternator stator" {
-  material "Copper and iron" (density: 0.0065 g/mm3)
-  color "#b06a2c"
+part "Alternator stator core" {
+  material "Electrical steel sheet, 0.35 mm" (density: 0.0074 g/mm3)
+  color "#7c8087"
   bought
-  designation "Stator, 12 V, 300 W class, 91 outside, 40 bore, 24 long"
-  sketch plan on yz(10) { s = circle(d: 91) - circle(d: 40) }
-  stator = extrude(plan, 24)
+  designation "Stator core, 18 teeth, 91 outside, 40 bore, 14 long, sheet 0.35 mm, made to order"
+  // why: eighteen teeth against the rotor's twelve magnets give three phases. A core 14 mm long gives more than the engine's highest load at speed and at idle, so the 24 mm drawn before was not needed (#286, D-74)
+  // why: the density allows 3% of the length for the coating between the sheets
+  let bottom = 34
+  let under_tip = 43
+  sketch plan on yz(16) {
+    sheet = circle(d: 91) - circle(d: 40)
+    slots = circle(r: under_tip) - circle(r: bottom) - spin(rect(14, 7, center: [38.5, 0]), count: 18)
+    openings = spin(turn(rect(6, 3, center: [45, 0]), 10 deg), count: 18)
+    core = sheet - slots - openings
+  }
+  stator = extrude(plan, 14)
   // why: 1 mm from the rotor's magnets
-  // why: three screws hold the stator to a raised ring inside the alternator cover. Their heads are sunk 5.5 mm, 0.5 mm below the stator's face. They were sunk 7 mm until their holes in the cover were made shorter, and would then have touched the bottom. Before this the stator touched nothing
-  frame screw_face = place(origin: [10, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  // why: three M5 screws hold the core to three pads inside the alternator cover. Their heads are sunk 5.5 mm, 0.5 mm below the core's face
+  frame screw_face = place(origin: [16, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   screw_holes = hole(screw_face, at: ring(center: [0, 0], d: 54, count: 3), d: 5.5, counterbore_d: 9.5, counterbore_depth: 5.5)
-  frame seat_face = place(origin: [15.5, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame seat_face = place(origin: [21.5, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
