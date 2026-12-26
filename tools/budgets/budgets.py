@@ -596,22 +596,29 @@ def oil(cruise, full):
 
 
 # ---------------------------------------------------------------- electrical charge
-def electrical():
-    rated, share, volts, ohms = (get("electrical", k) for k in ("generator", "idle_share", "volts", "injector_ohms"))
+def electrical_loads():
+    """Each load at the rev limit and at idle, W, and their sums: low, middle and high."""
+    volts, ohms = get("electrical", "volts"), get("electrical", "injector_ohms")
     spark, idle = get("electrical", "spark_energy"), get("electrical", "idle_speed")
     limit = float(cy.value(CYL["engines"]["custom"]["speeds"], "speeds")[-1])
     loads, on = get("electrical", "loads"), 2 * volts ** 2 / ohms
     fast = [("Injectors", *[on * get("fuel", "duty")] * 3), ("Ignition coils", *[s * 2 * limit / 120 for s in spark])] + [tuple(r) for r in loads]
     slow = [("Injectors", *[on * 0.05] * 3), ("Ignition coils", *[s * 2 * idle / 120 for s in spark])] + [tuple(r) for r in loads if r[0] != "Battery charging"]
     total = lambda rows: [sum(r[i] for r in rows) for i in (1, 2, 3)]
-    a, b = total(fast), total(slow)
-    fan = next(r for r in loads if r[0] == "Radiator fan")
+    return fast, slow, total(fast), total(slow)
+
+
+def electrical():
+    fast, slow, a, b = electrical_loads()
+    limit, idle = float(cy.value(CYL["engines"]["custom"]["speeds"], "speeds")[-1]), get("electrical", "idle_speed")
+    gives = [get("electrical", k) for k in ("generator", "generator_idle")]
+    fan = next(r for r in fast if r[0] == "Radiator fan")
     lines = ["## Electrical charge", ""]
     lines += table(["Load", f"At {limit:,.0f} rpm, W", f"At idle, {idle:,} rpm, W"],
                    [[r[0], spread(r[1:], 0), next((spread(s[1:], 0) for s in slow if s[0] == r[0]), "left out")] for r in fast]
                    + [["**All together**", f"**{spread(a, 0)}**", f"**{spread(b, 0)}**"],
                       ["Without the fan", spread([x - y for x, y in zip(a, fan[1:])], 0), spread([x - y for x, y in zip(b, fan[1:])], 0)],
-                      ["Generator", f"{rated}", spread([rated * s for s in share], 0)]])
+                      ["Most that the generator gives, `tools/alternator`", *(spread(g, 0) for g in gives)]])
     return lines
 
 

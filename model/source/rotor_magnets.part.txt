@@ -1,12 +1,12 @@
 partdown 2
 part "Rotor magnets" {
-  material "Neodymium magnet" (density: 0.0075 g/mm3)
+  material "Neodymium magnet" (density: 0.0076 g/mm3)
   color "#8b8f94"
   bought
-  designation "Twelve arc magnets, 46.5 mm inner radius, 3 thick, 24 long, high-temperature grade"
-  // why: twelve magnets, glued inside the rotor's shell. At speed they press outwards on the steel
-  // rough: the grade, the glue and the number of poles are assumed, and have to suit the stator that is chosen
-  sketch plan on yz(10) { magnets = circle(r: 49.5) - circle(r: 46.5) - spin(rect(8, 1.5, center: [48, 0]), count: 12) }
+  designation "Twelve arc magnets, 46.5 mm inner radius, 3 thick, 24 long, N38EH, north and south in turn"
+  // why: twelve magnets, glued inside the rotor's shell. At speed they press outwards on the steel. Grade N38EH is for use up to 200 degrees C (#286, D-74)
+  // why: the gaps between the magnets lie under the rotor's teeth. There the magnets' field through the steel is the same for every tooth, so it disturbs the crank position sensor least
+  sketch plan on yz(10) { magnets = circle(r: 49.5) - circle(r: 46.5) - spin(turn(rect(8, 1.5, center: [48, 0]), 10 deg), count: 12) }
   magnets = extrude(plan, 24)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

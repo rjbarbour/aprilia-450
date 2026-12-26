@@ -29,6 +29,7 @@ run python3 -m unittest discover -s tools/duty
 run python3 -m unittest discover -s tools/interface
 run python3 -m unittest discover -s tools/requirements
 run python3 -m unittest discover -s tools/breather
+run python3 -m unittest discover -s tools/alternator
 run python3 -m unittest discover -s model/checks
 run python3 -m unittest discover -s model/generators
 run python3 -m unittest discover -s model/original
@@ -54,6 +55,7 @@ run python3 tools/loadcases/loadcases.py
 run python3 tools/airflow/airflow.py
 run python3 tools/airflow/knock.py
 run python3 tools/tunings/tunings.py
+run python3 tools/alternator/alternator.py
 run python3 tools/budgets/budgets.py
 run python3 tools/breather/breather.py
 run python3 tools/rodfilm/rodfilm.py

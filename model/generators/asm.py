@@ -474,6 +474,7 @@ e.use('rotor', 'rotor')
 e.a('  joint rotor_turn = revolute(rotor_seat, rotor.axis, same_way: true, free: true, at: 0 deg)')
 e.use('rotor_magnets', 'rotor_magnets'); e.fix('rotor_magnets_in', 'rotor.axis', 'rotor_magnets.axis')
 e.use('stator', 'stator'); e.fix('stator_on', 'rotor_seat', 'stator.axis')
+e.use('stator_winding', 'stator_winding'); e.fix('stator_winding_on', 'stator.axis', 'stator_winding.axis')
 for i in range(3):
     e.use('stator_screw_%d' % (i + 1), 'stator_screw'); e.fix('stator_screw_%d_in' % (i + 1), 'stator.seat_face', 'stator_screw_%d.seat' % (i + 1), off='27 * cos(%d deg), 27 * sin(%d deg), 0' % (120 * i, 120 * i))
 e.use('sprag_gear', 'sprag_gear'); e.fix('sprag_gear_on', 'sprag_seat', 'sprag_gear.axis')
