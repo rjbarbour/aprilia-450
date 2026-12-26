@@ -80,5 +80,16 @@ GAPS, measured in the model. The retaining plate stands 0.66 mm or more from the
 15 mm, because the lower one would have touched the boss of the selector's drilling at (146.3, -17.9). The whole model has 586 bodies, and
 the build tool found no overlap. The walls round the input bearing's seat are 4.9 mm or more (model/checks/bearingwall.py).
 
-LEFT OUT. Firing at the same time, in method 2 the forces that the right half passes through the joint, the clutch release's push of 2.27 kN on the
+FIRING WHILE A GEAR HOLDS ITS FULL LOAD, 2026-12-26. The repeat review solved the whole case of version 1798177608-8e28 for firing and for the
+gears together, with the case cold and 100 K warmer. One place in this wall was below the target: the corner beside the guard's upper boss,
+which had a radius of 1 mm. The radius is now 2 mm. tools/strength/case/place_detail.py gives the lowest factor within 9 mm of (66.3, 105.3, 75.8),
+from that solve, for the pressures in tools/duty:
+elements down to, mm        1      0.6
+radius 1 mm (before)      1.51    1.35
+radius 2 mm (now)         1.74    1.74
+radius 3 mm (tried)       1.89    1.92
+The review's own mesh gave 1.43 on 1 mm and 1.35 on 0.6 mm for the 1 mm radius. The radius adds 0.02 g. The sprocket guard's ear would have
+overlapped the radius by 0.6 mm, so its underside is cut back to 7.6 mm from the screw's axis over 3 mm of its height. The gap is 1.4 mm (measured in the model).
+
+LEFT OUT. Firing at the same time, in the tables of methods 1 and 2; in method 2 the forces that the right half passes through the joint, the clutch release's push of 2.27 kN on the
 seat's floor, a snatch of the chain, the threads of the plate's screws and their clamp, and the stress left by casting.
