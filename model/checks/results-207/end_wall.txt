@@ -83,7 +83,7 @@ the build tool found no overlap. The walls round the input bearing's seat are 4.
 FIRING WHILE A GEAR HOLDS ITS FULL LOAD, 2026-12-26. The repeat review solved the whole case of version 1798177608-8e28 for firing and for the
 gears together, with the case cold and 100 K warmer. One place in this wall was below the target: the corner beside the guard's upper boss,
 which had a radius of 1 mm. The radius is now 2 mm. tools/strength/case/place_detail.py gives the lowest factor within 9 mm of (66.3, 105.3, 75.8),
-from that solve, for the pressures in tools/duty:
+from that solve, for the cylinder pressures that tools/strength/pressures.py works out from 2,000 to 9,000 rpm:
 elements down to, mm        1      0.6
 radius 1 mm (before)      1.51    1.35
 radius 2 mm (now)         1.74    1.74
