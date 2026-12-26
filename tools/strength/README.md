@@ -110,7 +110,8 @@ python3 $S/rocker/rocker.py $W/rocker.step
 **Piston and gudgeon pin**
 
 ```
-for P in piston wrist_pin rod small_end_bush; do sh $ENGINE_CAD $M --only $P.part --step $W/$P.step; done
+for P in piston wrist_pin small_end_bush; do sh $ENGINE_CAD $M --only $P.part --step $W/$P.step; done
+sh $ENGINE_CAD $M --only rod.part --body crank_train.front_rod --step $W/rod.step
 python3 $S/piston/piston.py $W/piston.step $W/wrist_pin.step $W/rod.step $W/small_end_bush.step $W/pressures.npz $W/piston.npz --size 3.2 --fine 0.75
 python3 $S/piston/fatigue.py $W/piston.npz
 ```
