@@ -11,7 +11,7 @@ part "Oil jet, piston" {
   // rough: a made part, bonded and then staked at the mouth of its hole. The stake is not drawn. Nothing else but the piston's nearness keeps it from coming out into the crank chamber, so the bond has to be proved before the engine runs
   sketch half on xz { profile = polygon([[0, -2.7], [2.2, -2.7], [2.7, -2.2], [2.7, 2.2], [2.2, 2.7], [shank_d / 2, 2.7], [shank_d / 2, reach - 0.5], [shank_d / 2 - 0.5, reach], [0, reach]]) }
   body = revolve(half, axis: y)
-  way = cut(along: [[0, 0, -1], [0, 0, reach + 1]], d: 2)
+  way = cut(along: [[0, 0, -1], [0, 0, reach + 1]], d: 2.5)
   spray = cut(along: [[0, 0, 0], [6 * sin(turn), 0, 6 * cos(turn)]], d: jet)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -359,9 +359,9 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Oil volume at a change | 2.1 litres (chosen, D-15), against 1.25 (documented, reference data section 8) | at least the same (proposal) |
 | Heat into the oil at 70 mph | 4.3 kW (calculated, [`tools/duty`](../tools/duty/results.md)) | 4.3 kW (calculated, same) |
 | Oil flow needed to carry the heat for a 20 °C rise | not worked out | 8 l/min at 70 mph on 15/48, 12 l/min at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)) |
-| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 8.5 l/min at 9,000 rpm (calculated, same). Two jets of 1.25 mm for each piston take 3.8 of the 8.5 (D-72) |
+| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 8.9 l/min at 9,000 rpm (calculated, same). Two jets of 1.25 mm for each piston take 4.1 of the 8.9 (D-72) |
 | Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same). The drawn rotors sweep 1.77 cm³ (calculated from their shapes, D-72) |
-| Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
+| Relief valve | not known | 6 bar (assumed, D-72, [`model/README.md`](../model/README.md)) |
 | Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.3 to 1, because the relief valve spills into the pump's inlet (D-64). The ratio comes from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
 | Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.13 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** keep this size and change it at every oil change (D-64) |
 
@@ -379,7 +379,7 @@ These points are **unsettled**:
 
 1. **The oil pump's rotors are made parts, not bought ones.** They are drawn with their ports and plates (D-72). No published rotor set fits the case. The springs of the jets' valves are calculated but not drawn.
 2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 165 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
-3. **The loss of pressure in the cooler's core is not known.** The way round it is calculated to lose 44 kPa at 9,000 rpm, without the core, against an allowance of 50 kPa (assumed). An earlier figure of 98 kPa took the pump's whole delivery through the cooler, but the relief valve stands before it and spills about a third of that oil. Wider unions and elbows would still help. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
+3. **The loss of pressure in the cooler's core is not known.** The way round it is calculated to lose 66 kPa at 9,000 rpm, without the core, against a first allowance of 50 kPa (assumed). The relief valve is set to 600 kPa to make up for it (D-72). The piston jets need the core to take less than about 80 kPa (calculated). Wider unions and elbows would still help. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
 4. **The oil galleries cross the case joint with only sealant between them.** A leak there would starve the bearings (inferred). The seal belongs with the joint's tightening on #14.
 5. **The crankpin has one oil hole, 40° ahead of the throw** (D-66, section 6).
 6. **The design oil temperature is still a proposal:** 120 °C in the tank at a steady 70 mph (assumed), or 115 °C where the oil reaches the rod bearings (section 6). The rod bearing's film is calculated with the viscosity of a 10W-60 oil at the temperature in the bearing. The main bearing's film still uses an assumed 7 mPa·s.
