@@ -510,8 +510,11 @@ part "Crankcase, left half" {
   sketch wall_pocket_fill_plan on yz(45) { fill = polygon([[-7, 26], [10, 26], [10, 46], [-1.5, 46]]) - (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66)) }
   wall_pocket_fill = extrude(wall_pocket_fill_plan, 4)
   // why: the radii at the tube's foot and at the filled pocket met and left a ridge 0.6 mm wide, with a factor of 1.0 (calculated, #14). The corner of the chest beside the tube is filled to the chest's outer wall, with a hollow face of 12 mm radius
-  sketch wall_web_plan on yz(49) { web = (polygon([[-10, 27], [-6, 34], [-2, 42.4], [0, 46], [12, 46], [12, 27]]) - (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66))) + (polygon([[-2, 43], [-2, 55], [0, 60], [12, 60], [12, 37.7], [0, 38]]) - circle(r: 12, center: [16.3, 49.3])) }
+  sketch wall_web_plan on yz(49) { web = (polygon([[-10, 27], [-12, 30], [-12, 34], [-5, 40], [-2, 42.4], [0, 46], [12, 46], [12, 27]]) - (round(rect(60, 62, center: [70 * sin(ar), 70 * cos(ar)], turn: -ar), 10) & circle(r: 66))) + (polygon([[-2, 43], [-2, 55], [0, 60], [12, 60], [12, 37.7], [0, 38]]) - circle(r: 12, center: [16.3, 49.3])) }
   wall_web = extrude(wall_web_plan, 11.5)
+  // A small gap behind the tube is filled too, because the filling would close it off
+  sketch wall_web_plug_plan on yz(57) { plug = polygon([[-6, 52], [-6, 59], [0, 60], [0, 52]]) }
+  wall_web_plug = extrude(wall_web_plug_plan, 3.5)
   tube_foot = fillet(edges(near: [49, -2, 45]) + edges(near: [49, 6, 42]), 2.5)
   wall_web_foot = fillet(edges(near: [49, 12, 33]) + edges(near: [60, 12, 33]), 3)
   rear_skirt = cut(r_skirt_plan, depth: 71)
