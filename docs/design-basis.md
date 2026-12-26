@@ -359,7 +359,7 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Oil volume at a change | 2.1 litres (chosen, D-15), against 1.25 (documented, reference data section 8) | at least the same (proposal) |
 | Heat into the oil at 70 mph | 4.3 kW (calculated, [`tools/duty`](../tools/duty/results.md)) | 4.3 kW (calculated, same) |
 | Oil flow needed to carry the heat for a 20 °C rise | not worked out | 8 l/min at 70 mph on 15/48, 12 l/min at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)) |
-| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 8.5 l/min at 9,000 rpm (calculated, same). Two jets of 1.25 mm for each piston take 3.8 of the 8.5 (D-72) |
+| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 8.6 l/min at 9,000 rpm (calculated, same). Two jets of 1.25 mm for each piston take 3.8 of the 8.6 (D-72) |
 | Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same). The drawn rotors sweep 1.77 cm³ (calculated from their shapes, D-72) |
 | Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
 | Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.3 to 1, because the relief valve spills into the pump's inlet (D-64). The ratio comes from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |

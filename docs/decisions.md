@@ -1071,14 +1071,15 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 | All calculated | Inlet jets, which share a valve | Front exhaust jet | Rear exhaust jet |
 |---|---|---|---|
-| At 9,000 rpm, 450 kPa in the gallery: pressure left, kPa | about 160 | about 255 | about 200 |
-| Oil from each jet, l/min | 0.94 | 1.19 | 1.05 |
-| Cooling, W/(m² K) | about 2,130 | about 2,560 | about 2,330 |
+| At 9,000 rpm, 450 kPa in the gallery: pressure left, kPa | about 165 | about 255 | about 205 |
+| Oil from each jet, l/min | 0.95 | 1.19 | 1.07 |
+| Cooling, W/(m² K) | about 2,150 | about 2,560 | about 2,350 |
 | At 5,000 rpm, 300 kPa in the gallery: cooling, W/(m² K) | about 1,650 | about 1,980 | about 1,790 |
 
+- **Loss round the oil cooler.** The table leaves it out. The way round the cooler takes about 50 kPa at 9,000 rpm, without the cooler's core (calculated from [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The cooling at 9,000 rpm is then about 2,020, 2,410 and 2,200 W/(m² K) in the order of the table (calculated). Issue #316 is to make up for this loss.
 - **The piston does not meet its target at 9,000 rpm.** At full throttle the lowest fatigue factor in the rear piston's ring grooves is 1.55 at 7,000 rpm and 1.35 at 9,000 rpm, against the target of 1.5 (calculated for issue #250 on one mesh, with 2,160 W/(m² K) on the inlet side and 2,360 on the exhaust side). An inlet valve that loses less pressure is proposed in issue #316, and changes to the piston are being studied in issue #250.
 - **Why the holes are not larger.** Holes of 1.35 mm would raise the cooling by only 3 to 7%, and would leave the pump's crank chamber set less width to spare (calculated). At 1.25 mm the set needs 7.2 of its 7.8 mm.
-- **Oil left for the bearings.** At a hot idle the jets' valves are shut, so the bearings get what they got without the jets. At 9,000 rpm the gallery holds about 456 kPa. Behind the left main bearing's shell about 415 kPa is left, because the oil for three of the jets and for the rear cylinder head passes there (calculated, `tools/budgets`).
+- **Oil left for the bearings.** At a hot idle the jets' valves are shut, so the bearings get what they got without the jets. At 9,000 rpm the gallery holds about 456 kPa. Behind the left main bearing's shell about 418 kPa is left, because the oil for three of the jets and for the rear cylinder head passes there (calculated, `tools/budgets`).
 - **Balls and springs of the valves.** The ball is 2.7 mm across in the two valves with a 2 mm seat, and 4 mm in the pipe's valve with a 3 mm seat. The springs are of 0.22 and 0.3 mm wire and fit the room that is drawn (calculated in `tools/budgets`; neither balls nor springs are drawn). In the pipe's hollow screw the seat is a ring of its own, because the ball and spring have to go in through the nose. In the other two valves the spring's last coil springs out into a groove, which holds it (sizes assumed).
 - **Where the oil comes from.** The two inlet jets take it from the rear cylinder head's drilling, and the front exhaust jet from the front head's drilling. A steel pipe in the alternator chest brings it to the rear exhaust jet, because a drilling would cut into the bearing wall. Three sprung valves shut the jets below 200 kPa (assumed), so that the bearings keep their oil at idle.
 - **Pump rotors are made parts.** The inner rotors have four lobes and the outer ones five. They sweep 0.369 cm³ a turn for each mm of width. They are 4.8 mm wide for the feed, 7.8 mm for the crank chamber and 3.9 mm for each side chest. No published rotor set fits: the widths of the sets found differ, or the sets are 12 to 22 mm too wide for the case (documented, [comparison on issue #296](https://github.com/rjbarbour/aprilia-450/issues/296)).
