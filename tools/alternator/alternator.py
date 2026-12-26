@@ -61,9 +61,10 @@ def turning(m, amps=0.0, ahead=0.0, places=24):
     """Flux through one turn on each tooth for a metre of core while the rotor turns two poles, with a balanced current in step with it."""
     out = []
     step = m.cells // places
-    for g in range(places):
+    for g in range(places // 2):                      # one pole further on, the same field is found the other way round
         now = [amps * math.cos(2 * math.pi * g / places + m.phase[k] + ahead) for k in range(3)] if amps else (0, 0, 0)
         out.append(m.solve(g * step, now).linkage())
+    out += [-x for x in out]
     return np.fft.rfft(np.array(out), axis=0) / (places / 2)
 
 

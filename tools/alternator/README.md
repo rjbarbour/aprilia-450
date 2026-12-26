@@ -10,7 +10,7 @@ Every result is calculated. Nothing has been built or tested.
 python3 tools/alternator/alternator.py
 ```
 
-It takes about two minutes on four processor cores (measured).
+It takes about 90 seconds on four processor cores (measured).
 
 ## Files
 
@@ -25,7 +25,7 @@ It takes about two minutes on four processor cores (measured).
 
 ## Method
 
-1. The field is solved with the rotor at 24 places over two poles. That gives the flux through each phase as the rotor turns.
+1. The field is solved with the rotor at 24 places over two poles. The second pole repeats the first the other way round, so 12 places are solved. That gives the flux through each phase as the rotor turns.
 2. The field is solved again at the same places with current in the coils, which gives the inductance. The part of each coil that lies outside the core is added from an assumed factor.
 3. The circuit model turns these into charge at 14 V for each crank speed. The low, middle and high cases differ in the magnets' strength and temperature, the rotor's steel, the copper's temperature, the end turns and the voltage lost in the regulator.
 4. For the sensor, a steel pin with a small magnet behind it stands opposite the rotor's teeth. The script compares how fast the flux in the pin changes with and without the rotor's magnets.
