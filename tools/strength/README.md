@@ -25,6 +25,7 @@ python3 $S/case/unit_loads.py $W/case.msh $W/unit.npz
 python3 $S/case/walls.py $W/unit.npz $W/pressures.npz --spots 8
 python3 $S/case/wall_detail.py $W/left.step left $W/unit.npz $W/pressures.npz
 python3 $S/case/wall_detail.py $W/right.step right $W/unit.npz $W/pressures.npz
+python3 $S/case/gearbox_wall.py $W/right.step right      # and left: the gearbox walls, with the primary gears' torque peaks
 python3 $S/case/joint.py $W/case.msh $W/unit.npz $W/pressures.npz $W/mounts.npz     # mounts.npz comes from the next block
 ```
 
@@ -129,6 +130,7 @@ python3 $S/gears/primary.py
 - **Fatigue.** Goodman's line on the worst plane at each point, with no credit for mean compression. The target factor is 1.5 (assumed). The strengths are at the head of each script with their evidence status.
 - **Pressures.** Average cycles on the 42 N m curve and on the upper torque estimate, both from `tools/loadcases`. `--strongest 1.2` scales them for the strongest single cycles of the crank and rod.
 - **Bearing walls.** The two halves are one solid body: the joint and its screws are left out. The case is not held by its mounts, so each load is balanced by the case's own mass. The main shells are pressed in by 0.070 mm (assumed). The mesh of the whole case is too coarse at a sharp inside corner: it once gave 1.21 at a corner where a finer mesh gave 0.78. `wall_detail.py` therefore meshes the block round each wall again, more finely, and its result is the one to quote.
+- **Gearbox walls.** `gearbox_wall.py` judges three cycles: loading and unloading, the swing of the primary gears' torque at each firing, and opening the throttle at the speed where that swing is largest. The third is reported and not held to the target, because the fatigue strength is the one for 10 million cycles or more and the throttle is opened far less often there (inferred). The largest swing assumes 1% damping. The latest result is in [`gearbox_walls.txt`](../../model/checks/results-322/gearbox_walls.txt).
 - **Landing.** No measured landing load was found for this kind of motorcycle. `mounts.py` therefore gives the rear wheel force at which each place reaches its limit. The case takes the whole load of the pivot shaft in the sum, although the frame holds the same shaft.
 - **Crank's mesh.** Until issue #299 the oil drillings and the grooves round the main journals had elements larger than themselves. The lowest factor then came out about 0.2 too high. The script now stops if the elements' volume is more than 0.1% off the part's.
 - **Rod's joint.** `rod.py` takes the rod and cap as one piece. `rod_joint.py` lets the joint open and holds it with the bolts' preload, so it shows the seat under each bolt head. It first works out how hard to pull each bolt, so that the chosen force is left in it at rest. It does not judge the bolt's thread in the titanium, because a plain hole stands in for it. `rod_thread.py` does that: it solves the bolt and the rod round it as rings with the real thread's outline, and gives the change in stress intensity for cracks at each turn's root.
