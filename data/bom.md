@@ -8,13 +8,13 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 57 | 269 |
-| Bodies counted in the model | no model | 586 |
+| Lines | 57 | 270 |
+| Bodies counted in the model | no model | 587 |
 | Standard XV part | 40 | 35 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 28 |
 | Off the shelf | 12 | 128 |
-| Custom | 5 | 78 |
+| Custom | 5 | 79 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
@@ -172,14 +172,15 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Oil strainer, alternator chest | 1 |  | Stainless steel | machine | Custom |  |  |
 | Oil strainer, pump pickup | 1 |  | Stainless steel | laser | Custom |  |  |
 | Piston oil jet | 4 |  | Steel | machine | Custom |  | Two for each piston. The four differ in length and angle |
-| Piston jet valve | 2 |  | Steel | machine then heat_treat | Custom |  | Its spring is not calculated |
+| Piston jet valve | 2 |  | Steel | machine then heat_treat | Custom |  | With a 3.2 mm ball and a spring, both sized in tools/budgets and not drawn |
 | Oil pipe to the rear exhaust side jet | 1 |  | Steel | bend then weld | Custom |  |  |
-| Hollow screw with valve for the oil pipe | 1 |  | Steel | machine then heat_treat | Custom |  | Its spring is not calculated |
+| Hollow screw with valve for the oil pipe | 1 |  | Steel | machine then heat_treat | Custom |  | With a 4 mm ball and a spring, both sized in tools/budgets and not drawn |
+| Seat ring for the oil pipe's valve | 1 |  | Steel | machine then heat_treat | Custom |  |  |
 | Oil pump drive gear and shaft | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Oil filter element | 1 | Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside | Filter paper and steel | bought | Global parts bin |  |  |
 | Oil filter cap | 1 |  | 6061-T6 | turn then mill | Custom |  |  |
 | Oil filter bypass valve | 1 | Spring-loaded bypass valve for a 12 mm filter bore, opening at 100 kPa, 6 mm port | Steel | bought | Off the shelf |  | Opens at 100 kPa (proposed). No valve chosen |
-| Oil pressure relief valve | 1 | Screw-in oil pressure relief valve cartridge, M16 x 1.5, opening at 500 kPa, side outlet, sealed nose and sealing washer | Steel | bought | Off the shelf |  |  |
+| Oil pressure relief valve | 1 | Screw-in oil pressure relief valve cartridge, M16 x 1.5, opening at 600 kPa, side outlet, sealed nose and sealing washer | Steel | bought | Off the shelf |  |  |
 | Oil hose union | 6 |  | 6061-T6 | saw then turn | Custom |  | 6061-T6 aluminium. Turned, because the stock aluminium unions found have their hexagon at the seat and these need it 16 to 36 mm out |
 | Oil cooler, 16 rows | 1 | Oil cooler, plate and fin, 16 rows, 122 mm between ports, 210 x 122 x 50 overall, M22 x 1.5 ports, such as Setrab ProLine STD series 1 | 3003 aluminium | bought | Off the shelf | Setrab ProLine Series 1, 16 rows, M22 x 1.5 ports | Lead, not ordered. Overall size documented by the seller; the mounting holes and port heights are drawn to suit (assumed). Price not recorded |
 | Elbow on the oil cooler | 2 | Low 90 degree hose fitting, M22 x 1.5 with O-ring, tail for an 11 mm hose, turnable | Aluminium | bought | Off the shelf |  | No maker chosen |

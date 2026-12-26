@@ -1,0 +1,11 @@
+Pressure lost on the way round the cooler, kPa, without the core itself. Calculated
+                                     bore, mm long, mm              steady 70 mph  9,000 rpm, full throttle
+drilling on from the main gallery         6.0       19                       22.3                      23.2
+45 degree union                           7.0       40                       12.3                      12.8
+hose to the cooler                       11.0      150                        0.8                       0.8
+two elbows, the part in the port         11.0       36                        0.2                       0.2
+two elbows, the turn and the tail         8.0       76                       14.3                      14.9
+hose from the cooler                     11.0      172                        0.9                       0.9
+union on the filter tower                 7.0       45                       12.5                      13.0
+total                                                                        63.3                      65.8
+oil held by the two hoses: 31 ml

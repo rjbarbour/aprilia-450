@@ -164,9 +164,10 @@ oil-strainer,custom,"Oil strainer, oil well",Lubrication and cooling,,custom,,,,
 chest-strainer,custom,"Oil strainer, alternator chest",Lubrication and cooling,,custom,,,,,,,,oil_strainer.part,d=6.95,,,
 pickup-strainer,custom,"Oil strainer, pump pickup",Lubrication and cooling,,custom,,,,,,,,pickup_strainer.part,,,,""
 piston-jet,custom,"Piston oil jet",Lubrication and cooling,,custom,,,,,,,,piston_jet.part,,,,"Two for each piston. The four differ in length and angle"
-jet-valve,custom,"Piston jet valve",Lubrication and cooling,,custom,,,,,,,,jet_valve.part,,,,"Its spring is not calculated"
+jet-valve,custom,"Piston jet valve",Lubrication and cooling,,custom,,,,,,,,jet_valve.part,,,,"With a 3.2 mm ball and a spring, both sized in tools/budgets and not drawn"
 jet-pipe,custom,"Oil pipe to the rear exhaust side jet",Lubrication and cooling,,custom,,,,,,,,jet_pipe.part,,,,""
-jet-pipe-valve,custom,"Hollow screw with valve for the oil pipe",Lubrication and cooling,,custom,,,,,,,,pipe_valve.part,,,,"Its spring is not calculated"
+jet-pipe-valve,custom,"Hollow screw with valve for the oil pipe",Lubrication and cooling,,custom,,,,,,,,pipe_valve.part,,,,"With a 4 mm ball and a spring, both sized in tools/budgets and not drawn"
+jet-pipe-valve-ring,custom,"Seat ring for the oil pipe's valve",Lubrication and cooling,,custom,,,,,,,,pipe_valve_ring.part,,,,""
 oil-pump-gear,custom,Oil pump drive gear and shaft,Lubrication and cooling,,custom,,,,,,,,oil_pump_gear.part,,,,
 oil-filter,custom,Oil filter element,Lubrication and cooling,,global-bin,,,,,,,,filter_element.part,,,,
 oil-filter-cap,custom,Oil filter cap,Lubrication and cooling,,custom,,,,,,,,oil_filter.part,,,,
