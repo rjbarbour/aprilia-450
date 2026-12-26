@@ -20,11 +20,17 @@ Each line: the place in mm, the smallest elements, and the lowest fatigue factor
   As drawn now, with those gaps filled:
   [49.3, 2.5, 46.5] elements 1 mm: 1.62 at [55.0, -1.0, 49.7]
   [57, -6, 36] elements 1 mm: 1.95 at [55.3, -4.8, 44.7]
+  [49.3, 2.5, 46.5] elements 0.6 mm: 1.57 at [48.9, 1.0, 45.3]
+  The review then found 1.73 on 1 mm and 1.49 on 0.6 mm elements at [60.0, 12.2, 37.6], where the hollow face met the outer wall in a square
+  corner. With the radius of 2 mm that is drawn there now:
+  [59, 9, 39] elements 1 mm: 1.79 at [59.9, 12.0, 39.5]
+  [59, 9, 39] elements 0.6 mm: 1.59 at [60.0, 12.2, 37.6], a small patch where two radii meet, whose figure still falls with the element size
+  [49.3, 2.5, 46.5] elements 1 mm: 1.64 at [48.8, 1.2, 44.9]
 
 3. The shape
 The corner of the alternator chest beside the oil tube is filled from the bearing's wall to the chest's outer wall. The filling's face is hollow,
-with a radius of 12 mm. The foot of the tube and of the filling has a radius of 2.5 mm, and the filling meets the two walls with 3 mm.
-The radius at the old pocket's end is gone. Two gaps of 6 and 12 mm3 behind the tube are filled, because the filling would have closed them off. The left half becomes 7.4 g heavier (measured on the model, 2.68 g/cm3).
+with a radius of 12 mm. The foot of the tube and of the filling has a radius of 2.5 mm, and the filling meets the two walls with 3 mm, or 2 mm along the hollow face.
+The radius at the old pocket's end is gone. Two gaps of 6 and 12 mm3 behind the tube are filled, because the filling would have closed them off. The left half becomes 7.5 g heavier (measured on the model, 2.68 g/cm3).
 
 4. Shapes that were tried and left, elements of 1 mm
   Without the radius at the old pocket's end                              1.09

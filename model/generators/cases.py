@@ -517,6 +517,7 @@ part "Crankcase, left half" {
   wall_web_plug = extrude(wall_web_plug_plan, 3.5)
   tube_foot = fillet(edges(near: [49, -2, 45]) + edges(near: [49, 6, 42]), 2.5)
   wall_web_foot = fillet(edges(near: [49, 12, 33]) + edges(near: [60, 12, 33]), 3)
+  wall_web_back = fillet(edges(near: [60, 4.3, 49.3]), 2)
   rear_skirt = cut(r_skirt_plan, depth: 71)
   bearing_wall_opening_edges = fillet(edges(bearing_wall_openings.walls), 2.5)
   // why: the studs' M10 ends had 22 mm of thread, which was too little for the force in a hot stud (#252). An M12 end 30.5 mm deep takes its place, and the hole is opened out for the first 1.5 mm so that the thread does not lift the joint face
