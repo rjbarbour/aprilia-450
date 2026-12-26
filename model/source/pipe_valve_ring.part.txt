@@ -1,0 +1,11 @@
+partdown 2
+part "Seat ring, oil pipe's valve" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#9aa3ab"
+  made by machine then heat_treat
+  // why: the seat that the ball in the pipe's hollow screw shuts against. It is a ring of its own, because the ball and its spring have to go into the screw through the nose before it. A step in the screw stops it, and the edge of the nose is staked over it
+  // rough: the stake is not drawn. Its axes are the hollow screw's: they start under the screw's head, Z out
+  body = tube(along: [[0, 0, -16.5], [0, 0, -14.5]], d: 5)
+  way = cut(along: [[0, 0, -17], [0, 0, -14]], d: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

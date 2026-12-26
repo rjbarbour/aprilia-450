@@ -17,7 +17,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 9. **These material choices should be looked at again:** the piston alloy, and magnesium for covers that carry a joint or a bearing (section 13).
 10. **An adventure tuning is proposed beside the sport one.** It would make an oil cooler necessary on both engines for hours at 70 mph, and would need planned renewal of the modified engine's pistons (section 15). The owner has not confirmed its figures.
 11. **These parts of the custom engine are calculated to be below their strength target, or have almost nothing in hand.** The factors are calculated and the target of 1.5 is assumed. The section named in each line gives the sources:
-   - The piston meets the target only with oil jets on both sides of its pin, which are now drawn (D-72). With them its lowest fatigue factor is 1.51, at the roots of the ring grooves, against 1.5. Without them it is about 1.3 (D-73, section 13).
+   - The piston needs oil jets on both sides of its pin, which are now drawn (D-72). With them its lowest fatigue factor, at the roots of the ring grooves, is 1.55 at 7,000 rpm and 1.35 at 9,000 rpm, against 1.5 (calculated, D-72). It does not meet the target at 9,000 rpm. Issues #250 and #316 look for the remedy.
    - The primary gears have about 1% in hand against pitting of the tooth faces over 500 hours. In bending they reach 1.60 (D-54, section 10).
    - The rod cap has a fatigue factor of 1.34 beside each bolt's head, with 32.3 kN in the bolt. With 24 kN in the bolt it has 1.50 (#317, section 4).
    - The alternator rotor's joint passes 1.12 times its highest torque by friction, and 1.48 times with retaining compound (D-52, section 4).
@@ -34,7 +34,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 | Rod bolts' force, or the shape of the rod cap's bolt pocket | #317 | Section 4 |
 | Radiators, thermostat and their hoses | #297 | Section 8 |
 | Cases: lower rear mounts, and a solve of the whole case with the firing loads on the drawn shape | #14 | Section 9 |
-| Piston: its small margin depends on the cooling by the oil jets, which is calculated for a flat plate (D-72) | #250 | Section 13 |
+| Piston: its ring grooves miss the fatigue target at 9,000 rpm (1.35 against 1.5, calculated), and depend on the cooling by the oil jets, which is calculated for a flat plate (D-72) | #250, #316 | Section 13 |
 | Alternator: stator, magnets and electrical output; a test of the rotor's joint and of the crank position sensor | #286 | Sections 4 and 11 |
 
 Sections 10 to 12 are short because their parts are bought or carried over.
@@ -361,8 +361,8 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Oil volume at a change | 2.1 litres (chosen, D-15), against 1.25 (documented, reference data section 8) | at least the same (proposal) |
 | Heat into the oil at 70 mph | 4.3 kW (calculated, [`tools/duty`](../tools/duty/results.md)) | 4.3 kW (calculated, same) |
 | Oil flow needed to carry the heat for a 20 °C rise | not worked out | 8 l/min at 70 mph on 15/48, 12 l/min at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)) |
-| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 9.0 l/min at 9,000 rpm (calculated, same). Two jets of 1.05 mm for each piston take 4.2 of the 9.0 (D-72) |
-| Feed pump | not known | 1.7 cm³ a turn, which gives 12.7 l/min at 9,000 rpm (calculated, same). The drawn rotors sweep 1.77 cm³ (calculated from their shapes, D-72) |
+| Oil that the bearings, heads and piston jets take | not worked out | 1.9 l/min at idle, 8.6 l/min at 9,000 rpm (calculated, same). Two jets of 1.25 mm for each piston take 3.8 of the 8.6 (D-72) |
+| Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same). The drawn rotors sweep 1.77 cm³ (calculated from their shapes, D-72) |
 | Relief valve | not known | 5 bar (assumed, [`model/README.md`](../model/README.md)) |
 | Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.3 to 1, because the relief valve spills into the pump's inlet (D-64). The ratio comes from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
 | Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.13 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** keep this size and change it at every oil change (D-64) |
@@ -379,8 +379,8 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 
 These points are **unsettled**:
 
-1. **The oil pump's rotors are made parts, not bought ones.** They are drawn with their ports and plates (D-72). No published rotor set fits the case. The jets' valves have no calculated springs yet.
-2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 171 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
+1. **The oil pump's rotors are made parts, not bought ones.** They are drawn with their ports and plates (D-72). No published rotor set fits the case. The springs of the jets' valves are calculated but not drawn.
+2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 165 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
 3. **The loss of pressure in the cooler's core is not known.** The way round it is calculated to lose 44 kPa at 9,000 rpm, without the core, against an allowance of 50 kPa (assumed). An earlier figure of 98 kPa took the pump's whole delivery through the cooler, but the relief valve stands before it and spills about a third of that oil. Wider unions and elbows would still help. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
 4. **The oil galleries cross the case joint with only sealant between them.** A leak there would starve the bearings (inferred). The seal belongs with the joint's tightening on #14.
 5. **The crankpin has one oil hole, 40° ahead of the throw** (D-66, section 6).
