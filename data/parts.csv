@@ -287,11 +287,11 @@ stator-grommet,custom,"Grommet, stator wires","Fuel, ignition and electrical",,o
 crank-sensor,custom,Crank position sensor,"Fuel, ignition and electrical",,off-the-shelf,F 02U V02 436-01,,,,2026-12-25,,https://www.bosch-motorsport.com/media/downloads/inductive_speed_sensor_is-c.pdf,crank_sensor.part,,,,"Bosch Motorsport IS-C, M10 x 1. Gap 0.8 mm. Its data are for a wheel of 60 teeth less two, so it has to be tried on this rotor"
 crank-sensor-nut,custom,"Locknut and sealing washer, crank position sensor, M10 x 1","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,crank_sensor_nut.part,,,,
 stator-screw-custom,custom,"Stator screw, M5 x 25","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_screw.part,,,,The number and circle of the screws are assumed; they follow the alternator chosen
-starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5"
-starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
-starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_a.part,,,,Complete starter drive from one engine
-starter-idler-b,custom,Starter idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_b.part,,,,Complete starter drive from one engine
-sprag-cage,custom,One-way clutch sprag cage,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_cage.part,,,,"Track sizes recalled, not checked against a maker's table. Its torque rating has to be read there"
+starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"First choice: Yamaha WR450F 2003 to 2006, 5TJ-81890-00-00. It does not fit the model yet (D-75). See docs/reference/donor-parts.md, section 5"
+starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,custom,,,,,,,,sprag_gear.part,,,,Made to order: no donor with these teeth and centres was found (D-75)
+starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,custom,,,,,,,,starter_idler_a.part,,,,Made to order: no donor with these teeth and centres was found (D-75)
+starter-idler-b,custom,Starter idler,"Fuel, ignition and electrical",,custom,,,,,,,,starter_idler_b.part,,,,Made to order: no donor with these teeth and centres was found (D-75)
+sprag-cage,custom,One-way clutch sprag cage,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_cage.part,,,,"GMN FE 8038 Z 13, 333 N m (documented, D-75). Formsprag lists DC3809A for the same tracks, 16 mm wide, at 275 N m (documented)"
 sprag-ring,custom,One-way clutch ring,"Fuel, ignition and electrical",,custom,,,,,,,,sprag_ring.part,,,,From the donor if a complete starter drive is used
 sprag-screw,custom,One-way clutch screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_screw.part,,,,
 starter-gear-needles,custom,Needle cage for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,needle_cage.part,,,,

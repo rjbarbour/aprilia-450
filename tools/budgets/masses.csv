@@ -520,9 +520,9 @@ starting.stator,802.4
 starting.stator_screw_1,5.8
 starting.stator_screw_2,5.8
 starting.stator_screw_3,5.8
-starting.sprag_gear,201.8
-starting.sprag_cage,72.8
-starting.sprag_ring,155.7
+starting.sprag_gear,184.4
+starting.sprag_cage,94.6
+starting.sprag_ring,163.8
 starting.sprag_screw_1,2.9
 starting.sprag_screw_2,2.9
 starting.sprag_screw_3,2.9
@@ -537,9 +537,9 @@ starting.idler_pin_a,26.3
 starting.idler_clip_a,0.9
 starting.idler_pin_b,23.4
 starting.idler_clip_b,0.9
-starting.starter_idler_a,130
-starting.starter_idler_b,56.5
-starting.starter,902.3
+starting.starter_idler_a,119.7
+starting.starter_idler_b,63.3
+starting.starter,901.4
 starting.starter_o_ring,0.54
 starting.starter_screw_a,6.8
 starting.starter_screw_b,6.8

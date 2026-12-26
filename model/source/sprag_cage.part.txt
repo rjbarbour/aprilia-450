@@ -3,10 +3,10 @@ part "One-way clutch, sprag cage" {
   material "Bearing steel" (density: 0.006 g/mm3)
   color "#c8ccd1"
   bought
-  designation "Sprag cage for a 38.09 mm inner and a 54.75 mm outer track, 10 wide"
+  designation "Sprag cage for a 38.09 mm inner and a 54.75 mm outer track, 13 wide, such as GMN FE 8038 Z 13"
   // why: grips when the starter turns the gear and lets go when the engine runs faster than the gear, as the original's sprag clutch
-  // rough: drawn as a plain ring. The track sizes are those of a common 8.33 mm sprag series, recalled and not checked against a maker's table; the torque it can carry is to be read from that table
+  // rough: drawn as a plain ring. GMN lists this size at 333 N m, in the series meant for high speed (documented). It lists no narrower one, and the 10 mm cage drawn before had no maker
   sketch plan on yz { c = circle(d: 54.74) - circle(d: 38.11) }
-  cage = extrude(plan, 10)
+  cage = extrude(plan, 13)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

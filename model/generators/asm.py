@@ -477,8 +477,8 @@ e.use('stator', 'stator'); e.fix('stator_on', 'rotor_seat', 'stator.axis')
 for i in range(3):
     e.use('stator_screw_%d' % (i + 1), 'stator_screw'); e.fix('stator_screw_%d_in' % (i + 1), 'stator.seat_face', 'stator_screw_%d.seat' % (i + 1), off='27 * cos(%d deg), 27 * sin(%d deg), 0' % (120 * i, 120 * i))
 e.use('sprag_gear', 'sprag_gear'); e.fix('sprag_gear_on', 'sprag_seat', 'sprag_gear.axis')
-e.use('sprag_cage', 'sprag_cage'); e.fix('sprag_cage_in', 'rotor.axis', 'sprag_cage.axis', off='0, 0, -10.2')
-e.use('sprag_ring', 'sprag_ring'); e.fix('sprag_ring_on', 'rotor.axis', 'sprag_ring.axis', off='0, 0, -11')
+e.use('sprag_cage', 'sprag_cage'); e.fix('sprag_cage_in', 'rotor.axis', 'sprag_cage.axis', off='0, 0, -12.25')
+e.use('sprag_ring', 'sprag_ring'); e.fix('sprag_ring_on', 'rotor.axis', 'sprag_ring.axis', off='0, 0, -12')
 for i in range(6):
     e.use('sprag_screw_%d' % (i + 1), 'sprag_screw'); e.fix('sprag_screw_%d_in' % (i + 1), 'rotor.outer_face', 'sprag_screw_%d.seat' % (i + 1), off='34 * cos(%d deg), 34 * sin(%d deg), 0' % (60 * i, 60 * i))
 for i in range(1, 7): e.a('  fit sprag_screw_%d_thread = threaded(sprag_screw_%d, sprag_ring, pitch: 1)' % (i, i))

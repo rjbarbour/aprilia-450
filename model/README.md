@@ -228,7 +228,7 @@ Drawn on the original's pattern. Figures are calculated unless marked. Nothing h
 1. **Chain.** 84 links of 6.35 mm pitch, 3.75 mm longer than a tight loop over the two sprockets. A fixed guide bows the tight run in and a pivoted blade takes up the rest on the slack run, which lies on the exhaust side at the front and on the valley side at the rear. A chain 1% longer (assumed as the wear limit) turns the blade 8.9 degrees and asks 13.9 mm more of the front tensioner and 13.4 mm of the rear. With the blade there, the least gap from it to the barrel, head and case is 0.88 mm (measured on a copy with the blades swung, [`worn_chain_blade.txt`](checks/results-1798171408-44dd/worn_chain_blade.txt)). The blade and guide were changed for issue #279, as the next section says.
 2. **Barrel and head.** The chain tunnel in the barrel is 63 mm long (was 57), to match the head's. One barrel casting and one head casting serve both cylinders; each is drilled on the side its chain needs. The head gasket now goes round the tunnel, which was open by the gasket's thickness.
 3. **Decompressor.** A pin in each exhaust lobe stands 0.90 mm proud while starting and holds the exhaust valves open by about 0.7 mm, from about 136 to 74 crank degrees before top dead centre on the compression stroke. The highest cranking pressure falls from about 25 to 11 bar absolute (no leakage; valve discharge coefficient assumed). A weight on the camshaft's end draws the pin in at about 1,540 crank rpm and lets it back at about 1,140. Gravity spreads those speeds: the pin should be drawn in by 2,010 at the latest, and should not come back out above about 1,340. Idle is 1,800 to 2,000 (documented for the original), so an engine that idles low has only some 450 rpm in hand. `checks/decompressor.py` prints these figures.
-4. **Starter clutch.** A ring bolted to the rotor, a sprag cage, and the 53-tooth gear on a needle cage on the crank. The sprag track sizes are recalled and its torque rating is unknown. The idlers now run on pins with circlips.
+4. **Starter clutch.** A ring bolted to the rotor, a sprag cage 13 mm wide, and the 54-tooth gear on a needle cage on the crank. The two tracks, 38.09 and 54.75 mm, are a listed size rated at 333 N m (documented, D-75). The idlers now run on pins with circlips. `checks/cranking.py` works out whether the motor turns the engine, and `checks/starter_gears.py` the stress in the gears.
 5. **Crank, left end only.** 26 mm under the starter gear, then the same taper line, starting further in, and an M14 thread (M18 x 1.5 since decision D-52). The rotor's hub carries the taper to its end. The key and its slots are not drawn (issue #115).
 
 ## Tensioner blade, chain guide and stator screws (issue #279)
@@ -435,7 +435,7 @@ Backlash is the free movement between the teeth, measured along the pitch circle
 | Crank timing gear and lay gear | 25/38, 2.5 | 78.75 | 0.10 to 0.16 | 0.053 |
 | Clutch gear and oil pump gear | 56/20, 2.5 | 95 | 0.10 to 0.16 | 0.064 |
 | Lay shaft sprocket and water pump | 44/22, 1 | 33 | 0.06 to 0.12 | 0.022 |
-| Starter train | 12/42 and 42/60, 1; 11/53, 1.5 | 27, 51, 48 | 0.06 to 0.12 | 0.018 to 0.034 |
+| Starter train | 9/45 and 45/57, 1; 10/54, 1.5 | 27, 51, 48 | 0.06 to 0.12 | 0.018 to 0.034 |
 
 An error of 0.03 mm in the centres changes the backlash by 0.022 mm. The least backlash at -20 °C is then about 0.045 mm for the module 2.5 pairs and 0.02 mm for the starter train (calculated). The gearbox gears are bought, so their maker sets theirs.
 
