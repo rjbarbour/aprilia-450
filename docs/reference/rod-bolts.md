@@ -35,7 +35,7 @@ The ARP bolt needs a deeper groove and a wider pocket than the engine has.
 
 ## 2. The socket
 
-Hoffmann's deep 12-point socket 637300, size 10, is 14.3 mm across ([product page](https://www.hoffmann-group.com/BG/en/soltec/p/637300-10), documented). The pocket in the cap is 16 mm across. The bolts are tightened on the bench, before the crank goes into the cases. A repair that opens a rod therefore needs the cases apart.
+Hoffmann's deep 12-point socket 637300, size 10, is 14.3 mm across ([product page](https://www.hoffmann-group.com/BG/en/soltec/p/637300-10), documented). The pocket in the cap is 18 mm across. The bolts are tightened on the bench, before the crank goes into the cases. A repair that opens a rod therefore needs the cases apart.
 
 That this bolt's head takes a 10 mm socket is assumed from its size.
 

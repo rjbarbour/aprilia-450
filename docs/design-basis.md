@@ -19,7 +19,6 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 11. **These parts of the custom engine are calculated to be below their strength target, or have almost nothing in hand.** The factors are calculated and the target of 1.5 is assumed. The section named in each line gives the sources:
    - The piston needs oil jets on both sides of its pin, which are now drawn (D-72). With them its lowest fatigue factor is 1.57, in the pin bores at 9,000 rpm, against 1.5, and the roots of the ring grooves are at 1.61 (calculated, D-73). Without the jets the grooves are at 1.33 at 9,000 rpm. The piston drawn before 26 December 2026 reached only 1.35 there.
    - The primary gears have about 1% in hand against pitting of the tooth faces over 500 hours. In bending they reach 1.60 (D-54, section 10).
-   - The rod cap has a fatigue factor of 1.34 beside each bolt's head, with 32.3 kN in the bolt. With 24 kN in the bolt it has 1.50 (#317, section 4).
    - The alternator rotor's joint passes 1.12 times its highest torque by friction, and 1.48 times with retaining compound (D-52, section 4).
    - The left end wall of the gearbox, now thicker, has a fatigue factor of 1.51 in second gear at 47.5 N m, against 1.5 (D-63, section 9).
    - Two pockets in the side chests of the cases had square corners below the target. With the radii now drawn, the lowest factor is 1.56 on the left and 1.82 on the right. A solve of the whole case on the drawn shape still has to confirm the 1.56 (#14, [record](../model/checks/results-14/chest_pockets.txt)).
@@ -32,7 +31,6 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 | Unsettled part | Issue | Where it matters |
 |---|---|---|
 | Relief valve, thermostat valve and the springs of the piston oil jets' valves | #296 | Section 7 |
-| Rod bolts' force, or the shape of the rod cap's bolt pocket | #317 | Section 4 |
 | Radiators, thermostat and their hoses | #297 | Section 8 |
 | Cases: lower rear mounts, and a solve of the whole case with the firing loads on the drawn shape | #14 | Section 9 |
 | Piston: it meets the fatigue target only with the cooling by the oil jets, which is calculated for a flat plate (D-72, D-73). The oil cooler's core must not take more than about 80 kPa from the jets | #250, #316 | Section 13 |
@@ -168,21 +166,21 @@ Both engines keep the original's V angle ([README](../README.md)), with both rod
 | Quantity | Custom engine | Modified original |
 |---|---|---|
 | Counterweight against the best value | 98%, with two tungsten alloy plugs in each web (D-35) | not known; the crank has not been measured |
-| Shaking force at 9,000 rpm | 4.2 kN; it would be 3.8 kN with the best counterweight | not known |
+| Shaking force at 9,000 rpm | 4.3 kN; it would be 3.9 kN with the best counterweight | not known |
 | Lowest crank fatigue factor, average cycle; target 1.5 (assumed) | 1.56 on the upper torque estimate, at 7,000 rpm; 1.70 at 42 N m, at 2,000 rpm | not known |
 | The same in the strongest cycles; proposed limit 1.0 | 1.29 on the upper torque estimate, at 7,000 rpm | not known |
 | Lowest factor at the edges of the oil holes (D-66) | 3.17 on the upper torque estimate, at the hole in the crankpin | not applicable |
 | Lowest factor round the balance plugs, with their press fit (D-50) | 2.04 on the upper torque estimate, at 9,000 rpm | not applicable |
-| Lowest factor of the rod with its cap, strongest cycles; target 1.5 (assumed) | 2.03 on the upper torque estimate, at 9,000 rpm | inertia load cut to 76% of that at 11,500 rpm |
-| The same at 9,900 rpm with no gas load | 2.27 | not worked out |
-| Lowest factor of the cap where a bolt's head sits in it, average cycle; target 1.5 (assumed) | 1.34 on the upper torque estimate, at 9,000 rpm, with the 32.3 kN of D-60 in each bolt ([record](../model/checks/results-318/rod_joint.txt)). This is below the target, and #317 is open for it | not worked out |
+| Lowest factor of the rod with its cap, strongest cycles; target 1.5 (assumed) | 2.02 and 1.99, on two meshes, on the upper torque estimate, at 9,000 rpm | inertia load cut to 76% of that at 11,500 rpm |
+| The same at 9,900 rpm with no gas load | 2.26 | not worked out |
+| Lowest factor of the cap where a bolt's head sits in it, average cycle; target 1.5 (assumed) | 1.74 and 1.75 on two meshes, on the upper torque estimate, at 9,000 rpm, with the 28 kN of D-60 in each bolt; 1.68 on both with 10% more force ([record](../model/checks/results-317/rod_joint.txt)) | not worked out |
 | Rod bolts, fatigue factor (D-60) | 2.0 at 9,000 rpm, 1.6 at 9,900 rpm | not worked out |
 
-All are calculated: balance in [`tools/cranktrain`](../tools/cranktrain/results.md); the crank on the average cycle, in the strongest cycles and [round the plugs](../model/checks/results-1798161279-c80a/crank_fatigue.txt), and [at the oil holes](../model/checks/results-1798161279-c80a/crank_oil_holes.txt); the [rod in the strongest cycles](../model/checks/results-1798156838-e9d7/rod_fatigue.txt) and, as drawn before D-60, [at 9,900 rpm](../model/checks/results-1798089238-b311/rod_fatigue.txt); the [rod bolts](../model/checks/results-1798156838-e9d7/rod_bolts.txt); and the modified engine in [`tools/modified`](../tools/modified/results.md). The strengths are assumed or recalled.
+All are calculated: balance in [`tools/cranktrain`](../tools/cranktrain/results.md); the crank on the average cycle, in the strongest cycles and [round the plugs](../model/checks/results-1798161279-c80a/crank_fatigue.txt), and [at the oil holes](../model/checks/results-1798161279-c80a/crank_oil_holes.txt); the [rod in the strongest cycles and at 9,900 rpm](../model/checks/results-317/rod_fatigue.txt); the [rod bolts](../model/checks/results-317/rod_bolts.txt); and the modified engine in [`tools/modified`](../tools/modified/results.md). The strengths are assumed or recalled.
 
 **Basis**
 
-1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the inertia loads on the rods by 21% (calculated, load rising with the square of speed). The rod keeps a factor of 2.27 there, and the rod bolts keep 1.6 (table above). An earlier and simpler test, which allows a repeated pull of 0.33 of the yield strength (assumed), gives the rod 1.86 at 9,000 rpm and 1.36 at 10,500, which is below the target (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)). The limiter stays at 9,000 rpm until a titanium supplier's fatigue figure is held (proposal).
+1. **The custom engine needs a firm rev limiter at 9,000 rpm.** A missed downshift that takes the engine 10% over (assumed, as in D-15) raises the inertia loads on the rods by 21% (calculated, load rising with the square of speed). The rod keeps a factor of 2.26 there, and the rod bolts keep 1.6 (table above). An earlier and simpler test, which allows a repeated pull of 0.33 of the yield strength (assumed), gives the rod 1.86 at 9,000 rpm and 1.36 at 10,500, which is below the target (calculated, [criteria](../model/checks/results-1798065286-629b/criteria.md)). The limiter stays at 9,000 rpm until a titanium supplier's fatigue figure is held (proposal).
 2. **The crank is weakest at the grooves beside the crankpin.** The oil drilling passes close under one of them. On the crank before the plugs, a 5 mm drilling gave a factor of 1.42 and the 3 mm drilling now drawn gave 1.53, in the same load case (calculated, [drillings compared](../model/checks/results-1798071962-5505/crank_drilling.txt), D-20). These figures come from meshes that lost part of the drillings and of the grooves round the main journals, so they are about 0.2 too high. The crank then drawn gave 1.37 on the upper torque estimate once the mesh was corrected (#299). Wider webs and smaller grooves at the main journals now bring it to 1.56 (D-66, calculated).
 3. **The custom crank has a twisting resonance inside its speed range, and it sets the strength that the rotor's joint needs.** The alternator rotor twists against the crank at about 1,035 Hz. Pulses of the gas pressure meet that frequency near 7,760, 8,280 and 8,880 rpm (calculated, [`twist.md`](../tools/cranktrain/twist.md)).
    - *Load.* At full throttle with the raised inlet, the torque between the rotor and the crank peaks at 161 to 246 N m, for damping of 4% to 1% (assumed). With a rigid shaft it would be at most 106 N m. In the strongest cycles at 42 N m it reaches 304 N m with 1% damping.
