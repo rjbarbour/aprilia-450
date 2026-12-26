@@ -1,6 +1,6 @@
 body,grams
-case_left,4445
-case_right,4613
+case_left,4452
+case_right,4612
 case_screw_1,23.6
 case_screw_2,30.5
 case_screw_3,30.5
@@ -583,7 +583,7 @@ covers.left_screw_10,8.8
 covers.left_screw_11,8.8
 covers.left_dowel_1,2
 covers.left_dowel_2,2
-covers.sprocket_guard,71
+covers.sprocket_guard,70.9
 covers.guard_screw_a,7
 covers.guard_screw_b,7
 covers.mount_spacer,111.5
