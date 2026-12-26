@@ -29,9 +29,10 @@ FATIGUE = {"1e7": ([20, 100, 200, 250, 300, 330], [137, 137, 116, 95, 63, 44]), 
 TENSILE = [20, 163, 204, 230, 260, 315], [428, 350, 265, 191, 150, 90]
 YIELD = [20, 200, 250, 300], [321, 228, 111, 54]                                     # fully aged, documented (Giacopini 2015)
 PIN = 550., 1400.                                                                    # case-hardened pin steel, recalled, as in model/checks/piston_stress.py
-SPEEDS = {"2,000 rpm, 42 N m curve": ["still", "42Nm_2000 push"], "7,000 rpm, upper torque estimate": ["still", "upper_7000 push", "upper_7000 pull"],
+SPEEDS = {"2,000 rpm, 42 N m curve": ["still", "42Nm_2000 push"], "5,000 rpm, upper torque estimate": ["still", "upper_5000 push", "upper_5000 pull"],
+          "7,000 rpm, upper torque estimate": ["still", "upper_7000 push", "upper_7000 pull"],
           "9,000 rpm, upper torque estimate": ["still", "upper_9000 push", "upper_9000 pull"], "strongest single cycles at 7,000 rpm": ["still", "strongest push", "upper_7000 pull"]}
-AVERAGE = 3                                                                          # the first three above are average cycles
+AVERAGE = 4                                                                          # the first four above are average cycles
 PLANES = directions(300)
 
 
@@ -72,7 +73,7 @@ def main():
     x, warmth, read = d["points"], d["warmth"], d["read"]
     names = set(d["names"])
     speeds = [(k, [n for n in v if n in names]) for k, v in SPEEDS.items()]
-    speeds = [(k, v) for k, v in speeds if len(v) > 1]
+    speeds = [(k, v) for k, v in speeds if len(v) > 1 and ("strongest push" in v or not k.startswith("strongest"))]
     part = (paths.PROJECT / "piston.part.txt").read_text(encoding="utf-8")
     size = lambda name: float(re.search(rf"param {name}: length = ([\d.]+)", part).group(1))  # noqa: E731
     bore, hole, crown = size("bore"), size("pin_d"), size("comp_h")

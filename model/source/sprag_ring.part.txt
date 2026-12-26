@@ -5,9 +5,9 @@ part "One-way clutch ring" {
   made by turn then heat_treat then grind
   or made by machine
   // why: the outer track of the one-way clutch, bolted to the flywheel's inner face, as on the original. Six M6 screws come through the flywheel and thread into the flange
-  sketch half on xy { profile = polygon([[0, 27.38], [12, 27.38], [12, 39], [6.2, 39], [6.2, 33], [0, 33]], corner: [0, 0, 0, 0, 1, 0.5]) }
+  sketch half on xy { profile = polygon([[0, 27.38], [13, 27.38], [13, 39], [7.2, 39], [7.2, 33], [0, 33]], corner: [0, 0, 0, 0, 1, 0.5]) }
   ring_body = revolve(half, axis: x)
-  frame rotor_face = place(origin: [12, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rotor_face = place(origin: [13, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   screws = hole(rotor_face, at: ring(center: [0, 0], d: 68, count: 6), thread: "M6")
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -1,10 +1,10 @@
 partdown 2
-part "Stator screw M5 x 25" {
+part "Stator screw M5 x 16" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#70757c"
   bought
-  designation "Socket head cap screw M5 x 25, class 8.8"
-  sketch half on xz { profile = polygon([[0, -25], [2.5, -25], [2.5, 0], [4.25, 0], [4.25, 5], [2, 5], [2, 2.5], [0, 2.5]]) }
+  designation "Socket head cap screw M5 x 16, class 8.8"
+  sketch half on xz { profile = polygon([[0, -16], [2.5, -16], [2.5, 0], [4.25, 0], [4.25, 5], [2, 5], [2, 2.5], [0, 2.5]]) }
   screw = revolve(half, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -110,12 +110,13 @@ python3 $S/rocker/rocker.py $W/rocker.step
 **Piston and gudgeon pin**
 
 ```
-for P in piston wrist_pin rod small_end_bush; do sh $ENGINE_CAD $M --only $P.part --step $W/$P.step; done
+for P in piston wrist_pin small_end_bush; do sh $ENGINE_CAD $M --only $P.part --step $W/$P.step; done
+sh $ENGINE_CAD $M --only rod.part --body crank_train.front_rod --step $W/rod.step
 python3 $S/piston/piston.py $W/piston.step $W/wrist_pin.step $W/rod.step $W/small_end_bush.step $W/pressures.npz $W/piston.npz --size 3.2 --fine 0.75
 python3 $S/piston/fatigue.py $W/piston.npz
 ```
 
-`--ball X,Y,Z,RADIUS,SIZE` meshes one place more finely. The ring grooves need it, because their root radius is 0.5 mm: the recorded runs put a place of 0.9 mm radius at every 3° of the top groove, from 58° to 91° from the pin's axis on both sides. `--film 0.7` gives a hotter piston, `--film 1.4` a cooler one. `--jet` adds an oil jet that cools the whole inside of the piston, and `--jet 1750` sets its cooling in W/(m² K).
+`--ball X,Y,Z,RADIUS,SIZE` meshes one place more finely. The ring grooves need it, because their root radius is 0.5 mm: the recorded runs put a place of 0.9 mm radius at every 3° of the top groove, from 58° to 91° from the pin's axis on both sides. `--film 0.7` gives a hotter piston, `--film 1.4` a cooler one. `--jet=2470,0,40` adds oil jets that cool the crown's underside between the bosses with 2,470 W/(m² K) inside a circle of 40 mm radius, which is the whole strip. `--jet=2130,-300,300 --jet=2330,300,300` gives the inlet half of the strip one cooling and the exhaust half another, as in the recorded runs. `--jet 1750` cools the whole inside of the piston alike. `--heat upper_7000` heats the crown as at 7,000 rpm and the upper torque estimate instead of at 9,000 rpm and 42 N m; `gas.json` lists the choices.
 
 **Primary gears**
 

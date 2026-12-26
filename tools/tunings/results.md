@@ -58,7 +58,7 @@ Full throttle from 2,000 rpm to the limiter, unless the row says otherwise. The 
 | Main bearing, highest, kN | not worked out | not worked out | not worked out | 19.0 | 19.0 | 16.7 |
 | Bearing wall fatigue factor, left and right | not worked out | not worked out | not worked out | 1.70 and 1.72 | 1.70 and 1.72 | more than 1.70 and 1.72 |
 | Inertia load at the limiter, against sport | 100% | 64% | 64% | 100% | 79% | 79% |
-| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 190 | 173 | 173 |
+| Rotor to crank torque, 2% damping, raised inlet, N m | not worked out | not worked out | not worked out | 189 | 173 | 173 |
 | Chain pull, hardest in first gear, kN | 6.0 | 7.2 | 6.2 | 6.0 | 7.2 | 6.2 |
 | Crank torque for it, N m | 35 | 42 | 36 | 35 | 42 | 36 |
 | The same if only the tyre limited it, kN | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m | 6.0 at 35 N m | 7.3 at 42 N m | 7.3 at 42 N m |

@@ -3,8 +3,9 @@ part "Starter motor" {
   material "Starter motor" (density: 0.0042 g/mm3)
   color "#2d3035"
   bought
-  designation "Starter motor, 12 V, about 0.6 kW, 12-tooth module 1 pinion"
-  // why: a little more power than the original 480 W unit, and 24 to 1 reduction. The camshafts carry decompressors, so this leaves something in hand if one sticks
+  designation "Starter motor, 12 V, 480 W as on the Yamaha WR450F, 9-tooth module 1 pinion"
+  // why: the Yamaha WR450F's motor gives 480 W and has 9 teeth on its shaft (documented). With 34 to 1 reduction it is calculated to turn a cold engine, which the drawn 24 to 1 did not (#209, D-75)
+  // rough: the body, nose and lugs are a stand-in. The real motor is 147 mm long and its nose is 29.8 mm across (documented); it does not fit this place yet, and the width of its body is not published
   sketch body on yz(-30) { b = circle(d: 54) }
   motor = extrude(body, 90)
   // why: two lugs carry the M6 screws that hold the motor to the case. Before, the motor stopped 2 mm short of the case and only its pinion touched anything
@@ -14,7 +15,7 @@ part "Starter motor" {
   nose = extrude(nose_plan, 12.5)
   sketch groove_plan on yz(63.8) { groove = circle(d: 28) - circle(d: 22.8) }
   o_ring_groove = cut(groove_plan, depth: 2.6)
-  sketch pinion_plan on yz(72.5) { g = gear(12, module: 1, turn: 28.118 deg) }
+  sketch pinion_plan on yz(72.5) { g = gear(9, module: 1, shift: 0.3, turn: 37.511 deg) }
   pinion = extrude(pinion_plan, 5.5)
   frame screw_a = place(origin: [52, -21.21, 25.28], z: [-1, 0, 0], x: [0, 1, 0])
   frame screw_b = place(origin: [52, 31.01, -11.29], z: [-1, 0, 0], x: [0, 1, 0])

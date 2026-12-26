@@ -164,7 +164,7 @@ oil-strainer,custom,"Oil strainer, oil well",Lubrication and cooling,,custom,,,,
 chest-strainer,custom,"Oil strainer, alternator chest",Lubrication and cooling,,custom,,,,,,,,oil_strainer.part,d=6.95,,,
 pickup-strainer,custom,"Oil strainer, pump pickup",Lubrication and cooling,,custom,,,,,,,,pickup_strainer.part,,,,""
 piston-jet,custom,"Piston oil jet",Lubrication and cooling,,custom,,,,,,,,piston_jet.part,,,,"Two for each piston. The four differ in length and angle"
-jet-valve,custom,"Piston jet valve",Lubrication and cooling,,custom,,,,,,,,jet_valve.part,,,,"With a 2.7 mm ball and a spring, both sized in tools/budgets and not drawn"
+jet-valve,custom,"Piston jet valve",Lubrication and cooling,,custom,,,,,,,,jet_valve.part,,,,"With a 3.2 mm ball and a spring, both sized in tools/budgets and not drawn"
 jet-pipe,custom,"Oil pipe to the rear exhaust side jet",Lubrication and cooling,,custom,,,,,,,,jet_pipe.part,,,,""
 jet-pipe-valve,custom,"Hollow screw with valve for the oil pipe",Lubrication and cooling,,custom,,,,,,,,pipe_valve.part,,,,"With a 4 mm ball and a spring, both sized in tools/budgets and not drawn"
 jet-pipe-valve-ring,custom,"Seat ring for the oil pipe's valve",Lubrication and cooling,,custom,,,,,,,,pipe_valve_ring.part,,,,""
@@ -279,20 +279,22 @@ fuel-cap,custom,Injector fuel cap,"Fuel, ignition and electrical",,custom,,,,,,,
 fuel-cap-screw,custom,Fuel cap screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,fuel_cap_screw.part,,,,
 spark-plug,custom,Spark plug,"Fuel, ignition and electrical",,off-the-shelf,NGK MAR8B-JDS,,,,,,,spark_plug.part,,,,"M10 x 1, 19 mm reach, 14 mm hexagon, https://www.napaonline.com/en/p/NGK8765. The 16 mm hexagon of the original's CR8EB leaves no room for a socket (D-46). Heat range 8, as the original's; the colder MAR9B-JDS is the next step (D-70)"
 plug-cap,custom,"Spark plug cap, 5 kOhm","Fuel, ignition and electrical",,custom,,,,,,,,plug_cap.part,,,,"Made to the drawing, because no published cap size was found for the 20 mm tube (#285)"
-plug-lead,custom,"Ignition lead, 7 mm","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,plug_lead.part,,,,"Silicone insulation, copper core. The coils stand on the frame and are not chosen"
+plug-lead,custom,"Ignition lead, 7 mm","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,plug_lead.part,,,,"Silicone insulation, copper core. About 290 mm to the front coil and 650 to 700 mm to the rear one, by the shortest route (D-76). The Aprilia coil is drawn with its own lead, whose length is not published"
+ignition-coil,custom,Ignition coil,"Fuel, ignition and electrical",,xv,AP9100429,oemmotorparts.com,127.38,EUR,2026-12-26,3-6 days,https://www.oemmotorparts.com/en/model/aprilia/sxv-450-550-2009-2011/2009/drawing/electrical-system-i,,,2,documented,"The original's own coil, in its own place on the frame. Not drawn. A 3 ohm Dynatek coil is the alternative if the lead is too short (D-76)"
 alternator-rotor,custom,Alternator rotor,"Fuel, ignition and electrical",,custom,,,,,,,,rotor.part,,,,"Hub, web and shell in one piece, with eleven teeth for the crank position sensor. Inertia 2,007 kg mm2 with its magnets (calculated, decision D-52)"
-rotor-magnets,custom,"Alternator rotor magnets, set of 12","Fuel, ignition and electrical",,global-bin,,,,,,,,rotor_magnets.part,,,,"Grade, glue and number of poles are assumed"
-alternator-stator,custom,Alternator stator,"Fuel, ignition and electrical",,global-bin,,,,,,,,stator.part,,,,300 W class. Not chosen: its size is assumed
+rotor-magnets,custom,"Alternator rotor magnets, set of 12","Fuel, ignition and electrical",,global-bin,,,,,,,,rotor_magnets.part,,,,"N38EH, north and south in turn, glued with an epoxy rated for 180 °C (decision D-74)"
+alternator-stator,custom,Alternator stator core,"Fuel, ignition and electrical",,custom,,,,,,,,stator.part,,,,"Made to order: no published stator was found that fits (decision D-74)"
+alternator-winding,custom,Alternator stator winding,"Fuel, ignition and electrical",,custom,,,,,,,,stator_winding.part,,,,"Eighteen coils of 11 turns, wound on the core by the same maker. Needs a series regulator (decision D-74)"
 stator-lead,custom,"Stator wires, part of the stator","Fuel, ignition and electrical",,global-bin,,,,,,,,stator_lead.part,,,,Come with the stator
 stator-grommet,custom,"Grommet, stator wires","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_grommet.part,,,,The size is assumed. No supplier has been looked for
 crank-sensor,custom,Crank position sensor,"Fuel, ignition and electrical",,off-the-shelf,F 02U V02 436-01,,,,2026-12-25,,https://www.bosch-motorsport.com/media/downloads/inductive_speed_sensor_is-c.pdf,crank_sensor.part,,,,"Bosch Motorsport IS-C, M10 x 1. Gap 0.8 mm. Its data are for a wheel of 60 teeth less two, so it has to be tried on this rotor"
 crank-sensor-nut,custom,"Locknut and sealing washer, crank position sensor, M10 x 1","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,crank_sensor_nut.part,,,,
-stator-screw-custom,custom,"Stator screw, M5 x 25","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_screw.part,,,,The number and circle of the screws are assumed; they follow the alternator chosen
-starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"Complete starter drive from one engine. Lead, not chosen: Honda CRF450R. See docs/reference/donor-parts.md, section 5"
-starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,global-bin,,,,,,,,sprag_gear.part,,,,Complete starter drive from one engine
-starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_a.part,,,,Complete starter drive from one engine
-starter-idler-b,custom,Starter idler,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter_idler_b.part,,,,Complete starter drive from one engine
-sprag-cage,custom,One-way clutch sprag cage,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_cage.part,,,,"Track sizes recalled, not checked against a maker's table. Its torque rating has to be read there"
+stator-screw-custom,custom,"Stator screw, M5 x 16","Fuel, ignition and electrical",,off-the-shelf,,,,,,,,stator_screw.part,,,,Three on a 54 mm circle (decision D-74)
+starter,custom,Starter motor,"Fuel, ignition and electrical",,global-bin,,,,,,,,starter.part,,,,"First choice: Yamaha WR450F 2003 to 2006, 5TJ-81890-00-00. It does not fit the model yet (D-75). See docs/reference/donor-parts.md, section 5"
+starter-gear,custom,Starter gear with one-way clutch,"Fuel, ignition and electrical",,custom,,,,,,,,sprag_gear.part,,,,Made to order: no donor with these teeth and centres was found (D-75)
+starter-idler-a,custom,Starter double idler,"Fuel, ignition and electrical",,custom,,,,,,,,starter_idler_a.part,,,,Made to order: no donor with these teeth and centres was found (D-75)
+starter-idler-b,custom,Starter idler,"Fuel, ignition and electrical",,custom,,,,,,,,starter_idler_b.part,,,,Made to order: no donor with these teeth and centres was found (D-75)
+sprag-cage,custom,One-way clutch sprag cage,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_cage.part,,,,"GMN FE 8038 Z 13, 333 N m (documented, D-75). Formsprag lists DC3809A for the same tracks, 16 mm wide, at 275 N m (documented)"
 sprag-ring,custom,One-way clutch ring,"Fuel, ignition and electrical",,custom,,,,,,,,sprag_ring.part,,,,From the donor if a complete starter drive is used
 sprag-screw,custom,One-way clutch screw,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,sprag_screw.part,,,,
 starter-gear-needles,custom,Needle cage for the starter gear,"Fuel, ignition and electrical",,off-the-shelf,,,,,,,,needle_cage.part,,,,

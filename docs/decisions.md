@@ -189,6 +189,7 @@ Drafting choices made by Claude under section 6 of `INTENT.md`, not by the owner
 - **Coolant path.** Coolant now enters each head through five holes in the gasket on the cam chain side, crosses over the exhaust ports and leaves on the other side at the highest point. Before, most of it would have missed the exhaust ports. Two small drillings lead coolant between the exhaust valves.
 - **Outlet.** The coolant outlet of each head moves 21 mm towards the valley between the cylinders.
 - **Valve seats.** Pressed-in seat rings are drawn for all valves. A ring 3 mm wide at the throat is the widest that leaves 2 mm of the head between two rings.
+- **Exhaust ports blended by hand (added for issue #309, 2026-12-25).** Each drawn exhaust branch ends in a thin lip of aluminium on top of its seat ring at the inside of the bend, and has ledges of up to 0.5 mm elsewhere ([measured in the model](../model/checks/results-1798177608-8e28/portedges.txt)). A hot edge can light the mixture early and can start a crack (assumed). The build steps have the lip rounded to 1 mm and the ledges blended after the seats are pressed in. The drawn head does not change, because most of the lip and the ledge at the ring lie where two separate parts meet, so only a cut through both leaves them level. The strength results for the head also stay valid for the drawn shape. The blending removes at most 0.5 mm from a wall that is 4.1 mm or more there, so at least 3.6 mm should be left (calculated).
 - **Compression ratio.** The seat pockets and a relief above the top piston ring lower it from 11.78:1 to 11.32:1 (calculated). The ratio is kept for now. A higher piston crown could restore it.
 - **Inlet flange.** Each inlet port face gains a flange with two M6 holes, 64 mm apart on a diagonal, as the original has (measured on the engine scan). It is meant to hold the throttle body, which nothing held before.
 
@@ -580,7 +581,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | A lighter rotor | 500 kg mm² less still leaves 240 N m to pass, and the engine would run less evenly at low speed (D-45) |
 | A bought sensor wheel beside the rotor | It adds a part, and the starter gear and the rotor fill the space beside the crank |
 
-**Not settled.** The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W (assumed), against 350 W for the original's generator (documented). It covers the middle estimate of the load at speed, 259 W, but not the highest, 360 W ([`tools/budgets`](../tools/budgets/results.md)). A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
+**Not settled.** (D-74 chooses the stator, the magnets and their glue, and calculates the output.) The stator, the grade and glue of the magnets, and their electrical output are not chosen or calculated. The target is 300 W (assumed), against 350 W for the original's generator (documented). It covers the middle estimate of the load at speed, 259 W, but not the highest, 360 W ([`tools/budgets`](../tools/budgets/results.md)). A sample joint still has to be twisted to 450 N m at working temperature, as D-45 proposed. The sensor has to be tried with this toothed rotor and these magnets, at cranking speed as well. The alternator cover's natural frequency was not calculated again with its two bosses.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -662,7 +663,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
   - The right upper mount lug has a radius of 3 mm beside the front barrel, and a foot with a 4 mm radius where its underside met the case's side.
   - The left upper mount lug and the rib beside it have one rear face. The 6 mm radius at its foot follows the slope of the case's roof.
   - The narrow notch between the rear boss of the breather separator and the wall below the left lug is filled.
-  - The recess for the frame's lug at each lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame.
+  - The recess for the frame's lug at each lower rear mount has a radius of 3 mm along its roof. The roof stands 3.4 mm or more above the frame's lug (calculated from the frame mock-up, whose scan is lined up to within 1 to 4 mm), so this radius has to be checked on a real frame. A groove of 5 mm radius, 2 mm deep in the lug's side, was added along the roof on 2026-12-26. It takes nothing from the space above the frame's lug. The factor at a 6.5 kN landing goes from about 1.1 to 1.32 on the left and from 1.25 to 1.40 on the right ([record](../model/checks/results-14/rear_mounts.txt), calculated).
   - The gearbox pockets of issue #207 stop short of those mounts.
   - Next to the left bearing wall, the hollow behind it reaches 66 mm radius on the gearbox side, as the opening below it does. The ledge between them no longer meets the wall. The wider part is 4.5 mm deep and leaves 5 mm of metal to the alternator chest's pocket. In version `1798169773-fb0b` it was 11 mm deep, and that made a hole of about 68 mm² between the crank chamber and the chest (measured on the model). That version should not be used.
   - The alternator chest's pocket beside the same hollow keeps to 63 mm radius, so that 4.0 mm of metal stands between them from x 58.5 to 60 mm. It was 2.0 mm, also before D-55 (measured on the model).
@@ -897,7 +898,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 - **Pump.** (The rotors' widths, their offset and the body's length were changed by D-72.) The body is 29.2 mm long instead of 26, so that it can hold four rotor sets on one shaft: the feed set and one scavenge set each for the crank chamber, the alternator chest and the clutch chest. The rotors are 4.6, 6.8, 3.9 and 3.9 mm wide. They sweep 1.66, 2.46, 1.39 and 1.39 cm³ for each turn of the pump. The three scavenge sets together sweep 3.2 times as much as the feed set, because they also draw air.
 - **Offset body.** The body stands 2.25 mm to one side of the shaft's axis, because the outer rotors do. A 38 mm outer rotor then has 4 mm of metal round it.
-- **Relief valve.** It opens at 500 kPa (assumed). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
+- **Relief valve.** It opens at 500 kPa (assumed; 600 kPa since issue #316, D-72). Oil enters at its nose and leaves through its side into a closed space, and an 8 mm passage in the right case half takes it back to the pump's inlet. It used to fall into the clutch chest. With oil near 0 °C at 9,000 rpm the valve has to spill 14.8 l/min, which would have filled that chest.
 - **Metal round the valve.** At least 4.5 mm stands round the valve's bore and the passage (measured). The case has not been solved for stress with them in this shape.
 - **Filter.** The element stays at 30 mm across, 12 mm inside and 24 mm long, with about 71 cm² of paper. At the rev limit each cm² passes 0.11 l/min, against 0.06 to 0.1 in usual car filters (recalled). It is accepted because a longer element needs a longer tower, which would hang below the sump floor, a new element loses only 7 kPa with hot oil at the rev limit, it has a bypass, and it is to be renewed at every oil change.
 - **Oil in the tank.** The lowest level in the tank should allow for about 410 cm³ of oil that does not come back while the bike points 20 degrees downhill. It lies in the two side chests and the breather's rooms, and most of it in the front cylinder's cam box (calculated, [`tools/breather`](../tools/breather/results.md), D-59).
@@ -910,7 +911,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-**Not settled.** The rotors, the ports, the plates and the strainers were drawn later, in D-72. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 44 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The bearings would then get about 420 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
+**Not settled.** The rotors, the ports, the plates and the strainers were drawn later, in D-72. With oil near 0 °C and all the oil spilled at the rev limit, the passage back to the inlet would lose 165 kPa, and the pressure at the pump would rise by as much. The engine should therefore not be revved hard until the oil is warm. With hot oil the way round the cooler takes about 66 kPa at the rev limit, without the core (calculated, [`coolerflow.txt`](../model/checks/results-316/coolerflow.txt)). With the relief valve at 600 kPa (D-72) the bearings would then get about 480 kPa less what the core takes, which is not known. The bearing sums use 400 kPa.
 
 Reversal: bought rotors of another width or offset, a relief cartridge with another outlet, or an oil analysis that shows the filter letting dirt past.
 
@@ -984,9 +985,9 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | Alternative | Why it was not chosen |
 |---|---|
 | A 13 mm bore in the camshafts instead of 9 (#211) | The decompressor's shaft runs in the 9 mm bore, and the drive end of the bore has an M10 thread. Only 42 mm between them is free, and no ordinary tool can reach it |
-| The Honda CRF450X's starter motor (#209) | No published power was found, and two sellers give 0.73 and 0.964 kg. On the drawn gears a motor smaller than the 600 W stand-in is calculated to stop on a cold engine (`model/checks/cranking.py`, with an assumed motor curve and assumed drag) |
+| The Honda CRF450X's starter motor (#209) | No published power was found, and two sellers give 0.73 and 0.964 kg. On the gears drawn then, a motor of 480 W is calculated not to turn a cold engine (`model/checks/cranking.py`, with a scaled motor curve and assumed drag). D-75 changes the gears |
 
-**Not covered.** A knock on a hose tail, and wear of the narrower teeth over the engine's life. The 600 W stand-in itself is calculated to stop on a cold engine from half of the starting positions; #209 holds that question.
+**Not covered.** A knock on a hose tail, and wear of the narrower teeth over the engine's life. The starter's gears were changed later, because the drawn ones were too slow for a cold engine (#209, D-75).
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -1020,7 +1021,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 - **Heat range.** The plug stays the NGK MAR8B-JDS, heat range 8. NGK lists the same number for every RXV and SXV 450 (documented). The custom engine has the same bore and should make less power, 47 hp against 53 (calculated), so its plug should run no hotter than the original's. The MAR9B-JDS is the colder plug to try if the first plugs show overheating. This compares engines and does not calculate the plug's temperature.
 - **Cap.** The cap has a resistor of 5 kΩ, as the original's has (documented, [reference data, section 15](reference/engine-reference-data.md)). It sits wholly inside the tube, whose bore is 20 mm (chosen in drafting for D-46, defined in [`shared.json`](../model/shared.json)). The cap's body is 18.6 mm across (assumed), which leaves 0.7 mm all round (calculated). A rubber lip seals in the bore. No published cap was found with a size that is shown to fit the tube, so it is drawn to be made.
-- **Lead and coils.** A lead 7 mm across (assumed, a common size) turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
+- **Lead and coils.** A lead 7 mm across (assumed, a common size) turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). D-76 chooses the coils and measures the routes of the leads. The coils are not drawn.
 - **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there was scaled from the side view in Aprilia's service manual, page 3-61, and is good to about 1.5 mm (estimated, not checked on a motorcycle). The shock's shape is a guess (assumed).
 
 | Alternative | Why it was not chosen |
@@ -1029,7 +1030,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | A stick coil on the rear cylinder only | The two cylinders would need different ignition parts |
 | A colder plug from the start | It would foul more easily at the low loads of lane riding (recalled) |
 
-**Not settled.** The inside of the cap, the clip on the plug's terminal, and the lead's least bend radius. The height of this plug's terminal was not found, so the older CR8EB's is drawn. Water can stand in the mouth of the front tube above the lip. The front plug still has to be reached with the oil tank off.
+**Not settled.** The inside of the cap, the clip on the plug's terminal, and the lead's least bend radius. The height of this plug's terminal was not found, so the older CR8EB's is drawn. Water can stand in the mouth of the front tube above the lip. The front plug still has to be reached with the oil tank off. D-76 names the tools for the rear plug.
 
 **Interface.** No frame mount, output shaft or port face moves. The two coils need a place on the frame.
 
@@ -1075,20 +1076,22 @@ Reversal: an original shaft whose end or shoulder does not suit the wider bearin
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #296. Nothing has been built or tested. Sizes are chosen in drafting (assumed), and the figures are calculated from the drawn shapes or in [`tools/budgets`](../tools/budgets/results.md), unless marked. The description is in [`model/README.md`](../model/README.md#inside-of-the-oil-pump-strainers-and-piston-oil-jets-issue-296).
 
 - **Two jets for each piston.** One stands on the inlet side of the cylinder's mouth and one on the exhaust side. With one jet on either side alone, the lowest fatigue factor in the piston's ring grooves stays near 1.25 to 1.28, against the target of 1.5. With both sides cooled at 3,100 W/(m² K) it rises to about 1.57 (calculated on a quick mesh, issue #250). The rod stops a single jet from reaching both sides.
-- **Holes of 1.25 mm.** (Changed on 2026-12-25 for issue #312; the holes were 1.05 mm.) The first size gave the jets the whole pressure of the gallery. The drillings that lead to the jets take part of it away, and so do the sprung balls in the jets' valves, even when they are open. The table gives what is left (calculated in `tools/budgets`, with assumed losses at the ends, balls and seats). The cooling is the mean over a disc of 20 mm radius (calculated with the published formulas of Liu and Lienhard for a free jet on a flat plate, and oil of 9 mm²/s).
+- **Holes of 1.25 mm.** (Changed on 2026-12-25 for issue #312; the holes were 1.05 mm.) The first size gave the jets the whole pressure of the gallery. The way round the oil cooler and the drillings that lead to the jets take part of it away. So do the sprung balls in the jets' valves, even when they are open.
+- **Less loss on the way to the jets.** (Changed on 2026-12-26 for issue #316.) The relief valve opens at 600 kPa in place of 500 (assumed). The two valves with a 2.1 mm way have a ball of 3.2 mm in place of 2.7, because the oil then loses less pressure as it holds the ball off. The pipe's seat ring has a 2.6 mm hole in place of 3. The way through each jet's shank is 2.5 mm in place of 2. No hole in the case changes. The table gives the result with the way round the cooler counted (calculated in `tools/budgets`, with assumed losses at the ends, balls and seats). The cooling is the mean over a disc of 20 mm radius (calculated with the published formulas of Liu and Lienhard for a free jet on a flat plate, and oil of 9 mm²/s).
 
 | All calculated | Inlet jets, which share a valve | Front exhaust jet | Rear exhaust jet |
 |---|---|---|---|
-| At 9,000 rpm, 450 kPa in the gallery: pressure left, kPa | about 165 | about 255 | about 205 |
-| Oil from each jet, l/min | 0.95 | 1.19 | 1.07 |
-| Cooling, W/(m² K) | about 2,150 | about 2,560 | about 2,350 |
-| At 5,000 rpm, 300 kPa in the gallery: cooling, W/(m² K) | about 1,650 | about 1,980 | about 1,790 |
+| At 9,000 rpm, 480 kPa in the gallery: pressure left, kPa | about 210 | about 320 | about 255 |
+| Oil from each jet, l/min | 1.08 | 1.34 | 1.20 |
+| Cooling, W/(m² K) | about 2,380 | about 2,820 | about 2,580 |
+| The same before issue #316, W/(m² K) | about 2,020 | about 2,410 | about 2,200 |
+| At 5,000 rpm, 300 kPa in the gallery: cooling, W/(m² K) | about 1,830 | about 2,170 | about 1,980 |
 
-- **Loss round the oil cooler.** The table leaves it out. The way round the cooler takes about 50 kPa at 9,000 rpm, without the cooler's core (calculated from [`coolerflow.txt`](../model/checks/results-13/coolerflow.txt)). The cooling at 9,000 rpm is then about 2,020, 2,410 and 2,200 W/(m² K) in the order of the table (calculated). Issue #316 is to make up for this loss.
-- **The piston does not meet its target at 9,000 rpm.** At full throttle the lowest fatigue factor in the rear piston's ring grooves is 1.55 at 7,000 rpm and 1.35 at 9,000 rpm, against the target of 1.5 (calculated for issue #250 on one mesh, with 2,160 W/(m² K) on the inlet side and 2,360 on the exhaust side). An inlet valve that loses less pressure is proposed in issue #316, and changes to the piston are being studied in issue #250.
-- **Why the holes are not larger.** Holes of 1.35 mm would raise the cooling by only 3 to 7%, and would leave the pump's crank chamber set less width to spare (calculated). At 1.25 mm the set needs 7.2 of its 7.8 mm.
-- **Oil left for the bearings.** At a hot idle the jets' valves are shut, so the bearings get what they got without the jets. At 9,000 rpm the gallery holds about 456 kPa. Behind the left main bearing's shell about 418 kPa is left, because the oil for three of the jets and for the rear cylinder head passes there (calculated, `tools/budgets`).
-- **Balls and springs of the valves.** The ball is 2.7 mm across in the two valves with a 2 mm seat, and 4 mm in the pipe's valve with a 3 mm seat. The springs are of 0.22 and 0.3 mm wire and fit the room that is drawn (calculated in `tools/budgets`; neither balls nor springs are drawn). In the pipe's hollow screw the seat is a ring of its own, because the ball and spring have to go in through the nose. In the other two valves the spring's last coil springs out into a groove, which holds it (sizes assumed).
+- **What the piston needs.** The piston of D-73 is solved for issue #250 with 2,130 W/(m² K) on the inlet side and 2,330 on the exhaust side. The jets should give that as long as the cooler's core takes less than about 80 kPa (calculated). The core's loss is not known. With 2,160 and 2,360, the piston drawn before 2026-12-26 reached 1.55 in its ring grooves at 7,000 rpm and 1.35 at 9,000 rpm, against the target of 1.5 (calculated for issue #250 on one mesh). With a thicker wall behind the grooves and 2,130 and 2,330, the grooves reach 1.61 at 9,000 rpm (calculated for issue #250, where two meshes agree within 2%).
+- **Why the holes are not larger.** Larger holes would need more oil, and the pump's crank chamber set has little width to spare. It needs 7.4 of its 7.8 mm (calculated).
+- **Why the inlet valve is not longer.** A 4 mm ball would lose still less pressure, but its hole would leave only 0.7 mm of metal in the left case half (measured in the model).
+- **Oil left for the bearings.** At a hot idle the jets' valves are shut, so the bearings get what they got without the jets. At 9,000 rpm the gallery holds about 484 kPa, less what the cooler's core takes. Behind the left main bearing's shell about 439 kPa is left, because the oil for three of the jets and for the rear cylinder head passes there (calculated, `tools/budgets`).
+- **Balls and springs of the valves.** The ball in the pipe's valve is 4 mm across. The springs are of 0.22 and 0.3 mm wire and fit the room that is drawn (calculated in `tools/budgets`; neither balls nor springs are drawn). In the pipe's hollow screw the seat is a ring of its own, because the ball and spring have to go in through the nose. In the other two valves the spring's last coil springs out into a groove, which holds it (sizes assumed).
 - **Where the oil comes from.** The two inlet jets take it from the rear cylinder head's drilling, and the front exhaust jet from the front head's drilling. A steel pipe in the alternator chest brings it to the rear exhaust jet, because a drilling would cut into the bearing wall. Three sprung valves shut the jets below 200 kPa (assumed), so that the bearings keep their oil at idle.
 - **Pump rotors are made parts.** The inner rotors have four lobes and the outer ones five. They sweep 0.369 cm³ a turn for each mm of width. They are 4.8 mm wide for the feed, 7.8 mm for the crank chamber and 3.9 mm for each side chest. No published rotor set fits: the widths of the sets found differ, or the sets are 12 to 22 mm too wide for the case (documented, [comparison on issue #296](https://github.com/rjbarbour/aprilia-450/issues/296)).
 - **Plates.** Three steel plates, 2.2 mm thick, part the sets. Each stands on three feet, so that the oil's pressure cannot push it against the rotors. Each set has 0.04 mm of room endways (assumed).
@@ -1103,53 +1106,170 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-**Not settled.** The pressure that the drillings and valves take away rests on assumed loss factors, and no valve has been measured. The jets are held by a bond and by staking, and a jet that came loose would fall into the crank chamber. The oil's cooling of the crown is calculated for a flat plate, and a piston that moves may be cooled less or more. The factor in the ring grooves follows this cooling closely. At 9,000 rpm it was 1.53 with 2,650 W/(m² K) on both sides, against 1.35 with the cooling above (calculated, issue #250). A smaller hole, or a jet on one side only, should therefore be expected to lower it further. The ways between the pump's body and its pocket are closed only by a gap of 0.05 mm and sealing compound.
+**Not settled.** The pressure that the drillings and valves take away rests on assumed loss factors, and no valve has been measured. The jets are held by a bond and by staking, and a jet that came loose would fall into the crank chamber. The oil's cooling of the crown is calculated for a flat plate, and a piston that moves may be cooled less or more. The factor in the ring grooves follows this cooling closely. At 9,000 rpm it was 1.53 with 2,650 W/(m² K) on both sides, against 1.35 with 2,160 and 2,360 (calculated, issue #250). A smaller hole, or a jet on one side only, should therefore be expected to lower it further. The ways between the pump's body and its pocket are closed only by a gap of 0.05 mm and sealing compound.
 
 Reversal: a piston that is measured to run cool enough without the exhaust jets, a jet that loosens in a test, or bought rotors that fit.
 
-## D-73 Rounded pin bosses, opened pin bores and narrower rings for the custom engine's piston (2026-12-25)
+## D-73 Rounded pin bosses, opened pin bores, a thicker ring belt and narrower rings for the custom engine's piston (2026-12-25, changed 2026-12-26)
 
 Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #250. Nothing has been built or tested. The stresses, factors, temperatures and pressures are calculated and are in [`piston_pin.txt`](../model/checks/results-1798161279-c80a/piston_pin.txt), unless marked. The sizes of the parts are chosen in drafting (assumed) and defined in [`piston.part.txt`](../model/source/piston.part.txt), [`piston_ring.part.txt`](../model/source/piston_ring.part.txt) and [`small_end_bush.part.txt`](../model/source/small_end_bush.part.txt).
 
-**Result.** Every place meets the target factor of 1.5 on the average cycle when two oil jets cool the crown of each piston, one on each side of the pin. The jets are being drawn for issue #296 and are not in the model yet. Without them the roots of the ring grooves reach only 1.26, so the piston depends on oil reaching both sides of the crown. Issue #250 stays open until the jets are settled.
+**Result.** Every place meets the target factor of 1.5 on the average cycle at 5,000, 7,000 and 9,000 rpm when two oil jets cool the crown of each piston, one on each side of the pin (D-72). Without the jets the roots of the ring grooves reach only 1.33 at 9,000 rpm, so the piston depends on oil reaching both sides of the crown.
 
-| Place, average cycle, target 1.5 | No jets | Jets on both sides of the pin, first and finer mesh |
-|---|---|---|
-| Roots of the ring grooves | 1.26, **missed** | 1.51, 1.53 |
-| Pin bores | 1.46, **missed** | 1.56, 1.56 |
-| Everything else: crown, bosses, skirt | 1.71 | 1.86, 2.04 on two of the seven load states |
-| Gudgeon pin, on a recalled strength | 1.82 | 1.71, 1.84 on the same two |
-| Temperature at the crown's centre | 309 °C | 280 °C |
+**What changed on 26 December.** The piston of 25 December does not meet the target. Its figure of 1.51 rested on a cooling of 2,650 W/(m² K), which left out the pressure that the oil loses in the jets' valves and drillings (#312). With the corrected cooling its ring grooves reach 1.35 at 9,000 rpm. The wall behind the grooves is therefore 1 mm thicker, and the two compression rings are 0.3 mm narrower.
+
+| Place, average cycle, target 1.5 | 9,000 rpm, first and finer mesh | 7,000 rpm, first and finer mesh | 5,000 rpm | 9,000 rpm, no jets |
+|---|---|---|---|---|
+| Roots of the ring grooves | 1.61, 1.63 | 1.82, 1.84 | 2.15 | 1.33, **missed** |
+| Pin bores | 1.58, 1.57 | 1.58, 1.57 | 1.67 | 1.50 |
+| Everything else: crown, bosses, skirt | 1.85, 1.83 | 1.97, 1.91 | 2.18 | 1.66 |
+| Gudgeon pin, on a recalled strength | 1.73, 1.73 | 1.72, 1.72 | 1.79 | 1.73 |
+| Temperature at the crown's centre | 296 °C | 275 °C | 255 °C | 319 °C |
+
+Just after a gear change the piston can still have its 9,000 rpm temperature when it takes the push of 7,000 rpm. The pin bores are then at 1.49 and the ring grooves at 1.60. This lasts only until the piston cools, so it is not counted as running that must meet the target.
 
 - **Alloy.** The piston stays in forged 2618. Its hot fatigue strength now has sources: at 10 million cycles 116 MPa at 200 °C, 95 at 250 and 63 at 300 (documented, read from figure 12 of [Han and others, 2026](https://doi.org/10.1002/adem.202503187)), and at 100 million cycles 82 MPa at 200 °C and 49 at 315 (documented, [Giacopini and others, 2015](https://iris.unimo.it/retrieve/e31e1250-9de7-987f-e053-3705fe0a095a/Manuscript_Rev2.pdf)). No equal data was found for 4032, so it is not chosen.
 - **Fault.** The earlier piston had a rounded root on the right boss and a sharp one on the left. The inner edges of its pin bores, its circlip grooves and its ring grooves were sharp too, so no stress there could settle.
 - **Bosses and bores.** Both bosses have the same radii: 4.5 mm where they meet the crown on the inside, 3 mm on the outside and 5 mm at the panels. The circlip grooves are round. Each pin bore opens towards its ends, by 0.015 mm on the radius at the inner end and 0.011 mm at the end of the pin, because the loaded pin bends. The bore should be made to within 0.004 mm of that shape (assumed).
-- **Rings and grooves.** The two compression rings are 2.6 mm wide on the radius instead of 2.9. The gas presses the top ring down on the land below it, and the land bends about the root of the groove. A narrower ring makes that lever shorter. The two upper grooves are 3.3 mm deep instead of 3.5, and their roots are fully round, with a radius of 0.5 mm. The land under the top ring is 3.4 mm thick instead of 3.0, so the second ring sits 0.4 mm lower. The oil ring's groove has a radius of 0.4 mm. Each radius starts 0.23 mm behind its ring. A ring maker lists 1.0 mm rings of 2.6 mm for a 75 mm bore (documented, [RIK ring size list, volume 22](https://www.daitomoparts.com/CostaRica/img/catalogos/Rik/Lista%20de%20Medidas%20Anillos%20RIK%20(Ring%20Size%20List)%20Vol.22.pdf)). None was found listed for 76 mm.
+- **Rings and grooves.** The two compression rings are 2.3 mm wide on the radius instead of 2.9. The gas presses the top ring down on the land below it, and the land bends about the root of the groove. A narrower ring makes that lever shorter. The two upper grooves are 3.0 mm deep instead of 3.5, and their roots are fully round, with a radius of 0.5 mm. The land under the top ring is 3.4 mm thick instead of 3.0, so the second ring sits 0.4 mm lower. The wall of the ring belt is 7.5 mm thick instead of 6.5, which lowers the steady stress from uneven heat at the root of the top groove from 50 to 37 MPa (quick mesh). The oil ring's groove has a radius of 0.4 mm. Each radius starts 0.23 mm behind its ring. A ring maker lists 1.0 mm rings of 2.3 mm for a 75 mm bore (documented, [RIK ring size list, volume 22](https://www.daitomoparts.com/CostaRica/img/catalogos/Rik/Lista%20de%20Medidas%20Anillos%20RIK%20(Ring%20Size%20List)%20Vol.22.pdf)). None was found listed for 76 mm, so the rings may have to be made to order.
 - **Skirt.** The corner where the skirt's side cut meets the ring belt has a radius of 3 mm. It was drawn sharp and reached 1.42 when the piston is pulled down at 9,000 rpm.
 - **Small-end bush.** Its bore opens towards each end by 0.016 mm on the radius. The pin's highest pressure on the bush falls from about 440 to about 170 MPa.
-- **Mass.** The piston weighs 228.5 g, 4.3 g more than before, and its two compression rings weigh about 1 g less together (measured in the model).
-- **Method.** The pin, the bosses and the small end are solved in contact, at the temperatures of full throttle.
-- **Heat.** The heat that each face takes up or gives off is taken from two published piston models, without adjustment, and the burning gas heats the crown alone. Without a jet the crown's centre comes out at 309 °C and the metal above the pin at 235 °C. Both lie inside the ranges documented for car engines with port injection, 270 to 310 °C and 200 to 250 °C ([DieselNet](https://dieselnet.com/tech/combustion_piston-cool.php)). An earlier version of this sum also heated the side of the crown and the top groove with the burning gas. It gave 1.45 at the crown and 1.15 in the grooves of the wider rings.
+- **Mass.** The piston weighs 233 g, 4.5 g more than on 25 December and 8.8 g more than before this decision. Its two compression rings weigh about 1 g less together than on 25 December (measured in the model). The crank's plugs are unchanged. They now give 97% of the best counterweight instead of 98%, and the largest unbalanced force at 9,000 rpm rises from 4.2 to 4.3 kN. The pull on the rod at top dead centre rises by 0.6%, to 16.1 kN ([`tools/cranktrain`](../tools/cranktrain/results.md)).
+- **Method.** The pin, the bosses and the small end are solved in contact, at the temperatures of full throttle. Each speed takes its own gas heat, at the upper estimate of the torque.
+- **Heat.** The heat that each face takes up or gives off is taken from two published piston models, without adjustment, and the burning gas heats the crown alone. Without a jet, at 9,000 rpm and 42 N m, the piston of 25 December came out at 309 °C at the crown's centre and 235 °C above the pin. Both lie inside the ranges documented for car engines with port injection, 270 to 310 °C and 200 to 250 °C ([DieselNet](https://dieselnet.com/tech/combustion_piston-cool.php)). An earlier version of this sum also heated the side of the crown and the top groove with the burning gas. It gave 1.45 at the crown and 1.15 in the grooves of the wider rings.
 
 **What the groove figure depends on.**
 
-1. Each piston has two jets with 1.05 mm holes. Each cools the crown's underside at 2,650 W/(m² K) where its oil lands, between the bosses (calculated for issue #296). Splashed oil cools the rest at 1,000 (documented for a petrol engine). Before the land was made thicker, the grooves reached 1.56 at 3,100, 1.46 at 2,650 and 1.40 at 2,300, so the result follows the cooling closely. The cooling of 2,650 is for the oil pressure at 9,000 rpm. At 5,000 rpm it is 2,220. The gas also heats the piston less there, but that case has not been solved.
-2. One jet on one side is not enough. Even at 3,100 the grooves reached only 1.28 on the land of 3.0 mm, because the other side stays hot.
-3. Part of the stress in the grooves is steady and comes from uneven heat. Hot aluminium creeps, so this part fades. On published creep tests of the alloy at 230 °C ([data](https://doi.org/10.5281/zenodo.15864549)), the factor of 1.51 becomes about 1.7 after 15 hours at full throttle, which is about what 500 hours of riding contain ([`fade.py`](../tools/strength/piston/fade.py)). The table does not count this gain.
+1. Each piston has two jets (D-72). The rear piston gets the least oil. Its jets are taken to cool the crown's underside between the bosses at 2,130 W/(m² K) on the inlet side and 2,330 on the exhaust side at 7,000 and 9,000 rpm, and at 1,650 and 1,790 at 5,000 rpm (calculated for issue #312, with assumed loss factors). Splashed oil cools the rest at 1,000 (documented for a petrol engine). At 2,370 and 2,560 the grooves reach 1.67 at 9,000 rpm. The oil cooler's core must not take more than about 80 kPa, or the jets give less than this (calculated for issue #316).
+2. One jet on one side is not enough. On an earlier shape the grooves reached only 1.28 even at 3,100, because the other side stays hot.
+3. Part of the stress in the grooves is steady and comes from uneven heat. Hot aluminium creeps, so this part fades. On published creep tests of the alloy at 230 °C ([data](https://doi.org/10.5281/zenodo.15864549)), the factor of 1.61 becomes about 1.8 after 15 hours at full throttle, which is about what 500 hours of riding contain ([`fade.py`](../tools/strength/piston/fade.py)). The table does not count this gain.
 
-**Strongest single cycles at 7,000 rpm.** With jets on both sides the factors are 1.35 in the grooves, 1.58 at the crown, 1.10 in the bores and 1.45 in the pin.
+**Strongest single cycles at 7,000 rpm.** The factors are 1.62 in the grooves, 1.61 at the crown, bosses and skirt, 1.05 in the bores and 1.46 in the pin.
 
-**Life.** The strength at 10 million cycles is used, because the engine needs about 3.4 million cycles at full throttle in 500 hours (calculated from the share in section 2 of the design basis). On the strength at 100 million cycles the factors with jets on both sides are 1.29 in the grooves, 1.32 at the crown and 1.11 in the bores.
+**Life.** The strength at 10 million cycles is used, because the engine needs about 3.4 million cycles at full throttle in 500 hours (calculated from the share in section 2 of the design basis). On the strength at 100 million cycles the factors at 9,000 rpm are 1.39 in the grooves, 1.31 at the crown, bosses and skirt and 1.12 in the bores.
 
 | Alternative | Why it was not chosen |
 |---|---|
-| Rings of 2.3 mm on the radius | A quick solve gave 0.05 more in the grooves. Fewer such rings are listed |
+| Rings of 2.6 mm with the wall of 7.5 mm | The grooves reach 1.50 at 9,000 rpm on a quick mesh, which leaves no margin for less oil |
+| Rings of 2.3 mm with the wall of 6.5 mm | 1.45 on a quick mesh |
+| A wall of 8 mm with rings of 2.6 mm | 1.50 on a quick mesh, for 2 g more |
+| A thicker land under the top ring, 3.8 mm | No gain at 9,000 rpm on a quick mesh |
+| A longer valve for the inlet jets | The present piston would reach only 1.40, and the valve would leave 0.7 mm of metal in the left case half (measured in the model, issue #316) |
 | A powder alloy such as DISPAL S232 | It is stronger at 200 °C and expands less ([data sheet](https://www.granges.com/globalassets/09.-kampanjer/04.-granges-powder-metallurgy/03.-portfolio/granges_dispal-s232.pdf)), but no fatigue strength was found for it at 200 to 300 °C, and it stretches only 1% before it breaks when cold |
 | A larger radius under the crown, 6 mm | It added 1.3 g and did not raise the factor in the grooves |
 | Bores opened by 0.025 mm at the inner end | The pin then pressed on a shorter length, and the factor in the bores fell to 1.15 |
 
-**Not covered.** The side force on the skirt, the stress of warming up and cooling down, and the oil film in the bores. How well a narrower ring seals and scrapes has not been worked out. No piston or ring maker has been asked.
+**Not covered.** The side force on the skirt, the stress of warming up and cooling down, and the oil film in the bores. How well a narrower ring seals has not been worked out. A ring of 2.3 mm is about half as stiff as one of 2.9 mm, so it needs a wider free gap to press as hard on the cylinder (calculated from the cube of the width). No piston or ring maker has been asked.
 
 **Interface.** No frame mount, output shaft or port face moves.
 
-Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.6 mm.
+Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.3 mm.
+
+## D-74 A short stator with 18 coils, and N38EH magnets, for the custom engine's alternator (2026-12-26)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #286. It settles what D-52 left open about the alternator. It rests on published data only, because the owner decided on 2026-12-25 that no maker is to be asked. Nothing has been built or tested. Figures are calculated in [`tools/alternator`](../tools/alternator/results.md) unless marked.
+
+- **Stator made to order.** No published stator was found with sizes that fit this rotor and an output. The stator is therefore specified: a core of 0.35 mm electrical sheet, 91 mm outside, 40 mm in the bore and 14 mm long, with 18 teeth. Each tooth carries 11 turns of 1.12 mm copper wire of class 220. Every third coil belongs to the same phase, the six coils of a phase are in series, and the three phases are joined in star. These sizes are chosen.
+- **Output.** At idle, 1,900 rpm, it can give 372 W (254 to 538) against a load of 195 W (134 to 267). At 9,000 rpm it can give more than the highest load, 360 W. The loads are assumed ([`tools/budgets`](../tools/budgets/results.md)). The output at idle sets the size, so the 300 W target of D-52 is replaced by the loads themselves.
+- **Series regulator.** The regulator has to open the circuit when the battery needs no charge. The usual kind shorts the winding instead, and would keep 83 A in each phase and give 1,850 W of heat in the copper. With a series regulator and the middle load, the copper gives 86 W and the core 74 W at 9,000 rpm. The regulator itself is not chosen here.
+- **Magnets.** Twelve arc magnets of Arnold N38EH or its equal, north and south in turn. The grade is for use up to 200 °C (documented, [data sheet](https://www.arnoldmagnetics.com/wp-content/uploads/2017/11/N38EH-151021.pdf)). With the winding shorted by a fault, the field against them is 507 kA/m at 180 °C, and they bear 592 kA/m.
+- **Holding the magnets.** At 9,000 rpm the magnets press outwards on the rotor's steel shell with 0.97 MPa, so they cannot leave it. The glue holds them against the pull of the core and the shaking of the crank, 0.28 MPa together. A magnet epoxy such as Permabond ES5516 carries 8 MPa in shear at 180 °C (documented, [data sheet](https://tewipack.de/fileadmin/website/unternehmen/news/2025/2025-04-24-permabond-ES5516-magnetklebstoff/permabond-ES5516-flyer-2025-EN.pdf)). Its strength after long use in hot oil was not found.
+- **Magnets turned by 10 degrees.** The gaps between the magnets now lie under the rotor's teeth. The magnets' field through the shell then changes the crank position sensor's signal by 4% from tooth to tooth. As drawn before, it weakened every second tooth's signal by 19%.
+- **Sensor at cranking speed.** The peak voltage is estimated at 0.2 to 0.3 V at 295 rpm, a warm engine, and 0.02 to 0.05 V at 42 rpm, the slowest that a cold engine is calculated to turn over top dead centre. The estimate assumes the sensor's magnet and its number of turns, which Bosch does not publish.
+- **Alternator cover.** The three pads for the stator are 4 mm longer and the ring that centres it reaches 4.5 mm further in. The screws are M5 x 16 instead of M5 x 25, with 7.5 mm of thread in the pad.
+- **Weight.** The engine is 0.29 kg lighter, at 40.07 kg (measured in the model). The rotor's inertia rises by about 5 kg mm², from 2,007, because the magnets' published density is slightly higher than the one drawn before.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| Keep the 24 mm stator | It weighs 0.29 kg more, and the loads do not need it |
+| 14 turns, or a longer core | The charge begins at a lower speed, but the copper gives more heat for the same load at speed |
+| A shorter core of 10 to 12 mm | In the first estimate the output at idle fell close to the load, or below it with few turns |
+| Samarium-cobalt magnets | They bear more heat, up to 350 °C (documented, [Arnold Recoma](https://www.arnoldmagnetics.com/wp-content/uploads/2017/10/Recoma-Combined-160301.pdf)), but are about 9% denser (documented). N38EH bears the field here with a margin at 180 °C, so the change is not needed |
+
+**Not settled.** The winding would run 32 to 97 K above the oil at 9,000 rpm with the middle load, on an assumed heat transfer to oil spray. The cover's natural frequency has not been calculated again. It should rise, because the stator weighs less. The current in the wire is high, about 18 A/mm² at 9,000 rpm with the middle load, so the oil that reaches the coils has to be checked on a running engine. The output is solved in one plane, without the field at the ends of the core. The sensor has to be tried with this rotor and the chosen ignition unit.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured charge at idle below the load; a winding that runs above its class of 220 °C; or a published stator that fits this rotor and gives the loads. The version to go back to is `1798177608-8e28`.
+
+## D-75 Gears of 34 to 1 and a listed clutch size for the custom engine's starter (2026-12-26)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #209. Nothing has been built or tested. Torques, speeds and stresses are calculated, in [`cranking.txt`](../model/checks/results-209/cranking.txt) and [`starter_gears.txt`](../model/checks/results-209/starter_gears.txt), unless marked. Tooth counts and sizes are chosen in drafting and defined in the starter's part files.
+
+**Result.** With the new gears, a 480 W motor is calculated to turn a cold engine. The crank stops for a moment at the first compressions and goes on when gas has leaked past the piston rings. Two turns then take up to 2.0 s. With the old gears of 24.1 to 1 the same motor never turned it. This corrects a fault. It does not make the engine lighter.
+
+| Motor and gears | Torque at the crank with the motor held still | Warm, 5 N m of drag | Cold, 14 N m of drag |
+|---|---|---|---|
+| 480 W, 34.2 to 1, new | 25 N m | 195 rpm | stops for a moment, two turns in 2.0 s |
+| The same, if the motor gives all of its 480 W | 33 N m | 251 rpm | 70 rpm, two turns in 0.6 s |
+| 480 W, 24.1 to 1, old gears | 17 N m | 158 rpm | never turns over |
+| 600 W, 24.1 to 1, old gears | 22 N m | 258 rpm | stops for a moment, two turns in 3.8 s |
+
+- **Power.** 480 W is what the original engine's starter gives (documented, reference data section 2), and what the Yamaha WR450F's gives (documented, [its service manual](https://www.manualslib.mx/manual/79904/Yamaha-Wr450fr.html?page=107)). No maker's curve was found for either. The curve here is scaled from a published 0.25 kW motorcycle starter, whose lowest promised figures give 74% of the power on its label ([data](http://vps2.allproducts.com/traffic/gallon/10-gy-801.html)). The row with all of the 480 W shows how much depends on this.
+- **Gears.** The motor's pinion has 9 teeth instead of 12. The single idler has 45 instead of 42. The double idler has 57 and 10 instead of 60 and 11, and the clutch gear has 54 instead of 53. No shaft moves. The small gears are made larger and their partners smaller by the same amount, 0.3 of a module in the first stage and 0.4 in the second, so that the small teeth are not cut away at the root. The tips of the 45-tooth gear are 0.2 mm short, because full tips would reach past the end of the pinion's flanks.
+- **Comparison with other engines.** Honda's parts lists give tooth counts that multiply to 27 to 1 for both the CRF450X of 2006 ([list](https://www.partzilla.com/catalog/honda/motorcycle/2006/crf450x-a-crf450x/starting-clutch)) and the CRF450R of 2020 ([list](https://www.partzilla.com/catalog/honda/motorcycle/2020/crf450r/starting-clutch)), if their motors have 9 teeth (inferred). The original Aprilia's later gears, 9/55, 22 and 52, would give 35 to 1 with a 9-tooth motor (inferred).
+- **Clutch.** The sprag cage is 13 mm wide instead of 10. GMN lists this size, FE 8038 Z 13, for the same two tracks at 333 N m ([catalogue](https://www.ahrinternational.com/PDF_catalogues/GMN/Freilaeufe_Klemmkoerper400-8000_eng.pdf), documented), and lists none narrower in the series without a speed limit. To make room, the web of the clutch gear is 2 mm thick instead of 3, and the clutch ring is 1 mm longer.
+- **Strength.** At 480 W the motor puts at most 45 N m on the clutch. The highest stress at a tooth's root is then 495 MPa, in the 10-tooth gear, against 860 for long life in case-hardened steel (recalled).
+- **Thin rim, open.** Only 1.7 mm of metal lies between the roots of the 10-tooth gear and its 9 mm bore. ISO 6336 can raise the stress of so thin a rim by up to about 2.4 times, which would make 495 MPa about 1,180 (calculated in the review for #186). The pin in the bore and the large gear beside it should hold the rim, so the true figure is probably lower. A starter gear also turns for only a few seconds at a time. This gear should be made in one piece with its shaft, or a torque limiter added, before the drive is built.
+- **Early firing.** If a cylinder fires early at 40 bar (assumed) and turns the crank backwards, about 122 N m passes through the clutch. That is 2.7 times less than its rating. The same gear then has about 1,350 MPa at its root, before the effect of its thin rim. Suzuki fits its RMX450Z with a torque limiter that slips at 9 to 24 N m (documented, its service manual). No limiter is drawn here.
+
+**The motor itself is still a stand-in.** The WR450F motor is the first choice, because its power, 9 teeth, direction of turning and mass of 0.78 to 0.81 kg are published ([first seller](https://www.oro2u.com/starter-motor-wr450f-wrf-5tj-81890-00-00-5tj-81890-20-00-smu0349), [second](https://www.oro2u.com/starter-motor-wr450f-wrf-5tj-81890-00-00-5tj-81890-20-smu0349)). It turns clockwise (documented). Seen from the pinion, that is the way this engine needs (inferred from the gears). It does not fit yet:
+
+1. It is 147 mm long over all (documented). The stand-in is 108 mm. The end of the real motor would meet the oil cooler's second boss on the right case half.
+2. Its nose is 29.8 mm across and 16.3 mm long (documented). The hole in the left case half is 26.1 mm, and the gears stand 12.5 mm from the case's face.
+3. The width of its body and the places of its two holes were not found in published data. They have to be measured on a motor.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| 30.5 to 1, keeping the clutch gear | The cold engine then takes up to 3.8 s for two turns, close to the original's limit of 6 s of cranking (documented, technical note 027-2006) |
+| 42 to 1 | It turns a cold engine without a long stop, but needs another pair of gears or larger ones that touch the crank. The warm engine turns slightly slower |
+| A 600 W motor on the old gears | It is likely to be heavier (assumed), and on a cold engine it is calculated to do worse than 480 W on the new gears |
+| The KTM 450's motor | It turns the other way (documented, [seller](https://www.dbelectrical.com/products/new-starter-for-ktm-450-500-motorcycle-exc-smr-sxf-sx-f-xcf-xc-f-xcw-xc-w.html)) |
+
+**Not covered.** The drag of a cold engine is assumed, and it decides the result: at 18 N m the motor with 74% of its power never turns the engine. The battery's own drop in voltage beyond the published curve, and whether the engine fires at 40 to 80 rpm over top dead centre, have not been worked out. With one decompressor stuck, a warm engine is calculated to stop for a moment and go on.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured cold drag above 14 N m; a measured motor curve below the one used here; or a donor engine whose complete starter drive fits.
+
+## D-76 The original's own ignition coils, and the tools for the rear spark plug, for the custom engine (2026-12-26)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #304. It completes D-70. Nothing has been bought, built or tested. The lengths and gaps below are calculated with [`plugroom.py`](../model/checks/plugroom.py) from the engine's model and the [bike mock-up](https://claude.ai/artifact/Xs11AvuifEYYvqntD454jF), version 1798243316-312f. The full output is in [`plugroom.txt`](../model/checks/results-304/plugroom.txt).
+
+**Coils.** The engine uses two of the original motorcycle's coils, Aprilia AP9100429, in the original's place.
+
+- The 2006-2007 parts catalogue lists two of them for every RXV and SXV 450 (documented, drawing 28.32, page 71, in [`MANIFEST.md`](../MANIFEST.md)). A dealer listed the coil at 127.38 euros with 3 to 6 days to supply ([OEM Motorparts](https://www.oemmotorparts.com/en/model/aprilia/sxv-450-550-2009-2011/2009/drawing/electrical-system-i), read 2026-12-26).
+- They suit the original's control unit, which is made to drive them. Their primary winding has 3.5 Ω ± 15% and their secondary 20.1 kΩ ± 15% at 20 °C (documented, [reference data, section 15](reference/engine-reference-data.md)). The custom engine's control unit is not chosen. Another unit has to be able to drive a coil of that resistance.
+- Each coil is held by two M6 x 16 screws, one coil on each side of the bracket that carries the control unit and the voltage regulator (documented, the same catalogue drawing). The coils therefore need no new place on the frame.
+- The coil's place in the mock-up is about 306 mm in front of the crank and 363 mm above it. It is scaled from the side view on page 63 of Aprilia's technical course and is good to about 40 mm (estimated). The distance of 60 mm from the bike's centre plane is assumed.
+
+**Leads.**
+
+| Lead | Length from inside the cap to the coil | Least gap to anything but an exhaust pipe | Gap to an exhaust pipe |
+|---|---|---|---|
+| Front | about 290 mm to either side | 12 mm, to the oil tank | 98 mm |
+| Rear | about 650 mm to the right side and 700 mm to the left | 10 mm, to the valve cover or an upper rail of the frame | 73 mm |
+
+The rear lead passes beside the rear cylinder and runs forward along an upper rail of the frame. The routes bend no more tightly than about 28 mm once past the turn over the tube. They are the shortest that were found, so a real lead needs some more length.
+
+**If the lead of the Aprilia coil is too short.** The catalogue draws the lead as part of the coil, and no source gives its length. The alternative is the Dynatek miniature coil with one outlet and 3 Ω, about 107 x 58 x 41 mm with slots for screws 73 to 88 mm apart (documented, [Moto Superstore](https://motosuperstore.co.uk/products/single-tower-dyna-miniature-coil-12v-3-ohm)). Its lead is separate, so it can have any length. Its 3.0 Ω is just inside the original's range of 2.98 to 4.03 Ω (calculated). It would need a bracket.
+
+**Tools for the rear plug.** The frame's upper cross piece stands 58 mm above the tube's mouth, so a longer tool goes in only when it is tilted.
+
+1. Socket: Koken 3300C-14, 14 mm hexagon, 3/8 inch drive, 19 mm across and 70 mm long, with a spring clip that holds the plug (documented, [Koken USA](https://kokenusa.com/products/spark-plug-socket-with-clip-3-8sq-dr-14mm)). It has 0.5 mm of room all round in the 20 mm tube (calculated). It comes out past the cross piece when it is tilted, also with the plug in it.
+2. Extension bar: Koken 3760-50, 18 mm across and 50 mm long (documented, [Koken USA](https://kokenusa.com/products/extension-bar-3-8sq-dr-50mm)). The socket goes in first and the bar after it. To take the plug out, lift the bar until the socket's top stands about 14 mm above the tube, hold the socket and take the bar off, then tilt the socket out.
+3. Ratchet: the handle is free only while its centre line is 18 to 30 mm above the tube's mouth, and only towards the inlet side, where it can swing about 35 degrees. The end of the bar is 8.5 mm above the mouth, if the bar's square stands 10.5 mm deep in the socket (assumed). The handle's centre line must therefore be about 10 to 21 mm above the bar's end. No published drawing was found that gives this height for a ratchet.
+4. The fuel tank and the air box have to come off first. Room for a hand has not been checked.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| The Motion Pro socket of 19.25 mm named in D-46 | It also comes out, but it leaves 0.37 mm all round instead of 0.5, and its length is not published |
+| A plug socket with a built-in joint, Koken 3340C-14, 88 mm long ([Koken USA](https://kokenusa.com/products/universal-spark-plug-socket-3-8sq-dr-14mm)) | Held straight, no way out was found past 71 mm of lift. With its joint bent it was not tried |
+| A shorter cap, or a tube at another angle | The named tools fit, so the parts can stay as they are |
+| Ignitech's coil IC-TCI-S, 3.3 Ω ([Ignitech](https://ignitech.cz/en/vyrobky/accessories/ic/ic.htm)) | Its lead is fixed and 450 mm long (documented), which is too short for the rear cylinder |
+
+**What this rests on.** The mock-up's cross piece is traced from a scan of an SXV 450 frame. The shock's shape is a guess, and the wiring, hoses of the brakes and the control cables are not in the mock-up. Check the room on the RXV 450 before the tools are bought.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original lead that is shorter than the route; a control unit that cannot drive these coils; or a cross piece that stands closer to the tube on the RXV 450.

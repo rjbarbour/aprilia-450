@@ -21,14 +21,14 @@ part "Piston" {
   let clip_x = 22.85
 
   sketch half on xz {
-    profile = polygon([[0, comp_h + dome_h], [dome_r, comp_h + dome_h], [dome_r + 4, comp_h], [r - land, comp_h], [r - land, comp_h - 6.5], [r, comp_h - 6.5], [r, -skirt], [r - 3.2, -skirt], [r - 3.2, 7], [r - 6.5, 10.5], [r - 6.5, comp_h - 7], [0, comp_h - 7]], corner: [0, 0, 0, 0, 0, 0, 0, 0, 2, 1.5, 4, 0])
+    profile = polygon([[0, comp_h + dome_h], [dome_r, comp_h + dome_h], [dome_r + 4, comp_h], [r - land, comp_h], [r - land, comp_h - 6.5], [r, comp_h - 6.5], [r, -skirt], [r - 3.2, -skirt], [r - 3.2, 7], [r - 7.5, 10.5], [r - 7.5, comp_h - 7], [0, comp_h - 7]], corner: [0, 0, 0, 0, 0, 0, 0, 0, 2, 1.5, 4, 0])
   }
   body = revolve(half, axis: y)
   // why: three rings for oil control and ring life; the original has two. The ring pack sits 2.5 mm lower than first drawn, to keep about 3 mm of metal between the inlet valve pockets and the top groove
-  // why: the gas pushes the top ring down on the land below it, which bends about the root of the groove. Rings 2.6 mm wide on the radius, not 2.9, let the two upper grooves be shallower, and their roots are fully round. The land below the top ring is 3.4 mm thick, not 3.0. All three lower the stress there (calculated, tools/strength/piston, issue #250). The radius must stay behind the ring: the upper grooves suit rings up to 2.6 mm wide and the oil ring's groove up to 2.9, with 0.2 mm to spare
+  // why: the gas pushes the top ring down on the land below it, which bends about the root of the groove. Rings 2.3 mm wide on the radius, not 2.9, let the two upper grooves be shallower, and their roots are fully round. The land below the top ring is 3.4 mm thick, not 3.0. The wall of the ring belt is 7.5 mm thick, not 6.5, because the grooves missed the fatigue target at 9,000 rpm with the thinner wall (all calculated, tools/strength/piston, issue #250). The radius must stay behind the ring: the upper grooves suit rings up to 2.3 mm wide and the oil ring's groove up to 2.9, with 0.2 mm to spare
   sketch grooves on xz {
-    top = rect(4.4, 1.0, center: [r - 1.1, comp_h - 7], corner: 0.5)
-    second = rect(4.4, 1.0, center: [r - 1.1, comp_h - 11.4], corner: 0.5)
+    top = rect(4.4, 1.0, center: [r - 0.8, comp_h - 7], corner: 0.5)
+    second = rect(4.4, 1.0, center: [r - 0.8, comp_h - 11.4], corner: 0.5)
     oil = rect(4.6, 2.0, center: [r - 1.2, comp_h - 15], corner: 0.4)
   }
   ring_grooves = cut(grooves, axis: y)

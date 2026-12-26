@@ -1,0 +1,58 @@
+1. The head's edge at the top of the seat ring. 0 degrees is toward the exhaust flange and 90 is toward +x.
+   The angle is that of the metal at the edge: a square corner has 90. The last column is the least metal from the edge to
+   any surface outside the port, for the coolant, the gasket face, the chamber or the outside.
+   Branch a
+   degrees  radius  against the ring's bore, 10.5 mm    angle  least metal
+       0    13.77   3.00 mm of the ring is bare         none     7.4 mm
+      15    12.11   1.61 mm of the ring is bare           46     8.0 mm
+      30    11.24   0.74 mm of the ring is bare           71     8.5 mm
+      45    10.78   0.28 mm of the ring is bare           83     9.2 mm
+      60    10.50   0.00 mm of the ring is bare           90     9.2 mm
+      75    10.31   stands in by 0.19 mm                  95     9.0 mm
+      90    10.19   stands in by 0.31 mm                  98     9.4 mm
+     105    10.10   stands in by 0.40 mm                 100     9.9 mm
+     120    10.05   stands in by 0.45 mm                 101     9.3 mm
+     135    10.02   stands in by 0.48 mm                 102     8.3 mm
+     150    10.01   stands in by 0.49 mm                 102     7.1 mm
+     165    10.03   stands in by 0.47 mm                 102     6.0 mm
+     180    10.06   stands in by 0.44 mm                 101     5.4 mm
+     195    10.11   stands in by 0.39 mm                 101     6.2 mm
+     210    10.18   stands in by 0.32 mm                  99     8.1 mm
+     225    10.29   stands in by 0.21 mm                  97     6.6 mm
+     240    10.44   stands in by 0.06 mm                  93     5.6 mm
+     255    10.66   0.16 mm of the ring is bare           89     5.8 mm
+     270    10.96   0.46 mm of the ring is bare           83     7.2 mm
+     285    11.37   0.87 mm of the ring is bare           76     7.1 mm
+     300    11.93   1.43 mm of the ring is bare           65     7.3 mm
+     315    12.68   2.18 mm of the ring is bare           54     8.8 mm
+     330    13.57   3.00 mm of the ring is bare         none     8.3 mm
+     345    14.33   3.00 mm of the ring is bare         none     7.4 mm
+   Branch b
+   degrees  radius  against the ring's bore, 10.5 mm    angle  least metal
+       0    12.51   2.01 mm of the ring is bare           45     7.8 mm
+      15    14.11   3.00 mm of the ring is bare         none     7.5 mm
+      30    15.05   3.00 mm of the ring is bare         none     7.1 mm
+      45    13.88   3.00 mm of the ring is bare         none     7.1 mm
+      60    12.37   1.87 mm of the ring is bare           48     6.9 mm
+      75    11.50   1.00 mm of the ring is bare           67     7.1 mm
+      90    11.01   0.51 mm of the ring is bare           79     7.2 mm
+     105    10.69   0.19 mm of the ring is bare           86     5.8 mm
+     120    10.47   stands in by 0.03 mm                  92     5.0 mm
+     135    10.32   stands in by 0.18 mm                  95     4.3 mm
+     150    10.21   stands in by 0.29 mm                  97     4.1 mm
+     165    10.14   stands in by 0.36 mm                 100     4.4 mm
+     180    10.09   stands in by 0.41 mm                 100     5.2 mm
+     195    10.06   stands in by 0.44 mm                 101     6.0 mm
+     210    10.05   stands in by 0.45 mm                 101     7.1 mm
+     225    10.06   stands in by 0.44 mm                 101     8.2 mm
+     240    10.09   stands in by 0.41 mm                 100     9.3 mm
+     255    10.13   stands in by 0.37 mm                  99     9.9 mm
+     270    10.21   stands in by 0.29 mm                  97     9.4 mm
+     285    10.32   stands in by 0.18 mm                  95     9.0 mm
+     300    10.47   stands in by 0.03 mm                  92     9.2 mm
+     315    10.70   0.20 mm of the ring is bare           86     9.2 mm
+     330    11.03   0.53 mm of the ring is bare           79     8.6 mm
+     345    11.54   1.04 mm of the ring is bare           65     8.1 mm
+2. The step where a branch meets the fork, 0.1 mm before and after the start of the fork. Positive: the fork is wider.
+   Branch a: from 0.09 to 0.26 mm; least metal beside it 6.7 mm
+   Branch b: from 0.11 to 0.26 mm; least metal beside it 4.4 mm

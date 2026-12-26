@@ -1,13 +1,14 @@
 partdown 2
-part "Starter idler, 60 and 11 teeth" {
+part "Starter idler, 57 and 10 teeth" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#8a9098"
   bought
-  designation "Starter double idler, 60 teeth module 1 with 11 teeth module 1.5"
+  designation "Starter double idler, 57 teeth module 1 with 10 teeth module 1.5"
   // why: the large gear is next to the case and the small one outside it, so that the large gear passes the bare crankshaft and the starter gear's hub can carry the one-way clutch beside the flywheel. It was the other way round, which left no room for a hub
-  sketch big on yz { g = gear(60, module: 1) - circle(d: 9.02) }
+  // why: a pinion of 9 or 10 teeth is cut away at its root unless it is made from a slightly larger blank. The gears that it turns are made smaller by the same amount, so the centres stay where they were (#209)
+  sketch big on yz { g = gear(57, module: 1, shift: 0.3) - circle(d: 9.02) }
   big_gear = extrude(big, 5.5)
-  sketch small on yz(5.5) { g = gear(11, module: 1.5, turn: 24.556 deg) - circle(d: 9.02) }
+  sketch small on yz(5.5) { g = gear(10, module: 1.5, shift: 0.4, turn: 8.986 deg) - circle(d: 9.02) }
   small_gear = extrude(small, 10.5)
   frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

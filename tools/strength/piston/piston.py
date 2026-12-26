@@ -152,7 +152,7 @@ class Touch:
         self.x, self.clearance = x, np.where(self.kept, r - pin_r + wider, 1e3)     # as drawn, with any relief at the bore's ends
 
 
-def warm(f, film, sides, bore, grooves, inner, jet=None):
+def warm(f, film, sides, bore, grooves, inner, jets=()):
     """Temperature of each node of the piston, C, for a gas film of (W/(m2 K), C)."""
     n, count = len(f.T), f.N
     k = PISTON[3] * 1e-3 * np.einsum("eqia,eqja,eq->eij", f.B, f.B, f.W, optimize=True)
@@ -168,10 +168,9 @@ def warm(f, film, sides, bore, grooves, inner, jet=None):
     faces_of = dict(gas=hot, top_land=outer & above, groove_upper=groove & (up < -.7), groove_lower=groove & (up > .7), groove_root=groove & (np.abs(up) <= .7),
                     lands=outer & ~above & ~below, skirt=outer & below, inside=~(hot | outer | groove | middle))
     places = [(name, chosen, film if name == "gas" else sides[name]) for name, chosen in faces_of.items()]
-    if jet:
-        cooling, y, reach = jet
+    for k, (cooling, y, reach) in enumerate(jets):
         wet = faces_of["inside"] & (up < -.5) & (c[:, 2] > grooves[-1][0]) & (np.abs(c[:, 0]) < inner + .1) & (np.hypot(c[:, 0], c[:, 1] - y) < reach)
-        places = [(name, chosen & ~wet, how) for name, chosen, how in places] + [("jet", wet, (cooling, JET_OIL))]
+        places = [(name, chosen & ~wet, how) for name, chosen, how in places] + [(f"jet {k + 1}", wet, (cooling, JET_OIL))]
     load = np.zeros(count)
     areas = {}
     for name, chosen, (h, at) in places:
@@ -222,7 +221,8 @@ def main():
     ask.add_argument("--fine", type=float, default=.8, help="element size round the pin's bore")
     ask.add_argument("--ball", action="append", default=[], help="x,y,z,radius,size of a place in the piston to mesh finely")
     ask.add_argument("--film", type=float, default=1., help="scale on what takes the heat away")
-    ask.add_argument("--jet", type=lambda s: tuple(map(float, s.split(","))), help="FILM,Y,RADIUS: the cooling of an oil jet in W/(m2 K) and where it wets the crown's underside, mm; FILM alone wets the whole inside")
+    ask.add_argument("--jet", action="append", default=[], type=lambda s: tuple(map(float, s.split(","))), help="FILM,Y,RADIUS: the cooling of an oil jet in W/(m2 K) and where it wets the crown's underside, mm (inlet side -Y); FILM alone wets the whole inside. May be given twice; a place in both circles takes the second")
+    ask.add_argument("--heat", default="full", help="which gas heat of tools/strength/head/gas.json the crown takes")
     ask.add_argument("--cold", action="store_true", help="leave out the temperature: every part at 20 C")
     ask.add_argument("--clearance", type=float, help="between pin and piston on the radius when cold, mm; as drawn if left out")
     ask.add_argument("--only", help="comma-separated names of the states to solve")
@@ -255,13 +255,14 @@ def main():
               Touch(s, holes[1], g, skin, first[2], first[1], size, pin_r)]
     log("bore area", [round(j.area[j.kept].sum()) for j in joints], "mm2, against", round(math.pi * d * (g.X[:, 0].max() - inner)), round(math.pi * 2 * bush_r * s.X[np.abs(np.hypot(s.X[:, 1], s.X[:, 2]) - bush_r) < .01, 0].max()))
 
-    film = json.loads((ROOT / "tools/strength/head/gas.json").read_text())["full"]
+    film = json.loads((ROOT / "tools/strength/head/gas.json").read_text())[ask.heat]
     warmth = np.full(p.N, COLD)
     if not ask.cold:
         sides = {k: (h * ask.film, t) for k, (h, t) in SIDES.items()}
-        if ask.jet and len(ask.jet) == 1:
-            sides["inside"] = ask.jet[0], JET_OIL
-        warmth = warm(p, (film["film_W_m2K"], film["gas_K"] - 273), sides, bore, grooves, inner, ask.jet if ask.jet and len(ask.jet) == 3 else None)
+        for jet in ask.jet:
+            if len(jet) == 1:
+                sides["inside"] = jet[0], JET_OIL
+        warmth = warm(p, (film["film_W_m2K"], film["gas_K"] - 273), sides, bore, grooves, inner, [jet for jet in ask.jet if len(jet) == 3])
         at = lambda x, y, z: warmth[np.argmin(np.linalg.norm(p.X - (x, y, z), axis=1))].round()  # noqa: E731
         log("C: crown's centre", at(0, 0, crown + 1), "crown's edge", at(0, bore / 2, crown), "under the crown", at(0, 0, crown - 7),
             "boss, above the pin", at(inner, 0, d / 2), "below", at(inner, 0, -d / 2), "skirt", at(0, bore / 2, -15))
@@ -336,7 +337,7 @@ def main():
         return -stroke / 2 * turn ** 2 * (np.cos(a) + lean * np.cos(2 * a) / e + (lean * np.sin(2 * a)) ** 2 * lean / 4 / e ** 3)
 
     states = {"still": (0., 0.)}
-    for key in ("42Nm_2000", "upper_7000", "upper_9000"):
+    for key in ("42Nm_2000", "upper_5000", "upper_7000", "upper_9000"):
         rpm = float(key.split("_")[1])
         load = (histories[key] - 101325) * 1e-6 * 2 * whole + rise(rpm, angle) * (mass + RINGS)
         high, low = load.argmax(), load.argmin()

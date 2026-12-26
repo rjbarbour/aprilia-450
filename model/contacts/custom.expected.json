@@ -51,6 +51,7 @@
   {"parts": ["covers.release_shaft", "covers.release_bearing_top"], "reason": "The bearing carries the release shaft."},
   {"parts": ["covers.release_bush", "covers.right_cover"], "reason": "The clutch cover carries the bush."},
   {"parts": ["starting.stator", "covers.left_cover"], "reason": "The alternator cover carries the stator."},
+  {"parts": ["starting.stator_winding", "starting.stator"], "reason": "The coils are wound on the stator's teeth."},
   {"parts": ["front.inlet_spacer", "front.head"], "reason": "The inlet screws clamp the spacer between the head and the throttle body."},
   {"parts": ["front.inlet_spacer", "front.throttle"], "reason": "The inlet screws clamp the spacer between the head and the throttle body."},
   {"parts": ["front.inlet_screw_a", "front.throttle"], "reason": "The screw clamps the throttle body."},

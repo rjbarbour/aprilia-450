@@ -14,5 +14,29 @@
   "peak_MPa": 4.1,
   "engine_kW": 14.0,
   "scale": 1.1
+ },
+ "upper_5000": {
+  "rpm": 5000,
+  "film_W_m2K": 396,
+  "gas_K": 1371,
+  "peak_MPa": 7.46,
+  "engine_kW": 24.1,
+  "scale": 1.09
+ },
+ "upper_7000": {
+  "rpm": 7000,
+  "film_W_m2K": 513,
+  "gas_K": 1345,
+  "peak_MPa": 7.91,
+  "engine_kW": 35.0,
+  "scale": 1.11
+ },
+ "upper_9000": {
+  "rpm": 9000,
+  "film_W_m2K": 607,
+  "gas_K": 1334,
+  "peak_MPa": 7.87,
+  "engine_kW": 42.5,
+  "scale": 1.12
  }
 }

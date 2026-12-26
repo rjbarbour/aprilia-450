@@ -1,7 +1,6 @@
 partdown 2
 part "Alternator rotor" {
   // why: made to order, because no maker publishes a rotor's taper, inertia and nut torque together. A made hub follows this crank's own taper, so the joint does not depend on a maker's figures (#243, D-52)
-  // rough: the electrical output of the magnets and stator is not calculated. Its maker has to confirm 300 W
   material "34CrNiMo6 steel, hardened and tempered" (density: 0.00785 g/mm3)
   color "#44484e"
   made by machine then heat_treat then grind
