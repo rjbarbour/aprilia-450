@@ -1,0 +1,21 @@
+The oil cooler fixed to the case, against the oil cooler left out (issue #207), 2026-12-25 and 26.
+Everything here is calculated with tools/resonance/engine.py. Nothing has been built or tested. Frequencies in Hz.
+
+MODEL. The custom engine's version 1798177608-8e28. Largest and smallest element: cases 20 and 8 mm with 4 elements round a circle, heads 20 and
+9 mm. About 455,000 points. The two runs differ in one thing only: the first fixes the oil cooler, its guard, shield, elbows and hoses, 1.22 kg
+together (calculated), to the nearest metal as a mass. The second leaves them out (ON_RUBBER in engine.py), because they stand on rubber mounts.
+
+FREE ENGINE, the first six shapes that bend it
+cooler fixed      422   479   580   591   665   915
+cooler left out   425   581   591   913   952  1016
+
+The shapes at 479 and 665 Hz are only in the first run. Their largest movements are at (-94, -122, 1) and (-92, -105, -23) mm, which is the
+cooler's boss on the right case half.
+
+ON MOUNTS, the lowest frequency, by the stiffness of each lug (assumed)
+kN/mm               5    10    20    30    50    70   100   200   300
+cooler fixed       64    86   115   134   161   179   198   230   246
+cooler left out    70    94   126   147   177   196   217   253   271
+change, %          -9    -9    -9    -9    -9    -9    -9    -9    -9
+
+TO REPEAT. The committed engine.py gives the second run. For the first, make ON_RUBBER match nothing in engine.py.
