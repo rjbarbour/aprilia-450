@@ -11,6 +11,8 @@ part "Oil valve, piston jets" {
   sketch hex_plan on xy(1.5) { hex = ngon(6, across: 10) }
   hexagon = extrude(hex_plan, 4)
   ball_room = cut(along: [[0, 0, -deep - 1], [0, 0, -deep + 6.5]], d: 3.4)
+  // The last coil of the spring is wider than the rest, and springs out into this groove, which holds it
+  spring_groove = cut(along: [[0, 0, -deep + 0.7], [0, 0, -deep + 1.1]], d: 3.9)
   way = cut(along: [[0, 0, -deep + 6], [0, 0, -9.5]], d: 2)
   cross_a = cut(along: [[-4, 0, -10], [4, 0, -10]], d: 2)
   cross_b = cut(along: [[0, -4, -10], [0, 4, -10]], d: 2)

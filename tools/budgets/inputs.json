@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798177608-8e28", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-25"},
+    "model_version": {"value": "1798244417-5ef5", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-26"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -112,12 +112,13 @@
     "valve_jets": {"value": {"inlet": 2, "front exhaust": 1, "pipe": 1}, "unit": "piston jets that each valve feeds", "status": "as drawn by model/generators/pistonjets.py"},
     "valve_seat": {"from": "model/source/jet_valve.part.txt", "match": "way = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, hole that the ball shuts"},
     "valve_room": {"from": "model/source/jet_valve.part.txt", "match": "ball_room = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, bore that the ball moves in"},
-    "pipe_seat": {"from": "model/source/pipe_valve.part.txt", "match": "inlet = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, hole that the ball shuts"},
+    "pipe_seat": {"from": "model/source/pipe_valve_ring.part.txt", "match": "way = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, hole that the ball shuts"},
     "pipe_room": {"from": "model/source/pipe_valve.part.txt", "match": "ball_room = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, bore that the ball moves in"},
+    "jet_ways": {"value": {"main feed": [5, 77, 1.5], "channel": [3.75, 37, 1.0, 15], "rear riser": [4, 62, 1.5], "front riser": [4, 58, 1.5], "inlet": [3, 41, 1.0], "front exhaust": [3, 19, 1.0], "pipe": [2.6, 110, 2.5], "shank": [2.0, 11, 1.5]}, "unit": "each way to the jets, or on from the valve of that name: mm bore, mm length, speed heads lost at its ends and turns, then mm2 of area if it is not round", "status": "bores and lengths measured in the model, rounded; speed heads assumed"},
     "valve_lift": {"value": 0.6, "unit": "mm that the ball moves off its seat", "status": "chosen here: gives the oil about as much room as the hole in the seat"},
     "valve_rise": {"value": 1.2, "unit": "ratio: spring's force with the ball lifted over its force with the ball shut", "status": "chosen here, and sets the spring's stiffness"},
     "valve_entry": {"value": 1.5, "unit": "speed heads lost at the seat's hole, and again beside the ball", "status": "assumed: one for the way out and a half for the way in"},
-    "valve_spring": {"value": {"inlet": [0.22, 3.0, 3.4], "front exhaust": [0.22, 3.0, 3.4], "pipe": [0.3, 3.8, 6.5]}, "unit": "mm: wire, outside diameter, length with the ball shut", "status": "chosen here for the room that is drawn, issue #312; not drawn"},
+    "valve_spring": {"value": {"inlet": [0.22, 3.0, 3.4], "front exhaust": [0.22, 3.0, 3.4], "pipe": [0.3, 3.8, 8.6]}, "unit": "mm: wire, outside diameter, length with the ball shut", "status": "chosen here for the room that is drawn, issue #312; not drawn"},
     "wire": {"value": [79300, 2100, 0.45], "unit": "MPa: shear modulus, tensile strength; share of the strength that the shear stress may reach", "status": "recalled: hard-drawn or oil-tempered spring wire of 0.2 to 0.3 mm"},
     "jet_flow": {"value": 0.65, "unit": "ratio of flow to that of a perfect jet", "status": "recalled: sharp-edged hole"},
     "pump_ratio": {"from": "model/source/main.asm.txt", "match": "joint oil_pump_drive = .*ratio: ([\\d.]+)", "note": "pump turns for each crank turn"},

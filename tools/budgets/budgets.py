@@ -9,6 +9,7 @@ Needs what tools/cylinder needs. Every result is calculated from inputs with the
 Nothing has been built or measured.
 """
 import csv
+import functools
 import json
 import math
 import re
@@ -27,10 +28,16 @@ BOOST = 1.144        # raised inlet, checked against tools/cylinder/results.md b
 MPH = 0.44704
 
 
+@functools.cache
+def source_text(name):
+    """A drawn part's or assembly's file, read once."""
+    return (ROOT / name).read_text()
+
+
 def get(group, name, source=SPEC):
     entry = source[group].get(name)
     if isinstance(entry, dict) and "match" in entry:       # a size given where the assembly uses the part
-        found = re.search(entry["match"], (ROOT / entry["from"]).read_text())
+        found = re.search(entry["match"], source_text(entry["from"]))
         if not found:
             raise SystemExit(f"inputs.json: '{group}.{name}' not found in {entry['from']}")
         return float(found[1].replace(",", ""))
@@ -338,25 +345,32 @@ def jet_flow(bore, pressure):
     return 60000 * get("oil", "jet_flow") * math.pi / 4 * (bore / 1000) ** 2 * math.sqrt(2 * pressure * 1000 / get("oil", "density"))
 
 
-def jet_valve(which, supply):
-    """What one piston jet valve leaves for its jets: pressure at the jets in kPa, flow of each jet in l/min, and the kPa lost at the ball and at the seat's hole.
+def jet_valves(supply, viscosity, bearing, head):
+    """What each piston jet valve gets and leaves, hot, with `supply` kPa in the clean gallery. Viscosity in mPa s.
 
-    The oil holds the ball off its seat against the spring, so the pressure falls across the ball by at least the spring's force over the ball's area, however wide the way past it is.
+    `bearing` and `head` are the l/min that one main bearing with its rod bearing, and one cylinder head, take through the same drillings. The two rear valves
+    get their oil behind the left main bearing, and the front exhaust valve gets its oil from the front head's drilling.
+    The oil holds each ball off its seat against the spring, so the pressure falls across the ball by at least the spring's force over the ball's area, however wide the way past it is.
+
+    Returns for each valve: pressure before it, kPa lost at the ball, at the seat's hole and in the ways after it, pressure at the jets, and l/min from each jet.
     """
-    seat, room = (get("oil", ("pipe_" if which == "pipe" else "valve_") + k) for k in ("seat", "room"))
-    ball, count, heads = get("oil", "valve_balls")[which], get("oil", "valve_jets")[which], get("oil", "valve_entry")
-    speed = lambda flow, area: flow / 60000 / (area * 1e-6)
-    lost = lambda flow, area: heads * get("oil", "density") * speed(flow, area) ** 2 / 2 / 1000
-    hold = get("oil", "jet_opens") * get("oil", "valve_rise") * (seat / ball) ** 2
-
-    def losses(flow):
-        return max(hold, lost(count * flow, math.pi / 4 * (room ** 2 - ball ** 2))), lost(count * flow, math.pi / 4 * seat ** 2)
-    low, high = 0.0, supply
-    for _ in range(40):
-        at = (low + high) / 2
-        low, high = (at, high) if at + sum(losses(jet_flow(get("oil", "piston_jet"), at))) < supply else (low, at)
-    flow = jet_flow(get("oil", "piston_jet"), low)
-    return low, flow, *losses(flow)
+    ways, counts, heads, bore = get("oil", "jet_ways"), get("oil", "valve_jets"), get("oil", "valve_entry"), get("oil", "piston_jet")
+    along = lambda name, flow: way_loss(*ways[name][:3], flow, viscosity / 1000, *ways[name][3:])
+    flows, found = {which: jet_flow(bore, supply / 2) for which in counts}, {}
+    for _ in range(60):                # each round takes the losses from the last flows, and moves the flows half way to what the pressure left would give
+        rear = head + sum(counts[which] * flows[which] for which in ("inlet", "pipe"))
+        left = supply - along("main feed", bearing + rear) - along("channel", bearing + rear)
+        for which, flow in flows.items():
+            seat, room = (get("oil", ("pipe_" if which == "pipe" else "valve_") + k) for k in ("seat", "room"))
+            ball, all_jets = get("oil", "valve_balls")[which], counts[which] * flow
+            before = supply - along("front riser", head + flow) if which == "front exhaust" else left - along("rear riser", rear)
+            at_ball = max(get("oil", "jet_opens") * get("oil", "valve_rise") * (seat / ball) ** 2, way_loss(1, 0, heads, all_jets, viscosity / 1000, math.pi / 4 * (room ** 2 - ball ** 2)))
+            at_seat = way_loss(seat, 0, heads, all_jets, viscosity / 1000)
+            after = along(which, all_jets) + along("shank", flow)
+            at = max(before - at_ball - at_seat - after, 0.0)
+            found[which] = before, at_ball, at_seat, after, at, flow
+            flows[which] = (flow + jet_flow(bore, at)) / 2
+    return found, left
 
 
 def valve_spring(which):
@@ -371,11 +385,11 @@ def valve_spring(which):
     return force, stiff, coils, shut + force / stiff, (coils + 2) * wire, curved * 8 * force * get("oil", "valve_rise") * across / (math.pi * wire ** 3)
 
 
-def piston_flow(pressure):
-    """Oil that all the piston jets take from a gallery at this pressure, l/min."""
+def piston_flow(pressure, viscosity, bearing, head):
+    """Oil that all the piston jets take from a gallery at this pressure, l/min. Their valves are taken to open by the gallery's pressure."""
     if pressure < get("oil", "jet_opens"):
         return 0.0
-    return sum(count * jet_valve(which, pressure)[1] for which, count in get("oil", "valve_jets").items())
+    return sum(get("oil", "valve_jets")[which] * flow for which, (*_, flow) in jet_valves(pressure, viscosity, bearing, head)[0].items())
 
 
 def bore_growth(which):
@@ -436,17 +450,24 @@ def demand(pressure, viscosity, half, rpm, hot=True):
     at_pin = pressure + spin * (outlet - journal ** 2)
     c = clearance("rod", hot)
     rods = 2 * (bearing_flow(d, [width / 2] * 2, c, at_pin, viscosity, e, True) + pumped(d, width, c, rpm / 60))
-    return dict(mains=mains, rods=rods, heads=2 * head_flow(pressure, viscosity, rpm, hot)[0],
-                pistons=piston_flow(pressure))
+    heads = 2 * head_flow(pressure, viscosity, rpm, hot)[0]
+    return dict(mains=mains, rods=rods, heads=heads, pistons=piston_flow(pressure, viscosity, (mains + rods) / 2, heads / 2))
+
+
+def way_loss(bore, length, entry, flow, viscosity, area=None):
+    """Pressure lost in one oilway, kPa. mm, mm2, l/min and Pa s in; `entry` covers its entry, turns and exit. A way that is not round has its own area, and as its bore the round one with the same share of wall."""
+    rho = get("oil", "density")
+    v = flow / 60000 / ((area or math.pi / 4 * bore ** 2) * 1e-6)
+    if not v:
+        return 0.0
+    re = rho * v * bore / 1000 / viscosity
+    f = 64 / re if re < 2300 else 0.316 / re ** 0.25
+    return (entry + f * length / bore) * rho * v ** 2 / 2 / 1000
 
 
 def pipe_loss(name, length, flow, viscosity, entry=1.5):
     """Pressure lost in a round drilling, kPa. mm, l/min and Pa s in; `entry` covers its entry and exit."""
-    bore, rho = get("oil", name), get("oil", "density")
-    v = flow / 60000 / (math.pi / 4 * bore ** 2 * 1e-6)
-    re = rho * v * bore / 1000 / viscosity
-    f = 64 / re if re < 2300 else 0.316 / re ** 0.25
-    return (entry + f * length / bore) * rho * v ** 2 / 2 / 1000
+    return way_loss(get("oil", name), length, entry, flow, viscosity)
 
 
 def pressure_side(speeds, deliver):
@@ -517,12 +538,16 @@ def pressure_side(speeds, deliver):
               f"{'the bypass opens then too, and part of the oil passes unfiltered until it warms' if through_cold > bypass else 'the bypass stays shut'}. The bearings would keep at least {min(cold):.0f} kPa without it. "
               f"A valve that opens at {bypass} kPa across the element needs a port of at least {hole(deliver[end], bypass):.1f} mm to pass the pump's whole delivery when hot.", "",
               f"**The filter works hard for its size.** At the rev limit each cm² of paper passes {sum(use[end][0].values()) / paper:.2f} l/min, against {low} to {high} in usual car filters. A longer element would last longer; this one should be changed at every oil change.", ""]
-    supply = use[end][2]
-    lines += ["", f"**The piston jets' valves.** A sprung ball keeps taking pressure after it has opened, because the oil has to hold the spring back. With {supply:.0f} kPa in the galleries, at 9,000 rpm with hot oil, the jets get this through holes of {get('oil', 'piston_jet'):g} mm. "
-              "The losses beside the ball and at its seat are assumed.", ""]
-    lines += table(["Valve", "Jets it feeds", "Ball, mm", "Lost at the ball, kPa", "Lost at the seat's hole, kPa", "Left at the jets, kPa", "Oil from each jet, l/min"],
-                   [[which.capitalize(), str(count), f"{get('oil', 'valve_balls')[which]:g}", f"{at[2]:.0f}", f"{at[3]:.0f}", f"{at[0]:.0f}", f"{at[1]:.2f}"]
-                    for which, count in get("oil", "valve_jets").items() for at in [jet_valve(which, supply)]])
+    jets, behind = [], []
+    for i in (1, end):
+        parts, supply = use[i][0], use[i][2]
+        found, left = jet_valves(supply, 1000 * hot, (parts["mains"] + parts["rods"]) / 2, parts["heads"] / 2)
+        behind.append((speeds[i], supply, left))
+        jets += [[f"{speeds[i]:,.0f}", which.capitalize(), str(get("oil", "valve_jets")[which]), *(f"{x:.0f}" for x in kpa), f"{flow:.2f}"] for which, (*kpa, flow) in found.items()]
+    lines += ["", f"**Pressure at the piston jets.** The jets' holes are {get('oil', 'piston_jet'):g} mm. The drillings that lead to the jets take part of the gallery's pressure. The sprung balls take another part even when they are open, because the oil has to hold the springs back. "
+              "Hot oil. The losses at entries, turns, balls and seats are assumed. Pressures in kPa.", ""]
+    lines += table(["Speed, rpm", "Valve", "Jets it feeds", "Before the valve", "Lost at the ball", "Lost at the seat's hole", "Lost after the valve", "Left at the jets", "Oil from each jet, l/min"], jets)
+    lines += ["", "The oil for the rear valves and the rear cylinder head passes behind the left main bearing's shell. The pressure there is " + " and ".join(f"{left:.0f} of the gallery's {supply:.0f} kPa at {n:,.0f} rpm" for n, supply, left in behind) + ".", ""]
     most_shear = get("oil", "wire")[1] * get("oil", "wire")[2]
     lines += ["", f"Each spring opens its valve at {get('oil', 'jet_opens')} kPa and lets the ball lift by {get('oil', 'valve_lift')} mm. It has to keep that lift before its coils touch, and stay under a shear stress of about {most_shear:.0f} MPa (recalled for spring wire).", ""]
     springs = []
