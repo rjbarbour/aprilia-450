@@ -13,7 +13,7 @@ work=$(mktemp -d)
 cp "$design"/*.txt "$design"/*.json "$work"/
 angle=0
 while [ "$angle" -lt 720 ]; do
-  node "$cli" "$work" --built "$out/poses/p$angle.json" --pose "crank_train.spin=$angle" --manifest old >"$work/log" 2>&1 ||
+  node "$cli" "$work" --built "$out/poses/p$angle.json" --pose "crank_train.spin=${angle}deg" --manifest old >"$work/log" 2>&1 ||
     { cat "$work/log" >&2; exit 1; }
   angle=$((angle + 10))
 done
