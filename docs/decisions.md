@@ -1012,7 +1012,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 
 - **Heat range.** The plug stays the NGK MAR8B-JDS, heat range 8. NGK lists the same number for every RXV and SXV 450 (documented). The custom engine has the same bore and should make less power, 47 hp against 53 (calculated), so its plug should run no hotter than the original's. The MAR9B-JDS is the colder plug to try if the first plugs show overheating. This compares engines and does not calculate the plug's temperature.
 - **Cap.** The cap has a resistor of 5 kΩ, as the original's has (documented, [reference data, section 15](reference/engine-reference-data.md)). It sits wholly inside the tube, whose bore is 20 mm (chosen in drafting for D-46, defined in [`shared.json`](../model/shared.json)). The cap's body is 18.6 mm across (assumed), which leaves 0.7 mm all round (calculated). A rubber lip seals in the bore. No published cap was found with a size that is shown to fit the tube, so it is drawn to be made.
-- **Lead and coils.** A lead 7 mm across (assumed, a common size) turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). The coils are not chosen or drawn.
+- **Lead and coils.** A lead 7 mm across (assumed, a common size) turns over the tube's mouth towards the exhaust side, with a 20 mm bend radius (assumed). Each cylinder has a separate coil on the frame, as the original has (documented). D-76 chooses the coils and measures the routes of the leads. The coils are not drawn.
 - **Gaps.** The lead clears the valve cover by 0.8 mm and the tube by 0.7 mm (measured in the model). In the bike mock-up it clears the oil tank by about 5 mm on the front cylinder and the shock's spring by about 13 mm on the rear one (calculated). The tank's outline there was scaled from the side view in Aprilia's service manual, page 3-61, and is good to about 1.5 mm (estimated, not checked on a motorcycle). The shock's shape is a guess (assumed).
 
 | Alternative | Why it was not chosen |
@@ -1021,7 +1021,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | A stick coil on the rear cylinder only | The two cylinders would need different ignition parts |
 | A colder plug from the start | It would foul more easily at the low loads of lane riding (recalled) |
 
-**Not settled.** The inside of the cap, the clip on the plug's terminal, and the lead's least bend radius. The height of this plug's terminal was not found, so the older CR8EB's is drawn. Water can stand in the mouth of the front tube above the lip. The front plug still has to be reached with the oil tank off.
+**Not settled.** The inside of the cap, the clip on the plug's terminal, and the lead's least bend radius. The height of this plug's terminal was not found, so the older CR8EB's is drawn. Water can stand in the mouth of the front tube above the lip. The front plug still has to be reached with the oil tank off. D-76 names the tools for the rear plug.
 
 **Interface.** No frame mount, output shaft or port face moves. The two coils need a place on the frame.
 
@@ -1132,3 +1132,45 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a piston maker's own shape and strengths; a measured crown temperature above 315 °C; no room or oil for jets on both sides; or no maker for a 76 mm ring of 2.6 mm.
+
+## D-76 The original's own ignition coils, and the tools for the rear spark plug, for the custom engine (2026-12-26)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #304. It completes D-70. Nothing has been bought, built or tested. The lengths and gaps below are calculated with [`plugroom.py`](../model/checks/plugroom.py) from the engine's model and the [bike mock-up](https://claude.ai/artifact/Xs11AvuifEYYvqntD454jF), version 1798243316-312f. The full output is in [`plugroom.txt`](../model/checks/results-304/plugroom.txt).
+
+**Coils.** The engine uses two of the original motorcycle's coils, Aprilia AP9100429, in the original's place.
+
+- The 2006-2007 parts catalogue lists two of them for every RXV and SXV 450 (documented, drawing 28.32, page 71, in [`MANIFEST.md`](../MANIFEST.md)). A dealer listed the coil at 127.38 euros with 3 to 6 days to supply ([OEM Motorparts](https://www.oemmotorparts.com/en/model/aprilia/sxv-450-550-2009-2011/2009/drawing/electrical-system-i), read 2026-12-26).
+- They suit the original's control unit, which is made to drive them. Their primary winding has 3.5 Ω ± 15% and their secondary 20.1 kΩ ± 15% at 20 °C (documented, [reference data, section 15](reference/engine-reference-data.md)). The custom engine's control unit is not chosen. Another unit has to be able to drive a coil of that resistance.
+- Each coil is held by two M6 x 16 screws, one coil on each side of the bracket that carries the control unit and the voltage regulator (documented, the same catalogue drawing). The coils therefore need no new place on the frame.
+- The coil's place in the mock-up is about 306 mm in front of the crank and 363 mm above it. It is scaled from the side view on page 63 of Aprilia's technical course and is good to about 40 mm (estimated). The distance of 60 mm from the bike's centre plane is assumed.
+
+**Leads.**
+
+| Lead | Length from inside the cap to the coil | Least gap to anything but an exhaust pipe | Gap to an exhaust pipe |
+|---|---|---|---|
+| Front | about 290 mm to either side | 12 mm, to the oil tank | 98 mm |
+| Rear | about 650 mm to the right side and 700 mm to the left | 10 mm, to the valve cover or an upper rail of the frame | 73 mm |
+
+The rear lead passes beside the rear cylinder and runs forward along an upper rail of the frame. The routes bend no more tightly than about 28 mm once past the turn over the tube. They are the shortest that were found, so a real lead needs some more length.
+
+**If the lead of the Aprilia coil is too short.** The catalogue draws the lead as part of the coil, and no source gives its length. The alternative is the Dynatek miniature coil with one outlet and 3 Ω, about 107 x 58 x 41 mm with slots for screws 73 to 88 mm apart (documented, [Moto Superstore](https://motosuperstore.co.uk/products/single-tower-dyna-miniature-coil-12v-3-ohm)). Its lead is separate, so it can have any length. Its 3.0 Ω is just inside the original's range of 2.98 to 4.03 Ω (calculated). It would need a bracket.
+
+**Tools for the rear plug.** The frame's upper cross piece stands 58 mm above the tube's mouth, so a longer tool goes in only when it is tilted.
+
+1. Socket: Koken 3300C-14, 14 mm hexagon, 3/8 inch drive, 19 mm across and 70 mm long, with a spring clip that holds the plug (documented, [Koken USA](https://kokenusa.com/products/spark-plug-socket-with-clip-3-8sq-dr-14mm)). It has 0.5 mm of room all round in the 20 mm tube (calculated). It comes out past the cross piece when it is tilted, also with the plug in it.
+2. Extension bar: Koken 3760-50, 18 mm across and 50 mm long (documented, [Koken USA](https://kokenusa.com/products/extension-bar-3-8sq-dr-50mm)). The socket goes in first and the bar after it. To take the plug out, lift the bar until the socket's top stands about 14 mm above the tube, hold the socket and take the bar off, then tilt the socket out.
+3. Ratchet: the handle is free only while its centre line is 18 to 30 mm above the tube's mouth, and only towards the inlet side, where it can swing about 35 degrees. The end of the bar is 8.5 mm above the mouth, if the bar's square stands 10.5 mm deep in the socket (assumed). The handle's centre line must therefore be about 10 to 21 mm above the bar's end. No published drawing was found that gives this height for a ratchet.
+4. The fuel tank and the air box have to come off first. Room for a hand has not been checked.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| The Motion Pro socket of 19.25 mm named in D-46 | It also comes out, but it leaves 0.37 mm all round instead of 0.5, and its length is not published |
+| A plug socket with a built-in joint, Koken 3340C-14, 88 mm long ([Koken USA](https://kokenusa.com/products/universal-spark-plug-socket-3-8sq-dr-14mm)) | Held straight, no way out was found past 71 mm of lift. With its joint bent it was not tried |
+| A shorter cap, or a tube at another angle | The named tools fit, so the parts can stay as they are |
+| Ignitech's coil IC-TCI-S, 3.3 Ω ([Ignitech](https://ignitech.cz/en/vyrobky/accessories/ic/ic.htm)) | Its lead is fixed and 450 mm long (documented), which is too short for the rear cylinder |
+
+**What this rests on.** The mock-up's cross piece is traced from a scan of an SXV 450 frame. The shock's shape is a guess, and the wiring, hoses of the brakes and the control cables are not in the mock-up. Check the room on the RXV 450 before the tools are bought.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: an original lead that is shorter than the route; a control unit that cannot drive these coils; or a cross piece that stands closer to the tube on the RXV 450.
