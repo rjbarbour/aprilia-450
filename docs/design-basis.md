@@ -444,7 +444,7 @@ The firing forces act out to the ring where the gasket seals. They are given for
 | Bearing tilt over 24 mm | 5.1 µm | none set |
 | Top of the barrel's bore wall, fatigue factor, average cycle | 2.62; the wall moves out by 16 µm on the radius | 1.5 (assumed) |
 | Cylinder stud thread in the case, M12 with 27.75 mm engaged, factor on yield | 1.66 at full throttle; 1.32 in the worst case, or 1.19 if heat takes 10% of the case's yield (calculated, D-53, [record](../model/checks/results-1798171408-44dd/stud_clamp.txt)) | 1.5, and 1.2 in the worst case (assumed) |
-| Left end wall of the gearbox, lowest fatigue factor at 47.5 N m | 1.51 in second gear, 1.64 in first (calculated, D-63, [record](../model/checks/results-207/end_wall.txt)) | 1.5 (assumed) |
+| Left end wall of the gearbox, lowest fatigue factor at 47.5 N m | 1.51 in second gear, 1.64 in first, and 1.74 beside the sprocket guard's upper boss when the engine fires as well (calculated, D-63, [record](../model/checks/results-207/end_wall.txt)) | 1.5 (assumed) |
 | Cylinder head, lowest fatigue factor with the studs' hot pull | 1.65 at full throttle, 2.01 with all metal at 100 °C (calculated, D-58, [record](../model/checks/results-1798171408-44dd/head_strength.txt)) | 1.5 (assumed) |
 | Least metal between a port and the coolant, and between the inlet port and the cam box | 4.09 mm and 3.37 mm, measured before the change of D-58 | 4 mm is a sand casting's usual least wall, and 2 mm can be reached (documented, [aluminium-guide.com](https://aluminium-guide.com/aluminum-sand-casting/)) |
 

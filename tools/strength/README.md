@@ -44,7 +44,7 @@ python3 $S/case/wall_thickness.py $W/left.step
 python3 $S/case/mesh.py $W/left.step $W/right.step $W/whole.msh --size 9 --fine 3.5 --per-turn 7 --finest 1.4
 python3 $S/case/whole_case.py $W/whole.msh $W/whole.npz
 python3 $S/case/everywhere.py $W/whole.npz $W/pressures.npz --split $W        # also writes unit.npz and mounts.npz for the scripts above
-python3 $S/case/place_detail.py $W/left.step $W/whole.npz $W/pressures.npz 53,4,57      # one place that everywhere.py lists, on finer meshes
+python3 $S/case/place_detail.py $W/left.step $W/whole.npz $W/pressures.npz 53,4,57      # one place that everywhere.py lists, on finer meshes; a file with no landing loads also works
 ```
 
 **Crank and rod**

@@ -560,8 +560,8 @@ part "Crankcase, left half" {
   // Two bosses for the sprocket guard screws, ahead of the sprocket and outside the chain
   sketch guard_boss_plan on yz(57) { bosses = circle(d: 13, center: [116.23, 78.42]) + circle(d: 14, center: [109.5, 73]) + circle(d: 13, center: [108.83, -10.57]) }
   guard_bosses = extrude(guard_boss_plan, 9)
-  // why: the end wall beside the output shaft's bearing bends most here, so the corner between the upper boss and the chest's wall is rounded, by 1 mm so that it stays clear of the guard's ear (#207)
-  guard_boss_corner = fillet(edges(near: [66, 106.361, 73.382]), 1)
+  // why: the end wall beside the output shaft's bearing bends most here, so the corner between the upper boss and the chest's wall is rounded, by 2 mm. The guard's ear is relieved to stay clear of it (#207)
+  guard_boss_corner = fillet(edges(near: [66, 106.361, 73.382]), 2)
   frame guard_face = place(origin: [66, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   // why: 8 deep, so that the lower hole stops short of the input shaft's bearing seat. The guard's screws go 6 mm into the case
   guard_taps = hole(guard_face, at: [[116.23, 78.42], [108.83, -10.57]], thread: "M6", depth: 8, thread_depth: 6.8)
