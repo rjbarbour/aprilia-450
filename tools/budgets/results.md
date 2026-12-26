@@ -4,12 +4,12 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798175547-90c2. 586 bodies, **40.29 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798177608-8e28. 586 bodies, **40.36 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
-| Cases | 8.99 | 22% | case right 4.53, case left 4.45, case dowel 16 0.00 |
-| Clutch and gearbox | 7.52 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
+| Cases | 9.07 | 22% | case right 4.61, case left 4.45, case dowel 16 0.00 |
+| Clutch and gearbox | 7.51 | 19% | clutch pack 0.79, clutch basket 0.71, output shaft 0.63 |
 | Rear cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Crank, rods and pistons | 4.70 | 12% | crank 2.76, rear piston 0.23, front piston 0.23 |
@@ -34,9 +34,9 @@ Parts that are not drawn, or drawn too light or too heavy. Every figure is assum
 
 | Account | kg | Against the claim |
 |---|---|---|
-| As drawn | 40.3 | +7.9 kg, +24% |
-| And with the parts not drawn | 41.0 (40.7 to 41.5) | +8.6 kg (+8.3 to +9.1), +27% |
-| The same, less parts the claim may leave out | 39.9 | +7.5 kg |
+| As drawn | 40.4 | +8.0 kg, +25% |
+| And with the parts not drawn | 41.1 (40.7 to 41.6) | +8.7 kg (+8.3 to +9.2), +27% |
+| The same, less parts the claim may leave out | 40.0 | +7.6 kg |
 
 The parts a claimed weight may leave out (throttles and their spacers and screws, injectors, plugs, sprocket, guard, spacer) come to 1.09 kg. Oil and coolant are in none of these figures. The two hoses of the oil cooler and the two coolant hoses from the pump to the barrels are in the drawn mass. The other hoses are not.
 
@@ -47,19 +47,19 @@ The list is a complete, dry engine: cases, cylinders, gearbox, clutch, starter, 
 | Engine | kg | Basis |
 |---|---|---|
 | Original | 32.9 (32.4 to 33.5) | claimed 32.4 kg, plus none, half or all of the 1.09 kg it may leave out (assumed) |
-| Custom, as drawn and with the parts not drawn | 39.3 (39.0 to 39.7) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
-| **Difference** | **+6.3 (+5.5 to +7.3)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
+| Custom, as drawn and with the parts not drawn | 39.4 (39.1 to 39.8) | measured in the model, plus the assumed parts above, less 1.6 kg for the cooler and its parts and 0.08 kg for the coolant hoses and clips |
+| **Difference** | **+6.4 (+5.6 to +7.4)** | 19% of the original; 5% of the 122 kg claimed for the dry motorcycle |
 
 One other figure for the original was found: 33 kg for an SXV 550 engine and transmission with a little fluid in it (weighed by a student race team, recalled on a forum). It agrees with the range above. For scale, a 2024 Husqvarna FE 450 single is 29 kg with its oil and sprocket (documented). The gearbox is the original's own in both engines, so an error in its drawn mass is an error in the difference.
 
 ### Mass taken off so far
 
-These changes to the custom engine are in the model. Together they save 1,303 g (calculated from the drawn volumes).
+These changes to the custom engine are in the model. Together they save 1,178 g (calculated from the drawn volumes).
 
 | Change | Issue | Saving, g | Strength, calculated | Cost | Source |
 |---|---|---|---|---|---|
-| Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners | #207 | 450 | Fatigue factor 1.5 or more when firing, against 1.5. In first and second gear the left end wall of the gearbox has 1.51, with pads and radii that put about 45 g back (D-63). The seat of the output shaft's bearing in the right half has only 0.9 in first gear, and more metal is being drawn there (known fault 21) | None: the same castings with more detail in their cores | Custom castings, as before |
 | Both cylinder heads: the block below the cam box on the inlet side, and two bays beside the camshaft's walls | #208 | 444 | Fatigue factor 1.65 at full throttle with 29.3 kN a stud, and 2.01 at 100 °C with the engine stopped, against 1.5 (D-58) | None beyond the cores that the casting needs anyway | Custom castings, as before |
+| Case halves: outer skins and ribs 4 mm instead of 5, gearbox walls 5 mm, and pockets in the thick corners | #207 | 325 | Fatigue factor 1.5 or more when firing, against 1.5. In first and second gear the left end wall of the gearbox has 1.51, and the seat of the output shaft's bearing in the right half has 1.50. The pads, rings and radii that give those figures put about 125 g back, already taken off here (D-63) | None: the same castings with more detail in their cores | Custom castings, as before |
 | Oil hose unions in aluminium instead of steel | #210 | 215 | Neck stretched to 92 to 117 MPa by tightening, against a yield strength of 276 MPa (recalled for 6061-T6). A knock on a hose tail is not calculated | Low | Five turned from bar, because stock aluminium unions have too short a neck. The 45 degree one is bought, with no maker chosen |
 | Timing gears with teeth 7 mm wide instead of 10, and the oil pump's gear 8 mm instead of 12 | #275 | 105 | Timing teeth, with 32.3 N m on the lay shaft: 142 MPa in bending (100 at the old width) against 430, and 852 MPa in contact (712) against 1,500. Pump gear: about 35 MPa in bending with 5.5 N m, both pump stages at 1 MPa with cold oil (assumed) | None | Custom, as before |
 | Camshaft sprockets with a 28 mm hub instead of 40 | #275 | 89 | About 5 MPa of shear where the toothed plate meets the hub, from the chain's 724 N | None | Custom, as before |
@@ -89,9 +89,9 @@ Basis of each saving, by its number:
 | Account, complete and dry with the oil cooler | kg |
 |---|---|
 | Working target, not confirmed by the owner (decision D-43) | 39.0 |
-| Today | 41.0 |
-| After step 2 | 40.3 (40.2 to 40.3) |
-| Today, with half as much crank inertia again | 42.0 (41.9 to 42.3) |
+| Today | 41.1 |
+| After step 2 | 40.3 (40.3 to 40.4) |
+| Today, with half as much crank inertia again | 42.1 (41.9 to 42.4) |
 
 The ranges carry the uncertainty of the savings only; the parts not drawn add their own. The extra crank inertia is 2,632 kg mm², which section 4 of the design basis allows for and does not adopt. At a radius of 50 mm on the crank webs it would weigh 1.1 kg (calculated on an assumed radius). For that reason the list has no lighter alternator rotor. Decision D-52 keeps the rotor's inertia.
 

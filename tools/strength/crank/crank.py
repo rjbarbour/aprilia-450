@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fatigue of the crank over the firing cycle, from the bearing loads of tools/cranktrain.
 
-    python3 tools/strength/crank/crank.py CRANK.msh PRESSURES.npz [--strongest 1.2] [--press 0.030 0.045] [--mouths]
+    python3 tools/strength/crank/crank.py CRANK.msh PRESSURES.npz [--strongest 1.2] [--press 0.020 0.035] [--mouths]
 
 CRANK.msh comes from crank_mesh.py and PRESSURES.npz from tools/strength/pressures.py. The crank turns freely: its bearing
 loads, its own mass turning and the torque taken off at the right end balance, and the force left over is printed. The four

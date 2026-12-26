@@ -325,11 +325,11 @@ for i in range(1, 7):
 g.use('release_bearing', 'release_bearing'); g.fix('release_bearing_in', 'lifter_plate.bearing_seat', 'release_bearing.base')
 g.use('release_piece', 'release_piece')
 g.a('  joint release_piece_turn = revolute(release_bearing.outer, release_piece.base, same_way: true, follows: main_turn, ratio: 1, at: 0 deg)')
-g.use('main_bearing_left', 'bearing', bore=17, outer=47, width=14); g.fix('main_bearing_left_in', 'left_main_bearing', 'main_bearing_left.base')
+g.use('main_bearing_left', 'bearing', bore=17, outer=47, width=14, corner=1); g.fix('main_bearing_left_in', 'left_main_bearing', 'main_bearing_left.base')
 # why: with first gear at the clutch end, a ball bearing here would be overloaded in the hardest first-gear pull (tools/duty). It has one rib, so it takes no part of the clutch release's push
 g.use('main_bearing_right', 'roller_bearing_nj'); g.fix('main_bearing_right_in', 'right_main_bearing', 'main_bearing_right.base')
 g.use('out_bearing_left', 'roller_bearing'); g.fix('out_bearing_left_in', 'left_out_bearing', 'out_bearing_left.base')
-g.use('out_bearing_right', 'bearing', bore=17, outer=47, width=14); g.fix('out_bearing_right_in', 'right_out_bearing', 'out_bearing_right.base')
+g.use('out_bearing_right', 'bearing', bore=17, outer=47, width=14, corner=1); g.fix('out_bearing_right_in', 'right_out_bearing', 'out_bearing_right.base')
 g.use('bearing_plate', 'bearing_plate'); g.fix('bearing_plate_on', 'plate_seat', 'bearing_plate.seat')
 for i in (1, 2, 3):
     g.use('plate_screw_%d' % i, 'plate_screw'); g.fix('plate_screw_%d_in' % i, 'plate_tap_%d' % i, 'plate_screw_%d.seat' % i)

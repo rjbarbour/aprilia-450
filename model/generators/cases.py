@@ -286,7 +286,7 @@ BOX_TOP, BOX_REAR = 'rect(82, 45, center: [149, 62.5])', 'rect(50, 118, center: 
 def box_wall(area, *stay): return pocket_plan('((offset(core_shape(1), -5) & (%s))%s%s)' % (area, _ROUND, ''.join(' - ' + s for s in stay)))
 BOX_X, TOP_X, REAR_X = 35, 56, 49.5          # how far the gearbox's walls are cut back at first, and then above and behind the bearings; the swingarm pivot's face is at 54.6
 STAY_L = ('circle(r: 13, center: [190.3, -33.4])', 'circle(r: 9, center: [116.23, 78.42])', 'circle(r: 9, center: [109.5, 73])', 'circle(r: 11, center: [150, 84])')          # the selector shaft's seal and the chain guard's screws
-STAY_R = ('slot(from: [%.1f, %.1f], to: [%.1f, %.1f], width: 21)' % (BY, BZ, BY - 30 * BN[0], BZ - 30 * BN[1]), 'rect(60, 6, center: [190, out_z])', 'circle(r: 28.5, center: [out_y, out_z])', 'circle(r: 31, center: [main_y, main_z])')          # the gearbox breather, the rib behind the output bearing, and the housings of that bearing and the mainshaft's
+STAY_R = ('slot(from: [%.1f, %.1f], to: [%.1f, %.1f], width: 21)' % (BY, BZ, BY - 30 * BN[0], BZ - 30 * BN[1]), 'rect(60, 6, center: [190, out_z])', 'circle(r: 31, center: [out_y, out_z])', '((circle(r: 40, center: [out_y, out_z]) - circle(r: 8.4, center: [134, -8]) - circle(r: 8.4, center: [172, -8])) & rect(90, 40, center: [out_y, out_z - 26]))', 'circle(r: 31, center: [main_y, main_z])', '(circle(r: 33, center: [main_y, main_z]) & rect(80, 40, center: [main_y, main_z + 22]))')          # the gearbox breather, the rib behind the output bearing, and the housings of that bearing and the mainshaft's
 SPARE_L = [('front_joint', 0, 27, [(-50.8, -54.6), (-48.2, -53.1), (-46.6, -49.8), (-52.6, -42.8), (-54.2, -41.9), (-56.6, -42.4), (-58.4, -45.6), (-53.8, -50.9)]),
            ('front_deck_a', 65, 18, [(-101.1, 25.6), (-98.6, 26.2), (-95.4, 30.9), (-101.4, 37.6), (-102.9, 44.4), (-105.4, 46.1), (-112.4, 39.1), (-113.8, 35.4), (-107.6, 28.4)]),
            ('front_deck_b', 65, 18, [(-47.1, 88.6), (-45.4, 89.2), (-40.7, 94.6), (-44.6, 99.4), (-48.6, 101.4), (-54.4, 98.6), (-56.1, 96.1), (-53.6, 92.9)])]
@@ -319,7 +319,6 @@ def spare_pockets(hand):
         L.append('  end_wall_rear = extrude(end_wall_rear_plan, 5.5, down: true)')
         L.append('  end_wall_rear_foot = fillet(edges(near: [56, 181.5, out_z]), 2.5)')
         L.append('  end_wall_pad_corners = fillet(edges(near: [51, 96.4, 47.2]) + edges(near: [51, 108, 55.1]), 3)')
-    if hand < 0: cut('output_bearing_back', 65, 5.5, pocket_plan('circle(r: 22, center: [out_y, out_z]) & offset(chest_shape(1), -5)'))          # 5.5 mm stays behind the output shaft's right bearing, and 5 mm in the chest's wall
     return '\n'.join(L) + '\n'
 # The hollow between the cylinders: the pocket that face_core_plan cuts there. The bosses for the separator's plate stand in two of its corners, from its end wall to SEP_X
 def _corner(c, turn, y, z):
@@ -746,7 +745,7 @@ part "Crankcase, right half" {
   bearing_wall_corners = fillet(edges(near: [-45, 20.51, 20.51]) + edges(near: [-45, 5, -28.57]) + edges(near: [-45, -28.9, 2]), 2.5)
   side_wall_corners = fillet(edges(near: [-60, 20.51, 20.51]) + edges(near: [-60, 5, -28.57]) + edges(near: [-60, -28.9, 2]), 4)
   // why: the inside corners of this pocket have 3 mm radii, because first gear loads the ring round the mainshaft's bearing most (#207)
-  sketch box_core_plan on yz(-38) { deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3) }
+  sketch box_core_plan on yz(-38) { deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - (circle(r: 33, center: [main_y, main_z]) & rect(80, 40, center: [main_y, main_z + 22])) - circle(r: 31, center: [out_y, out_z]) - ((circle(r: 40, center: [out_y, out_z]) - circle(r: 8.4, center: [134, -8]) - circle(r: 8.4, center: [172, -8])) & rect(90, 40, center: [out_y, out_z - 26])) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3) }
   box_core = cut(box_core_plan, depth: 18)
 
   // why: the thick regions outside the chambers are cored from the joint face to 5 mm walls and a 4 mm outer skin, with 4 mm ribs about every 45 to 50 mm. Metal stays round the oil pump, the oilways in the floor, the gallery and the main bearing feed, the lay shaft and the rear mount
@@ -757,18 +756,21 @@ part "Crankcase, right half" {
   floor_core = cut(floor_core_plan, depth: 6.5)
   sketch box_floor_plan on yz(-54.5) {
     inside = offset(chest_shape(1), -5)
-    deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - circle(r: 28.5, center: [out_y, out_z]) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3)
+    deep = offset(offset(box_shape(1) - circle(r: 31, center: [main_y, main_z]) - (circle(r: 33, center: [main_y, main_z]) & rect(80, 40, center: [main_y, main_z + 22])) - circle(r: 31, center: [out_y, out_z]) - ((circle(r: 40, center: [out_y, out_z]) - circle(r: 8.4, center: [134, -8]) - circle(r: 8.4, center: [172, -8])) & rect(90, 40, center: [out_y, out_z - 26])) - rect(30, 6, center: [123, 22], turn: 17 deg) - rect(14, 40, center: [main_y + 2, main_z - 45]) - rect(40, 6, center: [180, out_z]) - rect(24, 110, center: [201, 35]), -3), 3)
     floor = inside & deep
   }
   box_floor_core = cut(box_floor_plan, depth: 6.5)
   // why: one bolted plate carries the drum's larger bearing, the right ends of the fork shafts, the lock plate and the index lever, because the ratchet is wider than the bearing and could not pass a bore in the wall. The drum, the plate and the ratchet go in as one unit from the joint face
   // Two of the plate's four screws stand in ring dowels, which are meant to set its place
-  sketch selector_deep_plan on yz(-37) { deep = sel_front(1) - circle(r: 31, center: [main_y, main_z]) }
+  sketch selector_deep_plan on yz(-37) { deep = sel_front(1) - circle(r: 31, center: [main_y, main_z]) - (circle(r: 33, center: [main_y, main_z]) & rect(80, 40, center: [main_y, main_z + 22])) }
   selector_deep = cut(selector_deep_plan, depth: 15.3)
-  sketch selector_floor_plan on yz(-52) { floor = sel_room(1) - circle(r: 31, center: [main_y, main_z]) }
+  sketch selector_floor_plan on yz(-52) { floor = sel_room(1) - circle(r: 31, center: [main_y, main_z]) - (circle(r: 33, center: [main_y, main_z]) & rect(80, 40, center: [main_y, main_z + 22])) }
   selector_floor = cut(selector_floor_plan, depth: 16.5)
   sketch plate_boss_plan on yz(-52.3) { bosses = circle(r: 7.5, center: [134, -8]) + circle(r: 8, center: [172, -8]) + circle(r: 8, center: [124, -70]) + circle(r: 7.5, center: [145.5, -69]) }
   plate_bosses = extrude(plate_boss_plan, 17, down: true)
+  // why: behind the selector's plate the ring round the output shaft's bearing runs on into the plate's screw bosses, so that no narrow gap is left beside them (#207)
+  sketch output_ring_back_plan on yz(-52.3) { back = (circle(r: 41, center: [out_y, out_z]) - circle(r: 22, center: [out_y, out_z])) & rect(56, 40, center: [153, out_z - 26]) }
+  output_ring_back = extrude(output_ring_back_plan, 5, down: true)
   frame selector_plate = place(origin: [-52.3, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   selector_taps = hole(selector_plate, at: [[134, -8], [145.5, -69]], thread: "M6", depth: 14, thread_depth: 12)
   selector_dowel_holes = hole(selector_plate, at: [[172, -8], [124, -70]], d: 8, depth: 4.2)
@@ -898,6 +900,7 @@ part "Crankcase, right half" {
   // why: one of the pump's rotor sets draws from the clutch chest, and the chest had no way for gas to come in. This hole vents the chest to the first room, and drains the oil that falls there
   chest_vent = cut(along: [[-59, '''+'%s, %s' % CHEST_VENT+'''], [-66, '''+'%s, %s' % CHEST_VENT+''']], d: '''+str(CHEST_VENT_D)+''')
   mainshaft_bore = cut(along: [[-37, main_y, main_z], [-55, main_y, main_z]], d: 52)
+  mainshaft_bore_corner = fillet(edges(near: [-55, main_y, main_z + 26]), 0.8)
   mainshaft_pass = cut(along: [[-54, main_y, main_z], [-66, main_y, main_z]], d: 34)
   // why: a lip seal on the input shaft, set in from the clutch chest, is meant to keep the engine oil that the clutch runs in out of the gearbox, which has its own oil. It runs on the spacer that stands between the shaft's bearing and the clutch
   input_seal_bore = cut(along: [[-58, main_y, main_z], [-66, main_y, main_z]], d: 40)
@@ -905,6 +908,8 @@ part "Crankcase, right half" {
   output_bore = cut(along: [[-37, out_y, out_z], [-53, out_y, out_z]], d: 47)
   // why: as at the mainshaft's left end, a relief 1 mm deep behind the shaft and the bearing's inner ring
   output_relief = cut(along: [[-52, out_y, out_z], [-54, out_y, out_z]], d: 34)
+  // why: first gear bends the wall below this seat most, at the seat's sharp corner. The bearing's own corner radius is meant to clear it (#207)
+  output_bore_corner = fillet(edges(near: [-53, out_y, out_z + 23.5]), 1)
 
   // why: the recess runs up past the case's sloping top, so that no thin edge of metal is left above it
   sketch pivot_relief on yz(-54.6) { r = rect(40, 100, center: [214, 45]) }
