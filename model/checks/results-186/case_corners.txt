@@ -1,0 +1,62 @@
+Fatigue of the custom engine's case halves with the engine firing and a gear loaded, for the review of issue #186
+Calculated on 2026-12-26 for version 1798252062-0074 with tools/strength/case/whole_case.py, everywhere.py and place_detail.py.
+Nothing has been built or tested. Target factor 1.5 (assumed); fatigue strength 52.5 MPa at even push and pull (assumed).
+
+Both halves were solved as one body of 760,348 nodes, with the shells pressed in, the studs tight, the gas and bearing loads of each cylinder,
+and the gearbox at 47.5 N m in first and second gear. Each place below was then solved again in a block cut out of its half, on finer elements.
+A corner that is drawn without a radius has no single figure: its factor falls as the elements get smaller.
+
+Half   lowest place (x, y, z), mm    elements   factor
+left   (47.9, -17.0, 16.1)             1 mm   1.44
+left   (47.6, -17.1, 16.0)           0.6 mm   1.48
+left   (57.2, 149.9, -2.1)           0.6 mm   1.51
+left   (56.4, 150.0, -2.1)             1 mm   1.56
+left   (38.0, -81.2, 26.5)           0.6 mm   1.67
+left   (66.9, 105.4, 75.9)             1 mm   1.77
+left   (49.1, -2.0, 54.4)            0.6 mm   1.77
+left   (45.0, 31.0, 14.1)            0.6 mm   1.80
+left   (66.8, 105.4, 75.9)           0.6 mm   1.80
+left   (56.7, 58.6, 39.2)              1 mm   1.81
+left   (54.3, 58.6, 38.6)            0.6 mm   1.84
+left   (58.4, 178.7, 47.2)           0.6 mm   1.88
+left   (49.7, 8.3, 58.2)             0.6 mm   1.94
+left   (48.9, 1.6, 45.0)             0.6 mm   1.96
+left   (60.0, 12.2, 37.6)            0.6 mm   2.04
+left   (48.7, 0.2, 70.8)             0.6 mm   2.06
+left   (48.8, 1.2, 44.9)               1 mm   2.06
+left   (59.0, 65.8, 50.0)            0.6 mm   2.13
+left   (59.9, 12.0, 39.5)              1 mm   2.33
+right  (-60.3, -62.0, 24.4)          0.4 mm   0.94
+right  (-61.2, -64.0, 21.1)          0.4 mm   0.98
+right  (-38.0, 55.6, 42.4)           0.4 mm   1.07
+right  (-60.4, -62.2, 24.0)          0.6 mm   1.13
+right  (-49.0, -47.3, 6.2)           0.4 mm   1.20
+right  (-49.0, -47.2, 6.1)           0.6 mm   1.25
+right  (-38.0, 55.5, 42.4)           0.6 mm   1.25
+right  (-49.0, -26.4, 11.9)          0.4 mm   1.30
+right  (-58.5, -69.3, 22.7)          0.6 mm   1.42
+right  (-49.0, -47.1, 6.0)             1 mm   1.50
+right  (-38.0, 56.1, 42.1)             1 mm   1.52
+right  (-49.0, -26.7, 11.3)          0.6 mm   1.56
+right  (-58.6, -69.3, 20.5)          0.8 mm   1.58
+right  (-60.0, -61.8, 25.1)            1 mm   1.66
+right  (-44.0, -22.8, 5.7)           0.6 mm   1.67
+right  (-43.0, -41.1, -14.4)           1 mm   1.76
+right  (-43.7, -40.8, -14.5)         0.6 mm   1.77
+right  (-42.9, 73.9, 44.9)           0.6 mm   1.78
+right  (-53.8, -64.2, 6.4)           0.6 mm   1.78
+right  (-53.8, -64.4, 6.4)             1 mm   1.88
+right  (-43.2, -23.0, 5.0)             1 mm   1.92
+right  (-50.7, -18.8, 54.9)          0.6 mm   1.96
+right  (-37.8, 97.3, 47.4)           0.6 mm   1.96
+right  (-49.0, -13.3, 35.7)          0.6 mm   2.01
+
+Rear wheel force on a landing at a factor of 1.5 when it repeats without limit, from a second solve of both halves with twelve landing loads.
+That solve used the shape of commit dac022b, which has the grooves at the lower rear mounts as drawn now.
+  left lower rear mount    (29.7, 195, -60)     5.4 kN on 1 and 0.6 mm elements
+  right lower rear mount   (-29.7, 196, -60)    5.8 kN on 1 and 0.6 mm elements
+  left upper lug           (71.6, -20.2, 142)   5.8 kN on 1 mm and 5.9 kN on 0.6 mm elements
+A hard landing is taken as 6.5 kN (assumed).
+
+Flat face round the bolt's hole at the lower rear mounts, measured on the STEP files of both halves (bolt's hole 10.6 mm across, its axis at y 185.4, z -78.7):
+  the face's nearest edge is 7.3 mm behind the bolt's axis and 8.2 mm above it, so the face is 2.0 mm wide behind the hole and 2.9 mm above it, in both halves.
