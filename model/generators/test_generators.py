@@ -76,8 +76,9 @@ class Generators(Copy):
                     self.assertAlmostEqual(float(one), float(other), delta=1.01e-4, msg=name)
 
     def test_no_script_holds_a_path_of_its_own(self):
+        def without_web_addresses(path): return re.sub(r"https?://[^\s\"')]+", "", path.read_text(encoding="utf-8"))
         found = [path.name for path in paths.MODEL.glob("*/*.py") if path != pathlib.Path(__file__).resolve()
-                 and re.search(r"/home/|/tmp/|/mnt/", path.read_text(encoding="utf-8"))]
+                 and re.search(r"/home/|/tmp/|/mnt/", without_web_addresses(path))]
         self.assertEqual(found, [])
 
 
