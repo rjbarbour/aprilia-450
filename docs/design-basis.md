@@ -378,7 +378,7 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 These points are **unsettled**:
 
 1. **The oil pump's rotors are made parts, not bought ones.** They are drawn with their ports and plates (D-72). No published rotor set fits the case. The springs of the jets' valves are calculated but not drawn.
-2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 168 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
+2. **The relief valve is not chosen.** It now spills into the pump's inlet (D-64). With oil near 0 °C at high speed, the pressure at the pump would rise by up to 165 kPa above the valve's setting (calculated, [`tools/budgets`](../tools/budgets/results.md)).
 3. **The loss of pressure in the cooler's core is not known.** The way round it is calculated to lose 44 kPa at 9,000 rpm, without the core, against an allowance of 50 kPa (assumed). An earlier figure of 98 kPa took the pump's whole delivery through the cooler, but the relief valve stands before it and spills about a third of that oil. Wider unions and elbows would still help. No bought thermostat valve of the size drawn has been found ([`model/README.md`](../model/README.md#oil-cooler-issue-156)).
 4. **The oil galleries cross the case joint with only sealant between them.** A leak there would starve the bearings (inferred). The seal belongs with the joint's tightening on #14.
 5. **The crankpin has one oil hole, 40° ahead of the throw** (D-66, section 6).
