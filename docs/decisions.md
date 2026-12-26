@@ -1163,7 +1163,7 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 |---|---|
 | 30.5 to 1, keeping the clutch gear | The cold engine then takes up to 3.8 s for two turns, close to the original's limit of 6 s of cranking (documented, technical note 027-2006) |
 | 42 to 1 | It turns a cold engine without a long stop, but needs another pair of gears or larger ones that touch the crank. The warm engine turns slightly slower |
-| A 600 W motor on the old gears | It is heavier, and no better on a cold engine than 480 W on the new gears |
+| A 600 W motor on the old gears | It is likely to be heavier (assumed), and on a cold engine it is calculated to do worse than 480 W on the new gears |
 | The KTM 450's motor | It turns the other way (documented, [seller](https://www.dbelectrical.com/products/new-starter-for-ktm-450-500-motorcycle-exc-smr-sxf-sx-f-xcf-xc-f-xcw-xc-w.html)) |
 
 **Not covered.** The drag of a cold engine is assumed, and it decides the result: at 18 N m the motor with 74% of its power never turns the engine. The battery's own drop in voltage beyond the published curve, and whether the engine fires at 40 to 80 rpm over top dead centre, have not been worked out. With one decompressor stuck, a warm engine is calculated to stop for a moment and go on.
