@@ -30,6 +30,9 @@ part "Connecting rod" {
     blank = round(circle(r: big_d / 2 + 6.5) + circle(r: small_d / 2 + small_wall, center: [0, length]) + slot(from: [0, 20], to: [0, length - 6], width: 24, end_width: 21) + polygon([[-16, 16], [16, 16], [10.83, 46], [-10.83, 46]]), 8) + polygon([[-ear, seat_z], [ear, seat_z], [ear, 18], [-ear, 18]], corner: [0.5, 0.5, 5, 5]) + (circle(r: big_d / 2 + cap_crown - cap_shift, center: [0, -cap_shift]) & rect(70, 40, center: [0, -20]))
   }
   body = extrude(side, width, both: true)
+  // why: a 4 mm radius on each side where the shank's flare meets the flat shoulder above the bolt. The corner was sharp, and the fatigue factor there fell from 1.89 to 1.27 as the mesh was made finer (calculated, strongest cycles)
+  shoulder_a = fillet(edges(near: [0, 18.06, 18]), 4)
+  shoulder_b = fillet(edges(near: [0, -18.06, 18]), 4)
   // why: the rods are guided sideways at the crankpin, where the faces are larger and get more oil. The two big ends together have 0.5 mm of float between the webs. It was 2.0 mm, and the small ends then touched the piston first, titanium on aluminium. Each small end now clears its piston by 1.0 mm on each side
   sketch guide_plan on yz { guide = circle(r: big_d / 2 + 5) }
   guide = extrude(guide_plan, big_width, both: true)
@@ -45,7 +48,9 @@ part "Connecting rod" {
     pocket = slot(from: [0, 36], to: [0, length - 20], width: 13, end_width: 11)
   }
   pocket = cut(pocket_plan, depth: (width - 6) / 2)
-  pocket_back = mirror(pocket, across: yz)
+  // why: a 1.5 mm radius round the floor of the pocket, as a cutter leaves it. The corner was sharp, and the stress there rose as the mesh was made finer
+  pocket_edge = fillet(edges(pocket.floor, pocket.walls), 1.5)
+  pocket_back = mirror(pocket + pocket_edge, across: yz)
   frame bolt_a = place(origin: [0, bolt_y, seat_z], z: [0, 0, -1], x: [1, 0, 0])
   frame bolt_b = place(origin: [0, -bolt_y, seat_z], z: [0, 0, -1], x: [1, 0, 0])
   // why: each bolt screws into the rod half, which is tapped M8 x 1 from 4 mm above the joint to the top of the shoulder, 14 mm of thread. Below the thread the hole is 8.3 mm through the 14 mm of the cap ear and 4 mm into the rod, clear of the bolt
@@ -66,10 +71,12 @@ part "Connecting rod" {
   let oil_c = 0.766
   small_oil_a = cut(along: [[0, (small_d / 2 + small_wall + 1) * oil_s, length + (small_d / 2 + small_wall + 1) * oil_c], [0, (small_d / 2 - 1) * oil_s, length + (small_d / 2 - 1) * oil_c]], d: 2.5)
   small_oil_b = cut(along: [[0, -(small_d / 2 + small_wall + 1) * oil_s, length + (small_d / 2 + small_wall + 1) * oil_c], [0, -(small_d / 2 - 1) * oil_s, length + (small_d / 2 - 1) * oil_c]], d: 2.5)
-  // why: a 16 mm pocket through the thick part of the cap beside each seat gives room for the bolt head and a 10 mm socket 14.3 mm across (one maker's deep socket, documented in docs/reference/rod-bolts.md). A 1.5 mm radius where the pocket meets the seat leaves the seat flat under a head 13 mm across; a 1 mm radius there brought the fatigue factor down to 1.2 to 1.3 against 1.5 (calculated). The pocket leaves 3.3 mm of metal to the big-end bore at the nearest point (calculated; the first draft had 1.16 mm)
-  sketch pocket_a_plan on yz { pocket_a = polygon([[bolt_y, seat_z], [bolt_y + 8, seat_z], [bolt_y + 8, -45], [bolt_y, -45]], corner: [0, 1.5, 0, 0]) }
+  // why: a pocket through the thick part of the cap beside each seat gives room for the bolt head and a 10 mm socket 14.3 mm across (one maker's deep socket, documented in docs/reference/rod-bolts.md). It is 18 mm across, with a 2.5 mm radius where it meets the seat, which leaves the seat flat under a head 13 mm across. With 16 mm and a 1.5 mm radius the fatigue factor in that corner was 1.34 to 1.43 against 1.5 (calculated). The pocket leaves 3.7 mm of metal to the big-end bore at the nearest point (calculated)
+  let pocket_r = 9
+  let pocket_corner = 2.5
+  sketch pocket_a_plan on yz { pocket_a = polygon([[bolt_y, seat_z], [bolt_y + pocket_r, seat_z], [bolt_y + pocket_r, -45], [bolt_y, -45]], corner: [0, pocket_corner, 0, 0]) }
   seat_a = cut(pocket_a_plan, axis: y, at: bolt_y)
-  sketch pocket_b_plan on yz { pocket_b = polygon([[-bolt_y, seat_z], [-bolt_y - 8, seat_z], [-bolt_y - 8, -45], [-bolt_y, -45]], corner: [0, 1.5, 0, 0]) }
+  sketch pocket_b_plan on yz { pocket_b = polygon([[-bolt_y, seat_z], [-bolt_y - pocket_r, seat_z], [-bolt_y - pocket_r, -45], [-bolt_y, -45]], corner: [0, pocket_corner, 0, 0]) }
   seat_b = cut(pocket_b_plan, axis: y, at: -bolt_y)
   // The cap is the half below the pin centre
   seam = split(by: xy, half: 1 - piece)

@@ -15,7 +15,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sizes import parameter  # noqa: E402
 
-CORNERS = [(1, s*18.2, parameter("rod", "seat_z")) for s in (1, -1)]       # where each bolt pocket meets its seat, nearest the big-end bore, mm
+# the middle of the round corner between each bolt pocket and its seat, nearest the big-end bore, mm
+CORNERS = [(0, s*(parameter("rod", "bolt_y")-parameter("rod", "pocket_r")+.3*parameter("rod", "pocket_corner")), parameter("rod", "seat_z")-.3*parameter("rod", "pocket_corner")) for s in (1, -1)]
 
 if __name__ == "__main__":
     size, edge, corner = [float(v) for v in sys.argv[4:]] + [3.5, 1.2, .25][len(sys.argv)-4:]

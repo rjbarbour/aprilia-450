@@ -10,7 +10,7 @@ Written by `bearing_loads.py`; do not edit by hand. Every figure is calculated f
 | Momentum | Sum of bearing, bore and head forces against the rate of change of momentum: largest gap under 1e-09 of the peak | pass |
 | Gas load cancels | Gas pressure adds under 1e-09 of itself to the shaking force; it should add nothing | pass |
 | Work | Mean torque against the work done by the gas: gap under 1e-06 | pass |
-| Hand formula | Rod load at top dead centre with no gas, 9,000 rpm: 15,963 N, two-mass formula 15,963 N | pass |
+| Hand formula | Rod load at top dead centre with no gas, 9,000 rpm: 15,925 N, two-mass formula 15,925 N | pass |
 | Long-rod limit | Very long rod, massless, pistons balanced by one piston's worth of counterweight: a steady 0.2250 of one piston's force is left; cos 77° = 0.2250 | pass |
 | Missing status | An input without evidence status stops the script | pass |
 
@@ -20,21 +20,21 @@ Unbalance is mass times distance from the crank's axis, on the side away from th
 
 | Item | g mm |
 |---|---|
-| Needed for the rotating ends of both rods | 11,851 |
-| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,730 |
-| Best value found, smallest peak shaking force | 20,350 |
+| Needed for the rotating ends of both rods | 11,746 |
+| Needed as well for the pistons and upper rod ends (77° V: one cylinder's worth) | 9,738 |
+| Best value found, smallest peak shaking force | 20,250 |
 | Crank as drawn | 19,898 (98% of the best value) |
 
-One rod with cap, shells and bolts is 333 g, mass centre 29.2 mm from the big end; 93 g counts as reciprocating and 239 g as rotating. One piston with pin, rings and clips is 300 g.
+One rod with cap, shells and bolts is 331 g, mass centre 29.4 mm from the big end; 94 g counts as reciprocating and 237 g as rotating. One piston with pin, rings and clips is 300 g.
 
 | Speed | Shaking force as drawn, N | With the best counterweight, N | Rocking couple as drawn, N m |
 |---|---|---|---|
-| 3,000 | 468 | 425 | 12.4 |
-| 5,000 | 1,301 | 1,180 | 34.5 |
-| 7,600 | 3,006 | 2,727 | 79.6 |
-| 9,000 | 4,216 | 3,824 | 111.7 |
+| 3,000 | 459 | 425 | 12.4 |
+| 5,000 | 1,275 | 1,181 | 34.5 |
+| 7,600 | 2,946 | 2,729 | 79.7 |
+| 9,000 | 4,132 | 3,827 | 111.8 |
 
-The crank is short by 452 g mm. Heavy-metal plugs centred 45 mm from the axis would need 1.0 cm³ in all, replacing steel, and would add 10 g (calculated from a recalled density).
+The counterweight, with its balance plugs, is within 1.7% of the best value.
 
 ## Custom engine, as drawn
 
@@ -45,23 +45,23 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 3,000 | full throttle, untuned | 23.7 (40) | 15.1 (17) | 15.1 (17) | 2.5 | 2.0 |
 | 3,000 | full throttle, raised inlet | 31.8 (54) | 20.1 (22) | 20.1 (22) | 3.2 | 2.7 |
 | 3,000 | full throttle, raised inlet, fast early burn | 39.0 (66) | 24.5 (27) | 24.5 (27) | 3.4 | 2.7 |
-| 3,000 | strongest cycle, raised inlet | 38.6 (65) | 24.2 (26) | 24.2 (26) | 3.8 | 3.3 |
+| 3,000 | strongest cycle, raised inlet | 38.6 (65) | 24.2 (27) | 24.2 (27) | 3.8 | 3.3 |
 | 3,000 | no gas load | 1.8 (3) | 0.3 (0) | 0.3 (0) | 0.2 | 0.1 |
 | 5,000 | full throttle, untuned | 21.2 (36) | 14.9 (16) | 14.9 (16) | 2.7 | 1.9 |
 | 5,000 | full throttle, raised inlet | 29.3 (49) | 19.8 (22) | 19.8 (22) | 3.5 | 2.6 |
-| 5,000 | full throttle, raised inlet, fast early burn | 36.5 (61) | 24.2 (27) | 24.2 (27) | 3.7 | 2.6 |
-| 5,000 | strongest cycle, raised inlet | 36.1 (61) | 24.0 (26) | 24.0 (26) | 4.1 | 3.2 |
-| 5,000 | no gas load | 4.9 (8) | 0.9 (1) | 0.9 (1) | 0.6 | 0.3 |
+| 5,000 | full throttle, raised inlet, fast early burn | 36.5 (61) | 24.3 (27) | 24.3 (27) | 3.7 | 2.6 |
+| 5,000 | strongest cycle, raised inlet | 36.2 (61) | 24.0 (26) | 24.0 (26) | 4.1 | 3.2 |
+| 5,000 | no gas load | 4.9 (8) | 0.9 (1) | 0.9 (1) | 0.5 | 0.3 |
 | 7,600 | full throttle, untuned | 15.3 (26) | 13.9 (15) | 13.9 (15) | 3.1 | 1.5 |
 | 7,600 | full throttle, raised inlet | 22.7 (38) | 18.4 (20) | 18.4 (20) | 3.8 | 2.2 |
-| 7,600 | full throttle, raised inlet, fast early burn | 29.6 (50) | 22.7 (25) | 22.7 (25) | 4.0 | 2.2 |
-| 7,600 | strongest cycle, raised inlet | 29.5 (50) | 22.5 (25) | 22.5 (25) | 4.4 | 2.8 |
+| 7,600 | full throttle, raised inlet, fast early burn | 29.6 (50) | 22.8 (25) | 22.8 (25) | 4.0 | 2.2 |
+| 7,600 | strongest cycle, raised inlet | 29.5 (50) | 22.6 (25) | 22.6 (25) | 4.4 | 2.8 |
 | 7,600 | no gas load | 11.4 (19) | 2.1 (2) | 2.1 (2) | 1.3 | 0.8 |
 | 9,000 | full throttle, untuned | 15.9 (27) | 13.1 (14) | 13.1 (14) | 3.4 | 1.5 |
-| 9,000 | full throttle, raised inlet | 17.6 (30) | 17.1 (19) | 17.1 (19) | 4.0 | 1.8 |
-| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (41) | 21.3 (23) | 21.3 (23) | 4.2 | 1.9 |
-| 9,000 | strongest cycle, raised inlet | 24.2 (41) | 21.1 (23) | 21.1 (23) | 4.6 | 2.4 |
-| 9,000 | no gas load | 16.0 (27) | 2.9 (3) | 2.9 (3) | 1.8 | 1.1 |
+| 9,000 | full throttle, raised inlet | 17.6 (30) | 17.2 (19) | 17.2 (19) | 4.0 | 1.8 |
+| 9,000 | full throttle, raised inlet, fast early burn | 24.2 (41) | 21.3 (23) | 21.3 (23) | 4.2 | 1.9 |
+| 9,000 | strongest cycle, raised inlet | 24.2 (41) | 21.2 (23) | 21.2 (23) | 4.6 | 2.4 |
+| 9,000 | no gas load | 15.9 (27) | 2.9 (3) | 2.9 (3) | 1.8 | 1.1 |
 
 ## Custom engine, best counterweight
 
@@ -77,7 +77,7 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 5,000 | full throttle, untuned | 21.2 (36) | 15.0 (16) | 15.0 (16) | 2.7 | 1.9 |
 | 5,000 | full throttle, raised inlet | 29.3 (49) | 19.9 (22) | 19.9 (22) | 3.5 | 2.6 |
 | 5,000 | full throttle, raised inlet, fast early burn | 36.5 (61) | 24.3 (27) | 24.3 (27) | 3.7 | 2.6 |
-| 5,000 | strongest cycle, raised inlet | 36.1 (61) | 24.1 (26) | 24.1 (26) | 4.1 | 3.2 |
+| 5,000 | strongest cycle, raised inlet | 36.2 (61) | 24.1 (26) | 24.1 (26) | 4.1 | 3.2 |
 | 5,000 | no gas load | 4.9 (8) | 0.8 (1) | 0.8 (1) | 0.5 | 0.3 |
 | 7,600 | full throttle, untuned | 15.3 (26) | 14.0 (15) | 14.0 (15) | 3.1 | 1.5 |
 | 7,600 | full throttle, raised inlet | 22.7 (38) | 18.5 (20) | 18.5 (20) | 3.8 | 2.2 |
@@ -86,9 +86,9 @@ Peak load in kN, with the average pressure over the bearing's projected area in 
 | 7,600 | no gas load | 11.4 (19) | 1.9 (2) | 1.9 (2) | 1.2 | 0.8 |
 | 9,000 | full throttle, untuned | 15.9 (27) | 13.3 (14) | 13.3 (14) | 3.4 | 1.5 |
 | 9,000 | full throttle, raised inlet | 17.6 (30) | 17.3 (19) | 17.3 (19) | 4.0 | 1.8 |
-| 9,000 | full throttle, raised inlet, fast early burn | 24.1 (41) | 21.5 (24) | 21.5 (24) | 4.2 | 1.9 |
+| 9,000 | full throttle, raised inlet, fast early burn | 24.2 (41) | 21.5 (24) | 21.5 (24) | 4.2 | 1.9 |
 | 9,000 | strongest cycle, raised inlet | 24.2 (41) | 21.3 (23) | 21.3 (23) | 4.6 | 2.4 |
-| 9,000 | no gas load | 16.0 (27) | 2.7 (3) | 2.7 (3) | 1.7 | 1.1 |
+| 9,000 | no gas load | 15.9 (27) | 2.7 (3) | 2.7 (3) | 1.7 | 1.1 |
 
 ## Original engine, masses x 0.75, best counterweight
 
@@ -151,8 +151,8 @@ The feed hole is at 172° (rearward is 0°, up is 90°). The table gives the hig
 | Build | Speed | Left: MPa, share | Right: MPa, share | Left peak points to | Right peak points to |
 |---|---|---|---|---|---|
 | as drawn | 3,000 | 0.1, 0% | 0.0, 0% | -121° | -44° |
-| as drawn | 5,000 | 0.5, 0% | 1.9, 0% | -121° | -44° |
-| as drawn | 7,600 | 1.1, 0% | 4.2, 0% | -121° | -43° |
+| as drawn | 5,000 | 0.5, 0% | 1.9, 0% | -121° | -43° |
+| as drawn | 7,600 | 1.2, 0% | 4.2, 0% | -121° | -43° |
 | as drawn | 9,000 | 1.6, 0% | 5.2, 1% | -121° | -43° |
 | best counterweight | 3,000 | 0.2, 0% | 0.0, 0% | -121° | -44° |
 | best counterweight | 5,000 | 0.5, 0% | 1.7, 0% | -121° | -43° |

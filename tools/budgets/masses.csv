@@ -41,8 +41,8 @@ crank_train.primary_shim,5.1
 crank_train.primary_key,2.6
 crank_train.rotor_key,1.1
 crank_train.primary_nut,35.4
-crank_train.front_rod,192.4
-crank_train.front_cap,71.6
+crank_train.front_rod,193
+crank_train.front_cap,69.8
 crank_train.front_bush,9.1
 crank_train.front_rod_shell,22.7
 crank_train.front_bolt_a,18.2
@@ -56,8 +56,8 @@ crank_train.front_ring_second,4.5
 crank_train.front_ring_oil,10.2
 crank_train.front_clip_a,0.47
 crank_train.front_clip_b,0.47
-crank_train.rear_rod,192.4
-crank_train.rear_cap,71.6
+crank_train.rear_rod,193
+crank_train.rear_cap,69.8
 crank_train.rear_bush,9.1
 crank_train.rear_rod_shell,22.7
 crank_train.rear_bolt_a,18.2

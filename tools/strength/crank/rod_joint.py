@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fatigue of the connecting rod and its cap as two parts, held together by the bolts.
 
-    python3 tools/strength/crank/rod_joint.py ROD.msh PRESSURES.npz [--cases upper_9000,upper_6000*1.2] [--preload 32300]
+    python3 tools/strength/crank/rod_joint.py ROD.msh PRESSURES.npz [--cases upper_9000,upper_6000*1.2] [--preload 28000]
 
 ROD.msh comes from rod_joint_mesh.py and PRESSURES.npz from tools/strength/pressures.py. rod.py takes the rod and cap as one
 piece and leaves out the bolts, so it cannot show the stress where a bolt head sits in the cap. Here the joint can open but does
@@ -35,7 +35,7 @@ TAPPED_FROM, TAPPED_TO, THREAD_RADIUS = 4, 18, 3.5                         # the
 HEAD_RADIUS, NECK_RADIUS = parameter("rod_bolt", "head_d")/2, parameter("rod_bolt", "neck_r")                # the bolt's head and its neck, mm
 BOLT_THREAD, BOLT_LENGTH = parameter("rod_bolt", "thread_from"), parameter("rod_bolt", "under")              # from under the head to its thread and to its end, mm
 THREAD_FROM, THREAD_TO = max(TAPPED_FROM, SEAT_Z+BOLT_THREAD), min(TAPPED_TO, SEAT_Z+BOLT_LENGTH)            # where the two threads engage, mm
-PRELOAD, CRUSH = 32300., 15.5                                              # N a bolt (D-35); pressure of the shells and bush on the bores, MPa (assumed)
+PRELOAD, CRUSH = 28000., 15.5                                              # N a bolt (D-60); pressure of the shells and bush on the bores, MPa (assumed)
 CLEAR_BIG, CLEAR_SMALL = .025, .01                                         # clearance on the radius, mm
 LAYER = 5e4                                                                # how stiff a shell or bush and its oil film are, MPa per mm, assumed
 STEEL, BOLT_MODULUS = 205000., 233000.                                     # MPa: the gudgeon pin (recalled), and the bolt as in rod_bolt.part
