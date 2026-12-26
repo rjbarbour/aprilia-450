@@ -1,0 +1,310 @@
+Fatigue of the rod and its cap as two parts, with the bolt forces of decision D-60 left in each bolt at rest (issue #317). Calculated.
+Printed by tools/strength/crank/rod_joint.py --cases upper_9000,none_9900,upper_7000 --preload FORCE, on meshes from rod_joint_mesh.py ROD.step CAP.step OUT.msh 3.5 1.2 SIZE.
+The rod and cap are those of model/source/rod.part.txt for issue #317: bolt pockets 18 mm across with a 2.5 mm corner radius, 4 mm radii at the shoulders, a 1.5 mm radius round the shank hollow's floor, and a slope to the small end. The piston with pin, rings and clips is 303.3 g (D-73). Strengths assumed; target 1.5 (assumed). Nothing has been built or tested.
+upper_9000 and upper_7000 are average cycles on the upper torque estimate. none_9900 is 9,900 rpm with no gas pressure.
+28 kN is the chosen force. 25.2 and 30.8 kN are 10% less and more, the spread of a bolt set by its stretch (documented, NASA-STD-5020B, table 3).
+This replaces model/checks/results-318/rod_joint.txt, which is for bolt pockets 16 mm across.
+Left out: the bolts' loss when warm (2.4 kN by model/checks/rod_bolts.py) and as the faces bed in (1.6 kN), which would lower the steady stress.
+
+28 kN in each bolt, 0.25 mm at the pockets' corners
+
+    1s nodes 125597 tets 68647 volume 29649.9
+   22s factorised 364579
+  191s patches on the crankpin, gudgeon pin and joint: 413 252 125
+  193s each bolt is pulled with 44.7 kN, which leaves 28.0 kN in it; the shells and the bolts press the joint together with 46.0 kN
+  193s rod with cap: 262.7 g
+upper_9000: crankpin 21.5 kN, small end push 27.3 kN, pull 8.2 kN; least force on the joint 35.0 kN; each bolt's force changes by 1.1 kN
+    small-end bore             factor 3.18 at [9.3, -2.9, 95.0], up to 79, down to -220, von Mises 268 MPa
+    small-end bore             factor 3.24 at [9.3, 2.9, 95.0], up to 78, down to -216, von Mises 265 MPa
+    big-end bore               factor 2.37 at [0.0, -17.4, 7.5], up to 215, down to -73, von Mises 203 MPa
+    big-end bore               factor 2.44 at [0.0, 17.7, 7.0], up to 208, down to -69, von Mises 203 MPa
+    under the bolt heads       factor 6.50 at [4.9, -22.1, -14.0], up to 111, down to -278, von Mises 342 MPa
+    under the bolt heads       factor 6.59 at [4.5, 21.8, -14.0], up to 107, down to -298, von Mises 351 MPa
+    bolt pockets' corners      factor 1.74 at [0.6, 17.4, -14.6], up to 402, down to 4, von Mises 371 MPa
+    bolt pockets' corners      factor 1.75 at [0.2, -17.4, -14.6], up to 397, down to 1, von Mises 368 MPa
+    shank and shoulders        factor 1.94 at [1.8, 15.8, 20.5], up to 261, down to -19, von Mises 238 MPa
+    shank and shoulders        factor 2.12 at [6.9, 15.8, 20.5], up to 227, down to -39, von Mises 215 MPa
+    cap and the joint's ears   factor 2.65 at [0.0, 18.2, -13.9], up to 266, down to -11, von Mises 245 MPa
+    cap and the joint's ears   factor 2.66 at [0.0, -18.2, -13.9], up to 263, down to -15, von Mises 242 MPa
+none_9900: crankpin 17.5 kN, small end push 6.1 kN, pull 10.0 kN; least force on the joint 32.9 kN; each bolt's force changes by 1.4 kN
+    small-end bore             factor 2.96 at [6.8, 9.4, 102.8], up to 170, down to -1, von Mises 161 MPa
+    small-end bore             factor 2.96 at [5.9, -9.5, 103.7], up to 170, down to -1, von Mises 156 MPa
+    big-end bore               factor 2.11 at [0.0, -17.9, 6.4], up to 239, down to -66, von Mises 223 MPa
+    big-end bore               factor 2.13 at [0.0, 17.9, 6.4], up to 234, down to -67, von Mises 222 MPa
+    under the bolt heads       factor 6.35 at [4.9, -22.1, -14.0], up to 112, down to -282, von Mises 348 MPa
+    under the bolt heads       factor 6.66 at [3.8, 23.9, -14.0], up to -4, down to -571, von Mises 511 MPa
+    bolt pockets' corners      factor 1.57 at [0.6, 17.4, -14.6], up to 434, down to 4, von Mises 400 MPa
+    bolt pockets' corners      factor 1.60 at [0.2, -17.4, -14.6], up to 427, down to 1, von Mises 396 MPa
+    shank and shoulders        factor 1.83 at [1.8, 15.8, 20.5], up to 290, down to -11, von Mises 265 MPa
+    shank and shoulders        factor 1.88 at [2.2, -15.7, 20.7], up to 281, down to -12, von Mises 256 MPa
+    cap and the joint's ears   factor 2.40 at [0.0, 18.2, -13.9], up to 285, down to -13, von Mises 262 MPa
+    cap and the joint's ears   factor 2.44 at [0.0, -18.2, -13.9], up to 282, down to -13, von Mises 258 MPa
+upper_7000: crankpin 27.4 kN, small end push 30.9 kN, pull 4.9 kN; least force on the joint 39.3 kN; each bolt's force changes by 0.6 kN
+    small-end bore             factor 2.82 at [9.3, -2.9, 95.0], up to 92, down to -248, von Mises 305 MPa
+    small-end bore             factor 2.85 at [9.3, 2.9, 95.0], up to 91, down to -245, von Mises 302 MPa
+    big-end bore               factor 3.04 at [1.0, 16.6, -9.2], up to 191, down to -80, von Mises 189 MPa
+    big-end bore               factor 3.27 at [0.0, -17.4, 7.5], up to 163, down to -67, von Mises 165 MPa
+    under the bolt heads       factor 7.04 at [4.9, -22.1, -14.0], up to 109, down to -273, von Mises 339 MPa
+    under the bolt heads       factor 7.13 at [4.5, 21.8, -14.0], up to 104, down to -293, von Mises 349 MPa
+    bolt pockets' corners      factor 2.16 at [0.6, 17.4, -14.6], up to 344, down to 4, von Mises 319 MPa
+    bolt pockets' corners      factor 2.18 at [5.0, 20.3, -14.1], up to 362, down to 16, von Mises 332 MPa
+    shank and shoulders        factor 2.55 at [0.8, 16.5, 19.6], up to 224, down to -9, von Mises 208 MPa
+    shank and shoulders        factor 2.56 at [7.7, -0.5, 89.5], up to 197, down to -0, von Mises 174 MPa
+    cap and the joint's ears   factor 3.28 at [0.0, -18.2, -13.9], up to 229, down to -12, von Mises 212 MPa
+    cap and the joint's ears   factor 3.28 at [0.0, 18.2, -13.9], up to 229, down to -13, von Mises 213 MPa
+
+28 kN in each bolt, 0.16 mm at the pockets' corners
+
+    1s nodes 128108 tets 69658 volume 29649.9
+   23s factorised 372070
+  197s patches on the crankpin, gudgeon pin and joint: 413 252 125
+  199s each bolt is pulled with 44.9 kN, which leaves 28.0 kN in it; the shells and the bolts press the joint together with 46.0 kN
+  199s rod with cap: 262.7 g
+upper_9000: crankpin 21.5 kN, small end push 27.3 kN, pull 8.2 kN; least force on the joint 35.0 kN; each bolt's force changes by 1.1 kN
+    small-end bore             factor 3.18 at [9.3, -2.9, 95.0], up to 79, down to -220, von Mises 268 MPa
+    small-end bore             factor 3.24 at [9.3, 2.9, 95.0], up to 79, down to -216, von Mises 265 MPa
+    big-end bore               factor 2.36 at [1.1, -17.7, 7.0], up to 215, down to -64, von Mises 198 MPa
+    big-end bore               factor 2.41 at [0.0, 17.7, 7.0], up to 210, down to -69, von Mises 203 MPa
+    under the bolt heads       factor 5.45 at [4.6, 22.0, -14.0], up to 139, down to -299, von Mises 382 MPa
+    under the bolt heads       factor 5.78 at [4.6, -22.0, -14.0], up to 131, down to -248, von Mises 338 MPa
+    bolt pockets' corners      factor 1.75 at [1.9, 17.8, -14.5], up to 404, down to 16, von Mises 362 MPa
+    bolt pockets' corners      factor 1.77 at [1.8, -17.5, -14.7], up to 393, down to 13, von Mises 353 MPa
+    shank and shoulders        factor 1.96 at [1.2, 16.0, 20.3], up to 262, down to -17, von Mises 239 MPa
+    shank and shoulders        factor 2.10 at [6.5, 15.4, 21.2], up to 224, down to -46, von Mises 208 MPa
+    cap and the joint's ears   factor 2.68 at [0.0, -18.4, -13.9], up to 265, down to -21, von Mises 250 MPa
+    cap and the joint's ears   factor 2.77 at [0.0, 18.0, -13.9], up to 253, down to -7, von Mises 228 MPa
+none_9900: crankpin 17.5 kN, small end push 6.1 kN, pull 10.0 kN; least force on the joint 32.9 kN; each bolt's force changes by 1.4 kN
+    small-end bore             factor 2.98 at [6.7, -9.5, 103.5], up to 169, down to -1, von Mises 159 MPa
+    small-end bore             factor 2.98 at [6.8, 9.5, 104.0], up to 168, down to -2, von Mises 157 MPa
+    big-end bore               factor 2.10 at [1.1, -17.7, 7.0], up to 242, down to -66, von Mises 219 MPa
+    big-end bore               factor 2.13 at [0.0, 17.7, 7.0], up to 238, down to -70, von Mises 224 MPa
+    under the bolt heads       factor 5.52 at [5.5, 23.4, -14.0], up to 141, down to -277, von Mises 359 MPa
+    under the bolt heads       factor 5.68 at [4.6, -22.0, -14.0], up to 131, down to -252, von Mises 344 MPa
+    bolt pockets' corners      factor 1.58 at [1.9, 17.8, -14.5], up to 435, down to 16, von Mises 389 MPa
+    bolt pockets' corners      factor 1.61 at [1.8, -17.5, -14.7], up to 424, down to 13, von Mises 381 MPa
+    shank and shoulders        factor 1.85 at [1.2, 16.0, 20.3], up to 291, down to -10, von Mises 265 MPa
+    shank and shoulders        factor 1.86 at [2.2, -15.7, 20.7], up to 284, down to -11, von Mises 257 MPa
+    cap and the joint's ears   factor 2.47 at [0.0, -18.4, -13.9], up to 283, down to -18, von Mises 266 MPa
+    cap and the joint's ears   factor 2.51 at [0.0, 18.0, -13.9], up to 272, down to -8, von Mises 245 MPa
+upper_7000: crankpin 27.4 kN, small end push 30.9 kN, pull 4.9 kN; least force on the joint 39.2 kN; each bolt's force changes by 0.6 kN
+    small-end bore             factor 2.82 at [9.3, -2.9, 95.0], up to 91, down to -248, von Mises 304 MPa
+    small-end bore             factor 2.85 at [9.3, 2.9, 95.0], up to 92, down to -245, von Mises 303 MPa
+    big-end bore               factor 3.25 at [0.0, -17.4, 7.5], up to 164, down to -66, von Mises 165 MPa
+    big-end bore               factor 3.26 at [0.0, 16.9, -8.6], up to 176, down to -83, von Mises 184 MPa
+    under the bolt heads       factor 5.82 at [5.5, 23.4, -14.0], up to 138, down to -267, von Mises 354 MPa
+    under the bolt heads       factor 6.17 at [4.6, -22.0, -14.0], up to 128, down to -244, von Mises 334 MPa
+    bolt pockets' corners      factor 2.05 at [4.5, 20.6, -14.0], up to 391, down to 15, von Mises 351 MPa
+    bolt pockets' corners      factor 2.21 at [3.5, -19.2, -14.1], up to 357, down to 8, von Mises 333 MPa
+    shank and shoulders        factor 2.41 at [7.6, 0.2, 89.5], up to 209, down to -1, von Mises 187 MPa
+    shank and shoulders        factor 2.58 at [0.8, 16.5, 19.6], up to 221, down to -10, von Mises 205 MPa
+    cap and the joint's ears   factor 3.24 at [0.0, -18.4, -13.9], up to 234, down to -20, von Mises 222 MPa
+    cap and the joint's ears   factor 3.34 at [0.0, 18.5, -13.9], up to 227, down to -21, von Mises 217 MPa
+
+25.2 kN in each bolt, 0.25 mm at the pockets' corners
+
+    1s nodes 125597 tets 68647 volume 29649.9
+   17s factorised 364579
+  183s patches on the crankpin, gudgeon pin and joint: 413 252 125
+  185s each bolt is pulled with 40.1 kN, which leaves 25.2 kN in it; the shells and the bolts press the joint together with 40.4 kN
+  185s rod with cap: 262.7 g
+upper_9000: crankpin 21.5 kN, small end push 27.3 kN, pull 8.2 kN; least force on the joint 29.6 kN; each bolt's force changes by 1.2 kN
+    small-end bore             factor 3.18 at [9.3, -2.9, 95.0], up to 79, down to -220, von Mises 268 MPa
+    small-end bore             factor 3.24 at [9.3, 2.9, 95.0], up to 78, down to -216, von Mises 265 MPa
+    big-end bore               factor 2.41 at [0.0, -17.4, 7.5], up to 212, down to -68, von Mises 198 MPa
+    big-end bore               factor 2.45 at [0.0, 17.9, 6.4], up to 205, down to -61, von Mises 196 MPa
+    under the bolt heads       factor 6.77 at [3.8, 23.9, -14.0], up to -4, down to -512, von Mises 459 MPa
+    under the bolt heads       factor 6.89 at [4.9, -22.1, -14.0], up to 101, down to -253, von Mises 310 MPa
+    bolt pockets' corners      factor 1.79 at [0.6, 17.4, -14.6], up to 387, down to 4, von Mises 357 MPa
+    bolt pockets' corners      factor 1.80 at [0.4, -17.3, -14.7], up to 382, down to 1, von Mises 354 MPa
+    shank and shoulders        factor 1.94 at [1.8, 15.8, 20.5], up to 258, down to -19, von Mises 235 MPa
+    shank and shoulders        factor 2.10 at [6.9, 15.8, 20.5], up to 227, down to -40, von Mises 214 MPa
+    cap and the joint's ears   factor 2.78 at [0.0, 18.2, -13.9], up to 251, down to -10, von Mises 232 MPa
+    cap and the joint's ears   factor 2.80 at [0.0, -18.2, -13.9], up to 249, down to -13, von Mises 229 MPa
+none_9900: crankpin 17.5 kN, small end push 6.1 kN, pull 10.0 kN; least force on the joint 28.1 kN; each bolt's force changes by 1.8 kN
+    small-end bore             factor 2.96 at [6.8, 9.4, 102.8], up to 170, down to -1, von Mises 161 MPa
+    small-end bore             factor 2.96 at [5.9, -9.5, 103.7], up to 170, down to -1, von Mises 156 MPa
+    big-end bore               factor 2.20 at [0.0, -17.4, 7.5], up to 233, down to -70, von Mises 215 MPa
+    big-end bore               factor 2.23 at [0.0, 17.7, 7.0], up to 228, down to -66, von Mises 215 MPa
+    under the bolt heads       factor 6.74 at [4.9, -22.1, -14.0], up to 102, down to -259, von Mises 321 MPa
+    under the bolt heads       factor 6.82 at [3.8, 23.9, -14.0], up to -4, down to -524, von Mises 467 MPa
+    bolt pockets' corners      factor 1.60 at [0.6, 17.4, -14.6], up to 421, down to 4, von Mises 387 MPa
+    bolt pockets' corners      factor 1.63 at [0.8, -17.4, -14.6], up to 415, down to 4, von Mises 383 MPa
+    shank and shoulders        factor 1.81 at [1.8, 15.8, 20.5], up to 291, down to -11, von Mises 264 MPa
+    shank and shoulders        factor 1.86 at [2.2, -15.7, 20.7], up to 282, down to -11, von Mises 257 MPa
+    cap and the joint's ears   factor 2.47 at [0.0, 18.2, -13.9], up to 273, down to -11, von Mises 251 MPa
+    cap and the joint's ears   factor 2.51 at [0.0, -18.2, -13.9], up to 270, down to -11, von Mises 247 MPa
+upper_7000: crankpin 27.4 kN, small end push 30.9 kN, pull 4.9 kN; least force on the joint 33.6 kN; each bolt's force changes by 0.6 kN
+    small-end bore             factor 2.82 at [9.3, -2.9, 95.0], up to 92, down to -248, von Mises 305 MPa
+    small-end bore             factor 2.85 at [9.3, 2.9, 95.0], up to 91, down to -245, von Mises 302 MPa
+    big-end bore               factor 3.05 at [1.0, 16.6, -9.2], up to 189, down to -75, von Mises 181 MPa
+    big-end bore               factor 3.33 at [0.0, -17.4, 7.5], up to 160, down to -62, von Mises 158 MPa
+    under the bolt heads       factor 7.50 at [4.9, -22.1, -14.0], up to 99, down to -247, von Mises 306 MPa
+    under the bolt heads       factor 7.60 at [4.5, 21.8, -14.0], up to 96, down to -265, von Mises 316 MPa
+    bolt pockets' corners      factor 2.26 at [0.6, 17.4, -14.6], up to 328, down to 4, von Mises 303 MPa
+    bolt pockets' corners      factor 2.27 at [0.4, -17.3, -14.7], up to 325, down to 1, von Mises 302 MPa
+    shank and shoulders        factor 2.56 at [7.7, -0.5, 89.5], up to 197, down to -0, von Mises 174 MPa
+    shank and shoulders        factor 2.58 at [0.8, 16.5, 19.6], up to 219, down to -8, von Mises 202 MPa
+    cap and the joint's ears   factor 3.49 at [0.0, 18.2, -13.9], up to 214, down to -14, von Mises 199 MPa
+    cap and the joint's ears   factor 3.51 at [0.0, -18.2, -13.9], up to 213, down to -13, von Mises 197 MPa
+
+25.2 kN in each bolt, 0.16 mm at the pockets' corners
+
+    1s nodes 128108 tets 69658 volume 29649.9
+   23s factorised 372070
+  189s patches on the crankpin, gudgeon pin and joint: 413 252 125
+  190s each bolt is pulled with 40.3 kN, which leaves 25.2 kN in it; the shells and the bolts press the joint together with 40.4 kN
+  190s rod with cap: 262.7 g
+upper_9000: crankpin 21.5 kN, small end push 27.3 kN, pull 8.2 kN; least force on the joint 29.6 kN; each bolt's force changes by 1.2 kN
+    small-end bore             factor 3.18 at [9.3, -2.9, 95.0], up to 79, down to -220, von Mises 268 MPa
+    small-end bore             factor 3.24 at [9.3, 2.9, 95.0], up to 79, down to -216, von Mises 265 MPa
+    big-end bore               factor 2.40 at [1.1, -17.7, 7.0], up to 212, down to -61, von Mises 193 MPa
+    big-end bore               factor 2.45 at [0.0, 17.7, 7.0], up to 208, down to -64, von Mises 198 MPa
+    under the bolt heads       factor 5.81 at [4.6, 22.0, -14.0], up to 127, down to -272, von Mises 347 MPa
+    under the bolt heads       factor 6.18 at [4.6, -22.0, -14.0], up to 119, down to -226, von Mises 307 MPa
+    bolt pockets' corners      factor 1.81 at [1.9, 17.8, -14.5], up to 387, down to 15, von Mises 346 MPa
+    bolt pockets' corners      factor 1.82 at [1.8, -17.5, -14.7], up to 379, down to 12, von Mises 340 MPa
+    shank and shoulders        factor 1.95 at [1.2, 16.0, 20.3], up to 260, down to -17, von Mises 237 MPa
+    shank and shoulders        factor 2.09 at [6.5, 15.4, 21.2], up to 224, down to -47, von Mises 208 MPa
+    cap and the joint's ears   factor 2.83 at [0.0, -18.4, -13.9], up to 250, down to -19, von Mises 236 MPa
+    cap and the joint's ears   factor 2.89 at [0.0, 18.0, -13.9], up to 240, down to -6, von Mises 217 MPa
+none_9900: crankpin 17.5 kN, small end push 6.1 kN, pull 10.0 kN; least force on the joint 28.1 kN; each bolt's force changes by 1.8 kN
+    small-end bore             factor 2.98 at [6.7, -9.5, 103.5], up to 169, down to -1, von Mises 159 MPa
+    small-end bore             factor 2.98 at [6.8, 9.5, 104.0], up to 168, down to -2, von Mises 157 MPa
+    big-end bore               factor 2.20 at [1.1, -17.7, 7.0], up to 232, down to -62, von Mises 210 MPa
+    big-end bore               factor 2.22 at [0.0, 17.7, 7.0], up to 228, down to -66, von Mises 214 MPa
+    under the bolt heads       factor 5.89 at [2.4, 20.0, -14.0], up to 124, down to -270, von Mises 357 MPa
+    under the bolt heads       factor 6.08 at [4.6, -22.0, -14.0], up to 120, down to -231, von Mises 318 MPa
+    bolt pockets' corners      factor 1.61 at [1.9, 17.8, -14.5], up to 421, down to 15, von Mises 377 MPa
+    bolt pockets' corners      factor 1.64 at [1.8, -17.5, -14.7], up to 412, down to 12, von Mises 370 MPa
+    shank and shoulders        factor 1.82 at [1.2, 16.0, 20.3], up to 292, down to -10, von Mises 266 MPa
+    shank and shoulders        factor 1.84 at [2.2, -15.7, 20.7], up to 285, down to -11, von Mises 257 MPa
+    cap and the joint's ears   factor 2.55 at [0.0, -18.4, -13.9], up to 270, down to -16, von Mises 253 MPa
+    cap and the joint's ears   factor 2.57 at [0.0, 18.0, -13.9], up to 262, down to -7, von Mises 236 MPa
+upper_7000: crankpin 27.4 kN, small end push 30.9 kN, pull 4.9 kN; least force on the joint 33.6 kN; each bolt's force changes by 0.6 kN
+    small-end bore             factor 2.82 at [9.3, -2.9, 95.0], up to 91, down to -248, von Mises 304 MPa
+    small-end bore             factor 2.85 at [9.3, 2.9, 95.0], up to 92, down to -245, von Mises 303 MPa
+    big-end bore               factor 3.24 at [0.0, 16.6, -9.2], up to 181, down to -82, von Mises 184 MPa
+    big-end bore               factor 3.31 at [0.0, -17.4, 7.5], up to 161, down to -62, von Mises 159 MPa
+    under the bolt heads       factor 6.25 at [2.4, 20.0, -14.0], up to 118, down to -258, von Mises 333 MPa
+    under the bolt heads       factor 6.63 at [4.6, -22.0, -14.0], up to 116, down to -220, von Mises 302 MPa
+    bolt pockets' corners      factor 2.21 at [4.5, 20.6, -14.0], up to 358, down to 10, von Mises 322 MPa
+    bolt pockets' corners      factor 2.31 at [1.8, -17.5, -14.7], up to 322, down to 12, von Mises 289 MPa
+    shank and shoulders        factor 2.41 at [7.6, 0.2, 89.5], up to 209, down to -1, von Mises 187 MPa
+    shank and shoulders        factor 2.61 at [0.8, 16.5, 19.6], up to 216, down to -9, von Mises 199 MPa
+    cap and the joint's ears   factor 3.47 at [0.0, -18.4, -13.9], up to 216, down to -20, von Mises 206 MPa
+    cap and the joint's ears   factor 3.55 at [0.0, 18.5, -13.9], up to 211, down to -21, von Mises 200 MPa
+
+30.8 kN in each bolt, 0.25 mm at the pockets' corners
+
+    1s nodes 125597 tets 68647 volume 29649.9
+   28s factorised 364579
+  209s patches on the crankpin, gudgeon pin and joint: 413 252 125
+  211s each bolt is pulled with 49.3 kN, which leaves 30.8 kN in it; the shells and the bolts press the joint together with 51.6 kN
+  211s rod with cap: 262.7 g
+upper_9000: crankpin 21.5 kN, small end push 27.3 kN, pull 8.2 kN; least force on the joint 40.6 kN; each bolt's force changes by 1.1 kN
+    small-end bore             factor 3.18 at [9.3, -2.9, 95.0], up to 79, down to -220, von Mises 268 MPa
+    small-end bore             factor 3.24 at [9.3, 2.9, 95.0], up to 78, down to -216, von Mises 265 MPa
+    big-end bore               factor 2.35 at [0.0, -17.4, 7.5], up to 218, down to -77, von Mises 208 MPa
+    big-end bore               factor 2.42 at [0.0, 17.4, 7.5], up to 209, down to -75, von Mises 203 MPa
+    under the bolt heads       factor 6.15 at [4.9, -22.1, -14.0], up to 121, down to -305, von Mises 375 MPa
+    under the bolt heads       factor 6.29 at [4.5, 21.8, -14.0], up to 116, down to -327, von Mises 384 MPa
+    bolt pockets' corners      factor 1.68 at [0.6, 17.4, -14.6], up to 419, down to 4, von Mises 386 MPa
+    bolt pockets' corners      factor 1.69 at [0.2, -17.4, -14.6], up to 414, down to 1, von Mises 384 MPa
+    shank and shoulders        factor 1.93 at [1.8, 15.8, 20.5], up to 265, down to -19, von Mises 243 MPa
+    shank and shoulders        factor 2.12 at [6.9, 15.8, 20.5], up to 228, down to -39, von Mises 216 MPa
+    cap and the joint's ears   factor 2.51 at [0.0, 18.2, -13.9], up to 282, down to -13, von Mises 259 MPa
+    cap and the joint's ears   factor 2.52 at [0.0, -18.2, -13.9], up to 279, down to -17, von Mises 256 MPa
+none_9900: crankpin 17.5 kN, small end push 6.1 kN, pull 10.0 kN; least force on the joint 38.3 kN; each bolt's force changes by 1.3 kN
+    small-end bore             factor 2.96 at [6.8, 9.4, 102.8], up to 170, down to -1, von Mises 161 MPa
+    small-end bore             factor 2.96 at [5.9, -9.5, 103.7], up to 170, down to -1, von Mises 156 MPa
+    big-end bore               factor 2.08 at [0.0, -17.4, 7.5], up to 246, down to -79, von Mises 229 MPa
+    big-end bore               factor 2.12 at [0.0, 17.7, 7.0], up to 238, down to -75, von Mises 230 MPa
+    under the bolt heads       factor 6.01 at [4.9, -22.1, -14.0], up to 122, down to -308, von Mises 379 MPa
+    under the bolt heads       factor 6.49 at [4.9, 22.1, -14.0], up to 113, down to -328, von Mises 385 MPa
+    bolt pockets' corners      factor 1.53 at [0.6, 17.4, -14.6], up to 449, down to 4, von Mises 414 MPa
+    bolt pockets' corners      factor 1.55 at [0.3, -17.5, -14.5], up to 442, down to 0, von Mises 413 MPa
+    shank and shoulders        factor 1.83 at [1.8, 15.8, 20.5], up to 293, down to -11, von Mises 268 MPa
+    shank and shoulders        factor 1.89 at [2.2, -15.7, 20.7], up to 282, down to -12, von Mises 258 MPa
+    cap and the joint's ears   factor 2.30 at [0.0, 18.2, -13.9], up to 299, down to -14, von Mises 275 MPa
+    cap and the joint's ears   factor 2.33 at [0.0, -18.2, -13.9], up to 296, down to -14, von Mises 271 MPa
+upper_7000: crankpin 27.4 kN, small end push 30.9 kN, pull 4.9 kN; least force on the joint 44.9 kN; each bolt's force changes by 0.6 kN
+    small-end bore             factor 2.82 at [9.3, -2.9, 95.0], up to 92, down to -248, von Mises 305 MPa
+    small-end bore             factor 2.85 at [9.3, 2.9, 95.0], up to 91, down to -245, von Mises 302 MPa
+    big-end bore               factor 3.06 at [1.0, 16.6, -9.2], up to 192, down to -85, von Mises 197 MPa
+    big-end bore               factor 3.20 at [0.0, -17.4, 7.5], up to 166, down to -70, von Mises 172 MPa
+    under the bolt heads       factor 6.62 at [4.9, -22.1, -14.0], up to 119, down to -300, von Mises 371 MPa
+    under the bolt heads       factor 6.72 at [4.5, 21.8, -14.0], up to 113, down to -322, von Mises 382 MPa
+    bolt pockets' corners      factor 2.04 at [4.7, 20.1, -14.1], up to 391, down to 9, von Mises 363 MPa
+    bolt pockets' corners      factor 2.07 at [2.7, -18.1, -14.4], up to 369, down to 12, von Mises 340 MPa
+    shank and shoulders        factor 2.52 at [0.8, 16.5, 19.6], up to 230, down to -10, von Mises 214 MPa
+    shank and shoulders        factor 2.56 at [7.7, -0.5, 89.5], up to 197, down to -0, von Mises 174 MPa
+    cap and the joint's ears   factor 3.07 at [0.0, -18.2, -13.9], up to 245, down to -12, von Mises 227 MPa
+    cap and the joint's ears   factor 3.08 at [0.0, 18.2, -13.9], up to 245, down to -12, von Mises 228 MPa
+
+30.8 kN in each bolt, 0.16 mm at the pockets' corners
+
+    1s nodes 128108 tets 69658 volume 29649.9
+   22s factorised 372070
+  199s patches on the crankpin, gudgeon pin and joint: 413 252 125
+  201s each bolt is pulled with 49.6 kN, which leaves 30.8 kN in it; the shells and the bolts press the joint together with 51.6 kN
+  201s rod with cap: 262.7 g
+upper_9000: crankpin 21.5 kN, small end push 27.3 kN, pull 8.2 kN; least force on the joint 40.5 kN; each bolt's force changes by 1.1 kN
+    small-end bore             factor 3.18 at [9.3, -2.9, 95.0], up to 79, down to -220, von Mises 268 MPa
+    small-end bore             factor 3.24 at [9.3, 2.9, 95.0], up to 79, down to -216, von Mises 265 MPa
+    big-end bore               factor 2.33 at [0.0, -17.4, 7.5], up to 219, down to -77, von Mises 209 MPa
+    big-end bore               factor 2.39 at [0.5, 17.6, 7.3], up to 213, down to -73, von Mises 206 MPa
+    under the bolt heads       factor 5.12 at [5.5, 23.4, -14.0], up to 154, down to -298, von Mises 389 MPa
+    under the bolt heads       factor 5.42 at [4.6, -22.0, -14.0], up to 142, down to -271, von Mises 370 MPa
+    bolt pockets' corners      factor 1.68 at [1.9, 17.8, -14.5], up to 423, down to 17, von Mises 379 MPa
+    bolt pockets' corners      factor 1.72 at [1.8, -17.5, -14.7], up to 409, down to 14, von Mises 368 MPa
+    shank and shoulders        factor 1.95 at [1.2, 16.0, 20.3], up to 266, down to -17, von Mises 243 MPa
+    shank and shoulders        factor 2.10 at [6.5, 15.4, 21.2], up to 225, down to -45, von Mises 209 MPa
+    cap and the joint's ears   factor 2.52 at [0.0, -18.4, -13.9], up to 283, down to -23, von Mises 267 MPa
+    cap and the joint's ears   factor 2.62 at [0.0, 18.5, -13.9], up to 276, down to -20, von Mises 260 MPa
+none_9900: crankpin 17.5 kN, small end push 6.1 kN, pull 10.0 kN; least force on the joint 38.2 kN; each bolt's force changes by 1.2 kN
+    small-end bore             factor 2.98 at [6.7, -9.5, 103.5], up to 169, down to -1, von Mises 159 MPa
+    small-end bore             factor 2.98 at [6.8, 9.5, 104.0], up to 168, down to -2, von Mises 157 MPa
+    big-end bore               factor 2.06 at [1.1, -17.7, 7.0], up to 246, down to -70, von Mises 224 MPa
+    big-end bore               factor 2.10 at [0.0, 17.7, 7.0], up to 241, down to -75, von Mises 230 MPa
+    under the bolt heads       factor 5.14 at [5.5, 23.4, -14.0], up to 153, down to -301, von Mises 392 MPa
+    under the bolt heads       factor 5.33 at [4.6, -22.0, -14.0], up to 143, down to -274, von Mises 375 MPa
+    bolt pockets' corners      factor 1.53 at [1.9, 17.8, -14.5], up to 452, down to 17, von Mises 404 MPa
+    bolt pockets' corners      factor 1.57 at [1.8, -17.5, -14.7], up to 439, down to 14, von Mises 394 MPa
+    shank and shoulders        factor 1.85 at [1.2, 16.0, 20.3], up to 293, down to -11, von Mises 268 MPa
+    shank and shoulders        factor 1.87 at [2.2, -15.7, 20.7], up to 286, down to -11, von Mises 259 MPa
+    cap and the joint's ears   factor 2.35 at [0.0, -18.4, -13.9], up to 299, down to -20, von Mises 281 MPa
+    cap and the joint's ears   factor 2.41 at [0.0, 18.5, -13.9], up to 291, down to -22, von Mises 275 MPa
+upper_7000: crankpin 27.4 kN, small end push 30.9 kN, pull 4.9 kN; least force on the joint 44.9 kN; each bolt's force changes by 0.6 kN
+    small-end bore             factor 2.82 at [9.3, -2.9, 95.0], up to 91, down to -248, von Mises 304 MPa
+    small-end bore             factor 2.85 at [9.3, 2.9, 95.0], up to 92, down to -245, von Mises 303 MPa
+    big-end bore               factor 3.18 at [0.0, -17.4, 7.5], up to 167, down to -70, von Mises 172 MPa
+    big-end bore               factor 3.22 at [0.0, 17.4, 7.5], up to 160, down to -71, von Mises 168 MPa
+    under the bolt heads       factor 5.39 at [5.5, 23.4, -14.0], up to 151, down to -293, von Mises 388 MPa
+    under the bolt heads       factor 5.74 at [4.6, -22.0, -14.0], up to 140, down to -268, von Mises 366 MPa
+    bolt pockets' corners      factor 1.92 at [4.5, 20.6, -14.0], up to 424, down to 19, von Mises 381 MPa
+    bolt pockets' corners      factor 2.08 at [3.5, -19.2, -14.1], up to 385, down to 10, von Mises 360 MPa
+    shank and shoulders        factor 2.41 at [7.6, 0.2, 89.5], up to 209, down to -1, von Mises 187 MPa
+    shank and shoulders        factor 2.56 at [0.8, 16.5, 19.6], up to 226, down to -10, von Mises 210 MPa
+    cap and the joint's ears   factor 3.04 at [0.0, -18.4, -13.9], up to 252, down to -19, von Mises 239 MPa
+    cap and the joint's ears   factor 3.14 at [0.0, 18.5, -13.9], up to 245, down to -21, von Mises 233 MPa
+
+A bolt head 13 mm across, 30.8 kN in each bolt, one mesh. The rod's shoulders were still sharp and the piston group was 299.8 g.
+
+    1s nodes 109260 tets 60726 volume 29592.2
+   19s factorised 315586
+  147s patches on the crankpin, gudgeon pin and joint: 415 252 125
+  149s each bolt is pulled with 47.9 kN, which leaves 30.8 kN in it; the shells and the bolts press the joint together with 51.6 kN
+  149s rod with cap: 262.2 g
+upper_9000: crankpin 21.6 kN, small end push 27.4 kN, pull 8.1 kN; least force on the joint 40.8 kN; each bolt's force changes by 1.1 kN
+    small-end bore             factor 3.17 at [9.3, -2.9, 95.0], up to 80, down to -221, von Mises 269 MPa
+    small-end bore             factor 3.24 at [9.3, 2.9, 95.0], up to 78, down to -216, von Mises 265 MPa
+    big-end bore               factor 2.41 at [0.0, -17.7, 7.0], up to 212, down to -75, von Mises 211 MPa
+    big-end bore               factor 2.44 at [0.5, 17.6, 7.3], up to 209, down to -73, von Mises 204 MPa
+    under the bolt heads       factor 4.78 at [1.5, -19.2, -14.0], up to 138, down to -230, von Mises 334 MPa
+    under the bolt heads       factor 5.11 at [4.2, 20.5, -14.0], up to 140, down to -251, von Mises 346 MPa
+    bolt pockets' corners      factor 1.68 at [0.2, -17.4, -14.6], up to 412, down to 2, von Mises 380 MPa
+    bolt pockets' corners      factor 1.69 at [0.5, 17.5, -14.5], up to 411, down to 2, von Mises 379 MPa
+    shank and shoulders        factor 1.95 at [2.3, 15.6, 20.9], up to 255, down to -24, von Mises 231 MPa
+    shank and shoulders        factor 2.02 at [7.1, -18.1, 18.0], up to 289, down to -7, von Mises 238 MPa
+    cap and the joint's ears   factor 2.67 at [0.0, 18.2, -13.9], up to 260, down to -12, von Mises 238 MPa
+    cap and the joint's ears   factor 2.68 at [0.0, -18.2, -13.9], up to 257, down to -17, von Mises 236 MPa
