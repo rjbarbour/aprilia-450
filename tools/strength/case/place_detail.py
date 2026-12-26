@@ -121,14 +121,18 @@ if __name__ == "__main__":
     d = {k: file[k] for k in file.files if not k.endswith("_S")}
     d["X"] = d["X"].astype(float)
     names = [k[:-2] for k in d if k.endswith("_u")]
-    tree, pressures, pressed, cases = cKDTree(d["X"]), np.load(a.pressures), everywhere.pressures_on_shells(d), everywhere.landings(d)
+    tree, pressures, pressed, cases = cKDTree(d["X"]), np.load(a.pressures), everywhere.pressures_on_shells(d), None
+    if any(n.startswith("pivot") for n in names):          # a file solved for firing and the gears alone has no landing loads
+        cases = everywhere.landings(d)
     print("Lowest factor with firing and chain together, and rear wheel force again and again at 1.5 and once at yield. Calculated, target 1.5 (assumed).")
     for place in a.place:
         place = np.array([float(v) for v in place.split(",")])
         for finest in a.finest:
             points, stress = solve(a.step, place, finest, d, tree, names)
             _, _, both = everywhere.factors(stress, pressed, pressures, a.only, loud=False)
-            often, once = everywhere.landing(stress, *cases)
-            j, k = both.argmin(), often.argmin()
-            print(f"{place.round(0).astype(int).tolist()}, elements down to {finest:g} mm: {both[j]:.2f} at {points[j].round(1).tolist()}; "
-                  f"{often[k]/1e3:.1f} kN and {once.min()/1e3:.1f} kN at {points[k].round(1).tolist()}", flush=True)
+            j, wheel = both.argmin(), "no landing loads in this file"
+            if cases:
+                often, once = everywhere.landing(stress, *cases)
+                k = often.argmin()
+                wheel = f"{often[k]/1e3:.1f} kN and {once.min()/1e3:.1f} kN at {points[k].round(1).tolist()}"
+            print(f"{place.round(0).astype(int).tolist()}, elements down to {finest:g} mm: {both[j]:.2f} at {points[j].round(1).tolist()}; {wheel}", flush=True)

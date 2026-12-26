@@ -9,8 +9,8 @@ def num(part, pattern): return float(re.search(pattern, text(part)).group(1))
 oil = json.loads((paths.GENERATORS / 'oil.json').read_text()); feed = oil['cooler']['feed'][0]
 DENSITY, VISCOSITY = 830.0, 0.012          # kg/m3 and Pa s: a 10W-60 oil at about 110 C (recalled)
 LOSS = 1.5                                 # velocity heads lost through each fitting, in and out together (recalled)
-# The relief valve stands before the cooler, so only the oil that the engine takes goes this way: 7.2 and 8.0 l/min (calculated, tools/budgets/results.md)
-FLOWS = (('steady 70 mph', 7.2), ('9,000 rpm, full throttle', 8.0))
+# The relief valve stands before the cooler, so only the oil that the engine takes goes this way: about 9.7 and 9.9 l/min (calculated with the sums of tools/budgets)
+FLOWS = (('steady 70 mph', 9.7), ('9,000 rpm, full throttle', 9.9))
 
 def hose(name):
     s = text(name); p = [[float(v) for v in q.split(',')] for q in re.findall(r'\[([-\d., ]+)\]', re.search(r'along: \[(.*)\], d:', s).group(1))]

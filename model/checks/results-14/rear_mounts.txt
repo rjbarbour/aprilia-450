@@ -1,0 +1,54 @@
+A groove along the roof of the recess at the lower rear mounts of the custom engine's case halves (#14)
+Calculated on 2026-12-25 and 2026-12-26 with tools/strength/case/place_detail.py. Nothing has been built or tested. Target factor 1.5 (assumed).
+
+The landings are those of tools/strength/case/mounts.py. The case takes the whole load of the swingarm's shaft. Each landing repeats without
+limit, from nothing to full. The worst one is upright, with a shock force of 3.5 times the wheel force, 75% of it on the half that is
+solved, and a frame stiffness of 300 kN/mm at each lug. A hard landing is a rear wheel force of 6.5 kN (assumed). Fatigue strength 52.5 MPa
+at even push and pull (assumed), tensile strength 234 MPa (documented). The movements at the edge of each block come from a solve of the whole
+case for version 1798169773-fb0b with the thicker end wall. That shape differs from the drawn one away from these mounts.
+
+1. Rear wheel force at a factor of 1.5 when it repeats, once at yield, and the factor at 6.5 kN
+Half   shape        elements   repeated   once      factor   lowest at
+left   as before    1 mm       4.8 kN     12.8 kN   1.1      (32, 193, -58)
+left   as before    0.6 mm     4.9 kN     12.6 kN   1.1      (32, 193, -58)
+left   with groove  1 mm       5.7 kN     13.9 kN   1.32     (29.7, 194.7, -60.0)
+left   with groove  0.6 mm     5.8 kN     13.8 kN   1.33     (29.8, 195.0, -59.8)
+right  as before    1 mm       5.4 kN     14.1 kN   1.25     (-32, 195, -57)
+right  as before    0.6 mm     5.5 kN     14.1 kN   1.27     (-32, 195, -57)
+right  with groove  1 mm       6.1 kN     14.4 kN   1.40     (-29.6, 196.5, -59.6)
+right  with groove  0.6 mm     6.1 kN     14.4 kN   1.41     (-29.6, 196.2, -60.0)
+With the engine firing, hot studs and the gears' load, the lowest factor near the groove is 6.0 or more in both halves.
+
+2. The stress there is compression
+The largest principal stress at the lowest place in a 6.5 kN landing is -79 MPa on the left and -75 MPa on the right, with the groove. The
+other two are between -4 and 0 MPa. It was -94 and -84 MPa. The factor counts this as if the metal were pulled and pushed about nothing: a
+steady compression earns no credit. That is cautious, because a steady compression normally lengthens fatigue life. "When the mean stress is
+compressive, fatigue life is longest for the same level of alternating stress" (https://pmc.ncbi.nlm.nih.gov/articles/PMC5744336/). None of the
+cast aluminium data in that paper was measured with a compressive mean stress, so no credit is taken here. Tension left in the metal by casting
+and quenching would remove some of it.
+If only the largest tensile principal stress is counted, the lowest place in the same block reaches 1.5 at 20 kN or more on both halves (19.6 kN
+on the right with 0.6 mm elements). It was 16.2 kN on the left and 16.9 kN on the right. That sum was made with a script that is not kept here.
+
+3. Other shapes of the left half, factor at 6.5 kN, elements of 1 mm
+Groove of 6 mm radius, 2 mm deep                                        1.35 (1.30 on 0.6 mm)
+Groove of 6 mm radius, 1 mm deep                                        1.21
+Groove of 6 mm radius, 3 mm deep                                        1.28
+Groove of 8 mm radius, 4 mm deep                                        1.15
+Groove of 5 mm radius, 2.5 mm deep                                      1.33
+The same, with 4 mm more metal on the roof, inside the gearbox          1.35
+Groove of 6 mm radius, 2 mm deep, with 8 mm more metal on the roof      1.36
+Groove of 5 mm radius, 2.5 mm deep, with a rounder rear outline         1.24
+The same groove, with the rear outline 1.3 mm further back              1.26
+Groove with a rounded rear edge of 1.5 or 3 mm radius                   1.33 and 1.36
+A thicker roof does not relieve the compression, because the neck above the bolt still carries the lug's bending. No shape within the present
+space reached 1.5. The limit is the neck's thickness between the joint face and the frame's lug, about 30 mm.
+
+4. The shape drawn
+Radius 5 mm, 2 mm deep in the lug's side, along the recess's roof, in both halves. The roof, the bolt, its hole and the mount face's position
+are unchanged. The groove's edge is 8.2 mm from the bolt's centre line (calculated from the drawn sizes). That leaves a little less flat face
+above the bolt than before. The groove starts behind the gearbox's hollow, so the 5 mm wall there keeps its thickness. Each half loses 0.28 cm3,
+or 0.7 g (measured on the model). The same parts touch each other as before (model/contacts/custom.json).
+
+5. Not settled
+The 6.5 kN is three times the weight of a 220 kg motorcycle and rider. No measured off-road landing force for this kind of motorcycle was found.
+The number of hard landings is not known either. They are repeated without limit here, which is cautious.

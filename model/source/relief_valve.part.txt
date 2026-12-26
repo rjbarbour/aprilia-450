@@ -3,7 +3,7 @@ part "Oil pressure relief valve" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#8a6a35"
   bought
-  designation "Screw-in oil pressure relief valve cartridge, M16 x 1.5, opening at 500 kPa, side outlet, sealed nose and sealing washer"
+  designation "Screw-in oil pressure relief valve cartridge, M16 x 1.5, opening at 600 kPa, side outlet, sealed nose and sealing washer"
   // why: limits the pressure between the pump and the filter. Oil enters at the nose and leaves through ports in the side of the neck, into a closed cavity that leads back to the pump's inlet. Its own axes start on its washer's seat, Z out of the case
   // rough: a stand-in for a bought cartridge; the opening pressure is assumed, no maker's part has been chosen, and the ports in the neck, the spring and the nose's O-ring are not drawn
   sketch half on xz { profile = polygon([[0, -17.5], [5.45, -17.5], [5.45, -13.5], [5, -13.5], [5, -7.5], [7.95, -7.5], [7.95, 0], [10.5, 0], [10.5, 1.5], [7, 1.5], [7, 17], [0, 17]]) }

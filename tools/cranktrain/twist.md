@@ -42,7 +42,7 @@ Highest over 2,000 to 9,000 rpm at full throttle, average cycle. The untuned eng
 | raised inlet | 2% | 189 at 8,250 rpm | 89 at 8,400 rpm |
 | raised inlet | 4% | 161 at 8,150 rpm | 82 at 8,450 rpm |
 
-With a rigid shaft and the raised inlet the rotor's torque would be at most 106 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
+With a rigid shaft and the raised inlet the rotor's torque would be at most 105 N m. The rest comes from the twisting vibration. The strongest single cycles have 20% more pressure. They are not in these figures.
 
 ## What the joint and the shaft can carry
 

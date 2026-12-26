@@ -1,0 +1,20 @@
+Build of model/source on 2026-12-26, on a copy: version 1798177608-8e28 with the alternator of decision D-74 (issue #286). It is not saved to the live design yet.
+587 bodies, 40.073 kg. No overlaps at the drawn pose, in the quick look at the meshes. No problem in the build steps.
+The bodies whose mass differs from version 1798177608-8e28, in grams:
+
+starting.stator: 408.6 (was 802.4)
+starting.stator_winding: 99.5 (new; its mass was part of the stator's)
+starting.rotor_magnets: 155.2 (was 153.1)
+starting.stator_screw_1 to _3: 4.4 each (was 5.8)
+covers.left_cover: 470.1 (was 464)
+covers.stator_lead: 5 (was 4.9)
+
+Gaps from the drawn sizes, in mm:
+
+core to magnets, on the radius: 1.0
+winding to the rotor's web, along the crank: 7.0
+winding to the end wall of the alternator cover, along the crank: 8.0
+winding to the pads that carry the stator, on the radius: 0.9
+pad's thread to the outside of the cover: 7.0
+stator screws in the pads' thread: 7.5
+centring ring in the core's bore: 2.5 long, 0.1 clear

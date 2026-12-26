@@ -1,0 +1,20 @@
+{
+  "idle": {
+    "value": [
+      247,
+      360,
+      516
+    ],
+    "unit": "W",
+    "status": "calculated: tools/alternator/alternator.py, low, middle and high case"
+  },
+  "limit": {
+    "value": [
+      1163,
+      1342,
+      1559
+    ],
+    "unit": "W",
+    "status": "calculated: tools/alternator/alternator.py, low, middle and high case"
+  }
+}

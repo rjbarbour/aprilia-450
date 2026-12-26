@@ -314,7 +314,7 @@ class Engine:
                 r = between(p, "shaftR", "shaftL")
             elif name.startswith("gearbox.output"):
                 r = between(p, "outR", "outL")
-            elif name == "starting.stator":
+            elif name in ("starting.stator", "starting.stator_winding"):
                 q = stator_seats(self.x["CL"]) + self.first["CL"]
                 rows.append(self.rows(q, p, turns=True))
                 big, small, deep = (number("stator.part", s) for s in (r"circle\(d: ([\d.]+)\) -", r"- circle\(d: ([\d.]+)\)", r"extrude\(plan, ([\d.]+)\)"))

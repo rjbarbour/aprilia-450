@@ -1,7 +1,7 @@
 {
   "_note": "Inputs to budgets.py. Every entry carries its evidence status and the script stops if one is missing. Ranges are low, middle, high. Figures that another tool holds are read from that tool and are not repeated here.",
   "mass": {
-    "model_version": {"value": "1798244417-5ef5", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-26"},
+    "model_version": {"value": "1798252062-0074", "status": "measured in the model: masses.csv lists every body of model/source, built on a copy on 2026-12-26"},
     "original": {"value": 32.4, "unit": "kg", "status": "documented: claimed in a launch report quoted on issue #8 (issuecomment-7968399105). What it includes is not known"},
     "not_drawn": {"unit": "g", "status": "assumed: judged from the number and size of the parts, none weighed", "value": [
       ["Gaskets, O-rings and lip seals, less those now drawn", 40, 80, 140],
@@ -31,7 +31,7 @@
       {"part": "Case joint screws in Ti-6Al-4V", "step": 2, "fraction": [0.436, 0.436, 0.436], "check": "Clamp load at the case joint, item 3 of issue #14", "cost": "Medium: standard sizes from a motorsport supplier", "risk": "Low to medium: thread seizure", "basis": "calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model)", "bodies": "case_screw_\\d+"},
       {"part": "Clutch cover walls 3 mm instead of 4", "step": 2, "fraction": [0.12, 0.25, 0.3], "check": "Foundry minimum for magnesium, oil sealing at the joint, and drumming", "cost": "Low", "risk": "Medium: noise and sealing cannot be settled by calculation", "basis": "assumed, from the wall thickness measured in the model", "bodies": "covers\\.right_cover"},
       {"part": "Screws of the side covers, valve covers and water pump in Ti-6Al-4V", "step": 2, "fraction": [0.436, 0.436, 0.436], "check": "Tightening torque in magnesium threads, and corrosion between the two metals", "cost": "Medium: standard sizes from a motorsport supplier", "risk": "Low to medium", "basis": "calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model)", "bodies": "(covers\\.(right|left)|(front|rear)\\.cover|cooling\\.water_pump)_screw_\\d+"},
-      {"part": "Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in, with a higher gear ratio", "step": 3, "check": "The motor's own power and pinion, then model/checks/cranking.py with one decompressor stuck; room for a ratio of about 32 to 1 instead of 24", "cost": "Low: a starter is bought either way, but the idler and the starter clutch's gear change", "risk": "High until the motor's power is known: a smaller motor on the present gears is calculated not to turn a cold engine", "basis": "documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Another seller gives 0.964 kg, which would save nothing. The outer figures are assumed", "bodies": "starting\\.starter", "becomes": [902, 726, 680]},
+      {"part": "The Yamaha WR450F's starter motor in place of the stand-in", "step": 3, "check": "Room for a motor 147 mm long beside the oil cooler's second boss, a hole of 30 mm for its nose, and the width of its body (#209, D-75)", "cost": "Low: a starter is bought either way", "risk": "Medium: it does not fit the model yet, and the drag of a cold engine is assumed", "basis": "documented for a copy: 0.778 and 0.807 kg on two pages of https://www.oro2u.com. The first figure is assumed: the real motor may be as heavy as the stand-in", "bodies": "starting\\.starter", "becomes": [901, 807, 778]},
       {"part": "Case halves in magnesium", "step": 3, "grams": [1000, 1500, 2000], "check": "Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case", "cost": "High: different foundry, coating, and thicker walls", "risk": "High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff", "basis": "assumed: the same shape would save 32%, and thicker walls would take back about half"}
     ]}
   },
@@ -70,7 +70,7 @@
     "thermostat": {"value": [5, 10, 15], "unit": "kPa at the full flow: low, middle, high", "status": "assumed: no thermostat is chosen or drawn"}
   },
   "oil": {
-    "pressure": {"value": [150, 300, 400, 400], "unit": "kPa at the bearings, at idle, the middle speed, 70 mph and the rev limit", "status": "assumed; the relief valve is drawn to open at 500 kPa"},
+    "pressure": {"value": [150, 300, 400, 400], "unit": "kPa at the bearings, at idle, the middle speed, 70 mph and the rev limit", "status": "assumed; the relief valve is drawn to open at 600 kPa"},
     "middle_speed": {"value": 5000, "unit": "rpm", "status": "chosen"},
     "film_viscosity": {"value": [4.5, 7, 10], "unit": "mPa s: thin, middle, thick", "status": "assumed, issue #13"},
     "cold_viscosity": {"value": 1.5, "unit": "Pa s", "status": "assumed: 10W-60 near 0 C"},
@@ -108,17 +108,17 @@
     "piston_jet": {"from": "model/source/piston_jet.part.txt", "param": "jet", "note": "mm. The original has one jet for each piston in the case (documented, 2003 technical course)"},
     "piston_jets": {"value": 4, "unit": "jets: one on the inlet side and one on the exhaust side of each piston", "status": "as drawn by model/generators/pistonjets.py"},
     "jet_opens": {"value": 200, "unit": "kPa: a sprung ball keeps each piston jet shut below this", "status": "assumed: usual practice, recalled"},
-    "valve_balls": {"value": {"inlet": 2.7, "front exhaust": 2.7, "pipe": 4.0}, "unit": "mm across the ball in each piston jet valve", "status": "chosen here, issue #312; not drawn"},
+    "valve_balls": {"value": {"inlet": 3.2, "front exhaust": 3.2, "pipe": 4.0}, "unit": "mm across the ball in each piston jet valve", "status": "chosen here, issues #312 and #316; not drawn"},
     "valve_jets": {"value": {"inlet": 2, "front exhaust": 1, "pipe": 1}, "unit": "piston jets that each valve feeds", "status": "as drawn by model/generators/pistonjets.py"},
     "valve_seat": {"from": "model/source/jet_valve.part.txt", "match": "way = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, hole that the ball shuts"},
     "valve_room": {"from": "model/source/jet_valve.part.txt", "match": "ball_room = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, bore that the ball moves in"},
     "pipe_seat": {"from": "model/source/pipe_valve_ring.part.txt", "match": "way = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, hole that the ball shuts"},
     "pipe_room": {"from": "model/source/pipe_valve.part.txt", "match": "ball_room = cut\\(.*d: ([\\d.]+)\\)", "note": "mm, bore that the ball moves in"},
-    "jet_ways": {"value": {"main feed": [5, 77, 1.5], "channel": [3.75, 37, 1.0, 15], "rear riser": [4, 62, 1.5], "front riser": [4, 58, 1.5], "inlet": [3, 41, 1.0], "front exhaust": [3, 19, 1.0], "pipe": [2.6, 110, 2.5], "shank": [2.0, 11, 1.5]}, "unit": "each way to the jets, or on from the valve of that name: mm bore, mm length, speed heads lost at its ends and turns, then mm2 of area if it is not round", "status": "bores and lengths measured in the model, rounded; speed heads assumed"},
+    "jet_ways": {"value": {"main feed": [5, 77, 1.5], "channel": [3.75, 37, 1.0, 15], "rear riser": [4, 62, 1.5], "front riser": [4, 58, 1.5], "inlet": [3, 41, 1.0], "front exhaust": [3, 19, 1.0], "pipe": [2.6, 110, 2.5], "shank": [2.5, 11, 1.5]}, "unit": "each way to the jets, or on from the valve of that name: mm bore, mm length, speed heads lost at its ends and turns, then mm2 of area if it is not round", "status": "bores and lengths measured in the model, rounded; speed heads assumed"},
     "valve_lift": {"value": 0.6, "unit": "mm that the ball moves off its seat", "status": "chosen here: gives the oil about as much room as the hole in the seat"},
     "valve_rise": {"value": 1.2, "unit": "ratio: spring's force with the ball lifted over its force with the ball shut", "status": "chosen here, and sets the spring's stiffness"},
     "valve_entry": {"value": 1.5, "unit": "speed heads lost at the seat's hole, and again beside the ball", "status": "assumed: one for the way out and a half for the way in"},
-    "valve_spring": {"value": {"inlet": [0.22, 3.0, 3.4], "front exhaust": [0.22, 3.0, 3.4], "pipe": [0.3, 3.8, 8.6]}, "unit": "mm: wire, outside diameter, length with the ball shut", "status": "chosen here for the room that is drawn, issue #312; not drawn"},
+    "valve_spring": {"value": {"inlet": [0.22, 3.4, 2.8], "front exhaust": [0.22, 3.4, 2.8], "pipe": [0.3, 3.8, 8.6]}, "unit": "mm: wire, outside diameter, length with the ball shut", "status": "chosen here for the room that is drawn, issue #312; not drawn"},
     "wire": {"value": [79300, 2100, 0.45], "unit": "MPa: shear modulus, tensile strength; share of the strength that the shear stress may reach", "status": "recalled: hard-drawn or oil-tempered spring wire of 0.2 to 0.3 mm"},
     "jet_flow": {"value": 0.65, "unit": "ratio of flow to that of a perfect jet", "status": "recalled: sharp-edged hole"},
     "pump_ratio": {"from": "model/source/main.asm.txt", "match": "joint oil_pump_drive = .*ratio: ([\\d.]+)", "note": "pump turns for each crank turn"},
@@ -131,6 +131,7 @@
     "filter_bore": {"from": "model/source/case_right.part.txt", "match": "dirty_gallery = cut\\(.*d: ([\\d.]+)\\)"},
     "gallery_bore": {"from": "model/source/case_right.part.txt", "match": " gallery = cut\\(.*d: ([\\d.]+)\\)"},
     "relief_opens": {"from": "model/source/relief_valve.part.txt", "match": "opening at (\\d+) kPa", "note": "kPa, between the pump and the filter; the setting is assumed"},
+    "cooler_way": {"value": [9.9, 65.8, 1.85], "unit": "l/min, kPa lost on the way round the oil cooler at that flow without the core itself, and the power of the flow that the loss follows", "status": "calculated by model/checks/coolerflow.py for hot oil; the core's own loss is not known"},
     "relief_rise": {"value": 1.1, "unit": "ratio: pressure at which the valve passes its full flow, over its opening pressure", "status": "assumed"},
     "element_out": {"from": "model/source/filter_element.part.txt", "match": "circle\\(d: ([\\d.]+)\\) - circle"},
     "element_in": {"from": "model/source/filter_element.part.txt", "match": "circle\\(d: [\\d.]+\\) - circle\\(d: ([\\d.]+)\\)"},
@@ -169,8 +170,8 @@
     "density": {"value": 0.745, "unit": "kg per litre", "status": "recalled: petrol"}
   },
   "electrical": {
-    "generator": {"value": 300, "unit": "W", "status": "assumed: the target of decision D-52 for the custom engine. No stator or magnets are chosen. The original's generator is given as 350 W (documented, reference data section 2)"},
-    "idle_share": {"value": [0.25, 0.35, 0.50], "unit": "ratio of rated output", "status": "assumed: permanent-magnet generator at idle"},
+    "generator": {"from": "tools/alternator/output.json", "key": "limit"},
+    "generator_idle": {"from": "tools/alternator/output.json", "key": "idle"},
     "volts": {"value": 14, "unit": "V", "status": "assumed"},
     "injector_ohms": {"value": 12, "unit": "ohm", "status": "documented: Aprilia technical course 2003, page 62"},
     "spark_energy": {"value": [0.08, 0.12, 0.16], "unit": "J drawn by the coil for each spark", "status": "assumed"},

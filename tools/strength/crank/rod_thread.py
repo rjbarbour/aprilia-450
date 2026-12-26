@@ -23,7 +23,7 @@ from matplotlib.tri import LinearTriInterpolator, Triangulation
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sizes import parameter, rod_thread  # noqa: E402
 
-PRELOAD, BOLT_CHANGE, PULL_CHANGE = 32300., 1100., 8500.   # N on each bolt: decision D-60; rod_joint.txt; and rod_bolts.py, which adds 30% for the bending of the cap
+PRELOAD, BOLT_CHANGE, PULL_CHANGE = 28000., 1200., 8600.   # N on each bolt: decision D-60; rod_joint.txt, the largest change, at the lowest preload; and rod_bolts.py, which adds 30% for the bending of the cap
 SIZE, PITCH, CLEAR, TAPPED_FROM, TAPPED_TO = rod_thread()    # the thread, the clearance hole below it, and the thread's ends above the joint, from rod.part
 RADIUS = SIZE/2
 SLOPE, SHARP = np.tan(np.pi/6), RADIUS + .8660254*PITCH/8   # a flank's slope, and the radius at which two flanks would meet

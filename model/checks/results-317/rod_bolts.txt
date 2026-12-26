@@ -1,0 +1,15 @@
+The rod's bolts at the forces of decision D-60 (issue #317). Calculated by model/checks/rod_bolts.py. This replaces model/checks/results-1798156838-e9d7/rod_bolts.txt.
+Rod bolt M8 x 1, necked to 6.6 mm, 11 mm of thread engaged in titanium. By hand; most strengths recalled.
+  Preload 28.0 kN (D-60), set by a stretch of 81 micrometres. The force may be 10% either side (https://standards.nasa.gov/system/files/tmp/2025%20-01-05%20NASA-STD-5020B%20Final%20-Revalidated.pdf, table 3)
+  The maker's stretch, 127 to 152 micrometres, would give 44 to 53 kN if the neck is as drawn
+  Lost as the joint beds in (6 micrometres) 1.6 kN; lost when 100 K warmer 2.4 kN
+  Load that would strip the titanium thread about 79 kN; yield of the titanium under the head 830 MPa
+Lowest force, 25.2 kN: 21.2 kN left when bedded in and warm; 737 MPa in the neck, 37% of its tensile strength; 427 MPa under the head; 3.2 times the preload would strip the thread
+  9,000 rpm: pull on the joint 13.3 kN, on each bolt with bending 8.6 kN. Factor against the joint opening 2.5; stress in the bolt swings 26 MPa either side of its mean, factor 2.0
+  9,900 rpm: pull on the joint 16.0 kN, on each bolt with bending 10.4 kN. Factor against the joint opening 2.0; stress in the bolt swings 31 MPa either side of its mean, factor 1.6
+Chosen force, 28.0 kN: 24.0 kN left when bedded in and warm; 818 MPa in the neck, 42% of its tensile strength; 475 MPa under the head; 2.8 times the preload would strip the thread
+  9,000 rpm: pull on the joint 13.3 kN, on each bolt with bending 8.6 kN. Factor against the joint opening 2.9; stress in the bolt swings 26 MPa either side of its mean, factor 2.0
+  9,900 rpm: pull on the joint 16.0 kN, on each bolt with bending 10.4 kN. Factor against the joint opening 2.4; stress in the bolt swings 31 MPa either side of its mean, factor 1.6
+Highest force, 30.8 kN: 26.8 kN left when bedded in and warm; 900 MPa in the neck, 46% of its tensile strength; 522 MPa under the head; 2.6 times the preload would strip the thread
+  9,000 rpm: pull on the joint 13.3 kN, on each bolt with bending 8.6 kN. Factor against the joint opening 3.3; stress in the bolt swings 26 MPa either side of its mean, factor 2.0
+  9,900 rpm: pull on the joint 16.0 kN, on each bolt with bending 10.4 kN. Factor against the joint opening 2.7; stress in the bolt swings 31 MPa either side of its mean, factor 1.6

@@ -237,7 +237,7 @@ def main():
                 kept[f"{engine}|{build}|{rpm}|{name}"] = np.array([*a["rod"], *a["main"], *a["thrust"]]).astype("c8")
                 row = dict(engine=engine, build=build, rpm=rpm, case=name)
                 for label, f, area in (("front_rod", a["rod"][0], pin_area), ("rear_rod", a["rod"][1], pin_area), ("left_main", a["main"][0], main_area), ("right_main", a["main"][1], main_area)):
-                    i = int(np.abs(f).argmax())
+                    i = int((np.abs(f) >= np.abs(f).max() * (1 - 1e-9)).argmax())      # the first of equal peaks: without gas load the second turn repeats the first
                     size, way = polar(f[i])
                     row |= {f"{label}_peak_N": round(size), f"{label}_peak_MPa": round(size / area, 1), f"{label}_mean_MPa": round(np.abs(f).mean() / area, 1), f"{label}_at_deg": i, f"{label}_points_deg": round(way)}
                 feed = np.exp(1j * math.radians(g["oil_feed"]))

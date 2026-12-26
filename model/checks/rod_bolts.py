@@ -15,7 +15,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "model"))
 import paths
 
-PRELOAD = 32.3e3                 # N on each bolt, decision D-35
+PRELOAD = 28e3                   # N on each bolt, decision D-60
+SCATTER = 0.10                   # share either way when a bolt is set by its stretch, documented: NASA-STD-5020B, table 3, which gives 0.10 or what tests show, whichever is more
+NASA = "https://standards.nasa.gov/system/files/tmp/2025%20-01-05%20NASA-STD-5020B%20Final%20-Revalidated.pdf"
 TENSILE, FATIGUE = 1965, 50      # MPa. Tensile: 285 ksi, documented (docs/reference/rod-bolts.md). Fatigue: recalled, the stress swing either side of the mean that a rolled M8 thread takes
 MAKER = (0.127, 0.152)           # mm of stretch that CP-Carrillo's sheet gives for this bolt in its steel rods, documented (same page)
 SETTLE = 0.006                   # mm lost as the faces bed in, recalled: usual guide figure for a machined joint
@@ -57,23 +59,23 @@ def pull(rpm):
     return w2 * crank * ((masses["piston_group"] + bush[1]) * (1 + ratio) + half[1] * (1 + ratio * share)) / 1000
 
 
-preload = PRELOAD
 give = (4 / shank + (start - 4) / necked + (grip - start + hold / 3) / core) / MODULUS     # mm for each N; the flare under the head counts as 4 mm of full shank, and a third of the engaged thread stretches too
 seat = under / (MODULUS_TI * ear)
 share = seat / (seat + give)                                             # part of the working load that the bolt feels
-stretch = preload * give
 settled = SETTLE / (give + seat)
 warmed = (BOLT - TITANIUM) * 1e-6 * WARM * grip / (give + seat)
-left = preload - settled - warmed
-print(f"Rod bolt M{d:g} x {pitch:g}, necked to {2 * neck:g} mm, {hold:g} mm of thread engaged in titanium. By hand; most strengths recalled.")
-print(f"  Preload {preload / 1e3:.1f} kN (D-35): {preload / necked:.0f} MPa in the neck, {preload / necked / TENSILE:.0%} of its tensile strength. The bolt is then {stretch * 1000:.0f} micrometres longer.")
-print(f"  The maker's stretch, {MAKER[0] * 1000:.0f} to {MAKER[1] * 1000:.0f} micrometres, would give {MAKER[0] / give / 1e3:.0f} to {MAKER[1] / give / 1e3:.0f} kN if the neck is as drawn")
-print(f"  Lost as the joint beds in ({SETTLE * 1000:.0f} micrometres) {settled / 1e3:.1f} kN; lost when {WARM} K warmer {warmed / 1e3:.1f} kN; left {left / 1e3:.1f} kN")
-print(f"  Pressure under the head {preload / (math.pi / 4 * (head ** 2 - clear ** 2)):.0f} MPa, against {TI_YIELD} MPa yield of the titanium")
 strip = math.pi * d * hold * 0.6 * 0.577 * TI_YIELD
-print(f"  Load that would strip the titanium thread about {strip / 1e3:.0f} kN, {strip / preload:.1f} times the preload")
-for rpm in (limit, 1.1 * limit):
-    load = pull(rpm) / 2 * PRY
-    swing = share * load / 2 / core
-    print(f"  {rpm:,.0f} rpm: pull on the joint {pull(rpm) / 1e3:.1f} kN, on each bolt with bending {load / 1e3:.1f} kN. Factor against the joint opening "
-          f"{(left - CRUSH) / ((1 - share) * load):.1f}; stress in the bolt swings {swing:.0f} MPa either side of its mean, factor {FATIGUE / swing:.1f}")
+print(f"Rod bolt M{d:g} x {pitch:g}, necked to {2 * neck:g} mm, {hold:g} mm of thread engaged in titanium. By hand; most strengths recalled.")
+print(f"  Preload {PRELOAD / 1e3:.1f} kN (D-60), set by a stretch of {PRELOAD * give * 1000:.0f} micrometres. The force may be {SCATTER:.0%} either side ({NASA}, table 3)")
+print(f"  The maker's stretch, {MAKER[0] * 1000:.0f} to {MAKER[1] * 1000:.0f} micrometres, would give {MAKER[0] / give / 1e3:.0f} to {MAKER[1] / give / 1e3:.0f} kN if the neck is as drawn")
+print(f"  Lost as the joint beds in ({SETTLE * 1000:.0f} micrometres) {settled / 1e3:.1f} kN; lost when {WARM} K warmer {warmed / 1e3:.1f} kN")
+print(f"  Load that would strip the titanium thread about {strip / 1e3:.0f} kN; yield of the titanium under the head {TI_YIELD} MPa")
+for name, preload in (("Lowest", PRELOAD * (1 - SCATTER)), ("Chosen", PRELOAD), ("Highest", PRELOAD * (1 + SCATTER))):
+    left = preload - settled - warmed
+    print(f"{name} force, {preload / 1e3:.1f} kN: {left / 1e3:.1f} kN left when bedded in and warm; {preload / necked:.0f} MPa in the neck, {preload / necked / TENSILE:.0%} of its tensile strength; "
+          f"{preload / (math.pi / 4 * (head ** 2 - clear ** 2)):.0f} MPa under the head; {strip / preload:.1f} times the preload would strip the thread")
+    for rpm in (limit, 1.1 * limit):
+        load = pull(rpm) / 2 * PRY
+        swing = share * load / 2 / core
+        print(f"  {rpm:,.0f} rpm: pull on the joint {pull(rpm) / 1e3:.1f} kN, on each bolt with bending {load / 1e3:.1f} kN. Factor against the joint opening "
+              f"{(left - CRUSH) / ((1 - share) * load):.1f}; stress in the bolt swings {swing:.0f} MPa either side of its mean, factor {FATIGUE / swing:.1f}")

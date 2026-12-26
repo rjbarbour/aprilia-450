@@ -1,0 +1,16 @@
+partdown 2
+part "Alternator stator winding" {
+  material "Copper wire and insulation" (density: 0.0052 g/mm3)
+  color "#b06a2c"
+  bought
+  designation "Eighteen coils of 11 turns, 1.12 mm copper wire of class 220, six coils in series for each phase, star, impregnated, made to order"
+  // why: each tooth carries 11 turns in two layers, six turns next to the tooth and five over them. The inner layer starts nearer the axis, where the slot is too narrow for two layers. Every third coil belongs to the same phase, and the six coils of a phase are in series (#286, D-74)
+  // The drawn block of each coil holds its wire, 0.4 mm of insulation on the tooth and the resin. Its density is the calculated mass of these over the drawn volume
+  sketch outer_plan on yz(13) { outer = spin(rect(6.2, 12.66, center: [39.3, 0]), count: 18) }
+  outer = extrude(outer_plan, 20)
+  sketch inner_plan on yz(14.4) { inner = spin(rect(7.5, 10.2, center: [38.65, 0]), count: 18) }
+  inner = extrude(inner_plan, 17.2)
+  sketch tooth_plan on yz(30) { tooth = spin(rect(12, 7, center: [38.5, 0]), count: 18) }
+  tooth_holes = cut(tooth_plan, depth: 14)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

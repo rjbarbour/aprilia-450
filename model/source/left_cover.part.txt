@@ -33,13 +33,13 @@ part "Alternator cover" {
   sketch screw_boss_plan on yz(95) { bosses = circle(r: 6.5, center: [-98.4, 57]) + circle(r: 6.5, center: [7.7, 119.1]) + circle(r: 6.5, center: [52.9, 98.7]) + circle(r: 6.5, center: [99, 67.3]) + circle(r: 6.5, center: [83.2, -0.2]) + circle(r: 6.5, center: [51.8, -55.2]) + circle(r: 6.5, center: [-20, -82]) + circle(r: 6.5, center: [-84, -69.6]) + circle(r: 6.5, center: [-133.7, -50.1]) + circle(r: 6.5, center: [-139.7, 2.6]) + (slot(from: [-61.8, 114.4], to: [-55.3, 108.9], width: 13) - offset(chest_shape(1), -5)) }
   screw_bosses = extrude(screw_boss_plan, 8)
   // end of screw bosses
-  // why: three pads carry the stator, and a ring 9 mm long enters its bore to centre it in the rotor. The stator hung in space before
-  sketch stator_pad_plan on yz(face + 33) { pads = spin(circle(d: 14, center: [27, 0]), count: 3) }
-  stator_pads = extrude(stator_pad_plan, 8)
-  sketch stator_ring_plan on yz(face + 31) { ring = circle(r: 19.9) - circle(r: 17) }
-  stator_ring = extrude(stator_ring_plan, 10)
-  frame stator_face = place(origin: [face + 33, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
-  // why: the holes were 9.5 mm deep and left 1.5 mm to the outside, most of which the drill's point would have taken. Finish them with a bottoming tap
+  // why: three pads 11 mm high carry the stator, and a ring enters its bore by 2.5 mm to centre it in the rotor. They reach further in since the stator became shorter (#286, D-74)
+  sketch stator_pad_plan on yz(face + 29) { pads = spin(circle(d: 14, center: [27, 0]), count: 3) }
+  stator_pads = extrude(stator_pad_plan, 12)
+  sketch stator_ring_plan on yz(face + 26.5) { ring = circle(r: 19.9) - circle(r: 17) }
+  stator_ring = extrude(stator_ring_plan, 14.5)
+  frame stator_face = place(origin: [face + 29, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  // why: the holes stop inside the pads, 7 mm short of the outside
   stator_taps = hole(stator_face, at: ring(center: [0, 0], d: 54, count: 3), thread: "M5", depth: 8, thread_depth: 7)
   frame sensor_face = place(origin: [124, 70 * sensor_c, 70 * sensor_s], z: [0, sensor_c, sensor_s], x: [1, 0, 0])
   sensor_tap = hole(sensor_face, at: [0, 0], thread: "M10x1", depth: 16)
