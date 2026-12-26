@@ -159,7 +159,7 @@ What the bearings and jets would take from the pump, with the oil hot. Litres a 
 | Two main bearings, groove in the upper half | 0.5 | 1.0 | 1.5 | 1.6 |
 | Two rod bearings | 0.2 | 0.6 | 0.9 | 1.0 |
 | Two cylinder heads, each through its jet | 1.3 | 1.8 | 2.1 | 2.1 |
-| Four piston jets, two for each piston | 0.0 | 3.4 | 4.1 | 4.1 |
+| Four piston jets, two for each piston | 0.0 | 3.4 | 4.2 | 4.2 |
 | **Sum** | **1.9** | **6.8** | **8.6** | **8.9** |
 | Flow to carry the heat for a rise of 20 K |  |  | 7.9 | 12.3 |
 
@@ -189,7 +189,7 @@ Speed of the oil in the drilled passages at the rev limit, and the pressure lost
 |---|---|---|---|---|---|
 | Tank feed union (suction) | 12 | 12 | 1.8 | 2 | 8 |
 | Tank feed slot to the pump (suction) | 17 x 7 | 12 | 1.7 | 2 | 16 |
-| Well to the scavenge pump (suction) | 9 | 31 | 8.1 | 18 | 18 |
+| Well to the scavenge pump (suction) | 9 | 31 | 8.1 | 17 | 18 |
 | Pump to filter (pressure) | 6 | 12 | 7.3 |  |  |
 | Clean gallery (pressure) | 8 | 12 | 4.1 |  |  |
 | Strainer in the well (suction) | 107 mm² of holes | 31 | 4.8 | 9 |  |
@@ -200,7 +200,7 @@ Outside air can push with about 100 kPa at most, and a pump stops filling well b
 
 | State | Flow to the bearings, heads and piston jets, l/min | Lost, pump to filter | Lost in the filter element | Lost on the way round the cooler, without its core | Lost in the clean gallery | Left for the bearings |
 |---|---|---|---|---|---|---|
-| Hot, 9,000 rpm, no bypass | 9.87 | 33 | 9 | 65 | 9 | 484 |
+| Hot, 9,000 rpm, no bypass | 9.90 | 33 | 9 | 66 | 8 | 484 |
 | Near 0 °C, 1,900 rpm, no bypass | 0.94 | 97 | 181 | 0 | 21 | 302 |
 | Near 0 °C, 5,000 rpm, no bypass | 1.12 | 114 | 214 | 0 | 25 | 247 |
 | Near 0 °C, 5,000 rpm, with a bypass | 1.35 | 138 | 100 | 0 | 30 | 332 |
@@ -219,12 +219,12 @@ With hot oil at the rev limit the bearings get about 484 kPa, so the 400 kPa use
 | 5,000 | Inlet | 2 | 265 | 103 | 35 | 15 | 111 | 0.79 |
 | 5,000 | Front exhaust | 1 | 297 | 103 | 13 | 11 | 169 | 0.97 |
 | 5,000 | Pipe | 1 | 265 | 101 | 5 | 24 | 135 | 0.87 |
-| 9,000 | Inlet | 2 | 404 | 103 | 66 | 26 | 209 | 1.08 |
+| 9,000 | Inlet | 2 | 410 | 103 | 68 | 26 | 213 | 1.09 |
 | 9,000 | Front exhaust | 1 | 475 | 103 | 26 | 20 | 325 | 1.35 |
-| 9,000 | Pipe | 1 | 404 | 101 | 9 | 40 | 255 | 1.19 |
+| 9,000 | Pipe | 1 | 410 | 101 | 9 | 40 | 259 | 1.20 |
 
 
-The oil for the rear valves and the rear cylinder head passes behind the left main bearing's shell. The pressure there is 281 of the gallery's 302 kPa at 5,000 rpm and 436 of the gallery's 484 kPa at 9,000 rpm.
+The oil for the rear valves and the rear cylinder head passes behind the left main bearing's shell. The pressure there is 281 of the gallery's 302 kPa at 5,000 rpm and 439 of the gallery's 484 kPa at 9,000 rpm.
 
 
 Each spring opens its valve at 200 kPa and lets the ball lift by 0.6 mm. It has to keep that lift before its coils touch, and stay under a shear stress of about 945 MPa (recalled for spring wire).

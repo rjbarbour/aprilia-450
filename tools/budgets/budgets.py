@@ -476,6 +476,14 @@ def demand(pressure, viscosity, half, rpm, hot=True):
     return dict(mains=mains, rods=rods, heads=heads, pistons=piston_flow(pressure, viscosity, (mains + rods) / 2, heads / 2))
 
 
+def friction(re):
+    """Darcy's friction factor of a smooth round pipe. Blasius's formula for turbulent flow starts at a Reynolds number of 4,000. From 2,300, where laminar flow ends, the factor rises to it in a straight line, so that the loss has no step."""
+    smooth, rough = lambda x: 64 / x, lambda x: 0.316 / x ** 0.25
+    if re <= 2300:
+        return smooth(re)
+    return rough(re) if re >= 4000 else smooth(2300) + (rough(4000) - smooth(2300)) * (re - 2300) / 1700
+
+
 def way_loss(bore, length, entry, flow, viscosity, area=None):
     """Pressure lost in one oilway, kPa. mm, mm2, l/min and Pa s in; `entry` covers its entry, turns and exit. A way that is not round has its own area, and as its bore the round one with the same share of wall."""
     rho = get("oil", "density")
@@ -483,8 +491,7 @@ def way_loss(bore, length, entry, flow, viscosity, area=None):
     if not v:
         return 0.0
     re = rho * v * bore / 1000 / viscosity
-    f = 64 / re if re < 2300 else 0.316 / re ** 0.25
-    return (entry + f * length / bore) * rho * v ** 2 / 2 / 1000
+    return (entry + friction(re) * length / bore) * rho * v ** 2 / 2 / 1000
 
 
 def pipe_loss(name, length, flow, viscosity, entry=1.5):
@@ -678,8 +685,7 @@ def oil(cruise, full):
         q, mixed = deliver[end] * extra, rho / extra
         v = q / 60000 / (area * 1e-6)
         re = mixed * v * bore / 1000 / (visc[2] / 1000)
-        f = 64 / re if re < 2300 else 0.316 / re ** 0.25
-        hot = (1.5 + f * length / bore) * mixed * v ** 2 / 2 / 1000
+        hot = (1.5 + friction(re) * length / bore) * mixed * v ** 2 / 2 / 1000
         q_cold = deliver[0] / 60000       # oil alone
         freezing = 32 * cold * length / 1000 * q_cold / (area * 1e-6) / (bore / 1000) ** 2 / 1000
         suction = "suction" in name

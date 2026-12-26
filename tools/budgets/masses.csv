@@ -448,11 +448,11 @@ lube.jet_valve,8.4
 lube.exhaust_jet_valve,8.4
 lube.jet_pipe,8.8
 lube.pipe_valve,8
-lube.pipe_valve_ring,0.2
-lube.front_piston_jet,1.5
-lube.rear_piston_jet,1.8
-lube.front_exhaust_piston_jet,1.6
-lube.rear_exhaust_piston_jet,1.6
+lube.pipe_valve_ring,0.22
+lube.front_piston_jet,1.3
+lube.rear_piston_jet,1.5
+lube.front_exhaust_piston_jet,1.4
+lube.rear_exhaust_piston_jet,1.4
 lube.breather_union,16.1
 lube.tank_vent_union,16.1
 lube.crank_breather_union,16.1

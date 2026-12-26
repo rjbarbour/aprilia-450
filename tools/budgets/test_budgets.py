@@ -17,6 +17,19 @@ class PistonJets(unittest.TestCase):
                         else:
                             self.assertLess(before - sum(lost), 0.05)
 
+    def test_flows_settle_where_the_flow_turns_turbulent(self):
+        """The friction factor has no step, so the rounds settle at every pressure. 344 and 392 kPa with 7 mPa s once failed."""
+        for viscosity in (5, 7, 9, 12, 20):
+            for supply in range(200, 641, 8):
+                with self.subTest(viscosity=viscosity, supply=supply):
+                    budgets.jet_valves(supply, viscosity, 1.4, 1.05)
+        for supply in (344, 392):
+            self.assertGreater(sum(budgets.demand(supply, 7, True, 9000).values()), 0)
+
+    def test_friction_has_no_step(self):
+        for re in (2300, 4000):
+            self.assertAlmostEqual(budgets.friction(re - 0.01), budgets.friction(re + 0.01), delta=1e-5)
+
     def test_springs_open_their_valves_at_the_set_pressure(self):
         for which in budgets.get("oil", "valve_jets"):
             force, stiffness, _, free, _, _ = budgets.valve_spring(which)

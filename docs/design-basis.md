@@ -17,7 +17,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 9. **These material choices should be looked at again:** the piston alloy, and magnesium for covers that carry a joint or a bearing (section 13).
 10. **An adventure tuning is proposed beside the sport one.** It would make an oil cooler necessary on both engines for hours at 70 mph, and would need planned renewal of the modified engine's pistons (section 15). The owner has not confirmed its figures.
 11. **These parts of the custom engine are calculated to be below their strength target, or have almost nothing in hand.** The factors are calculated and the target of 1.5 is assumed. The section named in each line gives the sources:
-   - The piston needs oil jets on both sides of its pin, which are now drawn (D-72). With them its lowest fatigue factor, at the roots of the ring grooves, is 1.55 at 7,000 rpm and 1.35 at 9,000 rpm, against 1.5 (calculated, D-72). It does not meet the target at 9,000 rpm. Issues #250 and #316 look for the remedy.
+   - The piston needs oil jets on both sides of its pin, which are now drawn (D-72). With them its lowest fatigue factor, at the roots of the ring grooves, was 1.55 at 7,000 rpm and 1.35 at 9,000 rpm, against 1.5 (calculated, D-72). It did not meet the target at 9,000 rpm. The jets now get more pressure (issue #316), and a thicker wall behind the grooves gives 1.61 at 9,000 rpm (calculated for issue #250). That piston is not in the model yet.
    - The primary gears have about 1% in hand against pitting of the tooth faces over 500 hours. In bending they reach 1.60 (D-54, section 10).
    - The alternator rotor's joint passes 1.12 times its highest torque by friction, and 1.48 times with retaining compound (D-52, section 4).
    - The left end wall of the gearbox, now thicker, has a fatigue factor of 1.51 in second gear at 47.5 N m, against 1.5 (D-63, section 9).
@@ -32,7 +32,7 @@ Each figure carries its evidence status. "Calculated" here nearly always means c
 | Relief valve, thermostat valve and the springs of the piston oil jets' valves | #296 | Section 7 |
 | Radiators, thermostat and their hoses | #297 | Section 8 |
 | Cases: lower rear mounts, and a solve of the whole case with the firing loads on the drawn shape | #14 | Section 9 |
-| Piston: its ring grooves miss the fatigue target at 9,000 rpm (1.35 against 1.5, calculated), and depend on the cooling by the oil jets, which is calculated for a flat plate (D-72) | #250, #316 | Section 13 |
+| Piston: its ring grooves miss the fatigue target at 9,000 rpm (1.35 against 1.5, calculated before the jets got more pressure), and depend on the cooling by the oil jets, which is calculated for a flat plate (D-72) | #250, #316 | Section 13 |
 | Alternator: stator, magnets and electrical output; a test of the rotor's joint and of the crank position sensor | #286 | Sections 4 and 11 |
 
 Sections 10 to 12 are short because their parts are bought or carried over.
@@ -363,7 +363,7 @@ Both engines have a dry sump: a feed pump, a scavenge pump on the same shaft, an
 | Feed pump | not known | 1.7 cm³ a turn, which gives 12.3 l/min at 9,000 rpm (calculated, same). The drawn rotors sweep 1.77 cm³ (calculated from their shapes, D-72) |
 | Relief valve | not known | 6 bar (assumed, D-72, [`model/README.md`](../model/README.md)) |
 | Scavenge against feed | 2.4 to 1 (calculated from the 19 mm and 8 mm rotor pairs in [`data/bom.md`](../data/bom.md); that the longer pair is the scavenge pump is inferred) | about 3.3 to 1, because the relief valve spills into the pump's inlet (D-64). The ratio comes from the scavenge sets sized in [`tools/budgets`](../tools/budgets/results.md) (calculated) |
-| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.13 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** keep this size and change it at every oil change (D-64) |
+| Oil filter | original | about 71 cm² of paper (calculated from the drawn size), which passes 0.14 l/min for each cm² at 9,000 rpm (calculated, [`tools/budgets`](../tools/budgets/results.md)). Usual car filters pass 0.06 to 0.1 (recalled, [`inputs.json`](../tools/budgets/inputs.json)). **Proposal:** keep this size and change it at every oil change (D-64) |
 
 **Basis, custom engine.** These requirements are drawn:
 
