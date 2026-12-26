@@ -447,7 +447,8 @@ lube.right_chest_strainer,0.35
 lube.jet_valve,8.4
 lube.exhaust_jet_valve,8.4
 lube.jet_pipe,8.8
-lube.pipe_valve,8.2
+lube.pipe_valve,8
+lube.pipe_valve_ring,0.2
 lube.front_piston_jet,1.5
 lube.rear_piston_jet,1.8
 lube.front_exhaust_piston_jet,1.6

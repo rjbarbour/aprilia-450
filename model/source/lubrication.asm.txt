@@ -97,6 +97,8 @@ assembly "Lubrication" {
   joint jet_pipe_in = fixed(world, jet_pipe.world, same_way: true)
   use pipe_valve = part("pipe_valve.part")
   joint pipe_valve_in = fixed(pipe_valve_seat, pipe_valve.seat, same_way: true, offset_a: place(origin: [0, 0, 7], z: [0, 0, 1]))
+  use pipe_valve_ring = part("pipe_valve_ring.part")
+  joint pipe_valve_ring_in = fixed(pipe_valve.seat, pipe_valve_ring.seat, same_way: true)
   use front_piston_jet = part("piston_jet.part", reach: 12.17, turn: 107.58 deg)
   joint front_piston_jet_in = fixed(front_jet_seat, front_piston_jet.seat, same_way: true)
   use rear_piston_jet = part("piston_jet.part", reach: 15.53, turn: 114.35 deg)
