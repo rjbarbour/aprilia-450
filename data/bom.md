@@ -8,13 +8,13 @@ This is a draft for a design study. Sources are proposals, not choices. Prices a
 
 |  | Modified original | Custom engine |
 | --- | --- | --- |
-| Lines | 57 | 268 |
-| Bodies counted in the model | no model | 586 |
+| Lines | 57 | 269 |
+| Bodies counted in the model | no model | 587 |
 | Standard XV part | 40 | 34 |
 | Aprilia parts bin | 0 | 0 |
 | Global parts bin | 0 | 25 |
 | Off the shelf | 12 | 128 |
-| Custom | 5 | 81 |
+| Custom | 5 | 82 |
 
 The rows from "Standard XV part" down count lines, not pieces.
 
@@ -172,9 +172,10 @@ Quantity is calculated: the script counts the bodies in the model. Material, pro
 | Oil strainer, alternator chest | 1 |  | Stainless steel | machine | Custom |  |  |
 | Oil strainer, pump pickup | 1 |  | Stainless steel | laser | Custom |  |  |
 | Piston oil jet | 4 |  | Steel | machine | Custom |  | Two for each piston. The four differ in length and angle |
-| Piston jet valve | 2 |  | Steel | machine then heat_treat | Custom |  | Its spring is not calculated |
+| Piston jet valve | 2 |  | Steel | machine then heat_treat | Custom |  | With a 2.7 mm ball and a spring, both sized in tools/budgets and not drawn |
 | Oil pipe to the rear exhaust side jet | 1 |  | Steel | bend then weld | Custom |  |  |
-| Hollow screw with valve for the oil pipe | 1 |  | Steel | machine then heat_treat | Custom |  | Its spring is not calculated |
+| Hollow screw with valve for the oil pipe | 1 |  | Steel | machine then heat_treat | Custom |  | With a 4 mm ball and a spring, both sized in tools/budgets and not drawn |
+| Seat ring for the oil pipe's valve | 1 |  | Steel | machine then heat_treat | Custom |  |  |
 | Oil pump drive gear and shaft | 1 |  | 8620 steel | machine then heat_treat | Custom |  |  |
 | Oil filter element | 1 | Paper cartridge oil filter element, 30 outside x 12 inside x 24 long, flow from outside to inside | Filter paper and steel | bought | Global parts bin |  |  |
 | Oil filter cap | 1 |  | 6061-T6 | turn then mill | Custom |  |  |

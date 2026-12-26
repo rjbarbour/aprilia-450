@@ -1,0 +1,6 @@
+Build of model version 1798244417-5ef5 (model/README.md).
+587 bodies, 40.363 kg. No overlaps at the drawn pose, in the quick look at the meshes. No problem in the build steps.
+The bodies that are new or whose mass differs from version 1798177608-8e28, in grams:
+
+lube.pipe_valve: 8 (was 8.2)
+lube.pipe_valve_ring: 0.2 (new)

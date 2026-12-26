@@ -411,6 +411,7 @@ o.use('jet_valve', 'jet_valve'); o.fix('jet_valve_in', 'jet_valve_seat', 'jet_va
 o.use('exhaust_jet_valve', 'jet_valve'); o.fix('exhaust_jet_valve_in', 'exhaust_valve_seat', 'exhaust_jet_valve.seat')
 o.use('jet_pipe', 'jet_pipe'); o.fix('jet_pipe_in', 'world', 'jet_pipe.world')
 o.use('pipe_valve', 'pipe_valve'); o.fix('pipe_valve_in', 'pipe_valve_seat', 'pipe_valve.seat', off='0, 0, %g' % OIL['jet_pipe_eye'])
+o.use('pipe_valve_ring', 'pipe_valve_ring'); o.fix('pipe_valve_ring_in', 'pipe_valve.seat', 'pipe_valve_ring.seat')
 for which, jet in OIL['piston_jets'].items():
     o.use(which + '_piston_jet', 'piston_jet', reach=jet['reach'], turn='%s deg' % jet['turn']); o.fix(which + '_piston_jet_in', which + '_jet_seat', which + '_piston_jet.seat')
 o.use('breather_union', 'oil_spigot', reach=16); o.fix('breather_union_in', 'breather_seat', 'breather_union.base')

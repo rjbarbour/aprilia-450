@@ -3,7 +3,7 @@ part "Oil jet, piston" {
   material "Steel" (density: 0.00785 g/mm3)
   color "#b9a26a"
   made by machine
-  param jet: length = 1.05 in 0.6..2 "Hole that the oil leaves through"
+  param jet: length = 1.25 in 0.6..2 "Hole that the oil leaves through"
   param shank_d: length = 4 in 3..6 "Shank, which is bonded into the crankcase"
   param reach: length = 11.3 in 8..20 "Middle of the head to the end of the shank"
   param turn: angle = 80 in 40..140 "Oil's direction, from the shank"

@@ -447,7 +447,8 @@ lube.right_chest_strainer,0.35
 lube.jet_valve,8.4
 lube.exhaust_jet_valve,8.4
 lube.jet_pipe,8.8
-lube.pipe_valve,8.2
+lube.pipe_valve,8
+lube.pipe_valve_ring,0.2
 lube.front_piston_jet,1.5
 lube.rear_piston_jet,1.8
 lube.front_exhaust_piston_jet,1.6
@@ -538,7 +539,7 @@ starting.idler_clip_a,0.9
 starting.idler_pin_b,23.4
 starting.idler_clip_b,0.9
 starting.starter_idler_a,119.7
-starting.starter_idler_b,63.3
+starting.starter_idler_b,63
 starting.starter,901.4
 starting.starter_o_ring,0.54
 starting.starter_screw_a,6.8
