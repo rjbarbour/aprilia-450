@@ -1,0 +1,13 @@
+Printed by model/checks/cranking.py. Calculated; the drag, the leak past the rings and the motor's curve are assumed or scaled, as the script says.
+Each cell: slowest crank speed in the third turn, and the longest time for the first two turns, from the worst of 16 places to start from.
+
+| Motor and gears | Torque at the crank, held still | Warm, 5 N m of drag | Cold, 14 N m of drag | Very cold, 18 N m of drag | Warm, one decompressor stuck |
+|---|---|---|---|---|---|
+| 480 W, gears as drawn, 34.2 to 1 | 25 N m | 195 rpm, 0.4 s | stops, then goes on, 2.0 s | never turns over | stops, then goes on, 1.7 s |
+| The same, if the motor gives all of its 480 W, 34.2 to 1 | 33 N m | 251 rpm, 0.4 s | 70 rpm, 0.6 s | stops, then goes on, 1.3 s | stops, then goes on, 1.2 s |
+| 480 W, 10/54 made 11/53, 30.5 to 1 | 22 N m | 192 rpm, 0.4 s | stops, then goes on, 3.8 s | never turns over | stops, then goes on, 1.9 s |
+| 480 W, a higher ratio, 42.0 to 1 | 30 N m | 189 rpm, 0.5 s | 4 rpm, 1.0 s | stops, then goes on, 2.0 s | stops, then goes on, 1.4 s |
+| 480 W, gears before #209, 24.1 to 1 | 17 N m | 158 rpm, 0.7 s | never turns over | never turns over | stops, then goes on, 2.6 s |
+| 600 W, gears before #209, 24.1 to 1 | 22 N m | 258 rpm, 0.4 s | stops, then goes on, 3.8 s | never turns over | stops, then goes on, 1.8 s |
+
+The drag of 14 N m is a mean pressure on the pistons of 3.9 bar.

@@ -1,0 +1,15 @@
+Printed by model/checks/starter_gears.py. Every figure is calculated, unless the script marks it assumed, recalled or documented.
+
+Motor held still: 1.31 N m at the motor, 45 N m at the clutch without losses. Early firing at 40 bar: 159 N m on the crank, 122 N m of it through the clutch.
+Clutch: 333 N m allowed by its maker, which is 7.4 times the first and 2.7 times the second.
+
+| Gear | Teeth, module, shift | Force, N | Root, MPa | Share of 860 MPa | Flank, MPa | Root, early firing, MPa |
+|---|---|---|---|---|---|---|
+| Motor pinion | 9, 1, +0.3 | 291 | 350 | 41% | 1258 | 954 |
+| Single idler | 45, 1, -0.3 | 291 | 316 | 37% | 687 | 862 |
+| Double idler, large | 57, 1, +0.3 | 291 | 216 | 25% | 687 | 588 |
+| Double idler, small | 10, 1.5, +0.4 | 1106 | 495 | 58% | 1475 | 1351 |
+| Clutch gear | 54, 1.5, -0.4 | 1106 | 461 | 54% | 1475 | 1257 |
+
+The single idler's teeth bend both ways in each turn, so their long-life limit is about 0.7 of the others' (recalled). The long-life limit for the flank is about 1500 MPa (recalled).
+Metal between the small gear's root and its 9.02 mm bore: 1.71 mm.

@@ -4,7 +4,7 @@ Written by `budgets.py`; do not edit by hand. Every figure is calculated from th
 
 ## Mass
 
-Model version 1798244417-5ef5. 587 bodies, **40.36 kg as drawn**, against 32.4 kg claimed for the original.
+Model version 1798244417-5ef5. 587 bodies, **40.37 kg as drawn**, against 32.4 kg claimed for the original.
 
 | Group | kg | Share | Heaviest bodies, kg |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Model version 1798244417-5ef5. 587 bodies, **40.36 kg as drawn**, against 32.4 k
 | Rear cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Front cylinder, head and valve gear | 5.06 | 13% | head 2.04, barrel 0.75, cam 0.32 |
 | Crank, rods and pistons | 4.70 | 12% | crank 2.76, rear piston 0.23, front piston 0.23 |
-| Starter and generator | 3.48 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
+| Starter and generator | 3.49 | 9% | starter 0.90, rotor 0.85, stator 0.80 |
 | Oil pump, filter and unions | 2.14 | 5% | cooler 0.89, cooler bracket 0.16, oil pump gear 0.12 |
 | Covers, guard and spacer | 1.66 | 4% | right cover 0.61, left cover 0.46, release shaft 0.12 |
 | Timing drive | 0.88 | 2% | lay shaft 0.20, lay gear 0.20, lay sprocket left 0.11 |
@@ -74,7 +74,7 @@ Every change of step 1 is now drawn or dropped. Step 2 is held in reserve, becau
 | 2 | 2 | Case joint screws in Ti-6Al-4V | 188 | Clamp load at the case joint, item 3 of issue #14 | Medium: standard sizes from a motorsport supplier | Low to medium: thread seizure |
 | 3 | 2 | Clutch cover walls 3 mm instead of 4 | 153 (73 to 183) | Foundry minimum for magnesium, oil sealing at the joint, and drumming | Low | Medium: noise and sealing cannot be settled by calculation |
 | 4 | 2 | Screws of the side covers, valve covers and water pump in Ti-6Al-4V | 157 | Tightening torque in magnesium threads, and corrosion between the two metals | Medium: standard sizes from a motorsport supplier | Low to medium |
-| 5 | 3 | Starter motor of the Honda CRF450X size in place of the 0.6 kW stand-in, with a higher gear ratio | 176 (0 to 222) | The motor's own power and pinion, then model/checks/cranking.py with one decompressor stuck; room for a ratio of about 32 to 1 instead of 24 | Low: a starter is bought either way, but the idler and the starter clutch's gear change | High until the motor's power is known: a smaller motor on the present gears is calculated not to turn a cold engine |
+| 5 | 3 | The Yamaha WR450F's starter motor in place of the stand-in | 94 (0 to 123) | Room for a motor 147 mm long beside the oil cooler's second boss, a hole of 30 mm for its nose, and the width of its body (#209, D-75) | Low: a starter is bought either way | Medium: it does not fit the model yet, and the drag of a cold engine is assumed |
 | 6 | 3 | Case halves in magnesium | 1,500 (1,000 to 2,000) | Everything on issue #14 again, with creep at the screws and studs and the fit of bearings in a hot case | High: different foundry, coating, and thicker walls | High: the aluminium bearing wall already misses its fatigue target, and magnesium is weaker and less stiff |
 
 Basis of each saving, by its number:
@@ -83,7 +83,7 @@ Basis of each saving, by its number:
 2. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
 3. Assumed, from the wall thickness measured in the model.
 4. Calculated, fraction from the densities, 4.43 g/cm3 for Ti-6Al-4V (recalled) and 7.85 for steel (model).
-5. Documented: 1.6 lb in https://www.happy-trail.com/arrowhead-05-17-crf-450-x-starter-410-54202.html, for an aftermarket motor. Another seller gives 0.964 kg, which would save nothing. The outer figures are assumed.
+5. Documented for a copy: 0.778 and 0.807 kg on two pages of https://www.oro2u.com. The first figure is assumed: the real motor may be as heavy as the stand-in.
 6. Assumed: the same shape would save 32%, and thicker walls would take back about half.
 
 | Account, complete and dry with the oil cooler | kg |

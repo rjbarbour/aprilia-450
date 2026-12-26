@@ -499,7 +499,7 @@ A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect th
 
 | Item | Modified original | Custom engine | Status |
 |---|---|---|---|
-| Starter | original, 480 W | about 600 W, a complete drive from one donor engine | original documented, reference data section 2; custom a proposal in [`data/bom.md`](../data/bom.md) |
+| Starter | original, 480 W | 480 W through gears of 34 to 1; the Yamaha WR450F's motor is the first choice and does not fit yet (D-75) | original documented, reference data section 2; custom a proposal, with the motor's power documented |
 | Decompressor | original, kept free | a pin in each exhaust lobe, meant to let go at about 1,540 rpm (D-22) | failure record, failure 8; calculated |
 | Crank position sensor | original | Bosch Motorsport IS-C inductive sensor in the alternator cover, reading eleven teeth and one gap on the rotor (D-52) | drawn, not tried; [`build.txt`](../model/checks/results-1798158310-d662/build.txt) |
 | Generator | 350 W | 372 W (254 to 538) at idle, and more than the highest load at 9,000 rpm | original documented, reference data section 2; custom calculated for the stator and magnets of D-74, [`tools/alternator`](../tools/alternator/results.md) |
@@ -512,7 +512,7 @@ A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect th
 1. **The custom engine's generator should cover the load at idle,** except with the highest estimate of the load and the lowest of the output, where it falls 13 W short (D-74). It needs a regulator that opens the circuit. One that shorts the winding would overheat it. Measure the output at idle on a running engine.
 2. **Ask the maker whether the engine computer supports uneven firing before buying it.** At least one maker lists it as "application dependent" (documented, same survey).
 3. **Whether the original computer accepts a new rev limit is not confirmed.** If it does not, the modified engine needs another computer or another way to hold 10,000 rpm.
-4. **No starting torque has been calculated,** so neither starter is shown to be big enough for a cold engine.
+4. **The custom engine's starter has little in hand when cold.** With 14 N m of drag (assumed) the 480 W motor is calculated to stop for a moment and then go on, with two turns in up to 2.0 s. With 18 N m it may not turn the engine ([`cranking.txt`](../model/checks/results-209/cranking.txt), D-75). Measure the drag of a cold engine before buying a motor. Nothing has been calculated for the original's starter.
 
 ## 12. Purchased parts
 

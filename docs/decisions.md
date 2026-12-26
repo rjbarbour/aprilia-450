@@ -977,9 +977,9 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 | Alternative | Why it was not chosen |
 |---|---|
 | A 13 mm bore in the camshafts instead of 9 (#211) | The decompressor's shaft runs in the 9 mm bore, and the drive end of the bore has an M10 thread. Only 42 mm between them is free, and no ordinary tool can reach it |
-| The Honda CRF450X's starter motor (#209) | No published power was found, and two sellers give 0.73 and 0.964 kg. On the drawn gears a motor smaller than the 600 W stand-in is calculated to stop on a cold engine (`model/checks/cranking.py`, with an assumed motor curve and assumed drag) |
+| The Honda CRF450X's starter motor (#209) | No published power was found, and two sellers give 0.73 and 0.964 kg. On the gears drawn then, a motor of 480 W is calculated not to turn a cold engine (`model/checks/cranking.py`, with a scaled motor curve and assumed drag). D-75 changes the gears |
 
-**Not covered.** A knock on a hose tail, and wear of the narrower teeth over the engine's life. The 600 W stand-in itself is calculated to stop on a cold engine from half of the starting positions; #209 holds that question.
+**Not covered.** A knock on a hose tail, and wear of the narrower teeth over the engine's life. The starter's gears were changed later, because the drawn ones were too slow for a cold engine (#209, D-75).
 
 **Interface.** No frame mount, output shaft or port face moves.
 
@@ -1175,6 +1175,46 @@ Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner,
 **Interface.** No frame mount, output shaft or port face moves.
 
 Reversal: a measured charge at idle below the load; a winding that runs above its class of 220 °C; or a published stator that fits this rotor and gives the loads. The version to go back to is `1798177608-8e28`.
+
+## D-75 Gears of 34 to 1 and a listed clutch size for the custom engine's starter (2026-12-26)
+
+Drafting choice made by Claude under section 6 of `INTENT.md`, not by the owner, for issue #209. Nothing has been built or tested. Torques, speeds and stresses are calculated, in [`cranking.txt`](../model/checks/results-209/cranking.txt) and [`starter_gears.txt`](../model/checks/results-209/starter_gears.txt), unless marked. Tooth counts and sizes are chosen in drafting and defined in the starter's part files.
+
+**Result.** With the new gears, a 480 W motor is calculated to turn a cold engine. The crank stops for a moment at the first compressions and goes on when gas has leaked past the piston rings. Two turns then take up to 2.0 s. With the old gears of 24.1 to 1 the same motor never turned it. This corrects a fault. It does not make the engine lighter.
+
+| Motor and gears | Torque at the crank with the motor held still | Warm, 5 N m of drag | Cold, 14 N m of drag |
+|---|---|---|---|
+| 480 W, 34.2 to 1, new | 25 N m | 195 rpm | stops for a moment, two turns in 2.0 s |
+| The same, if the motor gives all of its 480 W | 33 N m | 251 rpm | 70 rpm, two turns in 0.6 s |
+| 480 W, 24.1 to 1, old gears | 17 N m | 158 rpm | never turns over |
+| 600 W, 24.1 to 1, old gears | 22 N m | 258 rpm | stops for a moment, two turns in 3.8 s |
+
+- **Power.** 480 W is what the original engine's starter gives (documented, reference data section 2), and what the Yamaha WR450F's gives (documented, [its service manual](https://www.manualslib.mx/manual/79904/Yamaha-Wr450fr.html?page=107)). No maker's curve was found for either. The curve here is scaled from a published 0.25 kW motorcycle starter, whose lowest promised figures give 74% of the power on its label ([data](http://vps2.allproducts.com/traffic/gallon/10-gy-801.html)). The row with all of the 480 W shows how much depends on this.
+- **Gears.** The motor's pinion has 9 teeth instead of 12. The single idler has 45 instead of 42. The double idler has 57 and 10 instead of 60 and 11, and the clutch gear has 54 instead of 53. No shaft moves. The small gears are made larger and their partners smaller by the same amount, 0.3 of a module in the first stage and 0.4 in the second, so that the small teeth are not cut away at the root. The tips of the 45-tooth gear are 0.2 mm short, because full tips would reach past the end of the pinion's flanks.
+- **Comparison with other engines.** Honda's parts lists give tooth counts that multiply to 27 to 1 for both the CRF450X of 2006 ([list](https://www.partzilla.com/catalog/honda/motorcycle/2006/crf450x-a-crf450x/starting-clutch)) and the CRF450R of 2020 ([list](https://www.partzilla.com/catalog/honda/motorcycle/2020/crf450r/starting-clutch)), if their motors have 9 teeth (inferred). The original Aprilia's later gears, 9/55, 22 and 52, would give 35 to 1 with a 9-tooth motor (inferred).
+- **Clutch.** The sprag cage is 13 mm wide instead of 10. GMN lists this size, FE 8038 Z 13, for the same two tracks at 333 N m ([catalogue](https://www.ahrinternational.com/PDF_catalogues/GMN/Freilaeufe_Klemmkoerper400-8000_eng.pdf), documented), and lists none narrower in the series without a speed limit. To make room, the web of the clutch gear is 2 mm thick instead of 3, and the clutch ring is 1 mm longer.
+- **Strength.** At 480 W the motor puts at most 45 N m on the clutch. The highest stress at a tooth's root is then 495 MPa, in the 10-tooth gear, against 860 for long life in case-hardened steel (recalled).
+- **Thin rim, open.** Only 1.7 mm of metal lies between the roots of the 10-tooth gear and its 9 mm bore. ISO 6336 can raise the stress of so thin a rim by up to about 2.4 times, which would make 495 MPa about 1,180 (calculated in the review for #186). The pin in the bore and the large gear beside it should hold the rim, so the true figure is probably lower. A starter gear also turns for only a few seconds at a time. This gear should be made in one piece with its shaft, or a torque limiter added, before the drive is built.
+- **Early firing.** If a cylinder fires early at 40 bar (assumed) and turns the crank backwards, about 122 N m passes through the clutch. That is 2.7 times less than its rating. The same gear then has about 1,350 MPa at its root, before the effect of its thin rim. Suzuki fits its RMX450Z with a torque limiter that slips at 9 to 24 N m (documented, its service manual). No limiter is drawn here.
+
+**The motor itself is still a stand-in.** The WR450F motor is the first choice, because its power, 9 teeth, direction of turning and mass of 0.78 to 0.81 kg are published ([first seller](https://www.oro2u.com/starter-motor-wr450f-wrf-5tj-81890-00-00-5tj-81890-20-00-smu0349), [second](https://www.oro2u.com/starter-motor-wr450f-wrf-5tj-81890-00-00-5tj-81890-20-smu0349)). It turns clockwise (documented). Seen from the pinion, that is the way this engine needs (inferred from the gears). It does not fit yet:
+
+1. It is 147 mm long over all (documented). The stand-in is 108 mm. The end of the real motor would meet the oil cooler's second boss on the right case half.
+2. Its nose is 29.8 mm across and 16.3 mm long (documented). The hole in the left case half is 26.1 mm, and the gears stand 12.5 mm from the case's face.
+3. The width of its body and the places of its two holes were not found in published data. They have to be measured on a motor.
+
+| Alternative | Why it was not chosen |
+|---|---|
+| 30.5 to 1, keeping the clutch gear | The cold engine then takes up to 3.8 s for two turns, close to the original's limit of 6 s of cranking (documented, technical note 027-2006) |
+| 42 to 1 | It turns a cold engine without a long stop, but needs another pair of gears or larger ones that touch the crank. The warm engine turns slightly slower |
+| A 600 W motor on the old gears | It is likely to be heavier (assumed), and on a cold engine it is calculated to do worse than 480 W on the new gears |
+| The KTM 450's motor | It turns the other way (documented, [seller](https://www.dbelectrical.com/products/new-starter-for-ktm-450-500-motorcycle-exc-smr-sxf-sx-f-xcf-xc-f-xcw-xc-w.html)) |
+
+**Not covered.** The drag of a cold engine is assumed, and it decides the result: at 18 N m the motor with 74% of its power never turns the engine. The battery's own drop in voltage beyond the published curve, and whether the engine fires at 40 to 80 rpm over top dead centre, have not been worked out. With one decompressor stuck, a warm engine is calculated to stop for a moment and go on.
+
+**Interface.** No frame mount, output shaft or port face moves.
+
+Reversal: a measured cold drag above 14 N m; a measured motor curve below the one used here; or a donor engine whose complete starter drive fits.
 
 ## D-76 The original's own ignition coils, and the tools for the rear spark plug, for the custom engine (2026-12-26)
 
