@@ -54,9 +54,9 @@ Clearance 21 µm on the radius when warm: 25 µm as drawn, less what the titaniu
 | 2,000 | 51 | 130 | 7.8 | 0.6 | 47 | 0.5 | 5.5 | 0.4 |
 | 3,000 | 49 | 133 | 7.4 | 0.9 | 51 | 0.7 | 4.0 | 0.6 |
 | 5,000 | 44 | 139 | 6.7 | 1.5 | 279 | 1.3 | 2.5 | 1.0 |
-| 7,000 | 39 | 143 | 6.2 | 1.2 | 277 | 1.1 | 1.7 | 0.9 |
+| 7,000 | 38 | 143 | 6.2 | 1.2 | 277 | 1.1 | 1.7 | 0.9 |
 | 8,000 | 35 | 146 | 5.9 | 1.0 | 275 | 1.0 | 1.4 | 0.8 |
-| 9,000 | 30 | 148 | 5.7 | 0.9 | 274 | 0.9 | 1.2 | 0.7 |
+| 9,000 | 29 | 148 | 5.7 | 0.9 | 274 | 0.9 | 1.2 | 0.7 |
 
 ### Modified original
 
@@ -80,10 +80,10 @@ The second load case of `tools/loadcases`: the upper end of the torque range tha
 |---|---|---|---|---|---|---|
 | Custom | 2,000 | 38.5 | 0.64 | 0.59 | 0.53 | 0.49 |
 | Custom | 3,000 | 42.3 | 0.90 | 0.90 | 0.73 | 0.74 |
-| Custom | 5,000 | 46.0 | 1.42 | 1.45 | 1.18 | 1.29 |
-| Custom | 7,000 | 47.7 | 1.12 | 1.15 | 1.07 | 1.11 |
-| Custom | 8,000 | 46.9 | 1.00 | 1.03 | 0.96 | 0.99 |
-| Custom | 9,000 | 45.1 | 0.91 | 0.93 | 0.86 | 0.89 |
+| Custom | 5,000 | 46.0 | 1.41 | 1.45 | 1.18 | 1.29 |
+| Custom | 7,000 | 47.7 | 1.11 | 1.15 | 1.07 | 1.11 |
+| Custom | 8,000 | 46.9 | 1.00 | 1.03 | 0.96 | 0.98 |
+| Custom | 9,000 | 45.1 | 0.91 | 0.93 | 0.86 | 0.88 |
 | Modified original | 2,000 | 38.0 | 0.71 | 0.65 | 0.59 | 0.54 |
 | Modified original | 3,000 | 42.0 | 0.95 | 0.95 | 0.78 | 0.78 |
 | Modified original | 5,000 | 47.1 | 1.15 | 1.19 | 1.10 | 1.14 |
@@ -136,9 +136,9 @@ The sums above take the bearing as rigid and round. Here the rod's big end bends
 | Case | Most that the bore closes across the joint, µm | Least film, rigid, µm | Least film with bending, µm | At, degrees after firing top dead centre | Highest oil pressure, MPa |
 |---|---|---|---|---|---|
 | 2,000 rpm, strongest cycles | 2 | 0.5 | 0.9 | 99 | 189 |
-| 5,000 rpm, strongest cycles | 11 | 1.3 | 1.6 | 83 | 172 |
-| 9,000 rpm, average cycle | 37 | 0.9 | 1.4 | 374 | 96 |
-| 9,000 rpm, no gas load | 37 | 1.2 | 1.5 | 279 | 72 |
+| 5,000 rpm, strongest cycles | 11 | 1.3 | 1.6 | 83 | 171 |
+| 9,000 rpm, average cycle | 37 | 0.9 | 1.4 | 374 | 95 |
+| 9,000 rpm, no gas load | 37 | 1.2 | 1.5 | 279 | 73 |
 | 70 mph, adventure | 20 | 1.4 | 1.9 | 640 | 63 |
 
 As a check, the same method with the rod made 1,000 times as stiff gives 1.0 µm at 9,000 rpm, where the mobility method gives 0.9 µm.
@@ -169,13 +169,13 @@ The oil leaves the crankpin through one hole, 40° ahead of the outward end of t
 | -180° to -150° | 1.5 | 1.6 | 1.3 | 1.8 |
 | -150° to -120° | 1.2 | 1.8 | 2.3 | 2.8 |
 | -120° to -90° | 0.8 | 1.7 | 3.9 | 4.3 |
-| -90° to -60° (trailing hole before) | 0.6 | 1.4 | 4.5 | 4.8 |
+| -90° to -60° (trailing hole before) | 0.6 | 1.4 | 4.5 | 4.9 |
 | -60° to -30° | 0.5 | 1.3 | 4.4 | 4.8 |
-| -30° to 0° | 0.5 | 1.4 | 5.4 | 5.4 |
-| 0° to 30° | 1.2 | 3.0 | 12.9 | 10.4 |
-| 30° to 60° (oil hole) | 2.6 | 5.1 | 16.3 | 13.9 |
-| 60° to 90° (leading hole before) | 3.6 | 4.5 | never there | 15.0 |
-| 90° to 120° | 3.5 | 2.6 | 15.8 | 12.2 |
+| -30° to 0° | 0.5 | 1.4 | 5.4 | 5.5 |
+| 0° to 30° | 1.2 | 3.0 | 13.0 | 10.4 |
+| 30° to 60° (oil hole) | 2.6 | 5.1 | 16.5 | 14.0 |
+| 60° to 90° (leading hole before) | 3.6 | 4.5 | never there | 15.1 |
+| 90° to 120° | 3.6 | 2.6 | 17.1 | 13.5 |
 | 120° to 150° | 3.5 | 1.4 | 0.9 | 1.4 |
 | 150° to 180° | 1.6 | 1.4 | 1.0 | 1.4 |
 
@@ -185,13 +185,13 @@ The film's own pressure pushes oil out of the sides of the bearing. The holes ha
 
 | Layout | 2,000 rpm, strongest cycles | 5,000 rpm, strongest cycles | 9,000 rpm, average cycle | 9,000 rpm, no gas load | 70 mph, adventure |
 |---|---|---|---|---|---|
-| Loss at the sides, l/min | 0.05 | 0.20 | 0.53 | 0.50 | 0.33 |
+| Loss at the sides, l/min | 0.05 | 0.20 | 0.53 | 0.51 | 0.33 |
 | One hole at 40° (D-66) | 24% | 30% | 59% | 73% | 36% |
 | One hole at 61° | 17% | 15% | 22% | 22% | 16% |
 | Two holes at 61° and -61° (before) | 32% | 21% | 27% | 37% | 18% |
 | Two holes at 40° and -40° | 50% | 59% | 109% | 159% | 69% |
-| One hole at 30° | 27% | 38% | 81% | 106% | 49% |
-| One hole at 50° | 20% | 22% | 39% | 44% | 25% |
+| One hole at 30° | 27% | 38% | 82% | 106% | 49% |
+| One hole at 50° | 20% | 22% | 39% | 45% | 25% |
 
 The layouts that spoil no thin film do not replace the whole loss that the film sums assume. The real film is therefore only partly full of oil over part of the cycle. It then loses less at its sides, and it is thinner than the sums above say by an amount that is not worked out here.
 
@@ -199,9 +199,9 @@ Highest film pressure over a hole, MPa. Where it is high, the hole lets the load
 
 | Layout | 2,000 rpm, strongest cycles | 5,000 rpm, strongest cycles | 9,000 rpm, average cycle | 9,000 rpm, no gas load | 70 mph, adventure |
 |---|---|---|---|---|---|
-| One hole at 40° (D-66) | 43 | 33 | 11 | 1 | 12 |
+| One hole at 40° (D-66) | 43 | 33 | 10 | 1 | 11 |
 | One hole at 61° | 20 | 13 | 4 | 4 | 1 |
-| Two holes at 61° and -61° (before) | 91 | 75 | 48 | 11 | 28 |
-| Two holes at 40° and -40° | 165 | 143 | 76 | 4 | 47 |
+| Two holes at 61° and -61° (before) | 91 | 75 | 48 | 11 | 27 |
+| Two holes at 40° and -40° | 165 | 142 | 76 | 4 | 47 |
 | One hole at 30° | 64 | 53 | 19 | 0 | 18 |
-| One hole at 50° | 30 | 22 | 4 | 1 | 6 |
+| One hole at 50° | 30 | 22 | 4 | 1 | 5 |

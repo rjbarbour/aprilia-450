@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Mean gas temperature and film on the combustion chamber, at 9,000 rpm full throttle and at a steady 70 mph.
+"""Mean gas temperature and film on the combustion chamber, at 9,000 rpm full throttle, at a steady 70 mph, and at the upper torque
+estimate of three speeds.
 
     python3 tools/strength/head/gas.py            writes gas.json beside this script
 
@@ -51,5 +52,7 @@ if __name__ == "__main__":
         cruise = build.e.cycle(CRUISE_RPM, throttle, build.burn, build.centre, build.tables)
         low, high = (throttle, high) if cruise["power"]/1e3 < CRUISE_KW else (low, throttle)
     out = {"full": film(lc.capped(build, 9000)[0], 9000, *sizes), "cruise": film(cruise, CRUISE_RPM, *sizes)}
+    upper = lc.upper_torque()["Custom"]        # the same torque as the pressures that tools/strength/piston uses
+    out |= {f"upper_{rpm}": film(lc.reaching(build, rpm, upper(rpm))[0], rpm, *sizes) for rpm in (5000, 7000, 9000)}
     (HERE/"gas.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
