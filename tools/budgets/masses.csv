@@ -49,10 +49,10 @@ crank_train.front_bolt_a,18.2
 crank_train.front_bolt_b,18.2
 crank_train.front_cap_pin_a,0.31
 crank_train.front_cap_pin_b,0.31
-crank_train.front_piston,228.5
+crank_train.front_piston,233
 crank_train.front_pin,51.2
-crank_train.front_ring_top,4.5
-crank_train.front_ring_second,4.5
+crank_train.front_ring_top,4
+crank_train.front_ring_second,4
 crank_train.front_ring_oil,10.2
 crank_train.front_clip_a,0.47
 crank_train.front_clip_b,0.47
@@ -64,10 +64,10 @@ crank_train.rear_bolt_a,18.2
 crank_train.rear_bolt_b,18.2
 crank_train.rear_cap_pin_a,0.31
 crank_train.rear_cap_pin_b,0.31
-crank_train.rear_piston,228.5
+crank_train.rear_piston,233
 crank_train.rear_pin,51.2
-crank_train.rear_ring_top,4.5
-crank_train.rear_ring_second,4.5
+crank_train.rear_ring_top,4
+crank_train.rear_ring_second,4
 crank_train.rear_ring_oil,10.2
 crank_train.rear_clip_a,0.47
 crank_train.rear_clip_b,0.47
