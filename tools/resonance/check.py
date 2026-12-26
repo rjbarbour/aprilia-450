@@ -64,7 +64,8 @@ angle = np.linspace(0, 2 * math.pi, 96, False)
 assert abs(report.half_change(np.array([[np.cos(angle), np.sin(angle)]]))[0] - 1) < 1e-9
 
 text = (work / "bodies.txt").read_text(encoding="utf-8")
-bodies, sides = en.body_list(text), en.body_list(text, sizes=True)
+bodies = {k: v for k, v in en.body_list(text).items() if not en.ON_RUBBER.fullmatch(k)}        # what engine.py counts
+sides = en.body_list(text, sizes=True)
 total = sum(g for _, g in bodies.values()) * 1e-6
 centre = sum(p * g for p, g in bodies.values()) * 1e-6 / total
 turning = np.zeros((3, 3))

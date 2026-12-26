@@ -6,8 +6,8 @@
     "7075": {"value": [71700, 0.33], "unit": "stiffness in MPa, Poisson's ratio", "status": "recalled"}
   },
   "mesh": {
-    "cases": {"value": [14, 4, 4], "status": "assumed: largest and smallest element in mm, elements round a full circle"},
-    "heads": {"value": [16, 7, 2], "status": "assumed, as above"},
+    "cases": {"value": [20, 8, 4], "status": "assumed: largest and smallest element in mm, elements round a full circle"},
+    "heads": {"value": [20, 9, 2], "status": "assumed, as above"},
     "alternator cover": {"value": [8, 2.5, 8], "status": "assumed, as above"},
     "others": {"value": [14, 3.5, 5], "status": "assumed, as above"}
   },

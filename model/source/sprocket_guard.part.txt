@@ -29,6 +29,9 @@ part "Output sprocket guard" {
   // Two ears ahead of the sprocket, outside the chain, sit on bosses on the left case and take M6 screws
   sketch ear_plan on yz(66) { ears = circle(r: 10, center: [116.23, 78.42]) + circle(r: 10, center: [108.83, -10.57]) }
   ear_pads = extrude(ear_plan, 6)
+  // why: the left case half has a 2 mm radius beside this boss, for strength (#207), so the ear's underside is relieved there
+  sketch ear_relief_plan on yz(69) { relief = rect(8, 16, center: [107.5, 76]) - circle(r: 7.6, center: [116.23, 78.42]) }
+  ear_relief = cut(ear_relief_plan, depth: 3)
   frame ear_face = place(origin: [72, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   screw_holes = hole(ear_face, at: [[116.23, 78.42], [108.83, -10.57]], d: 6.6, depth: 6)
   // why: the head of the crankcase joint screw at y 131, z 81.3 stands in the rim here, so the rim is relieved round it; the head fills the notch to within 1.5 mm. Keep this in step with the screw table in the case generator

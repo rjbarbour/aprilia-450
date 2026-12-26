@@ -36,6 +36,7 @@ PARTS = {
     "CR": ("Clutch cover", "covers.right_cover", "AZ91", "others"), "CL": ("Alternator cover", "covers.left_cover", "AZ91", "alternator cover"),
     "VCf": ("Valve cover", "front.cover", "AZ91", "others"), "VCr": ("Valve cover", "rear.cover", "AZ91", "others"),
     "SP": ("Upper mount spacer", "covers.mount_spacer", "7075", "others")}
+ON_RUBBER = re.compile(r"lube\.cooler(_guard|_shield|_elbow_\w+|_hose_\w+|_front_nut_\d)?")
 
 
 def number(part, pattern):
@@ -106,34 +107,46 @@ def geometry(work):
 
 
 def mesh(work, part, setting):
-    """Mesh one part in a process of its own, because gmsh keeps its memory."""
+    """Mesh one part in a process of its own, because gmsh keeps its memory, and after a failure fails again in the same process."""
     big, small, circle = setting
-    code = f"""
-import re, gmsh
-boxes = []        # places where two faces meet at so shallow an angle that they need smaller elements
-def size(dim, tag, x, y, z, given):
-    return {FINE} if any(a <= x <= d and b <= y <= e and c <= z <= f for a, b, c, d, e, f in boxes) else max(given, {small})
-for attempt in range(4):
-    gmsh.initialize(); s = gmsh.option.setNumber
-    s('General.Terminal', 0); gmsh.model.occ.importShapes(r'{work / (part + ".brep")}'); gmsh.model.occ.synchronize()
-    s('Mesh.MeshSizeMax', {big}); s('Mesh.MeshSizeMin', {min(FINE, small)}); s('Mesh.MeshSizeFromCurvature', {circle}); s('Mesh.Algorithm', 6); s('Mesh.Algorithm3D', 1)
-    gmsh.model.mesh.setSizeCallback(size)
-    try:
-        gmsh.model.mesh.generate(3)
-        break
-    except Exception as fault:
-        faces = [int(f) for f in re.findall(r'surface ([0-9]+)', str(fault))]
-        if not faces or attempt == 3:
-            raise
+    method = 6      # gmsh's own number for its way of meshing the faces
+    boxes = {}      # places where two faces meet at so shallow an angle that they need smaller elements, and the size there in mm
+    for attempt in range(12):
+        code = f"""
+import json, re, gmsh
+boxes, new = {boxes}, []
+def size(dim, tag, x, y, z, given):     # elements grow by 0.4 mm for each mm away from such a place
+    return min([max(given, {small})] + [s + .4*max(a - x, x - d, b - y, y - e, c - z, z - f, 0) for (a, b, c, d, e, f), s in boxes.items()])
+gmsh.initialize(); s = gmsh.option.setNumber
+s('General.Terminal', 0); gmsh.model.occ.importShapes(r'{work / (part + ".brep")}'); gmsh.model.occ.synchronize()
+s('Mesh.MeshSizeMax', {big}); s('Mesh.MeshSizeMin', {min([FINE, small, *boxes.values()])}); s('Mesh.MeshSizeFromCurvature', {circle}); s('Mesh.Algorithm', {method}); s('Mesh.Algorithm3D', 1)
+gmsh.model.mesh.setSizeCallback(size)
+try:
+    gmsh.model.mesh.generate(3)
+except Exception as fault:
+    faces = [int(f) for f in re.findall(r'surface ([0-9]+)', str(fault))]
+    if faces:
         edges = [set(abs(t) for _, t in gmsh.model.getBoundary([(2, f)], oriented=False)) for f in faces]
         found = [gmsh.model.getBoundingBox(1, t) for t in set.intersection(*edges)] or [gmsh.model.getBoundingBox(2, f) for f in faces]
-        boxes += [[v - 1 for v in b[:3]] + [v + 1 for v in b[3:]] for b in found]        # round the edges they share
-        print('{part}: smaller elements where faces meet:', *faces, flush=True)
-        gmsh.finalize()
+        new = [[v - 1 for v in b[:3]] + [v + 1 for v in b[3:]] for b in found]        # round the edges they share
+    elif 'intersect at point' not in str(fault):
+        raise
+    print(json.dumps(new))
+    raise SystemExit(3)
 assert gmsh.model.mesh.getElements(3)[0].size, 'no solid elements in {part}'
 gmsh.model.mesh.setOrder(2); s('Mesh.MshFileVersion', 2.2); s('Mesh.Binary', 1); gmsh.write(r'{work / (part + ".msh")}')
 """
-    subprocess.run([sys.executable, "-c", code], check=True)
+        run = subprocess.run([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
+        if run.returncode != 3:
+            break
+        new = [tuple(round(v, 3) for v in b) for b in json.loads(run.stdout.splitlines()[-1])]
+        if new:
+            boxes.update({b: boxes.get(b, 2*FINE)/2 for b in new})
+            print(f"{part}: elements of", [boxes[b] for b in new], "mm where two faces meet", flush=True)
+        else:       # the coarse surface mesh crossed itself near a small round feature
+            method, circle = (1, circle) if method == 6 else (6, circle + 1)
+            print(f"{part}: meshing method {method}, {circle} elements round a full circle", flush=True)
+    run.check_returncode()
 
 
 def stator_seats(x):
@@ -273,8 +286,12 @@ class Engine:
         self.at = {k: self.rows(s, self.places[k]) for k, s in self.sets.items()}
 
     def carried(self):
-        """Every body that is not meshed, as a mass. Shafts share theirs between two bearings; the rest go to the nearest metal."""
-        parts, trees, rows, m, total = list(PARTS), {}, [], [], 0
+        """Every body that is not meshed, as a mass. Shafts share theirs between two bearings; the rest go to the nearest metal.
+
+        The oil cooler and what is fixed to it stand on rubber mounts, so they are left out: as a mass fixed to the nearest
+        metal they would add shapes that the engine does not have.
+        """
+        parts, trees, rows, m, total, left_out = list(PARTS), {}, [], [], 0, 0
         surface = np.concatenate([np.unique(self.f[k]) + self.first[k] for k in PARTS])
         meshed = {v[1] for v in PARTS.values()}
 
@@ -285,6 +302,9 @@ class Engine:
 
         for name, (p, g) in self.bodies.items():
             if name in meshed:
+                continue
+            if ON_RUBBER.fullmatch(name):
+                left_out += g
                 continue
             total += g
             group = name.split(".")[0]
@@ -311,7 +331,7 @@ class Engine:
                 r = self.rows(q, p)
             rows.append(r)
             m += [g * 1e-6] * 3
-        print(f"carried as masses {total / 1e3:.2f} kg of {sum(g for _, g in self.bodies.values()) / 1e3:.2f} kg")
+        print(f"carried as masses {total / 1e3:.2f} kg of {sum(g for _, g in self.bodies.values()) / 1e3:.2f} kg; on rubber and left out {left_out / 1e3:.2f} kg")
         return sp.vstack(rows).tocsr(), m
 
 
@@ -349,10 +369,18 @@ def solve(engine, work, tag, blocks=4):
         store.flush()
         kept.append(store)
         z = mass @ z
-    basis = np.column_stack(kept)
-    solver.free_memory()
-    del solver, matrix, kept, z
+    shapes = [store.shape for store in kept]
+    solver.free_memory()        # first, because the shapes and the stiffness need the room
+    del solver, matrix, kept, store, q, mz, z
     gc.collect()
+    return combine(engine, work, tag, shapes)
+
+
+def combine(engine, work, tag, shapes):
+    """The natural shapes that the blocks on disk can make, and how well each one satisfies the full matrices."""
+    names, mass = list(engine.at), engine.mass
+    points = sp.vstack([engine.at[k] for k in names]) @ engine.free
+    basis = np.column_stack([np.memmap(work / f"{tag}.{i}.dat", float, "r", shape=s, order="F") for i, s in enumerate(shapes)])
     stiff = sp.load_npz(work / "stiff.npz")
     w, u = np.linalg.eigh(basis.T @ (stiff @ basis))
     basis = basis @ u
