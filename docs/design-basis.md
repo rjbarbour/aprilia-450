@@ -501,14 +501,14 @@ A Rekluse automatic clutch stays possible and none is adopted (D-15). Inspect th
 | Starter | original, 480 W | 480 W through gears of 34 to 1; the Yamaha WR450F's motor is the first choice and does not fit yet (D-75) | original documented, reference data section 2; custom a proposal, with the motor's power documented |
 | Decompressor | original, kept free | a pin in each exhaust lobe, meant to let go at about 1,540 rpm (D-22) | failure record, failure 8; calculated |
 | Crank position sensor | original | Bosch Motorsport IS-C inductive sensor in the alternator cover, reading eleven teeth and one gap on the rotor (D-52) | drawn, not tried; [`build.txt`](../model/checks/results-1798158310-d662/build.txt) |
-| Generator | 350 W | 372 W (254 to 538) at idle, and more than the highest load at 9,000 rpm | original documented, reference data section 2; custom calculated for the stator and magnets of D-74, [`tools/alternator`](../tools/alternator/results.md) |
+| Generator | 350 W | 360 W (247 to 516) at idle, and more than the highest load at 9,000 rpm | original documented, reference data section 2; custom calculated for the stator and magnets of D-74, [`tools/alternator`](../tools/alternator/results.md) |
 | Electrical load at speed | not worked out | 259 W (178 to 360) | calculated from assumed loads, `tools/budgets` |
-| Electrical load at idle, against what the generator gives there | not worked out | 195 W (134 to 267) against 372 W (254 to 538) | load calculated from assumed loads, `tools/budgets`; output calculated, `tools/alternator` |
+| Electrical load at idle, against what the generator gives there | not worked out | 195 W (134 to 267) against 360 W (247 to 516) | load calculated from assumed loads, `tools/budgets`; output calculated, `tools/alternator` |
 | Injector size | original | 105 g/min or more each | calculated, `tools/budgets` |
 | Fuel pressure | about 3.6 bar | the same (proposal) | documented, reference data section 15 |
 | Engine computer | original, with a new map and the 10,000 rpm limiter | programmable, with knock and mixture control | D-15; proposal, [improvements survey](reference/improvements-since-2006.md) |
 
-1. **The custom engine's generator should cover the load at idle,** except with the highest estimate of the load and the lowest of the output, where it falls 13 W short (D-74). It needs a regulator that opens the circuit. One that shorts the winding would overheat it. Measure the output at idle on a running engine.
+1. **The custom engine's generator should cover the load at idle,** except with the highest estimate of the load and the lowest of the output, where it falls 20 W short (D-74). It needs a regulator that opens the circuit. One that shorts the winding would overheat it. Measure the output at idle on a running engine.
 2. **Ask the maker whether the engine computer supports uneven firing before buying it.** At least one maker lists it as "application dependent" (documented, same survey).
 3. **Whether the original computer accepts a new rev limit is not confirmed.** If it does not, the modified engine needs another computer or another way to hold 10,000 rpm.
 4. **The custom engine's starter has little in hand when cold.** With 14 N m of drag (assumed) the 480 W motor is calculated to stop for a moment and then go on, with two turns in up to 2.0 s. With 18 N m it may not turn the engine ([`cranking.txt`](../model/checks/results-209/cranking.txt), D-75). Measure the drag of a cold engine before buying a motor. Nothing has been calculated for the original's starter.

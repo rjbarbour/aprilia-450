@@ -52,5 +52,6 @@
   "sensor_magnet": {"value": 1.0, "unit": "T", "status": "assumed: remanence of the magnet inside the crank position sensor. Bosch does not give it"},
   "sensor_inductance": {"value": 64, "unit": "mH, greatest", "status": "documented: Bosch Motorsport IS-C data sheet of 20 October 2016 (https://www.bosch-motorsport.com/media/downloads/inductive_speed_sensor_is-c.pdf)"},
   "sensor_permeance": {"value": [5, 20], "unit": "nH for each turn squared", "status": "assumed: a pin of 2.4 mm in open air"},
-  "crank_speeds": {"value": [42, 295], "unit": "rpm", "status": "calculated: model/checks/cranking.py, slowest speed over top dead centre with the 600 W stand-in motor, cold and warm"}
+  "warm_cranking": {"from": "model/checks/results-209/cranking.txt", "match": "^\\| 480 W, gears as drawn, [^|]*\\|[^|]*\\| (\\d+) rpm"},
+  "cold_cranking": {"from": "model/checks/results-209/cranking.txt", "match": "^\\| The same, if the motor gives all [^|]*\\|[^|]*\\|[^|]*\\| (\\d+) rpm"}
 }

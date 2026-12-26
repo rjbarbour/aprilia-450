@@ -76,7 +76,8 @@ def electrical(case):
     unit = open_[1, 0] / abs(open_[1, 0])
     turns, load = I["turns"], I["turns"] * RATED
     flux = {k: float((open_[k, 0] / unit ** k).real) * CORE * COILS * turns for k in (1, 5, 7)}
-    across, against = (turning(m, load, a, 6)[1, 0] for a in (math.pi / 2, math.pi))
+    # The rotor's places are the same as without current. With six, the fifth and seventh harmonics would be counted in the first.
+    across, against = (turning(m, load, a)[1, 0] for a in (math.pi / 2, math.pi))
     each = [abs(x - open_[1, 0]) / load for x in (across, against)]                         # H per turn squared and metre
     core_l = sum(each) / 2 * CORE
     long, end = coil_wire()
@@ -177,7 +178,7 @@ def sensor(traces):
     steep = edges(both)[0]
     area = math.pi * (I["sensor_pin"] / 1e3) ** 2
     turns = [math.sqrt(I["sensor_inductance"] * 1e-3 / (p * 1e-9)) for p in I["sensor_permeance"]]
-    volts = [[t * area * steep * rpm * math.pi / 30 for t in sorted(turns)] for rpm in I["crank_speeds"]]
+    volts = [[t * area * steep * rpm * math.pi / 30 for t in sorted(turns)] for rpm in (I["cold_cranking"], I["warm_cranking"])]
     return {"alone": edges(alone)[0], "both": edges(both), "before": edges(before), "gap": edges(bare)[1], "turns": sorted(turns), "volts": volts}
 
 
@@ -248,7 +249,9 @@ def main():
         [f"With the rotor's magnets as drawn before #286: {tooth_place(0):.0f} degrees apart", rate(*sen["before"]) + ", at teeth in turn", part_of(*sen["before"])],
         ["With the rotor's magnets and no teeth at all, which overstates the gap of the missing tooth", rate(sen["gap"]), part_of(sen["gap"])]])
     v = sen["volts"]
-    text += [f"The voltage grows with speed. At {I['crank_speeds'][0]} rpm, the slowest that a cold engine is calculated to turn over top dead centre, the peak at the weaker teeth would be {v[0][0]:.2f} to {v[0][1]:.2f} V, and at {I['crank_speeds'][1]} rpm {v[1][0]:.1f} to {v[1][1]:.1f} V. "
+    text += [f"The voltage grows with speed. At {I['warm_cranking']:.0f} rpm, the slowest that the starter is calculated to turn a warm engine, the peak at the weaker teeth would be {v[1][0]:.2f} to {v[1][1]:.2f} V. "
+             "A cold engine is calculated to stop for a moment at the first compressions, and the sensor gives no voltage while the crank stands still. "
+             f"If the motor gives all of its 480 W, a cold engine keeps turning at {I['cold_cranking']:.0f} rpm or more, and the peak would be {v[0][0]:.2f} to {v[0][1]:.2f} V. The speeds are from `model/checks/results-209/cranking.txt`. "
              f"That assumes {sen['turns'][0]:,.0f} to {sen['turns'][1]:,.0f} turns in its coil, estimated from its inductance. The magnets' share of the signal does not change with speed.", ""]
     (HERE / "results.md").write_text("\n".join(text).rstrip() + "\n", encoding="utf-8")
     status = "calculated: tools/alternator/alternator.py, low, middle and high case"

@@ -292,7 +292,7 @@ The mixture is held 10% rich, as in the cylinder model, so real figures at a ste
 | Battery charging | 25 (10 to 50) | left out |
 | **All together** | **259 (178 to 360)** | **195 (134 to 267)** |
 | Without the fan | 199 (138 to 270) | 135 (94 to 177) |
-| Most that the generator gives, `tools/alternator` | 1466 (1250 to 1755) | 372 (254 to 538) |
+| Most that the generator gives, `tools/alternator` | 1342 (1163 to 1559) | 360 (247 to 516) |
 
 ## Chain pull on the output shaft
 
