@@ -5,8 +5,10 @@
 
 A warm aluminium seat grows away from the bearing's steel ring, so the ring pushes on the loaded half of its seat and cannot pull on
 the other half (issue #207). The half is cut at y = CUT, clear of the gearbox, and is held there and on the joint face. The
-loads are the forces of tools/duty on that half's two gearbox bearings at FULL, from nothing to full and back. --size gives the element size
-round the bearings, mm. Two sizes that agree give the figure to use. About a minute and up to 11 GB for each size.
+loads are the forces of tools/duty on that half's two gearbox bearings at FULL. Three cycles are judged: from nothing to FULL and back;
+the swing of the primary gears' torque at each firing, with the other gears held at FULL; and from nothing to that swing's peak and
+back, which happens only when the throttle is opened near 8,300 rpm in that gear. --size gives the element size
+round the bearings, mm. Two sizes that agree give the figure to use. About two minutes and up to 11 GB for each size.
 
 The front of the case is not there, so whole_case.py can give a lower factor in the walls near the cut and the joint.
 Left out: firing, the other half's push on the joint, the clutch release's push, and the stress left by casting.
@@ -28,6 +30,7 @@ from fem import Fem  # noqa: E402
 from unit_loads import MODULUS, POISSON  # noqa: E402
 from whole_case import FULL, GEARS, MAIN, OUT, SEATS  # noqa: E402
 
+SWING = 10., 107.             # least and greatest torque between crank and clutch over a cycle at 8,300 rpm, N m at the crank: tools/strength/gears/primary.py, 1% damping (assumed)
 CUT, REST = 65., 8.           # where the half is cut, and the element size away from the bearings, mm
 
 
@@ -79,24 +82,32 @@ def solve(step, side, near):
         m = Fem(folder + "/wall.msh", MODULUS, POISSON)
     loads = {}
     for gear in GEARS:
-        held = duty.shaft_forces(gear, FULL, duty.FINAL_DRIVES["chosen"][0])
-        for shaft, name in (("out", "outL" if side > 0 else "outR"), ("main", "shL" if side > 0 else "shR")):
-            force = np.r_[0, share(*held[shaft], side)]
-            size = np.linalg.norm(force)
-            loads[gear] = loads.get(gear, 0) + m.bearing(seat(m, name), force/size, (0, *SEATS[name][:2]), (1, 0, 0))*size
-            print(f"  gear {gear}, {name}: {size/1000:.1f} kN")
+        for primary in (FULL, *SWING):
+            held = duty.shaft_forces(gear, FULL, duty.FINAL_DRIVES["chosen"][0])
+            gears, (force, at) = held["main"][0]
+            held["main"][0][:] = [gears, (force*primary/FULL, at)]
+            total, shown = 0, []
+            for shaft, name in (("out", "outL" if side > 0 else "outR"), ("main", "shL" if side > 0 else "shR")):
+                force = np.r_[0, share(*held[shaft], side)]
+                size = np.linalg.norm(force)
+                total = total + m.bearing(seat(m, name), force/size, (0, *SEATS[name][:2]), (1, 0, 0))*size
+                shown.append(f"{name} {size/1000:.1f} kN")
+            loads[gear, primary] = total
+            print(f"  gear {gear}, primary gears at {primary:g} N m: {', '.join(shown)}")
     x = m.X
     pins = np.where((x[:, 1] < CUT + .05) | (x[:, 0]*side < .05))[0]
     moves = m.solve(loads, np.concatenate([3*pins + i for i in range(3)]))
     skin = np.array(m.skin)
     away = (x[skin, 1] > CUT + 5) & (x[skin, 0]*side > 4)
-    for gear, u in moves.items():
-        s = m.stress(u, skin)[away].astype(float)
-        points = x[skin][away]
-        lowest = walls.factor(s[:, None], np.zeros((len(s), 6)), np.array([[0, 1.]]))       # a push earns no credit for closing a crack
-        print(f"gear {gear}, elements of {near:g} mm, {len(x)} nodes: the lowest fatigue factors")
-        for i in walls.separate(lowest, points, 8, 8.):
-            print(f"  {lowest[i]:.2f}  at {points[i].round(0).astype(int).tolist()}", flush=True)
+    points = x[skin][away]
+    for gear in GEARS:
+        stress = np.stack([m.stress(moves[gear, primary], skin)[away].astype(float) for primary in (FULL, *SWING)], 1)
+        for title, cycle in ((f"from nothing to {FULL:g} N m", [[0, 1], [0, 0], [0, 0]]), (f"at each firing, {SWING[0]:g} to {SWING[1]:g} N m at the primary gears", [[0, 0], [1, 0], [0, 1]]),
+                             (f"from nothing to {SWING[1]:g} N m at the primary gears", [[0, 0], [0, 0], [0, 1]])):
+            lowest = walls.factor(stress, np.zeros((len(points), 6)), np.array(cycle, float))       # a push earns no credit for closing a crack
+            print(f"gear {gear}, {title}, elements of {near:g} mm, {len(x)} nodes: the lowest fatigue factors")
+            for i in walls.separate(lowest, points, 8, 8.):
+                print(f"  {lowest[i]:.2f}  at {points[i].round(0).astype(int).tolist()}", flush=True)
 
 
 if __name__ == "__main__":

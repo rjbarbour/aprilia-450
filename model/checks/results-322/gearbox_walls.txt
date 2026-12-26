@@ -1,0 +1,272 @@
+Fatigue of the gearbox walls of both case halves, with the primary gears' torque peaks (issue #322). Calculated by tools/strength/case/gearbox_wall.py.
+The halves are those of version 1798252062-0074, exported from model/source. Strengths assumed; target 1.5 (assumed). Nothing has been built or tested.
+Three cycles are judged in first and second gear. Forces are for the full upper torque estimate, 47.5 N m at the crank.
+  1. From nothing to 47.5 N m and back.
+  2. At each firing: the torque between crank and clutch swings from 10 to 107 N m, while the gears behind the clutch carry a steady 47.5 N m. That swing is the largest at any speed, near 8,300 rpm, with 1% damping (tools/strength/gears/primary.py; damping assumed). The lower end is 17 N m less the 7 N m by which that calculation's mean lies above 47.5.
+  3. From nothing to the peak of 107 N m and back. This happens only when the throttle is opened near 8,300 rpm in that gear.
+Result: cycles 1 and 2 reach 1.5 everywhere. Cycle 2 has at least 1.99, beside the input shaft's bearing in the right half.
+Cycle 3 has 1.24 and 1.27 on two meshes at that place in first gear. The factor compares with the strength at 10 million cycles or more, and the throttle is opened far less often than that near 8,300 rpm in first gear (inferred). It is reported and not judged. A thicker ring round that bearing would raise it if the case is drawn again there.
+
+Right half
+
+   13s nodes 302754 tets 165596 volume 697737.0
+  gear 1, primary gears at 47.5 N m: outR 6.0 kN, shR 8.9 kN
+  gear 1, primary gears at 10 N m: outR 6.0 kN, shR 7.3 kN
+  gear 1, primary gears at 107 N m: outR 6.0 kN, shR 11.6 kN
+  gear 2, primary gears at 47.5 N m: outR 1.9 kN, shR 3.4 kN
+  gear 2, primary gears at 10 N m: outR 1.9 kN, shR 1.5 kN
+  gear 2, primary gears at 107 N m: outR 1.9 kN, shR 6.5 kN
+   46s factorised 888762
+   54s solved 6
+gear 1, from nothing to 47.5 N m, elements of 2 mm, 302754 nodes: the lowest fatigue factors
+  1.50  at [-53, 159, 9]
+  1.71  at [-53, 150, 8]
+  1.94  at [-53, 167, 15]
+  2.00  at [-38, 102, 51]
+  2.03  at [-53, 141, 9]
+  2.41  at [-55, 107, 38]
+  2.60  at [-52, 164, -7]
+  2.71  at [-52, 176, -1]
+gear 1, at each firing, 10 to 107 N m at the primary gears, elements of 2 mm, 302754 nodes: the lowest fatigue factors
+  1.99  at [-38, 103, 50]
+  2.33  at [-55, 107, 38]
+  2.99  at [-39, 120, 41]
+  3.23  at [-47, 103, 49]
+  3.29  at [-40, 111, 44]
+  3.54  at [-55, 115, 33]
+  3.55  at [-55, 100, 40]
+  3.89  at [-53, 159, 9]
+gear 1, from nothing to 107 N m at the primary gears, elements of 2 mm, 302754 nodes: the lowest fatigue factors
+  1.24  at [-38, 103, 50]
+  1.48  at [-53, 159, 9]
+  1.67  at [-53, 150, 8]
+  1.67  at [-55, 107, 38]
+  1.91  at [-53, 167, 15]
+  1.97  at [-53, 141, 9]
+  2.04  at [-41, 120, 40]
+  2.08  at [-46, 103, 51]
+gear 2, from nothing to 47.5 N m, elements of 2 mm, 302754 nodes: the lowest fatigue factors
+  3.64  at [-38, 103, 50]
+  4.98  at [-55, 107, 38]
+  5.17  at [-43, 120, 40]
+  5.38  at [-53, 144, 9]
+  5.56  at [-53, 129, 21]
+  6.06  at [-53, 135, 13]
+  6.31  at [-47, 103, 50]
+  6.85  at [-53, 152, 8]
+gear 2, at each firing, 10 to 107 N m at the primary gears, elements of 2 mm, 302754 nodes: the lowest fatigue factors
+  1.99  at [-38, 103, 50]
+  2.79  at [-55, 107, 38]
+  3.08  at [-39, 120, 41]
+  3.25  at [-47, 103, 49]
+  4.05  at [-40, 113, 43]
+  4.16  at [-55, 115, 33]
+  4.21  at [-40, 98, 40]
+  4.33  at [-55, 100, 40]
+gear 2, from nothing to 107 N m at the primary gears, elements of 2 mm, 302754 nodes: the lowest fatigue factors
+  1.72  at [-38, 103, 50]
+  2.51  at [-55, 107, 38]
+  2.62  at [-40, 120, 40]
+  2.91  at [-47, 103, 50]
+  3.58  at [-49, 120, 40]
+  3.65  at [-55, 115, 33]
+  3.69  at [-40, 111, 44]
+  3.99  at [-55, 100, 40]
+
+   79s nodes 410137 tets 232450 volume 697756.8
+  gear 1, primary gears at 47.5 N m: outR 6.0 kN, shR 8.9 kN
+  gear 1, primary gears at 10 N m: outR 6.0 kN, shR 7.3 kN
+  gear 1, primary gears at 107 N m: outR 6.0 kN, shR 11.6 kN
+  gear 2, primary gears at 47.5 N m: outR 1.9 kN, shR 3.4 kN
+  gear 2, primary gears at 10 N m: outR 1.9 kN, shR 1.5 kN
+  gear 2, primary gears at 107 N m: outR 1.9 kN, shR 6.5 kN
+  145s factorised 1208784
+  159s solved 6
+gear 1, from nothing to 47.5 N m, elements of 1.5 mm, 410137 nodes: the lowest fatigue factors
+  1.53  at [-53, 155, 8]
+  1.67  at [-53, 162, 11]
+  1.70  at [-53, 146, 8]
+  2.04  at [-38, 103, 51]
+  2.15  at [-53, 169, 17]
+  2.45  at [-53, 138, 11]
+  2.52  at [-38, 95, 47]
+  2.58  at [-52, 164, -7]
+gear 1, at each firing, 10 to 107 N m at the primary gears, elements of 1.5 mm, 410137 nodes: the lowest fatigue factors
+  2.08  at [-38, 103, 51]
+  2.56  at [-55, 108, 38]
+  3.04  at [-40, 120, 40]
+  3.10  at [-46, 103, 49]
+  3.16  at [-55, 100, 40]
+  3.31  at [-40, 111, 44]
+  3.55  at [-55, 115, 32]
+  3.79  at [-40, 97, 40]
+gear 1, from nothing to 107 N m at the primary gears, elements of 1.5 mm, 410137 nodes: the lowest fatigue factors
+  1.27  at [-38, 103, 51]
+  1.50  at [-53, 155, 8]
+  1.65  at [-53, 162, 11]
+  1.66  at [-53, 146, 8]
+  1.85  at [-38, 95, 47]
+  1.86  at [-55, 108, 38]
+  2.03  at [-42, 120, 41]
+  2.07  at [-46, 103, 50]
+gear 2, from nothing to 47.5 N m, elements of 1.5 mm, 410137 nodes: the lowest fatigue factors
+  3.80  at [-38, 103, 51]
+  5.02  at [-40, 120, 40]
+  5.44  at [-53, 141, 9]
+  5.52  at [-55, 108, 38]
+  5.75  at [-53, 129, 21]
+  5.83  at [-38, 95, 47]
+  5.91  at [-53, 134, 15]
+  6.03  at [-46, 103, 49]
+gear 2, at each firing, 10 to 107 N m at the primary gears, elements of 1.5 mm, 410137 nodes: the lowest fatigue factors
+  2.07  at [-38, 103, 51]
+  3.02  at [-55, 108, 38]
+  3.10  at [-46, 103, 49]
+  3.13  at [-40, 120, 40]
+  3.85  at [-55, 100, 40]
+  4.07  at [-41, 113, 43]
+  4.09  at [-55, 115, 32]
+  4.15  at [-40, 97, 40]
+gear 2, from nothing to 107 N m at the primary gears, elements of 1.5 mm, 410137 nodes: the lowest fatigue factors
+  1.79  at [-38, 103, 51]
+  2.60  at [-40, 120, 40]
+  2.75  at [-55, 108, 38]
+  2.75  at [-46, 103, 49]
+  3.19  at [-38, 95, 47]
+  3.42  at [-48, 120, 41]
+  3.54  at [-55, 100, 40]
+  3.62  at [-55, 115, 32]
+
+Left half, 2 mm
+
+   14s nodes 325576 tets 179081 volume 638072.6
+  gear 1, primary gears at 47.5 N m: outL 11.8 kN, shL 1.0 kN
+  gear 1, primary gears at 10 N m: outL 11.8 kN, shL 1.2 kN
+  gear 1, primary gears at 107 N m: outL 11.8 kN, shL 1.2 kN
+  gear 2, primary gears at 47.5 N m: outL 11.8 kN, shL 5.2 kN
+  gear 2, primary gears at 10 N m: outL 11.8 kN, shL 5.5 kN
+  gear 2, primary gears at 107 N m: outL 11.8 kN, shL 4.7 kN
+   53s factorised 956859
+   63s solved 6
+gear 1, from nothing to 47.5 N m, elements of 2 mm, 325576 nodes: the lowest fatigue factors
+  1.76  at [56, 180, 37]
+  1.92  at [57, 182, 46]
+  1.99  at [57, 150, -2]
+  2.06  at [56, 160, 62]
+  2.17  at [51, 190, 45]
+  2.17  at [56, 180, 29]
+  2.31  at [64, 179, 57]
+  2.51  at [56, 179, 21]
+gear 1, at each firing, 10 to 107 N m at the primary gears, elements of 2 mm, 325576 nodes: the lowest fatigue factors
+  3.63  at [54, 80, -2]
+  4.64  at [54, 75, 5]
+  5.29  at [57, 150, -2]
+  5.54  at [56, 160, 62]
+  5.55  at [54, 87, -7]
+  5.72  at [60, 179, 47]
+  6.28  at [64, 179, 57]
+  7.01  at [60, 110, 35]
+gear 1, from nothing to 107 N m at the primary gears, elements of 2 mm, 325576 nodes: the lowest fatigue factors
+  1.76  at [56, 180, 37]
+  1.92  at [57, 182, 46]
+  1.98  at [57, 150, -2]
+  2.07  at [56, 160, 62]
+  2.16  at [51, 190, 45]
+  2.17  at [56, 180, 29]
+  2.31  at [64, 179, 57]
+  2.51  at [56, 179, 21]
+gear 2, from nothing to 47.5 N m, elements of 2 mm, 325576 nodes: the lowest fatigue factors
+  1.76  at [57, 150, -2]
+  2.02  at [56, 180, 37]
+  2.10  at [56, 160, 62]
+  2.15  at [50, 197, -20]
+  2.25  at [56, 180, 27]
+  2.31  at [56, 182, -25]
+  2.32  at [64, 179, 5]
+  2.39  at [56, 177, 18]
+gear 2, at each firing, 10 to 107 N m at the primary gears, elements of 2 mm, 325576 nodes: the lowest fatigue factors
+  3.68  at [54, 110, 34]
+  4.05  at [54, 102, 37]
+  4.09  at [54, 75, 5]
+  4.78  at [57, 150, -2]
+  5.61  at [54, 92, 37]
+  5.64  at [56, 160, 62]
+  5.85  at [38, 97, 47]
+  5.90  at [54, 79, -2]
+gear 2, from nothing to 107 N m at the primary gears, elements of 2 mm, 325576 nodes: the lowest fatigue factors
+  1.76  at [57, 150, -2]
+  2.01  at [56, 180, 37]
+  2.11  at [56, 160, 62]
+  2.14  at [50, 197, -20]
+  2.25  at [56, 180, 27]
+  2.30  at [56, 182, -25]
+  2.32  at [64, 179, 5]
+  2.33  at [54, 75, 7]
+
+   93s nodes 443722 tets 251555 volume 638070.1
+
+Left half, 1.5 mm
+
+   19s nodes 443722 tets 251555 volume 638070.1
+  gear 1, primary gears at 47.5 N m: outL 11.8 kN, shL 1.0 kN
+  gear 1, primary gears at 10 N m: outL 11.8 kN, shL 1.2 kN
+  gear 1, primary gears at 107 N m: outL 11.8 kN, shL 1.2 kN
+  gear 2, primary gears at 47.5 N m: outL 11.8 kN, shL 5.2 kN
+  gear 2, primary gears at 10 N m: outL 11.8 kN, shL 5.5 kN
+  gear 2, primary gears at 107 N m: outL 11.8 kN, shL 4.7 kN
+  100s factorised 1308771
+  115s solved 6
+gear 1, from nothing to 47.5 N m, elements of 1.5 mm, 443722 nodes: the lowest fatigue factors
+  1.74  at [55, 180, 38]
+  1.76  at [51, 190, 45]
+  1.96  at [56, 160, 63]
+  1.99  at [57, 150, -2]
+  2.04  at [58, 181, 46]
+  2.20  at [56, 180, 26]
+  2.36  at [63, 179, 57]
+  2.57  at [56, 177, 18]
+gear 1, at each firing, 10 to 107 N m at the primary gears, elements of 1.5 mm, 443722 nodes: the lowest fatigue factors
+  3.69  at [54, 80, -2]
+  4.50  at [54, 75, 5]
+  5.21  at [57, 151, -6]
+  5.28  at [56, 160, 63]
+  5.70  at [61, 179, 47]
+  5.92  at [54, 87, -7]
+  6.43  at [63, 179, 57]
+  6.77  at [60, 110, 38]
+gear 1, from nothing to 107 N m at the primary gears, elements of 1.5 mm, 443722 nodes: the lowest fatigue factors
+  1.74  at [55, 180, 38]
+  1.76  at [51, 190, 45]
+  1.97  at [57, 151, -6]
+  1.97  at [56, 160, 63]
+  2.04  at [57, 182, 46]
+  2.20  at [56, 180, 26]
+  2.36  at [63, 179, 57]
+  2.37  at [64, 179, 47]
+gear 2, from nothing to 47.5 N m, elements of 1.5 mm, 443722 nodes: the lowest fatigue factors
+  1.76  at [57, 150, -2]
+  2.00  at [55, 180, 38]
+  2.05  at [56, 160, 63]
+  2.21  at [56, 180, 26]
+  2.23  at [56, 180, -27]
+  2.31  at [50, 197, -20]
+  2.32  at [56, 170, -15]
+  2.35  at [54, 105, 36]
+gear 2, at each firing, 10 to 107 N m at the primary gears, elements of 1.5 mm, 443722 nodes: the lowest fatigue factors
+  3.54  at [54, 105, 36]
+  4.03  at [54, 76, 2]
+  4.40  at [54, 112, 32]
+  4.77  at [57, 150, -2]
+  4.85  at [54, 97, 37]
+  5.26  at [54, 73, 10]
+  5.51  at [56, 160, 63]
+  5.95  at [56, 125, 9]
+gear 2, from nothing to 107 N m at the primary gears, elements of 1.5 mm, 443722 nodes: the lowest fatigue factors
+  1.75  at [57, 150, -2]
+  2.00  at [55, 180, 38]
+  2.06  at [56, 160, 63]
+  2.21  at [56, 180, 26]
+  2.22  at [56, 180, -27]
+  2.29  at [50, 197, -20]
+  2.32  at [56, 170, -15]
+  2.32  at [54, 75, 6]
